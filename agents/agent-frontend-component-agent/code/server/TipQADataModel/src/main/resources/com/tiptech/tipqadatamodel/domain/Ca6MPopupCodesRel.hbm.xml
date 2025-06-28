@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.Ca6MPopupCodesRel" optimistic-lock="version" table="CA_6M_POPUP_CODES_REL">
+    <composite-id>
+        <key-property name="ca6MPopupPk" type="long">
+          <column name="CA_6M_POPUP_PK" precision="10" scale="0" not-null="true"/>
+        </key-property>
+        <key-property name="gDllCodesPk" type="long">
+          <column name="G_DLL_CODES_PK" precision="10" scale="0" not-null="true"/>
+        </key-property>
+    </composite-id>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE INDEX "CA_6M_POPUP_CODES_REL001" ON "CA_6M_POPUP_CODES_REL" ("CA_6M_POPUP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "CA_6M_POPUP_CODES_REL002" ON "CA_6M_POPUP_CODES_REL" ("G_DLL_CODES_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_6M_POPUP_CODES_REL_PK" ON "CA_6M_POPUP_CODES_REL" ("CA_6M_POPUP_PK", "G_DLL_CODES_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

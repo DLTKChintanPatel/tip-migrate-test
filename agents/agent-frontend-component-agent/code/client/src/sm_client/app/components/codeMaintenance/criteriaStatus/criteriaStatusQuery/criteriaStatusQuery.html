@@ -1,0 +1,147 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row" (keyup)="$event.keyCode == 13 && queryData()">
+        <div class="col-sm-6">
+            <div class="row equal-margin">
+                <div class="col-sm-12">
+                    <label>{{vari[0].CRITERIA_STATUS}}</label>
+                    <input id='criteriaStatusQuery1' type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.statusCode" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CRITERIA_STATUS, 'Criteria_Status', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:0')" />
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input id='criteriaStatusQuery2' type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.statusCodeDesc" autocomplete="off" name="none"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:1')" />
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border">{{vari[0].STATUS_OPTIONS}}</legend>
+                        <div class="row equal-margin">
+                            <div class="col-sm-1 col-sm-offset-8"><label>AM</label></div>
+                            <div class="col-sm-1" ><label>GT</label></div>
+                            <div class="col-sm-1" ><label>IP</label></div>
+                            <div class="col-sm-1" ><label>RI</label></div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 col-sm-offset-8">
+                                <hr style="background: black; height: 2px; margin: 5px 0;">
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-8">
+                                <label>{{vari[0].APPLIES_TO_MODULE}}</label>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox1' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToAmValue" name="queryTabCheckBox1"
+                                    (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE, 'Applies_to', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:2')">
+                                </dx-check-box>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox2' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToGtValue" name="queryTabCheckBox2"
+                                    (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE, 'Applies_to', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:3')">
+                                </dx-check-box>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox3' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToIpValue" name="queryTabCheckBox3"
+                                    (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE, 'Applies_to', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:4')">
+                                </dx-check-box>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox4' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToRiValue" name="queryTabCheckBox4"
+                                    (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE, 'Applies_to', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:5')">
+                                </dx-check-box>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-8">
+                                <label>{{vari[0].IS_OPERATION_COMPLETE}}</label>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox5' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.amCompleteValue" name="queryTabCheckBox5"
+                                    (focus)="helpModalListener(vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:6')">
+                                </dx-check-box>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox6' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.gtCompleteValue" name="queryTabCheckBox6"
+                                    (focus)="helpModalListener(vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:7')">
+                                </dx-check-box>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox7' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.ipCompleteValue" name="queryTabCheckBox7"
+                                    (focus)="helpModalListener(vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:8')">
+                                </dx-check-box>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox8' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.riCompleteValue" name="queryTabCheckBox8"
+                                    (focus)="helpModalListener(vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', 'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:9')">
+                                </dx-check-box>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-8">
+                                <label>{{vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED}}</label>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox9' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.excludeCriteriaReportsAmValue" name="queryTabCheckBox9"
+                                    (focus)="helpModalListener(vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', 
+                                    'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:10')">
+                                </dx-check-box>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox10' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.excludeCriteriaReportsGtValue" name="queryTabCheckBox10"
+                                    (focus)="helpModalListener(vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', 
+                                    'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:11')">
+                                </dx-check-box>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox11' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.excludeCriteriaReportsIpValue" name="queryTabCheckBox11"
+                                    (focus)="helpModalListener(vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', 
+                                    'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:12')">
+                                </dx-check-box>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox12' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.excludeCriteriaReportsRiValue" name="queryTabCheckBox12"
+                                    (focus)="helpModalListener(vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', 
+                                    'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:13')">
+                                </dx-check-box>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-8">
+                                <label>{{vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED}}</label>
+                            </div>
+                            <div class="col-sm-offset-2 col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox13' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.suppressCriteriaMeasureIpValue" name="queryTabCheckBox13"
+                                    (focus)="helpModalListener(vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED, 'Suppress_Req_Crit_Measurements', 
+                                    'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:14')">
+                                </dx-check-box>
+                            </div>
+                            <div class="col-sm-1">
+                                <dx-check-box id='criteriaStatusQueryCheckbox14' (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.suppressCriteriaMeasureRiValue" name="queryTabCheckBox14"
+                                    (focus)="helpModalListener(vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED, 'Suppress_Req_Crit_Measurements', 
+                                    'add78704a01fb93927efd3a4b865e2ac886c64da2e0358fae4e196db2bcdd3f5:15')">
+                                </dx-check-box>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="pull-right">
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box id='criteriaStatusQueryCheckbox15' [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
+                </span>
+                <label>
+                    <dx-check-box id='criteriaStatusQueryCheckbox16' [(value)]="domain.queryData.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
+                </label>
+                <button id='criteriaStatusQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='criteriaStatusQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

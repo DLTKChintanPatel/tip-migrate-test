@@ -1,0 +1,199 @@
+<div role="tabpanel" class="tab-pane active white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].PROCUREMENT}}">{{vari[0].PROCUREMENT}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id="interfaceOutboundDisp" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.autoProcessRiDispOut"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].AUTO_PROCESS_RI_DISP_OUT, 'Create_Outbound_Dispositions', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:0')">
+                            {{vari[0].AUTO_PROCESS_RI_DISP_OUT}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id="interfacePurchaseDetailRouting" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.activateOutboundPoRouting"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVATE_OUTBOUND_PO_ROUTING, 'Create_Outbound_Purchase_Detail', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:1')" >
+                            {{vari[0].ACTIVATE_OUTBOUND_PO_ROUTING}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id='businessUnitOutboundInterface1' type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
+                                [(ngModel)]="domain.currentBuRecord.sendOnlyCompletedReceiver" tipTrueFalseValue trueValue="T"
+                                falseValue="F" (focus)="helpModalListener(vari[0].ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION, 'Only_Send_Receiving', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:6')" />
+                            {{vari[0].ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION}}
+                        </label>
+                    </div>
+                </div>
+                <!-- <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id='businessUnitOutboundInterface2' type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.oraMaterialLotTransaction"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ORA_MATERIAL_LOT_TRANSACTION, 'ORA_MATERIAL_LOT_TRANSACTIONS', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:2')">
+                            {{vari[0].ORA_MATERIAL_LOT_TRANSACTION}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" style="padding-left:40px">
+                        <label>
+                            <input id='businessUnitOutboundInterface3' type="checkbox" [disabled]="screenIsViewOnly || domain.currentBuRecord.oraMaterialLotTransaction == 'F'" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentBuRecord.receiverAsLotCode" tipTrueFalseValue trueValue="T" falseValue="F"
+                            (focus)="helpModalListener(vari[0].OUTBOUND_RECEIVER_AS_LOT_CODE, 'OUTBOUND_RECEIVER_AS_LOT_CODE', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:3')">
+                            {{vari[0].OUTBOUND_RECEIVER_AS_LOT_CODE}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id='businessUnitOutboundInterface4' type="checkbox" [disabled]="screenIsViewOnly || sendCompleteInspectionEnabled == 'T'" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentBuRecord.sendOnlyCompletedReceiver" tipTrueFalseValue trueValue="T" falseValue="F"
+                            (focus)="helpModalListener(vari[0].SEND_ONLY_COMPLETED_RECEIVER, 'Only_Send_Receiving', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:4')" >
+                            {{vari[0].SEND_ONLY_COMPLETED_RECEIVER}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id='businessUnitOutboundInterface5' type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.oraRiSerialTrans"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ORA_RI_SERIAL_TRANS, 'ORA_RI_SERIAL_TRANS', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:5')" >
+                            {{vari[0].ORA_RI_SERIAL_TRANS}}
+                        </label>
+                    </div>
+                </div> -->
+            </fieldset>
+        </div>
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].OUTBOUND_SHOP_FLOOR}}">{{vari[0].OUTBOUND_SHOP_FLOOR}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id="interfaceActivateOutboundTestInsp" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.activateOutboundTestInsp"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVATE_OUTBOUND_TEST_INSP, 'Create_Outbound_Serialized_Test_Inspection', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:6')" >
+                            {{vari[0].ACTIVATE_OUTBOUND_TEST_INSP}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id="interfaceActivateOutboundIPInsp" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.activateOutboundIpInspect"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVATE_OUTBOUND_IP_INSPECT, 'Create_Outbound_Dispositions', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:7')" >
+                            {{vari[0].ACTIVATE_OUTBOUND_IP_INSPECT}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3" style="padding-left:40px">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].INTERFACE_REASON_CODE}}">{{vari[0].OUTBOUND_IP_TRANSACTION_TYPE}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input id="interfaceIPCreateInsert" type="checkbox" [disabled]="screenIsViewOnly || domain.currentBuRecord.activateOutboundIpInspect == 'F'"
+                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.ipCreateOutboundOnInsert" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (focus)="helpModalListener(vari[0].IP_CREATE_OUTBOUND_ON_INSERT, 'Transaction_Type_GB', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:8')" >
+                                        {{vari[0].IP_CREATE_OUTBOUND_ON_INSERT}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input id="interfaceIPCreateUpdate" type="checkbox" [disabled]="screenIsViewOnly || domain.currentBuRecord.activateOutboundIpInspect == 'F'"
+                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.ipCreateOutboundOnUpdate" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (focus)="helpModalListener(vari[0].IP_CREATE_OUTBOUND_ON_UPDATE, 'Transaction_Type_GB', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:9')" >
+                                        {{vari[0].IP_CREATE_OUTBOUND_ON_UPDATE}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input id="interfaceIPCreateComplete" type="checkbox" [disabled]="screenIsViewOnly || domain.currentBuRecord.activateOutboundIpInspect == 'F'"
+                                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.ipCreateOutboundOnComplete" tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (focus)="helpModalListener(vari[0].IP_CREATE_OUTBOUND_ON_COMPLETE, 'Transaction_Type_GB', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:10')" >
+                                        {{vari[0].IP_CREATE_OUTBOUND_ON_COMPLETE}}
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id="interfaceOutboundSFMFG" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.activateOutboundMfg"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVATE_OUTBOUND_MFG, 'Create_Outbound_Shop_Floor_Manufacturing', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:11')">
+                            {{vari[0].ACTIVATE_OUTBOUND_MFG}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id="interfaceOutboundSNAssignment" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.activateOutSnAssignments"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVATE_OUT_SN_ASSIGNMENTS, 'Create_Outbound_Serial_Number', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:12')" >
+                            {{vari[0].ACTIVATE_OUT_SN_ASSIGNMENTS}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id="interfaceOutboundNC" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.activateOutboundNc"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVATE_OUTBOUND_NC, 'Create_Outbound_NC_Records', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:13')" >
+                            {{vari[0].ACTIVATE_OUTBOUND_NC}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-3" style="padding-left:40px">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].INTERFACE_REASON_CODE}}">{{vari[0].OUTBOUND_NC_TRANSACTION_TYPE}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-12">
+                                    <input id="interfaceNCCreate" type="radio" [disabled]="screenIsViewOnly || domain.currentBuRecord.activateOutboundNc == 'F'" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentBuRecord.ncTransType" value="N" (focus)="helpModalListener(vari[0].NC_CREATE_OUTBOUND_ON_CREATE, 'Transaction_Type_GB', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:14')" />
+                                    <label>{{vari[0].NC_CREATE_OUTBOUND_ON_CREATE}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id="interfaceNCComplete" type="radio" [disabled]="screenIsViewOnly || domain.currentBuRecord.activateOutboundNc == 'F'" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentBuRecord.ncTransType" value="C" (focus)="helpModalListener(vari[0].NC_CREATE_OUTBOUND_ON_COMPLETE, 'Transaction_Type_GB', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:15')" />
+                                    <label>{{vari[0].NC_CREATE_OUTBOUND_ON_COMPLETE}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id="interfaceNCBoth" type="radio" [disabled]="screenIsViewOnly || domain.currentBuRecord.activateOutboundNc == 'F'" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentBuRecord.ncTransType" value="B" (focus)="helpModalListener(vari[0].NC_CREATE_OUTBOUND_ON_BOTH, 'Transaction_Type_GB', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:16')"/>
+                                    <label>{{vari[0].NC_CREATE_OUTBOUND_ON_BOTH}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id="interfaceOutboundWOComp" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.activateOutboundWoComp"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVATE_OUTBOUND_WO_COMP, 'ACTIVATE_OUTBOUND_WO_COMP', 'a2b8d380764c3a2fd78223934452e84b0f54a1b2bb8c1befa3fc8430f3f25d5e:17')">
+                            {{vari[0].ACTIVATE_OUTBOUND_WO_COMP}}
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

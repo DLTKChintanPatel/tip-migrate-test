@@ -1,0 +1,285 @@
+<!-- --ignore-html-conversion -->
+<style>
+    .customElement {
+        display: block;
+    }
+</style>
+<div role="tabpanel" class="tab-pane active" style="margin-bottom: 50px">
+    <div class="white-bk" id="panelTest">
+        <!-- status and image nav -->
+        <div class='row'>
+            <div class="col-md-12">
+                <div style='display:inline-block' style="margin-left:15px">
+                    <div style='display:inline-block; margin-left:10px' attr.title="{{vari[0].OPERATION}}">{{vari[0].OPERATION}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{operationCode}}">{{operationCode}}</div>
+                    <div style="display: inline-block;">&ensp;|&ensp;</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].STEP}}">{{vari[0].STEP}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{stepCode}}">{{stepCode}}</div>
+                    <div style="display: inline-block;">&ensp;|&ensp;</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].SUB_STEP}}">{{vari[0].SUB_STEP}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{subStepCode}}">{{subStepCode}}</div>
+                    <div style="display: inline-block;">&ensp;|&ensp;</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{description}}">{{description}}</div>
+                    <div style="display: inline-block;">&ensp;|&ensp;</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].MFG_COMPLETE}}}">{{vari[0].MFG_COMPLETE}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{mfgComplete}}">{{mfgComplete}}</div>
+                    <div style="display: inline-block;">&ensp;|&ensp;</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].ACCEPTED_QTY}}">{{vari[0].ACCEPTED_QTY}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{acceptedQty}}">{{acceptedQty}}</div>
+                    <div style="display: inline-block;">&ensp;|&ensp;</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].NCR_QTY}}">{{vari[0].NCR_QTY}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{ncrQty}}">{{ncrQty}}</div>
+                    <div style="display: inline-block;">&ensp;|&ensp;</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].SCRAP_QTY}}">{{vari[0].SCRAP_QTY}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{domain.scrapQty}}">{{domain.scrapQty}}</div>
+                    <div style="display: inline-block;">&ensp;|&ensp;</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].STEP_QTY}}">{{vari[0].STEP_QTY}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{stepQty}}">{{stepQty}}</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <button id='sfeInstructionsButton1' class="btn btn-md btn-sm btn-primary" [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" [disabled] = "disableSelectSerialButton()" (click)="selectSerialClicked()"> {{ vari[0].SELECT_SERIAL_NUMBERS }}</button>
+                    </div>
+                    <div class="col-md-3">
+                        <div class = "row">
+                            <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
+                                <label [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" class="ng-binding wrap-lablel"> <strong>{{vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
+                                <input id='sfeInstructions1' [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" type="text" [(ngModel)]="viewSerialValue" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
+                                    class="form-control"
+                                    capitalize = "true">
+                            </div>
+                            <div class="col-sm-1" style="margin-left: -10px; margin-top: 20px">
+                                <button id='sfeInstructionsButton2' [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" class="btn btn-md btn-default " [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"  attr.title="{{vari[0].REFRESH_SCREEN}}" (click)="viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div style='display:inline-block; margin-right:15px; margin-bottom:3px' class="btn; pull-right">
+                            <button id='sfeInstructionsButton3' class="btn btn-md btn-sm btn-default" title="Beginning" (click)="firstSpec()" [disabled]="firstSpecDisable()">
+                                <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                            </button>
+                            <button id='sfeInstructionsButton4' class="btn btn-md btn-sm btn-default" title="Back" (click)="prevSpec()" [disabled]="firstSpecDisable()">
+                                <i class="glyphicon glyphicon-backward noMargin"></i>
+                            </button>
+                            <button id='sfeInstructionsButton5' class="btn btn-md btn-sm btn-default" title="Forward" (click)="nextSpec()" [disabled]="nextSpecDisable()">
+                                <i class="glyphicon glyphicon-forward noMargin"></i>
+                            </button>
+                            <button id='sfeInstructionsButton6' class="btn btn-md btn-sm btn-default" style='margin-right:10px' title="End" (click)="lastSpec()" [disabled]="nextSpecDisable()">
+                                <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <!-- notes-->
+            <div [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0" id="resultInstructionsContainer" class="col-md-12">
+                <!-- <div id="instructionsMemoContainer" dx-html-editor="getEditorConfigInsMemo()"></div> -->
+                <div style="display:inline-block; margin-bottom:2px">
+                    <div class="row">
+                        <div class="col-md-5" style="margin-top: 20px">
+                            <button id='sfeInstructionsButton7' class="btn btn-primary" attr.title="{{domain.batchRecordLockStatusMessage}}" [hidden]="domain.lockedBatchPk == 0 && !domain.batchLockedByOther" [disabled] = "isNullOrEmpty(domain.currentSelectedBatch)"><i class="fa fa-lock fa-lg"></i></button>
+                            <button id='sfeInstructionsButton8' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedBatchPk != 0 || domain.batchLockedByOther" [disabled] = "isNullOrEmpty(domain.currentSelectedBatch)"><i class="fa fa-unlock fa-lg"></i></button>
+                            <button id='sfeInstructionsButton9' class="btn btn-md btn-sm btn-default" title="Beginning" [disabled]="!allowPrevDataCapture() || disableInstDataCollectionNavigation()" (click)="firstRecordDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button id='sfeInstructionsButton10' class="btn btn-md btn-sm btn-default" title="Back" [disabled]="!allowPrevDataCapture() || disableInstDataCollectionNavigation()" (click)="prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button id='sfeInstructionsButton11' class="btn btn-md btn-sm btn-default" title="Forward" [disabled]="!allowNextDataCapture() || disableInstDataCollectionNavigation()" (click)="nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button id='sfeInstructionsButton12' class="btn btn-md btn-sm btn-default" title="End" [disabled]="!allowNextDataCapture() || disableInstDataCollectionNavigation()" (click)="lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button id='sfeInstructionsButton13' class="btn" title="New" (click)="createBatchClicked(null, true)" [disabled]="batchCreateDisable()">
+                                <i class="glyphicon glyphicon-plus noMargin"></i>
+                            </button>
+                            <button id='sfeInstructionsButton14' class="btn btn-md btn-sm btn-default" title="save" (click)="saveInstCustomElementsData()" [disabled]="disableSaveInstDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button id='sfeInstructionsButton15' class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelInstCustomElementsData()" [disabled]="disableSaveInstDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                        </div>
+                        <div class="col-md-2">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STEP_QUANTITY}}" >{{vari[0].STEP_QUANTITY}}</label>
+                            <input type="text" id="woQty" class="form-control" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepQty" readonly (focus)="helpModalListener(vari[0].STEP_QUANTITY, 'Work_Order_Qty', '29670ff7c3e280b8ca69cf14bde0c4ec0a6c5fc179353777f6c6ac1123cc595b:0')"/>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].WORKING_QUANTITY}}</label>
+                            <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
+                            <input type="text" id="batchNumber" class="form-control" [(ngModel)]="domain.currentSelectedBatch.batchNumber" readonly/>
+                        </div>
+                    </div> 
+                    <div class="row">
+            
+                    </div>
+                    <!-- <button id='sfeInstructionsButton16' class="btn btn-md btn-sm btn-default" [hidden]="!snTransHistSnList" title="Beginning" [disabled]="!allowPrevInstDataCapture()" (click)="firstRecordInstDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button id='sfeInstructionsButton17' class="btn btn-md btn-sm btn-default" [hidden]="!snTransHistSnList" title="Back" [disabled]="!allowPrevInstDataCapture()" (click)="prevRecordInstDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button id='sfeInstructionsButton18' class="btn btn-md btn-sm btn-default" [hidden]="!snTransHistSnList" title="Forward" [disabled]="!allowNextInstDataCapture()" (click)="nextRecordInstDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button id='sfeInstructionsButton19' class="btn btn-md btn-sm btn-default" [hidden]="!snTransHistSnList" title="End" [disabled]="!allowNextInstDataCapture()" (click)="lastRecordInstDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> --> 
+                    <!-- <button id='sfeInstructionsButton20' class="btn btn-md btn-sm btn-default" title="save" (click)="saveInstCustomElementsData()" [disabled]="domain.sfeViewOnly || !domain.customElementsUpdated"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='sfeInstructionsButton21' class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelInstCustomElementsData()" [disabled]="domain.sfeViewOnly || !domain.customElementsUpdated"><i class="glyphicon glyphicon-remove noMargin"></i></button>           -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div id="resultInstructionsAndVisImgContainer" class="col-md-12">
+                <div id="opInstDiv" class="form-control" style='min-height: 300px; overflow: auto; height: 100%'>
+                    <spec-inst-component #specInstDisplayForSfeInt [screenName]="'shopFloor'" [parentScope]="this"></spec-inst-component>
+                </div>
+                <tip-attachment-bar #instructionAttachment
+                    class="dropup"
+                    [vari]="vari"
+                    [(settings)]="instructionAttachSettings"
+                ></tip-attachment-bar>
+                <div *ngFor="let item of instructionImage">
+                    <!--Should we send vari or vari[0]-->
+                    <tip-zoom-zoom-image [lang]="vari[0]" [fieldName]="item.critAttachPk" [visibleImage]="item.attachment"></tip-zoom-zoom-image>
+                </div>
+            </div>
+        </div>
+            <!--image-->
+            <!-- <div>
+                <div style="width:100%; border: 1px solid #ccc; border-bottom-style: hidden; margin-top: 10px; height: 31px">
+                    <div class="pull-right">
+                        <button id='sfeInstructionsButton22' class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom == 1">
+                            <i class="fa fa-search-minus noMargin"></i>
+                        </button>
+                        <button id='sfeInstructionsButton23' class="btn btn-md btn-sm btn-default" (click)="zoomIn()">
+                            <i class="fa fa-search-plus noMargin"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="sfeImageDiv" style='height:500px; overflow: hidden; width:100%; border: 1px solid #ccc;'>
+                    <div id='sfeInstructionImageDiv' style='display:inline-block;width:100%; height:inherit'>
+                        <img ng-src="data:image/*;base64,{{instructionImage}}" id="sfeInstructionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"
+                        />
+                    </div>
+                </div>
+            </div> -->
+    </div>
+</div>
+<!--SFE Machine Modal-->
+<div class="modal" style="z-index: 1200 !important;" id="sfeInstructionMachineModal" tabindex="-2" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content" *ngIf="currentMachineElement">
+            <div class="modal-header">
+                <div class="row">
+                    <div class = "col-md-12">
+                        <h4 class="modal-title text-center" attr.title="{{vari[0].MACHINE_DATA_CAPTURE }}"><div class="fixed-length">{{ vari[0].MACHINE_DATA_CAPTURE }}</div></h4>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <label class="wrap-lablel">{{ vari[0].TEST_NAME }}</label>
+                    <input id='sfeInstructions2' type="text" [(ngModel)]="testName" class="form-control"/>
+                </div>
+                <label>{{ vari[0].RETRIEVAL_METHOD }}</label>
+                <div class="tipitem margin-betn-divs">
+                    <div class="col-sm-4" >
+                        <label class="fixed-length">
+                            <input id='sfeInstructions3' type="radio" [disabled]="true" [(ngModel)]="machineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
+                        </label>                
+                    </div>
+                    <div class="col-sm-4" >
+                        <label class="fixed-length">
+                            <input id='sfeInstructions4' type="radio" [disabled]="true" [(ngModel)]="machineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
+                        </label>                
+                    </div>
+                </div>
+                <div>
+                    <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
+                    <input id='sfeInstructions5' id ="deviceId" type="text" [(ngModel)]="deviceId" [disabled]="" class="form-control"/>
+                </div>
+                <div *ngIf="currentMachineElement.elementType == 'customDataCalculation'">
+                    <label class="wrap-lablel">{{ vari[0].VARIABLE_ACTUAL }}</label>
+                    <input id='sfeInstructions6' id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
+                </div>
+                <div *ngIf="currentMachineElement.elementType == 'customDataCalculation'">
+                    <div class="col-md-4">
+                    </div>
+                    <div class="col-md-4 text-center" style="margin-top: 10px;">
+                        <button id='sfeInstructionsButton24' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunctionForCustomInstElement(currentMachineElement)"
+                        [disabled]="(deviceId == null || deviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vari[0].OBTAIN }}</div></button>
+                    </div>
+                    <div class="col-md-4">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class = "row">
+                    <div class="col-md-3">
+                    </div>
+                    <div class="col-md-2">
+                        <button id='sfeInstructionsButton25' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "machineDataPromptClickOk(currentMachineElement)" 
+                        [disabled] = "disableMachineDataPromptOk(deviceId)"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
+                    </div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-2">
+                        <button id='sfeInstructionsButton26' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].CANCEL}}" (click) = "hideMachineModal()"><div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div></button>
+                    </div>
+                    <div class="col-md-3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custome data Warning Model -->
+<div class="modal3" id="customeInstDataWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{customeDatawarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='sfeInstructionsButton27' type="button" class="btn btn-primary" (click)="customedataInstModalContinue()">{{vari[0].YES}}</button>
+                <button id='sfeInstructionsButton28' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- info Model -->
+<div class="modal3" id="sfeInstWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='sfeInstructionsButton29' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Material Expiration View Override Modal -->
+<div class="modal" id="dataSegmentSupOverrideModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].VIEW_OVERRIDE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class='col-xs-12 margin-btn-rows'>
+                        <tip-grid #dataSegmentSupOverrideGrid
+                            [gridContainer]="dataSegmentSupOverrideViewOverrideGridContainer" 
+                            [gridConfig]="materialExpirViewOverrideGridConfig"
+                            [results]="domain.materialExpirViewOverrideGridData" 
+                            [stateGenericName]="dataSegmentSupOverrideGridGenericName" 
+                            [gridHelper]="dataSegmentSupOverrideGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                        <tip-attachment-bar #viewOverrideAttachment
+                            class="dropdown"
+                            [vari]="vari"
+                            [(settings)]="viewOverrideAttachSettings"
+                        ></tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='sfeInstructionsButton30' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

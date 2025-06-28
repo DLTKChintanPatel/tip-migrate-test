@@ -1,0 +1,32 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div role="tabpanel" class="tab-pane active" id="tab_commodity_query">
+            <div id="" class="white-bk">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-3">
+                        <label>{{vari[0].PART_GROUP}}</label>    
+                    </div> 
+                    <div class="col-md-4 co-md-6">
+                        <input id='amPartGroupQuery1' type="text" class="form-control" [(ngModel)]="domain.queryData.partGroup" capitalize="true" name="partGroup" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', 'e2d08a14b94cbbf0808db207816bf5bc87655b386222c6ba90765b66948c8d69:0')" >    
+                    </div> 
+                </div> 
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label>{{vari[0].DESCRIPTION}}</label>    
+                    </div> 
+                    <div class="col-md-4 co-md-8">
+                        <input id='amPartGroupQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.partGroupDesc" autocomplete="off"  name="partGroupDesc"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'e2d08a14b94cbbf0808db207816bf5bc87655b386222c6ba90765b66948c8d69:2')" />     
+                    </div>   
+                </div> 
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

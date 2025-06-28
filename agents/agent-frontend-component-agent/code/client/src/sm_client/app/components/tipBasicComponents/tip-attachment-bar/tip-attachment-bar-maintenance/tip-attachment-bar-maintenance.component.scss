@@ -1,0 +1,21 @@
+@import '../tip-attachment-bar-core.component.scss';
+label {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+button {
+    font-size: 13px;
+}
+
+.divider {
+    height: 1px;
+    margin: 9px 0;
+    margin-left: -10px;
+    width: calc(100% + 20px);
+    overflow: hidden;
+    background-color: #e5e5e5;
+}
+
+.attachment_selected {
+    text-decoration: underline;
+}

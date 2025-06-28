@@ -1,0 +1,215 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk">
+    <fieldset [disabled]="isFieldReadOnly()">
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].DETAIL}}</legend>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="row equal-margin">
+                            <div class="col-sm-4"></div>
+                            <div class="col-sm-3 text-center">
+                                {{vari[0].IF_DATA_EXISTS}}
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                {{vari[0].IF_NO_DATA_EXISTS}}
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vari[0].SHOW_IDENTIFICATION}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showIdentification"
+                                       (focus)="helpModalListener(vari[0].SHOW_IDENTIFICATION, 'Identification_Show_Identification_GB', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:0')" />
+                            </div>
+                            <div class="col-sm-4 text-center">
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vari[0].SHOW_PRODUCT}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showProduct"
+                                       (focus)="helpModalListener(vari[0].SHOW_PRODUCT, 'Show_Product', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:1')" />
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankProduct"
+                                       (focus)="helpModalListener(vari[0].SHOW_PRODUCT, 'Show_Product', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:2')" />
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vari[0].SHOW_COMPLAINT}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showComplaint"
+                                       (focus)="helpModalListener(vari[0].SHOW_COMPLAINT, 'Show_Complaint', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:3')" />
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankComplaint"
+                                       (focus)="helpModalListener(vari[0].SHOW_COMPLAINT, 'Show_Complaint', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:4')" />
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vari[0].SHOW_EVALUATION}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showEvaluation"
+                                       (focus)="helpModalListener(vari[0].SHOW_EVALUATION, 'Show_Evaluation', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:5')" />
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankEvaluation"
+                                       (focus)="helpModalListener(vari[0].SHOW_EVALUATION, 'Show_Evaluation', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:6')" />
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vari[0].SHOW_APPROVALS}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showApprovals"
+                                       (focus)="helpModalListener(vari[0].SHOW_APPROVALS, 'Show_App', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:7')" />
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankApproval"
+                                       (focus)="helpModalListener(vari[0].SHOW_APPROVALS, 'Show_App', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:8')" />
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vari[0].SHOW_CAUSE_CA}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing10' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showCauseCa"
+                                       (focus)="helpModalListener(vari[0].SHOW_CAUSE, 'Show_Cause', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:9')" />
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing11' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankCauseCa"
+                                       (focus)="helpModalListener(vari[0].SHOW_CAUSE, 'Show_Cause', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:10')" />
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vari[0].SHOW_CLOSURE}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showClosure"
+                                       (focus)="helpModalListener(vari[0].SHOW_CLOSURE, 'Show_Closure', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:11')" />
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing13' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showBlankClosure"
+                                       (focus)="helpModalListener(vari[0].SHOW_CLOSURE, 'Show_Closure', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:12')" />
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-4 text-right">
+                                {{vari[0].SHOW_ACTION_HISTORY}}
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <input id='chProcessReportTypeBodyAndClosing14' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showActionHist"
+                                       (focus)="helpModalListener(vari[0].SHOW_ACTION_HISTORY, 'Show_Act_Hist', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:13')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].AUTHOR}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vari[0].SHOW_AUTHOR_APP}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <input id='chProcessReportTypeBodyAndClosing15' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAuthor"
+                               (focus)="helpModalListener(vari[0].SHOW_AUTHOR_APP, 'Show_Author', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:14')" />
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vari[0].AUTHOR}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <input id='chProcessReportTypeBodyAndClosing16' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.record.author"
+                        (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].AUTHOR, 'Author', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:15')" >
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vari[0].SHOW_TITLE}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <input id='chProcessReportTypeBodyAndClosing17' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAuthorTitle"
+                               (focus)="helpModalListener(vari[0].SHOW_TITLE, 'Show_Title', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:16')" />
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vari[0].TITLE}}</label>
+                    </div>
+                    <div class="col-sm-9 text-left">
+                        <input id='chProcessReportTypeBodyAndClosing18' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.record.authorTitle"
+                               (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].TITLE, 'Title', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:17')" >
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].CLOSING}}</legend>
+                <div class="row">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vari[0].SHOW_CLOSING}}</label>
+                        <input id='chProcessReportTypeBodyAndClosing19' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showClosing"
+                               (focus)="helpModalListener(vari[0].SHOW_CLOSING, 'Show_Closing', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:18')" />
+                    </div>
+                    <div class="col-sm-9">
+                        <dx-html-editor id='chProcessReportTypeBodyAndClosingHTMLEditor1' #closeHtmlEditor
+                                        [(value)]="domain.record.closingText"
+                                        [readOnly]="isFieldReadOnly()"
+                        ></dx-html-editor>
+                    </div>
+                    <div class="col-sm-1">
+                        <label (click)="openZoomMemoClosing()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].REPORT_FOOTER}}</legend>
+                <div class="row">
+                    <div class="col-sm-2 text-right">
+                        <label>{{vari[0].SHOW_FOOTER}}</label>
+                        <input id='chProcessReportTypeBodyAndClosing20' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.addPageFooter"
+                               (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', '39c98e646d79ad5de910e5b2fb4222ec2a1bde6c5748bc7ac37f5a228ede92b1:19')" />
+                    </div>
+                    <div class="col-sm-9">
+                        <dx-html-editor id='chProcessReportTypeBodyAndClosingHTMLEditor2' #footerHtmlEditor
+                                        [(value)]="domain.record.pageFooterText"
+                                        [readOnly]="isFieldReadOnly()"
+                        ></dx-html-editor>
+                    </div>
+                    <div class="col-sm-1">
+                        <label (click)="openZoomMemoFooter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</fieldset>
+</div>
+<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>

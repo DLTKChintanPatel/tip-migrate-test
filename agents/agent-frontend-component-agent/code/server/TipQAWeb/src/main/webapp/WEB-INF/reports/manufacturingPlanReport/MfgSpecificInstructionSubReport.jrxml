@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MfgSpecificInstructionSubReport" pageWidth="752" pageHeight="555" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.6105100000000079"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<style name="strikeThrough">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[new Boolean($F{deleted}) == true]]></conditionExpression>
+			<style isStrikeThrough="true"/>
+		</conditionalStyle>
+	</style>
+	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="routeCode" class="java.lang.String"/>
+	<field name="operationCode" class="java.lang.String"/>
+	<field name="stepOrderSub" class="java.lang.Long"/>
+	<field name="stepOrder" class="java.lang.Long"/>
+	<field name="partRevision" class="java.lang.String"/>
+	<field name="partNumber" class="java.lang.String"/>
+	<field name="specInstText" class="java.lang.String"/>
+	<field name="specInstructionEditorDTO" class="java.util.ArrayList"/>
+	<field name="isWas" class="java.lang.String"/>
+	<field name="deleted" class="java.lang.Boolean"/>
+	<field name="operationDesc" class="java.lang.String"/>
+	<field name="attachNames" class="java.util.List"/>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<detail>
+		<band height="40">
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			<frame>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="752" height="40" uuid="e0934ace-1eba-429f-ab04-aaae49511d5f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="0.75"/>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+					<reportElement style="strikeThrough" x="54" y="0" width="60" height="15" uuid="2f61e7f9-ea20-47fa-8f7a-9dd3d7f4483f">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="10"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{stepOrder}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="ScaleFont">
+					<reportElement x="4" y="0" width="50" height="15" uuid="78224b37-54b1-4c29-8d8a-f0a4d17be79c">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					</reportElement>
+					<box leftPadding="0"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="10" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Step Order: "]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="ScaleFont">
+					<reportElement x="220" y="0" width="64" height="15" uuid="2da2b97b-95c5-4399-8b97-6047b117cfc6">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="10" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Description: "]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+					<reportElement style="strikeThrough" x="284" y="0" width="60" height="15" uuid="e4a548af-fd37-428b-a3b7-4ec4f2dc5ac4">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="10"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{operationDesc}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="ScaleFont">
+					<reportElement x="114" y="0" width="60" height="15" uuid="cb93b007-d939-42d6-aeaa-1389426943c6">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="10" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Sub Step Order: "]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+					<reportElement style="strikeThrough" x="174" y="0" width="60" height="15" uuid="cd98e46b-4d9b-47b6-87ec-b9448a7416e1">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="10"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{stepOrderSub}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="ScaleFont">
+					<reportElement x="350" y="0" width="50" height="15" uuid="14b4ead1-7dd8-4816-87da-3ccd65711f32">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<printWhenExpression><![CDATA[$F{isWas} != null]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="10" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Is/Was: "]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+					<reportElement x="400" y="0" width="60" height="15" uuid="115175c1-aac2-4c1f-8c68-93507df6a009">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{isWas}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="4" y="18" width="748" height="22" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="11c2910b-797d-467b-9df2-a3f38a335b13">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{specInstructionEditorDTO})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["SpecInstructionEditorSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="47">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{attachNames} != null && $F{attachNames}.size() >0]]></printWhenExpression>
+			<frame>
+				<reportElement x="0" y="0" width="752" height="46" uuid="08c8ea7a-c3b5-4988-84a7-045f7bbb7031"/>
+				<box>
+					<pen lineWidth="0.75"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+				<frame>
+					<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="752" height="46" uuid="fe0407b2-da78-4273-a18d-42214a973c07">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+						<pen lineWidth="0.75"/>
+						<topPen lineWidth="0.75"/>
+						<leftPen lineWidth="0.75"/>
+						<bottomPen lineWidth="0.75"/>
+						<rightPen lineWidth="0.75"/>
+					</box>
+					<subreport>
+						<reportElement positionType="Float" stretchType="ElementGroupHeight" x="4" y="22" width="748" height="22" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="145d0cc1-b1bc-421b-aeaf-c756d136dd88">
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<printWhenExpression><![CDATA[$F{attachNames} != null && $F{attachNames}.size() > 0]]></printWhenExpression>
+						</reportElement>
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attachNames})]]></dataSourceExpression>
+						<subreportExpression><![CDATA["attachmentSubReport.jasper"]]></subreportExpression>
+					</subreport>
+					<textField textAdjust="ScaleFont">
+						<reportElement stretchType="ElementGroupHeight" x="4" y="3" width="400" height="18" uuid="b1aa2452-ce87-4fb7-9fbd-b44c206693e6">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+							<property name="com.jaspersoft.studio.unit.x" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<printWhenExpression><![CDATA[$F{attachNames} != null && $F{attachNames}.size() >0]]></printWhenExpression>
+						</reportElement>
+						<box leftPadding="0"/>
+						<textElement textAlignment="Left" verticalAlignment="Middle">
+							<font size="11" isBold="true"/>
+						</textElement>
+						<textFieldExpression><![CDATA["Attachments:"]]></textFieldExpression>
+					</textField>
+				</frame>
+			</frame>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,412 @@
+// LINT_TAG F85C90F9A3DD57D3CEA1AD617D3B6B0EC0FD55655372CC5CCBACE432AB14878C
+'use strict';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CheckOutTransactionCommonController } from '../checkOutTransactionCommon.controller';
+import { CheckOutTransactionService } from '../checkOutTransaction.service';
+import { CheckOutTransactionDomain } from '../checkOutTransaction.domain';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { OutByEmployeeService } from './outByEmployee.service';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import lodash from 'lodash';
+import { GetToolsForLabelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getToolsForLabelRequestDTO.model';
+import dxDataGrid from 'devextreme/ui/data_grid';
+import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { SaveLabelDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLabelDataRequestDTO.model';
+import { GtTransactionOutCvsDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransactionOutCvsDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
+import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+
+@Component({
+    selector: 'out-by-employee',
+    templateUrl: './outByEmployee.html',
+})
+export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
+    workOrderMRUValues: string[];
+    workCenterMRUValues: string[];
+    employeeCheckedOutGridContainer: string;
+    printSelection: string;
+    employeeCheckedOutGridConfig: TipGridConfig<any>;
+    API_BASE_URL: string;
+    gridHelper: GridHelper;
+
+    @ViewChild("checkOutEmployeeCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("employeeCheckedOutGrid") employeeCheckedOutGrid: GridComponent;
+
+    factoryFindFormComponent = new LazyLoadedChildHelper<FactoryFindFormComponent>();
+    locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+    contractFindFormComponent = new LazyLoadedChildHelper<ContractFindFormComponent>();
+    workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
+    programFindFormComponent = new LazyLoadedChildHelper<ProgramFindFormComponent>();
+    workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+
+    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+
+    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(component: FactoryFindFormComponent) {
+        this.factoryFindFormComponent.componentSetter(component);
+    }
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(component: LocationFindFormComponent) {
+        this.locationFindFormComponent.componentSetter(component);
+    }
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(component: ProjectFindFormComponent) {
+        this.projectFindFormComponent.componentSetter(component);
+    }
+    @ViewChild(ContractFindFormComponent) set contractFindFormInit(component: ContractFindFormComponent) {
+        this.contractFindFormComponent.componentSetter(component);
+    }
+    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(component: WorkOrderFindFormComponent) {
+        this.workOrderFindFormComponent.componentSetter(component);
+    }
+    @ViewChild(ProgramFindFormComponent) set programFindFormInit(component: ProgramFindFormComponent) {
+        this.programFindFormComponent.componentSetter(component);
+    }
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(component: WorkCenterFindFormComponent) {
+        this.workCenterFindFormComponent.componentSetter(component);
+    }
+
+    constructor(public checkOutTransactionService: CheckOutTransactionService, public outByEmployeeService: OutByEmployeeService,
+        public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
+        super("OutByEmployee", checkOutTransactionService, domain, tipSharedService);
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.treeListContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_OUT_BY_EMPLOYEE_TREE_LIST_CONTAINER;
+        this.domain.treeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_OUT_BY_EMPLOYEE_TREE_LIST_GENERIC_NAME;
+        this.domain.originalTreeListData = [];
+        this.parentIdExpr = 'testStationNum';
+        this.domain.selectedRows = [];
+        this.domain.treeNodesByToolNum = new Map<string, GtTransUseInfoObj>();
+        this.domain.childList = new Map<string, GtTransUseInfoObj[]>();
+        this.domain.visited = new Map<string, boolean>();
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        this.domain.header = {};
+        this.domain.header.loginId = this.userData.loginId;
+        this.domain.requestingEmployee = {};
+        this.currentSelectedRecord = {};
+        this.currentCustomerFindFormField = '';
+        this.domain.screenName = "OutByEmployee";
+        this.domain.outByEmployeeInfo = {};
+        this.domain.employeeCheckedOutTempList = [];
+        this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDateDetailed(this.domain.transactionDate);
+        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDateDetailed(this.domain.dateOfExpectedReturn) : null;
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
+        this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
+        this.printSelection = "A";
+
+        this.subscribeToEventQueueService(this.domain, 'GT_TRANSACTION_PRINT_LABELS', () => {
+            this.togglePrintOutLabels();
+        })
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    ngAfterViewInit(): void {
+        this.domain.treeHelper = new TipTreeListHelper(this.angularDataService, this.domain.treeListContainer, this.domain.treeListGenericName, this.treeListComponent.getTreeListInstance());
+        this.domain.treeListComponent = this.treeListComponent;
+        this.loadTreeList();
+        this.setEditorConfig();
+        this.resetDatesAndScreenData();
+    }
+
+    loadTreeList(): void {
+        this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
+        this.generateTree();
+        this.treeListConfig = this.getTreeListConfig(this.outByEmployeeService.getTreeListColumns(this.vari[0]));
+    }
+
+    openFactoryFindFormModal(): void {
+        this.factoryFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+
+    factoryFindFormGridClickOK(data: FactoryFindFormEvent): void {
+        if (data && data[0].factoryCode) {
+            this.domain.outByEmployeeInfo.factoryCode = data[0].factoryCode;
+        }
+    }
+    factoryFindFormClickCancel(): void {
+        hideModal('#factoryQuery');
+    }
+
+    openLocationFindFormModal(): void {
+        showModal('#locationQuery');
+        let lookupParams: any = {
+            "moduleType": "GT"
+        };
+        this.locationFindFormComponent.loadComponent().then(component => {
+            component.showFindForm(lookupParams, false);
+        });
+    }
+
+    locationFindFormGridClickOK ( rows: LocationFindFormEvent ): void {
+        hideModal('#locationQuery');
+        if (rows && rows[0].locateCode) {
+            this.domain.outByEmployeeInfo.locationCode = rows[0].locateCode;
+        }
+    }
+
+    openProjectFindFormModal(): void {
+        showModal('#projectQuery');
+        this.projectFindFormComponent.loadComponent().then(component => {
+            component.showFindForm({}, false);
+        })
+    }
+
+    projectFindFormGridClickOK(selectedRows: ProjectFindFormEvent): void {
+        hideModal('#projectQuery');
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.outByEmployeeInfo.project = selectedRows[0].project;
+            this.domain.outByEmployeeInfo.contract = selectedRows[0].contract;
+            this.domain.outByEmployeeInfo.priority = selectedRows[0].priorityRating;
+        }
+    }
+
+    openContractFindFormModal(): void {
+        showModal('#contractQuery');
+        this.contractFindFormComponent.loadComponent().then(component => {
+            component.showFindForm(false);
+        })
+    }
+
+    contractFindFormGridClickOK ( rowsData: ContractFindFormEvent ): void {
+        hideModal('#contractQuery');
+        if (rowsData != null && rowsData[0] != null) {
+            this.domain.outByEmployeeInfo.project = rowsData[0].project;
+            this.domain.outByEmployeeInfo.contract = rowsData[0].contract;
+        }
+    }
+
+    openWorkOrderFindFormModal(): void {
+        showModal("#WorkOrderFind");
+        this.workOrderFindFormComponent.loadComponent().then(component => {
+            component.showFindForm(false, false, 'parent');
+        })
+    }
+    selectWorkOrderFind(rowData: WorkOrderFindFormEvent): void {
+        hideModal('#WorkOrderFind');
+        this.domain.outByEmployeeInfo.workOrder = rowData.workOrder;
+        this.domain.outByEmployeeInfo.project = rowData.project;
+        this.domain.outByEmployeeInfo.contract = rowData.contract;
+    }
+
+    openProgramFindFormModal(): void {
+        showModal('#programQuery');
+        let lookupParams: any = undefined;
+        if (this.domain.gtSetup
+            && this.domain.gtSetup.useProjectToProgram == "T"
+            && this.domain.outByEmployeeInfo.project) {
+            lookupParams = {
+                "useProjectToProgram": "T",
+                "project":             this.domain.outByEmployeeInfo.project,
+            };
+        }
+        this.programFindFormComponent.loadComponent().then(element => {
+            element.showFindForm(lookupParams, false);
+        });
+    }
+
+    programFindFormGridClickOK ( selectedRows: ProgramFindFormEvent ): void {
+        hideModal('#programQuery');
+        this.domain.outByEmployeeInfo.programCode = selectedRows[0].programCode;
+    }
+
+    openWorkCenterFindFormModal(): void {
+        this.workCenterFindFormComponent.loadComponent().then(component => {
+            component.showFindForm(false);
+        });
+    }
+
+    workCenterFindFormGridClickOK(selectedListRow: WorkCenterFindFormEvent): void {
+        hideModal('#workCenterQuery');
+        if (selectedListRow) {
+            this.domain.outByEmployeeInfo.workCenter = selectedListRow[0].workCenter;
+        }
+    }
+
+    togglePrintOutLabels(): void {
+        this.printSelection = "A";
+        this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
+        this.employeeCheckedOutGridConfig = this.getEmployeeCheckedOutGridConfig();
+        if (lodash.size(this.domain.toolListForLabelPrinting) > 0) {
+            let params: GetToolsForLabelRequestDTO = {
+                "businessUnit": this.userData.businessUnit,
+                "toolNums":     this.domain.toolListForLabelPrinting,
+            };
+            this.outByEmployeeService.getToolForLabelPrinting(params).subscribe(data => {
+                this.domain.employeeCheckedOutTempList = data.toolList ? data.toolList : [];
+                for (let i = 0; i < this.domain.employeeCheckedOutTempList.length; i++) {
+                    if (this.domain.employeeCheckedOutTempList[i].lastCalDate) {
+                        this.domain.employeeCheckedOutTempList[i].lastCalDate = this.domain.employeeCheckedOutTempList[i].lastCalDate;
+                    }
+                    if (this.domain.employeeCheckedOutTempList[i].calDueDate) {
+                        this.domain.employeeCheckedOutTempList[i].calDueDate = this.domain.employeeCheckedOutTempList[i].calDueDate;
+                    }
+                }
+                if (this.domain.employeeCheckedOutTempList.length == 1) {
+                    this.fetchLabels();
+                } else {
+                    showModal('#employeeCheckedOutModal');
+                    this.printOptionChangedToAll();
+                }
+            });
+        } else {
+            this.domain.employeeCheckedOutTempList = [];
+        }
+    }
+
+    getEmployeeCheckedOutGridConfig(): TipGridConfig<any> {
+        let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.employeeCheckedOutGridContainer);
+        gridConfig.columns = this.outByEmployeeService.getEmployeeCheckedOutColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 300;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+            if (this.printSelection == 'A') {
+                e.component.selectAll();
+            }
+        };
+        return gridConfig;
+    }
+
+    printOptionChangedToAll(): void {
+        this.employeeCheckedOutGrid.getGridInstance().selectAll(); // TODO: use grid helper method instead.
+        
+    }
+
+    fetchLabels(): void {
+        let selectedRows: any = [];
+        if (this.printSelection == "S") {
+            let dataGrid: dxDataGrid = this.employeeCheckedOutGrid.getGridInstance();
+            selectedRows = dataGrid.getSelectedRowsData();
+        } else {
+            selectedRows = this.domain.employeeCheckedOutTempList;
+        }
+        if (this.userData.businessUnitObj.printCsvLblFile == "P") {
+            if (lodash.size(selectedRows) > 0) {
+                let params: DownloadAttachmentHttpParams = {
+                    name: 'gt/downloadTransactionOutPDF',
+                    method: 'POST',
+                    fields: {
+                        "data": JSON.stringify(this.prepParamsForReportCvs(selectedRows))
+                    }
+                };
+                this.tipDownloadFileComponent.downloadFileFromServer(params);
+            }
+        } else if (this.userData.businessUnitObj.printCsvLblFile == "C") {
+            let params: DownloadAttachmentHttpParams = {
+                name: 'gt/downloadTransactionOutCSV',
+                method: 'POST',
+                fields: {  
+                    "data": JSON.stringify(this.prepParamsForReportCvs(selectedRows))
+                }
+            };
+            this.tipDownloadFileComponent.downloadFileFromServer(params).then(success => {
+                if (success) {
+                    // this.$scope.$emit("SET_WARNING_MESS", this.vari[0].CSV_CREATED);
+                    this.domain.dispatchEvent("SET_WARNING_MESS", this.getVariMessage('CSV_CREATED'));
+                    this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        } else {
+            if (lodash.size(selectedRows) > 0) {
+                this.saveLabelData(selectedRows);
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage('NO_CHECKED_OUT_RECORD_SELECTED'), MESSAGE_DIALOG_BOX.OK);
+            }
+        }
+    }
+
+    saveLabelData(selectedRows: any): void {
+        let gtTransactionCSVData: GtTransactionOutCvsDTO = this.prepParamsForReportCvs(selectedRows);
+        let params: SaveLabelDataRequestDTO = {
+            "businessUnit":         this.userData.businessUnit,
+            "gtTransactionCSVData": gtTransactionCSVData
+        };
+
+        this.outByEmployeeService.saveLabelData(params).subscribe(data => {
+            if ( data.message ) {
+                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage('CHECKED_OUT_LABEL_RECORD_SAVED'), MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    prepParamsForReportCvs (rows: any): GtTransactionOutCvsDTO {
+        return {
+            "toolNum": rows[0].toolNum,
+            "labelType": "v7",
+            "cvsList": rows.map( entry => {
+                return {
+                    "toolNum":      entry.toolNum,
+                    "calDueDate":   entry.calDueDate,
+                    "locationCode": entry.locationCode
+                };
+            } )
+        };
+    }
+
+    setEditorConfig(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        editorConfig.bindingOptions = {
+            "disabled": false
+        };
+
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.checkOutCommentsHtmlEditorComponent, editorConfig);
+    }
+
+    setProjectAndContractFromWorkOrder(): void {
+        if (isNullOrEmpty(this.domain.outByEmployeeInfo.workOrder)) {
+            return;
+        }
+
+        let params: WorkOrderRequestDTO = {
+            "workOrder":    this.domain.outByEmployeeInfo.workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.outByEmployeeService.getWorkOrder(params).subscribe(data => {
+            if (data.workOrder) {
+                this.domain.outByEmployeeInfo.project = data.workOrder.project;
+                this.domain.outByEmployeeInfo.contract = data.workOrder.contract;
+            }
+        });
+    }
+}

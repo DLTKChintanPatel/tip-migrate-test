@@ -1,0 +1,18 @@
+<!-- --ignore-html-conversion --> 
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+    <tip-grid #operationCodeListGrid
+        [gridContainer]="operationCodeListGridContainer" 
+        [gridConfig]="operationCodeListGridConfig" 
+        [results]="domain.operationCodeGridData" 
+        [stateGenericName]="operationCodeListGenericName"
+        [gridHelper]="gridHelper"
+        [lang]="vari[0]"
+        >
+    </tip-grid> 
+</div>  
+
+<!-- gridcanedit="vm.operationCodeListGridCanEdit"
+selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.operationCodeListGridContainer]"
+securitygroups= "vm.securityGroups"
+        savestate="vm.saveGridConfigOkClick"
+        deletestate="vm.onGridConfigDeleteClick" -->

@@ -1,0 +1,199 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <button id='itemMasterListButton1' class="btn btn-md- btn-default" [disabled]="domain.accessType != 'E' || !isActive"
+                    (click)="massUpdateButtonClicked()">{{vari[0].MASS_UPDATE}}</button>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <tip-grid #itemMasterGrid
+                    [gridContainer]="gridContainer"
+                    [gridConfig]="gridConfig"
+                    [results]="customStore"
+                    [lang]="vari[0]"
+                    [stateGenericName]="gridGenericName"
+                    [gridHelper]="gridHelper"
+                    [currentGridState]="domain.gridStateInfo"
+                   >
+            </tip-grid>
+        </div>
+    </div>
+    
+</div>
+<!-- Route Number Modal -->
+<div class="modal" #routeNumberModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].ENTER_ROUTE_NUMBER}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3">
+                        <label class="pull-right">{{ vari[0].ROUTING_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6 ">
+                        <input id='itemMasterList1' type="text" class="form-control" [(ngModel)]="routeNumber" name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:0')">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='itemMasterListButton2' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
+                        (click)="routeNumberClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mass Update Modal -->
+<div class="modal" #massUpdateModal style="z-index: 1050;" tabindex="-1" role="dialog" data-backdrop="static"
+     aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].ITEM_MASTER_MASS_UPDATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3">
+                        <label class="pull-right">{{ vari[0].PART_FAMILY }}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6 has-feedback">
+                        <input id='itemMasterList2' type="text" class="form-control" [(ngModel)]="partFamily"
+                               [disabled]="clearPartFamily == 'T'" capitalize="true" name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:1')">
+                        <span [hidden]="clearPartFamily == 'T' || userData.consolidatedSecurityGroup.itarAllowFindPartForm != 'T' "
+                              (click)="openPartFamilyFind()"
+                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                              class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-3 col-md-8 col-sm-offset-2 col-sm-8">
+                        <label>
+                            <input id='itemMasterList3' type="checkbox" [(ngModel)]="clearPartFamily" (ngModelChange)="partFamily = ''"
+                                   tipTrueFalseValue trueValue="T" falseValue="F"
+                                   (focus)="helpModalListener(vari[0].CLEAR_EXISTING_PART_FAMILY, 'Clear_Existing', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:2')">
+                            {{vari[0].CLEAR_EXISTING_PART_FAMILY}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3">
+                        <label class="pull-right">{{vari[0].ROUTE_CODE}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-4 has-feedback">
+                        <input id='itemMasterList4' type="text" class="form-control" [(ngModel)]="routeCode"
+                               [disabled]="clearRouteCode == 'T'" capitalize="true" name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:3')">
+                        <span [hidden]="clearRouteCode == 'T'" (click)="openRouteFindForm()"
+                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                              class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-3 col-md-8 col-sm-offset-2 col-sm-8">
+                        <label>
+                            <input id='itemMasterList5' type="checkbox" [(ngModel)]="clearRouteCode" (ngModelChange)="routeCode = ''"
+                                   tipTrueFalseValue trueValue="T" falseValue="F"
+                                   (focus)="helpModalListener(vari[0].CLEAR_EXISTING_ROUTE_CODE, 'Clear_Existing', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:4')">
+                            {{vari[0].CLEAR_EXISTING_ROUTE_CODE}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3">
+                        <label class="pull-right">{{vari[0].PART_GROUP}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-4 has-feedback">
+                        <input id='itemMasterList6' type="text" class="form-control" [(ngModel)]="partGroup"
+                               [disabled]="clearPartGroup == 'T'" capitalize="true" name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:5')">
+                        <span [hidden]="clearPartGroup == 'T'" (click)="openPartGroupForm()"
+                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                              class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-3 col-md-8 col-sm-offset-2 col-sm-8">
+                        <label>
+                            <input id='itemMasterList7' type="checkbox" [(ngModel)]="clearPartGroup" (ngModelChange)="partGroup = ''"
+                                   tipTrueFalseValue trueValue="T" falseValue="F"
+                                   (focus)="helpModalListener(vari[0].CLEAR_EXISTING_PART_GROUP, 'Clear_Existing', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:6')">
+                            {{vari[0].CLEAR_EXISTING_PART_GROUP}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3">
+                        <label class="pull-right">{{vari[0].COUNTRY_CODE}}</label>
+                    </div>
+                    <div class="col-md-4 col-sm-4 has-feedback">
+                        <input id='itemMasterList8' type="text" class="form-control" [(ngModel)]="countryCode" maxlength="3"
+                               [disabled]="clearCountryCode == 'T'" capitalize="true" name="none" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:7')">
+                        <span [hidden]="clearCountryCode == 'T'" (click)="openCountryCodeFind()"
+                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                              class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-3 col-md-8 col-sm-offset-2 col-sm-8">
+                        <label>
+                            <input id='itemMasterList9' type="checkbox" [(ngModel)]="clearCountryCode" (ngModelChange)="countryCode = ''"
+                                   tipTrueFalseValue trueValue="T" falseValue="F"
+                                   (focus)="helpModalListener(vari[0].CLEAR_EXISTING_COUNTRY_CODE, 'Clear_Existing', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:8')">
+                            {{vari[0].CLEAR_EXISTING_COUNTRY_CODE}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3">
+                        <label class="pull-right">{{vari[0].COTS_ITEM}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-2">
+                        <select id='itemMasterListDropdown1' class="form-control" [(ngModel)]="cotsItem"
+                                (focus)="helpModalListener(vari[0].COTS_ITEM, 'COTS_Item', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:9')">
+                            <option *ngFor="let select of cotsItemArray" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='itemMasterListButton3' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
+                </button>
+                <button id='itemMasterListButton4' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"
+                        (click)="massUpdateClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pivot Grid Modal -->
+<tip-pivot-grid
+        [pivotGridContainer]="pivotContainer"
+        [stateGenericName]="pivotGenericName"
+        [pivotGridConfig]="pivotGridConfig"
+        [results]="pivotDataSource"
+        [pivotGridHelper]="pivotGridHelper"
+        [lang]="vari[0]"
+></tip-pivot-grid>
+
+<tip-country-code-find-form [lang]="vari[0]" *ngIf="countryCodeFindForm.componentLoaded"
+                            (onOkClicked)="countryCodeFindFormGridClickOK($event)"></tip-country-code-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded"
+                           (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded"
+                          (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+<tip-part-family-find-form [lang]="vari[0]" *ngIf="partFamilyFindForm.componentLoaded"
+                           (onOkClicked)="partFamilyFindFormGridClickOK($event)"></tip-part-family-find-form>
+<tip-part-group-find-form [lang]="vari[0]" *ngIf="partGroupFindForm.componentLoaded"
+                          (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>

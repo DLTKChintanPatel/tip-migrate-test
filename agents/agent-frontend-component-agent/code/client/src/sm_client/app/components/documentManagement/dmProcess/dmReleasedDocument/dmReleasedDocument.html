@@ -1,0 +1,72 @@
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk">
+    <div class="row">
+        <div class="{{chartWidth}}">
+            <div class="white-bk">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <div class="col-md-12 col-sm-12">
+                                <div class="row" id="radioset">
+                                    <div class="col-md-6 col-sm-6">
+                                        <input type="radio" id="showTreeView" name="switchView" [(ngModel)]="showChartView" (focus)="helpModalListener(vari[0].SHOW_NODE_VIEW, 'Show_Node_View')"
+                                            (ngModelChange)="viewChanged()" value="true" checked>
+                                        <label for="showTreeView">{{vari[0].SHOW_TREE_VIEW}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView"
+                                            value="false" (ngModelChange)="viewChanged()" [disabled]="!releasedRow.dmsn" (focus)="helpModalListener(vari[0].SHOW_TREE_VIEW, 'Show_Tree_View')">
+                                        <label for="showNodeView">{{vari[0].SHOW_NODE_VIEW}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="col-md-4 pull-right" style="font-size:18px; margin-right: 20%" *ngIf="showChartView != 'true'"><b> {{vari[0].REVISION}}  : &nbsp; {{parentDmDocRevList[currentNodeViewRecIndex]}} </b></div>
+                    </div>
+                </div>
+                <hr />
+                <div id="showChart" [hidden]="showChartView == 'false'">
+                    <tip-tree-list
+                        [treeListConfig]="treeListOptions"
+                        [treeListContainer]="treeViewListGridContainer"
+                        [results]="dmTreeGridList"
+                        [templates]="[{
+                            templateName: 'downloadCellTemplate',
+                            template: downloadCellTemplate
+                        }]">
+                    </tip-tree-list>
+                </div>
+                <div id="showNode" [hidden]="showChartView == 'true'">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pull-right">
+                                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pull-left">
+                                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top: 30px;">
+                        <div class="row text-center" >
+                            <label>{{nodeViewPage}}</label>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <tip-node-view></tip-node-view>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #downloadCellTemplate let-options="options">
+    <i class="glyphicon glyphicon-download-alt show-pointer"></i>
+</ng-template>
+
+<tip-download-file [vari]="vari"></tip-download-file>

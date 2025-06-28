@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader" optimistic-lock="version" table="STG_WORK_ORDER_ROUTE_HEADER">
+        <comment></comment>
+        <id name="workOrderRouteHeaderId" type="long">
+            <column name="WORK_ORDER_ROUTE_HEADER_ID" precision="10" scale="0" not-null="true"/>
+            <generator class="native">
+                <param name="sequence">STG_WO_ROUTE_HEADER_SEQ</param>
+            </generator>
+        </id>
+        <property name="workOrder" type="string">
+            <column name="WORK_ORDER" length="50" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
+        </property>
+        <property name="transType" type="string">
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
+        </property>
+        <property name="mrpRouteRev" type="string">
+            <column name="MRP_ROUTE_REV" length="20"/>
+        </property>
+
+        <property name="errorCode" type="java.lang.Integer">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsgClob" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+        
+        <property name="hostLastImportDate" type="timestamp">
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" />
+        </property>
+        <property name="hostLastModifiedDate" type="timestamp">
+            <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
+        </property>
+        <property name="hostMrpType" type="string">
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
+        </property>
+        <property name="hostOrganization" type="string">
+            <column name="HOST_ORGANIZATION" length="10"/>
+        </property>
+        
+        <property name="templateRouteCodeUsed" type="string">
+            <column name="TEMPLATE_ROUTE_CODE_USED" length="50"/>
+        </property>
+        <property name="templateRouteRevUsed" type="java.lang.Long">
+            <column name="TEMPLATE_ROUTE_REV_USED" precision="10" scale="0"/>
+        </property>
+        <property name="templateRouteNumberUsed" type="java.lang.Long">
+            <column name="TEMPLATE_ROUTE_NUMBER_USED" precision="10" scale="0" not-null="true" default="1"/>
+        </property>
+        <property name="workOrderStatus" type="string">
+            <column name="WORK_ORDER_STATUS" length="3" not-null="true" default="'REL'"/>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_WORK_ORDER_ROUTE_HEADER_PK" ON "STG_WORK_ORDER_ROUTE_HEADER" ("WORK_ORDER_ROUTE_HEADER_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_WORK_ORDER_ROUTE_HEADER001" ON "STG_WORK_ORDER_ROUTE_HEADER" ("BUSINESS_UNIT", "TRANS_TYPE", "R_STATUS", "HOST_ORGANIZATION", "WORK_ORDER")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE  INDEX "STG_WORK_ORDER_ROUTE_HEADER002" ON "STG_WORK_ORDER_ROUTE_HEADER" ("WORK_ORDER", "BUSINESS_UNIT", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+
+
+
+
+    <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_WO_ROUTE_HEADER_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "STG_WO_ROUTE_HEADER_SEQ_TR" 
+      BEFORE INSERT ON STG_WORK_ORDER_ROUTE_HEADER
+      FOR EACH ROW 
+       WHEN ((NEW.WORK_ORDER_ROUTE_HEADER_ID IS NULL) OR (NEW.WORK_ORDER_ROUTE_HEADER_ID &lt; 1)) BEGIN
+       :NEW.WORK_ORDER_ROUTE_HEADER_ID := STG_WO_ROUTE_HEADER_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

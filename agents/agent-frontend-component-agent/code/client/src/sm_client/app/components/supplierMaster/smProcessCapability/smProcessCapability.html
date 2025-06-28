@@ -1,0 +1,98 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 150px">
+    <div id="SMListParentId" class="white-bk">
+        <div class="row">
+            <div class="col-sm-7" style="margin-bottom:5px;">
+                <button id='smProcessCapabilityButton1' class="btn btn-default" [disabled]="isSmProcessViewOnly" (click)="openProcessCodeSelectGrid()">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+                <button id='smProcessCapabilityButton2' class="btn btn-default" [disabled]="isSmProcessViewOnly || domain.dataEdited" (click)="clickDeleteModal()">
+                    <span class="glyphicon glyphicon-minus"></span>
+                </button>
+            </div>
+        </div>
+        <tip-grid #smProcessCapabilityGrid
+            [gridContainer]="smProcessCapabilityGridContainer"
+            [gridConfig]="smProcessCapabilityGridConfig"
+            [stateGenericName]="smProcessCapabilityGenericName"
+            [gridHelper]="smProcessCapabilityGridHelper"
+            [results]="smProcessCapabilityGridData"
+            [lang]="vari[0]">
+        </tip-grid>
+        <div>
+            <div class="row">
+                <div class="col-sm-12">
+                    {{vari[0].COMMENTS}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <dx-html-editor id='smProcessCapabilityHTMLEditor1' #commentsEditor
+                        [(value)]="commentsText" 
+                        [readOnly]="isSmProcessViewOnly">
+                    </dx-html-editor>
+                    <tip-attachment-bar #commentAttachment
+                        [vari]="vari"
+                        [(settings)]="commentAttachSettings"
+                        (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
+                    </tip-attachment-bar>               
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 
+
+<!-- Insert single process code -->
+<div class="modal" id="InsertProcessCode" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label attr.title="{{vari[0].PROCESS_CODE}}" class="wrap-lablel" style="width:25px">{{vari[0].PROCESS_CODE}}</label>
+                    </div>
+                    <div class="col-sm-8">
+                        <input id='smProcessCapability1' type="text" [(ngModel)]="newProcessCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', 'af590f81161edbc39bc07848a7dbee93a53384a5c473dc75cd6bdcd345b9769d:0')" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='smProcessCapabilityButton3' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='smProcessCapabilityButton4' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="insertSingleProcessCode()">{{vari[0].INSERT}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Process code select model -->
+<div class="modal" id="ProcessCodesSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].SELECT_PROCESS_CODES}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tip-grid #processCodesSelectGrid
+                                    [gridContainer]="processCodesSelectGridContainer"
+                                    [gridConfig]="processCodesSelectGridConfig"
+                                    [stateGenericName]="processCodesSelectGenericName"
+                                    [gridHelper]="processCodesSelectGridHelper"
+                                    [results]="processCodesSelectGridData"
+                                    [lang]="vari[0]">
+                                </tip-grid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='smProcessCapabilityButton5' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='smProcessCapabilityButton6' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="insertProcessCodes()">{{vari[0].INSERT}}</button>
+            </div>
+        </div>
+    </div>
+</div>

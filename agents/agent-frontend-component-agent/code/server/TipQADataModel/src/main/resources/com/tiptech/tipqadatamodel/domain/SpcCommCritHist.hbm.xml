@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SpcCommCritHist" optimistic-lock="version" table="SPC_COMM_CRIT_HIST">
+    <comment>Statistical Process Control Common Criteria History.</comment>
+    <id name="spcCommCritHistPk" type="long">
+      <column name="SPC_COMM_CRIT_HIST_PK" precision="10" scale="0"/>
+        <generator class="native">
+            <param name="sequence">SPC_COMM_CRIT_HIST_SEQ</param>
+        </generator>
+    </id>
+    <property name="critSn" type="long">
+      <column name="CRIT_SN" not-null="true" precision="10" scale="0">
+        <comment>Internal id for criteria</comment>
+      </column>
+    </property>
+    <property name="critCode" type="string">
+      <column length="20" name="CRIT_CODE" not-null="true"/>
+    </property>
+    <property name="critRev" type="long">
+      <column name="CRIT_REV" not-null="true" precision="10" scale="0">
+        <comment>Revision: An alpha character denoting the number of times the Criteria Code has been revised from one or more statuses and reprocessed in the
+                system.</comment>
+      </column>
+    </property>
+    <property name="critDesc" type="string">
+      <column length="30" name="CRIT_DESC">
+        <comment>Criteria Description: an explanation of the Criteria Code.</comment>
+      </column>
+    </property>
+    <property name="aql" type="big_decimal">
+      <column name="AQL" precision="8" scale="4">
+        <comment>AQL (Acceptable Quality Level): This parameter establishes a default AQL that will fill in automatically when generating a new Common or Specific
+                criteria. If desired, the user can change this default sample setup on the criteria maintenance screen. This functionality is simply a time saving
+                technique</comment>
+      </column>
+    </property>
+    <property name="measurementReq" type="string">
+      <column length="1" name="MEASUREMENT_REQ" not-null="true">
+        <comment>Measurement Required: The Units of Measure field defines the default unit of measure that will appear when creating criteria that have the measurements
+                required box checked (true). The user can change the value when creating the criteria. This parameter establishes a default unit of measurement that will be filled
+                in automatically when measurements are recorded as part of the planning criteria unless overridden at the criteria level.</comment>
+      </column>
+    </property>
+    <property name="critDate" type="timestamp">
+      <column length="7" name="CRIT_DATE">
+        <comment>Date Revised: The date the criteria revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="15" name="WHO_MODIFIED">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="sampleSize" type="java.lang.Long">
+      <column name="SAMPLE_SIZE" precision="10" scale="0">
+        <comment>Sample Size: Size of sample to be inspected.</comment>
+      </column>
+    </property>
+    <property name="specMin" type="big_decimal">
+      <column name="SPEC_MIN" precision="13" scale="6">
+        <comment>Minimum Measurement: Minimum acceptable measurement.</comment>
+      </column>
+    </property>
+    <property name="target" type="big_decimal">
+      <column name="TARGET" precision="13" scale="6">
+        <comment>Target: Desired measurement.</comment>
+      </column>
+    </property>
+    <property name="specMax" type="big_decimal">
+      <column name="SPEC_MAX" precision="13" scale="6">
+        <comment>Maximum Measurement: Maximum acceptable measurement.</comment>
+      </column>
+    </property>
+    <property name="units2" type="string">
+      <column length="4" name="UNITS2">
+        <comment>Unit of Measure: Establishes a default unit of measurement that will be filled in automatically when measurements are recorded as part of the planning
+                criteria unless overridden at the criteria level.</comment>
+      </column>
+    </property>
+    <property name="displayOrder" type="java.lang.Long">
+      <column name="DISPLAY_ORDER" precision="10" scale="0">
+        <comment>Display Order: Display order preference for items.For example: criteria when presented under the Inspection Screen Inspection Criteria Tab. A display
+                order of 1,2,3 for three criteria will lead their listing with criteria 1 first, criteria 2 second, etc.</comment>
+      </column>
+    </property>
+    <property name="instMtsn" type="java.lang.Long">
+      <column name="INST_MTSN" precision="10" scale="0">
+        <comment>A numerical value used to reference the criteria instructions memo field</comment>
+      </column>
+    </property>
+    <property name="xlcl" type="big_decimal">
+      <column name="XLCL" precision="13" scale="6">
+        <comment>P-Chart: LCL.</comment>
+      </column>
+    </property>
+    <property name="xucl" type="big_decimal">
+      <column name="XUCL" precision="13" scale="6">
+        <comment>P-Chart: UCL.</comment>
+      </column>
+    </property>
+    <property name="rlcl" type="big_decimal">
+      <column name="RLCL" precision="13" scale="6">
+        <comment>Range Chart Control LL: The Lower Control Limit on the Range chart as calculated/plotted based on the established criteria setup.</comment>
+      </column>
+    </property>
+    <property name="rucl" type="big_decimal">
+      <column name="RUCL" precision="13" scale="6">
+        <comment>Range Chart Control UL: The Upper Control Limit on the Range chart as calculated/plotted based on the established criteria setup.</comment>
+      </column>
+    </property>
+    <property name="numSubgroups" type="java.lang.Long">
+      <column name="NUM_SUBGROUPS" precision="10" scale="0">
+        <comment>Number of subgroups to Chart on XBar/Range.</comment>
+      </column>
+    </property>
+    <property name="chartLimitStyle" type="string">
+      <column length="1" name="CHART_LIMIT_STYLE">
+        <comment>Chart UCL / LCL Style Buttons.</comment>
+      </column>
+    </property>
+    <property name="chartType" type="string">
+      <column length="1" name="CHART_TYPE" not-null="true">
+        <comment>Chart Type Buttons.</comment>
+      </column>
+    </property>
+    <property name="pchartFracDef" type="big_decimal">
+      <column name="PCHART_FRAC_DEF" precision="13" scale="6">
+        <comment>P-Chart: Average Fraction Defective.</comment>
+      </column>
+    </property>
+    <property name="pchartPlotLcl" type="string">
+      <column length="1" name="PCHART_PLOT_LCL" not-null="true">
+        <comment>P-Chart: Plot LCL &gt; 0 as '0'.</comment>
+      </column>
+    </property>
+    <property name="chartSubtype" type="string">
+      <column length="1" name="CHART_SUBTYPE" not-null="true">
+        <comment>Flag used to specify if the criteria is a variable or attribute criteria.A - AttributeV - Variable</comment>
+      </column>
+    </property>
+    <property name="modLinkFrom" type="string">
+      <column length="3" name="MOD_LINK_FROM">
+        <comment>Generated From Module Code: Denotes the module from which the CA or NC was generated.</comment>
+      </column>
+    </property>
+    <property name="attachmentGrp" type="long">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+        <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="spcCommCritPk" type="java.lang.Long">
+      <column name="SPC_COMM_CRIT_PK" precision="10" scale="0"/>
+    </property>
+    <property name="minimumDecimalPrecision" type="java.lang.Long">
+      <column name="MIN_DECIMAL_PRECISION" precision="1" scale="0">
+        <comment>Minimum Decimal Precision to Follow</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_COMM_CRIT_HIST_PK" ON "SPC_COMM_CRIT_HIST" ("SPC_COMM_CRIT_HIST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SPC_COMM_CRITHIST1" ON "SPC_COMM_CRIT_HIST" ("CRIT_SN", "CRIT_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SPC_COMM_CRIT_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "SPC_COMM_CRIT_HIST_TRG" 
+      BEFORE INSERT ON SPC_COMM_CRIT_HIST
+      FOR EACH ROW 
+       WHEN ((NEW.SPC_COMM_CRIT_HIST_PK IS NULL) OR (NEW.SPC_COMM_CRIT_HIST_PK &lt; 1)) BEGIN
+        :NEW.SPC_COMM_CRIT_HIST_PK := SPC_COMM_CRIT_HIST_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

@@ -1,0 +1,258 @@
+'use strict';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import $log from 'hlog';
+import lodash from 'lodash';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
+import { MdManufacturingPlanRoutingRouteService } from './mdManufacturingPlanRoutingRoute.service';
+import { GRouteCode } from '../../../../../common/dataservice/domain/gRouteCode.model';
+import {  MdManufacturingPlanRoutingComponent } from '../mdManufacturingPlanRouting.component';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MdManufacturingPlanRoutingDomain } from '../mdManufacturingPlanRouting.domain';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
+@Component({
+	selector: 'md-manufacturing-plan-routing-route',
+    templateUrl: './mdManufacturingPlanRoutingRoute.html'
+  })
+export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
+    mdManufacturingPlanRoutingRouteService: MdManufacturingPlanRoutingRouteService;
+    domain: MdManufacturingPlanDomain;
+    gRouteCode: GRouteCode;
+    historyRecord: GRouteCode;
+    mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent;
+    messageDialogBoxService: MessageDialogBoxService;
+    focusId: string;
+    mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
+    planAccessType: string;
+
+    constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
+        super("MdManufacturingPlanRoutingRoute", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
+   
+        this.mdManufacturingPlanRoutingRouteService = mdManufacturingPlanRoutingRouteService;
+        this.mdManufacturingPlanRoutingComponent = mdManufacturingPlanRoutingComponent;
+        this.domain = mdManufacturingPlanDomain;
+        this.mfgRoutingDomain = mfgRoutingDomain;
+        this.setGRouteCode();
+
+        this.historyRecord = {};
+        this.domain.routingList = [];
+        if (this.domain.newRouteRecord) {
+            this.domain.routeRecordEdited = true;
+        }
+        this.domain.routeScreenReadOnly = false;
+        this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
+                
+        if ( this.userData.menuAccessMap.MDfrmRouting953?.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ||
+                !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
+            this.domain.routeScreenReadOnly = true;
+        }
+        if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
+            || this.domain.currentSelectedRecord.rStatus == 'I';
+        } else {
+            this.domain.routeScreenReadOnly = true;
+        }
+
+        if (this.domain.displayDetail == null) {
+            this.domain.displayDetail = false;
+        }
+
+        this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
+            this.setGRouteCode();
+            this.domain.routeRecordEdited = true;
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'ROUTING_CHANGED', () => {
+            this.setGRouteCode();
+            this.domain.routeCodeDataLoaded = true;
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'ROUTING_SAVE', () => {
+            this.validateRecord();
+        });
+
+        this.subscribeToEventQueueService(this.mfgRoutingDomain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.domain.routeScreenReadOnly = true;
+        });
+
+        this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+    }
+
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    startedEditing () {
+        this.domain.routeRecordEdited = true;
+        this.domain.isNew = false;
+
+        if (this.domain?.routingData?.gRouteCode?.grouteCodePk > 0) {
+            this.lockRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.mfgRoutingDomain);
+        }
+    }
+
+    validateRecord () {
+        if ( this.gRouteCode.routeCode ) {
+            if ( this.gRouteCode.routeNumber ) {
+                this.saveRecord();
+            } else {
+                this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
+                this.focusId = "routeNumber";
+                showModal("#generalRoutingRouteWarningModal");
+            }
+        } else {
+            this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
+            this.focusId = "routeCode";
+            showModal("#generalRoutingRouteWarningModal");
+        }
+    }
+
+    doFocus () {
+        if ( this.focusId ) {
+            $( '#' + this.focusId ).focus();
+            this.focusId = "";
+        }
+    }
+
+    genRouteWarnOK() {
+        hideModal("#generalRoutingRouteWarningModal");
+        this.doFocus();
+    }
+
+    routeWarnNo() {
+        hideModal("#duplicateRoutingRouteWarningModal");
+        this.doFocus();
+    }
+
+    saveRecord () {
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "isNew":          this.domain.newRouteRecord,
+            "routeCode":      this.gRouteCode,
+            "operationSteps": this.domain.routingData.operationSteps,
+        };
+        this.domain.oldRouteCode = lodash.cloneDeep(this.domain.routingData.gRouteCode);
+        this.mdManufacturingPlanRoutingRouteService.saveUpdateRouting( params )
+            .subscribe( data => {
+                $log.info( 'routingList: ', data );
+                if ( data.message ) {
+                    if ( data.message == "DUPLICATE_ROUTING" ) {
+                        this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
+                        this.focusId = "routeCode";
+                        showModal("#generalRoutingRouteWarningModal");
+                    } else if ( data.message == "ROUTING_HISTORY_EXISTS" ) {
+                        this.warningMessage = this.vari[0].ROUTING_HISTORY_EXISTS;
+                        this.historyRecord = data.routeCode;
+                        this.focusId = "routeCode";
+                        showModal("#duplicateRoutingRouteWarningModal");
+                    } else {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        showModal("#generalRoutingRouteWarningModal");
+                    }
+                } else {
+                    if (data.routeCode) {
+                        this.mdManufacturingPlanRoutingComponent.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode, data.updatedPlan);
+                        this.resetRecordSubscription(this.domain.oldRouteCode.grouteCodePk, data.routeCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
+                    }
+                    this.domain.routingData.gRouteCode = data.routeCode;
+                    this.domain.routingData.operationSteps = data.operationSteps;
+                    this.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
+                    this.setGRouteCode();
+                    if (!this.domain.newRouteRecord) {
+                        this.domain.currentScreenName = this.name;
+                        this.domain.dispatchEvent("MASS_UPDATE_WORK_ORDER");
+                    }
+                    this.domain.newRouteRecord = false;
+                    this.domain.routeRecordEdited = false;
+                    this.mdManufacturingPlanRoutingComponent.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
+                }
+            } );
+    }
+
+    usehistory () {
+        let params = {
+            "planNumber":             this.domain.currentSelectedRecord.planNumber,
+            "planRevision":           this.domain.currentSelectedRecord.planRevision,
+            "mrpRouteRev":            this.domain.currentSelectedRecord.mrpRouteRev,
+            "routeCode":              this.historyRecord,
+            "businessUnit":           this.userData.businessUnit,
+            "overwritePlanAlternate": false,
+            "useHistory":             true
+        };
+        this.mdManufacturingPlanRoutingRouteService.addRouteToPlanForMfg( params )
+            .subscribe( data => {
+                $log.info( 'routingList: ', data );
+                if ( data.message ) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    showModal("#generalRoutingRouteWarningModal");
+                } else {
+                    this.domain.routingList.push( data.routeCode );
+                    this.domain.selectedRouting = data.routeCode;
+                    this.domain.selectedRoutingIndex = ( this.domain.routingList.length - 1 );
+
+                    this.domain.routingData = data;
+                    //There are few cases where the application wants to access gRouteCode property from
+                    // routinData object but in case of reactivation, routingData object does not have gRouteCode object as property
+                    this.domain.routingData.gRouteCode = data.routeCode;
+                    this.setGRouteCode();
+                    if (data.routeCode) {
+                        this.mdManufacturingPlanRoutingComponent.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode, data.updatedPlan);
+                        this.lockStatusCheck(data.routeCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
+                    }
+                    this.domain.newRouteRecord = false;
+                    this.domain.routeRecordEdited = false;
+                }
+            } );
+    }
+
+    toggleHeader() {
+        this.domain.displayDetail = !this.domain.displayDetail;
+    }
+
+    allowUpdatingRoute() {
+        return !this.domain.findRoutingStart && !this.domain.routeScreenReadOnly && !objectIsEmpty(this.domain.routingData.gRouteCode)
+        && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW';
+    }
+
+    setGRouteCode(): void {
+        if (this.domain.routingData?.gRouteCode) {
+            this.gRouteCode = this.domain.routingData.gRouteCode;
+            if (this.domain.routingData.gRouteCode.grouteCodePk > 0) {
+                this.lockStatusCheck(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
+            }
+        } else {
+            this.gRouteCode = {};
+        }
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
+        $log.info("cleanup eventType =" + eventType);
+        super.cleanup(eventType);
+        if (eventType != "stateChange") {
+            return true;
+        } else if (this.domain.routeRecordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            return false;
+        } else if (!transitionInfo.goingToState.includes("routing") && this.mdManufacturingPlanRoutingComponent.canAddToPlan()) {
+            return this.showMessageBox('WARN_ON_NO_ADD_TO_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+            });
+        }
+        return true;
+    }
+}
+

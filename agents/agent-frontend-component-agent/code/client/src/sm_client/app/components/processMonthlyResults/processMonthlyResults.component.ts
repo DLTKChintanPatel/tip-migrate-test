@@ -1,0 +1,92 @@
+'use strict';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {ProcessMonthlyResultsDomain} from './processMonthlyResults.domain';
+import {ProcessMonthlyResultsCommonController} from "./processMonthlyResultsCommon.controller";
+import { ProcessMonthlyResultsService } from './processMonthlyResults.service';
+import {PartNumberFindFormComponent} from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {SupplierFindFormComponent} from "../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import {CommodityFindFormComponent} from "../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+import {LazyLoadedChildHelper} from "../../sharedTools/LazyLoadedChildHelper";
+
+@Component({
+    selector: 'process-monthly-results',
+    templateUrl: './processMonthlyResults.html'
+})
+export class ProcessMonthlyResults extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy{
+    processMonthlyResultsService: ProcessMonthlyResultsService;
+    domain: ProcessMonthlyResultsDomain;
+
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
+
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(e);
+    }
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(e: SupplierFindFormComponent) {
+        this.supplierFindForm.componentSetter(e);
+    }
+    @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(e: CommodityFindFormComponent) {
+        this.commodityFindForm.componentSetter(e);
+    }
+    constructor(processMonthlyResultsService: ProcessMonthlyResultsService, processMonthlyResultsDomain: ProcessMonthlyResultsDomain,
+                tipSharedService: TipSharedService) {
+        super("processmonthlyresults", processMonthlyResultsDomain, tipSharedService);
+
+        this.domain = processMonthlyResultsDomain;
+        this.processMonthlyResultsService = processMonthlyResultsService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+        let currDate = new Date();
+        this.domain.ratingMonth = (currDate.getMonth() == 0) ? 12 : currDate.getMonth();
+        this.domain.ratingYear = (currDate.getMonth() == 0) ? currDate.getFullYear() - 1 : currDate.getFullYear();
+        if (!this.domain.resultType) {
+            this.domain.resultType = 'bySupplier';
+            this.domain.currentResultType = 'bySupplier';
+        }
+        this.setToFromDates();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    openAmSupplierFindForm() : void {
+        this.supplierFindForm.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+
+    supplierFindFormGridClickOK(supplierRowData) : void {
+        this.domain.supplier = supplierRowData[0].supplierNumber;
+        this.findSupplier(this.domain.supplier);
+    }
+
+    openPartNumberFindForm() : void {
+        this.partNumberFindForm.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+
+    partNumberFindFormGridClickOK ( rowData ) : void {
+        if (rowData && rowData[0] && rowData[0].partNumber) {
+            this.domain.partNumber = rowData[0].partNumber;
+        }
+    }
+
+    openCommodityCodeFindForm() : void {
+        this.commodityFindForm.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+
+    commodityFindFormGridClickOK(selectedRow) :void {
+        if (selectedRow && selectedRow[0].commRefNum) {
+            this.domain.commodityCode = selectedRow[0].commRefNum;
+        }
+    }
+}

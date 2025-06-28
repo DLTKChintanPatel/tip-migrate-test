@@ -1,0 +1,50 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="saveRecord()">
+
+    <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
+        <div class="tipitem margin-betn-divs">
+            <label class="section-font-size-header">{{ vari[0].COMPLETION }}</label>
+            <div class="row margin-btn-rows">   
+                <div class="col-sm-3">
+                    <button id='specificCriteriaReviewButton1' class="btn btn-md btn-primary" (click)="readyForApproval()" [disabled]="domain.isViewOnly() || !critRecord || critRecord.critStatus =='W' || critRecord.critStatus =='A'">{{vari[0].READY_FOR_APPROVAL}}</button>
+                </div>
+                <div class="col-sm-3">
+                    <label>{{ vari[0].DATE_COMPLETED }}</label>
+                    <input id='specificCriteriaReview1' type="text" class="form-control" [ngModel]="critRecord.dateCompleted" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', '84a85bd33779b7895d134d4f6b772fda401f2fe00a1b84ae04e8178a7d13744f:0')" >
+                </div>
+                <div class="col-sm-3">
+                    <label>{{ vari[0].COMPLETED_BY }}</label>
+                    <input id='specificCriteriaReview2' type="text" class="form-control" [ngModel]="critRecord.completedBy" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].COMPLETED_BY, 'Completed_By', '84a85bd33779b7895d134d4f6b772fda401f2fe00a1b84ae04e8178a7d13744f:1')" >
+                </div>
+            </div>
+        </div>
+        <div class="tipitem margin-betn-divs">
+            <label class="section-font-size-header">{{ vari[0].APPROVAL }} </label>
+            <div class="row margin-btn-rows">   
+                <div class="col-sm-3">
+                    <button id='specificCriteriaReviewButton2' class="btn btn-md btn-primary" (click)="markAsApproved()" [disabled]="domain.isViewOnly() || !critRecord || critRecord.critStatus !='W' ">{{vari[0].MARK_AS_APPROVED}}</button>
+                </div>
+                <div class="col-sm-3">
+                    <label>{{ vari[0].DATE_APPROVED }}</label>
+                    <input id='specificCriteriaReview3' type="text" class="form-control" [ngModel]="critRecord.dateApproved" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DATE_APPROVED, 'Date_Approved', '84a85bd33779b7895d134d4f6b772fda401f2fe00a1b84ae04e8178a7d13744f:2')" >
+                </div>
+                <div class="col-sm-3">
+                    <label>{{ vari[0].APPROVED_BY }}</label>
+                    <input id='specificCriteriaReview4' type="text" class="form-control" [ngModel]="critRecord.approvedBy" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].APPROVED_BY, 'Approved_By', '84a85bd33779b7895d134d4f6b772fda401f2fe00a1b84ae04e8178a7d13744f:3')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <label>{{ vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
+                <dx-html-editor id='specificCriteriaReviewHTMLEditor1' #reviewApprovalComments [(value)]="critRecord.reviewText" [readOnly]="domain.isViewOnly() || objectIsNullOrEmpty(domain.getCurrentSelectedRecord()) || critRecord.businessUnit !== userData.businessUnit"
+                    (onFocusIn)="helpModalListener(vari[0].REVIEW_APPROVAL_COMMENTS, 'Comments_Global', '84a85bd33779b7895d134d4f6b772fda401f2fe00a1b84ae04e8178a7d13744f:4')"></dx-html-editor>
+            </div>
+        </div>
+    </div>
+
+</tip-code-maintenance-form-view>

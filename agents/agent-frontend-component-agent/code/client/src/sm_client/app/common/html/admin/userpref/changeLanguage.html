@@ -1,0 +1,34 @@
+<!-- --ignore-html-conversion -->
+<!--Change Language Modal-->
+<div class="modal" id="selectLang" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;width:325px;">
+        <div class="modal-content ">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <h2>
+                                    <div attr.title="{{scope?.vari?.[0]?.CHANGE_LANGUAGE}}" class="fixed-length" style="width:500px; font-size:20px">{{scope?.vari?.[0]?.CHANGE_LANGUAGE}}</div>
+                                </h2>
+                                <div class="changePWDModal" style="height:100px; overflow:hidden">
+                                    <select id='changeLanguageDropdown1' [(ngModel)]="scope.selectedLang" class="form-control" style="width:290px; margin-top:20px;">
+                                        <option *ngFor="let lang of scope.languages" [value]="lang">{{lang}}</option>
+                                    </select>
+                                </div>
+                                <div style="margin-top:10px">
+                                    <button id='changeLanguageButton1' class="btn btn-primary changePWDModal" type="button" (click)="scope.submitLANG()" attr.title="{{scope?.vari?.[0]?.SUBMIT}}">
+                                        <div class="fixed-length" style="width: 60px;">{{scope?.vari?.[0]?.SUBMIT}} </div>
+                                    </button>
+                                    <button id='changeLanguageButton2' class="btn btn-default changePWDModal" type="button" (click)="scope.cancelLANG()" attr.title="{{scope?.vari?.[0]?.CANCEL}}">
+                                        <div class="fixed-length" style="width: 60px;">{{scope?.vari?.[0]?.CANCEL}} </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,95 @@
+<!-- --ignore-html-conversion -->
+
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vari[0].DATA_SEGMENTS}}</h4>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <button id='dataSegmentButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
+                <i class="glyphicon glyphicon-step-backward noMargin"></i>
+            </button>
+            <button id='dataSegmentButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+                <i class="glyphicon glyphicon-backward noMargin"></i>
+            </button>
+            <button id='dataSegmentButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+                <i class="glyphicon glyphicon-forward noMargin"></i>
+            </button>
+            <button id='dataSegmentButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
+                <i class="glyphicon glyphicon-step-forward noMargin"></i>
+            </button>
+            <button id='dataSegmentButton5' class="btn" title="New" [disabled]="domain.createNewDisable || domain.viewOnly || (domain.currentSelectedDataSegment && domain.currentSelectedDataSegment.rstatus == 'I') || !domain.active" (click)="createNewSegment()">
+                <i class="glyphicon glyphicon-plus noMargin"></i>
+            </button>
+            <button id='dataSegmentButton6' class="btn" title="Delete" [disabled]="domain.deleteDisable || domain.viewOnly || (domain.currentSelectedDataSegment && domain.currentSelectedDataSegment.rstatus == 'I')  || !domain.currentSelectedDataSegment || (domain.currentSelectedDataSegment && domain.currentSelectedDataSegment.businessUnit != userData.businessUnit) || !domain.active" (click)="triggerDelete()">
+                <i class="glyphicon glyphicon-minus noMargin"></i>
+            </button>
+            <button id='dataSegmentButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly" (click)="saveData()">
+                <i class="glyphicon glyphicon-ok noMargin"></i>
+            </button>
+            <button id='dataSegmentButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly" (mousedown)="cancelData()">
+                <i class="glyphicon glyphicon-remove noMargin"></i>
+            </button>    
+            <button id='dataSegmentButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.active || !domain.currentSelectedDataSegment?.rstatus || domain.currentSelectedDataSegment?.rstatus != 'I' || (domain.currentSelectedDataSegment && domain.currentSelectedDataSegment.businessUnit != userData.businessUnit) || domain.viewOnly || domain.disableReactivate" [hidden]="domain.active" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }} </button>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-5 col-sm-5">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>{{ vari[0].SEGMENT_TYPE}}</label>
+                </div>    
+                <div class="col-md-5">
+                    <input id='dataSegment1' type="text" [(ngModel)]="domain.elementType" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'SEGMENT_TYPE')" />
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 col-sm-5">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>{{ vari[0].SEGMENT_NAME}}</label>
+                </div>    
+                <div class="col-md-7">
+                    <input id='dataSegment2' type="text" [(ngModel)]="domain.label" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name')" />
+                </div >
+            </div>
+        </div>
+    </div>
+</div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="caList" role="presentation" uiSrefActive="active" style="max-width:7em">
+                <a attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.datasegment.datasegmentquery" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].QUERY}}
+                </a>
+            </li>
+            <li id="caList" role="presentation" uiSrefActive="active" style="max-width:7em">
+                <a attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.datasegment.datasegmentlist" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].LIST}}
+                </a>
+            </li>
+            <li id="caList" role="presentation" uiSrefActive="active" style="max-width:7em">
+                <a attr.title="{{vari[0].SEGMENTS}}" class="inner_tab wrap-lablel" uiSref="app.datasegment.datasegmentdetail" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].SEGMENTS}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>
+
+<!--Custom Element Delete Confirmation -->
+<div class="modal" id="customElementDeleteConfirm" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vari[0].CONFIRM_CUSTOM_ELEMENT_DELETE}}
+            </div>
+            <div class="modal-footer">
+                <button id='dataSegmentButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='dataSegmentButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteCustomElement(true)">{{vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>

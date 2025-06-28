@@ -1,0 +1,41 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row" ng-keyup="$event.keyCode == 13 && queryData()">
+        <div class="col-sm-6">
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <label>{{vari[0].MACHINE}}</label>
+                    <input id='machineCodeQuery1' type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.machine" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].MACHINE, 'Machine_Code', 'ef69b2fa45b15e2e7bc7f23616b887813f16d01c4f10af18465364e927f2c901:0')" />
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input id='machineCodeQuery2' type="text" class="form-control" maxlength="40" [(ngModel)]="domain.queryData.machineDesc" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ef69b2fa45b15e2e7bc7f23616b887813f16d01c4f10af18465364e927f2c901:1')" />
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="pull-right">
+                <!-- <span *ngIf="userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T'">
+                    <dx-check-box id='machineCodeQueryCheckbox1' [value]='true' text="{{vari[0].INCLUDE_CHILD_BU}}"></dx-check-box>    
+                </span> -->
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box id='machineCodeQueryCheckbox2' class="dx-check-box-font-fix"
+                        [value]="false"
+                        text="{{vari[0].INCLUDE_CHILD_BU}}"
+                        [(ngModel)]="domain.queryData.allowQueryLbu"
+                    ></dx-check-box>
+                </span>
+                <label>
+                    <!-- <div dx-check-box='{value: true, text: vari[0].ACTIVE}' [(ngModel)]="domain.queryData.active" class="dx-check-box-font-fix"></div> -->
+                    <dx-check-box id='machineCodeQueryCheckbox3' [(value)]="domain.queryData.active" text={{vari[0].ACTIVE}}></dx-check-box>
+                </label>
+                <button id='machineCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='machineCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

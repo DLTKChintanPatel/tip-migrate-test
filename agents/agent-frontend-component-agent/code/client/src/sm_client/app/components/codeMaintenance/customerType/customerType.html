@@ -1,0 +1,49 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vari[0].CUSTOMER_TYPE}}</h4>
+        </div>
+        <div class="col-md-8 col-sm-8">
+            <div class="pull-right">
+                <button id='customerTypeButton1' class="btn" title="Beginning" [disabled]="disablePrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='customerTypeButton2' class="btn" title="Back" [disabled]="disablePrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='customerTypeButton3' class="btn" title="Forward" [disabled]="disableNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='customerTypeButton4' class="btn" title="End" [disabled]="disableNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+                <button id='customerTypeButton5' class="btn" title="New" [disabled]="disableAdd()" [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (click)="createNewCustomerType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='customerTypeButton6' class="btn" title="Delete" [disabled]="disableDelete()" [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                
+                <button id='customerTypeButton7' class="btn" title="Save" [disabled]="disableSaveOrCancel()" [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='customerTypeButton8' class="btn" title="Cancel" [disabled]="disableSaveOrCancel()" [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                
+                <button id='customerTypeButton9' class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="disableReactivate()" [hidden]="!domain.currentSelectedRecord?.rstatus || domain.currentSelectedRecord?.rstatus != 'I'" (click)="openReactiveConfirmModal()">{{ vari[0].REACTIVATE }}</button>               
+            </div>
+        </div>
+    </div>
+</div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_query" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.customertype.customertypequery" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].QUERY}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_list" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.customertype.customertypelist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].LIST}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_form_view" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.customertype.customertypeformview" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].FORM_VIEW}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

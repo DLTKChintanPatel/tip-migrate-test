@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GCharManagement" optimistic-lock="version" table="G_CHAR_MANAGEMENT">
+    <comment>Charecteristic Management for RI/IP</comment>
+    <id name="gCharManagementPk" type="long">
+      <column name="G_CHAR_MANAGEMENT_PK" precision="10" scale="0"/>
+      <generator class="native">
+<!--      <generator class="native">-->
+          <param name="sequence">G_CHAR_MANAGEMENT_SEQ</param>
+      </generator>
+    </id>
+    <property name="drawingNo" type="string">
+      <column length="30" name="DRAWING_NO" not-null="true">
+          <comment>Drawing: Name of the drawing.</comment>
+      </column>
+    </property>
+    <property name="drawingRev" type="string">
+      <column length="10" name="DRAWING_REV" not-null="true">
+          <comment>Custom Popup Field</comment>
+      </column>
+    </property>
+    <property name="supplier" type="string">
+      <column length="30" name="SUPPLIER">
+        <comment>Supplier: The number denoting the Supplier associated with a material receipt</comment>
+      </column>
+    </property>
+    <property name="siteCode" type="string">
+      <column length="15" name="SITE_CODE"/>
+    </property>
+    <property name="customerNumber" type="string">
+      <column length="30" name="CUSTOMER_NUMBER">
+          <comment>Customer Number: A unique identifier established and maintained for each Customer in the system</comment>
+      </column>
+    </property>
+    <property name="manufacturer" type="string">
+      <column length="25" name="MANUFACTURER">
+        <comment>Manufacturer: The number of the company or person that actually manufactured a purchased part. This can be different than the Supplier Number/Name which
+                supplies the part.</comment>
+      </column>
+    </property>
+    <property name="poNumber" type="string">
+      <column length="20" name="PO_NUMBER">
+        <comment>PO Number: Purchase Order Number (from Host).</comment>
+      </column>
+    </property>
+    <property name="poLine" type="java.lang.Long">
+      <column name="PO_LINE" precision="10" scale="0">
+        <comment>PO Number: Purchase Order Line Number (from Host).</comment>
+      </column>
+    </property>
+    <property name="operationCode" type="string">
+      <column length="15" name="OPERATION_CODE">
+          <comment>Operation Code: The operation code is the user-defined code denoting the operation that will be used to collect data. or for which defects will be
+              recorded.</comment>
+      </column>
+    </property>
+    <property name="stepOrder" type="java.lang.Long">
+      <column name="STEP_ORDER" precision="10" scale="0">
+          <comment>The order of the operations on the routing</comment>
+      </column>
+    </property>
+    <property name="stepOrderSub" type="java.lang.Long">
+      <column name="STEP_ORDER_SUB" precision="10" scale="0"/>
+    </property>
+    <property name="processCode" type="string">
+      <column length="20" name="PROCESS_CODE">
+          <comment>Process Code: A user-defined code that defines some type of Process or Activity to associate with Audits and/or Suppliers for the purpose of reporting and
+              criteria establishment.</comment>
+      </column>
+    </property>
+    <property name="critDesc" type="string">
+      <column length="30" name="CRIT_DESC">
+          <comment>Criteria Description: an explanation of the Criteria Code.</comment>
+      </column>
+    </property>
+    <property name="critStatus" type="string">
+      <column length="1" name="CRIT_STATUS">
+          <comment>Criteria Status: (A)pproved - Criteria has been approved. This version will be used for inspections.(W)aiting Approval - Criteria is not approved. This
+              version will not be used for inspections.</comment>
+      </column>
+    </property>
+    <property name="units2" type="string">
+      <column length="4" name="UNITS2">
+        <comment>Unit of Measure: Establishes a default unit of measurement that will be filled in automatically when measurements are recorded as part of the planning
+                criteria unless overridden at the criteria level.</comment>
+      </column>
+    </property>
+    <property name="firstarticle" type="string">
+      <column length="1" name="FIRSTARTICLE" not-null="true" default="'F'">
+        <comment>First Article: The first time material with a unique part number/supplier combination is received.</comment>
+      </column>
+    </property>
+    <property name="engineering" type="string">
+      <column length="1" name="ENGINEERING" not-null="true" default="'F'">
+        <comment>Engineering: A selection option to denote a type of inspection desired by the user that is different than First Article, Lot by Lot, Periodic or Rework
+                inspections.</comment>
+      </column>
+    </property>
+    <property name="lotByLot" type="string">
+      <column length="1" name="LOT_BY_LOT" not-null="true" default="'F'">
+        <comment>Standard Lot: Standard Lot inspections type.</comment>
+      </column>
+    </property>
+    <property name="periodicInsp" type="string">
+      <column length="1" name="PERIODIC_INSP" not-null="true" default="'F'">
+        <comment>Flag (True/False) to denote where the criteria applies to Periodic Inspections</comment>
+      </column>
+    </property>
+    <property name="appliesToCertify" type="string">
+      <column length="1" name="APPLIES_TO_CERTIFY" not-null="true" default="'F'">
+          <comment>Applies to Certified: When true, this parameter indicates the criteria being developed or maintained applies to certified suppliers as well as any
+              other</comment>
+      </column>
+    </property>
+    <property name="sourceInsp" type="string">
+      <column length="1" name="SOURCE_INSP" not-null="true" default="'F'">
+          <comment>Flag (True/False) to denote where the criteria applies to Source Inspections</comment>
+      </column>
+    </property>
+    <property name="planCode" type="string">
+      <column length="20" name="PLAN_CODE">
+          <comment>Sample Method: A user-defined field that indicates within an inspection criteria the selected sample method. This parameter establishes a default Sample
+              Method that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the criteria screen.
+              This functionality is simply a time saving technique.</comment>
+      </column>
+    </property>
+    <property name="percentQty" type="java.lang.Long">
+      <column name="PERCENT_QTY" precision="10" scale="0" default="100">
+        <comment>Quantity / Percent: Displays fixed or percent quantity for sample method</comment>
+      </column>
+    </property>
+    <property name="aql" type="big_decimal">
+      <column name="AQL" precision="8" scale="4">
+          <comment>AQL (Acceptable Quality Level): This parameter establishes a default AQL that will fill in automatically when generating a new Common or Specific
+              criteria. If desired, the user can change this default sample setup on the criteria maintenance screen. This functionality is simply a time saving
+              technique</comment>
+      </column>
+    </property>
+    <property name="classification" type="string">
+      <column length="8" name="CLASSIFICATION">
+          <comment>Classification Code: User-defined Classification Codes for separating criteria into specific classes to facilitate user ad-hoc reporting.</comment>
+      </column>
+    </property>
+    <property name="inspectionLevel" type="string">
+      <column length="20" name="INSPECTION_LEVEL">
+          <comment>Inspection Level: The level of Inspection associated with Mil Std 105E or ANSI Spec for sampling inspection characteristics. This parameter establishes a
+              default Inspection Level that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the
+              criteria screen. This functionality is simply a time saving technique.</comment>
+      </column>
+    </property>
+    <property name="periodType" type="string">
+      <column length="1" name="PERIOD_TYPE" not-null="true">
+        <comment>Period Type. Period Type describles what kind of Scheduling Type applies. Choices are 'N' for none, 'S' for Time, 'Q' for Pieces/Lots, and 'E' for an
+                expiration date.</comment>
+      </column>
+    </property>
+    <property name="frequencyType" type="string">
+      <column length="1" name="FREQUENCY_TYPE">
+        <comment>Frequency Type: Choices are:D = DaysW = WeeksM = MonthsY = Years</comment>
+      </column>
+    </property>
+    <property name="frequency" type="java.lang.Long">
+      <column name="FREQUENCY" precision="10" scale="0">
+        <comment>Current Frequency: A numeric value used in conjunction with Frequency Types to indicate the calibration cycle for a tool, every 12 months, 6 weeks,
+                etc.</comment>
+      </column>
+    </property>
+    <property name="quantityType" type="string">
+      <column length="1" name="QUANTITY_TYPE">
+        <comment>Quantity Type: Quantity type describles what kind of quantity is being counted. Choices are:P = PiecesL = Lots</comment>
+      </column>
+    </property>
+    <property name="quantity" type="big_decimal">
+      <column name="QUANTITY" precision="14" scale="4">
+        <comment>Quantity: A numeric value to indicate a specific number of items. For example, The quantity of the data code that passed/failed. Or the number of Pieces
+                or Lots.</comment>
+      </column>
+    </property>
+    <property name="dateExpires" type="timestamp">
+      <column length="7" name="DATE_EXPIRES">
+        <comment>Date Expires: This field indicates the date of expiration. When used in conjunction with Specific Criteria, the date indicates the last day the Specific
+                Criteria may be used in an inspection.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+          <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+              system.</comment>
+      </column>
+    </property>
+    <property name="dateModified" type="timestamp">
+      <column length="7" name="DATE_MODIFIED" not-null="true">
+          <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED" not-null="true">
+          <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="rStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+    <property name="revision" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0">
+          <comment>Revision: Numerical revision of the document.</comment>
+      </column>
+    </property>
+      <property name="fileName" type="string">
+          <column length="255" name="FILE_NAME">
+              <comment>File Name: Name of the file of the drawing.</comment>
+          </column>
+      </property>
+      <property name="isComplete" type="string">
+          <column length="1" name="IS_COMPLETE" not-null="true" default="'F'">
+              <comment>Is Complete: A flag that denotes if the record is completed or not.</comment>
+          </column>
+      </property>
+      <property name="decimalTol" type="big_decimal">
+          <column name="DECIMAL_TOL" precision="13" scale="6">
+              <comment>Global Tol: Stores global tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="decimalTolX" type="big_decimal">
+          <column name="DECIMAL_TOL_X" precision="13" scale="6">
+              <comment>Global Tol X: Stores global .X tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="decimalTolXX" type="big_decimal">
+          <column name="DECIMAL_TOL_XX" precision="13" scale="6">
+              <comment>Global Tol XX: Stores global .XX tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="decimalTolXXX" type="big_decimal">
+          <column name="DECIMAL_TOL_XXX" precision="13" scale="6">
+              <comment>Global Tol XXX: Stores global .XXX tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="angleTol" type="big_decimal">
+          <column name="ANGLE_TOL" precision="13" scale="6">
+              <comment>Angle Tol: Stores global Angle tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="angleTolX" type="big_decimal">
+          <column name="ANGLE_TOL_X" precision="13" scale="6">
+              <comment>Angle Tol X: Stores global .X Angle tolerance for the drawing.</comment>
+          </column>
+      </property>
+      <property name="xAxisSegmentStart" type="string">
+          <column length="2" name="X_AXIS_SEGMENT_START">
+              <comment>X Axis Segment Start: Stores starting segment value through x axis.</comment>
+          </column>
+      </property>
+      <property name="xAxisSegmentEnd" type="string">
+          <column length="2" name="X_AXIS_SEGMENT_END">
+              <comment>X Axis Segment End: Stores ending segment value through x axis.</comment>
+          </column>
+      </property>
+      <property name="yAxisSegmentStart" type="string">
+          <column length="2" name="Y_AXIS_SEGMENT_START">
+              <comment>Y Axis Segment Start: Stores starting segment value through y axis.</comment>
+          </column>
+      </property>
+      <property name="yAxisSegmentEnd" type="string">
+          <column length="2" name="Y_AXIS_SEGMENT_END">
+              <comment>Y Axis Segment End: Stores ending segment value through y axis.</comment>
+          </column>
+      </property>
+      <property name="inspectionType" type="string">
+          <column length="2" name="INSPECTION_TYPE">
+              <comment>Inspection Type: which type of inspection criteria are created from the bubbles.</comment>
+          </column>
+      </property>
+      <property name="uomType" type="string">
+          <column length="1" name="UOM_TYPE">
+              <comment>UoM Type: Denotes if UoM type is Metric or Imperial.</comment>
+          </column>
+      </property>
+      <property name="sensitivityLevel" type="string">
+          <column length="1" name="SENSITIVITY_LEVEL" not-null="true" default="'M'">
+              <comment>Sensitivity Level: affect the Auto-scan capabilities on detecting fonts and character.
+                  Choices are 'L' for Low, 'M' for Medium, 'H' for High</comment>
+          </column>
+      </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_CHAR_MANAGEMENT_PK" ON "G_CHAR_MANAGEMENT" ("G_CHAR_MANAGEMENT_PK")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+        CREATE UNIQUE INDEX "G_CHAR_MANAGEMENT001" ON "G_CHAR_MANAGEMENT" ("DRAWING_NO", "DRAWING_REV", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_CHAR_MANAGEMENT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "G_CHAR_MANAGEMENT_TRG"
+      BEFORE INSERT ON G_CHAR_MANAGEMENT
+      FOR EACH ROW 
+       WHEN ((NEW.G_CHAR_MANAGEMENT_PK IS NULL) OR (NEW.G_CHAR_MANAGEMENT_PK &lt; 1)) BEGIN
+        :NEW.G_CHAR_MANAGEMENT_PK := G_CHAR_MANAGEMENT_SEQ.NEXTVAL;
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

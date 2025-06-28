@@ -1,0 +1,100 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" style="margin-bottom: 100px; display: flex">
+    <div id="" class="white-bk">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" class="active"  uiSrefActive="active" style="max-width:14em">
+                <a attr.title="{{vari[0].END_ITEM}}" href="#indentureConfigEndItem" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].END_ITEM}}
+                </a>
+            </li>
+            <li role="presentation"  uiSrefActive="active" style="max-width:14em">
+                <a attr.title="{{vari[0].DETAIL}}" href="#indentureConfigDetail" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].DETAIL}}
+                </a>
+            </li>
+        </ul>
+        <!-- Tab content -->
+        <div class="tab-content" style="display: flex">
+            <div id="indentureConfigEndItem" class="tab-pane fade in active">
+                <div style="margin-top: 5px">
+                    <button id='tcManageIndentureConfigButton1' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="isScreenViewOnly || !domain.isConfigUpdating" (click)="saveSerialNumRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='tcManageIndentureConfigButton2' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="isScreenViewOnly || !domain.isConfigUpdating" (mousedown)="cancelSerialNumRel()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <label style="font-size: 1.5em">{{vari[0].INTERNAL_CUSTOMER_SERIAL_NUMBER_RELATION}}</label>
+                </div>
+                <div class="row">
+                    <div class="tipitem margin-betn-divs" style="border:none">
+                        <div *ngFor="let element of snRelation; let i = index">
+                            <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                                <tip-qa-ui [(element)]="snRelation[i]" [lang]="vari[0]"></tip-qa-ui>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label style="font-size: 1.5em">{{vari[0].SECURITY_CONTROLLED_DATA}}</label>
+                </div>
+                <div class="row">
+                    <div class="tipitem margin-betn-divs" style="border:none">
+                        <div *ngFor="let element of securityControlled; let i = index">
+                            <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                                <tip-qa-ui [(element)]="securityControlled[i]" [lang]="vari[0]"></tip-qa-ui>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="slimAttachmentBar col-md-12 col-sm-12">
+                        <div attr.title="{{vari[0].COMMENTS}}">
+                            <span>
+                                <label class="wrap-lablel" style="width:95px">{{vari[0].COMMENTS}}</label>
+                            </span>
+                            <textarea id="commentsText" class="form-control" rows="4" [(ngModel)]="memoText.text" (ngModelChange)="memoTextEdited = true; dataModified()" [disabled]="isScreenViewOnly"></textarea>
+                            <tip-attachment-bar #serialAssignAttachment
+                                                [vari]="vari"
+                                                [(settings)]="serialAssignAttachSettings"
+                                                (saveAttachmentGrp)="serialAssignAttachmentsSaveEvent($event)">
+                            </tip-attachment-bar>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class='col-md-2 col-sm-6 col-xs-12'>
+                        <div class='form-group'>
+                            <button id='tcManageIndentureConfigButton3' style="margin-top: 25px" class="btn btn-primary btn-block" type="button" name="button"  [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                        </div>
+                    </div>
+                    <div class='col-md-3 col-sm-6 col-xs-12'>
+                        <div class='form-group'>
+                            <label>{{vari[0].REVISION}}</label>
+                            <input id='tcManageIndentureConfig1' class="form-control" [disabled]="true" [value]="manageIndenturedConfig?.revision" type="text"  name="none" autocomplete="off"/>
+                        </div>
+                    </div>
+                    <div class='col-md-3 col-sm-6 col-xs-12'>
+                        <div class='form-group'>
+                            <label>{{vari[0].DATE_REVISED}}</label>
+                            <input id='tcManageIndentureConfig2' class="form-control" [disabled]="true" [value]="manageIndenturedConfig?.dateModified"  />
+                        </div>
+                    </div>
+                    <div class='col-md-4 col-sm-6 col-xs-12'>
+                        <div class='form-group'>
+                            <label>{{vari[0].REVISED_BY}}</label>
+                            <input id='tcManageIndentureConfig3' class="form-control" [disabled]="true" [value]="manageIndenturedConfig?.whoModified" type="text"  name="none" autocomplete="off"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="indentureConfigDetail" class="tab-pane" style="width: 1000px">
+                <div class="row">
+                    <div class="tipitem margin-betn-divs">
+                        <div *ngFor="let element of detailView; let i = index">
+                            <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                                <tip-qa-ui [(element)]="detailView[i]" [lang]="vari[0]"></tip-qa-ui>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

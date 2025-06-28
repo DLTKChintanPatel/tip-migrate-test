@@ -1,0 +1,68 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_programCodeToPlanApproval">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <button id='programToPlanApprovalRelationFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
+            (click)="insertMultiplePlanApprRel()">{{vari[0].INSERT_MULTIPLE}}</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='programToPlanApprovalRelationFormViewButton2' class="btn" [disabled]="disabledCreateRelation()"
+                    (click)="addRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='programToPlanApprovalRelationFormViewButton3' class="btn" [disabled]="disabledDeleteRelation()"
+                    (click)="deleteRelationConfirm()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='programToPlanApprovalRelationFormViewButton4' class="btn" [disabled]="disableSaveRelation()"
+                    (click)="saveRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='programToPlanApprovalRelationFormViewButton5' class="btn" [disabled]="disableSaveRelation()"
+                    (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid 
+                [gridContainer]="programToPlanApprovalRelGridContainer"
+                [gridConfig]="programToPlanApprovalRelGridConfig"
+                [results]="programToPlanApprovalRelationGridData"
+                [stateGenericName]="programToPlanApprovalRelGridGenericName"
+                [gridHelper]="programToPlanApprovalRelGridHelper"
+                [templates]="[
+                    {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
+                    {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
+                ]"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #loginIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openLoginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #loginIdEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.loginid" [maxLength]="8" (onValueChanged)="onLoginIdValueChanged($event)" >
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openLoginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormOkClicked($event)"></tip-login-id-find-form>

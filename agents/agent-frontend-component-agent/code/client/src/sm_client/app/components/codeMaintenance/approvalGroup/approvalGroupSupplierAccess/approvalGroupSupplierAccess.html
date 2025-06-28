@@ -1,0 +1,55 @@
+<!-- --ignore-html-conversion -->
+<div id="approvalGroupSupplierAccessGrid" class=" white-bk" style="padding:20px">
+    <div class="row equal-margin">
+        <div class="col-sm-12 col-md-12 text-center">
+                <button id='approvalGroupSupplierAccessButton1' class="btn" title="New" [disabled]="addDeleteDisableForSupplierAccess()" (click)="addOrDeleteSupplierAccess(false)"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='approvalGroupSupplierAccessButton2' class="btn" title="Delete" [disabled]="addDeleteDisableForSupplierAccess()" (click)="addOrDeleteSupplierAccess(true)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='approvalGroupSupplierAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" [disabled]="!domain.currentSelectedRecord || !domain.currentSelectedRecord.approvalGroup" attr.title="{{vari[0].AUDIT_TRAIL}}" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'T'">{{ vari[0].AUDIT_TRAIL }}</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+        
+            <tip-grid
+            [gridContainer]="approvalGroupSupplierAccessGridContainer"
+            [gridConfig]="approvalGroupSupplierAccessGridConfig"
+            [results]="approvalGroupSupplierAccessGridData"
+            [stateGenericName]="approvalGroupSupplierAccessGenericName"
+            [gridHelper]="supplierAccessGridHelper"
+            [lang]="vari[0]"
+            >
+   </tip-grid>
+
+        </div>
+    </div>
+</div>
+
+<!-- Approval Group Supplier Access Audit Trail -->
+<div class="modal" id="supplierAccessAuditTrail" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vari[0].AUDIT_TRAIL}}
+            </div>
+            <div class="modal-body">
+               
+                <tip-grid
+                [gridContainer]="supplierHistoryGridContainer"
+                [gridConfig]="supplierHistoryGridConfig"
+                [results]="supplierHistoryData"
+                [stateGenericName]="supplierHistoryGenericName"
+                [gridHelper]="supplierHistoryGridHelper"
+                [lang]="vari[0]"
+                >
+       </tip-grid>
+    
+            </div>
+            <div class="modal-footer">
+                <button id='approvalGroupSupplierAccessButton4' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Supplier Find Form -->
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>

@@ -1,0 +1,36 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="getQueryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row margin-btn-rows">
+            <div class="col-md-8 has-feedback">
+                <label class="wrap-lablel">{{vari[0].PROGRAM}}</label>
+                <input id='programToPlanApprovalRelationQuery1' type="text" class="form-control" [(ngModel)]="domain.queryData.programCode" capitalize="true"
+                (focus)="helpModalListener(vari[0].PROGRAM, 'Program', '38382f34727bb8dbc44a4d894f7b2435efc91cc724417492f734c01f844f3a17:0')" >
+                <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-8 equal-margin">
+                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <input id='programToPlanApprovalRelationQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.programDesc"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '38382f34727bb8dbc44a4d894f7b2435efc91cc724417492f734c01f844f3a17:1')" >
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-8 has-feedback">
+                <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
+                <input id='programToPlanApprovalRelationQuery3' type="text" class="form-control" [(ngModel)]="domain.queryData.loginId"
+                (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '38382f34727bb8dbc44a4d894f7b2435efc91cc724417492f734c01f844f3a17:2')" >
+                <span (click)="openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormOkClicked($event)"></tip-program-find-form>
+<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormOkClicked($event)"></tip-login-id-find-form>

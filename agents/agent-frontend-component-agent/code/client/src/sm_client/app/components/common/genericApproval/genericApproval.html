@@ -1,0 +1,160 @@
+<div role="tabpanel" class="tab-pane active" id="tab_approvals" style="margin-bottom: 100px">
+    <div id="" class="white-bk">
+        <div class="row">
+            <div class="col-md-3"></div>
+            <div class="col-md-3">
+                <label for="{{vari[0].DATE_COMPLETED}}">{{vari[0].DATE_COMPLETED}}</label>
+            </div>
+            <div class="col-md-3">
+                <label for="{{vari[0].COMPLETED_BY}}">{{vari[0].COMPLETED_BY}}</label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="row">
+                    <button id='genericApprovalButton1' class="btn btn-md btn-primary ng-binding" (click)="readyForApproval()"
+                        [disabled]="sfeSetup.alwAssocMfgPlan != 'T' || isViewOnly() || planApprovalStatus != 'NEW'"
+                        attr.title="{{vari[0].READY_FOR_APPROVAL}}">{{vari[0].READY_FOR_APPROVAL}}</button>
+                </div>
+                <div class="row" *ngIf="planItem == 'WORK ORDER'">
+                    <button id='genericApprovalButton2' class="btn btn-md btn-primary ng-binding" (mousedown)="cancelApproval()"
+                        [disabled]="sfeSetup.alwAssocMfgPlan != 'T' || isViewOnly() || planApprovalStatus != 'WAITING'"
+                        attr.title="{{vari[0].CANCEL_APPROVAL}}">{{vari[0].CANCEL_APPROVAL}}</button>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <input id='genericApproval1' type="text" class="form-control" [(ngModel)]="dateCompleted" readonly>
+            </div>
+            <div class="col-md-3">
+                <input id='genericApproval2' type="text" class="form-control" [(ngModel)]="whoCompleted" readonly>
+            </div>
+        </div>
+
+        <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+            <div class="pull-right">
+                <button id='genericApprovalButton3' class="btn btn-primary" type="button" name="button" [disabled]=" sfeSetup.alwAddRequirement != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' " (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
+                <button id='genericApprovalButton4' class="btn btn-primary" type="button" name="button" [disabled]=" !!selectedRowData.planApprovalStatus || sfeSetup.allowApprovalOverride != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' " (click)="markApprovalAs('N/A')">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button id='genericApprovalButton5' class="btn btn-primary" type="button" name="button" [disabled]=" !!selectedRowData.planApprovalStatus || isViewOnly() || planApprovalStatus != 'WAITING'" (click)="validateApproval('ACC')">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button id='genericApprovalButton6' class="btn btn-primary" type="button" name="button" [disabled]=" !!selectedRowData.planApprovalStatus || isViewOnly() || planApprovalStatus != 'WAITING'" (click)="validateApproval('REJ')">{{vari[0].MARK_AS_REJECT}}</button>
+                <button id='genericApprovalButton7' class="btn btn-primary" type="button" name="button" [disabled]=" isViewOnly() || planApprovalStatus != 'WAITING'" (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
+            </div>
+        </div>
+        <br/>
+
+        <div>
+          
+            <tip-grid
+            [gridContainer]="gaApprovalsGridContainer"
+            [gridConfig]="gaApprovalsGridConfig"
+            [results]="gaApprovalsGridData"
+            [stateGenericName]="gaApprovalsGridGenericName"
+            [gridHelper]="gaApprovalsGridHelper"
+            [lang]="vari[0]"
+            >
+            </tip-grid>
+        </div>
+        <br/>
+
+        <div>
+            <div class="row">
+                <div class="col-sm-12" id="approvalsContainer">
+                    <dx-html-editor id='genericApprovalHTMLEditor1' #approvalEditor
+                    [(value)]="memoText"
+                    [readOnly]="true"
+                    [disabled]="false"
+                  ></dx-html-editor>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <tip-attachment-bar #commentsAttachment
+                    [vari]="vari"
+                    [(settings)]="commentsAttachSettings"
+                    ></tip-attachment-bar>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Change Approval model -->
+<div class="modal" id="changeApprovalModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="container" role="document" style="margin-top: 160px;">
+        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+            <div class="panel panel-info" >
+                <div class="modal-header">
+                    <div class="modal-title text-center">{{vari[0].CHANGE_APPR}}</div>
+                </div>
+                <div style="padding-top:30px" class="panel-body" >
+                    <div style="display:none" class="alert alert-danger col-sm-12"></div>
+                    <div>
+                        <label>{{vari[0].YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID}}</label>
+                    </div>
+                <form  class="form-horizontal" role="form">
+                    <div style="margin-bottom: 25px" class="input-group">
+                        <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                        <div>
+                            <input id='genericApproval3' type="text" class="form-control" [(ngModel)]="ApprUserName" name="username" placeholder="username">
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 25px" class="input-group">
+                        <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
+                        <input id='genericApproval4' type="password" class="form-control" [(ngModel)]="ApprPassword" name="password" placeholder="password">
+                    </div>
+                    <div style="margin-top:10px" class="form-group">
+                        <!-- Button -->
+                        <div class="col-sm-12 controls">
+                            <button id='genericApprovalButton8' type="submit" class="btn btn-success" (click)="changeAppr()" attr.title="{{vari[0].OK }}">{{vari[0].OK}}</button>
+                            <button id='genericApprovalButton9' type="button" class="btn btn-primary" (click)="apprModelClear();unlockGenericRecord()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
+                        </div>
+                    </div>
+                </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ApprovalComments model -->
+<div class="modal" id="approvalCommentsModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="container" role="document" style="margin-top: 160px;">
+        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+            <div class="panel panel-info" >
+                <div class="modal-header">
+                    <div class="modal-title text-center">Approval Comments</div>
+                </div>
+                <div style="padding-top:30px" class="panel-body" >
+                    <div style="display:none" class="alert alert-danger col-sm-12"></div>
+                <form  class="form-horizontal" role="form">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <dx-html-editor id='genericApprovalHTMLEditor2' #approvalCommentsEditor
+                            [(value)]="memoTextModal"
+                            [readOnly]="false"
+                            [disabled]="false"
+                          ></dx-html-editor>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <tip-attachment-bar #updateAttachment
+                            [vari]="vari"
+                            [(settings)]="updatecommentsAttachSettings"
+                            (saveAttachmentGrp)="saveCommentAttachments($event)"
+                            ></tip-attachment-bar>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px" class="form-group">
+                        <!-- Button -->
+                        <div class="col-sm-12 controls">
+                            <a   class="btn btn-primary" (click)="clearComments()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                            <a   class="btn btn-success" (click)="saveComments()" attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
+                        </div>
+                    </div>
+                </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Reassign and Find Assignee model -->
+
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassigneeFindForm.componentLoaded" [parentScope]="this" [fromModuleScreen]="'CA_APPROVALS_NO_DEFAULT'"></tip-reassignee-find-form>

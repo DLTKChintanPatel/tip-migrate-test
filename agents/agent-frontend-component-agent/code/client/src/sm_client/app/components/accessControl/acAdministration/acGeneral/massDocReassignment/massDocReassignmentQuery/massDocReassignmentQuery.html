@@ -1,0 +1,75 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">   
+            <div class="col-md-5 col-sm-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].SEQUENCE_NUMBER">{{vari[0].SEQUENCE_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <input id="mdrQuerySeqNum" type="text" class="form-control" pattern="\d*" maxlength="10" [(ngModel)]="domain.queryData.seqNumber" [disabled]="domain.queryData.queryBy == 'SUPERVISOR'" (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', 'd42494b4992f8a45ed0b0525071ab699055a41ba53520a758b75b7b95dd1339a:0')">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].ASSIGNED_TO">{{vari[0].ASSIGNED_TO}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6 has-feedback">
+                        <input id="mdrQueryAssignedTo" type="text" class="form-control" [(ngModel)]="domain.queryData.assignedTo" [disabled]="domain.queryData.queryBy !== 'ASSIGNED'" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', 'd42494b4992f8a45ed0b0525071ab699055a41ba53520a758b75b7b95dd1339a:1')" ><span (click)="openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].AUTHOR">{{vari[0].AUTHOR}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <input id="mdrQueryAuthor" type="text" class="form-control" max-length="10" [(ngModel)]="domain.queryData.author" [disabled]="domain.queryData.queryBy !== 'AUTHOR'" toLowerCase="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AUTHOR, 'Author', 'd42494b4992f8a45ed0b0525071ab699055a41ba53520a758b75b7b95dd1339a:2')" ><span (click)="domain.queryData.queryBy === 'AUTHOR' && openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6">
+                        <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].SUPERVISOR">{{vari[0].SUPERVISOR}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <input id="mdrQuerySupervisor" type="text" class="form-control" max-length="10" [(ngModel)]="domain.queryData.supervisor" [disabled]="domain.queryData.queryBy !== 'SUPERVISOR'" toLowerCase="true" name="none" autocomplete="off"><span (click)="domain.queryData.queryBy === 'SUPERVISOR' && openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12 col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" [attr.title]="vari[0].QUERY_BY">{{vari[0].QUERY_BY}}</legend>
+                            <input id="mdrQueryByAssigned" type="radio" value="ASSIGNED" (change)="queryByChanged()" [(ngModel)]="domain.queryData.queryBy" (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', 'd42494b4992f8a45ed0b0525071ab699055a41ba53520a758b75b7b95dd1339a:3')" >{{ vari[0].ASSIGNED_TO}}
+                            <input id="mdrQueryByAuthor" type="radio" value="AUTHOR" (change)="queryByChanged()" [(ngModel)]="domain.queryData.queryBy" (focus)="helpModalListener(vari[0].AUTHOR, 'Author', 'd42494b4992f8a45ed0b0525071ab699055a41ba53520a758b75b7b95dd1339a:4')" >{{ vari[0].AUTHOR}}
+                            <input id="mdrQueryBySupervisor" type="radio" value="SUPERVISOR" (change)="queryByChanged()" [(ngModel)]="domain.queryData.queryBy">{{ vari[0].SUPERVISOR}}
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5 col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" [attr.title]="vari[0].MODULE_SELECTION">{{vari[0].MODULE_SELECTION}}</legend>
+                    <button id='massDocReassignmentQueryButton1' class="btn btn-default pull-right" (click)="selectionButtonClick()">{{ domain.queryData.selectionLabel }}</button>
+                    <select id='massDocReassignmentQueryDropdown1' [(ngModel)]="domain.queryData.moduleList" style="height:160px" multiple class="form-control">
+                        <option *ngFor="let obj of domain.queryData.moduleListLocal" [value]="obj">{{obj.text}}</option>
+                    </select>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-reassignee-find-form
+    [lang]="vari[0]" (onOkClicked)="approvalGroupFindFormGridClickOK($event)" 
+    fromModuleScreen="MASS_DOC_REASSIGNMENT" 
+    [parentScope]="this">
+</tip-reassignee-find-form>
+
+<tip-login-id-find-form
+    [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)">
+</tip-login-id-find-form>

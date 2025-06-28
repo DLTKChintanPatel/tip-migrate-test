@@ -1,0 +1,106 @@
+<div role="tabpanel" class="tab-pane active white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].ORACLE_INBOUND_INTERFACE}}">{{vari[0].ORACLE_INBOUND_INTERFACE}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vari[0].LIMIT_SUPPLIERS_TO_VENDOR_TYPE_SUPPLIERS_ONLY}}
+                            <input id='businessUnitOracleInterface1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [(ngModel)]="domain.currentBuRecord.oraVendorSupplierOnly" (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly"
+                                (focus)="helpModalListener(vari[0].LIMIT_SUPPLIERS_TO_VENDOR_TYPE_SUPPLIERS_ONLY, 'Limit_Supplier_To_Vendor', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:0')" />
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vari[0].LIMIT_SUPPLIER_SITES_TO_PURCHASE_SITES_ONLY}}
+                            <input id='businessUnitOracleInterface2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [(ngModel)]="domain.currentBuRecord.oraPurchaseSupplierOnly" (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly"
+                                (focus)="helpModalListener(vari[0].LIMIT_SUPPLIER_SITES_TO_PURCHASE_SITES_ONLY, 'Limit_Supplier_Sites_To', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:1')" />
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vari[0].DELETE_A_SUPPLIER_IN_TIPQA_WHEN_THE_DATE_TO_INACTIVATE_A_SUPPLIER_IN_ORACLE_IS_REACHED}}
+                            <input id='businessUnitOracleInterface3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [(ngModel)]="domain.currentBuRecord.oraDeleteSupplier" (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly"
+                                (focus)="helpModalListener(vari[0].DELETE_A_SUPPLIER_IN_TIPQA_WHEN_THE_DATE_TO_INACTIVATE_A_SUPPLIER_IN_ORACLE_IS_REACHED, 'Delete_Supplier_in_TIPQA_when', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:2')" />
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label> {{vari[0].ENABLE_WAREHOUSE_ITEM_RELATION}}
+                            <input id='businessUnitOracleInterface4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                [(ngModel)]="domain.currentBuRecord.enableWarehouseItemRel" (ngModelChange)="enableWarehouseItemRelChanged()"
+                                [disabled]="screenIsViewOnly || (domain.currentBuRecord.enableWarehouseItemRel === 'T' && !enableWarehouseItemRelModified)"
+                                (focus)="helpModalListener(vari[0].ENABLE_WAREHOUSE_ITEM_RELATION, 'Oracle_Enable_Warehouse_Item_Relation', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:3')" />
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].ORACLE_OUTBOUND_INTERFACE}}">{{vari[0].ORACLE_OUTBOUND_INTERFACE}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id='businessUnitOracleInterface5' type="checkbox"
+                                [disabled]="screenIsViewOnly"
+                                (ngModelChange)="dataModified()"
+                                [(ngModel)]="domain.currentBuRecord.oraMaterialLotTransaction"
+                                tipTrueFalseValue trueValue="T"
+                                falseValue="F"
+                                (focus)="helpModalListener(vari[0].SEND_RECEIVER_LOT_TRANSACTIONS_TO_ORACLE, 'Send_Receiver_Lot_Transactions_To_Oracle', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:4')" />
+                            {{vari[0].SEND_RECEIVER_LOT_TRANSACTIONS_TO_ORACLE}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-1"></div>
+                    <div class="col-sm-11">
+                        <label>
+                            <input id='businessUnitOracleInterface6' type="checkbox"
+                                [disabled]="screenIsViewOnly || domain.currentBuRecord.oraMaterialLotTransaction != 'T'"
+                                (ngModelChange)="dataModified()"
+                                [(ngModel)]="domain.currentBuRecord.receiverAsLotCode"
+                                tipTrueFalseValue trueValue="T"
+                                falseValue="F"
+                                (focus)="helpModalListener(vari[0].SEND_RECEIVER_NUMBER_AS_LOT_CODE, 'Send_Receiver_Number_As_Lot_Code', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:5')" />
+                            {{vari[0].SEND_RECEIVER_NUMBER_AS_LOT_CODE}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id='businessUnitOracleInterface7' type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
+                                [(ngModel)]="domain.currentBuRecord.oraRiSerialTrans" tipTrueFalseValue trueValue="T"
+                                falseValue="F" (focus)="helpModalListener(vari[0].SEND_RECEIPT_SERIAL_NUMBERS_TO_ORACLE, 'Send_Receipt_Serial_Numbers_To_Oracle', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:7')" />
+                            {{vari[0].SEND_RECEIPT_SERIAL_NUMBERS_TO_ORACLE}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            {{vari[0].MRP_DISPOSITION_CODE_FOR_DISPOSITION}}
+                            <select id='businessUnitOracleInterfaceDropdown1' class="form-control"
+                                    [(ngModel)]="domain.currentBuRecord.mrpDispositionCode" (ngModelChange)="dataModified()"
+                                    [disabled]="screenIsViewOnly" (focus)="helpModalListener(vari[0].MRP_DISPOSITION_CODE_FOR_DISPOSITION, 'MRP_Disp_Code', '7b358009d361bb5a60530d52c5c28d61a79ee5314921565cc09acafc7dae080f:9')" >
+                                    
+                                    <option *ngFor="let option of mrpDispositionCode" value="{{option.value}}">{{option.label}}</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

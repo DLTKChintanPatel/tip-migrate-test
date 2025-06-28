@@ -1,0 +1,1531 @@
+<!-- --ignore-html-conversion -->
+<div class="page-bar" *ngIf="currentState.includes('app.traceableconfiguration') || currentState.includes('app.traceconfigmassdataentry')" style="margin: 0px">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.traceableconfiguration" *ngIf="currentState.includes('app.traceableconfiguration')" >{{vari[0].TRACEABLE_CONFIGURATION}}</a>
+            <a ui-sref="app.traceconfigmassdataentry" *ngIf="currentState.includes('app.traceconfigmassdataentry')" >{{vari[0].MASS_DATA_ENTRY}}</a>
+        </li>
+    </ul>
+</div>
+
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="SNParamsTcDetailParentId" class="white-bk">
+        <div *ngIf="!isFromUIConfig">
+            <div>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="massDataEntry" (click)="selectMassDataEntry()"
+                [disabled]="(domain.externalDomain == null && domain.accessType != 'E' && snUpperLevel.workOrder == null)
+                || isFromUIConfig || isScreenViewOnly"[hidden]="userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.usePickListCreateConfig == 'T'"
+                        
+                        id="massDataEntry">{{vari[0].MASS_DATA_ENTRY}}</button>
+            </div>
+            <div>
+                <button id='tcDetailButton1' class="btn btn-primary btn-sm btn-inline" type="button" name="viewIdenture"  
+                    (click)="getIndenturedList()" [disabled]="disableViewIndenture()">{{vari[0].VIEW_INDENTURE}}</button>
+            </div>
+            <div>
+                <button id='tcDetailButton2' class="btn btn-primary btn-sm btn-inline" type="button" name="modifyKeyData" 
+                    (click)="openModifyKeyDataModal()" [disabled]="!canModifyKeyData()">{{vari[0].MODIFY_KEY_DATA}}</button>
+            </div>
+            <div>
+                <button id='tcDetailButton3' class="btn btn-primary btn-sm btn-inline" type="button" name="uid" (click)="openUidForm(true)" 
+                    [disabled]="!canOpenUidModal()">{{vari[0].UID}}</button>
+            </div>
+            <div class="col-md-8 pull-right">
+                <div class="col-sm-4">
+                    <div>
+                        <input id='tcDetail1' type="checkbox" [disabled]="true" [(ngModel)]="configurationComplete"
+                        (focus)="helpModalListener(vari[0].CONFIGURATION_COMPLETE, 'CONFIGURATION_COMPLETE', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:0')" />
+                        {{vari[0].CONFIGURATION_COMPLETE}}
+                    </div>
+                    <div>
+                        <input id='tcDetail2' type="checkbox" [(ngModel)]="domain.tcSelectedRow.deviceApproved" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (focus)="helpModalListener(vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:1')" />
+                        {{vari[0].DEVICE_APPROVED}}
+                    </div>
+                </div>
+                <button id='tcDetailButton4' class="btn btn-primary btn-sm" type="button" [disabled]="snUpperLevel.ulOperation == domain.snSetup.dfltScrapOpCode || !allowComplete() || isFromUIConfig || snUpperLevel.rstatus == 'D'" (click)="completeTc()">{{vari[0].COMPLETE}}</button>
+                <button id='tcDetailButton5' class="btn btn-primary btn-sm" type="button" [disabled]=" snUpperLevel.ulOperation == domain.snSetup.dfltScrapOpCode || snPwadmin.allowDeviceApprConfig == 'F' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || isFromUIConfig || snUpperLevel.rstatus == 'D'" (click)="deviceApproveClick()">{{vari[0].APPROVE}}</button>
+                <button id='tcDetailButton6' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+                <button id='tcDetailButton7' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>            
+                <button id='tcDetailButton8' class="btn btn-default btn-sm" (click)="firstRecord()" [disabled]="isTcDetailFromChange">
+                    <span class="glyphicon glyphicon-step-backward "></span>
+                </button>
+                <button id='tcDetailButton9' class="btn btn-default btn-sm" (click)="prevRecord()" [disabled]="isTcDetailFromChange">
+                    <span class="glyphicon glyphicon-backward "></span>
+                </button>
+                <button id='tcDetailButton10' class="btn btn-default btn-sm" (click)="nextRecord()" [disabled]="isTcDetailFromChange">
+                    <span class="glyphicon glyphicon-forward "></span>
+                </button>
+                <button id='tcDetailButton11' class="btn btn-default btn-sm" (click)="lastRecord()" [disabled]="isTcDetailFromChange">
+                    <span class="glyphicon glyphicon-step-forward "></span>
+                </button>
+                <button id='tcDetailButton12' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc || domain.snPwadmin.allowCreateNewConfig == 'F' || snUpperLevel.rstatus == 'D'" [disabled]=" isTcDetailFromChange || domain.accessType != 'E'" (click)="openCreateIndependentTcModal()">
+                    <span class="glyphicon glyphicon-plus "></span>
+                </button>
+                <button id='tcDetailButton13' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc || domain.snPwadmin.upperConfigDel == 'F' || snUpperLevel.rstatus == 'D'" [disabled]=" isTcDetailFromChange || !domain.tcSelectedRow || domain.tcSelectedRow.isConfigComplete == 'T' || domain.accessType != 'E' || isScreenViewOnly" (click)="promptForDeleteRecord()">
+                    <span class="glyphicon glyphicon-minus "></span>
+                </button>
+                <button id="saveSFETcDetailFrom" [hidden]="snUpperLevel.rstatus == 'D'" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" [disabled]="!isTcDetailFromChange" (click)="clickSave(snUpperLevel,sfeTcDetailFrom)">
+                    <span class="glyphicon glyphicon-ok"></span>
+                </button>
+                <button id="cancelSFETcDetailFrom"  [hidden]="snUpperLevel.rstatus == 'D'" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" [disabled]="!isTcDetailFromChange"  (mousedown)="cancelUpperLevelEdit()">
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button> 
+                <button id='tcDetailButton14' class="btn btn-primary" title="Reactivate" [disabled]="domain.isShopFloorTc || domain.snPwadmin.allowCreateNewConfig == 'F' || snUpperLevel.businessUnit != userData.businessUnit" [hidden]="snUpperLevel.rstatus != 'D'" (click)="reactivateTc()"> {{ vari[0].REACTIVATE }} </button>
+                <button id='tcDetailButton15' class="btn btn-default btn-sm" type="button" name="button" (click)="onDoneClick()" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
+                <button id='tcDetailButton16' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="upperLevelAudit()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
+                <button id='tcDetailButton17' class="btn btn-default btn-sm" title="Report" [disabled]="!allowPrintReport() || isFromUIConfig" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+        <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" *ngIf="!massDataEntry && !isFromUIConfig">
+            <li *ngFor="let item of domain.partList"><a (click)="onGetPart(item)">PN : {{item.partNo}} &nbsp;&nbsp;&nbsp;&nbsp; Desc : {{item.partDesc}}</a></li>
+        </ul>  
+        <form id="sfeTcDetailFrom" name="sfeTcDetailFrom"  novalidate>  
+            <div *ngIf="!massDataEntry">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-right">
+                            <button id='tcDetailButton18' class="btn btn-sm btn-primary" type="button" name="button" 
+                                [hidden]="!isFromUIConfig || !userData.isWebAdmin"
+                                (click)="addDataSegment()" [disabled]="isViewOnlyUIConfig()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        </div>
+                    </div>
+                </div>
+                
+                    <tip-admin-ui-drawer 
+                    connectWith="#SNParamsTcDetailParentId .tipitem"
+                    [elementsArray]="adminDrawerView"
+                    [isVisible]="true"
+                    [lang]="vari[0]"
+                    *ngIf="isFromUIConfig && userData.isWebAdmin"
+                    [sortableOptions]="sortableOptionsAdminDrawer"></tip-admin-ui-drawer>
+                <div>
+                    <div >
+                        <tip-ui-sortable
+                            connectWith="#SNParamsTcDetailParentId .tipitem" 
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="upperLevelView"
+                            [options]="sortableOptionsUpperLevelView"
+                            *ngIf="isFromUIConfig || (upperLevelView && upperLevelView.length > 0)">
+                            <div *ngFor="let element of upperLevelView;let i =index"
+                                class="tip-ui-sortable-item form-group"
+                                [ngClass]="(upperLevelView[i].width == null )? ' col-xs-12 col-sm-6 col-md-4 col-lg-3': 
+                                            upperLevelView[i].width" >
+                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
+                    </div>
+                    <div>
+                        <tip-ui-sortable
+                            connectWith="#SNParamsTcDetailParentId .tipitem" 
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="lowerLevelView"
+                            [options]="sortableOptionsLowerLevelView"
+                            *ngIf="isFromUIConfig">
+                            <div *ngFor="let element of lowerLevelView"
+                                class="tip-ui-sortable-item {{element.width}}"
+                                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null,
+                                'form-group {{element.width}}': element.width != null && element.isVisible}">
+                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <br>
+        <div class='row' *ngIf="!massDataEntry && !isFromUIConfig">
+            <div class='col-md-4 col-sm-6 col-xs-12' [hidden]="!domain.externalDomain">  
+                <div>
+                    <label class="switch">
+                        <input id="opStepSub" type="checkbox" (change)="filterChange()" [(ngModel)]="opStepSub" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/>
+                        <span class="slider round"></span>
+                      </label>
+                      <label>{{vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
+                </div>
+            </div>
+            <div class='col-md-3 col-sm-6 col-xs-12'>
+                <div>
+                    <label class="switch">
+                        <input id="tiOnly" type="checkbox" (change)="filterChange()" [(ngModel)]="tiOnly" [disabled]="domain.externalDomain == null && domain.accessType != 'E'" (focus)="helpModalListener(vari[0].TRACEABLE_ITEMS_ONLY, 'TRACEABLE_ITEMS_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:20')" />
+                        <span class="slider round"></span>
+                    </label>
+                    <label>{{vari[0].TRACEABLE_ITEMS_ONLY}}</label>
+                </div>
+            </div>
+            <div class='col-md-3 col-sm-6 col-xs-12'>
+                <div>
+                    <label class="switch">
+                        <input id="tiMissing" type="checkbox" (change)="filterChange()" [(ngModel)]="tiMissing" [disabled]="domain.externalDomain == null && domain.accessType != 'E'" (focus)="helpModalListener(vari[0].MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:21')" />
+                        <span class="slider round"></span>
+                    </label>
+                    <label>{{vari[0].MISSING_TRACEABILITY_ONLY}}</label>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="massDataEntry">
+            <div style="display: -webkit-inline-box;">
+                <div class='row' style="width: 92%">
+                    <div class="col-md-12 col-sm-12">
+                        <div>
+                            <tip-ui-sortable
+                                className="row tipitem margin-betn-divs"
+                                [(list)]="upperLevelFilterElements"
+                                [options]="sortableObptions3"
+                                *ngIf="isFromUIConfig || (upperLevelFilterElements && upperLevelFilterElements.length > 0)">
+                                <div *ngFor="let element of upperLevelFilterElements"
+                                    class="tip-ui-sortable-item {{element.width}}"
+                                    [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-4': element.isVisible && element.width == null}" >
+                                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                </div>
+                                <div style="clear: both;"></div>
+                            </tip-ui-sortable>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <!-- <div class='row'>   
+                <div class='pull-right'>
+                    <div class='col-md-2 col-sm-6 col-xs-12'>
+                        <button id='tcDetailButton19' class="btn btn-primary btn-sm" type="button" name="button" (click)="filterChange()">{{vari[0].QUERY}}</button>
+                    </div>
+                </div>
+            </div> -->
+            <br>
+            <div style="display: -webkit-inline-box;">
+                <div class='row' style="width: 92%">
+                    <div class="col-md-12 col-sm-12">
+
+                        <div>
+                            <tip-ui-sortable
+                                className="row tipitem margin-betn-divs"
+                                [(list)]="lowerLevelEntryElements"
+                                [options]="sortableObptions3"
+                                *ngIf="isFromUIConfig || (lowerLevelEntryElements && lowerLevelEntryElements.length > 0)">
+                                <div *ngFor="let element of lowerLevelEntryElements"
+                                    class="tip-ui-sortable-item {{element.width}}"
+                                    [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-4': element.isVisible && element.width == null}" >
+                                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                </div>
+                                <div style="clear: both;"></div>
+                            </tip-ui-sortable>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="!isFromUIConfig">
+            <div class="row" style="position:relative;">
+                <div class="col-sm-4 col-md-4" [ngClass]="{'col-sm-3 col-md-3': massDataEntry}">
+                    <div>
+                        <label for="user_title" >{{vari[0].PART_NUMBER_FILTER}}</label>
+                    </div>
+                    <div>
+                        <input id='tcDetail3' class="form-control" [(ngModel)]="partNumFilter" type="text" (change)="filterChange()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER_FILTER, 'Part_Number_Filter', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:22')"/>
+                    </div>
+                </div>
+                <div class="col-sm-5 col-md-4"  style="top: 30px;right: 0;" *ngIf="massDataEntry">
+                    <label ><input id="tiOnly" type="checkbox" (change)="filterChange()" [(ngModel)]="tiOnly" [disabled]="domain.externalDomain == null && domain.accessType != 'E'" (focus)="helpModalListener(vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:23')"/>{{vari[0].TRACEABLE_ITEMS_ONLY}}</label>
+                    <label><input id="tiMissing" type="checkbox" (change)="filterChange()" [(ngModel)]="tiMissing" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"
+                        g-focus="helpModalListener(vari[0].MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:24')" />{{vari[0].MISSING_TRACEABILITY_ONLY}}</label>
+                </div>
+                <div class="col-sm-8 col-md-8" [ngClass]="{'col-sm-4 col-md-5': massDataEntry}" style="position: absolute;bottom: 0;right: 0;">
+                        <div *ngIf="!massDataEntry">
+                            <button id='tcDetailButton20' class="btn btn-primary btn-sm btn-inline" type="button" (click)="openUidForm(false)" [disabled]="!uidLowerEnabled || configurationComplete" attr.title="{{vari[0].UID}}">{{vari[0].UID}}</button>
+                        </div>
+                        <div *ngIf="!massDataEntry">
+                            <button id='tcDetailButton21' class="btn btn-primary btn-sm btn-inline" type="button" (click)="getDrillUpData()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'">{{vari[0].DRILL_UP}}</button>
+                        </div>
+                        <div *ngIf="!massDataEntry">
+                            <button id='tcDetailButton22' class="btn btn-primary btn-sm btn-inline" type="button" (click)="getDrillDownData()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'">{{vari[0].DRILL_DOWN}}</button>
+                        </div>
+                        <div *ngIf="!massDataEntry">
+                            <button id='tcDetailButton23' class="btn btn-primary btn-sm btn-inline" type="button" (click)="confirmRow()" *ngIf="showConfirmRow" [disabled]="!enableConfirmRow || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly">{{vari[0].CONFIRM_ROW}}</button>
+                            <button id='tcDetailButton24' class="btn btn-primary btn-sm btn-inline" type="button" (click)="unconfirmRow()" *ngIf="showUnconfirmRow" [disabled]="!enableConfirmRow || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly">{{vari[0].UNCONFIRM_ROW}}</button>
+                        </div>
+                        <div *ngIf="massDataEntry">
+                            <button id='tcDetailButton25' class="btn btn-primary btn-sm btn-inline" type="button"
+                                [disabled]="snPwadmin.allowDeviceApprConfig == 'F' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly"
+                                (click)="deviceApproveClick()">{{vari[0].APPROVE}}</button>
+                            <button id='tcDetailButton26' class="btn btn-primary btn-sm btn-inline" type="button"
+                                [disabled]="domain.snPwadmin.allowConfigComplete != 'T' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly"
+                                (click)="completeTc()">{{vari[0].COMPLETE}}</button>
+                        </div>
+    
+                        <div>
+                            <button id='tcDetailButton33' *ngIf="!massDataEntry" class="btn btn-default btn-md" [disabled]="isLowerLevelAddDisable()"  (click)="clickAddLower()">
+                                <span class="glyphicon glyphicon-plus"></span>
+                            </button>
+                            <button id='tcDetailButton34' class="btn btn-default btn-md" [disabled]="isLowerLevelDeleteDisable()"  (click)="clickDeleteLower()">
+                                <span class="glyphicon glyphicon-minus"></span>
+                            </button>
+                            <button id='tcDetailButton35' class="btn btn-default btn-md" (click)="saveGridChanges()" [disabled]="isLowerLevelSaveDisabled()">
+                                <span class="glyphicon glyphicon-ok"></span>
+                            </button>
+                            <button id='tcDetailButton36' class="btn btn-default btn-md" (click)="cancelGridChanges()" [disabled]="isLowerLevelSaveDisabled()">
+                                <span class="glyphicon glyphicon-remove"></span>
+                            </button>
+                            <button id='tcDetailButton37' class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancel()" [disabled]="isLowerLevelApplyDisabled()">{{vari[0].CANCEL}}</button>
+                            <button id='tcDetailButton38' class="btn btn-primary btn-sm btn-inline" type="button" (click)="clickApplyChanges()" [disabled]="isLowerLevelApplyDisabled()">{{vari[0].APPLY}}</button>
+                        </div>
+                </div>
+            </div>
+            <br/>
+            <div class='row'>
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <tip-grid 
+                        #tcLowerLevelGrid
+                        [gridContainer]="tcLowerLevelGridContainer" 
+                        [gridConfig]="tcLowerLevelGridConfig" 
+                        [gridHelper]="tcLowerLevelListGridHelper"
+                        [results]="domain.tcLowerLevelList" 
+                        [stateGenericName]="tcLowerLevelConfigGenericName"
+                        [lang]="vari[0]"
+                        [templates]="[
+                        {templateName: 'storedUidEditTemplate', template: storedUidEditTemplate},
+                        {templateName: 'storedUidViewTemplate', template: storedUidViewTemplate}, 
+                        {templateName: 'receiverNumberEditTemplate', template: receiverNumberEditTemplate},
+                        {templateName: 'receiverNumberViewTemplate', template: receiverNumberViewTemplate}, 
+                        {templateName: 'workOrderEditTemplate', template: workOrderEditTemplate},
+                        {templateName: 'workOrderViewTemplate', template: workOrderViewTemplate}, 
+                        {templateName: 'containerEditTemplate', template: containerEditTemplate},
+                        {templateName: 'containerViewTemplate', template: containerViewTemplate}, 
+                        {templateName: 'inventoryItemNumberEditTemplate', template: inventoryItemNumberEditTemplate},
+                        {templateName: 'inventoryItemNumberViewTemplate', template: inventoryItemNumberViewTemplate}, 
+                        {templateName: 'traceCodeEditTemplate', template: traceCodeEditTemplate},
+                        {templateName: 'traceCodeViewTemplate', template: traceCodeViewTemplate},
+                        {templateName: 'llPartNumberEditTemplate', template: llPartNumberEditTemplate},
+                        {templateName: 'llPartNumberViewTemplate', template: llPartNumberViewTemplate}, 
+                        
+                        ]"
+                       >
+                    </tip-grid>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: center;" *ngIf="massDataEntry">
+                <div>
+                    <button id='tcDetailButton41' class="btn" title="{{vari[0].EXPAND}}" (click)="shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                    <button id='tcDetailButton42' class="btn" title="{{vari[0].SHOW_ALL}}" (click)="expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" #lowerAuditModal id="lowerAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 100px;margin-left: 40px; margin-right: 40px; margin-bottom: 100px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class='row'>
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tip-grid 
+                            #tcLowerAuditGrid
+                            [gridContainer]= "tcLowerAuditGridContainer" 
+                            [gridConfig]= "tcLowerAuditGridConfig" 
+                            [results]= "tcLowerAuditList" 
+                            [stateGenericName]= "tcLowerAuditGridGenericName"
+                            [lang]= "vari[0]"
+                           >
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='tcDetailButton43' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" >{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- general Yes No warning model -->
+<div class="modal2" id="warningMessageYesNoModal2" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessageYesNo2}}
+            </div>
+            <div class="modal-footer">
+                <button id='tcDetailButton47' type="button" class="btn btn-default" data-dismiss="modal"  attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
+                <button id='tcDetailButton48' type="button" class="btn btn-primary" data-dismiss="modal" (click)="softWarningClickYes2()" attr.title="{{vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- general Yes No warning model -->
+<div class="modal2" id="warningMessageYesNoModal3" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{warningMessageYesNo3}}
+                </div>
+                <div class="modal-footer">
+                    <button id='tcDetailButton49' type="button" class="btn btn-default"  (click)="softWarningClickNo3()" attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
+                    <button id='tcDetailButton50' type="button" class="btn btn-primary" data-dismiss="modal" (click)="softWarningClickYes3()" attr.title="{{vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- General warning model2 -->
+<div class="modal2" id="warningMessageTcDetail2" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{warningMessage2}}
+                </div>
+                <div class="modal-footer">
+                    <button id='tcDetailButton51' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Force password Modal -->
+<div class="modal" #forcePasswordModal id="forcePasswordModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].FORCE_PASSWORD_VALIDATION}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-2">
+                        <label >{{ vari[0].LOGIN_ID }}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input id='tcDetail4' type="text" [(ngModel)]="userData.loginId" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:25')">
+                    </div>
+                    <div class="col-sm-2">
+                        <label >{{ vari[0].PASSWORD }}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input id='tcDetail5' type="password" [(ngModel)]="password" class="form-control" (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:26')">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='tcDetailButton52' type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='tcDetailButton53' type="button" class="btn btn-sm btn-primary" (click)="validateUserPassword()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMessageTcMassDataEntry" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='tcDetailButton56' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
+
+
+<!-- Prior step incomplete warning -->
+<div class="modal2" #incompleteOpModalTcDetail id="incompleteOpModalTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{priorOpNotCompletedMsg}}
+                <br><br>
+                <label ><u>{{vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+                <br>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tip-sfe-incomplete-operation
+                            [lang]="vari[0]"
+                            [gridId]="incompleteOpCodeGridId"
+                            [gridData]="failedOpCodeList">
+                        </tip-sfe-incomplete-operation>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='tcDetailButton59' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>		
+
+<!-- upper level audit modal -->
+<div class="modal" #upperLevelAuditModal id="upperLevelAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 100px;margin-left: 40px; margin-right: 40px; margin-bottom: 0px">
+        <div class="modal-content">
+            <div class="modal-body">
+                
+                <div class='row'>
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                             
+                        <div class="row">
+                           <div class="col-md-6 col-sm-6 col-xs-6">    
+                                <div class="form-group">
+                                    <label for="user_title" class="ng-binding" >Serial Number</label>
+                                    <input id='tcDetail6' class="form-control ng-pristine ng-valid ng-not-empty ng-touched" [(ngModel)]="snUpperLevel.ulSerialNumber" type="text" readonly="" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'SERIAL_NUMBER_GLOBAL', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:27')">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-6">    
+                                <div class="form-group">
+                                <label for="user_title" class="ng-binding" >Part Number</label>
+                                <input id='tcDetail7' class="form-control ng-pristine ng-valid ng-not-empty ng-touched" [(ngModel)]="snUpperLevel.ulPartNumber" type="text" readonly="" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'PART_NUMBER', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:28')">
+                            </div>
+                        </div>
+                        </div>                
+                        <tip-grid 
+                            #tcUpperLevelAuditGrid
+                            [gridContainer]= "tcUpperLevelAuditGridContainer" 
+                            [gridConfig]= "tcUpperLevelAuditGridConfig" 
+                            [results]= "tcUpperLevelAuditList" 
+                            
+                            [stateGenericName]= "tcUpperLevelAuditGridGenericName"
+                           
+                            [lang]= "vari[0]"
+                         > 
+                        </tip-grid>
+                        
+                        <div class="row">               
+                            <div class="slimAttachmentBar col-md-12 col-sm-12" >
+                                <div attr.title="{{vari[0].UPPER_LEVEL_COMMENTS}}" title="UPPER_LEVEL_COMMENTS">
+                                    <span>
+                                        <label class="wrap-lablel ng-binding" style="width:95px" >Upper Level Comments</label>
+                                        <label (click)="openZoomMemoForm(lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                                    </span>
+                                    <div>
+                                     <dx-html-editor id='tcDetailHTMLEditor1'
+                                        #upperLevelCommentsContainer1
+                                        [(value)]="upperLevelAuditComments"
+                                        [disabled] = 'false'>
+                                     </dx-html-editor>
+                                    </div>
+                                    <tip-attachment-bar
+                                    #upperLevelAuditAttachment
+                                    [vari]="vari"
+                                    [(settings)]="upperLevelAuditAttachSettings"
+                                    >
+                                    </tip-attachment-bar>
+                                </div>
+                            </div>
+                        </div>                       
+                        
+                        <tip-grid
+                            #tcLowerAuditGrid
+                            [gridContainer]= "tcLowerAuditGridContainer" 
+                            [gridConfig]= "tcLowerAuditGridConfig" 
+                            [results]= "tcLowerAuditList" 
+                           
+                            [stateGenericName]= "tcLowerAuditGridGenericName"
+                           
+                            [lang]= "vari[0]"
+                            >
+                        </tip-grid>                  
+                        
+                        <div class="row">               
+                            <div class="slimAttachmentBar col-md-12 col-sm-12">
+                                <div attr.title="{{vari[0].LOWER_LEVEL_COMMENTS}}" title="LOWER_LEVEL_COMMENTS">
+                                    <span>
+                                        <label class="wrap-lablel ng-binding" style="width:95px" >Lower Level Comments</label>
+                                        <label (click)="openZoomMemoForm(lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                                    </span>
+                                    <div id="lowerLevelCommentsContainer1" >
+                                        <dx-html-editor id='tcDetailHTMLEditor2'
+                                            #lowerLevelCommentsContainer1
+                                            [(value)]="lowerLevelAuditComments"
+                                           
+                                           ></dx-html-editor>
+                                    </div>
+                                    <tip-attachment-bar 
+                                    #lowerLevelAuditAttachment
+                                    class="dropdown ng-isolate-scope" 
+                                    [vari]="vari"
+                                    [(settings)]="lowerLevelAuditAttachSettings" 
+                                   ></tip-attachment-bar>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+            <div class="col-md-6">
+                <button id='tcDetailButton60' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" >{{vari[0].OK}}</button>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Select BOM Part Revision modal -->
+<!-- <div class="modal" id="tcBomPartRevisionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <label>{{vari[0].SELECT_BOM_PART_REVISION}}</label>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
+                        <input id='tcDetail8' type="text" class="form-control" readonly [(ngModel)]="upperLevelPartRevision" readonly/>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="pull-right">
+                            <button id='tcDetailButton61' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" >{{vari[0].CANCEL}}</button>
+                            <button id='tcDetailButton62' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="selectedUpperLevelPartRevision()">{{vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <tipgrid 
+                        gridcontainer= "tcSelectPartRevisionGridContainer" 
+                        gridconfig= "tcSelectPartRevisionGridConfig" 
+                        results= "tcSelectPartRevisionList" 
+                        gridcanedit= "false"
+                        stategenericname= "tcSelectPartRevisionGridGenericName"
+                        selectedgridlayoutconfig= "selectedGridLayoutConfig[tcSelectPartRevisionGridContainer]" 
+                        lang= "vari[0]"
+                        pagescope= "vm">
+                    </tipgrid> 
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!-- TC modify key data modal -->
+<div class="modal" #tcModifyKeyDataModal id="tcModifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <label (focus)="helpModalListener(vari[0].MODIFY_KEY_DATA, 'Modify_Key_Data', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:31')" > {{ vari[0].MODIFY_KEY_DATA }}</label>
+            </div>
+            <div class="modal-body">
+                <div class='row margin-btn-rows'>
+                    <div class="pull-right">
+                        <button id='tcDetailButton63' type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelModifyKeyData()" attr.title="{{vari[0].CANCEL}}" >{{vari[0].CANCEL}}</button>
+                        <button id='tcDetailButton64' type="button" class="btn btn-primary" data-dismiss="modal" [disabled]="isModelKeyDataFieldDisable()" attr.title="{{vari[0].OK}}" (click)="modifyKeyDataOk()">{{vari[0].OK}}</button>
+                    </div>
+                </div>
+                <div class='row'>
+                    <div class="col-md-12 col-sm-12 col-xs-12">   
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label >{{ vari[0].SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
+                                <input id='tcDetail9' class="form-control" [(ngModel)]="modifyTcRecord.ulSerialNumber" type="text" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:32')">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label >{{ vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
+                                <input id='tcDetail10' class="form-control required-field" list="partNumberMRUList" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" [(ngModel)]="modifyTcRecord.ulPartNumber" (blur)="getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:33')">
+                                <datalist id="partNumberMRUList" >
+                                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                                </datalist>
+                                <span (click)="openPartNumberFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label >{{ vari[0].OPERATION_CODE}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
+                                <input class="form-control" id="modifyTcRecord_ulOperation" (blur)="operationCodeBlurred(false)" [(ngModel)]="modifyTcRecord.ulOperation" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:34')"> <span (click)="openOperationFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6 col-xs-6">
+                                <label >{{vari[0].CONFIGURATION_COMPLETE}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6 col-xs-6">
+                                <input id='tcDetail11' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" (change)="deviceApprovalStatusChange()"
+                                [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T' || snUpperLevel.isConfigComplete != 'T'" 
+                                [(ngModel)]="modifyTcRecord.isConfigComplete" (focus)="helpModalListener(vari[0].CONFIGURATION_COMPLETE, 'Configuration_Complete', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:35')">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6 col-xs-6">
+                                <label>{{vari[0].DEVICE_APPROVED}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6 col-xs-6">
+                                <input id='tcDetail12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T' || snUpperLevel.deviceApproved != 'T'" 
+                                [(ngModel)]="modifyTcRecord.deviceApproved" (focus)="helpModalListener(vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:36')" >
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label >{{ vari[0].WORK_ORDER}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
+                                <input id='tcDetail13' class="form-control uppercase" list="workOrderMRUListMK" [(ngModel)]="modifyTcRecord.workOrder" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" (blur)="getWorkOrder(true)" type="text" [ngClass]="{'required-field': itemMasterRec.traceByWorkOrder == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:37')">
+                                <datalist id="workOrderMRUListMK" >
+                                    <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
+                                </datalist>
+                                <span (click)="openWorkOrderFindFormModal(true)" *ngIf="!isModelKeyDataFieldDisable()  && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div> 
+                        <hr style="margin-bottom: 2px">
+                        <hr style="margin-top: 2px">
+                        <div *ngIf="domain.showTraceCodes">
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].LOT_CODE}}</label>
+                                </div>
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <input id='tcDetail14' class="form-control" [(ngModel)]="modifyTcRecord.ulLotCode" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByLotCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:38')">
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].DATE_CODE}}</label>
+                                </div>
+                                <div class="col-md-5 col-sm-6 col-xs-6">    
+                                    <input id='tcDetail15' class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulDateCode" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByDateCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:39')">
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].HEAT_CODE}}</label>
+                                </div>
+                                <div class="col-md-5 col-sm-6 col-xs-6">    
+                                    <input id='tcDetail16' class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulHeatCode" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByHeatCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:40')">
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].TRACE_CODE}}</label>
+                                </div>
+                                <div class="col-md-5 col-sm-6 col-xs-6">    
+                                    <input id='tcDetail17' class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulTraceCode" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByTraceCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:41')">
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].RECEIVER_NUMBER}}</label>
+                                </div>
+                                <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
+                                    <input id='tcDetail18' class="form-control uppercase" list="receiverNumberMRUList" [(ngModel)]="modifyTcRecord.ulReceiverNumber" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByReceiverNumber == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:42')"><span (click)="openReceiverFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <datalist id="receiverNumberMRUList" >
+                                        <option *ngFor="let receiverNumberMRUData of receiverNumberMRUValues" value="{{receiverNumberMRUData}}">{{receiverNumberMRUData}}</option>
+                                    </datalist>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].INVENTORY_ITEM_NUMBER}}</label>
+                                </div>
+                                <div class="col-md-7 col-sm-6 col-xs-6">    
+                                    <input id='tcDetail19' class="form-control uppercase" [(ngModel)]="modifyTcRecord.inventoryItemNumber" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByInventoryItemNumber == 'T' }" name="none" autocomplete="off">
+                                    <span (click)="openInventoryItemNumberFindForm(true)" *ngIf="!isModelKeyDataFieldDisable() && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div> 
+                            <hr style="margin-bottom: 2px">
+                            <hr style="margin-top: 2px">
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12 col-sm-12 col-xs-12">    
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE}}">{{vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE}}</legend>
+                                    <div id="modifyUpperLevelCommentsContainer">
+
+                                     <dx-html-editor id='tcDetailHTMLEditor3'
+                                        #modifytcUpperLevelcomments
+                                        [(value)]="modifyTcRecord.upperLevelComments"
+                                       >
+                                     </dx-html-editor>
+                                    </div>
+                                </fieldset>
+                            </div> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="modal-footer">
+                <div class="pull-right">
+                    <button id='tcDetailButton65' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" >{{vari[0].CANCEL}}</button>
+                    <button id='tcDetailButton66' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="createTcConfigValidate()">{{vari[0].OK}}</button>
+                </div>
+            </div> -->
+        </div>
+    </div>
+</div>
+
+<!-- TC create modal -->
+<div class="modal modal-auto-scroll" #tcCreateModal id="tcCreateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <label> {{ vari[0].ENTER_NEW_CONFIGURATION }}</label>
+            </div>
+            <div class="modal-body">
+                <div class='row margin-btn-rows'>
+                    <div class="pull-right">
+                        <button id='tcDetailButton67' type="button" class="btn btn-default" data-dismiss="modal" (click)="tcCreateModalCancelClick()" attr.title="{{vari[0].CANCEL}}" >{{vari[0].CANCEL}}</button>
+                        <button id='tcDetailButton68' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="createTcConfigValidate()">{{vari[0].OK}}</button>
+                    </div>
+                </div>
+                <div class='row'>
+                    <div class="col-md-12 col-sm-12 col-xs-12">   
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label >{{ vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
+                                <input id='tcDetail20' class="form-control required-field" list="partNumberMRUListNC" [(ngModel)]="newTcRecord.ulPartNumber" [disabled]="domain.snSetup.snUniqueOrSnPn == 'S'" type="text" (blur)="getItemMasterRecordData()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'PART_NUMBER', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:43')">
+                                <datalist id="partNumberMRUListNC">
+                                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                                </datalist>
+                                <span (click)="(domain.snSetup.snUniqueOrSnPn != 'S') && openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>     
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label >{{ vari[0].PART_REVISION}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-6">    
+                                <input id='tcDetail21' class="form-control" maxlength = "20" [(ngModel)]="newTcRecord.ulPartRevision" [disabled]="domain.snSetup.revFromBomRecv != 'N'" type="text" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:44')">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label >{{ vari[0].OPERATION_CODE}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
+                                <input class="form-control" id="newTcRecord_ulOperation" (blur)="operationCodeBlurred(true)" [(ngModel)]="newTcRecord.ulOperation" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:45')"> <span (click)="openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label >{{ vari[0].DATE_CONFIGURATION_EFFECTIVE}}</label>
+                            </div>
+                            <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
+                                <tip-date-field
+                                    inputId="tcDetail22"
+                                    className="form-control"
+                                    [(value)]="newTcRecord.configEffDate"
+                                    [readOnly]="snPwadmin.allowEditConfigEffDate != 'T'">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">
+                                <!-- empty place -->
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-1">
+                                <input id='tcDetail23' [(ngModel)]="specifyUseTraceBom" type="checkbox" (change)="specifyUseTraceBomChanged()"
+                                (focus)="helpModalListener(vari[0].USE_TRACE_BOM, 'USE_TRACE_BOM', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:46')" />
+                            </div>
+                            <div class="col-md-8 col-sm-5 col-xs-5">
+                                <label for="tcDetail23">{{ vari[0].USE_TRACE_BOM}}</label>
+                            </div>
+                        </div> 
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">
+                                <!-- empty place -->
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-1">
+                                <input id='tcDetail24' [(ngModel)]="newTcRecord.popLowerLvlUsingWoPickList" type="checkbox" [disabled]="!newTcRecord.workOrder"
+                                (focus)="helpModalListener(vari[0].USE_WO_PICK_LIST, 'USE_WO_PICK_LIST', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:47')" />
+                            </div>
+                            <div class="col-md-8 col-sm-5 col-xs-5">
+                                <label for="tcDetail24">{{ vari[0].USE_WO_PICK_LIST}}</label>
+                            </div>
+                        </div> 
+                        <hr style="margin-bottom: 2px">
+                        <hr style="margin-top: 2px">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3 col-sm-6 col-xs-6">    
+                                <label >{{ vari[0].SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
+                                <input id='tcDetail25' class="form-control uppercase" [(ngModel)]="newTcRecord.ulSerialNumber" (blur)="getSerialNumbers()" type="text" [ngClass]="{'required-field': itemMasterRec.traceBySerialNumber == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'SERIAL_NUMBER_GLOBAL', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:48')"><span (click)="openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div> 
+                        <hr style="margin-bottom: 2px">
+                        <hr style="margin-top: 2px">
+                        <div *ngIf="domain.showTraceCodes">
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].LOT_CODE}}</label>
+                                </div>
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <input id='tcDetail26' class="form-control" [(ngModel)]="newTcRecord.ulLotCode" type="text" [ngClass]="{'required-field': itemMasterRec.traceByLotCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:49')">
+                                </div>
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].QUANTITY}}</label>
+                                </div>
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <input id='tcDetail27' class="form-control no-spin" [(ngModel)]="newTcRecord.quantity" type="text" validate-number min="1" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:50')">
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].DATE_CODE}}</label>
+                                </div>
+                                <div class="col-md-5 col-sm-6 col-xs-6">    
+                                    <input id='tcDetail28' class="form-control uppercase" [(ngModel)]="newTcRecord.ulDateCode" type="text" [ngClass]="{'required-field': itemMasterRec.traceByDateCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:51')">
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].HEAT_CODE}}</label>
+                                </div>
+                                <div class="col-md-5 col-sm-6 col-xs-6">    
+                                    <input id='tcDetail29' class="form-control uppercase" [(ngModel)]="newTcRecord.ulHeatCode" type="text" [ngClass]="{'required-field': itemMasterRec.traceByHeatCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:52')">
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].TRACE_CODE}}</label>
+                                </div>
+                                <div class="col-md-5 col-sm-6 col-xs-6">    
+                                    <input id='tcDetail30' class="form-control uppercase" [(ngModel)]="newTcRecord.ulTraceCode" type="text" [ngClass]="{'required-field': itemMasterRec.traceByTraceCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:53')">
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].WORK_ORDER}}</label>
+                                </div>
+                                <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
+                                    <input id='tcDetail31' class="form-control uppercase" list="workOrderMRUList" [(ngModel)]="newTcRecord.workOrder" (blur)="getWorkOrder()" type="text" [ngClass]="{'required-field': itemMasterRec.traceByWorkOrder == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:54')">
+                                    <datalist id="workOrderMRUList">
+                                        <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
+                                    </datalist>
+                                    <span (click)="openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].RECEIVER_NUMBER}}</label>
+                                </div>
+                                <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
+                                    <input id='tcDetail32' class="form-control uppercase" list="receiverNumberMRUListNC" [(ngModel)]="newTcRecord.ulReceiverNumber" type="text" [ngClass]="{'required-field': itemMasterRec.traceByReceiverNumber == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:55')"><span (click)="openReceiverFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <datalist id="receiverNumberMRUListNC">
+                                        <option *ngFor="let receiverNumberMRUData of receiverNumberMRUValues" value="{{receiverNumberMRUData}}">{{receiverNumberMRUData}}</option>
+                                    </datalist>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-6 col-xs-6">    
+                                    <label >{{ vari[0].INVENTORY_ITEM_NUMBER}}</label>
+                                </div>
+                                <div class="col-md-7 col-sm-6 col-xs-6">    
+                                    <input id='tcDetail33' class="form-control uppercase" [(ngModel)]="newTcRecord.inventoryItemNumber" type="text" [ngClass]="{'required-field': itemMasterRec.traceByInventoryItemNumber == 'T' }" name="none" autocomplete="off">
+                                    <span (click)="openInventoryItemNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div> 
+                            <hr style="margin-bottom: 2px">
+                            <hr style="margin-top: 2px">
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12 col-sm-12 col-xs-12">    
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].UPPER_LEVEL_COMMENTS}}">{{vari[0].UPPER_LEVEL_COMMENTS}}</legend>
+                                    <div id="newUpperLevelCommentsContainer">
+                                        <dx-html-editor id='tcDetailHTMLEditor4'
+                                            #newUpperLevelCommentsContainer
+                                            [(value)] = "newTcRecord.upperLevelComments"
+                                            [readOnly] = "false">
+                                        </dx-html-editor>
+                                    </div> 
+                                </fieldset>
+                            </div> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="modal-footer">
+                <div class="pull-right">
+                    <button id='tcDetailButton69' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" >{{vari[0].CANCEL}}</button>
+                    <button id='tcDetailButton70' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="createTcConfigValidate()">{{vari[0].OK}}</button>
+                </div>
+            </div> -->
+        </div>
+    </div>
+</div>
+
+<!-- BOM Part Rev Select -->
+<div class="modal2" #bomPartRevModal id="bomPartRevModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].SELECT_BOM_PART_REVISION}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-3 col-sm-4 col-xs-6">
+                        <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-4 col-xs-6">
+                        <input id='tcDetail34' type="text" class="form-control" readonly [(ngModel)]="newTcRecord.traceBomPartRev" name="none" autocomplete="off"
+                        g-focus="helpModalListener(vari[0].UPPER_LEVEL_PART_REVISION, 'UPPER_LEVEL_PART_REVISION', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:56')" >
+                    </div>
+                </div>  
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-12">  
+                        <label>{{ vari[0].INFO_SELECT_PART_REV_FROM_LIST_FOR_TC }}</label>
+                    </div>
+                </div> 
+                <div class="row margin-btn-rows">  
+                    <div class="col-md-12">   
+                        <span style="color: red">{{ partSelectWarnMessage }}</span>
+                    </div>
+                </div> 
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tip-grid
+                            #selectBOMPartRev
+                            [gridContainer]="selectBOMPartRevContainer"
+                            [gridConfig]="bomPartRevGridConfig"
+                            [results]= "snBOMUpperList"
+                            [lang]="vari[0]"
+                           >
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='tcDetailButton71' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (mousedown)="cancelBomPartRevModal()"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='tcDetailButton72' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="okBomPartRevModal()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- loginId Find Form -->
+<div class="modal" #devicesNotApproved id="devicesNotApproved" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].DEVICES_NOT_APPROVED}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="col-sm-12">
+                            <tip-grid 
+                                #deviceApprovalListGrid
+                                [gridContainer]="deviceApprovalListGridContainer" 
+                                [gridConfig]="deviceApprovalListGridConfig"
+                                [results]="deviceApprovalListGridData">
+                            </tip-grid>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button id='tcDetailButton73' class="btn btn-primary pull-right" type="button" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                            {{vari[0].OK}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Shelf Life Expiration Update Modal -->
+<div class="modal" #shelfLifeUpdateModal id="shelfLifeUpdateModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width:60%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].INVENTORY_ITEM_NUMBER_UPDATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vari[0].INVENTORY_ITEM_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vari[0].ITEM_MASTER_SHELF_LIFE_DAYS}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input id='tcDetail35' type="text" class="form-control input-sm" [(ngModel)]="shelfLifeUpdateModalData.inventoryItemNumber" readonly/>
+                    </div>
+                    <div class="col-md-6">
+                        <input id='tcDetail36' type="text" class="form-control input-sm" [(ngModel)]="shelfLifeUpdateModalData.shelfLife" readonly/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vari[0].ITEM_MASTER_ROOM_LIFE_MINUTES }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vari[0].REMAINING_ROOM_MINUTES }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input id='tcDetail37' type="text" class="form-control input-sm" [(ngModel)]="shelfLifeUpdateModalData.roomLifeMinutes" readonly/>
+                    </div>
+                    <div class="col-md-6">
+                        <input id='tcDetail38' type="text" class="form-control input-sm required-field" [(ngModel)]="shelfLifeUpdateModalData.remainingRoomMinutes"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vari[0].DATE_OF_MANUFACTURE }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vari[0].SHELF_LIFE_EXPIRATION_DATE }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <tip-date-field
+                            inputId="tcDetail39"
+                            className="form-control input-sm"
+                            [(value)]="shelfLifeUpdateModalData.manufactureDate"
+                            (onValueChanged)="calculateShelfLifeExpirationDate()">
+                        </tip-date-field>
+                    </div>
+                    <div class="col-md-6">
+                        <tip-date-field
+                            inputId="tcDetail40"
+                            className="form-control input-sm required-field"
+                            [(value)]="shelfLifeUpdateModalData.shelfLifeExpirationDate">
+                        </tip-date-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vari[0].STORAGE_LOCATION_ASSET_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vari[0].STOCK_ROOM_LOCATION }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input id='tcDetail41' type="text" class="form-control uppercase" [(ngModel)]="shelfLifeUpdateModalData.toolNum"  (blur)="findStorageLocationOnBlur()" [ngClass]="{'required-field': imSetup.reqToolNum == 'T' }">
+                        <span (click)="openAssetNumberFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-md-6">
+                        <select #stockRoomLocation id="stockRoomLocation" [(ngModel)]="shelfLifeUpdateModalData.stockRoomLocation"
+                                class="form-control"
+                                [ngClass]="{'required-field': imSetup.stockRoomLocationValidate === 'V'}">
+                                <!-- <option *ngFor="let temp.location as (temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : '')) of domain.gtLocationList" value="{{temp.location}}">{{temp.location}}</option> -->
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="col-md-6">
+                    <button id='tcDetailButton74' type="button" class="btn btn-sm btn-primary pull-left" (click)="shelfLifeUpdateModalClickUpdate()" >{{vari[0].UPDATE_FROM_LAST_RECORD}}</button>
+                </div>
+                <div class="col-md-6">
+                    <button id='tcDetailButton75' type="button" class="btn btn-sm btn-primary pull-right" (click)="shelfLifeUpdateModalClickOk()">{{vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NC Process Print -->
+<div class="modal" id="processReport" tabindex="-1" style = "z-index: 1050;"  role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button id='tcDetailButton76' type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vari[0].CONFIGURATION_MANAGEMENT}}</h5>
+                <div class="modal-title text-right">
+                    <button id='tcDetailButton77' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='tcDetailButton78' type="button" class="btn-sm btn-primary" [disabled] = "processReport.generateLabelFiles" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="row" style="margin-bottom:60px">
+                            <div class="col-sm-6" style="text-align: right;">
+                                <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-6">
+                                <select id='tcDetailDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportSetupType">
+                                    <option *ngFor="let x of domain.reportTypeList" value="{{x}}">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-bottom:60px">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcDetail42' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.serialNumber"
+                                    [disabled]=""/>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row" style="margin-bottom:60px">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcDetail43' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.partNumber" list="partNumberMRUList"
+                                    [disabled]="">
+                                <datalist id="partNumberMRUList">
+                                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                                </datalist>
+                                <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row" style="margin-bottom:60px"> 
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <input id='tcDetail44' type="checkbox" [(ngModel)]="processReport.limitNoOfLvls" (change) = "triggerLimitInput()"/>
+                                    <label>{{vari[0].LIMT_NO_OF_LVL}}</label>
+                                    <input id='tcDetail45' type="number" min="0" max="100" validate-number [(ngModel)]="processReport.levelLimit" [disabled]="disableLimitInput">
+                                </div> 
+                            </div>
+                            <div class="pull-right">
+                                <label><i>{{vari[0].INCLUDED_IN_NUMBER_OF_LEVEL}}</i></label>
+                            </div>
+                        <br>
+                        </div>
+                         <br>
+                        <div class="row">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].LOT_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcDetail46' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.lotCode"
+                                    [disabled]="domain.snSetup.activateTraceItemConfig != 'T'"/>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].DATE_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcDetail47' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.dateCode"
+                                    [disabled]="true"/>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].HEAT_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcDetail48' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.heatCode"
+                                    [disabled]="true"/>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].TRACE_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcDetail49' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.traceCode"
+                                    [disabled]="true"/>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].WORK_ORDER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcDetail50' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.workOrder"
+                                    [disabled]="true"/>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row"> 
+                            <div class="col-sm-12">
+                                <div class="text-center">
+                                    <label>{{vari[0].INCLUDE_PART_NUMBER_DESC}}</label>
+                                    <input id='tcDetail51' type="checkbox" [(ngModel)]="processReport.includePartDesc" [disabled]="printRelAttachDisable"/>
+                                </div> 
+                            </div>
+                        </div>
+                        <div class="row"> 
+                            <div class="col-sm-12">
+                                <div class="text-center">
+                                    <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                    <input id='tcDetail52' type="checkbox" [(ngModel)]="processReport.includeImageHeader" [disabled]="printRelAttachDisable"/>
+                                </div> 
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].REPORT_SELECTION}}</legend>
+                            <div class="row" style="margin-bottom:60px">
+                                <div class="col-sm-12">
+                                    <input id='tcDetail53' type="radio" [(ngModel)]="processReport.reportType" (change)="reportTypeChanged()" value="configManagement"/>
+                                    <label>{{vari[0].CONFIG_MANAG_REPORT}}</label>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:60px">
+                                <div class="col-sm-12">
+                                    <input id='tcDetail54' type="radio" [(ngModel)]="processReport.reportType" (change)="reportTypeChanged()" value="deviceHistory"/>
+                                    <label>{{vari[0].DEVICE_HISTORY_REPORT}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].CONFIGURATION_MANAGEMENT_REPORT_OPTION}}</legend>
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border">{{vari[0].REPORT_SELECTION}}</legend>
+                                <div class="row" style="margin-bottom:60px">
+                                    <div class="col-sm-12">
+                                        <input id='tcDetail55' type="radio" [(ngModel)]="processReport.reportOptionConfig" [disabled] = "disableConfigManagementReportOpt"  value="byChain"/>
+                                        <label>{{vari[0].CONFIGURATION_MANAGEMENT_BY_CHAIN}}</label>
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-bottom:60px">
+                                    <div class="col-sm-12">
+                                        <input id='tcDetail56' type="radio" [(ngModel)]="processReport.reportOptionConfig" [disabled] = "disableConfigManagementReportOpt"  value="byLevel"/>
+                                        <label>{{vari[0].CONFIGURATION_MANAGEMENT_BY_LEVEL}}</label>
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-bottom:60px">
+                                    <div class="col-sm-12">
+                                        <input id='tcDetail57' type="radio" [(ngModel)]="processReport.reportOptionConfig" [disabled] = "disableConfigManagementReportOpt" value="byTrace"/>
+                                        <label>{{vari[0].TRACE_ITEM_CONFIGURATION}}</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <div class="row"> 
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].INCLUDE_NCS}}</label>
+                                        <input id='tcDetail58' type="checkbox" [(ngModel)]="processReport.includeNcs"  [disabled] = "disableConfigManagementReportOpt"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].GENERATE_LABEL_FILE}}</label>
+                                        <input id='tcDetail59'  [disabled] = "disableConfigManagementReportOpt" type="checkbox" [(ngModel)]="processReport.generateLabelFiles" (change)="useSupplierEmailChanged()"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].INCLUDE_COMMENTS}}</label>
+                                        <input id='tcDetail60' type="checkbox" [(ngModel)]="processReport.includeComments" [disabled] = "disableConfigManagementReportOpt"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].INCLUDE_CUSTOMER_SERIAL_NUMBERS}}</label>
+                                        <input id='tcDetail61' type="checkbox" [(ngModel)]="processReport.includeCustomSerialNum"  [disabled] = "disableConfigManagementReportOpt"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].DEVICE_HISTORY_REPORT_OPTION}}</legend>
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border">{{vari[0].REPORT_SELECTION}}</legend>
+                                <div class="row" style="margin-bottom:60px">
+                                    <div class="col-sm-12">
+                                        <input id='tcDetail62' type="radio" [(ngModel)]="processReport.reportOptionDevice" [disabled] = "disableDeviceHistoryReportOpt" value="byHistory"/>
+                                        <label>{{vari[0].DEVICE_HISTORY_REPORT}}</label>
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-bottom:60px">
+                                    <div class="col-sm-12">
+                                        <input id='tcDetail63' type="radio" [(ngModel)]="processReport.reportOptionDevice" [disabled] = "disableDeviceHistoryReportOpt"  value="byHistoryException"/>
+                                        <label>{{vari[0].DEVICE_HISTORY_EXCEPTION_REPORT}}</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<tip-ri-trace-select *ngIf="tipRiTraceSelectComponent.componentLoaded" [lang]="vari[0]"
+    (onOkClicked)="thisContext.tcDetailService.riTraceSelectGridClickOK($event, thisContext)"
+    (onCancelClicked)="thisContext.tcDetailService.riTraceSelectGridClickCancel($event, thisContext)"
+    (onEditReceiverNumber)="thisContext.tcDetailService.editReceiverNumber(thisContext)">
+</tip-ri-trace-select>
+
+<tip-uid-form [lang]="vari[0]" *ngIf="uidForm.componentLoaded"></tip-uid-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-serial-assign-find-form [lang]="vari[0]" [partNumValue]="newTcRecord.ulPartNumber" [woValue]="newTcRecord.workOrder" *ngIf="serialAssignFindForm.componentLoaded" (onOkClicked)="serialAssignFindFormGridClickOK($event)"></tip-serial-assign-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-receiver-find-form [lang]="vari[0]" *ngIf="receiverFindForm.componentLoaded" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
+<tip-inventory-item-number-find-form [lang]="vari[0]" *ngIf="inventoryItemNumberFindForm.componentLoaded" (onOkClicked)="selectInventoryItemNumberFind($event)"></tip-inventory-item-number-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.assetNumber" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+
+<ng-template #llPartNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  *ngIf = "gridCanEdit"
+            class="fa fa-ellipsis-v pull-right cell-findform"
+           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #llPartNumberEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.value" [maxLength]="50"
+                     [inputAttr]="{'style': 'text-transform: uppercase'}"
+                     (onValueChanged)="partNumberValueChanged($event, options)"
+                     >
+        </dx-text-box>
+        <i  *ngIf="gridCanEdit"
+           class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #traceCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template>
+
+<ng-template #traceCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.value" [maxLength]="60"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="traceCodeValueChanged($event, options)"
+        ></dx-text-box>
+    </div>
+</ng-template>
+
+<ng-template #inventoryItemNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+     
+    </div>
+</ng-template>
+
+<ng-template #inventoryItemNumberEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.value" [maxLength]="60"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="inventoryItemNumberValueChanged($event, options)"
+        ></dx-text-box>
+    </div>
+</ng-template>
+
+<ng-template #containerViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template>
+
+<ng-template #containerEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box
+            [value]="options.value" [maxLength]="50"
+            (onValueChanged)="containerValueChanged($event, options)"
+        ></dx-text-box>
+    </div>
+</ng-template>
+
+<ng-template #workOrderViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+     
+        <i  *ngIf = "gridCanEdit"
+            class="fa fa-ellipsis-v pull-right cell-findform"
+           (click)="openWorkOrderFindMoadlFromGrid(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #workOrderEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.value" [maxLength]="50"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="workOrderValueChanged($event, options)"
+        ></dx-text-box>
+        <i  *ngIf="gridCanEdit"
+            class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openWorkOrderFindMoadlFromGrid(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #receiverNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+     
+        <i  *ngIf = "gridCanEdit"
+            class="fa fa-ellipsis-v pull-right cell-findform"
+           (click)="openReceiverFindModlaFromGrid(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #receiverNumberEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.value" [maxLength]="50"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="receiverNumberValueChanged($event, options)"
+        ></dx-text-box>
+        <i  *ngIf="gridCanEdit"
+           class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+           (click)="openReceiverFindModlaFromGrid(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #storedUidViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template>
+
+<ng-template #storedUidEditTemplate let-options="options">
+    <div class="cell-findform-editbox"
+    [ngClass]="{'tip-required-traceability-blue-background': shouldPaintCellBackgroundInBlue(options.data.traceByUid, options.data.llComponentType)}">
+        <dx-text-box 
+            [value]="options.value" [maxLength]="90"
+            (onValueChanged)="storedUidValueChanged($event, options)"
+        ></dx-text-box>
+    </div>
+</ng-template>
+

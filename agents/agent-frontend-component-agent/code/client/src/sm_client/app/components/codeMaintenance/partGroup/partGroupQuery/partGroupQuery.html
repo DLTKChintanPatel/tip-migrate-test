@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showChildQueryCheckBox] = "true" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].PART_GROUP}}</label>
+                    <input id='partGroupQuery1' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.partGroup" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', '17f1a2361783cb494fc0a885b3c67d0148ce08ad34b254fa95cf6d34394b3b7a:1')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input id='partGroupQuery2' type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.partGroupDesc" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '17f1a2361783cb494fc0a885b3c67d0148ce08ad34b254fa95cf6d34394b3b7a:2')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].CLAUSE_ID}}</label>
+                        <input id='partGroupQuery3' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.queryData.clauseCode" capitalize="true" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].CLAUSE_ID, 'Clause_ID', '17f1a2361783cb494fc0a885b3c67d0148ce08ad34b254fa95cf6d34394b3b7a:3')" 
+                        >
+                </div>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-query>

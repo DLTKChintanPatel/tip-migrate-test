@@ -1,0 +1,100 @@
+<!-- --ignore-html-conversion -->
+<div id="amTypeValidation" class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id='amTypeValidation1' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                [disabled]="domain.isScreenReadOnly" 
+                                tipTrueFalseValue
+                                trueValue="T" 
+                                falseValue="F"
+                                [(ngModel)]="domain.currentSelectedRecord.alwDateInspEdit"
+                                (ngModelChange)="dataChanged()"
+                                (focus)="helpModalListener(vari[0].ALLOW_ENTRY_OF_DATE_STARTED_FIELD, 'Allow_Entry_of_Date', '79fdec469c5ffdd07842ef432c01915eece5edf42b5c07ea391eaf8e112939e2:1')" 
+                            />
+                            {{vari[0].ALLOW_ENTRY_OF_DATE_STARTED_FIELD}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id='amTypeValidation2' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                [disabled]="domain.isScreenReadOnly" 
+                                tipTrueFalseValue
+                                trueValue="T" 
+                                falseValue="F"
+                                [(ngModel)]="domain.currentSelectedRecord.alwDateCompleteEdit"
+                                (ngModelChange)="dataChanged()"
+                                (focus)="helpModalListener(vari[0].ALLOW_ENTRY_OF_DATE_COMPLETED_FIELD, 'Allow_Entry_of_Date', '79fdec469c5ffdd07842ef432c01915eece5edf42b5c07ea391eaf8e112939e2:2')" 
+                            />
+                            {{vari[0].ALLOW_ENTRY_OF_DATE_COMPLETED_FIELD}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-md-12">
+                        <label>{{vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}</label>
+                        <select id='amTypeValidationDropdown1' [disabled]="domain.isScreenReadOnly"  class="form-control" [(ngModel)]="domain.currentSelectedRecord.reqPassFail" 
+                        (ngModelChange)="dataChanged()" style="width:auto; display:inline"
+                        (focus)="helpModalListener(vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED, 'Requirement_Verification', '79fdec469c5ffdd07842ef432c01915eece5edf42b5c07ea391eaf8e112939e2:3')" >
+                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div> 
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id='amTypeValidation3' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                [disabled]="domain.isScreenReadOnly" 
+                                tipTrueFalseValue
+                                trueValue="T" 
+                                falseValue="F"
+                                [(ngModel)]="domain.currentSelectedRecord.reqSupSiteCode"
+                                (ngModelChange)="dataChanged()"
+                                (focus)="helpModalListener(vari[0].REQUIRE_A_SUPPLIER_SITE_CODE_TO_BE_ENTERED_WHEN_INITIATING_AN_AUDIT_ON_THE_AUDIT_PROCESS_SCREEN, 'Require_Supplier_Site_Code_when', '79fdec469c5ffdd07842ef432c01915eece5edf42b5c07ea391eaf8e112939e2:4')" 
+                            />
+                            {{vari[0].REQUIRE_A_SUPPLIER_SITE_CODE_TO_BE_ENTERED_WHEN_INITIATING_AN_AUDIT_ON_THE_AUDIT_PROCESS_SCREEN}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id='amTypeValidation4' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                [disabled]="domain.isScreenReadOnly" 
+                                tipTrueFalseValue
+                                trueValue="T" 
+                                falseValue="F"
+                                [(ngModel)]="domain.currentSelectedRecord.reqApprovalBeforeComplete"
+                                (ngModelChange)="dataChanged()"
+                                (focus)="helpModalListener(vari[0].REQUIRE_APPROVAL_OF_AN_AUDIT_PRIOR_TO_COMPLETION, 'Require_Approval_of_an_Audit', '79fdec469c5ffdd07842ef432c01915eece5edf42b5c07ea391eaf8e112939e2:5')" 
+                            />
+                            {{vari[0].REQUIRE_APPROVAL_OF_AN_AUDIT_PRIOR_TO_COMPLETION}}
+                        </label>
+                    </div>
+                </div>    
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id='amTypeValidation5' type="checkbox"
+                                [disabled]="domain.isScreenReadOnly" 
+                                tipTrueFalseValue
+                                trueValue="T" 
+                                falseValue="F"
+                                [(ngModel)]="domain.currentSelectedRecord.amTypeExt.useAmTypePassFailCodeRel"
+                                (ngModelChange)="dataChanged()"
+                                (focus)="helpModalListener(vari[0].USE_AM_TYPE_TO_PASS_OR_FAIL_CODE_RELATION, 'Use_Am_Type_To_Pass_Or_Fail_Code_Relation', '79fdec469c5ffdd07842ef432c01915eece5edf42b5c07ea391eaf8e112939e2:5')" 
+                            />
+                            {{vari[0].USE_AM_TYPE_TO_PASS_OR_FAIL_CODE_RELATION}}
+                        </label>
+                    </div>
+                </div>  
+            </div>
+        </div>
+    </div>
+</div>
+

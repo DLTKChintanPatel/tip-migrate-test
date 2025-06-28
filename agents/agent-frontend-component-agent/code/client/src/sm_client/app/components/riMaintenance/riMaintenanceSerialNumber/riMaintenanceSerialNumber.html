@@ -1,0 +1,173 @@
+<!-- --ignore-html-conversion -->
+<!--Trace by Serial model -->
+<div class="modal" #rimaintenanceserialnumber id="rimaintenanceserialnumber" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vari[0].ADD_SERIALS_TO_AN_INSPECTION}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8 col-sm-8">
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input id='riMaintenanceSerialNumber1' type="text" class="form-control input-width" [(ngModel)]="serialNumberParams.partNumber" readonly name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:0')" >
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label attr.title="{{vari[0].LOT_QTY}}">{{vari[0].LOT_QTY}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input id='riMaintenanceSerialNumber2' type="text" class="form-control input-width" readonly [(ngModel)]="serialNumberParams.lotQty" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].LOT_QTY, 'Lot_Quantity', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:1')" >
+                            </div>
+                            <div class="col-md-2 text-right">
+                                <label attr.title="{{vari[0].TOTAL_SNS}}">{{vari[0].TOTAL_SNS}}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input id='riMaintenanceSerialNumber3' type="text" class="form-control input-width" readonly [(ngModel)]="serialNumberParams.numberOfSn" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].TOTAL_SNS, 'TOTAL_SNS', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:2')" >
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label attr.title="{{vari[0].SN_PATTERN_FORMAT}}">{{vari[0].SN_PATTERN_FORMAT}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input id='riMaintenanceSerialNumber4' type="text" [disabled]="domain.isScreenReadOnly" class="form-control input-width" [(ngModel)]="serialNumberParams.serialPattern"
+                                    capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:3')" >
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label attr.title="{{vari[0].STARTING_SERIAL_NUMBER}}">{{vari[0].STARTING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input id='riMaintenanceSerialNumber5' type="text" [disabled]="domain.isScreenReadOnly" class="form-control input-width" [(ngModel)]="serialNumberParams.startSerialNum"
+                                    capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:4')" >
+                            </div>
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-4 text-right">
+                                <label attr.title="{{vari[0].ENDING_SERIAL_NUMBER}}">{{vari[0].ENDING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input id='riMaintenanceSerialNumber6' type="text" [disabled]="domain.isScreenReadOnly" class="form-control input-width" [(ngModel)]="serialNumberParams.endSerialNum"
+                                    capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'd5178a63518944de43ebbc490f0b2cd149bb0c028dd3ccecb6daadc9f0a55088:5')" >
+                            </div>
+                        </div>
+                        <div [hidden]="!invalidSerialRange" class="alert alert-danger">
+                            <strong>{{invalidSerialRangeMessage}}</strong>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <button id='riMaintenanceSerialNumberButton1' type="button" [disabled]="domain.isScreenReadOnly" class="btn btn-default" attr.title="{{vari[0].CLEAR }}"
+                                    (click)="clearSerialFields()">
+                                    <div class="fixed-length" style="width: 40px;">{{ vari[0].CLEAR }}</div>
+                                </button>
+                            </div>
+                            <div class="col-sm-3">
+                                <button id='riMaintenanceSerialNumberButton2' type="button" [disabled]="domain.isScreenReadOnly" class="btn btn-default" attr.title="{{vari[0].ADD }}"
+                                    (click)="generateSerialNums()">
+                                    <div class="fixed-length" style="width: 40px;">{{ vari[0].ADD }}</div>
+                                </button>
+                            </div>
+                            <div class="col-sm-3">
+                                <button id='riMaintenanceSerialNumberButton3' type="button" [disabled]="domain.isScreenReadOnly || disOkRemoveSerialBtn" class="btn btn-default" 
+                                    attr.title="{{vari[0].REMOVE }}" (click)="removeSerialNum()">{{
+                                    vari[0].REMOVE }} </button>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top: 5px;">
+                            <div class="col-sm-6">
+                                <button id='riMaintenanceSerialNumberButton4' type="button" [disabled]="domain.isScreenReadOnly" class="btn btn-default" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
+                                    <div class="fixed-length" style="width: 160px;">{{vari[0].ADD_SERIALS_FROM_FILE}}</div>
+                                </button>
+                                <label class="smallText" attr.title="{{vari[0].TXT_FILES_ONLY}}">{{vari[0].TXT_FILES_ONLY}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-4">
+                        <tip-grid 
+                            [gridContainer]="RISerialGridContainer" 
+                            [gridConfig]="serialGridConfig"
+                            [results]="RISerialData">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='riMaintenanceSerialNumberButton5' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                    <div class="fixed-length" style="width: 50px;">{{ vari[0].CANCEL }}</div>
+                </button>
+                <button id='riMaintenanceSerialNumberButton6' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}"
+                    (click)="clickOK()">
+                    <div class="fixed-length" data-dismiss="modal" style="width: 30px;">{{ vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal dialogs-->
+<div class="modal3" #warningMessRiSerial id="warningMessRiSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='riMaintenanceSerialNumberButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                    (click)="warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal dialogs-->
+<div class="modal3" #warningModalRiSerial id="warningModalRiSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='riMaintenanceSerialNumberButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal3" #confirmModalRiSerial id="confirmModalRiSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{infoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='riMaintenanceSerialNumberButton9' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}"
+                    (click)="confirmModalClickYes()">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].YES }}</div>
+                </button>
+                <button id='riMaintenanceSerialNumberButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"
+                    (click)="confirmModalClickNo()">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].NO }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

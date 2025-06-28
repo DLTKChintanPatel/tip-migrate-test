@@ -1,0 +1,345 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12 col-xs-12 pull-left">
+            <button id='itemMasterControlButton1' class="btn btn-md btn-primary"
+                    [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
+                    (click)="openAuditTrail()">{{ vari[0].AUDIT_TRAIL}}</button>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <tip-grid
+                #itemMasterControlGrid
+                [gridContainer]="itemMasterControlListGridContainer"
+                [gridConfig]="itemMasterControlListGridConfig"
+                [results]="itemMasterControlList"
+                [lang]="vari[0]"
+                [stateGenericName]="itemMasterControlListGenericName"
+                [gridHelper]="gridHelper">
+            </tip-grid>
+        </div>
+    </div>
+    <div class="row ">
+        <div class="col-md-12 col-sm-12">
+            <label>{{ vari[0].REASON_FOR_HOLD }}</label>
+            <dx-html-editor id='itemMasterControlHTMLEditor1' #itemMasterControlEditor
+                            [(value)]="reasonForHold"
+                            readOnly="true"
+            ></dx-html-editor>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <tip-attachment-bar
+                #itemHoldAttachment
+                [vari]="vari"
+                [(settings)]="itemHoldAttachSettings"
+            ></tip-attachment-bar>
+        </div>
+    </div>
+</div>
+
+<!-- Item Master Control Form -->
+<div class="modal" #itemMasterControlAuditModal tabindex="-1" role="dialog" data-backdrop="static"
+     aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
+        <div class="modal-content" readonly>
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].ITEM_MASTER_CONTROL}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tip-grid
+                            #auditTrailGrid
+                            [gridContainer]="itemMasterControlAuditListGridContainer"
+                            [gridConfig]="itemMasterControlAuditListGridConfig"
+                            [results]="itemMasterControlAuditList"
+                            [lang]="vari[0]"
+                            [stateGenericName]="itemMasterControlAuditListGenericName"
+                            [gridHelper]="auditTrailGridHelper">
+                        </tip-grid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                        <label for="partNumber">{{vari[0].PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" class="form-control input-sm" size="20" id="partNumber" readonly
+                               [(ngModel)]="currentAuditRecord.partNumber" name="partNumber"
+                               autocomplete="off"
+                               (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:0')">
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="checkbox">
+                            <label><input id='itemMasterControl1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="true"
+                                          [(ngModel)]="currentAuditRecord.activeHold">{{vari[0].HOLD_IS_ACTIVE}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-horizontal">
+                        <div class="col-sm-6">
+                            <div class="checkbox">
+                                <label><input id='itemMasterControl2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                              [disabled]="true"
+                                              [(ngModel)]="currentAuditRecord.holdWoClose">{{vari[0].HOLD_CLOSING_WO}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="checkbox">
+                                <label><input id='itemMasterControl3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                              [disabled]="true"
+                                              [(ngModel)]="currentAuditRecord.holdSnAssign">{{vari[0].HOLD_SN_ASSIGN}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-horizontal">
+                        <div class="col-sm-6">
+                            <div class="checkbox">
+                                <label><input id='itemMasterControl4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                              [disabled]="true"
+                                              [(ngModel)]="currentAuditRecord.holdCompleteConfig">{{vari[0].HOLD_COMPLETE_CONFIG}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="checkbox">
+                                <label><input id='itemMasterControl5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                              [disabled]="true"
+                                              [(ngModel)]="currentAuditRecord.holdDeviceApproval">{{vari[0].HOLD_DEVICE_APPROVAL}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input id='itemMasterControl6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="true"
+                                          [(ngModel)]="currentAuditRecord.holdConfigLower">{{vari[0].HOLD_CONFIG_LOWER}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input id='itemMasterControl7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="true"
+                                          [(ngModel)]="currentAuditRecord.holdInternalSn">{{vari[0].HOLD_INTERNAL_SN}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input id='itemMasterControl8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="true"
+                                          [(ngModel)]="currentAuditRecord.holdScanStock">{{vari[0].HOLD_SCAN_STOCK}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input id='itemMasterControl9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="true"
+                                          [(ngModel)]="currentAuditRecord.holdTestInspect">{{vari[0].HOLD_TEST_INSPECT}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input id='itemMasterControl10' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="true"
+                                          [(ngModel)]="currentAuditRecord.holdCompleteInspect">{{vari[0].HOLD_COMPLETE_INSPECT}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input id='itemMasterControl11' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="true"
+                                          [(ngModel)]="currentAuditRecord.holdRiInspect">{{vari[0].HOLD_RI_INSPECT}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input id='itemMasterControl12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="true"
+                                          [(ngModel)]="currentAuditRecord.holdCompleteSfeOperation">{{vari[0].HOLD_COMPLETE_SFE_OPERATION}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input id='itemMasterControl13' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="true"
+                                          [(ngModel)]="currentAuditRecord.holdBeginInspect">{{vari[0].HOLD_BEGIN_INSPECT}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input id='itemMasterControl14' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="true"
+                                          [(ngModel)]="currentAuditRecord.holdBeginRiInspect">{{vari[0].HOLD_BEGIN_RI_INSPECT}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="checkbox">
+                            <label><input id='itemMasterControl15' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                          [disabled]="true"
+                                          [(ngModel)]="currentAuditRecord.holdBeginSfeOperation">{{vari[0].HOLD_BEGIN_SFE_OPERATION}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-2">
+                        <label for="revision">{{vari[0].REVISION}}</label>
+                    </div>
+                    <div class="col-sm-2" style="padding-left:0">
+                        <input type="text" class="form-control input-sm" size="10" id="revision" readonly
+                               [(ngModel)]="currentAuditRecord.revision" name="revision"
+                               autocomplete="off"
+                               (focus)="helpModalListener(vari[0].REVISION, 'Revision', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:1')">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="whoModified">{{vari[0].REVISED_BY}}</label>
+                    </div>
+                    <div class="col-sm-2" style="padding-left:0">
+                        <input type="text" class="form-control input-sm" size="10" id="whoModified" readonly
+                               [(ngModel)]="currentAuditRecord.whoModified" name="whoModified"
+                               autocomplete="off"
+                               (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:2')">
+                        <span class="form-control-feedback"
+                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 42px);"
+                              (click)="drilldownRevisedBy()">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="dateModified">{{vari[0].DATE_REVISED}}</label>
+                    </div>
+                    <div class="col-sm-2" style="padding-left:0">
+                        <input type="text" class="form-control input-sm" size="10" id="dateModified" readonly
+                               [(ngModel)]="dateModified" name="dateModified" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:3')">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-2">
+                        <label for="businessUnit">{{vari[0].BUSINESS_UNIT}}</label>
+                    </div>
+                    <div class="col-sm-2" style="padding-left:0">
+                        <input type="text" class="form-control input-sm" size="10" id="businessUnit" readonly
+                               [(ngModel)]="currentAuditRecord.businessUnit" name="businessUnit"
+                               autocomplete="off"
+                               (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:4')">
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="whoHeld">{{vari[0].HELD_BY}}</label>
+                    </div>
+                    <div class="col-sm-2" style="padding-left:0">
+                        <input type="text" class="form-control input-sm" size="10" id="whoHeld" readonly
+                               [(ngModel)]="currentAuditRecord.whoHeld" name="whoHeld" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].HELD_BY, 'HELD_BY', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:5')">
+                        <span class="form-control-feedback"
+                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 42px);"
+                              (click)="drilldownHeldBy()">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="dateHeld">{{vari[0].DATE_HELD}}</label>
+                    </div>
+                    <div class="col-sm-2 " style="padding-left:0">
+                        <input type="text" class="form-control input-sm" size="10" id="dateHeld" readonly
+                               [(ngModel)]="dateHeld" name="dateHeld" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].DATE_HELD, 'DATE_HELD', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:6')">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span></span>
+                    </div>
+                    <div class="col-sm-2">
+                        <span></span>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="whoReleased">{{vari[0].RELEASED_BY}}</label>
+                    </div>
+                    <div class="col-sm-2 " style="padding-left:0">
+                        <input type="text" class="form-control input-sm" size="10" id="whoReleased" readonly
+                               [(ngModel)]="currentAuditRecord.whoReleased" name="whoReleased"
+                               autocomplete="off"
+                               (focus)="helpModalListener(vari[0].RELEASED_BY, 'RELEASED_BY', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:7')">
+                        <span class="form-control-feedback"
+                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 42px);"
+                              (click)="drilldownReleasedBy()">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span>
+                    </div>
+                    <div class="col-sm-2">
+                        <label for="dateReleased">{{vari[0].DATE_RELEASED}}</label>
+                    </div>
+                    <div class="col-sm-2 ">
+                        <input type="text" class="form-control input-sm" size="10" id="dateReleased" readonly
+                               [(ngModel)]="dateReleased" name="dateReleased" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].DATE_RELEASED, 'Date_Released', '8268e4b3e0a588cff9c74db8fd684c8fcf84ad5f88715883db6a3d4332d72888:8')">
+                    </div>
+                </div>
+
+                <!-- Hold Comments -->
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].HOLD_REASON}}</label>
+                        <dx-html-editor id='itemMasterControlHTMLEditor2' #reasonForHoldAuditEditor
+                                        [(value)]="reasonForHoldAudit"
+                                        readOnly="true"
+                        ></dx-html-editor>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tip-attachment-bar
+                            #itemHoldAuditAttachment
+                            [vari]="vari"
+                            [(settings)]="itemHoldAuditAttachSettings"
+                        ></tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="col-sm-11">
+                        <button id='itemMasterControlButton2' type="button" class="btn btn-primary btn-md" data-dismiss="modal"
+                                [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-info-drill-down [lang]="vari[0]" *ngIf="auditTrailInfoDrillDown.componentLoaded"></tip-info-drill-down>

@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" [showChildQueryCheckBox]="true" (onQuery)="queryProcessCodeList()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class=" white-bk" style="padding:20px">
+            <div class="row">   
+                <div class="col-md-6">
+                    <div class="equal-margin ">
+                        <label class="wrap-lablel" style="width:170px;">{{vari[0].PROCESS}}</label>
+                        <input id='processToCommonRelationQuery1' type="text" style="max-width:500px" class="form-control" [(ngModel)]="domain.queryData.process" maxlength="20" capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PROCESS, 'Process_Code', '03a6960a75b03a026da7c7e6b810a420c6b305ae54cfbcf0459718f35911b32c:0')" >
+                    </div>
+                    <div class="equal-margin">
+                        <label class="wrap-lablel" style="width:160px;">{{vari[0].DESCRIPTION}}</label>
+                        <input id='processToCommonRelationQuery2' type="text" style="max-width:500px" class="form-control" [(ngModel)]="domain.queryData.processDesc" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '03a6960a75b03a026da7c7e6b810a420c6b305ae54cfbcf0459718f35911b32c:1')" >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

@@ -1,0 +1,22 @@
+<!-- --ignore-html-conversion -->
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">            
+        <li id="generalUiConfig" role="presentation" uiSrefActive="active" ><!-- style="max-width:10em"-->
+            <a id="tab_0" attr.title="generalUiConfig" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.acsecuritygroup.itemmasteruiconfig.query"
+                aria-controls="" role="tab">
+                {{vari[0].QUERY}}
+            </a>
+        </li>
+        <li id="autoAssign" role="presentation" uiSrefActive="active" ><!-- style="max-width:10em"-->
+            <a id="tab_0" attr.title="autoAssign" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.acsecuritygroup.itemmasteruiconfig.partnumber"
+                aria-controls="" role="tab">
+                {{vari[0].PART_NUMBER}}
+            </a>
+        </li>
+        <!-- <tip-language-options localization-service="vm.domain.localizationService" lang="vm.vari[0]" is-visible="true" class-name="pull-right form-inline"></tip-language-options> -->
+        <tip-language-options id="itemMasterUIConfigLanguage" [localizationService]="domain.localizationService" [lang]="vari[0]" [isVisible]="true" [className]="languageOptionClassName"></tip-language-options>
+    </ul>
+</div>
+<ui-view></ui-view>
+
+

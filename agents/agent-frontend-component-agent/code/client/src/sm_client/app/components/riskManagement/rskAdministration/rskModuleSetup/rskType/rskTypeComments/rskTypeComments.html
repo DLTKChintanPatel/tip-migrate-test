@@ -1,0 +1,16 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-12">
+            <dx-html-editor id='rskTypeCommentsHTMLEditor1' #rskTypeCommentsEditor
+                [(value)]="domain.comments"
+                [readOnly]="domain.isScreenReadOnly">
+            </dx-html-editor>
+            <tip-attachment-bar #rskTypeCommentsAttachments
+                [vari]="vari"
+                [(settings)]="rskTypeAttachmentSettings"
+                (saveAttachmentGrp)="saveRskTypeAttachment($event)">
+            </tip-attachment-bar>
+        </div>
+    </div>
+</div>

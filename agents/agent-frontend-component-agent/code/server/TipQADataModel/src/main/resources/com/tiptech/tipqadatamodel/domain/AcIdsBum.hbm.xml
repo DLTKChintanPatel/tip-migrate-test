@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.AcIdsBum" optimistic-lock="version" table="AC_IDS_BUM">
+    <comment>Login ID to Business Unit Member Relationship Table. Each Login ID can be a member of multiple Business Units. This table contains Business Unit specific
+        information for each user.</comment>
+    <id name="acIdsBumPk" type="long">
+      <column name="AC_IDS_BUM_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">AC_IDS_BUM_SEQ</param>
+      </generator>
+    </id>
+    <property name="loginid" type="string">
+      <column length="8" name="LOGINID" not-null="true">
+        <comment>Login ID: Login ID is a unique identification assigned by a System Administrator for the person(s) requiring access to the quality system.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="deptNum" type="string">
+      <column length="20" name="DEPT_NUM">
+        <comment>Department Number: The alpha numeric designation for the associated department code.</comment>
+      </column>
+    </property>
+    <property name="supervisor" type="string">
+      <column length="8" name="SUPERVISOR">
+        <comment>Supervisor: The ID of the supervisor of the employee: If used, Supervisor review is required by NC Type. This provides automatic routing for the
+                employee.</comment>
+      </column>
+    </property>
+    <property name="amTrace" type="string">
+      <column length="1" name="AM_TRACE" not-null="true">
+        <comment>AM Trace : Allow this user to maintain security access toAM (Audit Module)</comment>
+      </column>
+    </property>
+    <property name="caTrace" type="string">
+      <column length="1" name="CA_TRACE" not-null="true">
+        <comment>Applies To CA: When a box is checked (true), denotes whether or not this setup parameter, code, type, etc., can be used in the CAmodule. (On Cause Code
+                screen it is more specific and denotes if the Cause Code can be used in creating NonConformance Records in Cause / Corrective Action Cause of Discrepancy
+                Screen)</comment>
+      </column>
+    </property>
+    <property name="ipTrace" type="string">
+      <column length="1" name="IP_TRACE" not-null="true">
+        <comment>IP Trace: Allow this user to maintain security access to IP (In-Process Inspection)</comment>
+      </column>
+    </property>
+    <property name="gtTrace" type="string">
+      <column length="1" name="GT_TRACE" not-null="true">
+        <comment>GT Trace : Allow this user to maintain security access to GT (Gage and Tool)</comment>
+      </column>
+    </property>
+    <property name="ncTrace" type="string">
+      <column length="1" name="NC_TRACE" not-null="true">
+        <comment>Applies To NC: When a box is checked (true), denotes whether or not this setup parameter, code, type, etc., can be used in the NC module. (On Cause Code
+                screen it is more specific and denotes if the Cause Code can be used in creating NonConformance Records in NC-Module Create, Pre and Disposition
+                Screens.)</comment>
+      </column>
+    </property>
+    <property name="riTrace" type="string">
+      <column length="1" name="RI_TRACE" not-null="true">
+        <comment>RI Trace: Allow this user to maintain security access to:RI (Receiving Inspection)</comment>
+      </column>
+    </property>
+    <property name="snTrace" type="string">
+      <column length="1" name="SN_TRACE" not-null="true">
+        <comment>SN Trace : Allow this user to maintain security access toSN (Serialized Test)</comment>
+      </column>
+    </property>
+    <property name="spcTrace" type="string">
+      <column length="1" name="SPC_TRACE" not-null="true">
+        <comment>SPC Trace : Allow this user to maintain security access toSPC (Statistical Process Control)</comment>
+      </column>
+    </property>
+    <property name="srTrace" type="string">
+      <column length="1" name="SR_TRACE" not-null="true">
+        <comment>SR Trace : Allow this user to maintain security access toSR (Supplier Rating)</comment>
+      </column>
+    </property>
+    <property name="restrictSupplier" type="string">
+      <column length="30" name="RESTRICT_SUPPLIER">
+        <comment>Restrict Access to Supplier: Input of a valid Supplier Number in this field restricts the user with this Login ID to items within TIPQA(TM) that have the
+                specific Supplier Number noted. Examples of such items include: NC or CA documents, Receiver records and/or Supplier Rating information.</comment>
+      </column>
+    </property>
+    <property name="showPartCost" type="string">
+      <column length="1" name="SHOW_PART_COST" not-null="true">
+        <comment>Show Part Cost: If this field is true, the Part Cost, if available, will display each time the report style is printed.</comment>
+      </column>
+    </property>
+    <property name="projectAccess" type="string">
+      <column length="1" name="PROJECT_ACCESS" not-null="true">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="dateRevised" type="timestamp">
+      <column length="7" name="DATE_REVISED">
+        <comment>Date/Time the record has been modified by a user or system.</comment>
+      </column>
+    </property>
+    <property name="allowBuAccess" type="string">
+      <column length="1" name="ALLOW_BU_ACCESS" not-null="true">
+        <comment>Flag to denote whether the login ID has the appropriate privilege to access the referenced Business Unit.</comment>
+      </column>
+    </property>
+    <property name="pwRevalidTime" type="int">
+      <column name="PW_REVALID_TIME" not-null="true" precision="5" scale="0">
+        <comment>Password Revalidation Time: The number of seconds that can lapse between Device History Record transactions before the user's password must be revalidated
+                (reinput).</comment>
+      </column>
+    </property>
+    <property name="printPartCost" type="string">
+      <column length="1" name="PRINT_PART_COST" not-null="true"/>
+    </property>
+    <property name="chTrace" type="string">
+      <column length="1" name="CH_TRACE" not-null="true">
+        <comment>CH Trace : Allow this user to maintain security access toCH (Complaint Handling)</comment>
+      </column>
+    </property>
+    <property name="restrictCustomer" type="string">
+      <column length="30" name="RESTRICT_CUSTOMER"/>
+    </property>
+    <property name="tmTrace" type="string">
+      <column length="1" name="TM_TRACE" not-null="true">
+        <comment>TM Trace : Allow this user to maintain security access toTM (Training Management)</comment>
+      </column>
+    </property>
+    <property name="revision" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0">
+        <comment>Revision: Numerical revision of the document.</comment>
+      </column>
+    </property>
+    <property name="personnelTitle" type="string">
+      <column length="40" name="PERSONNEL_TITLE">
+        <comment>Personnel Title. Denotes a login id's title/occupation.</comment>
+      </column>
+    </property>
+    <property name="acTrace" type="string">
+      <column length="1" name="AC_TRACE" not-null="true">
+        <comment>AC Trace: Allow this user to maintain security access to AC (Access Control)</comment>
+      </column>
+    </property>
+    <property name="dmTrace" type="string">
+      <column length="1" name="DM_TRACE" not-null="true">
+        <comment>DM_TRACE: Allow this user to maintain security access to DM (DOCUMENT Management).</comment>
+      </column>
+    </property>
+    <property name="psTrace" type="string">
+      <column length="1" name="PS_TRACE" not-null="true">
+        <comment>PS Trace : Allow this user to maintain security access to PS (Portal System)</comment>
+      </column>
+    </property>
+    <property name="sprTrace" type="string">
+      <column length="1" name="SPR_TRACE" not-null="true">
+        <comment>SPR Trace : Allow this user to maintain security access toSPR (Software Problem Reporting)</comment>
+      </column>
+    </property>
+    <property name="restrictSupplierSite" type="string">
+      <column length="15" name="RESTRICT_SUPPLIER_SITE"/>
+    </property>
+    <property name="commentsMtsn" type="java.lang.Long">
+      <column name="COMMENTS_MTSN" precision="10" scale="0">
+        <comment>Comments MTSN : numerical field which is used to point to the Comments memo.</comment>
+      </column>
+    </property>
+    <property name="workShift" type="string">
+      <column length="20" name="WORK_SHIFT">
+        <comment>Work Shift: Shift the individual works</comment>
+      </column>
+    </property>
+    <property name="sfeTrace" type="string">
+      <column length="1" name="SFE_TRACE" not-null="true"/>
+    </property>
+    <property name="webAdministrator" type="string">
+      <column length="1" name="WEB_ADMINISTRATOR" not-null="true" default="'F'"/>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_IDS_BUM_PK" ON "AC_IDS_BUM" ("AC_IDS_BUM_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_IDS_BUM001" ON "AC_IDS_BUM" ("LOGINID", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "AC_IDS_BUM_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "AC_IDS_BUM_TRG" 
+      BEFORE INSERT ON AC_IDS_BUM
+      FOR EACH ROW 
+       WHEN ((NEW.AC_IDS_BUM_PK IS NULL) OR (NEW.AC_IDS_BUM_PK &lt; 1)) BEGIN
+        :NEW.AC_IDS_BUM_PK := AC_IDS_BUM_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

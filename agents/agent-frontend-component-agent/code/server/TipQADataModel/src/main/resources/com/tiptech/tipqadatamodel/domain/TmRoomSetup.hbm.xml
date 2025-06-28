@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.TmRoomSetup" optimistic-lock="version" table="TM_ROOM_SETUP">
+    <comment>TM Training Room Setup Master Table.</comment>
+    <id name="tmRoomSetupPk" type="long">
+      <column name="TM_ROOM_SETUP_PK" precision="10" scale="0"/>
+		<generator class="native">
+			<param name="sequence">TM_ROOM_SETUP_SEQ</param>
+		</generator>
+    </id>
+    <property name="roomSetup" type="string">
+      <column length="20" name="ROOM_SETUP" not-null="true">
+        <comment>The preferred setup of the room in which the training/class will be offered.</comment>
+      </column>
+    </property>
+    <property name="roomSetupDesc" type="string">
+      <column length="60" name="ROOM_SETUP_DESC">
+        <comment>Room Setup Description: An explanation for the Room Setup.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="RStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+    <property name="dateRevised" type="timestamp">
+      <column length="7" name="DATE_REVISED">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TM_ROOM_SETUP_PK" ON "TM_ROOM_SETUP" ("TM_ROOM_SETUP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TM_ROOM_SETUP001" ON "TM_ROOM_SETUP" ("ROOM_SETUP", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE  INDEX "TM_ROOM_SETUP002" ON "TM_ROOM_SETUP" ("ROOM_SETUP", "BUSINESS_UNIT", "ROOM_SETUP_DESC", "R_STATUS")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "TM_ROOM_SETUP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "TM_ROOM_SETUP_TRG" 
+      BEFORE INSERT ON TM_ROOM_SETUP
+      FOR EACH ROW 
+       WHEN ((NEW.TM_ROOM_SETUP_PK IS NULL) OR (NEW.TM_ROOM_SETUP_PK &lt; 1)) BEGIN
+        :NEW.TM_ROOM_SETUP_PK := TM_ROOM_SETUP_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

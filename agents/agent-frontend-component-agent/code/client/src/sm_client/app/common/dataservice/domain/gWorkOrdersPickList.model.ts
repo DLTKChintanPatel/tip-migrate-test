@@ -1,0 +1,34 @@
+import { DomainBase } from '../domain/domainBase.model';
+export interface GWorkOrdersPickList extends DomainBase {
+    gworkOrdersPickListPk?: number;
+    workOrder?: string;
+    picklistSeqNo?: number;
+    businessUnit?: string;
+    rstatus?: string;
+    component?: string;
+    componentDesc?: string;
+    componentRev?: string;
+    warehouse?: string;
+    operation?: string;
+    floorStockCode?: string;
+    stockLocation?: string;
+    qtyRequired?: number;
+    qtyIssued?: number;
+    batchLotCode?: string;
+    dateCode?: string;
+    receiverNumber?: string;
+    serialNumber?: string;
+    whoModified?: string;
+    dateModified?: string;
+    heatCode?: string;
+    lowerWorkOrder?: string;
+    hostMrpType?: string;
+    hostOrganization?: string;
+    hostLastImportDate?: string;
+    llComponentBomConfigId?: string;
+    locatorId?: string;
+    projectId?: number;
+    taskId?: number;
+    planningGroup?: string;
+    transactionId?: number;
+}

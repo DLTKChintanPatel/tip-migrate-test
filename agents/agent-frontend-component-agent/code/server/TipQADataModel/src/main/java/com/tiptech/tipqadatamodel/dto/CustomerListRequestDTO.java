@@ -1,0 +1,88 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+/**
+ *
+ * @author rs
+ */
+public class CustomerListRequestDTO extends BaseRequestDTO{
+    private String customer;
+    private String customerName;
+    private String customerName2;
+    private String city;
+    private String state;
+    private String country;
+    private String hostAddressID;
+    private String appliesToFracas;
+
+    public String getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(String customer) {
+        this.customer = customer;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getCustomerName2() {
+        return customerName2;
+    }
+
+    public void setCustomerName2(String customerName2) {
+        this.customerName2 = customerName2;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public String getHostAddressID() {
+        return hostAddressID;
+    }
+
+    public void setHostAddressID(String hostAddressID) {
+        this.hostAddressID = hostAddressID;
+    }
+
+    public String getAppliesToFracas() {
+        return appliesToFracas;
+    }
+
+    public void setAppliesToFracas(String appliesToFracas) {
+        this.appliesToFracas = appliesToFracas;
+    }
+    
+    
+    
+}

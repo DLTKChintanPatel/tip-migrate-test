@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.TmSetup" optimistic-lock="version" table="TM_SETUP">
+    <id name="tmSetupPk" type="long">
+      <column name="TM_SETUP_PK" precision="10" scale="0"/>
+		<generator class="native">
+			<param name="sequence">TM_SETUP_SEQ</param>
+		</generator>
+    </id>
+    <property name="tmsetupSn" type="long">
+      <column name="TMSETUP_SN" not-null="true" precision="10" scale="0">
+        <comment>A numeric identifier for each Setup Parameter revision.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="requireTestScore" type="string">
+      <column length="1" name="REQUIRE_TEST_SCORE" not-null="true">
+        <comment>Require Test Score VerificationThis parameter verifies data within the system in relation to this specific field:N = No Verification - If N is selected no
+                verification against the data field will occur and therefore no message will be provided.M = Message - If M is selected and the user has not entered a value/data
+                in the appropriate field, the user will see a warning message to properly confirm the value/entry in the specific field. The user will have the option to enter the
+                required data OR override the warning, accept the data and continue with the process.P = Prevent - If P is selected the user will be prevented from further
+                processing without entering the value/data in this field and will have to meet the value/data requirement in order to continue.</comment>
+      </column>
+    </property>
+    <property name="requireDateTested" type="string">
+      <column length="1" name="REQUIRE_DATE_TESTED" not-null="true">
+        <comment>Require Date Tested VerificationThis parameter verifies data within the system in relation to this specific field:N = No Verification - If N is selected
+                no verification against the data field will occur and therefore no message will be provided.M = Message - If M is selected and the user has not entered a
+                value/data in the appropriate field, the user will see a warning message to properly confirm the value/entry in the specific field. The user will have the option
+                to enter the required data OR override the warning, accept the data and continue with the process.P = Prevent - If P is selected the user will be prevented from
+                further processing without entering the value/data in this field and will have to meet the value/data requirement in order to continue.</comment>
+      </column>
+    </property>
+    <property name="requireTestResult" type="string">
+      <column length="1" name="REQUIRE_TEST_RESULT" not-null="true">
+        <comment>Require Test Result VerificationThis parameter verifies data within the system in relation to this specific field:N = No Verification - If N is selected
+                no verification against the data field will occur and therefore no message will be provided.M = Message - If M is selected and the user has not entered a
+                value/data in the appropriate field, the user will see a warning message to properly confirm the value/entry in the specific field. The user will have the option
+                to enter the required data OR override the warning, accept the data and continue with the process.P = Prevent - If P is selected the user will be prevented from
+                further processing without entering the value/data in this field and will have to meet the value/data requirement in order to continue.</comment>
+      </column>
+    </property>
+    <property name="escNotify" type="java.lang.Integer">
+      <column name="ESC_NOTIFY" precision="5" scale="0">
+        <comment>Warn User (AM): Input the desired number of days (either number of work days or calendar days, depending on how your administrator set up Work Days
+                parameters) allowed before a system generated email notification is sent to the assigned user that an audit is overdue.</comment>
+      </column>
+    </property>
+    <property name="escOverdue" type="java.lang.Integer">
+      <column name="ESC_OVERDUE" precision="5" scale="0">
+        <comment>Escalation (AM): Input the desired number of days (either number of work days or calendar days, depending on how your administrator set up Work Days
+                parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the assigned user's
+                supervisor that an audit is overdue.</comment>
+      </column>
+    </property>
+    <property name="escSentTo" type="string">
+      <column length="1" name="ESC_SENT_TO" not-null="true">
+        <comment>Send Escalation Notification to.Select choice to send this notification'U' : Send notification to the User'S' : Send notification to the User's
+                Supervisor'B' : Send notification to both the User and the User's Supervisor.</comment>
+      </column>
+    </property>
+    <property name="revisionDate" type="timestamp">
+      <column length="7" name="REVISION_DATE">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="commentsMtsn" type="java.lang.Long">
+      <column name="COMMENTS_MTSN" precision="10" scale="0">
+        <comment>Comments MTSN : numerical field which is used to point to the Comments memo.</comment>
+      </column>
+    </property>
+    <property name="attachmentGrp" type="long">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+        <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+      </column>
+    </property>
+    <property name="deptValidate" type="string">
+      <column length="1" name="DEPT_VALIDATE" not-null="true">
+        <comment>Department Validate: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the field
+                will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the user, for
+                example,'The Part Number you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a value input in
+                the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct
+                as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="workCenterValidate" type="string">
+      <column length="1" name="WORK_CENTER_VALIDATE" not-null="true">
+        <comment>Work Center Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="jobCodeValidate" type="string">
+      <column length="1" name="JOB_CODE_VALIDATE" not-null="true">
+        <comment>Job Code Validate: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the field
+                will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the user, for
+                example,'The Part Number you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a value input in
+                the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct
+                as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="locationValidate" type="string">
+      <column length="1" name="LOCATION_VALIDATE" not-null="true">
+        <comment>Location Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                location field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
+                the user 'The location you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (a location must be an input and
+                it must be accurate when validated against the table or the user cannot continue)N = Null (if a location is input in the field it must be correct as validated
+                against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="supervisorValidate" type="string">
+      <column length="1" name="SUPERVISOR_VALIDATE" not-null="true">
+        <comment>Supervisor Validate: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the field
+                will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the user, for
+                example,'The Part Number you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a value input in
+                the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct
+                as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="personnelTypeValidate" type="string">
+      <column length="1" name="PERSONNEL_TYPE_VALIDATE" not-null="true">
+        <comment>Personnel Type Validate: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the
+                user, for example,'The Part Number you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a value
+                input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be
+                correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="personnelClassValidate" type="string">
+      <column length="1" name="PERSONNEL_CLASS_VALIDATE" not-null="true">
+        <comment>Personnel Class Validate: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the
+                user, for example,'The Part Number you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a value
+                input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be
+                correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="trainingTypeValidate" type="string">
+      <column length="1" name="TRAINING_TYPE_VALIDATE" not-null="true">
+        <comment>Training Type Validate: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the
+                user, for example,'The Training Type you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a
+                value input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it
+                must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="workShiftValidate" type="string">
+      <column length="1" name="WORK_SHIFT_VALIDATE" not-null="true">
+        <comment>Work Shift Validate: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the field
+                will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the user, for
+                example,'The Part Number you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a value input in
+                the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct
+                as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="trainingMethodValidate" type="string">
+      <column length="1" name="TRAINING_METHOD_VALIDATE" not-null="true">
+        <comment>Training Method Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                Training Method field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system
+                will query the user 'The Training Method you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a
+                Training Method input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the
+                Training Method field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="roomSetupValidate" type="string">
+      <column length="1" name="ROOM_SETUP_VALIDATE" not-null="true">
+        <comment>Room Setup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the Room
+                Setup field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
+                the user 'The Room Setup you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Room Setup
+                input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the Room Setup field
+                it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="surveyFreqValidate" type="string">
+      <column length="1" name="SURVEY_FREQ_VALIDATE" not-null="true">
+        <comment>Survey Frequency Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                Survey Frequency field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system
+                will query the user 'The Survey Frequency you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be
+                a Survey Frequency input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in
+                the Survey Frequency field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="trainingCoordinatorId" type="string">
+      <column length="20" name="TRAINING_COORDINATOR_ID">
+        <comment>Training Corrdinator Identification. This is the name of the Training Coordinator.</comment>
+      </column>
+    </property>
+    <property name="absenceNotificationTo" type="string">
+      <column length="1" name="ABSENCE_NOTIFICATION_TO" not-null="true">
+        <comment>An indicator, if set (T)rue, to send the Notification of a Class absence to the User (Personnel's email) and/or Personnel's Supervisor or both.</comment>
+      </column>
+    </property>
+    <property name="daysToSkillExpire" type="java.lang.Long">
+      <column name="DAYS_TO_SKILL_EXPIRE" precision="10" scale="0">
+        <comment>Default look ahead period in Days for all expired skills when scheduling a class.</comment>
+      </column>
+    </property>
+    <property name="skillClassValidate" type="string">
+      <column length="1" name="SKILL_CLASS_VALIDATE" not-null="true"/>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TM_SETUP_PK" ON "TM_SETUP" ("TM_SETUP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TM_SETUP001" ON "TM_SETUP" ("TMSETUP_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "TM_SETUP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "TM_SETUP_TRG" 
+      BEFORE INSERT ON TM_SETUP
+      FOR EACH ROW 
+       WHEN ((NEW.TM_SETUP_PK IS NULL) OR (NEW.TM_SETUP_PK &lt; 1)) BEGIN
+        :NEW.TM_SETUP_PK := TM_SETUP_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

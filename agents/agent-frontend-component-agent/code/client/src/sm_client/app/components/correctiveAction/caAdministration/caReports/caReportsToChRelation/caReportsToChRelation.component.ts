@@ -1,0 +1,108 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CAToCHRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cAToCHRelationRequestDTO.model';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CaReportsDomain } from '../caReports.domain';
+import { CaReportsService } from '../caReports.service';
+import { CaReportsCommonController } from '../caReportsCommon.controller';
+import { CaReportsToChRelationService } from './caReportsToChRelation.service';
+
+@Component({
+	selector: 'ca-reports-to-ch-relation',
+    templateUrl: './caReportsToChRelation.html'
+  })
+export class CaReportsToChRelation extends CaReportsCommonController implements OnInit, OnDestroy{
+    findFormLoaded: {
+        location?: boolean;
+    } = {};
+    partNumberMRUValues: string[];
+    record: QueryValues;
+
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+
+    locationFindFormComponent: LocationFindFormComponent;
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
+        if(element && this.findFormLoaded.location) {
+            this.locationFindFormComponent = element;
+            this.openLocationFindForm;
+        }
+    }
+    
+    constructor(private caReportsToChRelationService: CaReportsToChRelationService, angularDataService: AngularDataService,
+        caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService, caReportsService: CaReportsService, 
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("caReportsToChRelation", caReportsService, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+
+        this.domain = caReportsDomain;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+        this.activate();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    activate() {
+        this.clearReport();
+    }
+
+    clearReport() {
+        this.record = {
+            "caNumber":     "",
+            "caLocation":   "",
+            "showSqlQuery": false
+        };
+        this.domain.reportType = "PDF";
+    }
+
+    chooseDownloadReportType() {
+        this.domain.downloadReportScope = this;
+        this.openDownLoadWarningModal();
+    }
+
+    downloadReport() {
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ca/caToChRelation', fields: this.prepParamsForReport()});
+    }
+
+    prepParamsForReport () {
+        let params: CAToCHRelationRequestDTO = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.caNumber = this.record.caNumber ? this.record.caNumber : "";
+        params.caLocation = this.record.caLocation ? this.record.caLocation : "";
+        params.showSqlQuery = this.record.showSqlQuery;
+        params.isReportTypePDF = this.domain.reportType == "PDF" ? true : false;
+        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+        return params;
+    }
+
+    openLocationFindForm() {
+        if (this.findFormLoaded.location) {
+            let findFormParams = {'moduleType': "CA"};
+            this.locationFindFormComponent.showFindForm(findFormParams);
+        } else {
+            this.findFormLoaded.location = true;
+        }
+    }
+
+    locationFindFormOkClicked(data: LocationFindFormEvent) {
+        if (data && data[0] && data[0].locateCode) {
+            this.record.caLocation = data[0].locateCode;
+        }
+    }
+}
+
+interface QueryValues{
+    caNumber?: string;
+    caLocation?: string;
+    showSqlQuery?: boolean;
+}

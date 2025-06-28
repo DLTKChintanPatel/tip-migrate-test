@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="apqProcessing" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.4641000000000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="dateModified" class="java.util.Date"/>
+	<field name="dueDate" class="java.util.Date"/>
+	<field name="apqExtension" class="java.util.Date"/>
+	<field name="dateRiskCompleted" class="java.util.Date"/>
+	<field name="owner" class="java.lang.String"/>
+	<field name="apqWhoResp" class="java.lang.String"/>
+	<field name="scheduleStatus" class="java.lang.String"/>
+	<field name="category" class="java.lang.String"/>
+	<field name="riskAssessmentLevel" class="java.lang.String"/>
+	<field name="riskCompletedBy" class="java.lang.String"/>
+	<field name="riskCompleted" class="java.lang.String"/>
+	<field name="processingText" class="java.lang.String"/>
+	<field name="dataSegmentList" class="java.util.ArrayList"/>
+	<field name="riskAssessmentText" class="java.lang.String"/>
+	<columnHeader>
+		<band height="18">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="ddda2036-47e9-4ae8-8e7d-bdf25235b740">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Advanced Product Quality Planning Processing"]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="92" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement x="0" y="19" width="153" height="18" uuid="cb0bda1f-988b-4f03-9e40-fc8de613740b">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Revised By]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="37" width="153" height="18" uuid="59513d85-65ed-47cd-9e1c-f6b47212675d">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Due]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="55" width="153" height="18" uuid="6d3dd233-2aba-4963-84fd-b9b339a70157">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Schedule Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="303" y="19" width="100" height="18" uuid="d3786b73-95a3-46dc-b77d-e94da0efa64b">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Revised]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="303" y="37" width="100" height="18" uuid="acc55c29-b7c4-4a9c-96c2-e681cc33d7f1"/>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Extended]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="303" y="55" width="100" height="18" uuid="f8e3d68f-df79-4274-b024-21a562b8d724"/>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Category Code]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="158" y="19" width="145" height="18" uuid="d9b1d346-fa19-4cfa-ba31-73e6b118c28c"/>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{apqWhoResp}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="158" y="37" width="145" height="18" uuid="de27b16c-3820-4fe3-8d61-d97d078e9831">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dueDate}]]></textFieldExpression>
+				<patternExpression><![CDATA["MM/dd/yyyy"]]></patternExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="158" y="55" width="145" height="18" uuid="7ce6d87d-ce12-4f9a-9e9c-577821ff6f93">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{scheduleStatus}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="408" y="19" width="145" height="18" uuid="14d5b378-7474-4fb3-a46f-93a49ec476bc">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="408" y="37" width="145" height="18" uuid="8d28106f-acdc-4187-9a05-0ebb8d914ad8">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{apqExtension}]]></textFieldExpression>
+				<patternExpression><![CDATA["MM/dd/yyyy"]]></patternExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="408" y="55" width="145" height="18" uuid="2803dc79-e9e2-4f62-b6b5-77e3feffa4e7">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{category}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="73" width="153" height="18" uuid="d6681a87-7261-46e8-9537-10c4ef3c74ce">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comments]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="158" y="73" width="395" height="18" uuid="61f20acb-3555-469c-b235-60859f919e89">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{processingText}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="1" width="153" height="18" uuid="bffe71fb-d9f9-4d65-a152-bd21bbf9247f">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Owner]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="158" y="1" width="395" height="18" uuid="cd29da74-c864-436a-b438-d169972a1e33">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{owner}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="73">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="554" height="15" backcolor="#A1A1A1" uuid="eb83d6d1-8466-4cd6-803c-c893a79408d1"/>
+				<textElement textAlignment="Center">
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Risk Assessment Summary"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="158" y="15" width="92" height="18" uuid="35d43746-3fac-4226-8cba-bebeab2be22a">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{riskAssessmentLevel}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="15" width="153" height="18" uuid="28c37b7f-b68e-49c9-99ea-f52ab23c63cd">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Risk Assessment Level]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="35" width="153" height="18" uuid="cc1aa5b7-108b-4308-a3ea-030e6c8c3dc5">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Completed By]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="53" width="153" height="18" uuid="81a8cebf-9d7c-4a87-b12a-4a10bef10965">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Risk Assessment Comments]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="250" y="15" width="153" height="18" uuid="ca098761-f197-4ada-93eb-c36c7b340af2">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Risk Assessment Completed]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="303" y="35" width="100" height="18" uuid="21f47b18-54de-40ca-a3d5-c877a30f3ce2"/>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Completed]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="158" y="35" width="145" height="18" uuid="6442bf06-fa4a-4ff0-a98f-c0a1066d362d">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{riskCompletedBy}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="158" y="53" width="395" height="18" uuid="0c13356a-941f-4106-a54e-e9b0eb237bf8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement markup="html">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{riskAssessmentText}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="408" y="15" width="145" height="18" uuid="e4bd21a4-f19f-4a4e-857b-5d1a522febf4">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{riskCompleted}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="408" y="35" width="145" height="18" uuid="b654594c-c754-4b6c-92b5-a60741aba348">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dateRiskCompleted}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="21">
+			<printWhenExpression><![CDATA[$F{dataSegmentList} != null && $F{dataSegmentList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="554" height="19" uuid="cb1d1765-a0a5-4038-85fc-4b6278dd2852">
+					<printWhenExpression><![CDATA[$F{dataSegmentList} != null && $F{dataSegmentList}.size() > 0]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{dataSegmentList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["apqDataSegmentSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

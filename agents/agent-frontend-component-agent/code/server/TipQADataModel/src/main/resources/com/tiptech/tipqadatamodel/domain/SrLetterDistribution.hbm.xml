@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.SrLetterDistribution" optimistic-lock="version" table="SR_LETTER_DISTRIBUTION">
+        <comment>Supplier Letter Distribution Table</comment>
+        <id name="srLetterDistributionPk" type="long">
+            <column name="SR_LETTER_DISTRIBUTION_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">SR_LETTER_DISTRIBUTION_SEQ</param>
+            </generator>
+        </id>
+        <property name="distributionName" type="string">
+            <column name="DISTRIBUTION_NAME" length="20" not-null="true">
+                <comment>Letter distribution name</comment>
+            </column>
+        </property>
+        <property name="distributionDesc" type="string">
+            <column name="DISTRIBUTION_DESC" length="60">
+                <comment>Letter distribution description</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true">
+                <comment>Business Unit</comment>
+            </column>
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true">
+                <comment>Active status of the letter distribution</comment>
+            </column>
+        </property>
+        <property name="month" type="string">
+            <column name="RATE_MONTH" length="6">
+                <comment>Rating Month (Month)</comment>
+            </column>
+        </property>
+        <property name="year" type="string">
+            <column name="RATE_YEAR" length="4">
+                <comment>Rating Month (Year)</comment>
+            </column>
+        </property>
+        <property name="limitRating" type="string">
+            <column name="LIMIT_RATING" length="1" not-null="true" default="'F'">
+                <comment>Rating limit flag</comment>
+            </column>
+        </property>
+        <property name="includeMonth" type="string">
+            <column name="INCLUDE_MONTH" length="1" not-null="true" default="'F'">
+                <comment>Month include flag</comment>
+            </column>
+        </property>
+        <property name="useSupplier" type="string">
+            <column name="USE_SUPPLIER" length="1" not-null="true" default="'F'">
+                <comment>Supplier usage flag</comment>
+            </column>
+        </property>
+        <property name="setupType" type="string">
+            <column name="SETUP_TYPE" length="10">
+                <comment>Setup type</comment>
+            </column>
+        </property>
+        <property name="reportOption" type="string">
+            <column name="REPORT_OPTION" length="10">
+                <comment>Report option</comment>
+            </column>
+        </property>
+        <property name="automateDistribution" type="string">
+            <column name="AUTOMATE_DISTRIBUTION" length="1" not-null="true" default="'F'">
+                <comment>Automate distribution flag</comment>
+            </column>
+        </property>
+        <property name="revisedBy" type="string">
+            <column name="REVISED_BY" length="8" not-null="true">
+                <comment>User who last modified letter distribution</comment>
+            </column>
+        </property>
+        <property name="dateRevised" type="timestamp">
+            <column name="DATE_REVISED" length="8" not-null="true">
+                <comment>Time when letter distribution was last modified</comment>
+            </column>
+        </property>
+        <property name="supplier" type="string">
+            <column name="SUPPLIER" length="30">
+                <comment>Vendor</comment>
+            </column>
+        </property>
+        <property name="siteCode" type="string">
+            <column name="SITE_CODE" length="15">
+                <comment>Site code</comment>
+            </column>
+        </property>
+        <property name="supplierType" type="string">
+            <column name="SUPPLIER_TYPE" length="25">
+                <comment>Vendor type</comment>
+            </column>
+        </property>
+        <property name="printGroup" type="string">
+            <column name="PRINT_GROUP" length="3">
+                <comment>Print group</comment>
+            </column>
+        </property>
+        <property name="mrpStatus" type="string">
+            <column name="MRP_STATUS" length="3">
+                <comment>MRP status</comment>
+            </column>
+        </property>
+        <property name="srCategory" type="string">
+            <column name="SR_CATEGORY" length="30">
+                <comment>SR Category</comment>
+            </column>
+        </property>
+        <property name="qualOneMonth" type="string">
+            <column name="Q_1_MONTH" length="20">
+                <comment>Quality cost one month</comment>
+            </column>
+        </property>
+        <property name="qualThreeMonth" type="string">
+            <column name="Q_3_MONTH" length="20"/>
+        </property>
+        <property name="qualSixMonth" type="string">
+            <column name="Q_6_MONTH" length="20"/>
+        </property>
+        <property name="qualTwelveMonth" type="string">
+            <column name="Q_12_MONTH" length="20"/>
+        </property>
+        <property name="delOneMonth" type="string">
+            <column name="D_1_MONTH" length="20">
+                <comment>Deliver cost one month</comment>
+            </column>
+        </property>
+        <property name="delThreeMonth" type="string">
+            <column name="D_3_MONTH" length="20"/>
+        </property>
+        <property name="delSixMonth" type="string">
+            <column name="D_6_MONTH" length="20"/>
+        </property>
+        <property name="delTwelveMonth" type="string">
+            <column name="D_12_MONTH" length="20"/>
+        </property>
+        <property name="overallOneMonth" type="string">
+            <column name="O_1_MONTH" length="20">
+                <comment>Overall cost one month</comment>
+            </column>
+        </property>
+        <property name="overallThreeMonth" type="string">
+            <column name="O_3_MONTH" length="20"/>
+        </property>
+        <property name="overallSixMonth" type="string">
+            <column name="O_6_MONTH" length="20"/>
+        </property>
+        <property name="overallTwelveMonth" type="string">
+            <column name="O_12_MONTH" length="20"/>
+        </property>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "SR_LETTER_DISTRIBUTION001" ON "SR_LETTER_DISTRIBUTION" ("DISTRIBUTION_NAME", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "SR_LETTER_DISTRIBUTION002" ON "SR_LETTER_DISTRIBUTION" ("BUSINESS_UNIT", "DISTRIBUTION_NAME", "R_STATUS")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "SR_LETTER_DISTRIBUTION_PK" ON "SR_LETTER_DISTRIBUTION" ("SR_LETTER_DISTRIBUTION_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "SR_LETTER_DISTRIBUTION_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+    <database-object>
+        <create>
+
+            CREATE OR REPLACE TRIGGER "SR_LETTER_DISTRIBUTION_TRG"
+            BEFORE INSERT ON SR_LETTER_DISTRIBUTION
+            FOR EACH ROW
+            WHEN ((NEW.SR_LETTER_DISTRIBUTION_PK IS NULL) OR (NEW.SR_LETTER_DISTRIBUTION_PK &lt; 1)) BEGIN
+            :NEW.SR_LETTER_DISTRIBUTION_PK := SR_LETTER_DISTRIBUTION_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+</hibernate-mapping>
+

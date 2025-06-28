@@ -1,0 +1,166 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="col-md-8 col-sm-8">
+            <div class="white-bk" (keyup.enter)="queryData()">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].RECEIVER_NUMBER}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input id='riMaintainLocByInspectionQuery1' type="text" class="form-control" list="receiverNumberMRUList" [(ngModel)]="domain.queryData.receiverNum" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:0')" >
+                            <span (click)="openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="receiverNumberMRUList">
+                                <option *ngFor="let mruData of receiverNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].PART_NUMBER}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input id='riMaintainLocByInspectionQuery2' type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:1')" >
+                            <span (click)="openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="partNumberMRUList">
+                                <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].DATE_RECEIVED}}</legend>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="wrap-lablel">{{vari[0].FROM}}</label>
+                                    <tip-date-field
+                                        inputId="riMaintainLocByInspectionQuery3"
+                                        className="form-control"
+                                        [(value)]="domain.queryData.dateRecFrom"
+                                        (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Received', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:2')">
+                                    </tip-date-field>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="wrap-lablel">{{vari[0].TO}}</label>
+                                    <tip-date-field
+                                        inputId="riMaintainLocByInspectionQuery4"
+                                        className="form-control"
+                                        [(value)]="domain.queryData.dateRecTo"
+                                        (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Received', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:3')">
+                                    </tip-date-field>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].SUPPLIER}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input id='riMaintainLocByInspectionQuery5' type="text" class="form-control" list="supplierMRUList" [(ngModel)]="domain.queryData.supplier" (ngModelChange)="updateSiteCode()"
+                                capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:4')" >
+                            <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="supplierMRUList">
+                                <option *ngFor="let mruData of supplierMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label>{{vari[0].SITE_CODE}}</label>
+                        <select id='riMaintainLocByInspectionQueryDropdown1' [(ngModel)]="domain.queryData.siteCode" style="width: 100px;" class="form-control"
+                                (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:5')">
+                            <option *ngFor="let item of siteCodes" value="{{item}}">{{item}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].PO_NUMBER}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input id='riMaintainLocByInspectionQuery6' type="text" class="form-control" list="poNumberMRUList" [(ngModel)]="domain.queryData.poNumber" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:6')" >
+                            <span (click)="openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="poNumberMRUList">
+                                <option *ngFor="let mruData of poNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].LOCATION_CODE}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input id='riMaintainLocByInspectionQuery7' type="text" class="form-control" list="locationMRUList" [(ngModel)]="domain.queryData.location" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:7')" >
+                            <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="locationMRUList">
+                                <option *ngFor="let mruData of locationMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].WAREHOUSE}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input id='riMaintainLocByInspectionQuery8' type="text" class="form-control" list="warehouseMRUList" [(ngModel)]="domain.queryData.warehouse" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:8')" >
+                            <span (click)="openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="warehouseMRUList">
+                                <option *ngFor="let mruData of warehouseMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].FACTORY_CODE}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input id='riMaintainLocByInspectionQuery9' type="text" class="form-control" list="factoryMRUList" [(ngModel)]="domain.queryData.factoryCode" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:9')" >
+                            <span (click)="openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="factoryMRUList">
+                                <option *ngFor="let mruData of factoryCodeMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+
+<!-- Find Forms-->
+<tip-location-find-form #ff1 [lang]="vari[0]" [moduleType]="'RI'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-part-number-find-form #ff2 [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-po-number-find-form #ff3 [lang]="vari[0]" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+<tip-supplier-find-form #ff4 [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-warehouse-find-form #ff5 [lang]="vari[0]" (onOkClicked)="wareHouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
+<tip-factory-find-form #ff6 [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-receiver-find-form #ff7 [lang]="vari[0]" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>

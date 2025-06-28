@@ -1,0 +1,73 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_programToNotification">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <button id='programToNotificationRelationFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.viewOnly || !domain.currentSelectedRecord || (domain.currentSelectedRecord && !domain.currentSelectedRecord.programCode)" (click)="openLoginIdFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='programToNotificationRelationFormViewButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="relationDataEdited == true || domain.viewOnly || !domain.currentSelectedRecord"
+                    (click)="addLoginIdlRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='programToNotificationRelationFormViewButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="relationDataEdited == true  || domain.viewOnly || disableDeleteButton || !domain.currentSelectedRecord"
+                    (click)="deleteLoginIdRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='programToNotificationRelationFormViewButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="relationDataEdited == false || domain.viewOnly"
+                    (click)="saveLoginIdRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='programToNotificationRelationFormViewButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="relationDataEdited == false || domain.viewOnly"
+                    (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid 
+                [gridContainer]="programToNotificationRelationGridContainer"
+                [gridConfig]="programToNotificationRelationGridConfig"
+                [results]="domain.programToNotificationData" 
+                [stateGenericName]="programToNotificationRelationGridGenericName"
+                [gridHelper]="programToNotificationRelationGridHelper"
+                [templates]="[
+                    {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
+                    {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
+                ]"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #loginIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.loginid}}
+        <i *ngIf="!domain.viewOnly && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v pull-right" 
+            style="padding:5px 5px; cursor: pointer"
+            (click)="openGridLoginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #loginIdEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.data.loginid" [inputAttr]="{'style': 'text-transform: lowercase'}" [maxLength]="8" (onValueChanged)="onLoginIdValueChanged($event, options)">
+        </dx-text-box>
+        <i *ngIf="!domain.viewOnly && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" 
+            (click)="openGridLoginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<!-- Find Form -->
+
+<tip-login-id-find-form *ngIf="loginIdFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+

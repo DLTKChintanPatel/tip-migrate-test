@@ -1,0 +1,53 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" >
+    <div class="row margin-btn-rows">
+        <div class="col-sm-12">
+            <div class="pull-right">
+                <button id='locationCodeBinLocationButton1' class="btn" title="New" [disabled]="isNewButtonDisable()" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='locationCodeBinLocationButton2' class="btn" title="Delete" [disabled]="isDeleteButtonDisable()" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='locationCodeBinLocationButton3' class="btn" title="Save" [disabled]="isSaveDeleteButtonDisable()" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='locationCodeBinLocationButton4' class="btn" title="Cancel" [disabled]="isSaveDeleteButtonDisable()" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-xs-12">
+            <tip-grid 
+                [gridContainer]="gridListContainer"
+                [gridConfig]="gridListConfig"
+                [results]="locationCodeBinLocationListData"
+                [stateGenericName]="gridListGenericName"
+                [gridHelper]="gridListHelper"
+                [templates]="[
+                    {templateName: 'binLocationViewTemplate', template: binLocationViewTemplate},
+                    {templateName: 'binLocationEditTemplate', template: binLocationEditTemplate},
+                ]"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #binLocationViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.binLocationCode}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit) && !screenIsViewOnly" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openBinLocationFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #binLocationEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.binLocationCode" [maxLength]="8" (onValueChanged)="onBinLocationValueChanged($event, options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)  && !screenIsViewOnly" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openBinLocationFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-bin-location-find-form [lang]="vari[0]" (onOkClicked)="binLocFindFormGridClickOK($event)"></tip-bin-location-find-form>

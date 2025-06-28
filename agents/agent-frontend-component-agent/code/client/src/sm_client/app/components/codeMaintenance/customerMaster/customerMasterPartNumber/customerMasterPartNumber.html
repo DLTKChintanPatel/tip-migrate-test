@@ -1,0 +1,336 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row ">
+        <div class="col-md-6 col-sm-12">
+            <div class="pull-right">
+                <button id="prtFirst" class="btn" [attr.title]="vari[0].BEGINNING" [disabled]="!allowPrevPart()"
+                        (click)="firstPartRecord()">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button id="prtPrev" class="btn" [attr.title]="vari[0].BACK" [disabled]="!allowPrevPart()"
+                        (click)="prevPartRecord()">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button id="prtNex" class="btn" [attr.title]="vari[0].FORWARD" [disabled]="!allowNextPart()"
+                        (click)="nextPartRecord()">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button id="prtLast" class="btn" [attr.title]="vari[0].END" [disabled]="!allowNextPart()"
+                        (click)="lastPartRecord()">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+                <button id="prtNew" class="btn" [attr.title]="vari[0].NEW"
+                        [disabled]="(dataEdited == true || currentScreenViewOnly)"
+                        (click)="addPartNumber()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id="prtDel" class="btn" [attr.title]="vari[0].DELETE"
+                        [disabled]="(dataEdited == true || currentScreenViewOnly || selectedPartNumber == null)" (click)="deletePartNumber()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <br/>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid
+                    [gridContainer]="gridListContainer"
+                    [gridConfig]="gridListConfig"
+                    [results]="partNumberDataObj"
+                    [stateGenericName]="gridListGenericName"
+                    [gridHelper]="gridHelper"
+                    [lang]="vari[0]"
+                    [templates]="[
+                        {templateName: 'editButtonViewTemplate', template: editButtonViewTemplate},
+                    ]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<!-- Auto Customer Serial -->
+<div #custPartSerialForm class="modal" id="custPartSerialForm" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog;tab-pane" role="document"
+         style="margin-top: 80px;margin-left: 7%; margin-right: 7%; margin-bottom: 10px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <fieldset class="scheduler-border">
+                        <div class="col-xs-12 col-sm-6 col-md-4">
+                            <div class="col-xs-12">
+                                <label (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:0')">{{vari[0].CUSTOMER}}</label>
+                            </div>
+                            <div class="col-sm-12 col-md-4">
+                                <input id="custNum" maxlength="30" type="text" class="form-control"
+                                       [value]="dispData?.customerNumber" readonly
+                                       (focus)="helpModalListener(vari[0].CUSTOMER_NUMBER, 'CUSTOMER_NUM', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:1')">
+                            </div>
+                            <div class="col-sm-12 col-md-8">
+                                <input id="custName" maxlength="80" type="text" class="form-control"
+                                       [value]="dispData?.customerName" readonly
+                                       (focus)="helpModalListener(vari[0].CUSTOMER_NAME, 'CUSTOMER_NAME', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:2')">
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-5">
+                            <div class="col-sm-12">
+                                <label>{{vari[0].CUSTOMER_PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-12">
+                                <input id="custPartNum" type="text" class="form-control uppercase"
+                                       [(ngModel)]="dispData.partNumber" maxlength="50" (blur)="checkPart()"
+                                       (ngModelChange)="dataChanged()" [disabled]="dispData.ro"
+                                       (focus)="helpModalListener(vari[0].CUSTOMER_PART_NUMBER, 'CUSTOMER_PART_NUMBER', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:3')">
+                                <span (click)="findPart()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                      *ngIf="!dispData.ro" class="form-control-feedback"><i
+                                        class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <div class="col-sm-12">
+                                <label>{{vari[0].BUSINESS_UNIT}}</label>
+                            </div>
+                            <div class="col-sm-12">
+                                <input id="relBusUnit" type="text" class="form-control"
+                                       [value]="dispData?.businessUnit" readonly
+                                       (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:4')">
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border"
+                                [attr.title]="vari[0].SERIAL_NUMBER_CONTROL">{{vari[0].SERIAL_NUMBER_CONTROL}}</legend>
+                        <div class="row">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border"
+                                        [attr.title]="vari[0].CUST_SN_CONTROL">{{vari[0].CUST_SN_CONTROL}}</legend>
+                                <div class="col-xs-12 col-sm-12 col-md-6">
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border"
+                                                [attr.title]="vari[0].AUTOGEN_CUST_SN">{{vari[0].AUTOGEN_CUST_SN}}</legend>
+                                        <label class="radio-label">
+                                            <input id='customerMasterPartNumber1' type="radio" [(ngModel)]="dispData.autoGenSerialNumber"
+                                                   [disabled]="dispData.ro" value='O' (ngModelChange)="autoGenChanged()"
+                                                   (focus)="helpModalListener(vari[0].OFF, 'Auto_Generate_Serial_Numbers', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:5')">
+                                            {{vari[0].OFF}}
+                                        </label>
+                                        <label class="radio-label">
+                                            <input id='customerMasterPartNumber2' type="radio" [(ngModel)]="dispData.autoGenSerialNumber"
+                                                   [disabled]="dispData.ro" value='S' (ngModelChange)="autoGenChanged()"
+                                                   (focus)="helpModalListener(vari[0].FROM_SCREEN, 'Auto_Generate_Serial_Numbers', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:6')">
+                                            {{vari[0].FROM_SCREEN}}
+                                        </label>
+                                        <label class="radio-label">
+                                            <input id='customerMasterPartNumber3' type="radio" [(ngModel)]="dispData.autoGenSerialNumber"
+                                                   [disabled]="dispData.ro" value='I' (ngModelChange)="autoGenChanged()"
+                                                   (focus)="helpModalListener(vari[0].FROM_INTERFACE, 'Auto_Generate_Serial_Numbers', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:7')">
+                                            {{vari[0].FROM_INTERFACE}}
+                                        </label>
+                                        <label class="radio-label">
+                                            <input id='customerMasterPartNumber4' type="radio" [(ngModel)]="dispData.autoGenSerialNumber"
+                                                   [disabled]="dispData.ro" value='R' (ngModelChange)="autoGenChanged()"
+                                                   (focus)="helpModalListener(vari[0].REMOTE_CALL, 'REMOTE_CALL', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:8')">
+                                            {{vari[0].REMOTE_CALL}}
+                                        </label>
+                                    </fieldset>
+                                </div>
+                                <div class="col-sm-12 col-md-6">
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border"
+                                                [attr.title]="vari[0].CUST_SN_UNIQUE_CONTROL">{{vari[0].CUST_SN_UNIQUE_CONTROL}}</legend>
+                                        <label class="radio-label">
+                                            <input id='customerMasterPartNumber5' type="radio" [(ngModel)]="dispData.serialNumberUniqueness"
+                                                   [disabled]="dispData.ro || dispData.autoGenSerialNumber == 'O'"
+                                                   value='P' (ngModelChange)="dataChanged()"
+                                                   (focus)="helpModalListener(vari[0].PART_SERIAL_NUMBER, 'PART_SERIAL_NUMBER', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:9')">
+                                            {{vari[0].PART_SERIAL_NUMBER}}
+                                        </label>
+                                        <label class="radio-label">
+                                            <input id='customerMasterPartNumber6' type="radio" [(ngModel)]="dispData.serialNumberUniqueness"
+                                                   [disabled]="dispData.ro || dispData.autoGenSerialNumber == 'O'"
+                                                   value='F' (ngModelChange)="dataChanged()"
+                                                   (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:10')">
+                                            {{vari[0].PART_FAMILY}}
+                                        </label>
+                                    </fieldset>
+                                </div>
+                                <div class="col-sm-12">
+                                    <input id="autoGen" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                           [disabled]="dispData.ro || dispData.autoGenSerialNumber == 'O' || dispData.autoGenSerialNumber == 'R'"
+                                           (ngModelChange)="dataChanged()" [(ngModel)]="dispData.autoAssignSerial">
+                                    {{vari[0].AUTOGEN_CUST_SN_DURING_SN_ASSIGN}}
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                                    <label>{{vari[0].STARTING_SERIAL_NUMBER}}</label>
+                                    <input id="startSer" type="text" maxlength="40" class="form-control"
+                                           [(ngModel)]="dispData.startingSerialNumber"
+                                           [disabled]="dispData.serRo || dispData.autoGenSerialNumber == 'O'"
+                                           (ngModelChange)="dataChanged()"
+                                           (focus)="helpModalListener(vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:11')">
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                                    <label>{{vari[0].LAST_SERIAL_NUMBER_USED}}</label>
+                                    <input id="lastSer" type="text" maxlength="40" class="form-control"
+                                           [(ngModel)]="dispData.lastSerialNumberUsed"
+                                           [disabled]="dispData.serRo || dispData.autoGenSerialNumber == 'O'"
+                                           (ngModelChange)="dataChanged()"
+                                           (focus)="helpModalListener(vari[0].LAST_SERIAL_NUMBER_USED, 'Last_Serial_Number', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:12')">
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                                    <label>{{vari[0].ENDING_SERIAL_NUMBER}}</label>
+                                    <input id="endSer" type="text" maxlength="40" class="form-control"
+                                           [(ngModel)]="dispData.endingSerialNumber"
+                                           [disabled]="dispData.serRo || dispData.autoGenSerialNumber == 'O'"
+                                           (ngModelChange)="dataChanged()"
+                                           (focus)="helpModalListener(vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:13')">
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div class="col-xs-12">
+                                        <label>{{vari[0].PART_FAMILY}}</label>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <input id="partFam" type="text" maxlength="50" class="form-control"
+                                               [(ngModel)]="dispData.partFamily"
+                                               [disabled]="dispData.ro || dispData.autoGenSerialNumber == 'O'"
+                                               (blur)="partFamChanged()"
+                                               (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:14')">
+                                        <span (click)="findPartFamily()"
+                                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                              *ngIf="!dispData.ro && dispData.autoGenSerialNumber != 'O'"
+                                              class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                                    <label>{{vari[0].SN_PATTERN_FORMAT}}</label>
+                                    <input id="patFormat" type="text" maxlength="40" class="form-control"
+                                           [(ngModel)]="dispData.patternNumber"
+                                           [disabled]="dispData.serRo || dispData.autoGenSerialNumber == 'O'"
+                                           (ngModelChange)="dataChanged()"
+                                           (focus)="helpModalListener(vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:15')">
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="row">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border"
+                                        [attr.title]="vari[0].INT_SN_CONTROL">{{vari[0].INT_SN_CONTROL}}</legend>
+                                <div class="col-sm-12">
+                                    <input id='customerMasterPartNumber7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="true"
+                                           [(ngModel)]="dispData.pTraceBySerialNumber">
+                                    {{vari[0].TRACE_BY_SERIAL_NUMBER}}
+                                </div>
+                                <div class="col-sm-12">
+                                    <input id='customerMasterPartNumber8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="true"
+                                           [(ngModel)]="dispData.pPromptCustSnInfo">
+                                    {{vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT}}
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-6">
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border"
+                                                [attr.title]="vari[0].AUTOGEN_CUST_SN">{{vari[0].AUTO_GENERATE_SERIAL_NUMBERS}}</legend>
+                                        <label class="radio-label">
+                                            <input id='customerMasterPartNumber9' type="radio" [(ngModel)]="dispData.pAutoGenSerialNumber"
+                                                   [disabled]="true" value='O'
+                                                   (focus)="helpModalListener(vari[0].OFF, 'Auto_Generate_Serial_Numbers', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:16')">
+                                            {{vari[0].OFF}}
+                                        </label>
+                                        <label class="radio-label">
+                                            <input id='customerMasterPartNumber10' type="radio" [(ngModel)]="dispData.pAutoGenSerialNumber"
+                                                   [disabled]="true" value='S'
+                                                   (focus)="helpModalListener(vari[0].FROM_SCREEN, 'Auto_Generate_Serial_Numbers', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:17')">
+                                            {{vari[0].FROM_SCREEN}}
+                                        </label>
+                                        <label class="radio-label">
+                                            <input id='customerMasterPartNumber11' type="radio" [(ngModel)]="dispData.pAutoGenSerialNumber"
+                                                   [disabled]="true" value='I'
+                                                   (focus)="helpModalListener(vari[0].FROM_INTERFACE, 'Auto_Generate_Serial_Numbers', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:18')">
+                                            {{vari[0].FROM_INTERFACE}}
+                                        </label>
+                                    </fieldset>
+                                </div>
+                                <div class="col-sm-12 col-md-6">
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border"
+                                                [attr.title]="vari[0].CUST_SN_UNIQUE_CONTROL">{{vari[0].SERIAL_NUMBER_UNIQUENESS_CONTROL}}</legend>
+                                        <label class="radio-label">
+                                            <input id='customerMasterPartNumber12' type="radio" [(ngModel)]="dispData.pSerialNumberUniqueness"
+                                                   [disabled]="true" value='P'
+                                                   (focus)="helpModalListener(vari[0].PART_SERIAL_NUMBER, 'PART_SERIAL_NUMBER', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:19')">
+                                            {{vari[0].PART_SERIAL_NUMBER}}
+                                        </label>
+                                        <label class="radio-label">
+                                            <input id='customerMasterPartNumber13' type="radio" [(ngModel)]="dispData.pSerialNumberUniqueness"
+                                                   [disabled]="true" value='S'
+                                                   (focus)="helpModalListener(vari[0].SERIAL_NUMBER_UNIQUE, 'Serial_Number_Unqns', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:20')">
+                                            {{vari[0].SERIAL_NUMBER_UNIQUE}}
+                                        </label>
+                                        <label class="radio-label">
+                                            <input id='customerMasterPartNumber14' type="radio" [(ngModel)]="dispData.pSerialNumberUniqueness"
+                                                   [disabled]="true" value='F'
+                                                   (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:21')">
+                                            {{vari[0].PART_FAMILY}}
+                                        </label>
+                                    </fieldset>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                                    <label>{{vari[0].STARTING_SERIAL_NUMBER}}</label>
+                                    <input id="roStartSer" maxlength="40" type="text" class="form-control"
+                                           [(ngModel)]="dispData.pStartingSerialNumber" readOnly
+                                           (focus)="helpModalListener(vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:22')">
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                                    <label>{{vari[0].LAST_SERIAL_NUMBER_USED}}</label>
+                                    <input id="roLastSer" maxlength="40" type="text" class="form-control"
+                                           [(ngModel)]="dispData.pLastSerialNumberUsed" readOnly
+                                           (focus)="helpModalListener(vari[0].LAST_SERIAL_NUMBER_USED, 'Last_Serial_Number', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:23')">
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                                    <label>{{vari[0].ENDING_SERIAL_NUMBER}}</label>
+                                    <input id="roEndSer" maxlength="40" type="text" class="form-control"
+                                           [(ngModel)]="dispData.pEndingSerialNumber" readOnly
+                                           (focus)="helpModalListener(vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:24')">
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                                    <label>{{vari[0].PART_FAMILY}}</label>
+                                    <input id="roPartFam" maxlength="50" type="text" class="form-control"
+                                           [(ngModel)]="dispData.pPartFamily" readOnly
+                                           (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:25')">
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                                    <label>{{vari[0].SN_PATTERN_FORMAT}}</label>
+                                    <input id="roPatFormat" maxlength="40" type="text" class="form-control"
+                                           [(ngModel)]="dispData.pPatternNumber" readonly
+                                           (focus)="helpModalListener(vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'b56a90852773928dcd4946be5db8d92a7260eca5d9f6ce5f465826e51273597a:26')">
+                                </div>
+                            </fieldset>
+                        </div>
+                    </fieldset>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button id='customerMasterPartNumberButton1' type="button" class="btn-sm btn-primary" *ngIf="!dispData.ro"
+                        (click)="custPartSerialClickSave()">{{vari[0].SAVE}}</button>
+                <button id='customerMasterPartNumberButton2' type="button" class="btn-sm btn-primary" (mousedown)="setCancelling()"
+                        (click)="custPartSerialClickCancel()">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- find forms-->
+<tip-part-number-find-form
+        [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
+</tip-part-number-find-form>
+<tip-part-family-find-form
+        [lang]="vari[0]" *ngIf="partFamilyFindForm.componentLoaded" (onOkClicked)="partFamilyFindFormGridClickOK($event)">
+</tip-part-family-find-form>
+
+<ng-template #editButtonViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <a *ngIf="!currentScreenViewOnly" (click)="dispCustPartInfo(options.data)">{{vari[0].EDIT}}</a>
+    </div>
+</ng-template>
+
+

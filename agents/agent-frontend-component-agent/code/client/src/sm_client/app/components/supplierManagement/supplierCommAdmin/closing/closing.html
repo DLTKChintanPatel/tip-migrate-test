@@ -1,0 +1,106 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane" id="tab_letterHeader" style="margin-bottom: 10%">
+    <div class="white-bk">
+        <div class="row form-inline">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                        {{vari[0].SHOW_COMPLIMENTARY_CLOSE}}
+                        <input type="checkbox" id="showCompClose" [disabled]="isFieldReadOnly()"
+                               [(ngModel)]="domain.currentSelectedRecord.showCompClose"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                               (focus)="helpModalListener(vari[0].SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:0')">
+                    </label>
+                </div>
+
+                <div class="col-sm-5">
+                    <input id='closing1' type="text" maxlength="30" list="complimentaryClose"
+                           [disabled]="isComplementaryCloseDisabled()"
+                           class="form-control input-sm" id="compClose"
+                           [(ngModel)]="domain.currentSelectedRecord.compClose"
+                           (ngModelChange)="valueChanged()" name="compClose" autocomplete="off">
+                    <datalist id="complimentaryClose">
+                        <option value="Sincerely">Sincerely</option>
+                        <option value="Respectfully">Respectfully</option>
+                        <option value="Regards">Regards</option>
+                    </datalist>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                        {{vari[0].SHOW_AUTHOR}}
+                        <input type="checkbox" id="showAuthor" [disabled]="isFieldReadOnly()"
+                               [(ngModel)]="domain.currentSelectedRecord.showAuthor"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                               (focus)="helpModalListener(vari[0].SHOW_AUTHOR, 'Show_Author', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:1')">
+                    </label>
+                </div>
+
+                <div class="col-sm-5">
+                    <input id='closing2' type="text" maxlength="40" [disabled]="isShowAuthorDisabled()" class="form-control input-sm"
+                           id="author" [(ngModel)]="domain.currentSelectedRecord.author"
+                           (ngModelChange)="valueChanged()" name="author" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                        {{vari[0].SHOW_AUTHORS_TITLE}}
+                        <input type="checkbox" id="showAuthorTitle" [disabled]="isFieldReadOnly()"
+                               [(ngModel)]="domain.currentSelectedRecord.showAuthTitle"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                               (focus)="helpModalListener(vari[0].SHOW_AUTHORS_TITLE, 'Show_Aut_Title', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:2')">
+                    </label>
+                </div>
+
+                <div class="col-sm-5">
+                    <input id='closing3' type="text" maxlength="60" [disabled]="isShowAuthorTitleDisabled()"
+                           class="form-control input-sm" id="authorTitle"
+                           [(ngModel)]="domain.currentSelectedRecord.authTitle" (ngModelChange)="valueChanged()"
+                           name="authorTitle" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                        {{vari[0].SHOW_PRIMARY_INTERNAL_CONTRACT}}
+                        <input type="checkbox" id="showPrimaryInternalContract" [disabled]="isFieldReadOnly()"
+                               [(ngModel)]="domain.currentSelectedRecord.showPrimaryInternalContract"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()">
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="col-sm-12">
+                <label>
+                    <input type="checkbox" id="showClosing" [disabled]="isFieldReadOnly()"
+                           [(ngModel)]="domain.currentSelectedRecord.showCloseMtsn"
+                           tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                           (focus)="helpModalListener(vari[0].SHOW_CLOSING, 'Show_Closing', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:3')">
+                    {{vari[0].SHOW_CLOSING}}
+                </label>
+            </div>
+            <div class="col-sm-12">
+                <dx-html-editor id='closingHTMLEditor1' #closingTextEditor
+                                [(value)]="domain.commAdminMemoData.closeText"
+                                [readOnly]="isCloseTextEditorDisabled()">
+                </dx-html-editor>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label for="footerLines">{{vari[0].BLANK_LINES_IN_FOOTER}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input type="text" validate-number class="form-control input-sm" id="footerLines"
+                           [disabled]="isFieldReadOnly()" [(ngModel)]="domain.currentSelectedRecord.dfltLinesFooter"
+                           (ngModelChange)="valueChanged()"
+                           (focus)="helpModalListener(vari[0].BLANK_LINES_IN_FOOTER, 'In_Footer', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:4')">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

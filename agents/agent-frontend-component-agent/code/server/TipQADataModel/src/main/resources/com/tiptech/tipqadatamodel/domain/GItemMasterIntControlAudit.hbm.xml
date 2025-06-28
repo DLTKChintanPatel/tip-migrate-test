@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GItemMasterIntControlAudit" optimistic-lock="version" table="G_ITEM_MASTER_INT_CONTROL_AUDIT">
+        <comment>Audit/Hist Table for the Item Master's Interval Control</comment>
+        <id name="gItemMasterIntControlAuditPk" type="long">
+            <column name="G_ITEM_MASTER_INT_CONTROL_AUDIT_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_ITEM_MASTER_INT_CONTROL_AUDIT_SEQ</param>
+            </generator>
+        </id>
+        <property name="gItemMasterIntControlPk" type="long">
+            <column name="G_ITEM_MASTER_INT_CONTROL_PK" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="itemMasterRevision" type="long">
+            <column name="REVISION" precision="10" scale="0">
+                <comment>Revision: Numerical revision of the document.</comment>
+            </column>
+        </property>
+        <property name="partNumber" type="string">
+            <column length="50" name="PART_NUMBER" not-null="true">
+                <comment>Interval control part number</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alphanumeric user-defined code for the Business Unit utilized by the site.
+                    The Business Units defined will be marked to all transactions within the system.</comment>
+            </column>
+        </property>
+        <property name="controlType" type="string">
+            <column length="5" name="CONTROL_TYPE" not-null="true">
+                <comment>Interval control type</comment>
+            </column>
+        </property>
+        <property name="interval" type="big_decimal">
+            <column name="INTERVAL" precision="14" scale="4">
+                <comment>Interval control interval value</comment>
+            </column>
+        </property>
+        <property name="warnAt" type="big_decimal">
+            <column name="WARN_AT" precision="14" scale="4">
+                <comment>Interval control warn at value</comment>
+            </column>
+        </property>
+        <property name="lifeLimited" type="string">
+            <column length="1" name="LIFE_LIMITED" not-null="true" default="'F'"/>
+        </property>
+        <property name="lifeLimit" type="big_decimal">
+            <column name="LIFE_LIMIT" precision="14" scale="4">
+                <comment>Interval control life limit value</comment>
+            </column>
+        </property>
+        <property name="lifeLimitWarnAt" type="big_decimal">
+            <column name="LIFE_LIMIT_WARN_AT" precision="14" scale="4">
+                <comment>Interval control life limit warn at salue</comment>
+            </column>
+        </property>
+        <property name="whoModified" type="string">
+            <column length="8" name="WHO_MODIFIED">
+                <comment>Revised By: The Login ID of the person who made the revision.</comment>
+            </column>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column length="7" name="DATE_MODIFIED">
+                <comment>Date Revised: The date the revision was posted to the system.</comment>
+            </column>
+        </property>
+    </class>
+
+    
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX G_ITEM_MASTER_INT_CONTROL_AUDIT_PK
+            ON G_ITEM_MASTER_INT_CONTROL_AUDIT (G_ITEM_MASTER_INT_CONTROL_AUDIT_PK)
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX G_ITEM_MASTER_INT_CONTROL_AUDIT001
+            ON G_ITEM_MASTER_INT_CONTROL_AUDIT (PART_NUMBER, CONTROL_TYPE, REVISION, BUSINESS_UNIT)
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE INDEX G_ITEM_MASTER_INT_CONTROL_AUDIT002
+            ON G_ITEM_MASTER_INT_CONTROL_AUDIT (PART_NUMBER, BUSINESS_UNIT)
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE G_ITEM_MASTER_INT_CONTROL_AUDIT_SEQ
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER G_ITEM_MASTER_INT_CONTROL_AUDIT_TRG
+            BEFORE INSERT ON G_ITEM_MASTER_INT_CONTROL_AUDIT
+            FOR EACH ROW
+            WHEN ((NEW.G_ITEM_MASTER_INT_CONTROL_AUDIT_PK IS NULL) OR (NEW.G_ITEM_MASTER_INT_CONTROL_AUDIT_PK &lt; 1))
+            BEGIN
+                :NEW.G_ITEM_MASTER_INT_CONTROL_AUDIT_PK := G_ITEM_MASTER_INT_CONTROL_AUDIT_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+</hibernate-mapping>

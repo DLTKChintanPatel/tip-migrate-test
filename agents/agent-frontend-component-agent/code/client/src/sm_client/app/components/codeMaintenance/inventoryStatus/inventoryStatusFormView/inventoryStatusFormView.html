@@ -1,0 +1,162 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div id="reporting" class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-sm-8 col-md-8">
+                <div class=" white-bk col-sm-6 col-md-6">
+                    <div class="row">
+                        <div class="col-md-10 col-sm-12">
+                                <label class="ng-binding">{{ vari[0].INVENTORY_STATUS }}</label>
+                                <input id='inventoryStatusFormView1' type="text"
+                                    maxlength="20" class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
+                                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit) || !domain.newRecord"[(ngModel)]="record.title"  capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INVENTORY_STATUS, 'Inventory_Status', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:0')"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-10 col-sm-12">
+                        <label class="ng-binding">{{ vari[0].STATUS_TYPE }}</label>
+                        <div class="col-md-12" style="border:1px solid #dddddd;">
+                            <div class="col-md-3">
+                                <label class="radio-inline">
+                                    <input id='inventoryStatusFormView2' type="radio" [(ngModel)]="record.status" value="IN"  (ngModelChange)="outStatusChanged()" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)"  (focus)="helpModalListener(vari[0].IN, 'Status_Type', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:1')"/>
+                                    {{ vari[0].IN }}
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="radio-inline">
+                                    <input id='inventoryStatusFormView3' type="radio" [(ngModel)]="record.status" value="OUT" (ngModelChange)="outStatusChanged()" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)"  (focus)="helpModalListener(vari[0].OUT, 'Status_Type', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:2')"/>
+                                    {{ vari[0].OUT }}
+                                </label>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="radio-inline">
+                                    <input id='inventoryStatusFormView4' type="radio" [(ngModel)]="record.status" value="INV" (ngModelChange)="outStatusChanged()" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)"  (focus)="helpModalListener(vari[0].INVENTORY, 'Status_Type', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:3')"/>
+                                    {{ vari[0].INVENTORY }}
+                                </label>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-10">
+                            <label class="checkbox-inline">
+                                <input id='inventoryStatusFormView5' type="checkbox"  (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="defaultForNew" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" 
+                                (focus)="helpModalListener(vari[0].DEFAULT_FOR_NEW_ITEM, 'Default_For_New_Item', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:4')"/>
+                                {{ vari[0].DEFAULT_FOR_NEW_ITEM }}
+                            </label>
+                        </div>
+                        <div class="col-md-10">
+                            <label class="checkbox-inline">
+                                <input id='inventoryStatusFormView6' type="checkbox"  (ngModelChange)="preventCheckOutValueChanged()" [(ngModel)]="preventCheckOut" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" 
+                                (focus)="helpModalListener(vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:5')"/>
+                                {{ vari[0].PREVENT_TRANSACTION_CHECKOUT }}
+                            </label>
+                        </div>
+                        <div class="col-md-10">
+                            <label class="checkbox-inline">
+                                <input id='inventoryStatusFormView7' type="checkbox"  (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="preventCheckIn" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" 
+                                (focus)="helpModalListener(vari[0].PREVENT_TRANSACTION_CHECKIN, 'Prevent_Transaction_Check_In', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:6')"/>
+                                {{ vari[0].PREVENT_TRANSACTION_CHECKIN }}
+                            </label>
+                        </div>
+                        <div class="col-md-10">
+                            <label class="checkbox-inline">
+                                <input id='inventoryStatusFormView8' type="checkbox"  (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="preReleaseState" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" 
+                                (focus)="helpModalListener(vari[0].PRE_RELEASE_STATE, 'Pre_Release_State', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:7')"/>
+                                {{ vari[0].PRE_RELEASE_STATE }}
+                            </label>
+                        </div>
+                        <div class="col-md-10">
+                            <label class="checkbox-inline">
+                                <input id='inventoryStatusFormView9' type="checkbox"  (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="inActive" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" 
+                                (focus)="helpModalListener(vari[0].IN_ACTIVE, 'In_Active', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:8')"/>
+                                {{ vari[0].IN_ACTIVE }}
+                            </label>
+                        </div>
+                        <div class="col-md-10">
+                            <label class="checkbox-inline">
+                                <input id='inventoryStatusFormView10' type="checkbox"  (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="alwTransAllocLabWorkOnly" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" 
+                                (focus)="helpModalListener(vari[0].ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY, 'Allow_Transaction_Allocation_For_Work_Only', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:9')"/> 
+                                {{ vari[0].ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK_ONLY }}
+                            </label>
+                        </div>
+                        <div class="col-md-10">
+                            <label class="checkbox-inline">
+                                <input id='inventoryStatusFormView11' type="checkbox"  (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="dfltOpnCntnrTransVal" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" 
+                                (focus)="helpModalListener(vari[0].DEFAULT_OPEN_CONTAINER_TRANSACTION_VALUE, 'Open_Container_Transaction', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:11')"/>
+                                {{ vari[0].DEFAULT_OPEN_CONTAINER_TRANSACTION_VALUE}}
+                            </label>
+                        </div>
+                        <div class="col-md-10">
+                            <label class="checkbox-inline">
+                                <input id='inventoryStatusFormView12' type="checkbox"  (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="isDefaultForTraceDisable()" [(ngModel)]="defaultForTraceConfig"/>
+                                {{ vari[0].DEFAULT_FOR_TRACEABLE_CONFIGURATION_COMPLETION }}
+                            </label>
+                        </div>
+                        <div class="col-md-10">
+                            <label class="checkbox-inline">
+                                <input id='inventoryStatusFormView13' type="checkbox"  (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="preventUseExpiredMaterial" [disabled]="disabledState.inventoryStatusDesc"/>
+                                {{ vari[0].PREVENT_USE_OF_EXPIRED_MATERIAL }}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class=" white-bk col-sm-6 col-md-6" style="padding:20px">
+                    <div class="row">
+                        <div class="col-md-10 col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label class="ng-binding">{{ vari[0].DESCRIPTION }}</label>
+                                <input id='inventoryStatusFormView14' type="text"
+                                    class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
+                                    [(ngModel)]="record.desc"
+                                    maxlength="80"
+                                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" 
+                                    [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)"  name="none" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:12')" >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-10 col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label class="ng-binding">{{ vari[0].BUSINESS_UNIT }}</label>
+                                <input id='inventoryStatusFormView15' type="text"
+                                    class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
+                                    [(ngModel)]="record.businessUnit"
+                                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" 
+                                    [disabled]="true" 
+                                    readonly name="none" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:13')" >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-10 col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label class="ng-binding">{{ vari[0].REVISED_BY }}</label>
+                                <input id='inventoryStatusFormView16' type="text"
+                                    class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
+                                    [(ngModel)]="record.revisedBy"
+                                    [disabled]="true" readonly name="none" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:14')">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-10 col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label class="ng-binding">{{ vari[0].DATE_REVISED }}</label>
+                                <input id='inventoryStatusFormView17' type="text"
+                                    class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
+                                    [(ngModel)]="record.revisedAt"
+                                    [disabled]="true" readonly name="none" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '2101a2e01018852731b7ff9a230b277d50ed2ba26912c3ff2f8ccf103fac6fd4:15')" >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-form-view>

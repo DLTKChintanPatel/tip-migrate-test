@@ -1,0 +1,23 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance  [lang]="vari[0]" [domain]="domain">
+    <div class="row" headerFields>
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-sm-2 col-md-2 col-lg-2">
+                    <label>{{vari[0].PROGRAM}}</label>
+                </div>
+                <div class="col-md-5 col-md-5 col-lg-5">
+                    <input id='programToProjectRelation1' type="text" class="form-control" [value]="domain.currentSelectedRecord?.programCode" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PROGRAM, 'Program', '5ea8a1bfb45f19ad32a36103f7d3ffaf37d9e3fbf6d2ffd33ab0e57a8c946458:0')">
+                </div>
+            </div>
+        </div>
+    </div>
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+    [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

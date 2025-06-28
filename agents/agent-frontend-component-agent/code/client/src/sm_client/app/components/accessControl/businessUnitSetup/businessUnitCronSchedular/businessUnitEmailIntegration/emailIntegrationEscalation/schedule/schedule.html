@@ -1,0 +1,148 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-sm-9 col-sm-9"></div>
+        <div class="col-md-2 col-sm-2" style="float: right;">
+            <button id='scheduleButton1' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" (click)="cancelSaving()" [disabled]="screenIsViewOnly || !recordEdited">
+                {{vari[0].CANCEL}}
+            </button>
+            <button id='scheduleButton2' type="button" class="btn btn-default" attr.title="{{vari[0].SAVE}}" (click)="saveScheduleData()" [disabled]="screenIsViewOnly || !recordEdited">
+                {{vari[0].SAVE}}
+            </button>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-7 col-md-7">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel"
+                        attr.title="{{vari[0].ADMINISTRATOR}}">{{vari[0].ADMINISTRATOR}}</label>
+                </div>
+                <div class="col-md-3 has-feedback">
+                    <input id="emailAdministrator" type="text" class="form-control " [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
+                        maxlength="8"
+                        [(ngModel)]="TEscalationOptions.AdminLoginId" autocomplete="off" (focus)="helpModalListener(vari[0].ADMINISTRATOR, 'Administrator', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:1')" ><span [hidden]="screenIsViewOnly"
+                        (click)="lookupAssignedTo()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
+                        class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel"
+                        attr.title="{{vari[0].SCHEDULE_TYPE}}">{{vari[0].SCHEDULE_TYPE}}</label>
+                </div>
+                <div class="col-md-3">
+                    <select id="emailScheduleType" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="TEscalationOptions.ScheduleType" (ngModelChange)="valueChanged()"
+                    (focus)="helpModalListener(vari[0].SCHEDULE_TYPE, 'Schedule_Type', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:2')">
+                        <option *ngFor="let select of scheduledTypes" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel"
+                        attr.title="{{vari[0].SCHEDULE_INTERVAL}}">{{vari[0].SCHEDULE_INTERVAL}}</label>
+                </div>
+                <div *ngIf="TEscalationOptions.ScheduleType == 'Weekly'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <select id='scheduleDropdown1' [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDay"
+                            (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:3')">
+                            <option *ngFor="let select of daysList" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div *ngIf="TEscalationOptions.ScheduleType == 'Monthly'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <select id='scheduleDropdown2' [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDate"
+                            (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:4')">
+                            <option *ngFor="let select of monthList" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div *ngIf="TEscalationOptions.ScheduleType == 'Minutes' || TEscalationOptions.ScheduleType == 'Hours'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <input id="emailTimeMinutesHours" [disabled]="screenIsViewOnly" type="text" validate-number class="form-control"
+                            (ngModelChange)="hourMinuteTimeValidation()"
+                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                            [(ngModel)]="ScheduleIntervalNumber" style="color: rgb(153, 153, 153);"
+                            (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:5')">
+                    </div>
+                </div>
+                <div *ngIf="TEscalationOptions.ScheduleType == 'Daily' || TEscalationOptions.ScheduleType == 'Weekly' || TEscalationOptions.ScheduleType == 'Monthly'">
+                    <div class="col-md-3" style="padding-left: 0;">
+                        <input id="emailTimeDailyWeeklyMonthly" [disabled]="screenIsViewOnly" type="time" class="form-control"
+                            [(ngModel)]="ScheduleTime" style="color: rgb(153, 153, 153);" (ngModelChange)="valueChanged()"
+                            step="1" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:6')">
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" attr.title="{{vari[0].LOGGING_LEVEL}}">{{vari[0].LOGGING_LEVEL}}</label>
+                </div>
+                <div class="col-md-3">
+                    <select id="emailLoggingLevel" [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly" [(ngModel)]="TEscalationOptions.ErrorLoggingName"
+                    (focus)="helpModalListener(vari[0].LOGGING_LEVEL, 'LOGGING_LEVEL', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:7')">
+                            <option *ngFor="let select of loggingLevel" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2"></div>
+                <div class="col-md-7 col-sm-7">
+                    <input id="emailProvideCCCopy" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
+                        [(ngModel)]="TEscalationOptions.SendCC" tipTrueFalseValue trueValue="T" falseValue="F"
+                        (focus)="helpModalListener(vari[0].PROVIDE_CC_COPY_BELONG_TO_CURRENT_ESCALATION, 'PROVIDE_CC_COPY_BELONG_TO_CURRENT_ESCALATION', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:8')">
+                    <label>{{vari[0].PROVIDE_CC_COPY_BELONG_TO_CURRENT_ESCALATION}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4 col-md-4">
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel"
+                        attr.title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label>
+                </div>
+                <div class="col-md-5">
+                    <input id="emailAgentStatus" class="form-control" [disabled]="true" [(ngModel)]="agentInfoListEscalation.agentStatus" (focus)="helpModalListener(vari[0].AGENT_STATUS, 'AGENT_STATUS', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:9')"/>
+                </div>
+                <div class="col-md-2">
+                    <button id='scheduleButton3' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel"
+                        attr.title="{{vari[0].LAST_COMPLETE_TIME}}">{{vari[0].LAST_COMPLETE_TIME}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input id="emailLastCompleteTime" class="form-control" [disabled]="true" [(ngModel)]="agentInfoListEscalation.lastRunTime" (focus)="helpModalListener(vari[0].LAST_COMPLETE_TIME, 'LAST_COMPLETE_TIME', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:10')"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel"
+                        attr.title="{{vari[0].NEXT_START_TIME}}">{{vari[0].NEXT_START_TIME}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input id="emailNextStartTime" class="form-control" [disabled]="true" [(ngModel)]="agentInfoListEscalation.nextStartTime" (focus)="helpModalListener(vari[0].NEXT_START_TIME, 'Next_Start_Time', '49ccb269b163ea8420ef7a80aa50324524221f65ba51658783deffed279f75ba:11')" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        margin: 0;
+    }
+</style>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" 
+(onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

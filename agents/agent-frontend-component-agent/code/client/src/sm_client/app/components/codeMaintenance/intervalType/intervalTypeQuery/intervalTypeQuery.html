@@ -1,0 +1,48 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="white-bk" style="padding:20px">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].INTERVAL_TYPE}}">{{vari[0].INTERVAL_TYPE}}</label>
+                        <input id='intervalTypeQuery1' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.intervalType"
+                            capitalize="true" id="intervalType" name="intervalType" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].INTERVAL_TYPE, 'Interval_Type', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:1')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.intervalDesc" id="intervalDesc" name="intervalDesc" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:2')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            <div class="row equal-margin form-group-checkbox">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="alwInterQtyCheckInUpdate" name="alwInterQtyCheckInUpdate" [(value)]="domain.queryData.alwInterQtyCheckInUpdate" text={{vari[0].ALW_CUR_INTR_CHK_SCR}}
+                                class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].ALW_CUR_INTR_CHK_SCR, 'Allow_Current_Interval_Check_In_Screen', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:3')"></dx-check-box>
+                            </div>
+                            <div class="row equal-margin form-group-checkbox">
+                                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="alwInterQtyPmUpdate" name="alwInterQtyPmUpdate" [(value)]="domain.queryData.alwInterQtyPmUpdate" text={{vari[0].ALW_CUR_INTR_PM_SCR}}
+                                class="dx-check-box-font-fix" (focus)="helpModalListener(vari[0].ALW_CUR_INTR_PM_SCR, 'Allow_Current_Interval_PM_Results_Screen', 'b7bf4f6b5c84f21d7c3e9ea4f9b666fce10d27c2902cdd8fe2f170f4ea627b9d:4')"></dx-check-box>
+                            </div>
+                        </div>
+        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

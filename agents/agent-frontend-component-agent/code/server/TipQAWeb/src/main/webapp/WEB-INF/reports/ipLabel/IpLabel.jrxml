@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="IpLabel" pageWidth="612" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="556" leftMargin="28" rightMargin="28" topMargin="72" bottomMargin="72" whenResourceMissingType="Empty" uuid="4bce79e6-f8d1-4770-828f-475b51cc8992">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="NO_DATA_ADAPTER"/>
+	<property name="com.jaspersoft.studio.report.description" value=""/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<style name="Title" fontSize="50" isBold="true" pdfFontName="Times-Bold"/>
+	<style name="SubTitle" forecolor="#736343" fontSize="8"/>
+	<style name="Column header" forecolor="#666666" fontSize="12" isBold="false"/>
+	<style name="Detail" fontSize="12"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#E6DAC3"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="qtyAccept" class="java.lang.String"/>
+	<parameter name="partNumber" class="java.lang.String"/>
+	<parameter name="qtyLot" class="java.lang.String"/>
+	<parameter name="inspectBy" class="java.lang.String"/>
+	<parameter name="inspectDate" class="java.lang.String"/>
+	<parameter name="partRevision" class="java.lang.String"/>
+	<parameter name="project" class="java.lang.String"/>
+	<parameter name="workOrder" class="java.lang.String"/>
+	<parameter name="workOrderBar" class="java.lang.String"/>
+	<parameter name="partNumberBar" class="java.lang.String"/>
+	<parameter name="projectBar" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[]]>
+	</queryString>
+	<field name="test" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="229" splitType="Prevent">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.layout"/>
+			<staticText>
+				<reportElement x="5" y="7" width="50" height="12" forecolor="#000000" uuid="4c646a65-6fe7-4b1b-9236-0341913cd8dc"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Work Order]]></text>
+			</staticText>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement style="Detail" isPrintRepeatedValues="false" x="8" y="33" width="203" height="11" uuid="2ce88534-0d19-489f-a532-0dfc4564f1b0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{workOrder}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="5" y="45" width="55" height="12" forecolor="#000000" uuid="e2cf0dac-afe6-4db7-94b4-f78154558f01">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Part Number]]></text>
+			</staticText>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement style="Detail" x="8" y="70" width="202" height="12" uuid="dfe3af7e-bda9-41e8-8c51-7ab9370540aa">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{partNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="5" y="82" width="100" height="12" forecolor="#000000" uuid="bdb270ee-3b2a-47b5-80f0-8d792f618a0f">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Quantity Accepted]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Detail" x="9" y="107" width="56" height="12" uuid="76679f6e-d241-49e7-ad36-46b71b99996f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{qtyAccept}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="5" y="20" width="205" height="14" isRemoveLineWhenBlank="true" uuid="cdf85fdf-66b5-4cc6-8744-aab050316a34">
+					<property name="com.jaspersoft.studio.unit.barWidth" value="px"/>
+					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
+					<printWhenExpression><![CDATA[AND($P{workOrderBar} != null, $P{workOrderBar}.length() <= 17, $P{workOrderBar}.length() > 0)]]></printWhenExpression>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="3">
+					<jr:codeExpression><![CDATA[$P{workOrderBar}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<componentElement>
+				<reportElement positionType="Float" x="5" y="57" width="205" height="14" isRemoveLineWhenBlank="true" uuid="0648eba4-09e7-425e-a111-18fd798e2744">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.barWidth" value="px"/>
+					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
+					<printWhenExpression><![CDATA[AND($P{partNumberBar} != null, $P{partNumberBar}.length() <= 17, $P{partNumberBar}.length() > 0)]]></printWhenExpression>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="3" evaluationTime="Report">
+					<jr:codeExpression><![CDATA[$P{partNumberBar}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement style="Detail" x="8" y="141" width="202" height="12" uuid="64c8c1fb-cf1b-4e1c-af90-55fc4ac1a6b7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{project}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="5" y="57" width="120" height="14" forecolor="#000000" uuid="1156923e-5efa-4400-a598-7973cb9fcad2">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[$P{partNumberBar}.length() > 17]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[BAR CODE TOO LONG]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="64" y="45" width="43" height="12" uuid="440fc430-71dd-41b9-aae5-8305fb5dd981"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Revision:]]></text>
+			</staticText>
+			<textField textAdjust="ScaleFont" evaluationTime="Report" isBlankWhenNull="true">
+				<reportElement style="Detail" x="110" y="45" width="101" height="12" uuid="f36e9be6-eb95-4eec-88df-3d72320616e0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{partRevision}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement x="5" y="94" width="95" height="14" isRemoveLineWhenBlank="true" uuid="ca9bcb66-dc56-4644-8637-5f056deb21ee">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.barWidth" value="px"/>
+					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
+					<printWhenExpression><![CDATA[AND($P{qtyAccept} != null, $P{qtyAccept}.length() > 0)]]></printWhenExpression>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="3">
+					<jr:codeExpression><![CDATA[$P{qtyAccept}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<staticText>
+				<reportElement style="Column header" x="5" y="20" width="120" height="14" forecolor="#000000" uuid="934cd810-ce88-4d03-b38a-5660931f5fd0">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[$P{workOrderBar}.length() > 17]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[BAR CODE TOO LONG]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="112" y="82" width="95" height="12" forecolor="#000000" uuid="0f7dd731-e5e6-463b-a869-44d94aaea07d">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Lot Qty]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement x="112" y="94" width="95" height="14" isRemoveLineWhenBlank="true" uuid="ced9d221-43d5-46bb-b2a9-43ed491a6a91">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.barWidth" value="px"/>
+					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
+					<printWhenExpression><![CDATA[AND($P{qtyLot} != null, $P{qtyLot}.length() > 0)]]></printWhenExpression>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="3">
+					<jr:codeExpression><![CDATA[$P{qtyLot}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Detail" x="116" y="107" width="56" height="12" uuid="fdffd431-a6e8-4537-9f94-e3cd5a559625">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{qtyLot}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="5" y="117" width="130" height="11" uuid="fcd84d43-1772-4292-bb93-869632c2cb10">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Project Number]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement key="" positionType="Float" x="5" y="128" width="205" height="14" isRemoveLineWhenBlank="true" uuid="231b69b5-a3b9-4112-829b-9f6db061dcf4">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.barWidth" value="px"/>
+					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
+					<printWhenExpression><![CDATA[AND($P{projectBar} != null, $P{projectBar}.length() <= 17, $P{projectBar}.length() > 0)]]></printWhenExpression>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="3">
+					<jr:codeExpression><![CDATA[$P{projectBar}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<staticText>
+				<reportElement style="Column header" x="5" y="128" width="120" height="14" forecolor="#000000" uuid="bb5bb637-b319-44e5-91bc-2fcf705840d5">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{projectBar}.length() > 17]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[BAR CODE TOO LONG]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="5" y="153" width="85" height="12" uuid="d9487697-03d0-44d5-9790-240efc85ca02">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Date Inspected]]></text>
+			</staticText>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="3" y="165" width="102" height="12" uuid="e4a40a13-b970-436b-8f7e-59ea8b8bca1d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{inspectDate}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement x="115" y="153" width="95" height="12" isRemoveLineWhenBlank="true" uuid="e17beb97-7546-414b-83dc-47cb356c4c69">
+					<property name="com.jaspersoft.studio.unit.barWidth" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[AND($P{inspectBy} != null, $P{inspectBy}.length() > 0)]]></printWhenExpression>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="3">
+					<jr:codeExpression><![CDATA[$P{inspectBy}.toUpperCase()]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<textField textAdjust="ScaleFont" evaluationTime="Report" isBlankWhenNull="true">
+				<reportElement x="125" y="165" width="85" height="12" uuid="1777ca8f-403b-4559-b058-c459b1bb7d43">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{inspectBy}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="101" y="153" width="15" height="12" uuid="58cf070b-d646-4f8e-9bb5-75ee117371d7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[By]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<pageFooter>
+		<band splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

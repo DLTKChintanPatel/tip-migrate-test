@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SpcResultId" optimistic-lock="version" table="SPC_RESULT_ID">
+    <comment>Grouping table to sequence all Statistical Process Control Results.</comment>
+    <id name="spcResultIdPk" type="long">
+      <column name="SPC_RESULT_ID_PK" precision="10" scale="0"/>
+        <generator class="native">
+            <param name="sequence">SPC_RESULT_ID_SEQ</param>
+        </generator>
+    </id>
+    <property name="critSn" type="long">
+      <column name="CRIT_SN" not-null="true" precision="10" scale="0">
+        <comment>Internal id for criteria</comment>
+      </column>
+    </property>
+    <property name="operationCode" type="string">
+      <column length="15" name="OPERATION_CODE" not-null="true">
+        <comment>Operation Code: The operation code is the user-defined code denoting the operation that will be used to collect data. or for which defects will be
+                recorded.</comment>
+      </column>
+    </property>
+    <property name="partNumber" type="string">
+      <column length="50" name="PART_NUMBER" not-null="true"/>
+    </property>
+    <property name="machine" type="string">
+      <column length="6" name="MACHINE" not-null="true">
+        <comment>The computer name, as returned from MS Windows</comment>
+      </column>
+    </property>
+    <property name="nextId" type="long">
+      <column name="NEXT_ID" not-null="true" precision="10" scale="0">
+        <comment>The next unique id that will be used for the table/field combination. This can usually be calculated to be MAX(FIELD_NAME) + 1 from TABLE_NAME.Note that
+                if external data entry or data conversion is being performed, the appropriate NEXT_ID information should be updated.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_RESULT_ID_PK" ON "SPC_RESULT_ID" ("SPC_RESULT_ID_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_RESULT_ID001" ON "SPC_RESULT_ID" ("CRIT_SN", "OPERATION_CODE", "PART_NUMBER", "MACHINE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SPC_RESULT_ID002" ON "SPC_RESULT_ID" ("BUSINESS_UNIT", "CRIT_SN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SPC_RESULT_ID_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "SPC_RESULT_ID_TRG" 
+      BEFORE INSERT ON SPC_RESULT_ID
+      FOR EACH ROW 
+       WHEN ((NEW.SPC_RESULT_ID_PK IS NULL) OR (NEW.SPC_RESULT_ID_PK &lt; 1)) BEGIN
+        :NEW.SPC_RESULT_ID_PK := SPC_RESULT_ID_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

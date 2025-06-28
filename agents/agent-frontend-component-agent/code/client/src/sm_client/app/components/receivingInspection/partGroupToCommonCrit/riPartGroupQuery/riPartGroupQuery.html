@@ -1,0 +1,31 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_commodity_query">
+    <div id="" class="white-bk">
+        <div class="row margin-btn-rows">
+            <div class="col-md-2 col-sm-3">
+                <label>{{vari[0].PART_GROUP}}</label>
+            </div>
+            <div class="col-md-4 co-md-6">
+                <input id='riPartGroupQuery1' type="text" class="form-control" [(ngModel)]="partGroup" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', '1effc163af633c344dc390963a88d1944b302ed40dc0cbdea141064ecc87c231:0')" >
+            </div>
+            <div class="col-md-offset-3 col-md-3 co-md-4">
+                <span *ngIf="showChildBUCheckBox()"><dx-check-box id='riPartGroupQueryCheckbox1' text= {{vari[0].INCLUDE_CHILD_BU}} [(value)]="domain.usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
+                <button id='riPartGroupQueryButton1' class="btn btn-default" (click)="clearFields()">{{ vari[0].CLEAR }}</button>
+                <button id='riPartGroupQueryButton2' class="btn btn-primary" (click)="query()">{{ vari[0].OK }}</button>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-2 col-sm-4">
+                <label>{{vari[0].DESCRIPTION}}</label>
+            </div>
+            <div class="col-md-4 co-md-8">
+                <input id='riPartGroupQuery2' type="text" class="form-control" [(ngModel)]="partGroupDesc" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '1effc163af633c344dc390963a88d1944b302ed40dc0cbdea141064ecc87c231:1')" >
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

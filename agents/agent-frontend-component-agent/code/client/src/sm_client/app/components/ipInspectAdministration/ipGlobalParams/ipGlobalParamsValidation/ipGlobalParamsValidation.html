@@ -1,0 +1,133 @@
+<!-- --ignore-html-conversion -->
+<div id="validation" class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-8 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title={{vari[0].NON_INSPECTION_VALIDATION_CODES}}>{{vari[0].NON_INSPECTION_VALIDATION_CODES}}</legend>
+                <div class="row">
+                    <div class="col-md-6 col-sm-6 col-xs-12 ">
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xs-12 ">
+                                <p>
+                                    {{ vari[0].O_TO_TURN_VALIDATION_OFF }}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xs-12 ">
+                                <p>
+                                    {{ vari[0].L_TO_TURN_LOOKUPS_ON }}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xs-12 ">
+                                <p>
+                                    {{ vari[0].V_TO_TURN_VALIDATION_ON }}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xs-12 ">
+                                <p>
+                                    {{ vari[0].N_TO_TURN_VALIDATION_ON_THAT_ALLOW_NULL_VALUES }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 ">
+                        <div class="row">
+                            <div class="col-md-3 col-sm-6 col-xs-6 ">
+                                <label style="float: right;">{{vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-3 col-sm-6 col-xs-6 ">
+                                <span>
+                                    <select id='ipGlobalParamsValidationDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.pnValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                                    (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'b172163bf021bb512a869c86e4d5752bfcc4d01a57147b55a9cebcb9f8b5b610:0')" >
+                                        <option *ngFor="let select of validationTypeArray" value="{{select}}">{{select}}</option>
+                                    </select> 
+                                </span>
+                            </div>
+                            <div class="col-md-3 col-sm-6 col-xs-6 ">
+                                <label style="float: right;">{{vari[0].PART_GROUP}}</label>
+                            </div>
+                            <div class="col-md-3 col-sm-6 col-xs-6 ">
+                                <span>
+                                    <select id='ipGlobalParamsValidationDropdown2' class="form-control" [(ngModel)]="domain.selectedListRow.partgroupValidate" [disabled]="!domain.setScreenAccess()"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', 'b172163bf021bb512a869c86e4d5752bfcc4d01a57147b55a9cebcb9f8b5b610:1')" >
+                                        <option *ngFor="let select of validationTypeArray" value="{{select}}">{{select}}</option>
+                                    </select> 
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3 col-sm-6 col-xs-6 ">
+                                <label style="float: right;">{{vari[0].OPERATION_CODE}}</label>
+                            </div>
+                            <div class="col-md-3 col-sm-6 col-xs-6 ">
+                                <span>
+                                    <select id='ipGlobalParamsValidationDropdown3' class="form-control" [(ngModel)]="domain.selectedListRow.operationValidate" [disabled]="!domain.setScreenAccess()"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'b172163bf021bb512a869c86e4d5752bfcc4d01a57147b55a9cebcb9f8b5b610:2')" >
+                                        <option *ngFor="let select of validationTypeArray" value="{{select}}">{{select}}</option>
+                                    </select> 
+                                </span>
+                            </div>
+                            <div class="col-md-3 col-sm-6 col-xs-6 ">
+                                <label style="float: right;">{{vari[0].PROCESS_CODE}}</label>
+                            </div>
+                            <div class="col-md-3 col-sm-6 col-xs-6 ">
+                                <span>
+                                    <select id='ipGlobalParamsValidationDropdown4' class="form-control" [(ngModel)]="domain.selectedListRow.pcValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                                    (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', 'b172163bf021bb512a869c86e4d5752bfcc4d01a57147b55a9cebcb9f8b5b610:3')" >
+                                        <option *ngFor="let select of validationTypeArray" value="{{select}}">{{select}}</option>
+                                    </select> 
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-8 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title={{vari[0].GENERAL}}>{{vari[0].GENERAL}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].TURN_OFF_USE_OF_PART_REVISION}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsValidation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.ignorePartRev"
+                        [disabled]="!domain.setScreenAccess()" (focus)="helpModalListener(vari[0].TURN_OFF_USE_OF_PART_REVISION, 'Turn_On_Off_Use_of_Part_Revision', 'b172163bf021bb512a869c86e4d5752bfcc4d01a57147b55a9cebcb9f8b5b610:4')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsValidation2' type="text" class="form-control" maxlength="3" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.dfltKeyValue"
+                        [disabled]="!domain.setScreenAccess()" name="none" autocomplete="off" capitalize="true"
+                        (focus)="helpModalListener(vari[0].SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL, 'Substitute_Value_to_be_used_when', 'b172163bf021bb512a869c86e4d5752bfcc4d01a57147b55a9cebcb9f8b5b610:5')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].VALIDATE_NUMBER_OF_TOOLS_ENTERED}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <span>
+                            <select id='ipGlobalParamsValidationDropdown5' class="form-control" [(ngModel)]="domain.selectedListRow.toolNumbersEntered" [disabled]="!domain.setScreenAccess()"
+                            (ngModelChange)="dataChanged()"
+                            (focus)="helpModalListener(vari[0].VALIDATE_NUMBER_OF_TOOLS_ENTERED, 'Validate_Num_Tools_Entered', 'b172163bf021bb512a869c86e4d5752bfcc4d01a57147b55a9cebcb9f8b5b610:6')" >
+                            <option *ngFor="let select of messageValidationArray" value="{{select.id}}">{{select.name}}</option>
+                            </select> 
+                        </span>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+

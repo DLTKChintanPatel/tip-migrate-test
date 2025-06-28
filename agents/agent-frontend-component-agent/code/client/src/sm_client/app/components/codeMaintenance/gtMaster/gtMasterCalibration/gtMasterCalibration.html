@@ -1,0 +1,39 @@
+<!-- ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="GTMasterIdentificationParentId" class="white-bk">
+        <div class="row">
+            <div class="col-md-12 text-right">
+                <button id='gtMasterCalibrationButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!userData.isWebAdmin || !isFromGtMasterUIConfig || !gtTypeDomain || gtTypeDomain.screenIsViewOnly" [disabled]="domain.userHasViewAccessGtType" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+            </div>
+        </div>
+        <tip-admin-ui-drawer 
+            connectWith="#GTMasterIdentificationParentId .tipitem"
+            [elementsArray]="GTDrawerView"
+            [isVisible]="true"
+            [lang]="vari[0]"
+            *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin"
+            [sortableOptions]="sortableOptionsGTDrawer">
+        </tip-admin-ui-drawer>
+        <div>
+            <tip-ui-sortable
+                connectWith="#GTMasterIdentificationParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
+                [(list)]="criticalView"
+                [options]="sortableOptionsCriticalView">
+                <div *ngFor="let element of criticalView"
+                    class="tip-ui-sortable-item {{element.width}}"
+                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                </div>
+                <div style="clear: both;"></div>
+            </tip-ui-sortable>
+        </div>
+        <tip-validation-type-info [vari]="vari" *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin && gtTypeDomain && !gtTypeDomain.screenIsViewOnly"></tip-validation-type-info>
+    </div>
+</div>
+
+<tip-procedure-code-find-form [lang]="vari[0]" *ngIf="procedureCodeFindForm.componentLoaded" (onOkClicked)="procedureCodeFindFormGridClickOK($event)"></tip-procedure-code-find-form>
+<tip-asset-family-find-form [lang]='vari[0]' *ngIf="assetFamilyFindFormComponent.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>

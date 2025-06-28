@@ -1,0 +1,11 @@
+import { Component } from '@angular/core';
+
+@Component({
+    selector: 'statistical-process-control',
+    templateUrl: './statisticalProcessControl.html'
+})
+
+export class StatisticalProcessControlComponent {
+
+    constructor() {}
+}

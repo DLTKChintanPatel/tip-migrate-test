@@ -1,0 +1,25 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-8 col-sm-12">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-12 has-feedback">
+                                <label class="wrap-lablel" attr.title="{{vari[0].DEPARTMENT_NUMBER}}">{{vari[0].DEPARTMENT_NUMBER}}</label>
+                                <input id='dmDepartmentToApprovalRelationQuery1' type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.deptNumber" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', '865c5be1ede3ba15ccd0785031093782facd15c8e2736200a3b702deced29efe:0')" >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

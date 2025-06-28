@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.Ncline" optimistic-lock="version" table="NCLINE">
+    <comment>Nonconformance Create/Pre-Disposition/Supervisor Review Tab data. This data corresponds to the Nonconformance status of 'NEW'/'WPD'/'SPR'.</comment>
+    <id name="nclinePk" type="long">
+      <column name="NCLINE_PK" precision="10" scale="0"/>
+      <generator class="native">
+<!--      <generator class="native">-->
+          <param name="sequence">NCLINE_SEQ</param>
+      </generator>
+    </id>
+    <property name="ncsn" type="long">
+      <column name="NCSN" not-null="true" precision="10" scale="0">
+        <comment>Unique Nonconformance Number. Key field. Notes Section</comment>
+      </column>
+    </property>
+    <property name="ncLetter" type="string">
+      <column length="2" name="NC_LETTER" not-null="true">
+        <comment>Letter: Each line letter denotes a single issue being described.</comment>
+      </column>
+    </property>
+    <property name="lineQty" type="big_decimal">
+      <column name="LINE_QTY" precision="14" scale="4">
+        <comment>Quantity: Quantity applicable to this field</comment>
+      </column>
+    </property>
+    <property name="causeCode" type="string">
+      <column length="3" name="CAUSE_CODE">
+        <comment>Cause Code: A unique user-defined code used to describe the Cause of the discrepancy being documented.</comment>
+      </column>
+    </property>
+    <property name="disposition" type="string">
+      <column length="3" name="DISPOSITION">
+        <comment>Disposition Code: A 2 position user-defined unique code that is required by the system to complete the NC processing. These codes are used by the
+                PreDisposition and the Disposition screens. Also, these codes provide the means, when linked to approvals required, for the system to insure proper approvals for
+                each of the disposition types.</comment>
+      </column>
+    </property>
+    <property name="defectCode" type="string">
+      <column length="8" name="DEFECT_CODE">
+        <comment>Defect Code: An alpha numeric user-defined code used throughout the system to denote the problem being documented.</comment>
+      </column>
+    </property>
+    <property name="nclineMtsn" type="java.lang.Long">
+      <column name="NCLINE_MTSN" precision="10" scale="0">
+        <comment>A numerical value used to reference the Nonconformance Description memo field.</comment>
+      </column>
+    </property>
+    <property name="loginid" type="string">
+      <column length="8" name="LOGINID">
+        <comment>Login ID: Login ID is a unique identification assigned by a System Administrator for the person(s) requiring access to the quality system.</comment>
+      </column>
+    </property>
+    <property name="ndate" type="timestamp">
+      <column length="7" name="NDATE">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="canumber" type="string">
+      <column length="10" name="CANUMBER">
+        <comment>CA Number: The Corrective Action Document number based on the Corrective Action Type and system generated sequence number within the CA module.</comment>
+      </column>
+    </property>
+    <property name="ncLetterOrd" type="java.lang.Long">
+      <column name="NC_LETTER_ORD" precision="10" scale="0">
+        <comment>The order of the defect line letter (NC_LETTER). This order is determined by taking the ASCII value of the line letter. For example, if:NC_LETTER=A, then
+                NC_LETTER_ORD=65NC_LETTER=B, then NC_LETTER_ORD=66NC_LETTER=AA, then NC_LETTER_ORD=6565NC_LETTER=AZ, then NC_LETTER_ORD=6590</comment>
+      </column>
+    </property>
+    <property name="popupComplete" type="string">
+      <column length="1" name="POPUP_COMPLETE" not-null="true">
+        <comment>Flag (True/False) to denote whether the associated popup is complete and processing can continue.</comment>
+      </column>
+    </property>
+    <property name="defectQty" type="big_decimal">
+      <column name="DEFECT_QTY" precision="14" scale="4">
+        <comment>Defects: The number of defects found per this sample.</comment>
+      </column>
+    </property>
+    <property name="attachmentGrp" type="long">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+        <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="defectLocation" type="string">
+      <column length="25" name="DEFECT_LOCATION"/>
+    </property>
+    <property name="complaintCode" type="string">
+      <column length="6" name="COMPLAINT_CODE">
+        <comment>Complaint Code: A unique user defined code used to describe the Complaint being documented.</comment>
+      </column>
+    </property>
+    <property name="revision" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0">
+        <comment>Revision: Numerical revision of the document.</comment>
+      </column>
+    </property>
+    <property name="isTextRevised" type="string">
+      <column length="1" name="IS_TEXT_REVISED">
+        <comment>Is Text Revised: When set (T)rue this field indicates that the text field of a memo has been modified.</comment>
+      </column>
+    </property>
+    <property name="dispPn" type="string">
+      <column length="50" name="DISP_PN">
+        <comment>Part Number: The number assigned to denote a specific part within the system.</comment>
+      </column>
+    </property>
+    <property name="dispPnSn" type="string">
+      <column length="40" name="DISP_PN_SN">
+        <comment>Part Serial Number: The Serial Number of the part being inspected</comment>
+      </column>
+    </property>
+    <property name="childDocNcsn" type="java.lang.Long">
+      <column name="CHILD_DOC_NCSN" precision="10" scale="0">
+        <comment>Nonconformance number of the child failure chain document</comment>
+      </column>
+    </property>
+    <property name="processCode" type="string">
+      <column length="20" name="PROCESS_CODE">
+        <comment>Process Code: A user-defined code that defines some type of Process or Activity to associate with Audits and/or Suppliers for the purpose of reporting and
+                criteria establishment.</comment>
+      </column>
+    </property>
+    <property name="isPopupRevised" type="string">
+      <column length="1" name="IS_POPUP_REVISED" not-null="true">
+        <comment>Is Popup Revised: When set (T)rue this field indicates that the Popup table has been modified.</comment>
+      </column>
+    </property>
+    <property name="isAttachmentRevised" type="string">
+      <column length="1" name="IS_ATTACHMENT_REVISED" not-null="true">
+        <comment>Is Attachment Revised: When set (T)rue this field indicates that the Attachment has been modified.</comment>
+      </column>
+    </property>
+    <property name="detailTaskPlanReq" type="string">
+      <column length="1" name="DETAIL_TASK_PLAN_REQ" not-null="true">
+        <comment>Detail Task Planning Required? - (T)rue/(F)alse field defaults to the value of the CA Type Field ACTIVATE_TASK_PLANNING_DIS upon inserting a new CA
+                Process WCA line item.When set to (F)alse, The Cause/Corrective Action line item does not have Task Planning available When set to (T)rue, The Cause/Corrective
+                Action line item has Task Planning available and required.</comment>
+      </column>
+    </property>
+    <property name="isLetterDeleted" type="string">
+      <column length="1" name="IS_LETTER_DELETED" not-null="true">
+        <comment>True / False field (Default = False) indicating in an audit trail table if the record has been deleted.</comment>
+      </column>
+    </property>
+    <property name="referenceDesignator" type="string">
+      <column length="255" name="REFERENCE_DESIGNATOR">
+        <comment>A BOM reference designator.</comment>
+      </column>
+    </property>
+    <property name="investigationMtsn" type="java.lang.Long">
+      <column name="INVESTIGATION_MTSN" precision="10" scale="0"/>
+    </property>
+    <property name="attachmentGrpInvestigation" type="long">
+      <column name="ATTACHMENT_GRP_INVESTIGATION" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="isInvestTextRevised" type="string">
+      <column length="1" name="IS_INVEST_TEXT_REVISED" not-null="true"/>
+    </property>
+    <property name="isInvestAttachmentRevised" type="string">
+      <column length="1" name="IS_INVEST_ATTACHMENT_REVISED" not-null="true"/>
+    </property>
+    <property name="modLinkFrom" type="string">
+      <column length="3" name="MOD_LINK_FROM">
+        <comment>Generated From Module Code: Denotes the module from which the CA or NC was generated.</comment>
+      </column>
+    </property>
+    <property name="modLinkSn" type="java.lang.Long">
+      <column name="MOD_LINK_SN" precision="10" scale="0">
+        <comment>Module Link Sequence Number: Denotes the module sequence number from which the CA or NC was generated.</comment>
+      </column>
+    </property>
+    <property name="splitToNcnumber" type="string">
+        <column length="10" name="SPLIT_TO_NCNUMBER"/>
+    </property>
+      <property name="splitFromNcnumber" type="string">
+          <column length="10" name="SPLIT_FROM_NCNUMBER">
+              <comment>Split from Nc Number: The nc number from which this nc is created by splitting</comment>
+          </column>
+      </property>
+      
+      <property name="responsibleUser" type="string">
+          <column length="8" name="RESPONSIBLE_USER">
+              <comment>Responsible User: Represents the value of the UI field Responsible User.</comment>
+          </column>
+      </property>  
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NCLINE_PK" ON "NCLINE" ("NCLINE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NCLINE001" ON "NCLINE" ("NCSN", "NC_LETTER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "NCLINE002" ON "NCLINE" ("DISP_PN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "NCLINE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "NCLINE_TRG" 
+      BEFORE INSERT ON NCLINE
+      FOR EACH ROW 
+       WHEN ((NEW.NCLINE_PK IS NULL) OR (NEW.NCLINE_PK &lt; 1)) BEGIN
+        :NEW.NCLINE_PK := NCLINE_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

@@ -1,0 +1,134 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="repor">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='ncTypeSetupTaskPlanTemplateButton1' class="btn" attr.title="{{vari[0].NEW}}"
+                    [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='ncTypeSetupTaskPlanTemplateButton2' class="btn" attr.title="{{vari[0].DELETE}}"
+                    [disabled]="domain.relationDataEdited || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
+                    (click)="openDeleteRelationConfirmation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='ncTypeSetupTaskPlanTemplateButton3' class="btn" attr.title="{{vari[0].SAVE}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="saveRelationChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='ncTypeSetupTaskPlanTemplateButton4' class="btn" attr.title="{{vari[0].CANCEL}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="cancelRelationChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12">
+        <label>{{ vari[0].EDIT_TO_THIS_TAB_DOES_NOT_IMPACT_HISTORY_TAB }}</label>
+        <br>
+        <span>{{ vari[0].WHEN_DISP_CODE_USED_IN_NC_MATCHING_TASK_PLAN_INSERT }}</span>
+    </div>
+            
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid #ncTypeSetupTaskPlanTemplateGrid 
+                [gridContainer]="gridContainer" 
+                [gridConfig]="gridConfig"
+                [results]="gridData" 
+                [stateGenericName]="gridContainerGenericName" 
+                [gridHelper]="gridHelper"
+                [lang]="vari[0]" 
+                [templates]="[
+                    {templateName: 'templateNameViewTemplate', template: templateNameViewTemplate},
+                    {templateName: 'templateNameEditTemplate', template: templateNameEditTemplate},
+                ]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal" #warningMess tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='ncTypeSetupTaskPlanTemplateButton5' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningMessClickOk()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Task plan templates model -->
+<div class="modal" #taskPlanTemplateSelect tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 10px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+                <div class="pull-right">
+                    <button id='ncTypeSetupTaskPlanTemplateButton6' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                    <button id='ncTypeSetupTaskPlanTemplateButton7' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="selectTaskPlanTemplate()">{{vari[0].OK}}</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tip-grid #ncTypeTaskPlanTemplateUpperGrid 
+                                    [gridContainer]="taskPlanTemplateUpperGridContainer" 
+                                    [gridConfig]="taskPlanTemplateUpperGridConfig"
+                                    [results]="taskPlanTemplates" 
+                                    [lang]="vari[0]">
+                                </tip-grid>
+                            </div>
+                            <div class="col-sm-12">
+                                <tip-grid #ncTypeTaskPlanTemplateLowerGrid 
+                                    [gridContainer]="taskPlanTemplateLowerGridContainer" 
+                                    [gridConfig]="taskPlanTemplateLowerGridConfig"
+                                    [results]="taskPlanTemplateLower" 
+                                    [lang]="vari[0]">
+                                </tip-grid>
+                            </div>
+                            <div class="col-sm-12">
+                                <dx-html-editor id='ncTypeSetupTaskPlanTemplateHTMLEditor1' #ncTypeTaskPlanCommentsEditor
+                                    [(value)]="ncTaskTemplateCodeText"
+                                ></dx-html-editor>
+                            </div>
+                            <div class="col-sm-12">
+                                <tip-attachment-bar #ncTypeTaskPlanCommentsAttachments
+                                    [vari]="vari"
+                                    [(settings)]="ncTaskTemplateCodeAttachSettings">
+                                </tip-attachment-bar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #templateNameViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openTaskPlanTemplatesGrid(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #templateNameEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.templateName" [maxLength]="30"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChanged($event)">
+        </dx-text-box>
+        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openTaskPlanTemplatesGrid(options.rowIndex)"></i>
+    </div>
+</ng-template>

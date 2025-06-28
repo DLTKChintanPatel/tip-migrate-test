@@ -1,0 +1,61 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_factoryCodeToLocation">
+        <div class="row ">
+            <div class="col-md-12">
+                <div class="pull-right">
+                    <button id='exportLicenseCountryCodeRelButton1' class="btn" [disabled]="disabledCreateRelation()"
+                        (click)="addCountryCodeRelation()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button id='exportLicenseCountryCodeRelButton2' class="btn" [disabled]="disabledDeleteRelation()"
+                        (click)="deleteCountryCodeRelation()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button id='exportLicenseCountryCodeRelButton3' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
+                (click)="openCountryCodeFindForm(null, false, true)">{{vari[0].INSERT_MULTIPLE}}</button> 
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid 
+                    [gridContainer]="countryCodeRelationListGridContainer"
+                    [gridConfig]="countryCodeRelationListGridConfig"
+                    [results]="countryCodeRelationList"
+                    [stateGenericName]="countryCodeRelationListGenericName"
+                    [gridHelper]="countryCodeRelationListGridHelper"
+                    [templates]="[
+                        {templateName: 'countryCodeViewTemplate', template: countryCodeViewTemplate},
+                        {templateName: 'countryCodeEditTemplate', template: countryCodeEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-form-view>
+
+<ng-template #countryCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.readOnly && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openCountryCodeFindForm(options.rowIndex, false, false)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #countryCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.countryCode" [maxLength]="3" (onValueChanged)="onCountryCodeValueChanged($event)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.readOnly && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openCountryCodeFindForm(options.rowIndex, false, false)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-country-code-find-form [lang]="vari[0]" (onOkClicked)="countryCodeFindFormGridClickOK($event)"></tip-country-code-find-form>

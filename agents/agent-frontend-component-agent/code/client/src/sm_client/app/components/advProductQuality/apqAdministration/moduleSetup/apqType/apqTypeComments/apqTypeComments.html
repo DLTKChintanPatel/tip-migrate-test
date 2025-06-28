@@ -1,0 +1,15 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-12">
+            <dx-html-editor id='apqTypeCommentsHTMLEditor1' #apqTypeCommentsEditor
+                    [(value)]="domain.comments"
+            ></dx-html-editor>
+            <tip-attachment-bar #apqTypeCommentsAttachments
+                [vari]="vari"
+                [(settings)]="apqTypeAttachmentSettings"
+                (saveAttachmentGrp)="saveApqTypeAttachment($event)">
+            </tip-attachment-bar>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].FRACAS_IDENTIFIER}}</label>
+                    <input id='fracasFormView1' type="text" maxlength="15" [disabled]="domain.viewOnly || !(domain?.currentSelectedRecord?.rstatus != 'I') || domain.newRecord != true"
+                    class="form-control uppercase" [(ngModel)]="record.fracasIdentifier" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].FRACAS_IDENTIFIER, 'FRACAS_Identifier', 'c9f48e677cb1d761e302a1f500c854714f318095379e31970903c4bbce331e6e:0')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input id='fracasFormView2' type="text" maxlength="30" [disabled]="domain.viewOnly || !(domain?.currentSelectedRecord?.rstatus != 'I') || record.businessUnit != userData.businessUnit"
+                    class="form-control" [(ngModel)]="record.description" (ngModelChange)="domain.recordIsEdited()"  autocomplete="off" name="none"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c9f48e677cb1d761e302a1f500c854714f318095379e31970903c4bbce331e6e:1')"/>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                    <input id='fracasFormView3' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c9f48e677cb1d761e302a1f500c854714f318095379e31970903c4bbce331e6e:2')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                    <input id='fracasFormView4' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
+                        autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c9f48e677cb1d761e302a1f500c854714f318095379e31970903c4bbce331e6e:3')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                    <input id='fracasFormView5' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
+                        autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c9f48e677cb1d761e302a1f500c854714f318095379e31970903c4bbce331e6e:4')" >
+                </div>
+            </div>
+        </div>
+    </div>

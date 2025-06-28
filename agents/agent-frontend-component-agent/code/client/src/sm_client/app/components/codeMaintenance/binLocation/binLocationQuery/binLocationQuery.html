@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <label>
+                    <label style="margin-right: 10px;">
+                        <span *ngIf="showChildBUCheckBox()"><dx-check-box id='binLocationQueryCheckbox1' [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box></span>
+                    </label>
+                    <label>
+                        <dx-check-box id='binLocationQueryCheckbox2' [(value)]="domain.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
+                    </label>
+                </label>
+                <button id='binLocationQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id="xyz" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" >{{vari[0].BIN_LOCATION_CODE }}</label>
+                <input id='binLocationQuery1' type="text" maxlength="60" class="form-control uppercase" [(ngModel)]="domain.queryData.binLocationCode" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].BIN_LOCATION_CODE, 'Bin_Location_Code', 'd049c9a99383ecd45d7ef06bf2290d73cd81f5d1ec06bbd4296057c594bb9ceb:1')" >
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <input id='binLocationQuery2' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.binLocationCodeDesc"  autocomplete="off" name="none"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'd049c9a99383ecd45d7ef06bf2290d73cd81f5d1ec06bbd4296057c594bb9ceb:2')" />
+            </div>
+        </div>
+    </div>
+</div>

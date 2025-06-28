@@ -1,0 +1,72 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class="white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" attr.title="{{vari[0].INTERVAL_TYPE}}">{{vari[0].INTERVAL_TYPE}}</label>
+                    <span class="required" *ngIf="domain.newRecord">*</span>
+                    <input type="text" maxlength="10" id="intervalType" [disabled]="readOnly || record.rstatus == 'I' || domain.newRecord != true"  class="form-control" [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="record.intervalType" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="intervalType" autocomplete="off" (focus)="helpModalListener(vari[0].INTERVAL_TYPE, 'Interval_Type', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:0')">
+                </div>
+            </div>
+        </div>
+        <fieldset [disabled]="!domain.newRecord && readOnly">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                        <input id='intervalTypeFormView1' type="text" maxlength="60" class="form-control" [(ngModel)]="record.intervalDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            id="intervalDesc" name="intervalDesc" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:1')">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].BUSINESS_UNIT}}">{{vari[0].BUSINESS_UNIT}}</label>
+                        <input id='intervalTypeFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:2')">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="equal-margin has-feedback form-group">
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                    <div class="row equal-margin form-group-checkbox">
+                                        <label class="wrap-lablel" attr.title="{{vari[0].ALW_CUR_INTR_CHK_SCR}}">{{vari[0].ALW_CUR_INTR_CHK_SCR}}</label>
+                                        <input type="checkbox" id="alwInterQtyCheckInUpdate" [(ngModel)]="record.alwInterQtyCheckInUpdate" tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (change)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].ALW_CUR_INTR_CHK_SCR, 'Allow_Current_Interval_Check_In_Screen', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:3')">
+                                            {{vari[0].ALW_CUR_INTR_CHK_SCR}}
+                                    </div>
+                                    <div class="row equal-margin form-group-checkbox">
+                                        <label class="wrap-lablel" attr.title="{{vari[0].ALW_CUR_INTR_PM_SCR}}">{{vari[0].ALW_CUR_INTR_PM_SCR}}</label>
+                                        <input type="checkbox" id="alwInterQtyPmUpdate" [(ngModel)]="record.alwInterQtyPmUpdate" tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (change)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].ALW_CUR_INTR_PM_SCR, 'Allow_Current_Interval_PM_Results_Screen', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:4')">
+                                            {{vari[0].ALW_CUR_INTR_PM_SCR}}
+                                    </div>
+                            </div>
+        
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                            <input id='intervalTypeFormView3' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:5')" >
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+                            <input id='intervalTypeFormView4' type="text" class="form-control" [(ngModel)]="record.dateRevised" readonly name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:6')" >
+                        </div>
+                    </div>
+                </div>
+        </fieldset>
+    </div>
+</tip-code-maintenance-form-view>

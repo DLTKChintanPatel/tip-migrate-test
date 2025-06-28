@@ -1,0 +1,40 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_secGrpToGtType">
+    <div class="row ">
+        <div class="col-md-9 col-xs-12">
+            <input id='acSecurityGroupGtTypeRel1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="domain.recordIsEdited()"  [(ngModel)]="domain.currentSelectedRecord.allowCombAccessToTooltypes" [disabled]="objectIsEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rstatus == 'I' || objectIsEmpty(domain.currentSelectedRecord.securityGroup) || domain.viewOnly " (focus)="helpModalListener(vari[0].ALLOW_USERS_COMBINED_ACCESS_TO_TOOL_TYPES, 'Allow_Users_Combined_Access_to_TT', '422f33049d431d5f18612a289393ce161071fd734599019a0d7e6574f421e40b:0')"/>
+            <label>{{vari[0].ALLOW_USERS_COMBINED_ACCESS_TO_TOOL_TYPES}}</label>
+        </div>
+        <div class="col-md-3 col-xs-12">
+            <div class="pull-right">
+                <button id='acSecurityGroupGtTypeRelButton1' class="btn btn-sm" attr.title="{{vari[0].NEW}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rstatus == 'I' || relationDataEdited == true || domain.viewOnly)"
+                    (click)="addSecurityGroupRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='acSecurityGroupGtTypeRelButton2' class="btn btn-sm" attr.title="{{vari[0].DELETE}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || domain.currentSelectedRecord.rstatus == 'I' || relationDataEdited == true  || domain.viewOnly|| disableDeleteButton)"
+                    (click)="deleteSecurityGroupRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='acSecurityGroupGtTypeRelButton3' class="btn btn-sm" attr.title="{{vari[0].SAVE}}" [disabled]="relationDataEdited == false || domain.viewOnly"
+                    (click)="saveSecurityGroupRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='acSecurityGroupGtTypeRelButton4' class="btn btn-sm" attr.title="{{vari[0].CANCEL}}" [disabled]="relationDataEdited == false || domain.viewOnly"
+                    (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid #secGrpToGtTypeGridComponent
+                [gridContainer]="gridListContainer" 
+                [gridConfig]="gridListConfig" 
+                [results]="secGrpToGtTypeRelationGridData"
+                [lang]="vari[0]" 
+                >
+            </tip-grid>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" [subscribeEvents]="false" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input id='standardDispositionFormView1' type="text" maxlength="30" [disabled]="domain.viewOnly || !domain.newRecord || domain.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                    class="form-control" id="shortDesc" [(ngModel)]="record.shortDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:0')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                    <input id='standardDispositionFormView2' type="text" class="form-control" [ngModel]="record.loginid" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:1')" >
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                    <input id='standardDispositionFormView3' type="text" class="form-control" [ngModel]="record.ndate" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:2')">
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                    <input id='standardDispositionFormView4' type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:3')" >
+                </div>
+            </div>
+        </div>
+        <fieldset>
+            <div class="row">
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="tipitem margin-betn-divs">
+                        <p>{{vari[0].DM_TEMPLATE_TOOLBAR}}</p>
+                        <div class="row">
+                            <div class="col-md-12"> 
+                                <tip-attachment-bar 
+                                    #toolbarAttachment
+                                    [vari]="vari"
+                                    [(settings)]="toolbarAttachSettings"
+                                    (saveAttachmentGrp)="toolbarAttachmentSaveEvent($event)"
+                                ></tip-attachment-bar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="wrap-lablel">{{vari[0].COMMENTS}}</label>
+                    <dx-html-editor id='standardDispositionFormViewHTMLEditor1' #commentsHtmlEditor [(value)]="memoText" [readOnly]="readOnly || (!domain.newRecord && domain.currentSelectedRecord?.RStatus == 'I') || record.businessUnit != userData.businessUnit"></dx-html-editor>
+                    <tip-attachment-bar 
+                        #commentsAttachment
+                        [vari]="vari"
+                        [(settings)]="commentsAttachSettings"
+                        (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)"
+                    ></tip-attachment-bar>
+                 </div>
+            </div>
+        </fieldset>
+    </div>
+</tip-code-maintenance-form-view>

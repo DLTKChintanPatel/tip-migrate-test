@@ -1,0 +1,95 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" (recordChange)="recordChanged($event)">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
+        <div class="row ">
+            <div class="col-md-8 col-xs-12">
+                <button id='riCommodityToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.currentSelectedRecord || relationDataEdited || domain.isViewOnly()) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+            </div>
+            <div class="col-md-4">
+                <div class="pull-right">
+                    <button id='riCommodityToCommonCritButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited || domain.isViewOnly()) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
+                        (click)="addCommodityCommonCrit()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button id='riCommodityToCommonCritButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited  || domain.isViewOnly() || domain.commodityCritList.length == 0) || (currentSelectedRecord.businessUnit != userData.businessUnit)"
+                        (click)="openDeleteConfirmationModal()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button id='riCommodityToCommonCritButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!relationDataEdited || domain.isViewOnly()"
+                        (click)="saveCommodityToCommonCritData()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i>
+                    </button>
+                    <button id='riCommodityToCommonCritButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!relationDataEdited || domain.isViewOnly()"
+                        (click)="rowCancelChanges()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid 
+                    [gridContainer]="riCommodityToCommonCritListGridContainer"
+                    [gridConfig]="riCommodityToCommonCritListGridConfig"
+                    [results]="riCommodityToCommonCritListGridData"
+                    [stateGenericName]="riCommodityToCommonCritListGridGenericName"
+                    [gridHelper]="riCommodityToCommonCritListGridHelper"
+                    [templates]="[
+                        {templateName: 'critCodeViewTemplate', template: critCodeViewTemplate},
+                        {templateName: 'critCodeEditTemplate', template: critCodeEditTemplate},
+                        {templateName: 'wareHouseViewTemplate', template: wareHouseViewTemplate},
+                        {templateName: 'wareHouseEditTemplate', template: wareHouseEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid>
+            </div>
+        </div>
+    </div>
+    
+    <ng-template #critCodeViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit) && domain.queryData.active" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openCommonCritGridFindForm(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <ng-template #critCodeEditTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            <dx-text-box [value]="options.data.critCode" [maxLength]="60" (onValueChanged)="onCritCodeValueChanged($event,options)" 
+                [inputAttr]="{'style': 'text-transform: uppercase'}">
+            </dx-text-box>
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit) && domain.queryData.active"
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openCommonCritGridFindForm(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+
+    <ng-template #wareHouseViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit) && domain.queryData.active" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openWarehouseFindFormModal(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <ng-template #wareHouseEditTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            <dx-text-box [value]="options.data.warehouse" [maxLength]="60" (onValueChanged)="onWareHouseValueChanged($event,options)" 
+                [inputAttr]="{'style': 'text-transform: uppercase'}">
+            </dx-text-box>
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit) && domain.queryData.active" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openWarehouseFindFormModal(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <tip-common-criteria-find-form [lang]="vari[0]" *ngIf="commonCriteriaFindFormComponent.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+    <tip-warehouse-find-form #ff2 [lang]="vari[0]" *ngIf="warehouseFindFormComponent.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
+</tip-code-maintenance-form-view>

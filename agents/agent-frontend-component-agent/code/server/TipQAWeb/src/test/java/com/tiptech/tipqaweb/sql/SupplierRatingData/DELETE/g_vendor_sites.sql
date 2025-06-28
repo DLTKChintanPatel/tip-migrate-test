@@ -1,0 +1,1 @@
+delete from AUTOTESTING.g_vendor_sites;

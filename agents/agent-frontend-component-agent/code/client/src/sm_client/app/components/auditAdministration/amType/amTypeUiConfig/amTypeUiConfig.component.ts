@@ -1,0 +1,31 @@
+'use strict';
+import { AmTypeDomain } from './../amType.domain';
+import { AmTypeService } from './../amType.service';
+import { AmTypeCommonController } from './../amTypeCommon.controller';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+
+@Component({
+	selector: 'am-type-ui-config',
+    templateUrl: './amTypeUiConfig.html'
+})
+
+export class AmTypeUiConfigComponent extends AmTypeCommonController implements OnInit, OnDestroy {
+    languageOptionClassName: string;
+    generalUiConfig: string;
+    autoAssign: string;
+
+    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
+        super("amTypeUiConfig", domain, tipSharedService, amTypeService);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.languageOptionClassName = "pull-right form-inline";
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}
+

@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="REPAIR_ORDER" [lang]="vari[0]" [domain]="domain">
+
+    <div headerFields>
+        <div class="row">
+            <div class="col-md-2 col-sm-3">
+                <label>{{vari[0].REPAIR_NUMBER}}</label>
+                <input id='repairOrder1' type="text" class="form-control" [ngModel]="domain.record.repairNumber" readonly  name="repairNumber" autocomplete="off"
+                (focus)="helpModalListener(vari[0].REPAIR_NUMBER, 'Repair_Number_Order', '2a2314b563bba669a80ba27f1a137441dcd96b3f09737c0781999e8294a492ed:0')"/>
+            </div>
+            <div class="col-md-2 col-sm-3">
+                <label>{{vari[0].BUSINESS_UNIT}}</label>
+                <input id='repairOrder2' type="text" class="form-control" [ngModel]="domain.record.businessUnit" readonly  name="businessUnit" autocomplete="off"
+                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '2a2314b563bba669a80ba27f1a137441dcd96b3f09737c0781999e8294a492ed:1')" />
+            </div>
+        </div>
+    </div>
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" [statusFieldName]="'RStatus'"
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

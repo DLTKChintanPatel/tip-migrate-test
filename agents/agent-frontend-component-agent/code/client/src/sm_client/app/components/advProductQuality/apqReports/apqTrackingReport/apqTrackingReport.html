@@ -1,0 +1,450 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vari[0].APQ_PLANNING_TRACKING}}</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='apqTrackingReportButton1' class="btn btn-md" (click)="resetFields()"
+                        attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
+                <button id='apqTrackingReportButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
+                        class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <!-- Column-1 -->
+        <div class="col-md-1" style="height: 600px">
+            <label class="wrap-lablel" attr.title="{{vari[0].APQ_TYPE}}">{{vari[0].APQ_TYPE}}</label>
+            <select id='apqTrackingReportDropdown1' [(ngModel)]="record.apqType" style="height:inherit" multiple class="form-control">
+                <option *ngFor="let x of apqTypes" [value]="x">{{x}}</option>
+            </select>
+        </div>
+
+        <div class="col-md-11">
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- Column-2 -->
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].DATE_CREATED}}">
+                                        {{vari[0].DATE_CREATED}}</legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="wrap-lablel"
+                                                   attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                            <tip-date-field
+                                                    inputId="dateCreatedFrom"
+                                                    className="form-control"
+                                                    min="1900-01-01"
+                                                    max="9999-12-31"
+                                                    (onFocusIn)="helpModalListener(vari[0].FROM, 'From')"
+                                                    [(value)]="record.dateCreatedFrom">
+                                            </tip-date-field>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="wrap-lablel"
+                                                   attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                            <tip-date-field
+                                                    inputId="dateCreatedTo"
+                                                    className="form-control"
+                                                    min="1900-01-01"
+                                                    max="9999-12-31"
+                                                    (onFocusIn)="helpModalListener(vari[0].TO, 'To')"
+                                                    [(value)]="record.dateCreatedTo">
+                                            </tip-date-field>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].BUYER}}">{{vari[0].BUYER}}</label>
+                                <input id='apqTrackingReport1' type="text" class="form-control uppercase" [(ngModel)]="record.partBuyer"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUYER, 'Buyer')" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PLANNER}}">{{vari[0].PLANNER}}</label>
+                                <input id='apqTrackingReport2' type="text" class="form-control uppercase" [(ngModel)]="record.planner"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner')" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                                <input id='apqTrackingReport3' type="text" class="form-control uppercase" [(ngModel)]="record.partNumber" (blur)="loadPartNumberDetails(record.partNumber)"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" />
+                                <span (click)="openPartFind()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].END_USE_PART_MODEL_NUM}}">{{vari[0].END_USE_PART_MODEL_NUM}}</label>
+                                <input id='apqTrackingReport4' type="text" class="form-control uppercase" [(ngModel)]="record.modelNumber"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].END_USE_PART_MODEL_NUMBER, 'End_Use_Part_Model_Number')" />
+                                <span (click)="openModelNumberFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].OWNER}}">{{vari[0].OWNER}}</label>
+                                <input id='apqTrackingReport5' type="text" class="form-control" [(ngModel)]="record.whoModified" name="none"
+                                       autocomplete="off" (focus)="helpModalListener(vari[0].OWNER, 'Owner')" />
+                                <span (click)="openLoginIdForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].CUSTOMER}}">{{vari[0].CUSTOMER}}</label>
+                                <input id='apqTrackingReport6' type="text" class="form-control uppercase" [(ngModel)]="record.customer" [disabled] = "domain.supplierRestrictionObj.supplierRestricted"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer')" />
+                                <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openCustomerFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
+                                <input id='apqTrackingReport7' type="text" class="form-control uppercase" [(ngModel)]="record.supplierNumber"
+                                       name="none" autocomplete="off" (blur)="getSiteCodeList()" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier')" />
+                                <span (click)="openSupplierFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 form-group has-feedback">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
+                                <select id='apqTrackingReportDropdown2' [(ngModel)]="record.siteCode" class="form-control" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code')">
+                                    <option *ngFor="let x of siteCodeList" value="{{x}}">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PO_NUMBER}}">{{vari[0].PO_NUMBER}}</label>
+                                <input id='apqTrackingReport8' type="text" class="form-control uppercase" [(ngModel)]="record.poNumber"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number')" />
+                                <span (click)="openPoNumberFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].DRAWING_NUMBER}}">{{vari[0].DRAWING_NUMBER}}</label>
+                                <input id='apqTrackingReport9' type="text" class="form-control uppercase" [(ngModel)]="record.apqDrawNum"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DRAWING_NUMBER, 'Drawing_Number')" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column-3 -->
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].DATE_DUE}}">
+                                        {{vari[0].DATE_DUE}}</legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="wrap-lablel"
+                                                   attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                            <tip-date-field
+                                                    inputId="dateDueFrom"
+                                                    className="form-control"
+                                                    min="1900-01-01"
+                                                    max="9999-12-31"
+                                                    (onFocusIn)="helpModalListener(vari[0].FROM, 'From')"
+                                                    [(value)]="record.dateDueFrom">
+                                            </tip-date-field>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="wrap-lablel"
+                                                   attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                            <tip-date-field
+                                                    inputId="dateDueTo"
+                                                    className="form-control"
+                                                    min="1900-01-01"
+                                                    max="9999-12-31"
+                                                    (onFocusIn)="helpModalListener(vari[0].TO, 'To')"
+                                                    [(value)]="record.dateDueTo">
+                                            </tip-date-field>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PART_CRITICALITY_CODE}}">{{vari[0].PART_CRITICALITY_CODE}}</label>
+                                <input id='apqTrackingReport10' type="text" class="form-control uppercase"
+                                       [(ngModel)]="record.partCriticalityCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_CRITICALITY, 'Part_Criticality')" />
+                                <span (click)="openPartCriticalityForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].COMMODITY_CODE}}">{{vari[0].COMMODITY_CODE}}</label>
+                                <input id='apqTrackingReport11' type="text" class="form-control uppercase" [(ngModel)]="record.commRefNum"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code')" />
+                                <span (click)="openCommodityFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PRODUCT_GROUP}}">{{vari[0].PRODUCT_GROUP}}</label>
+                                <input id='apqTrackingReport12' type="text" class="form-control uppercase" [(ngModel)]="record.productGroup"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group')" />
+                                <span (click)="openProdGroupFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].PROGRAM_CODE}}</label>
+                                <input id='apqTrackingReport13' type="text" class="form-control uppercase" [(ngModel)]="record.programCode"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code')" />
+                                <span (click)="openProgramFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].SALES_ORDER}}">{{vari[0].SALES_ORDER}}</label>
+                                <input id='apqTrackingReport14' type="text" class="form-control uppercase" [(ngModel)]="record.salesOrder"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SALES_ORDER, 'Sales_Order')" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
+                                <input id='apqTrackingReport15' type="text" class="form-control uppercase" [(ngModel)]="record.project" [disabled] = "domain.supplierRestrictionObj.supplierRestricted"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROJECT, 'Project')" />
+                                <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openProjectFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].CONTRACT}}">{{vari[0].CONTRACT}}</label>
+                                <input id='apqTrackingReport16' type="text" class="form-control uppercase" [(ngModel)]="record.contract" [disabled] = "domain.supplierRestrictionObj.supplierRestricted"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CONTRACT, 'Contract')" />
+                                <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openContractFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PO_LINE_NUMBER}}">{{vari[0].PO_LINE_NUMBER}}</label>
+                                <input id='apqTrackingReport17' type="number" validate-number min="0" class="form-control"
+                                       [(ngModel)]="record.poLine" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number')" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 form-group has-feedback">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].RISK_ASSESSMENT_LEVEL}}">{{vari[0].RISK_ASSESSMENT_LEVEL}}</label>
+                                <select id='apqTrackingReportDropdown3' [(ngModel)]="record.riskAssessmentLevel" class="form-control" (focus)="helpModalListener(vari[0].RISK_ASSESSMENT_LEVEL, 'Risk_Assessment_Level')" >
+                                    <option *ngFor="let x of riskAssessmentLevelList" value="{{x}}">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column-4 -->
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].ORDER_BY}}">
+                                        {{vari[0].ORDER_BY}}
+                                    </legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='apqTrackingReport18' type="radio" [(ngModel)]="record.groupBy" value="apqType" (focus)="helpModalListener(vari[0].BY_APQ_TYPE, 'By_APQ_Type')" />
+                                                    <label>{{vari[0].BY_APQ_TYPE }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='apqTrackingReport19' type="radio" [(ngModel)]="record.groupBy" value="customer" (focus)="helpModalListener(vari[0].BY_CUSTOMER, 'By_Customer')" />
+                                                    <label>{{vari[0].BY_CUSTOMER }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='apqTrackingReport20' type="radio" [(ngModel)]="record.groupBy"
+                                                           value="drawingNumber"  (focus)="helpModalListener(vari[0].BY_DRAWING_NUMBER, 'By_Drawing_Number')" />
+                                                    <label>{{vari[0].BY_DRAWING_NUMBER }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='apqTrackingReport21' type="radio" [(ngModel)]="record.groupBy" value="owner"  (focus)="helpModalListener(vari[0].BY_OWNER, 'By_Owner')" />
+                                                    <label>{{vari[0].BY_OWNER }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='apqTrackingReport22' type="radio" [(ngModel)]="record.groupBy" value="partNumber" (focus)="helpModalListener(vari[0].BY_PART_NUMBER, 'By_Part_Number')" />
+                                                    <label>{{vari[0].BY_PART_NUMBER }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='apqTrackingReport23' type="radio" [(ngModel)]="record.groupBy"
+                                                           value="riskAssessmentLevel"  (focus)="helpModalListener(vari[0].BY_RISK_ASSESSMENT_LEVEL, 'By_Risk_Assessment_Level')" />
+                                                    <label>{{vari[0].BY_RISK_ASSESSMENT_LEVEL }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='apqTrackingReport24' type="radio" [(ngModel)]="record.groupBy"
+                                                           value="supplierNumber" (focus)="helpModalListener(vari[0].BY_SUPPLIER, 'By_Supplier')" />
+                                                    <label>{{vari[0].BY_SUPPLIER }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='apqTrackingReport25' type="radio" [(ngModel)]="record.groupBy"
+                                                           value="scheduleStatus"  (focus)="helpModalListener(vari[0].BY_SCHEDULE_STATUS, 'By_Schedule_Status')" />
+                                                    <label>{{vari[0].BY_SCHEDULE_STATUS }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].APQ_STATUS}}">
+                                        {{vari[0].APQ_STATUS}}</legend>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <button id='apqTrackingReportButton3' class="btn btn-md" (click)="setApqStatus()"
+                                                    attr.title="{{vari[0].ALL_OPEN}}">{{vari[0].ALL_OPEN}}</button>
+                                            <button id='apqTrackingReportButton4' class="btn btn-md" (click)="clearApqStatus()"
+                                                    attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <select id='apqTrackingReportDropdown4' [(ngModel)]="record.apqStatus" style="height:200px" multiple
+                                                    class="form-control">
+                                                <option *ngFor="let obj of apqStatuses" value="{{obj.value}}">{{obj.text}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2">
+            <input id='apqTrackingReport26' type="checkbox" [(ngModel)]="record.includeInactive" (ngModelChange)="includeExcludeInactiveApqTypes()"  (focus)="helpModalListener(vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types')" />
+            <label>{{vari[0].INCLUDE_INACTIVE_TYPES}}</label>
+        </div>
+    </div>
+</div>
+
+<!-- Find Form -->
+<tip-part-number-find-form
+        [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
+</tip-part-number-find-form>
+
+<tip-commodity-find-form
+        [lang]="vari[0]" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)">
+</tip-commodity-find-form>
+
+<tip-po-number-find-form
+        [lang]="vari[0]" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)">
+</tip-po-number-find-form>
+
+<tip-supplier-find-form
+        [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)">
+</tip-supplier-find-form>
+
+<tip-customer-find-form
+        [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)">
+</tip-customer-find-form>
+
+<tip-contract-find-form
+        [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)">
+</tip-contract-find-form>
+
+<tip-project-find-form
+        [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)">
+</tip-project-find-form>
+
+<tip-program-find-form
+        [lang]="vari[0]" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)">
+</tip-program-find-form>
+
+<tip-model-number-find-form
+        [lang]="vari[0]" *ngIf="modelNumberFindForm.componentLoaded" (onOkClicked)="modelNumberFindFormGridClickOK($event)">
+</tip-model-number-find-form>
+
+<tip-part-criticality-find-form
+        [lang]="vari[0]" *ngIf="partCriticalityFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)">
+</tip-part-criticality-find-form>
+
+<tip-product-group-find-form
+        [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)">
+</tip-product-group-find-form>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" [parentScope]="this"
+                        (onOkClicked)="loginIdFindFormGridClickOK($event)">
+</tip-login-id-find-form>
+
+<tip-download-file [vari]="vari"></tip-download-file>

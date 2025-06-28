@@ -1,0 +1,47 @@
+import { GtAssetToStockRoomDTO } from "./gtAssetToStockRoomDTO.model";
+
+export interface GtTransactionInFromSupplierDTO {
+    toolNum?: string;
+    toolNumDesc?: string;
+    testStationNum?: string;
+    outLocation?: string;
+    vnumber?: string;
+    vname?: string;
+    siteCode?: string;
+    shipperNumber?: string;
+    shipperDate?: Date;
+    partNumber?: string;
+    partDesc?: string;
+    partRevision?: string;
+    lastCalDate?: Date;
+    poNumber?: string;
+    lineNumber?: number;
+    dueDate?: Date;
+    outDate?: Date;
+    outStockRoom?: string;
+    contractAuthDoc?: string;
+    gtStatusCode?: string;
+    contractAuthDate?: Date;
+    calibrationCost?: number;
+    certificateNum?: string;
+    supplierAuthDoc?: string;
+    supplierAuthDate?: Date;
+    calDueDate?: Date;
+    inDateCompleted?: Date;
+    outMtsn?: number;
+    location?: string;
+    gtMasterPk?: number;
+    stockRoom?: string;
+    gtype?: string;
+    frequency?: number;
+    frequencyType?: string;
+    calIntOrExt?: string;
+    gtVendUsePk?: number;
+    intervalCount?: number;
+    usesCount?: number;
+    businessUnit?: string;
+    commentInText?: string;
+    inDate?: Date;
+    useAssetStockLocRel?: string;
+    assetToStockRoomLocationList?: GtAssetToStockRoomDTO[];
+}

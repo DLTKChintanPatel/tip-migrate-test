@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.NcTypeExt" table="NC_TYPE_EXT">
+        <id name="ncTypePk" type="long">
+            <column name="NC_TYPE_PK" precision="10" scale="0"/>
+            <generator class="foreign">
+                <param name="property">ncType</param>
+            </generator>
+        </id>
+        <one-to-one name="ncType" constrained="true"/>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true" />
+        </property>
+        <property name="typeCode" type="string">
+            <column length="2" name="TYPE_CODE" not-null="true" />
+        </property>
+        <property name="lockCommodity" type="string">
+            <column length="1" name="LOCK_COMMODITY" not-null="true" />
+        </property>
+        <property name="commodityValidate" type="string">
+            <column length="1" name="COMMODITY_VALIDATE" not-null="true" />
+        </property>
+        <property name="endusePartModelValidate" type="string">
+            <column length="1" name="ENDUSE_PART_MODEL_VALIDATE" not-null="true" />
+        </property>
+        <property name="lockPartFam" type="string">
+            <column length="1" name="LOCK_PART_FAM" not-null="true" />
+        </property>
+        <property name="gtCommRefValidate" type="string">
+            <column length="1" name="GT_COMM_REF_VALIDATE" not-null="true" />
+        </property>
+        <property name="lockProdGroup" type="string">
+            <column length="1" name="LOCK_PROD_GROUP" not-null="true" />
+        </property>
+        <property name="lockProdSubgroup" type="string">
+            <column length="1" name="LOCK_PROD_SUBGROUP" not-null="true" />
+        </property>
+        <property name="lockNcReleaseNum" type="string">
+            <column length="1" name="LOCK_NC_RELEASE_NUM" not-null="true" />
+        </property>
+        <property name="lockStepOrder" type="string">
+            <column length="1" name="LOCK_STEP_ORDER" not-null="true" />
+        </property>
+        <property name="lockSubstepOrder" type="string">
+            <column length="1" name="LOCK_SUBSTEP_ORDER" not-null="true" />
+        </property>
+        <property name="lockNcEndItemSn" type="string">
+            <column length="1" name="LOCK_NC_END_ITEM_SN" not-null="true" />
+        </property>
+        <property name="forceDefectLoc" type="string">
+            <column length="1" name="FORCE_DEFECT_LOC" not-null="true" />
+        </property>
+        <property name="notiTempltWarnUser" type="string">
+            <column name="NOTI_TEMPLT_WARN_USER" length="100" default="'Default NC Escalation Template'"/>
+        </property>
+        <property name="notiTempltEscalation" type="string">
+            <column name="NOTI_TEMPLT_ESCALATION" length="100" default="'Default NC Escalation Template'"/>
+        </property>
+        <property name="notiTempltAssigned" type="string">
+            <column name="NOTI_TEMPLT_ASSIGNED" length="100" default="'Default NC Escalation Template'"/>
+        </property>
+        <property name="notiTempltApproved" type="string">
+            <column name="NOTI_TEMPLT_APPROVED" length="100" default="'Default NC Escalation Template'"/>
+        </property>
+        <property name="notiTempltTaskCompleted" type="string">
+            <column name="NOTI_TEMPLT_TASK_COMPLETED" length="100" default="'Default NC Escalation Template'"/>
+        </property>
+        <property name="notiTempltReassigned" type="string">
+            <column name="NOTI_TEMPLT_REASSIGNED" length="100" default="'Default NC Notification Template'"/>
+        </property>
+        <property name="useEmailForNc" type="string">
+            <column name="USE_EMAIL_FOR_NC" length="1" default="'T'"/>
+        </property>
+        <property name="useEmailForApproved" type="string">
+            <column name="USE_EMAIL_FOR_APPROVED" length="1" default="'T'"/>
+        </property>
+        <property name="useEmailForTaskCompleted" type="string">
+            <column name="USE_EMAIL_FOR_TASK_COMPLETED" length="1" default="'T'"/>
+        </property>
+        <property name="lockPnRevFldGen" type="string">
+            <column length="1" name="LOCK_PN_REV_FLD_GEN" not-null="true" />
+        </property>
+        <property name="editDateDueWoReverse" type="string">
+            <column length="1" name="EDIT_DATE_DUE_WO_REVERSE" not-null="true" default="'F'"/>
+        </property>
+        <property name="appliesToSfeIp" type="string">
+            <column length="1" name="APPLIES_TO_SFE_IP" not-null="true" default="'F'"/>
+        </property>
+        <property name="appliesToSfeSn" type="string">
+            <column length="1" name="APPLIES_TO_SFE_SN" not-null="true" default="'F'"/>
+        </property>
+        <property name="appliesToShopFloor" type="string">
+            <column length="1" name="APPLIES_TO_SHOP_FLOOR" not-null="true" default="'F'"/>
+        </property>
+        <property name="autoCloseBelowExtendedCost" type="big_decimal">
+            <column name="AUTO_CLOSE_BELOW_EXTENDED_COST" precision="15" scale="4"/>
+        </property>
+        <property name="editCustomerWoReverse" type="string">
+            <column length="1" name="EDIT_CUSTOMER_WO_REVERSE" not-null="true" default="'F'"/>
+        </property>
+        <property name="ownerValidate" type="string">
+            <column length="1" name="OWNER_VALIDATE" not-null="true" default="'O'">
+                <comment>To validate owner with values.</comment>
+            </column>
+        </property>
+        <property name="discrepancyDesc" type="string">
+            <column length="30" name="DISCREPANCY_DESC">
+                <comment>Default Standard Disposition Description for Discrepancy Tab.</comment>
+            </column>
+        </property>
+        <property name="dispositionDesc" type="string">
+            <column length="30" name="DISPOSITION_DESC">
+                <comment>Default Standard Disposition Description for Dispositon Tab.</comment>
+            </column>
+        </property>
+        <property name="editOwnerWoReverse" type="string">
+            <column length="1" name="EDIT_OWNER_WO_REVERSE" not-null="true" default="'F'">
+                <comment>A flag to determine when to allow editing of Owner field without reversing.</comment>
+            </column>
+        </property>
+        <property name="validateResponsibleUser" type="string">
+            <column length="1" name="VALIDATE_RESPONSIBLE_USER" not-null="true" default="'O'">
+                <comment>To validate Responsible User with values.</comment>
+            </column>
+        </property>
+        <property name="forceCustNcNum" type="string">
+            <column length="1" name="FORCE_CUST_NC_NUM" not-null="true" default="'F'">
+                <comment>Force Customer NC Number. When checked (T) True, the user is required to enter text into the
+                    Customer NC Number field when creating a Nonconformance.</comment>
+            </column>
+        </property>
+        <property name="forceSalesOrderNum" type="string">
+            <column length="1" name="FORCE_SALES_ORDER_NUM" not-null="true" default="'F'">
+                <comment>Force Sales Order Number. When checked (T) True, the user is required to enter text into the
+                    Sales Order Number field when creating a Nonconformance.</comment>
+            </column>
+        </property>
+        <property name="forceSalesOrderLineNum" type="string">
+            <column length="1" name="FORCE_SALES_ORDER_LINE_NUM" not-null="true" default="'F'">
+                <comment>Force Sales Order Line Number. When checked (T) True, the user is required to enter text into the
+                    Sales Order Line Number field when creating a Nonconformance.</comment>
+            </column>
+        </property>
+        <property name="forceEndItemSn" type="string">
+            <column length="1" name="FORCE_END_ITEM_SN" not-null="true" default="'F'">
+                <comment>Force End item Serial Number. When checked (T) True, the user is required to enter text into the
+                    End Item Serial Number field when creating a Nonconformance.</comment>
+            </column>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NC_TYPE_EXT_PRIMARY" ON "NC_TYPE_EXT" ("NC_TYPE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "NC_TYPE_EXT001" ON "NC_TYPE_EXT" ("BUSINESS_UNIT", "TYPE_CODE")
+        </create>
+        <drop></drop>
+    </database-object>
+
+</hibernate-mapping>

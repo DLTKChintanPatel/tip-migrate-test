@@ -1,0 +1,78 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="repor">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            {{vari[0].CHANGES_TO_THIS_SCREEN_DO_NOT_IMPACT_THE_RECORD_HISTORY}}
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='cmTypeRelTaskPlanTemplateButton1' class="btn" attr.title="{{vari[0].NEW}}"
+                    [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='cmTypeRelTaskPlanTemplateButton2' class="btn" attr.title="{{vari[0].DELETE}}"
+                    [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
+                    (click)="openDeleteRelationConfirmation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='cmTypeRelTaskPlanTemplateButton3' class="btn" attr.title="{{vari[0].SAVE}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="saveRelationChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='cmTypeRelTaskPlanTemplateButton4' class="btn" attr.title="{{vari[0].CANCEL}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="cancelRelationChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid #cmTypeRelTaskPlanTemplateGrid 
+                [gridContainer]="gridContainer" 
+                [gridConfig]="gridConfig"
+                [results]="gridData" 
+                [stateGenericName]="gridContainerGenericName" 
+                [gridHelper]="gridHelper"
+                [lang]="vari[0]" 
+                [templates]="[
+                    {templateName: 'templateNameViewTemplate', template: templateNameViewTemplate},
+                    {templateName: 'templateNameEditTemplate', template: templateNameEditTemplate},
+                ]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #templateNameViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.templateName}}
+        <i *ngIf="showFindFormEllipsis(options.data)" 
+            class="fa fa-ellipsis-v pull-right"
+            (click)="openTaskPlanTemplateFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #templateNameEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.data.templateName"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" 
+            (onValueChanged)="onTemplateNameValueChanged($event, options)">
+        </dx-text-box>
+        <i *ngIf="showFindFormEllipsis(options.data)"
+            class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openTaskPlanTemplateFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-task-plan-template-find-form *ngIf="taskPlanTemplateFindForm.componentLoaded"
+    [lang]="vari[0]"
+    appliesTo="CM"
+    (onOkClicked)="taskPlanTemplateFindFormGridClickOK($event)">
+</tip-task-plan-template-find-form>

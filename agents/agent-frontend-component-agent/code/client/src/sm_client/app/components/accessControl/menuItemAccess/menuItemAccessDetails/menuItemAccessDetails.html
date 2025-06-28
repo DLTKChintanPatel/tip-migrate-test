@@ -1,0 +1,94 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+    <div class="row">
+        <div class="col-md-2">
+            <button id='menuItemAccessDetailsButton1' (click)="openModuleSetup()" class="btn" [hidden]="domain.currentSelectedModule == 'MD'">{{vari[0].MODULE_SETUP}}</button>
+        </div>
+        <div class="col-md-3">
+            <div class="row">
+                <div class="col-md-4">
+                    <button id='menuItemAccessDetailsButton2' class="btn" [disabled]="domain.viewOnlyUser" (click)="setDefaultAccessType()">{{vari[0].DEFAULT_ALL}}</button>
+                </div>
+                <div class="col-md-7">
+                    <select id="miaDefaultAccessType" class="form-control" [(ngModel)]="defaultAccessType" [disabled]="domain.viewOnlyUser" >
+                    <option *ngFor="let accessType of accessTypeOptions" [value]="accessType.id">{{accessType.name}}</option></select>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <button id='menuItemAccessDetailsButton3' class="btn" [disabled]="!domain.accessTypeChanged || domain.viewOnlyUser" (click)="saveMenuItemAccessList()">{{vari[0].SAVE}}</button>
+            <button id='menuItemAccessDetailsButton4' class="btn" [disabled]="!domain.accessTypeChanged || domain.viewOnlyUser" (click)="confirmCancelChanges()">{{vari[0].CANCEL}}</button>
+        </div>
+        <div class="col-md-4">
+            <button id='menuItemAccessDetailsButton5' class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='menuItemAccessDetailsButton6' class="btn" title="Back" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='menuItemAccessDetailsButton7' class="btn" title="Forward" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='menuItemAccessDetailsButton8' class="btn" title="End" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        </div>
+    </div>
+    <p></p>
+    <tip-grid
+        [gridContainer]="menuItemAccessListGridContainer"
+        [gridConfig]="menuItemAccessListGridConfig"
+        [results]="menuItemAccessGridData"
+        [stateGenericName]="menuItemAccessListGenericName"
+        [lang]="vari[0]">
+    </tip-grid>
+</div>
+
+<!-- Memu Item Access Report Print -->
+<div class="modal" #MenuItemAccessReportModal id="MenuItemAccessReportModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button id='menuItemAccessDetailsButton9' type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vari[0].MENU_ITEM_ACCESS_REPORT}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}
+                                        <input id="miaShowSQLQueryReport" type="checkbox"
+                                            [(ngModel)]="showSqlQueryOnReport"/>
+                                        </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='menuItemAccessDetailsButton10' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='menuItemAccessDetailsButton11' type="button" class="btn btn-primary" (click)="downloadMenuItemAccessReport()"><i
+                        class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-download-file [vari]="vari"></tip-download-file>
+
+<access-control-module [lang]="vari" *ngIf="accessControlModule.componentLoaded"></access-control-module>
+<adv-product-quality-module [lang]="vari" *ngIf="advProductQualityModule.componentLoaded"></adv-product-quality-module>
+<audit-management-Module [lang]="vari" *ngIf="auditManagementModule.componentLoaded"></audit-management-Module>
+<change-management-module  [lang]="vari" *ngIf="changeManagementModule.componentLoaded"></change-management-module>
+<non-conformance-module [lang]="vari" *ngIf="nonConformanceModule.componentLoaded"></non-conformance-module>
+<gage-and-tool-module [lang]="vari" *ngIf="gageAndToolModule.componentLoaded"></gage-and-tool-module>
+<corrective-action-module [lang]="vari" *ngIf="correctiveActionModule.componentLoaded" ></corrective-action-module>
+<complaint-handling-module [lang]="vari" *ngIf="complaintHandlingModule.componentLoaded"></complaint-handling-module>
+<document-management-module [lang]="vari" *ngIf="documentManagementModule.componentLoaded"></document-management-module>
+<supplier-rating-module [lang]="vari" *ngIf="supplierRatingModule.componentLoaded"></supplier-rating-module>
+<receiving-inspection-module [lang]="vari" *ngIf="receivingInspectionModule.componentLoaded"></receiving-inspection-module>
+<training-management-module [lang]="vari" *ngIf="trainingManagementModule.componentLoaded"></training-management-module>
+<failure-mode-effects-module [lang]="vari" *ngIf="failureModeEffectsModule.componentLoaded"></failure-mode-effects-module>
+<temperature-controlled-inventory-module [lang]="vari" *ngIf="temperatureControlledInventoryModule.componentLoaded"></temperature-controlled-inventory-module>
+<risk-management-module [lang]="vari" *ngIf="riskManagementModule.componentLoaded"></risk-management-module>
+<serial-number-module [lang]="vari" *ngIf="serialNumberModule.componentLoaded"></serial-number-module>
+<in-process-inspection-module [lang]="vari" *ngIf="inProcessInspectionModule.componentLoaded"></in-process-inspection-module>
+<shop-floor-execution-module [lang]="vari" *ngIf="shopFloorExecutionModule.componentLoaded"></shop-floor-execution-module>
+<statistical-process-control-module [lang]="vari" *ngIf="statisticalProcessControlModule.componentLoaded"></statistical-process-control-module>

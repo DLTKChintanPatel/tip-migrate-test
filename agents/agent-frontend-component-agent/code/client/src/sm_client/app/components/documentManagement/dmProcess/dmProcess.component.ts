@@ -1,0 +1,1773 @@
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { AttachmentUploadDTO, DmProcessCommonController, ExtendedDmData} from "./dmProcessCommon.controller";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { DmProcessDomain } from "./dmProcess.domain";
+import { DmProcessService } from "./dmProcess.service";
+import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { AuditFindFormComponent, AuditFindFormEvent } from "../../common/findFormAngular/auditFindForm/auditFindForm.component";
+import { LocationFindFormComponent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { copyProperties, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import $log from 'hlog';
+import { DmTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model";
+import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { DmDocumentManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model";
+import lodash from "lodash";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { DmDocumentToKeyword } from "src/sm_client/app/common/dataservice/domain/dmDocumentToKeyword.model";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { upload } from "src/sm_client/app/utils/fileReadUtils";
+import { DmValidateFilesRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmValidateFilesRequestDTO.model";
+import { DmCreateAttachmentWithoutContentDTO } from "src/sm_client/app/common/dataservice/dto/dmCreateAttachmentWithoutContentDTO.model";
+import { DmCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCreateRequestDTO.model";
+import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
+import { DmAttachmentToRiLinkRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmAttachmentToRiLinkRequestDTO.model";
+import { DmDocumentRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model";
+import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
+import { DmLoadProcessedChildDocumentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmLoadProcessedChildDocumentsRequestDTO.model";
+import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
+import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
+import { DmDocumentReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentReverseRequestDTO.model";
+import { ReassignDmRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignDmRequestDTO.model";
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { DmSubscriptionComponent } from "./dm-subscription/dm-subscription.component";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
+import { copyLinkToClipboard } from "src/sm_client/app/utils/clipboardUtils";
+import { dmParentDocumentState } from "./dmEvaluation/dmParentDocument/dmParentDocument.state";
+import { ClipboardLinkParamsType } from "src/sm_client/app/utils/utilTypes";
+import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
+@Component({
+    selector: 'dmProcess',
+    templateUrl: './dmProcess.html'
+})
+export class DmProcessComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
+    
+    @ViewChild('dmTypeListGrid') dmTypeListGrid: GridComponent;
+    @ViewChild('dmAttachGrid') dmAttachGrid: GridComponent;
+    @ViewChild('loginIdGrid') loginIdGrid: GridComponent;
+    // @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
+    @ViewChild('documentObsoletedCommentsContainer') documentObsoletedCommentsContainer: DxHtmlEditorComponent;
+    @ViewChild('documentReverseCommentsContainer') documentReverseCommentsContainer: DxHtmlEditorComponent;
+    @ViewChild('documentReassignCommentContainer') documentReassignCommentContainer: DxHtmlEditorComponent;
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.domain.infoDrillDown.componentSetter(element);
+    }
+    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
+        this.domain.reassignFindForm.componentSetter(element);
+    }
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.domain.loginIdFindForm.componentSetter(element);
+    }
+    @ViewChild(AuditFindFormComponent) set auditFindFormInit(element: AuditFindFormComponent) {
+        this.domain.auditFindForm.componentSetter(element);
+    }
+    @ViewChild(ReceiverFindFormComponent) set receiverFindFormInit(element: ReceiverFindFormComponent) {
+        this.domain.receiverFindForm.componentSetter(element);
+    }
+    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
+        this.domain.poNumberFindForm.componentSetter(element);
+    }
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
+        this.domain.locationFindForm.componentSetter(element);
+    }
+    
+    dmSubscriptionComponent = new LazyLoadedChildHelper<DmSubscriptionComponent>();
+    @ViewChild(DmSubscriptionComponent) set dmSubscriptionComponentInit(element: DmSubscriptionComponent) {
+        this.dmSubscriptionComponent.componentSetter(element);
+    }
+
+    @ViewChild('dmNavBar') dmNavBar: TipNavigationBarComponent;
+
+    focusId: string = "";
+    dmProcessValid: any = {};
+    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    dmTypeListGridConfig: TipGridConfig<DmType>;
+    dmTypeListGridData: DmType[] = [];
+    inputElem: HTMLElement  = null;
+    isObsoleteFlag: boolean;
+    dmDocumentToKeywordList: DmDocumentToKeyword[];
+    documentObsoleteCommentModel: string;
+    createDm: any;
+    useSession: boolean;
+    attachedDocuments: AttachmentUploadDTO[];
+    documentNames: string[];
+    fileRefList: FileList;
+    disableSubmitBtn: boolean;
+    dmAttachGridContainer: string;
+    dmAttachGridData: AttachmentUploadDTO[];
+    dmAttachGridConfig: TipGridConfig<AttachmentUploadDTO>;
+    createUpdated: boolean;
+    loginIdFindFormField: string;
+    reassign: {"loginId"?: string, "emailId"?: string};
+    goToApprovals: boolean;
+    documentReverseCommentModel: string;
+    errorMessageShow: boolean;
+    documentReassignCommentModel: string;
+    promptForCommentsReassign: boolean;
+    thisContext: any;
+    documentReversalCommentModel: string;
+    documentReversalAskComments: boolean;
+    errorShowForEmail: boolean;
+    errorShow: boolean;
+    reassignFindFormField: string;
+
+    constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
+        public dmProcessService: DmProcessService, notificationService: NotificationService) {
+        super("dmProcess", domain, tipSharedService, dmProcessService, notificationService);
+        this.domain = domain;
+        this.dmProcessService = dmProcessService;
+        this.thisContext = this;
+        this.notificationService = notificationService;
+        this.createDm = {};
+        this.createDm.type = {};
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+        this.vari = this.angularDataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.domain.onBusinessUnitUpdated(this.userData);
+        this.domain.allAttachmentBarComponents = [];
+        this.reassign = {};
+        this.pwAdmin = {};
+        this.domain.dmData.dmRecord = this.domain.dmData.dmRecord ?? {};
+        this.dmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_CONTAINER;
+        let isReadOnlyScreen = (this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
+        if (!isReadOnlyScreen && this.domain.saveDataDisable && this.domain.selectedListRow) {
+            isReadOnlyScreen = (this.domain.selectedListRow.businessUnit === this.userData.businessUnit ? false : true);
+        }
+        this.domain.setScreenViewOnly(isReadOnlyScreen);
+        if (!this.domain.getPwadmin() || !this.tipSharedService.stateInfoService.getPreviousState().includes("app.documentmanagement.dmprocess")) {
+            this.getPwadmin();
+        } else {
+            this.pwAdmin = this.domain.getPwadmin();
+        }
+        this.domain.userHasViewAccessDmType = this.getUserHasViewAccess();
+       
+        this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
+        this.domain.loginIdFindFormOkMethod = this.loginIdFindFormGridClickOK.bind(this);
+        super.activate();
+        this.subscribeToEventQueueService(this.domain,'PROCESS_DM', () => {
+            this.processDm();
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.dmTypeListGridConfig = this.getDmTypeListGridConfig();
+        // this.setEditorConfigToComponent(this.documentReversalCommentsContainer);
+        this.setEditorConfigToComponent(this.documentObsoletedCommentsContainer);
+        this.setEditorConfigToComponent(this.documentReverseCommentsContainer);
+        this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
+    }
+
+    getPwadmin(): void {
+        let params: pwAdminRequestDTO = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dmProcessService.getDmPwAdmin(params)
+            .subscribe(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    this.domain.setPwadmin(data.dmPwadmin);
+                    this.pwAdmin = this.domain.getPwadmin();
+                }
+            });
+    }
+
+    getUserHasViewAccess(): boolean {
+        return (!objectIsEmpty(this.userData.menuAccessMap.DMfrmDmType651) && this.userData.menuAccessMap.DMfrmDmType651.accessType == 'V');
+    }
+
+    findDmTypeCodes(): void {
+        this.domain.dmCreating = true;
+        this.dmTypeListGridData = [];
+        let params: DmTypeListRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "allowQueryLbu":"F",
+        };
+
+        this.dmProcessService.getDmTypeDocumentList(params).subscribe(data =>{
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                this.dmTypeListGridData = data.dmTypeList;
+                this.toggleCreate();
+            }
+        });
+    }
+
+    getDmTypeListGridConfig(): TipGridConfig<DmType> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.dmTypeListGridContainer);
+        gridConfig['columns'] = this.getDmTypeListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['height'] = 320;
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
+            }
+        };
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.dmTypeSelectOkClick();
+                }
+            }
+        };
+        return gridConfig;
+    }
+
+    getDmTypeListGridColumns(lang: Map<string, string>): TipGridColumn[]  {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'dmTypeCode',
+                "caption":   lang['FIND_FORM_DM_TYPE_CODE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang['DESCRIPTION']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang['BUSINESS_UNIT']
+            },
+        ];
+        return columns;
+    }
+
+    showDmObsolete(): void {
+        this.isObsoleteFlag = true;
+        this.messageDialogBoxService.show("MARK_DOC_OBSOLETE_YES_NO", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == MESSAGE_DIALOG_BOX.YES) {
+                this.lockDmRecord(this.domain.dmData.dmRecord.dmsn).then(data => {
+                    if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
+                        if (this.domain.dmData.dmType.promptForCommentsStatus === "T") {
+                            showModal('#obsoleteCommentsModal');
+                        } else {
+                            this.setDmObsolete("");
+                        }
+                    } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                        this.showWarningMessage("UNABLE_TO_GET_LOCK");
+                    }
+                });
+            }
+        });
+    }
+
+    setDmObsolete(comments: string): void {
+        let params: DmDocumentManagementRequestDTO = {};
+        copyProperties(this.domain.dmData.dmRecord, params);
+        params.comments = comments;
+        params.dmStatus = 'OBS';
+        params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
+        this.dmProcessService.saveOrUpdateDmDocument(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else if (data.dmDocument) {
+                this.domain.dmData.dmRecord = data.dmDocument;
+                this.dmDocumentToKeywordList = data.dmDocument.dmDocumentToKeywordList;
+                this.domain.createNewDisable = false;
+                this.domain.saveDataDisable = true;
+                this.domain.obsoleteDis = this.domain.dmData.dmRecord.dmStatus == "OBS" ? true : false;
+                this.documentObsoletedClickRestore();
+                if (this.domain.getPwadmin().alwObsoleteDocPrint != "T") {
+                    this.dmNavBar.firstRecord();
+                    let data = {
+                        "params": this.domain.lastQuery
+                    };
+                    this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmlist', { "data": data });
+                }
+            }
+            this.isObsoleteFlag = false;
+            this.unlockDm();
+        });
+    }
+
+    documentObsoletedClickRestore(): void {
+        this.documentObsoleteCommentModel = "";
+    }
+
+    documentObsoletedCancel(): void {
+        this.unlockDm();
+    }
+
+    documentObsoletedClickOk(): void {
+        let comments = this.documentObsoleteCommentModel;
+        hideModal('#obsoleteCommentsModal');
+        this.setDmObsolete(comments);
+    }
+
+    openDmTypeListGrid(): void {
+        showModal('#DmTypeSelect');
+    }
+
+    dmTypeSelectOkClick(): void {
+        this.domain.dmData.dmRecord = {};
+        hideModal('#DmTypeSelect');
+        let dataGrid = this.dmTypeListGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.createDm.dmTypeCode = selectedRows[0].dmTypeCode;
+        this.createDm.type = selectedRows[0];
+        this.domain.setScreenViewOnly(false);
+        if (this.createDm.type.autoLinkDoc != "O") {
+            this.selectAutoLink();
+        } else {
+            this.createDocRevision();
+        }
+    }
+
+    createDocRevision(): void {
+        let sessionVar = this.domain.getSessionVariables();
+        if (this.useSession && sessionVar.enableRev === "T") {
+            this.createDm.docRev = sessionVar.enableRev;
+            this.selectFiles();
+        } else {
+            if (!this.createDm.docRev || this.createDm.docRev == '') {
+                this.createDm.docRev = '1A';
+            }
+            showModal('#DmRevisionSelect');
+        }
+    }
+
+    selectAutoLink(): void {
+        if (this.createDm.type.autoLinkDoc === "A") {
+            this.openAuditFindForm();
+        } else if (this.createDm.type.autoLinkDoc === "R") {
+            this.openReceiverFindForm();
+        } else if (this.createDm.type.autoLinkDoc === "P") {
+            this.openPoNumberFindForm();
+        }
+    }
+
+    openAuditFindForm(): void {
+        this.domain.auditFindFormOkMethod = this.auditFindFormGridClickOK.bind(this);
+        this.domain.auditFindForm.loadComponent().then(element => {
+            element.showFindForm(false);
+        });
+    }
+
+    auditFindFormGridClickOK(rows: AuditFindFormEvent): void {
+        if (!listNullOrEmpty(rows)) {
+            this.createDm.docLinkSn = rows[0].amsn;
+            this.createDm.programCode = rows[0].programCode ? rows[0].programCode : null;
+            this.createDm.factoryCode = rows[0].factoryCode ? rows[0].factoryCode : null;
+            this.createDm.location = rows[0].location ? rows[0].location : null;
+            this.createDocRevision();
+        }
+    }
+
+    openReceiverFindForm(): void {
+        this.domain.receiverFindFormOkMethod = this.receiverFindFormGridClickOK.bind(this);
+        this.domain.receiverFindForm.loadComponent().then(element => element.showFindForm(this));
+    }
+
+    receiverFindFormGridClickOK(row: ReceiverFindFormEvent): void {
+        if (!listNullOrEmpty(row)) {
+            this.createDm.docLinkSn = row[0].risn;
+            this.createDm.programCode = row[0].programCode ? row[0].programCode : null;
+            this.createDm.factoryCode = row[0].factoryCode ? row[0].factoryCode : null;
+            this.createDm.location = row[0].location ? row[0].location : null;
+            this.createDm.risn = row[0].risn ? row[0].risn : null;
+            this.createDm.poNumber = row[0].poNumber ? row[0].poNumber : null;
+            this.createDm.poLine = row[0].lineNumber ? row[0].lineNumber : null;
+            this.createDm.releaseNum = row[0].releaseNum ? row[0].releaseNum : 0;
+            this.createDocRevision();
+        }
+    }
+
+    openPoNumberFindForm(): void {
+        this.domain.poNumberFindFormOkMethod = this.poNumberFindFormGridClickOK.bind(this);
+        this.domain.poNumberFindForm.loadComponent().then(element => element.showFindForm(this));
+    }
+
+    poNumberFindFormGridClickOK(rows: PoNumberFindFormEvent): void {
+        if (!listNullOrEmpty(rows)) {
+            this.createDm.poNumber = rows[0].poNumber;
+            this.createDm.poLine = rows[0].poLine;
+            this.createDm.releaseNum = rows[0].releaseNum;
+            this.createDocRevision();
+        }
+    }
+
+    revisionOk(): void {
+        if (this.validateRevision(this.createDm.docRev)) {
+            this.createDm.docRev = this.createDm.docRev.toUpperCase();
+            hideModal('#DmRevisionSelect');
+            this.selectFiles();
+        } else {
+            this.warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
+            this.showWarningMessage("DM_REVISION_NOT_FORMATTED_CORRECTLY");
+        }
+    }
+
+    validateRevision(rev: string): boolean {
+        let validRevision = false;
+        if (rev != null && rev != "" && rev.match(/^\d{1,3}[A-Za-z]{1,2}$/)) {
+            validRevision = true;
+        }
+        return rev != null && rev != "" && rev.match(/^\d{1,3}[A-Za-z]{1,2}$/).length > 0;
+    }
+
+    cancelClick(): void {
+        hideModal('#DmattachmentSelect');
+    }
+
+    allowCreate(): boolean {
+        let disable = true;
+        if (this.pwAdmin) {
+            if (this.pwAdmin.allowDocumentCreation === "T" && this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" && this.domain.saveDataDisable) {
+                disable = false;
+            }
+        }
+        return disable;
+    }
+
+    toggleCreate(): void {
+        this.createDm = {
+            "dmTypeCode":       "",
+            "docRev":           "",
+            "documentRevision": "",
+            "type":             {}
+        };
+        this.useSession = false;
+        let sessionVar = this.domain.getSessionVariables();
+        if (sessionVar != null && sessionVar.enable === "T") {
+            this.warningMessage = this.vari[0].USE_SESSION_VARIABLES;
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("USE_SESSION_VARIABLES"), MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    if (sessionVar.dmType != null && sessionVar.dmType != "") {
+                        this.createDm.dmTypeCode = sessionVar.dmType;
+                        this.createDm.type = sessionVar.type;
+                        if (sessionVar.enableRev === "T") {
+                            this.createDm.docRev = sessionVar.initalRev;
+                            this.selectFiles();
+                        } else {
+                            this.useSession = true;
+                            showModal('#DmRevisionSelect');
+                        }
+                    } else {
+                        this.useSession = true;
+                        this.openDmTypeListGrid();
+                    }
+                    this.clickWarningYes();
+                } else {
+                    this.openDmTypeListGrid();
+                }
+            });
+        } else {
+            this.openDmTypeListGrid();
+        }
+    }
+
+    clickWarningYes(): void {
+        if (this.isObsoleteFlag) {
+            if (this.domain.dmData.dmType.promptForCommentsStatus === "T") {
+                showModal('#obsoleteCommentsModal');
+            } else {
+                this.setDmObsolete("");
+            }
+        }
+    }
+
+    selectFiles(): void {
+        this.attachedDocuments = [];
+        this.documentNames = [];
+        if (this.inputElem == null) {
+            this.inputElem = document.createElement("INPUT");
+            this.inputElem.setAttribute("type", "file");
+            this.inputElem.setAttribute("ng-model", "file");
+            this.inputElem.setAttribute("multiple", "true");
+            this.inputElem.addEventListener('change', (evt: Event) => {
+                let selectedFiles: FileList = (evt.target as HTMLInputElement).files;
+                this.fileRefList = selectedFiles;
+                this.loadFileNames();
+                this.validateDocument();
+                (evt.target as HTMLInputElement).value = null; 
+            }, false);
+        }
+        this.inputElem.click();
+    }
+
+    loadFileNames(): void {
+        this.documentNames = [];
+        if (!this.fileRefList) {
+            return;
+        }
+        this.attachedDocuments = [];
+        for (let i = 0; i < this.fileRefList.length; i++) {
+            let fileObj: File = this.fileRefList.item(i);
+            this.documentNames.push(fileObj.name);
+            this.attachedDocuments.push({
+                "file":             fileObj,
+                "filename":         fileObj.name,
+                "documentStoredAs": "P",
+                "businessUnit":     this.userData.businessUnit,
+            });
+        }
+    }
+
+    uploadFileChecks (): void {
+        if (!this.fileRefList) {
+            return;
+        }
+        if (this.fileRefList.length > 0) {
+            this.disableSubmitBtn = false;
+            let preparedFilePromises = [];
+            for (let i = 0; i < this.fileRefList.length; i++) {
+                let fileObj: File = this.fileRefList.item(i);
+                let preparedFilePromise = this.preparedFile(fileObj);
+                preparedFilePromises.push(preparedFilePromise);
+            }
+            Promise.all(preparedFilePromises).then(() => {
+                this.validateDocument();
+            });
+        }
+    }
+
+    preparedFile(fileInfo: File): Promise<void> {
+        let attachmentUploadDTO: AttachmentUploadDTO = {};
+
+        attachmentUploadDTO.filename = fileInfo.name;
+        attachmentUploadDTO.businessUnit = this.userData.businessUnit;
+        attachmentUploadDTO.documentStoredAs = "P";
+
+        var item = fileInfo; // item is a file
+        var BYTES_PER_CHUNK = 1000 * 1024;
+        var start = 0;
+        var temp_end = start + BYTES_PER_CHUNK;
+        var end = item.size;
+        if (temp_end > end) {
+            temp_end = end;
+        }
+        var content = ''; // to be filled by the content of the file
+        var uploading_file = item;
+        let defer = $.Deferred();
+        let promise = defer.promise();
+        let uploadDefer = $.Deferred();
+
+        return upload(start, end, temp_end, content, uploading_file).then(content => {
+            attachmentUploadDTO.document = window.btoa(content);
+            this.attachedDocuments.push(attachmentUploadDTO);
+            this.documentNames.push(attachmentUploadDTO.filename);
+            return;
+        });
+    }
+
+    validateDocument(): void {
+        let params: DmValidateFilesRequestDTO = {
+            "attachedDocuments": this.documentNames,
+            "typeCode":          this.createDm.dmTypeCode,
+            "businessUnit":      this.userData.businessUnit
+        };
+        this.dmProcessService.validateDocumentAttachment(params).subscribe(data => {
+            $log.info("validateDocumentAttachment result: ", data);
+            if (data.message) {
+                this.showWarningMessage(data.message).then(() => {
+                    this.selectFiles();
+                });
+            } else {
+                if (this.documentNames.length == 1) {
+                    this.createDm.filename = this.documentNames[0];
+                    this.createDmDocument();
+                } else {
+                    this.dmAttachGridContainer = 'dmAttachGridContainer';
+                    this.dmAttachGridConfig = this.getDmAttachGridConfig();
+                    this.dmAttachGridData = this.attachedDocuments;
+                    if (this.createDm.type.autoAssignDocAuthor === "T") {
+                        this.createDm.docAuthor = lodash.cloneDeep(this.userData.loginId);
+                    } else {
+                        this.createDm.docAuthor = "";
+                    }
+                    if (!isNullOrEmptyZeroAsNotNull(this.createDm.type.autoAssignDocOwner)) {
+                        this.createDm.owner = lodash.cloneDeep(this.createDm.type.autoAssignDocOwner);
+                    } else {
+                        this.createDm.owner = "";
+                    }
+                    this.createDm.autoFillTitle = lodash.cloneDeep(this.createDm.type.autoFillTitle);
+                    this.createDm.autoSaveDoc = lodash.cloneDeep(this.createDm.type.autoSaveDoc);
+                    this.createDm.autoProcessFromWe = lodash.cloneDeep(this.createDm.type.autoProcessFromWe);
+                    this.createDm.autoReleaseDoc = lodash.cloneDeep(this.createDm.type.autoReleaseDoc);
+                    this.createDm.docLinkFrom = this.getDocLinkFromValue(this.createDm);
+                    this.updateMultipleDm();
+                    this.createUpdated = false;
+                    showModal('#dmCreateMultiple');
+                }
+            }
+        });
+    }
+
+    getDocLinkFromValue(dmRecord: any): string|null {
+        switch (dmRecord.type.autoLinkDoc) {
+            case "A":
+                return "AM";
+            case "R":
+                return "RI";
+            case "P":
+                return "PO";
+            default:
+                return null;
+        }
+    }
+
+    createMultipleModified(): void {
+        this.createUpdated = true;
+    }
+
+    updateMultipleDm(): void {
+        this.validateAuthor().then(isValidAuthor => {
+            if (isValidAuthor) {
+                this.validateOwner().then(isValidOwner => {
+                    if (isValidOwner) {
+                        for (var i = 0;i < this.attachedDocuments.length;i++) {
+                            this.attachedDocuments[i].docAuthor = lodash.cloneDeep(this.createDm.docAuthor);
+                            this.attachedDocuments[i].owner = lodash.cloneDeep(this.createDm.owner);
+                            this.attachedDocuments[i].autoFillTitle = lodash.cloneDeep(this.createDm.autoFillTitle);
+                            this.attachedDocuments[i].autoSaveDoc = lodash.cloneDeep(this.createDm.autoSaveDoc);
+                            this.attachedDocuments[i].autoProcessFromWe = lodash.cloneDeep(this.createDm.autoProcessFromWe);
+                            this.attachedDocuments[i].autoReleaseDoc = lodash.cloneDeep(this.createDm.autoReleaseDoc);
+                        }
+                        this.createUpdated = false;
+                    }
+                });
+            }
+        });
+    }
+
+    async validateAuthor(): Promise<boolean> {
+        let message: string = this.getVariMessage("ENTER_VALID_VARIABLE");
+        message = message.replace("%1%", this.getVariMessage("AUTHOR"));
+        if (!isNullOrEmptyZeroAsNotNull(this.createDm.docAuthor)) {
+            if (this.createDm.docAuthor != this.createDm.docAuthor.toLowerCase()) {
+                this.showWarningAndFocus(message, "dmCreateMultipleAuthor");
+                return false;
+            }
+            let params: NcBaseDTO = {
+                "loginId": this.createDm.docAuthor,
+            };
+            let data = await firstValueFrom(this.dmProcessService.validateLoginId(params, true));
+            if (data?.message) {
+                this.showWarningAndFocus(message, "dmCreateMultipleAuthor");
+                return false;
+            } else {
+                return true;
+            }
+        } else {
+            return true;
+        }
+    }
+
+    async validateOwner(): Promise<boolean> {
+        let message: string = this.getVariMessage("ENTER_VALID_VARIABLE");
+        message = message.replace("%1%", this.getVariMessage("AUTO_FILL_OWNER"));
+        if (!isNullOrEmptyZeroAsNotNull(this.createDm.owner)) {
+            if (!this.isSingleCase(this.createDm.owner)) {
+                this.showWarningAndFocus(message, "dmCreateMultipleOwner");
+                return false;
+            }
+            let params: NcBaseDTO = {
+                "loginId": this.createDm.owner,
+            };
+            let data = await firstValueFrom(this.angularDataService.validateAssignToData(params, true));
+            if (data?.message) {
+                this.showWarningAndFocus(message, "dmCreateMultipleOwner");
+                return false;
+            } else {
+                return true;
+            }
+        } else {
+            return true;
+        }
+    }
+
+    showWarningAndFocus(msg: string, focusId: string): void {
+        this.showWarningMessage(msg).then(() => {
+            this.focusId = focusId;
+            this.doFocus();
+        });
+    }
+
+    linkDmAttachmentsToRI(attachedDocuments: DmDocument[], index: number): void {
+        if (index < attachedDocuments.length) {
+            let params: DmAttachmentToRiLinkRequestDTO = {
+                'risn':         this.createDm.risn,
+                'businessUnit': this.userData.businessUnit,
+                "dmDocument":   attachedDocuments[index]
+            };
+            this.dmProcessService.linkDmAttachmentToRi(params)
+                .subscribe(() => {
+                    index++;
+                    this.linkDmAttachmentsToRI(attachedDocuments, index);
+                });
+        }
+    }
+
+    validateDmRecord(): boolean {
+        let errorMessage = "";
+        let isValid = true;
+        if (!this.createDm.owner) {
+            let str = this.vari[0].ENTER_VALID_VARIABLE;
+            errorMessage += str.replace("%1%", 'OWNER') + '\n';
+            isValid = false;
+        }
+        if (!this.createDm.docAuthor) {
+            let str = this.vari[0].ENTER_VALID_VARIABLE;
+            errorMessage += str.replace("%1%", 'AUTHOR') + '\n';
+            isValid = false;
+        }
+        if (!isValid) {
+            this.showWarningMessage(errorMessage);
+        }
+        return isValid;
+    }
+
+    removeContentsFromRecord(uploadedAttachmentList: AttachmentUploadDTO[]): {"attachmentListWithoutContent": DmCreateAttachmentWithoutContentDTO[], "uploadedAttachmentList": AttachmentUploadDTO[]} {
+        let attachmentListWithoutContent: DmCreateAttachmentWithoutContentDTO[] = [];
+        uploadedAttachmentList.forEach(attachment => {
+            let attachmentWithoutContent: DmCreateAttachmentWithoutContentDTO = {};
+            copyProperties(attachment, attachmentWithoutContent, ["file"]);
+            delete attachment.file;
+            attachmentListWithoutContent.push(attachmentWithoutContent);
+        })
+        return {attachmentListWithoutContent, uploadedAttachmentList};
+    }
+
+    submitMultipleRecords(): void {
+        if (this.validateDmRecord()) {
+            hideModal("#dmCreateMultiple");
+            this.uploadMultipleFilesAndGetAttachObjectWithDmrsn(this.attachedDocuments).then(({ uploadedAttachmentList, errorUploadingFiles }) => {
+                if (uploadedAttachmentList.length) {
+                    let contentRemovedRecords = this.removeContentsFromRecord(uploadedAttachmentList);
+                    this.attachedDocuments = contentRemovedRecords.uploadedAttachmentList; 
+
+                    let params: DmCreateRequestDTO = {
+                        "uploadedAttachmentList": contentRemovedRecords.attachmentListWithoutContent,
+                        "dmType":                 this.createDm.dmTypeCode,
+                        "docRev":                 this.createDm.docRev,
+                        "documentRevision":       this.createDm.documentRevision,
+                        "businessUnit":           this.userData.businessUnit,
+                        "dmDocument":             this.createDm,
+                    };
+                    this.dmProcessService.saveMultipleDmDocuments(params).subscribe(data => {
+                        if (data.message) {
+                            this.showWarningMessage(data.message);
+                            showModal("#warningMessDm");
+                        } else {
+                            if (this.createDm.risn) {
+                                this.linkDmAttachmentsToRI(data.documentList, 0);
+                            }
+                            if (data.documentList.length > 0) {
+                                for (let i = 0; i < data.documentList.length; i++) {
+                                    this.domain.dmResults.push(data.documentList[i]);
+                                    this.domain.getCurrentGridResults().push(data.documentList[i]);
+                                }
+                                this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
+                                this.domain.selectedListRow = this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex];
+                                this.domain.dmData.dmRecord = this.domain.selectedListRow;
+                                this.domain.dmData.keyword = [];
+                                this.domain.createNewDisable = false;
+                                this.domain.deleteDisable = false;
+                                this.domain.saveDataDisable = true;
+                                this.domain.makeDmCopy();
+                                if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
+                                    this.listGridSelect(this.domain.selectedListRow, false, true);
+                                } else {
+                                    this.listGridSelect(this.domain.selectedListRow, true, true);
+                                }
+                            }
+                        }
+                    });
+                } else {
+                    this.showUploadErrorMessage();
+                }
+            });
+        }
+    }
+
+    createDmDocument(): void {
+        this.unlockDm();
+        $log.info("createDmDocument: ", this.documentNames[0]);
+        this.domain.setDefaults(this.userData, this.createDm, this.documentNames[0]);
+        this.domain.saveDataDisable = false;
+        if (this.createDm.type.autoSaveDoc === "T") {
+            let params: DmDocumentManagementRequestDTO = {};
+            copyProperties(lodash.cloneDeep(this.domain.dmData.dmRecord), params);
+            let uploadPromise = Promise.resolve(true);
+            if (this.attachedDocuments && this.attachedDocuments.length > 0) {
+                uploadPromise = this.uploadMultipleFilesAndGetAttachObjectWithDmrsn(this.attachedDocuments.slice(0, 1)).then(({ uploadedAttachmentList, errorUploadingFiles }) => {
+                    if (uploadedAttachmentList && uploadedAttachmentList.length) {
+                        let contentRemovedRecords = this.removeContentsFromRecord(uploadedAttachmentList);
+                        this.attachedDocuments = contentRemovedRecords.uploadedAttachmentList; 
+                        params.uploadedAttachment = contentRemovedRecords.attachmentListWithoutContent[0];
+                        params.filename = this.attachedDocuments[0].filename;
+                        return true;
+                    } else {
+                        this.showUploadErrorMessage();
+                        return false;
+                    }
+                });
+            }
+            uploadPromise.then(uploadSuccessful => {
+                if (uploadSuccessful) {
+                    params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
+                    this.dmProcessService.saveOrUpdateDmDocument(params).subscribe(data => {
+                        $log.info("saveOrUpdateDmDocument response: ", data);
+                        if (data.message && data.message != "AUTO_PROCESS") {
+                            if (data.validationFailed){
+                                this.handleValidationErrors(data.message, data.validationFailed);
+                                this.domain.dmData.attachedDocuments = this.attachedDocuments;
+                            } else {
+                                this.showWarningMessage(data.message);
+                            }
+                        } else if (data.dmDocument) {
+                            if (!this.domain.dmData.dmRecord.dmsn) {
+                                this.domain.dmResults.push(data.dmDocument);
+                                this.domain.getCurrentGridResults().push(data.dmDocument);
+                                this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
+                                this.domain.selectedListRow = data.dmDocument;
+                            }
+                            this.domain.dmData.dmRecord = data.dmDocument;
+                            this.domain.dmData.keyword = data.dmDocumentToKeywordList ;
+                            this.domain.createNewDisable = false;
+                            this.domain.deleteDisable = false;
+                            this.domain.saveDataDisable = true;
+                            this.domain.makeDmCopy();
+                            if (data.message && data.message === "AUTO_PROCESS") {
+                                this.processDm();
+                            }
+                        }
+                        if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
+                            this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                        } else {
+                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                        }
+                    });
+                }
+            });
+        } else {
+            this.domain.dmData.attachedDocuments = this.attachedDocuments;
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
+                this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+            } else {
+                this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+            }
+        }
+    }
+
+    getDmAttachGridConfig(): TipGridConfig<AttachmentUploadDTO> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.dmAttachGridContainer);   //Load default config from Grid Component
+        gridConfig['columns'] = this.gettDmAttachGridGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
+        return gridConfig;
+    }
+
+    gettDmAttachGridGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'filename',
+                "caption":   lang["FILE_NAME"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'docAuthor',
+                "caption":   lang["AUTHOR"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'owner',
+                "caption":   lang["OWNER"]
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'autoFillTitle',
+                "caption":            lang["AUTO_FILL_TITLE"],
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.autoFillTitle == 'T' || data.autoFillTitle == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'autoSaveDoc',
+                "caption":            lang["AUTO_SAVE_EVALUATION_TAB"],
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.autoSaveDoc == 'T' || data.autoSaveDoc == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'autoProcessFromWe',
+                "caption":            lang["AUTO_PROCESS_FROM_WE"],
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.autoProcessFromWe == 'T' || data.autoProcessFromWe == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'autoReleaseDoc',
+                "caption":            lang["AUTO_RELEASE"],
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.autoReleaseDoc == 'T' || data.autoReleaseDoc == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+        ];
+        return columns;
+    }
+
+    openAuthorFindForm(): void {
+        if (this.createDm.type.autoAssignDocAuthor != "T") {
+            this.domain.loginIdFindForm.loadComponent().then(element => element.showFindForm());
+            this.loginIdFindFormField = "author";
+        }
+    }
+
+    loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
+        hideModal('#loginIdQuery');
+        if (this.loginIdFindFormField == "author") {
+            this.createDm.docAuthor = rows[0].loginId;
+            this.createMultipleModified();
+        } else if (this.loginIdFindFormField == "email") {
+            this.reassign.emailId = rows[0].loginId;
+        } 
+    }
+
+    openAutoFillOwnerFindForm(): void {
+        if (isNullOrEmptyZeroAsNotNull(this.createDm.type.autoAssignDocOwner)) {
+            this.reassignFindFormField = "owner";
+            let supplierRestObj: any = this.getSupplieRestObj();
+            this.domain.reassignFindFormSettings = {
+                fromModule: "DM_OWNER",
+                context: this
+            }
+            this.domain.reassignFindForm.loadComponent().then(element => {
+                element.showPersonApprovalFindForm(false, supplierRestObj);
+            });
+        }
+    }
+
+    processDm(loginId?: string, isUpdateButtonClicked: boolean = false): void {
+        if (isUpdateButtonClicked) {
+            this.dmProcessValid.childCheckConfirmed = true;
+        }
+        let params: DmDocumentRequestDTO = {
+            "businessUnit":             this.userData.businessUnit,
+            "dmsn":                     this.domain.dmData.dmRecord.dmsn,
+            "dmStatus":                 this.domain.dmData.dmRecord.dmStatus,
+            "byPassSecondary":          this.dmProcessValid.byPassSecondary,
+            "byPassParent":             this.dmProcessValid.byPassParent,
+            "byPassUpdateChild":        this.dmProcessValid.byPassUpdateChild,
+            "useSystemCalculatedDate":  this.dmProcessValid.useSystemCalculatedDate,
+            "childCheckConfirmed":      this.dmProcessValid.childCheckConfirmed,
+            "assignTo":                 loginId,
+            "suppliers":                this.domain.dmData.suppliers,
+            "customers":                this.domain.dmData.customers,
+            "childWarningAcknowledged": this.dmProcessValid.childWarningAcknowledged
+        };
+        this.dmProcessService.documentProcessToNextStatus(params).subscribe(data => {
+            if (data.message) {
+                if (data.message == "NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT") {
+                    this.showWarningMessage("NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT");
+                } else if(data.message == "CANNOT_RELEASE_THE_DOCUMENT_UNTILL_THE_LINKED_NC_IS_CLOSED"){
+                    let warningMessage = this.getVariMessage("CANNOT_RELEASE_THE_DOCUMENT_UNTILL_THE_LINKED_NC_IS_CLOSED");
+                    warningMessage = warningMessage.replace("%1%", this.domain.dmData.dmRecord.ncsn.toString());
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else if (data.message == "NO_SECONDARY_DOCUMENT_ASSOICATED_WARN") {
+                    this.messageDialogBoxService.show("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
+                            this.dmProcessValid.byPassSecondary = true;
+                            this.processDm();
+                        } else {
+                            this.dmProcessValid = {};
+                        }
+                    });
+                } else if (data.message == "ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN") {
+                    this.messageDialogBoxService.show("ONE_OR_MORE_CHILD_DOC_REQ_PROCESS_WARN", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
+                            this.dmProcessValid.childCheckConfirmed = true;
+                            if (!lodash.size(data.dmSnListToAcknowledge)) {
+                                this.processDm();
+                                return;
+                            }
+                            if (params.dmStatus == "WE") {
+                                let parentPromise: Promise<string> = Promise.resolve(MESSAGE_DIALOG_BOX.YES);
+                                let parentDmsn: number = data.dmSnListToAcknowledge.find(dmsn => dmsn == params.dmsn);
+                                if (!isNullOrUndefined(parentDmsn)) {
+                                    parentPromise = this.showMessageBox("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN", MESSAGE_DIALOG_BOX.YESNO);
+                                }
+                                parentPromise.then(res => {
+                                    if (res == MESSAGE_DIALOG_BOX.NO) {
+                                        this.dmProcessValid = {};
+                                        return;
+                                    }
+                                    this.dmProcessValid.byPassSecondary = true;
+                                    let childPromise: Promise<string> = Promise.resolve(MESSAGE_DIALOG_BOX.YES);
+                                    let childDmSnList: number[] = data.dmSnListToAcknowledge.filter(dmsn => dmsn != params.dmsn);
+                                    if (lodash.size(childDmSnList)) {
+                                        let warningMessage: string = this.getVariMessage("FAILED_TO_PROCESS_CHILD_DOCS");
+                                        warningMessage = warningMessage.replace("%1%", " (" + childDmSnList.join(", ") + ")\n\n");
+                                        warningMessage = warningMessage.concat(this.getVariMessage("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN"));
+                                        childPromise = this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
+                                    }
+                                    childPromise.then(res => {
+                                        this.dmProcessValid.childWarningAcknowledged = res == MESSAGE_DIALOG_BOX.YES;
+                                        this.processDm();
+                                    });
+                                });
+                            } else if(params.dmStatus == "WR") {
+                                let parentPromise: Promise<string> = Promise.resolve(MESSAGE_DIALOG_BOX.YES);
+                                let parentDmsn: number = data.dmSnListToAcknowledge.find(dmsn => dmsn == params.dmsn);
+                                if (!isNullOrUndefined(parentDmsn)) {
+                                    parentPromise = this.showMessageBox("DATE_PERIODIC_DOCUMENT_REVIEW_WARN", MESSAGE_DIALOG_BOX.YESNO);
+                                }
+                                parentPromise.then(res => {
+                                    this.dmProcessValid.useSystemCalculatedDate = res == MESSAGE_DIALOG_BOX.YES ? "T" : "F";
+                                    let childPromise: Promise<string> = Promise.resolve(MESSAGE_DIALOG_BOX.YES);
+                                    let childDmSnList: number[] = data.dmSnListToAcknowledge.filter(dmsn => dmsn != params.dmsn);
+                                    if (lodash.size(childDmSnList)) {
+                                        let warningMessage: string = this.getVariMessage("FAILED_TO_PROCESS_CHILD_DOCS");
+                                        warningMessage = warningMessage.replace("%1%", " (" + childDmSnList.join(", ") + ")\n\n");
+                                        warningMessage = warningMessage.concat(this.getVariMessage("DATE_PERIODIC_DOCUMENT_REVIEW_WARN"));
+                                        childPromise = this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
+                                    }
+                                    childPromise.then(res => {
+                                        this.dmProcessValid.childWarningAcknowledged = res == MESSAGE_DIALOG_BOX.YES;
+                                        this.processDm();
+                                    });
+                                });
+                            }
+                        } else {
+                            this.dmProcessValid = {};
+                        }
+                    });
+                } else if (data.message == "ALL_RECORDS_MUST_BE_APPROVED") {
+                    this.showWarningMessage("ALL_RECORDS_MUST_BE_APPROVED");
+                } else if (data.message == "CHILD_DOCS_NOT_READY_FOR_RELEASE") {
+                    let warningMessage = this.vari[0].CHILD_DOCS_NOT_READY_FOR_RELEASE;
+                    //fill in child docs
+                    let childDocsFailureList = [];
+                    for (var i = 0;i < data.childDocsFailures.length;i++) {
+                        childDocsFailureList.push(data.childDocsFailures[i].childDmsn);
+                    }
+                    warningMessage = warningMessage.replace("%1%", childDocsFailureList);
+                    this.showWarningMessage(warningMessage);
+                } else if (data.message == "UPDATE_OWNED_CHILD_DOCUMENTS_WARN") {
+                    this.messageDialogBoxService.show("UPDATE_OWNED_CHILD_DOCUMENTS_WARN", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
+                            this.dmProcessValid.byPassUpdateChild = "F";
+                            this.processDm();
+                        } else {
+                            this.dmProcessValid.byPassUpdateChild = "T";
+                            this.processDm();
+                        }
+                    });
+                } else if (data.message == "DATE_PERIODIC_DOCUMENT_REVIEW_WARN") {
+                    this.messageDialogBoxService.show("DATE_PERIODIC_DOCUMENT_REVIEW_WARN", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
+                            //bypass secondary warning and reprocess
+                            //Use system calculated date
+                            this.dmProcessValid.useSystemCalculatedDate = "T";
+                            this.processDm();
+                        } else {
+                            //Use the date entered by user
+                            this.dmProcessValid.useSystemCalculatedDate = "F";
+                            this.processDm();
+                        }
+                    });
+                } else if (data.message == "DATE_PERIODIC_DOCUMENT_REVIEW_ERROR") {
+                    this.showWarningMessage("DATE_PERIODIC_DOCUMENT_REVIEW_ERROR");
+                } else if (data.message == "ASSIGN_LOGIN") {
+                    this.forceLoginIdOpen(data.loginIdList).then(loginId => {
+                        this.processDm(loginId);
+                    });
+                } else {
+                    this.showWarningMessage(data.message);
+                }
+            } else {
+                this.dmProcessValid = {};
+                //set approvals if processing to WA
+                if (data.dmApprGroup && data.dmApprGroup.length > 0) {
+                    this.domain.dmData.approvals = data.dmApprGroup;
+                }
+                if (data.dmNotifications && data.dmNotifications.length > 0) {
+                    this.domain.dmData.dmNotoficationsList = data.dmNotifications;
+                }
+                //set new dmRecord
+                this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                if (this.domain.dmData.dmRecord) {
+                    this.domain.dmData.childDocs = data.childDocs;
+                    //reset domain copy
+                    this.domain.makeDmCopy();
+
+                    //show the failed children processed
+                    if (data.childDocsFailures != null && data.childDocsFailures.length > 0) {
+                        let childDocsFailureList = [];
+                        // eslint-disable-next-line no-redeclare
+                        for (var i = 0;i < data.childDocsFailures.length; i++) {
+                            childDocsFailureList.push("\n" + data.childDocsFailures[i].childDmsn + " - " + this.getVariMessage(data.childDocsFailures[i].childErrMsg));
+                        }
+                        let warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
+                        warningMessage = warningMessage.replace("%1%", childDocsFailureList.toString());
+                        this.showWarningMessage(warningMessage);
+                    }
+
+                    // updating dmList grid
+                    let index = this.domain.dmResults.findIndex(obj => obj.dmsn === this.domain.dmData.dmRecord.dmsn);
+                    if (index >= 0) {
+                        this.domain.dmResults[index] = lodash.merge(this.domain.dmResults[index], this.domain.dmData.dmRecord);
+                    }
+                    let currentGridResult = this.domain.getCurrentGridResults();
+                    index = currentGridResult.findIndex(obj => obj.dmsn === this.domain.dmData.dmRecord.dmsn);
+                    if (index >= 0) {
+                        currentGridResult[index] = lodash.merge(currentGridResult[index], this.domain.dmData.dmRecord);
+                        this.domain.currentDmRecordIndex = index;
+                        this.domain.selectedListRow = currentGridResult[index];
+                    }
+
+                    // updating dmList child data
+                    if (this.domain.dmData.dmRecord.parentDocument === "T") {
+                        if (this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0) {
+                            let childDocSns = this.domain.dmData.childDocs.map(childDoc => childDoc.childDmsn);
+                            let params: DmLoadProcessedChildDocumentsRequestDTO = {
+                                'childDocSns':  childDocSns,
+                                "businessUnit": this.userData.businessUnit,
+                            };
+                            this.dmProcessService.documentLoadProcessedChildDocuments(params).subscribe((data) => {
+                                if (data.message) {
+                                    this.showWarningMessage(data.message);
+                                } else {
+                                    if (data.childDocs) {
+                                        let childDocs = data.childDocs;
+                                        for (var i = 0; i < childDocs.length; i++) {
+                                            let index = this.domain.dmResults.findIndex(obj => obj.dmsn === childDocs[i].dmsn);
+                                            if (index >= 0) {
+                                                this.domain.dmResults[index] = lodash.merge(this.domain.dmResults[index], childDocs[i]);
+                                            }
+
+                                            let currentGridResults = this.domain.getCurrentGridResults();
+                                            index = currentGridResults.findIndex(obj => obj.dmsn === childDocs[i].dmsn);
+                                            if (index >= 0) {
+                                                currentGridResults[index] = lodash.merge(currentGridResult[index], childDocs[i]);
+                                            }
+                                        }
+                                    }
+                                }
+                            });
+                        }
+                    }
+
+                    if (this.domain.dmData.dmRecord.dmStatus == "WE") {
+                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {}, { "reload": true});
+                    } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
+                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
+                    } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
+                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmrelease', {});
+                    } else if (this.domain.dmData.dmRecord.dmStatus == "REL") {
+                        this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmreleaseddocument', {});
+                    }
+                } else {
+                    this.showWarningMessage("UNABLE_TO_PROCESS_DM_DUE_TO_UNKNOWN_ERROR");
+                }
+            }
+        });
+    }
+
+    forceLoginIdModalClickCancel(): void {
+        //do nothing else for now this might be disabled in the future - rjs
+        hideModal('#forceLoginIdModal');
+    }
+
+    forceLoginIdModalClickOk(): void {
+        let dataGrid = this.loginIdGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        this.assignToTemp = selectedRows[0].loginid;
+        hideModal('#forceLoginIdModal');
+        console.log("parent", this.assignToTemp);
+        this.domain.loginIdResolveFunc(this.assignToTemp);
+    }
+
+    processDisable(): boolean {
+        let disable = false;
+        if (this.domain.lockedByOther) {
+            disable = true;
+        } else if (this.domain.sName?.indexOf('.dmlist') > -1) {
+            disable = true;
+        } else if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
+            disable = true;
+        } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess())  {
+            if (this.domain.dmData.dmRecord.dmStatus == "WE") {
+                if (!this.stateCurrentNameIncludes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout) { //Disable process when document is checked out
+                    disable = true;
+                }
+            } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
+                if (!this.stateCurrentNameIncludes("dmapprovals")) {
+                    disable = true;
+                }
+                if (this.domain.dmData.approvals) {
+                    for (var i = 0;i < this.domain.dmData.approvals.length;i++) {
+                        if ((this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") && this.domain.dmData.approvals[i].docRev == this.domain.dmData.dmRecord.docRev) {
+                            disable = true;
+                        }
+                    }
+                }
+            } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
+                if (!this.stateCurrentNameIncludes("dmrelease")) {
+                    disable = true;
+                }
+            } else {
+                disable = true;
+            }
+        } else {
+            disable = true;
+        }
+
+        return disable;
+    }
+
+    shouldDisableUpdateBtnForCurrentTab() {
+        return !(this.stateCurrentNameIncludes("dmevaluation") || this.stateCurrentNameIncludes("dmapprovals") || this.stateCurrentNameIncludes("dmrelease"))
+    }
+
+    updateDisable(): boolean {
+        let disable = false;
+        if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
+            disable = true;
+        } else if (this.domain.lockedByOther) {
+            disable = true;
+        } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess()) {
+            if(this.shouldDisableUpdateBtnForCurrentTab()) {
+                disable = true;
+            }
+            if (this.domain.dmData.dmRecord.dmStatus != "REL") {
+                disable = true;
+            }
+        } else {
+            disable = true;
+        }
+        return disable;
+    }
+
+    allowPrev(): boolean {
+        return this.domain.saveDataDisable;
+    }
+
+    allowNext(): boolean {
+        return this.domain.saveDataDisable;
+    }
+    selectDMGridRow(index: number): void {
+        this.domain.currentDmRecordIndex = index;
+        this.listGridSelect(this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex], false, true);
+    }
+
+    disallowReverse(): boolean {
+        //defaults no record or record edited
+        if (this.domain.lockedByOther) {
+            return true;
+        }
+        if (this.domain.sName?.indexOf('.dmlist') > -1) {
+            return true;
+        }
+        if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
+            return true;
+        }
+        if (!this.domain.dmData.dmType || !this.hasTypeEditAccess()) {
+            return true;
+        }
+        if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
+            return true;
+        }
+        //reverse document from status other (WR & WA)
+        if (this.pwAdmin.alwRvrsRvsOther == "T") {
+            if (this.stateCurrentNameIncludes("dmevaluation") && (this.domain.dmData.dmRecord.dmStatus === "WA" || this.domain.dmData.dmRecord.dmStatus === "WR")) {
+                return false;
+            }
+            if (this.stateCurrentNameIncludes("dmapprovals") && this.domain.dmData.dmRecord.dmStatus === "WR") {
+                return false;
+            }
+        }
+        //reverse document from REL
+        if (this.pwAdmin.alwRvrsRvsCls == "T" && this.domain.dmData.dmRecord.dmStatus === "REL" && this.stateCurrentNameIncludes("dmrelease")) {
+            return false;
+        }
+
+        if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
+            return false;
+        }
+
+        //default lock record
+        return true;
+    }
+
+    disallowObsolete(): boolean {
+        if (this.domain.lockedByOther) {
+            return true;
+        }
+        if (this.domain.sName?.indexOf('.dmlist') > -1) {
+            return true;
+        }
+        if (!this.domain.dmData || !this.domain.dmData.dmRecord || !this.domain.dmData.dmRecord.dmStatus || this.domain.dmData.dmRecord.dmStatus == 'VD') {
+            return true;
+        }
+        if (this.domain.obsoleteDis ||  this.isRecordObsolete() || !this.hasTypeEditAccess()) {
+            return true;
+        }
+        return false;
+    }
+
+    toggleReverseDm(): void {
+        this.lockDmRecord(this.domain.dmData.dmRecord.dmsn).then(data => {
+            if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
+                this.warningMessage = "";
+                if (this.domain.dmData.dmType.promptForCommentsReverse === "T") {
+                    if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
+                        this.warningMessage = this.vari[0].DM_REVERSE_OBSOLETE;
+                    } else {
+                        this.warningMessage = this.vari[0].REVERSE_DM_TO_STATUS;
+                        if (this.stateCurrentNameIncludes("dmevaluation")) {
+                            this.warningMessage = this.warningMessage + ' "WE"';
+                        } else if (this.stateCurrentNameIncludes("dmapprovals")) {
+                            this.warningMessage = this.warningMessage + ' "WA"';
+                        } else if (this.stateCurrentNameIncludes("dmrelease")) {
+                            this.warningMessage = this.warningMessage + ' "WR"';
+                        }
+                    }
+                    this.documentReverseCommentModel = "";
+                    this.errorMessageShow = false;
+                    showModal("#reverseCommentsModal");
+                } else {
+                    let warningMessage = this.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.reverseDm(false, false, false);
+                            } else {
+                                this.unlockDm();
+                            }
+                        });
+                }
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    cancelCommentsClick(): void {
+        this.unlockDm();
+        hideModal('#reverseCommentsModal');
+    }
+
+    reverseCommentsClick(): void {
+        if (this.domain.dmData.dmType.forceReverseComment === "T" && this.documentReverseCommentModel == "") {
+            this.errorMessageShow = true;
+            showModal("#reverseCommentsModal");
+        } else {
+            this.reverseDm(false, false, false);
+            hideModal("#reverseCommentsModal");
+        }
+    }
+
+    reverseRestore(): void {
+        this.documentReverseCommentModel = "";
+        this.errorMessageShow = false;
+        showModal("#reverseCommentsModal");
+    }
+
+    reverseDm(dependancyVal: boolean, updateChildren: boolean, parentVal: boolean): void {
+        let reverseComments = this.documentReverseCommentModel;
+
+        let params: DmDocumentReverseRequestDTO = {
+            "businessUnit":   this.userData.businessUnit,
+            "dmsn":           this.domain.dmData.dmRecord.dmsn,
+            "comments":       reverseComments,
+            "dependancyVal":  dependancyVal,
+            "updateChildren": updateChildren,
+            "parentVal":      parentVal
+        };
+        if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
+            if (this.domain.dmData.dmType.resetObsStatusToWe == 'T' || !this.domain.dmData.dmRecord.dateReleased) {
+                params.toState = "WE";
+            } else {
+                params.toState = "REL";
+            }
+        } else {
+            if (this.stateCurrentNameIncludes("dmevaluation")) {
+                params.toState = "WE";
+            } else if (this.stateCurrentNameIncludes("dmapprovals")) {
+                params.toState = "WA";
+            } else if (this.stateCurrentNameIncludes("dmrelease")) {
+                params.toState = "WR";
+            }
+        }
+        this.dmProcessService.documentReverse(params).subscribe(data => {
+            if (data.message) {
+                if (data.message == "DM_REVERSE_CHILD_DOCUMENTS") {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.reverseDm(true, true, false);
+                        } else {
+                            // NO
+                            this.reverseDm(true, false, false);
+                        }
+                    });
+                } else if (data.message == "DM_REVERSE_PARENT_DOCUMENTS") {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.reverseDm(true, updateChildren, true);
+                        } else {
+                            this.unlockDm();
+                        }
+                    });
+                } else {
+                    // this accomodates all other error messages, including MUST_UPDATE_DM_TO_FOLLOWING_STATE
+                    this.showWarningMessage(data.message);
+                    this.unlockDm();
+                }
+            } else {
+                //set new dmRecord
+                this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                this.domain.dmData.childDocs = data.childDocs;
+
+                //reset domain copy
+                this.domain.makeDmCopy();
+
+                if (params.toState == "WE") {
+                    this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                } else if (params.toState == "WA") {
+                    this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
+                } else if (params.toState == "WR") {
+                    this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmrelease', {});
+                }
+
+                this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                this.unlockDm();
+            }
+        });
+    }
+
+    disallowReassign(): boolean {
+        //defaults no record or record edited
+        if (this.domain.lockedByOther) {
+            return true;
+        }
+        if (this.domain.sName?.indexOf('.dmlist') > -1) {
+            return true;
+        }
+        if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
+            return true;
+        }
+        if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
+            return true;
+        }
+        if (!this.domain.dmData.dmType || !this.hasTypeEditAccess()) {
+            return true;
+        }
+        if (this.pwAdmin && this.pwAdmin.alwReassign === "T") {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    toggleReassign(): void {
+        this.lockDmRecord(this.domain.dmData.dmRecord.dmsn).then(data => {
+            if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
+                this.documentReassignCommentModel = "";
+                this.errorMessageShow = false;
+                this.reassign = {};
+                this.promptForCommentsReassign = this.domain.dmData.dmType.promptForCommentsReassign === "T" ? true : false;
+                if(this.promptForCommentsReassign) {
+                    setTimeout(() => {
+                        this.setEditorConfigToComponent(this.documentReassignCommentContainer);
+                    }, 0);
+                }
+                showModal("#reassignCommentsModal");
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    reassignRestore(): void {
+        this.documentReassignCommentModel = "";
+        this.errorMessageShow = false;
+        this.reassign = {};
+        showModal("#reassignCommentsModal");
+    }
+
+    assigneeLoginIdFindForm(): void {
+        this.reassignFindFormField = "assignee";
+        let supplierRestObj: any = this.getSupplieRestObj();
+        this.domain.reassignFindFormSettings = {
+            fromModule: "DM",
+            parentType: "DM",
+            showCCLoginFld: false,
+            supplierRestObj: supplierRestObj,
+            context: this.thisContext
+        }
+        this.domain.reassignFindForm.loadComponent()
+            .then(element => {
+                element.showPersonApprovalFindForm(false, supplierRestObj);
+            })
+    }
+
+    approvalGroupFindFormGridClickOK(resp: string): void {
+        if (this.reassignFindFormField == "owner") {
+            this.createDm.owner = resp;
+            this.createMultipleModified();
+        } else if (this.reassignFindFormField == "assignee") {
+            this.reassign.loginId = resp;
+        }
+    }
+
+    emailIdFindForm(): void {
+        this.domain.reassignFindFormSettings = {
+            context: this,
+            fromModule: "DM_REASSIGN_CC"
+        };
+
+        this.domain.reassignFindForm.loadComponent().then(element => element.findAssignee(true));
+        this.loginIdFindFormField = "email";
+    }
+
+    cancelReassignClick(): void {
+        this.showHideLoginIdWarning(true, false);
+        this.showHideLoginIdWarning(false, false);
+        this.unlockDm();
+    }
+
+    reassignCommentsClick(): void {
+        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoResp == this.reassign.loginId) {
+            this.showWarningMessage("SAME_WHO_RESP_REASSIGN_WARN");
+        } else if (this.domain.dmData.dmType.forceReassignComment === "T" && this.documentReassignCommentModel == "") {
+            this.errorMessageShow = true;
+            showModal("#reassignCommentsModal");
+        } else {
+            this.reassignDm();
+            hideModal("#reassignCommentsModal");
+        }
+    }
+
+    reassignDm(): void {
+        let validationParams = {
+            "businessUnit":               this.userData.businessUnit,
+            "loginId":                    this.reassign.loginId,
+            "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+            "dmsn":                       this.domain.dmData.dmRecord.dmsn,
+            "ccLoginId":                  this.reassign.emailId
+        };
+        this.dmProcessService.validateDmDocumentReassignmentUser(validationParams).subscribe( data => {
+            if ( data?.message ) {
+                let warningMessage = data.message;
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.unlockDm();
+            } else if (!data?.valid) {
+                let warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.unlockDm();
+            } else {
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "dmsn":         this.domain.dmData.dmRecord.dmsn,
+                    "newDmWhoResp": this.reassign.loginId,
+                    "emailResp":    this.reassign.emailId,
+                    "comments":     this.documentReassignCommentModel
+                };
+
+                this.dmProcessService.reassignDmDocument(params).subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        //set new dmRecord
+                        this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                        
+
+                        //reset domain copy
+                        this.domain.makeDmCopy();
+
+                        this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                    }
+                    this.unlockDm();
+                });
+            }
+        });
+    }
+
+    subscribeDisable(): boolean {
+        //defaults no record or record edited
+        if (this.objectIsEmpty(this.domain.dmData.dmRecord) || !this.domain.saveDataDisable || !this.pwAdmin) {
+            return true;
+        }
+        if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
+            return true;
+        }
+        if (this.pwAdmin.allowSubscribeOwnLogin === "T" || this.pwAdmin.allowSubscribeAllLogin === "T") {
+            return false;
+        }
+
+        return true;
+    }
+
+    cancelChanges() {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            this.domain.dispatchEvent("DM_CANCEL_CHANGES");
+            this.unlockDm();
+        });
+    }
+    
+    drilldownAssignedTo(): void {
+        this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownValue: this.domain.dmData.dmRecord.whoResp,
+            businessUnit: this.userData.businessUnit
+        });
+    }
+
+    setEditorConfigToComponent(component: DxHtmlEditorComponent): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(component, editorConfig);
+    }
+
+    allowCopyToClipboard() {
+        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.dmCreating) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    copyToClipboard(): void {
+        const dmRecord: ExtendedDmData = this.domain.dmData;
+        const params: ClipboardLinkParamsType = {
+            "state"        : dmParentDocumentState.name,
+            "snKey"        : "dmsn",
+            "snValue"      : Number(dmRecord.dmRecord.dmsn).toString(),
+            "businessUnit" : dmRecord.dmRecord.businessUnit
+        };
+        copyLinkToClipboard(params);
+    }
+
+    isRecordObsolete(): boolean {
+        return (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == 'OBS') || this.domain.screenViewOnly;
+    }
+
+    validateAssignee(isFromEmail: boolean) {
+        let params: NcBaseDTO = {
+            "loginId": isFromEmail ? this.reassign.emailId :  this.reassign.loginId,
+        };
+
+        if (!this.isSingleCase(params.loginId)) {
+            this.showHideLoginIdWarning(isFromEmail, true);
+        } else {
+            this.tipSharedService.angularDataService.validateAssignToData(params, true).subscribe(data => {
+                if (data.message) {
+                    this.showHideLoginIdWarning(isFromEmail, true);
+                } else {
+                    this.showHideLoginIdWarning(isFromEmail, false);
+                }
+            });
+        }
+    }
+
+    isSingleCase(value: string): boolean {
+        return value == value.toUpperCase() || value == value.toLowerCase();
+    }
+
+    showHideLoginIdWarning(isFromEmail: boolean, show: boolean): void {
+        if (show) {
+            if (isFromEmail) {
+                $("#reassignLoginIdEmail").css("border-color", "red");
+                this.errorShowForEmail = true;
+            } else {
+                $("#reassignLoginId").css("border-color", "red");
+                this.errorShow = true;
+            }
+        } else {
+            if (isFromEmail) {
+                $("#reassignLoginIdEmail").css("border-color", "");
+                this.errorShowForEmail = false;
+            } else {
+                $("#reassignLoginId").css("border-color", "");
+                this.errorShow = false;
+            }
+        }
+    }
+
+    reassignModalOkDisabled(): boolean {
+        return this.objectIsEmpty(this.reassign) || this.isNullOrEmpty(this.reassign.loginId) ||  this.errorShow ||  this.errorShowForEmail;
+    }
+
+    stateCurrentNameIncludes(stateString: string): boolean {
+        return this.tipSharedService.stateInfoService.getCurrentState().includes(stateString);
+    }
+
+    
+    showDmSubscription() {
+        this.dmSubscriptionComponent.loadComponent()
+            .then(element => {
+                element.openDmSubscriptionPrompt(
+                    this.domain.dmData.dmRecord,
+                    this.domain.getPwadmin()
+                );
+            });
+    }
+
+    hidden(): boolean {
+       return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.documentmanagement.dmprocess.dmlist';
+	}
+
+    navigateNcRecord(data): void {
+        this.selectNcGridRow(data)
+    }
+
+    selectNcGridRow(data): void {
+        if (data.index > -1) {
+            this.unlockDm();
+            this.domain.currentDmRecordIndex = data.index;
+            this.domain.selectedListRow = null;
+            this.listGridSelect(this.domain.getListGridHeaderPageResults()[data.index]);
+        }
+    }
+
+}

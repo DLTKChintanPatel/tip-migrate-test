@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt" optimistic-lock="version" table="AC_IDS_BUM_AUDIT_EXT">
+    <!--comment>Login ID to Business Unit Member Relationship Table. Each Login ID can be a member of multiple Business Units. This table contains Business Unit specific
+        information for each user.</comment-->
+    <!--id name="acIdsBumAuditExtPk" type="long">
+      <column name="AC_IDS_BUM_AUDIT_EXT_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">AC_IDS_BUM_AUDIT_EXT_SEQ</param>
+      </generator>
+    </id-->
+    <composite-id name="acIdsBumAuditExtId" class="com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExtId">
+        <key-property name="loginid" type="string">
+            <column name="LOGINID" length="8" not-null="true"/>
+        </key-property>
+        <key-property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </key-property>
+        <key-property name="revision" type="long">
+          <column name="REVISION" not-null="true" precision="10" scale="0" />
+            <!--comment>Revision: Numerical revision of the document.</comment>
+          </column-->
+        </key-property>
+    </composite-id>
+    <property name="MdAccess" type="string">
+      <column length="1" name="MD_ACCESS" not-null="true" default="'F'">
+        <comment>This field holds T or F indicating whether the user has access to Master Data menu items for the Business Unit.
+            If T, the user has access and if not T, the user does not have access.</comment>
+      </column>
+    </property>
+    <property name="tcmAccess" type="string">
+      <column length="1" name="TCM_ACCESS" not-null="true" default="'F'">
+        <comment>This field holds T or F indicating whether the user has access to Temperature Controlled Material menu items for the Business Unit.
+            If T, the user has access and if not T, the user does not have access.</comment>
+      </column>
+    </property>
+      <property name="apqAccess" type="string">
+          <column length="1" name="APQ_ACCESS" not-null="true" default="'F'">
+              <comment>This field holds T or F indicating whether the user has access to Advance Product Quality menu items for the Business Unit.
+                  If T, the user has access and if not T, the user does not have access.</comment>
+          </column>
+      </property>
+      <property name="dmViewerOnly" type="string">
+          <column length="1" name="DM_VIEWER_ONLY" not-null="true" default="'F'">
+              <comment>Creates user who can only view dm viewer</comment>
+          </column>
+      </property>
+<!--      <property name="rskAccess" type="string">-->
+<!--          <column length="1" name="RSK_ACCESS" not-null="true" default="'F'">-->
+<!--              <comment>This field holds T or F indicating whether the user has access to Risk Management menu items for the Business Unit.-->
+<!--                  If T, the user has access and if not T, the user does not have access.</comment>-->
+<!--          </column>-->
+<!--      </property>-->
+      <property name="fmeAccess" type="string">
+          <column length="1" name="FME_ACCESS" not-null="true" default="'F'">
+              <comment>This field holds T or F indicating whether the user has access to Failure Mode &amp; Effects menu items for the Business Unit.
+                  If T, the user has access and if not T, the user does not have access.</comment>
+          </column>
+      </property>
+      <property name="cmAccess" type="string">
+          <column length="1" name="CM_ACCESS" not-null="true" default="'F'">
+              <comment>This field holds T or F indicating whether the user has access to Change Management menu items for the Business Unit.
+                  If T, the user has access and if not T, the user does not have access.</comment>
+          </column>
+      </property>
+      <property name="programCodeAccess" type="string">
+          <column length="1" name="PROGRAM_CODE_ACCESS" not-null="true" default="'D'">
+              <comment> This field indicates program code access(Allow/Deny) for the login id</comment>
+          </column>
+      </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_IDS_BUM_EXT_AUDIT_PK" ON "AC_IDS_BUM_AUDIT_EXT" ("LOGINID", "REVISION", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+</hibernate-mapping>

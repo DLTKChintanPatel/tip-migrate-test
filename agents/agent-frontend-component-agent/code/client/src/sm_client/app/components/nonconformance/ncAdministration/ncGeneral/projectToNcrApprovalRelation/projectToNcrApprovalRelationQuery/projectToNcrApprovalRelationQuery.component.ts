@@ -1,0 +1,95 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import $log from 'hlog';
+import {UIRouter} from '@uirouter/angular';
+import { ProjectToNcrApprovalRelationQueryService } from './projectToNcrApprovalRelationQuery.service';
+import {ProjectToNcrApprovalRelationDomain} from '../projectToNcrApprovalRelation.domain';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import lodash from 'lodash';
+import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+
+
+@Component({
+	selector: 'project-to-ncr-approval-relation-query',
+	templateUrl: './projectToNcrApprovalRelationQuery.html'
+  })
+export class ProjectToNcrApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
+    projectToNcrApprovalRelationQueryService: ProjectToNcrApprovalRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ProjectToNcrApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+    projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
+        this.projectFindForm.componentSetter(element);
+    }
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    constructor(projectToNcrApprovalRelationQueryService: ProjectToNcrApprovalRelationQueryService, 
+            projectToNcrApprovalRelationDomain: ProjectToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
+        super("projectToNcrApprovalRelationQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, projectToNcrApprovalRelationDomain, tipSharedService);
+        
+        this.projectToNcrApprovalRelationQueryService = projectToNcrApprovalRelationQueryService;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.domain = projectToNcrApprovalRelationDomain;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.uiRouter = tipSharedService.uiRouter;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryData(){
+        let params : ProjectListRequestDTO = {
+            "businessUnit":   this.userData.businessUnit,
+            "project":        this.domain.queryData.project ? this.domain.queryData.project.toUpperCase() : "",
+            "contract":       this.domain.queryData.contract ? this.domain.queryData.contract : "",
+            "priorityRating": this.domain.queryData.priorityRating ? this.domain.queryData.priorityRating : "",
+            "queryLbu":       this.domain.queryData.usingChildren
+        };
+        this.projectToNcrApprovalRelationQueryService.getNCProjectList(params)
+            .subscribe(data => {
+                $log.info('ProjectList: ', data);
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = lodash.get(data, 'projectList', []);
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+        });
+    }
+    
+    openProjectFindForm() {
+        this.projectFindForm.loadComponent().then((element) => {
+            element.showFindForm();
+        })
+    }
+
+    projectFindFormGridClickOK(selectedRows: ProjectFindFormEvent) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.domain.queryData.project = selectedRows[0].project;
+            this.domain.queryData.contract = selectedRows[0].contract;
+            this.domain.queryData.priorityRating = selectedRows[0].priorityRating;
+        }
+    }
+
+}

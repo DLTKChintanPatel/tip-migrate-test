@@ -1,0 +1,52 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class="white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].FEDERAL_SUPPLY_CODE}}</label>
+                    <span class="required" *ngIf="domain.newRecord">*</span>
+                    <input type="text" maxlength="8" id="fedSupplyCode" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.status == 'I' || domain.newRecord != true" class="form-control" [ngClass]="{'required-field': domain.newRecord}"
+                     [(ngModel)]="record.fedSupplyCode" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="fedSupplyCode" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].FEDERAL_SUPPLY_CODE, 'Federal_Supply_Code')" >
+                </div>
+            </div>
+        </div>
+        <fieldset [disabled]="!domain.newRecord && (domain.viewOnly || !domain.currentSelectedRecord ||  domain.currentSelectedRecord?.status == 'I' || domain.currentSelectedRecord?.businessUnit != userData.businessUnit)">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.fedSupplyCodeDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" id="fedSupplyCodeDesc"
+                        name="fedSupplyCodeDesc" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f035a4e36149b132022d1b3f4cd5e10506b1b7628a966221076cd8a77250e7ab:1')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                        <input id='federalSupplyCodeFormView1' type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'f035a4e36149b132022d1b3f4cd5e10506b1b7628a966221076cd8a77250e7ab:2')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                        <input id='federalSupplyCodeFormView2' type="text" class="form-control" [ngModel]="record.revisedBy" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'f035a4e36149b132022d1b3f4cd5e10506b1b7628a966221076cd8a77250e7ab:3')" >
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                        <input id='federalSupplyCodeFormView3' type="text" class="form-control" [ngModel]="record.dateRevised" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'f035a4e36149b132022d1b3f4cd5e10506b1b7628a966221076cd8a77250e7ab:4')" >
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</tip-code-maintenance-form-view>

@@ -1,0 +1,339 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{vari[0].ASSETS_CURRENTLY_IN_USE}}</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='gtAssetsCurrentlyInUseButton1' class="btn" title="Download" (click)="triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row" (keyup)="onKeyUp($event)">
+        <div class="col-md-8 col-sm-12">  
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].DATE_TAKEN}}">{{vari[0].DATE_TAKEN}}</legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                        <tip-date-field
+                            [elementId]="'dateTakenFromId'"
+                            [inputId]="'dateTakenFromInputId'"
+                            className="form-control" 
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            showMessageInModal="true"
+                            [(value)]="record.dateTakenFrom" 
+                            (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Taken', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:0')">
+                        </tip-date-field>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                        <tip-date-field
+                            [elementId]="'dateTakenToId'"
+                            [inputId]="'dateTakenToInputId'"
+                            className="form-control" 
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            showMessageInModal="true"
+                            [(value)]="record.dateTakenTo" 
+                            (onFocusIn)="helpModalListener(vari[0].TO, 'Date_Taken', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:1')">
+                        </tip-date-field>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
+                    <input id='gtAssetsCurrentlyInUse1' type="text"  class="form-control" capitalize="true" name="none" autocomplete="off" [(ngModel)]="record.toolNum"
+                        (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:2')" >
+                    <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM_LOCATION}}">{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                    <input id='gtAssetsCurrentlyInUse2' type="text"  class="form-control" capitalize="true" [(ngModel)]="record.stockRoomLocation" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:3')">
+                    <span (click)="openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].EMPLOYEE}}">{{vari[0].EMPLOYEE}}</label>
+                    <input id='gtAssetsCurrentlyInUse3' type="text"  class="form-control" [(ngModel)]="record.employee" name="none" autocomplete="off" style="text-transform: lowercase;" 
+                    (focus)="helpModalListener(vari[0].EMPLOYEE, 'Employee')">
+                    <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].SHIPPER_NUMBER}}">{{vari[0].SHIPPER_NUMBER}}</label>
+                    <input id='gtAssetsCurrentlyInUse4' type="text" [disabled]="record.transaction != 'S'" class="form-control" capitalize="true" [(ngModel)]="record.shipperNumber" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SHIPPER_NUMBER, 'Shipper_Number', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:4')">
+                </div>
+            </div>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].DATE_DUE}}">{{vari[0].DATE_OF_SHIPPER_DOCUMENT}}</legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                        <tip-date-field
+                            [elementId]="'dateOfShipperDocFromId'"
+                            [inputId]="'dateOfShipperDocFromInputId'"
+                            className="form-control" 
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            showMessageInModal="true"
+                            [readOnly]="record.transaction != 'S'"
+                            [(value)]="record.shipperDocFrom" 
+                            (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_of_Shipper_Document', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:5')">
+                        </tip-date-field>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                        <tip-date-field
+                            [elementId]="'dateOfShipperDocToId'"
+                            [inputId]="'dateOfShipperDocToInputId'"
+                            className="form-control" 
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            showMessageInModal="true"
+                            [readOnly]="record.transaction != 'S'"
+                            [(value)]="record.shipperDocTo" 
+                            (onFocusIn)="helpModalListener(vari[0].TO, 'Date_of_Shipper_Document', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:6')">
+                        </tip-date-field>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].DATE_DUE}}">{{vari[0].DATE_DUE}}</legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                        <tip-date-field
+                            [elementId]="'dateOfShipperDocDueFromId'"
+                            [inputId]="'dateOfShipperDocDueFromInputId'"
+                            className="form-control" 
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            showMessageInModal="true"
+                            [readOnly]="record.transaction == 'T'"
+                            [(value)]="record.dateDueFrom" 
+                            (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Due', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:7')">
+                        </tip-date-field>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                        <tip-date-field
+                            [elementId]="'dateOfShipperDocDueToId'"
+                            [inputId]="'dateOfShipperDocDueToInputId'"
+                            className="form-control" 
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            showMessageInModal="true"
+                            [readOnly]="record.transaction == 'T'"
+                            [(value)]="record.dateDueTo" 
+                            (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_Due', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:8')">
+                        </tip-date-field>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].FACTORY_CODE}}">{{vari[0].FACTORY_CODE}}</label>
+                    <input id='gtAssetsCurrentlyInUse5' [disabled]="record.transaction != 'E'" type="text" class="form-control" capitalize="true" [(ngModel)]="record.factoryCode" name="none"
+                        autocomplete="off" (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:9')">
+                    <span (click)="openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
+                    <input id='gtAssetsCurrentlyInUse6' type="text" [disabled]="record.transaction != 'E'" class="form-control" capitalize="true" list="workCenterMRUList" [(ngModel)]="record.workCenter" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:10')">
+                    <span (click)="openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                    <datalist id="workCenterMRUList">
+                        <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                    </datalist>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
+                    <input id='gtAssetsCurrentlyInUse7' type="text" [disabled]="record.transaction != 'S'" class="form-control" capitalize="true" list="supplierMRUList" [(ngModel)]="record.supplier" (blur)="supplierChanged()"
+                        capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:11')">
+                    <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                    <datalist id="supplierMRUList">
+                        <option *ngFor="let mruData of supplierMRUValues" value="{{mruData}}"></option>
+                    </datalist>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
+                    <select id='gtAssetsCurrentlyInUseDropdown1' [disabled]="record.transaction != 'S'" class="form-control" capitalize="true" [(ngModel)]="record.siteCode"
+                    (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:12')" >
+                        <option *ngFor="let select of siteCodeList" value="{{select}}">{{select}}</option>
+                    </select> 
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <label class="wrap-lablel" attr.title="{{vari[0].ISSUED_TO_LOCATION_CODE}}">{{vari[0].ISSUED_TO_LOCATION_CODE}}</label>
+                    <input id='gtAssetsCurrentlyInUse8' type="text" [disabled]="record.transaction != 'E'" class="form-control" capitalize="true" [(ngModel)]="record.locationCode" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].ISSUED_TO_LOCATION_CODE, 'Location_Code', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:13')">
+                    <span (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <fieldset class="scheduler-border">
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <label class="wrap-lablel" attr.title="{{vari[0].ASSET_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
+                        <input id='gtAssetsCurrentlyInUse9' type="text" class="form-control" capitalize="true" [(ngModel)]="record.gtype" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:14')">
+                        <span (click)="openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
+                        <input id='gtAssetsCurrentlyInUse10' type="text" class="form-control" capitalize="true" [(ngModel)]="record.stockRoom" name="none" autocomplete="off" maxlength="2"
+                            (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Location', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:15')">
+                        <span (click)="openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="center bold-red">{{vari[0].REMOVAL_FILTER_CAUSES_LONG_RUN_TIME}}</label>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].TRANSACTION}}">{{vari[0].TRANSACTION}}</legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input id='gtAssetsCurrentlyInUse11' type="radio" [(ngModel)]="record.transaction" (ngModelChange)="transactionChanged()" value="E"
+                            (focus)="helpModalListener(vari[0].BY_EMPLOYEE, 'Transaction_Type', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:16')"/>
+                        <label>{{vari[0].BY_EMPLOYEE}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input id='gtAssetsCurrentlyInUse12' type="radio" [(ngModel)]="record.transaction" (ngModelChange)="transactionChanged()" value="S"
+                            (focus)="helpModalListener(vari[0].BY_SUPPLIER, 'Transaction_Type', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:17')" />
+                        <label>{{vari[0].BY_SUPPLIER}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input id='gtAssetsCurrentlyInUse13' type="radio" [(ngModel)]="record.transaction" (ngModelChange)="transactionChanged()" value="T"
+                            (focus)="helpModalListener(vari[0].TRANSFER, 'Transaction_Type', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:18')"/>
+                        <label>{{vari[0].TRANSFER}}</label>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">{{vari[0].GROUP_BY}}</legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <input id='gtAssetsCurrentlyInUse14' type="checkbox" [disabled]="record.transaction != 'E'" [(ngModel)]="record.groupByFactoryCode"
+                            (focus)="helpModalListener(vari[0].FACTORY_CODE_OR_WORK_CENTER, 'Group_By_Factory_Code_WC', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:19')"/>
+                        <label>{{vari[0].FACTORY_CODE_OR_WORK_CENTER}}</label>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-12">
+                    <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                    <input id='gtAssetsCurrentlyInUse15' type="checkbox" [(ngModel)]="record.showQuery" (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:20')" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Download model -->
+<div class="modal" id="downloadCommentsModel" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="container" role="document" style="margin-top: 160px;">
+        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+            <div class="panel panel-info">
+                <div class="modal-header">
+                    <div class="modal-title text-center">{{vari[0].Export_Report}}</div>
+                </div>
+                <div style="padding-top:30px" class="panel-body">
+                    <div class="row" style="margin-left: 10px;">
+                        <div class="col-sm-6">
+                            <select id='gtAssetsCurrentlyInUseDropdown2' [(ngModel)]="reportType.value" style="height:inherit" style="height:40px" class="form-control">
+                                <option *ngFor="let obj of getDownloadOptions(); trackBy: trackTabBy" [value]="obj.value">{{obj.text}}</option></select>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px; float:right" class="form-group">
+                        <!-- Button -->
+                        <div class="col-sm-12 controls">
+                            <a   class="btn btn-default" data-dismiss="modal"
+                                attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                            <a   class="btn btn-primary" (click)="downloadReport()"
+                                attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Find Form -->
+<tip-location-find-form
+    [lang]="vari[0]" *ngIf="findFormLoaded.location" (onOkClicked)="locationFindFormGridClickOK($event)">
+</tip-location-find-form>
+
+<tip-factory-find-form
+    [lang]="vari[0]" *ngIf="findFormLoaded.factory" (onOkClicked)="factoryFindFormGridClickOK($event)">
+</tip-factory-find-form>
+
+<tip-login-id-find-form
+    [lang]="vari[0]" *ngIf="findFormLoaded.loginId" (onOkClicked)="loginIdFindFormGridClickOK($event)">
+</tip-login-id-find-form>
+
+<tip-tool-type-find-form
+    [lang]="vari[0]" *ngIf="findFormLoaded.toolType" (onOkClicked)="toolTypeFindFormGridClickOK($event)">
+</tip-tool-type-find-form>
+
+<tip-stock-room-find-form
+    [lang]="vari[0]" *ngIf="findFormLoaded.stockRoom" (onOkClicked)="stockRoomFindFormGridClickOK($event)">
+</tip-stock-room-find-form>
+
+<tip-work-center-find-form
+    [lang]="vari[0]" *ngIf="findFormLoaded.workCenter" (onOkClicked)="workCenterFindFormGridClickOK($event)">
+</tip-work-center-find-form>
+
+<tip-stock-room-loc-find-form
+    [lang]="vari[0]" *ngIf="findFormLoaded.stockRoomLocation" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)">
+</tip-stock-room-loc-find-form>
+
+<tip-asset-number-find-form
+    [lang]="vari[0]" *ngIf="findFormLoaded.assetNumber" (onOkClicked)="assetNumberFindFormGridClickOK($event)">
+</tip-asset-number-find-form>
+
+<tip-supplier-find-form
+    [lang]="vari[0]" *ngIf="findFormLoaded.supplier" (onOkClicked)="supplierFindFormGridClickOK($event)">
+</tip-supplier-find-form>
+
+<tip-download-file [vari]="vari"></tip-download-file>

@@ -1,0 +1,348 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+        <div class="row">
+            <div class="row" id='Midlde_Secion_with_MRP_STATUS'>
+                <div class="col-sm-12">&nbsp;</div>
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <label >
+                        <input type="checkbox" id="activeStatus"  [(ngModel)]="purchaseData.activeStatus" (focus)="helpModalListener(vari[0].ACTIVE_STATUS, 'Active_Status', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:0')">
+                        {{vari[0].ACTIVE_STATUS}}
+                    </label>
+                    <button id='queryBuildButton1' type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearFields()"><div class="fixed-length" style="width: 50px;">{{ vari[0].CLEAR }}</div></button>
+                    <button id='queryBuildButton2' type="submit" class="btn btn-primary" attr.title="{{vari[0].OK }}"
+                        (click)="getQueryData()"><div class="fixed-length" style="width: 50px;">{{ vari[0].OK }}</div></button>
+                </div>
+                <div class="col-sm-12">&nbsp;</div>
+                <div class="white-bk" (keyup.enter)="getQueryData()">
+                    <div class="col-sm-12 col-md-6">
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="poNumberSearch" style="float:right" >{{vari[0].PO_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" class="form-control input-sm" id="poNumberSearch" [(ngModel)]="purchaseData.poNumberSearch" capitalize="true" name="poNumberSearch" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:1')">
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="releaseNumSearch" style="float:right" >{{vari[0].RELEASE_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" validate-number step="1" class="form-control input-sm" id="releaseNumSearch" [(ngModel)]="purchaseData.releaseNumSearch" (focus)="helpModalListener(vari[0].RELEASE_NUMBER, 'Release_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:2')">
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="poLineNumSearch" style="float:right" >{{vari[0].PO_LINE_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" validate-number step="1" class="form-control input-sm" id="poLineNumSearch" [(ngModel)]="purchaseData.poLineNumSearch" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:3')">
+                            </div>
+                        </div>
+                        <!-- <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="shipNumSearch" style="float:right">{{vari[0].SHIPMENT_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" class="form-control input-sm" id="shipNumSearch" [(ngModel)]="purchaseData.shipNumSearch" name="shipNumSearch" autocomplete="off">
+                            </div>
+                        </div> -->
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="partNumSearch" style="float:right" >{{vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="input-group add-on" style="width: 100%;">
+                                    <input type="text" class="form-control input-sm" id="partNumSearch" list="partNumberMRUList" [(ngModel)]="purchaseData.partNumSearch" capitalize="true" name="partNumSearch" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:4')">
+                                    <datalist id="partNumberMRUList">
+                                        <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData">{{partNumberMRUData}}</option>
+                                    </datalist>
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openPartNumberFindForm()">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="altPartNumSearch" style="float:right" >{{vari[0].ALT_PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" class="form-control input-sm" id="altPartNumSearch" [(ngModel)]="purchaseData.altPartNumSearch" capitalize="true" name="altPartNumSearch" autocomplete="off" (focus)="helpModalListener(vari[0].ALT_PART_NUMBER, 'Alternate_Part_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:5')">
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="mfgPartNumSearch" style="float:right" >{{vari[0].MFG_PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" class="form-control input-sm" id="mfgPartNumSearch" [(ngModel)]="purchaseData.mfgPartNumSearch" capitalize="true" name="mfgPartNumSearch" autocomplete="off" (focus)="helpModalListener(vari[0].MFG_PART_NUMBER, 'Mfg_Part_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:6')">
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="supplierPartNumSearch" style="float:right" >{{vari[0].SUPPLIER_PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" class="form-control input-sm" id="supplierPartNumSearch" [(ngModel)]="purchaseData.supplierPartNumSearch" capitalize="true" name="supplierPartNumSearch" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER_PART_NUMBER, 'Supplier_Part_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:7')">
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="supplierSearch" style="float:right" >{{vari[0].SUPPLIER}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="input-group add-on" style="width: 100%;">
+                                    <input type="text" class="form-control input-sm" id="supplierSearch" list="supplierMRUList"
+                                    (ngModelChange)="supplierChanged()" [(ngModel)]="purchaseData.supplierSearch" capitalize="true" name="supplierSearch" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:8')">
+                                    <datalist id="supplierMRUList">
+                                        <option *ngFor="let supplierMRUData of supplierMRUValues" [value]="supplierMRUData">{{supplierMRUData}}</option>
+                                    </datalist>
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openSupplierFindForm()">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="siteCodeSearch" style="float:right" >{{vari[0].SITE_CODE}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <select class="form-control input-sm" [(ngModel)]="purchaseData.siteCodeSearch" id="siteCodeSearch" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:9')">
+                                    <option *ngFor="let item of siteCodeArray" [value]="item">{{item}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="partFamily" style="float:right" >{{vari[0].PART_FAMILY}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="input-group add-on" style="width: 100%;">
+                                    <input type="text" class="form-control input-sm" id="partFamily" [(ngModel)]="purchaseData.partFamily" capitalize="true" name="partFamily" autocomplete="off" (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:10')">
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openPartFamilyFindForm()">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="partCriticalityCode" style="float:right" >{{vari[0].PART_CRITICALITY_CODE}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="input-group add-on" style="width: 100%;">
+                                    <input type="text" class="form-control input-sm" id="partCriticalityCode" [(ngModel)]="purchaseData.partCriticalityCode" capitalize="true" name="partCriticalityCode" autocomplete="off" (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:11')">
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openPartCriticalityFindForm()">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="commodityCode" style="float:right" >{{vari[0].COMMODITY_CODE}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="input-group add-on" style="width: 100%;">
+                                    <input type="text" class="form-control input-sm" id="commodityCode" list="commodityCodeMRUList" [(ngModel)]="purchaseData.commodityCode" capitalize="true" name="commodityCode" autocomplete="off" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:12')">
+                                    <datalist id="commodityCodeMRUList">
+                                        <option *ngFor="let commodityCodeMRUData of commodityCodeMRUValues" [value]="commodityCodeMRUData">{{commodityCodeMRUData}}</option>
+                                    </datalist>
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openCommodityFindForm()">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-6">
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="partGroup" style="float:right" >{{vari[0].PART_GROUP}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="input-group add-on" style="width: 100%;">
+                                    <input type="text" class="form-control input-sm" id="partGroup" [(ngModel)]="purchaseData.partGroup" capitalize="true" name="partGroup" autocomplete="off" (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:13')">
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openPartGroupFindForm()">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="routeCode" style="float:right" >{{vari[0].ROUTE_CODE}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                            <input id='routeCode' type="text" class="form-control uppercase"  [(ngModel)]="purchaseData.routeCode"  
+                            (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:14')" >
+                            <span (click)="findRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 0px" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="contractHeader" style="float:right" >{{vari[0].CONTRACT_HEADER}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" class="form-control input-sm" id="contractHeader" [(ngModel)]="purchaseData.contractHeader" capitalize="true" name="contractHeader" autocomplete="off" (focus)="helpModalListener(vari[0].CONTRACT_HEADER, 'Contract_Header', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:15')">
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="contractLineItem" style="float:right" >{{vari[0].CONTRACT_LINE_ITEM}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" validate-number step="1" class="form-control input-sm" id="contractLineItem" [(ngModel)]="purchaseData.contractLineItem" (focus)="helpModalListener(vari[0].CONTRACT_LINE_ITEM, 'Contract_Line_Number', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:16')">
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="priorityRating" style="float:right" >{{vari[0].PRIORITY_RATING}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" class="form-control input-sm" id="priorityRating" [(ngModel)]="purchaseData.priorityRating" capitalize="true" name="priorityRating" autocomplete="off" (focus)="helpModalListener(vari[0].PRIORITY_RATING, 'Priority_Rating', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:17')">
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="planningStatus" style="float:right" >{{vari[0].PLANNING_STATUS}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" class="form-control input-sm" id="planningStatus" [(ngModel)]="purchaseData.planningStatus" name="planningStatus" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNING_STATUS, 'Planning_Status', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:18')">
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="dateScheduled" style="float:right" >{{vari[0].DATE_SCHEDULED}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <tip-date-field
+                                    inputId="dateScheduled"
+                                    className="form-control input-sm"
+                                    [(value)]="purchaseData.dateScheduled"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_SCHEDULED, 'Date_Scheduled', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:19')">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label attr.title="vari[0].PO_LINE_STATUS" class="wrap-lablel" style="float:right" >{{vari[0].PO_LINE_STATUS}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <select type="text" class="form-control input-sm" id="poLineStatus"  [(ngModel)]="purchaseData.poLineStatus" (focus)="helpModalListener(vari[0].PO_LINE_STATUS, 'PO_Line_Status', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:20')">
+                                    <option *ngFor="let item of poLineStatus | keyvalue" [value]="item.key">{{item.value}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="dateOriginallyPromised" style="float:right" >{{vari[0].DATE_ORIGINALLY_PROMISED}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <tip-date-field
+                                    inputId="dateOriginallyPromised"
+                                    className="form-control input-sm"
+                                    [(value)]="purchaseData.dateOriginallyPromised"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_ORIGINALLY_PROMISED, 'Date_Originally_Promised', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:21')">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label attr.title="{{vari[0].PURCHASE_TYPE}}" class="wrap-lablel" style="float:right" >{{vari[0].PURCHASE_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <select type="text" class="form-control input-sm" id="purchaseType" [(ngModel)]="purchaseData.purchaseType" (focus)="helpModalListener(vari[0].PURCHASE_TYPE, 'Purchase_Type', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:22')">
+                                    <option *ngFor="let item of purchaseType | keyvalue" [value]="item.key">{{item.value}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="dateProcessed" style="float:right" >{{vari[0].DATE_PROCESSED}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <tip-date-field
+                                    inputId="dateProcessed"
+                                    className="form-control input-sm"
+                                    [(value)]="purchaseData.dateProcessed"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_PROCESSED, 'Date_Processed', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:23')">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="dateMrpNeeded" style="float:right" >{{vari[0].DATE_MRP_NEEDED}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <tip-date-field
+                                    inputId="dateMrpNeeded"
+                                    className="form-control input-sm"
+                                    [(value)]="purchaseData.dateMrpNeeded"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', 'c9cbf6d0723d4b74827ce7b1d8af5802621a8bac90ad53a667629acd30562a3c:24')">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="transactionStatus" style="float:right">{{vari[0].TRANSACTION_STATUS}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <select type="text" class="form-control input-sm" id="transactionStatus" [(ngModel)]="purchaseData.transactionStatus" (focus)="helpModalListener(vari[0].TRANSACTION_STATUS, 'Transaction_Status')">                    
+                                    <option *ngFor="let item of transactionStatusMap | keyvalue" [value]="item.key">{{item.value}}</option>
+                                    purchaseType
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="col-sm-5">
+                                <label for="{{vari[0].INSPECTION_REQUIRED}}" style="float:right">{{vari[0].INSPECTION_REQUIRED}}</label>
+                            </div>
+                            <div class="col-sm-7">                        
+                                <dx-check-box 
+                                    id="inspectionRequired" 
+                                    [(value)]="purchaseData.inspectionRequired" 
+                                    (onValueChanged)="checkBoxToggled($event)">
+                                </dx-check-box>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">&nbsp;</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<tip-part-number-find-form
+    [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">>
+</tip-part-number-find-form>
+
+<tip-supplier-find-form
+        [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)">
+</tip-supplier-find-form>
+
+<tip-commodity-find-form
+        [lang]="vari[0]" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)">
+</tip-commodity-find-form>
+
+<tip-part-family-find-form
+        [lang]="vari[0]" *ngIf="partFamilyFindForm.componentLoaded" (onOkClicked)="partFamilyFindFormGridClickOK($event)">
+</tip-part-family-find-form>
+
+<tip-part-group-find-form
+        [lang]="vari[0]" *ngIf="partGroupFindFormComponent.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK($event)">
+</tip-part-group-find-form>
+
+<tip-part-criticality-find-form 
+    [lang]="vari[0]" *ngIf="partCriticalityFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)"> 
+</tip-part-criticality-find-form>
+
+<tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded"
+                          (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>

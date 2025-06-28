@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{lang.ASSET_CRITICALITY_FIND_FORM}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findCriticalityCodeCodes()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="criticalityCodeGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findCriticalityCodeCodes()" >
+        </find-form-button-row>
+        <br>
+        <!--query fields html starts-->
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.ASSET_CRITICALITY_CODE}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input id='criticalityCodeFindForm1' type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.toolCriticalityCode"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{lang.DESCRIPTION}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input id='criticalityCodeFindForm2' type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.toolCriticalityDesc"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+    <!--query fields html ends-->
+
+    <div list (keyup)="$event.keyCode == 13 && clickCriticalityCodeOkFunction()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="criticalityCodeGridClickCancel()"
+            (onOkClicked)="clickCriticalityCodeOkFunction()">
+        </find-form-button-row>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

@@ -1,0 +1,50 @@
+<!-- --ignore-html-conversion -->
+<div class="modal" id="popMotdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center" title="{{vari[0].MOTD}}">{{vari[0].MOTD}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class='col-sm-12'>
+                        <div class="row">
+                            <div class="col-md-10">
+                                <input id='motdPopUp1' type="text" maxlength="40" class="form-control input-sm"  [(ngModel)]="currMotd.motdTitle" readonly name="none" autocomplete="off"/>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="pull-right">
+                                    <button id='motdPopUpButton1' class="btn" title="Back" [disabled]="prevDisabled()" (click)="previous()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                                    <button id='motdPopUpButton2' class="btn" title="Forward" [disabled]="nextDisabled()" (click)="next()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div style="margin-top:6px">
+                                    <dx-html-editor id='motdPopUpHTMLEditor1' #popMotdMemoContainer
+                                        [(value)]="currMotdText"
+                                        [readOnly]="true"
+                                        [disabled]="false">
+                                        <dxo-toolbar container="none"></dxo-toolbar>
+                                    </dx-html-editor>
+                                    <tip-attachment-bar #motdDetailAttachments
+                                        [vari]="vari"
+                                        [(settings)]="motdAttachmentSettings">
+                                    </tip-attachment-bar>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer text-center">
+                <div class="pull-right">
+                    <button id='motdPopUpButton3' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK}}">
+                        <div class="fixed-length" style="width:30px;">{{vari[0].OK}}</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

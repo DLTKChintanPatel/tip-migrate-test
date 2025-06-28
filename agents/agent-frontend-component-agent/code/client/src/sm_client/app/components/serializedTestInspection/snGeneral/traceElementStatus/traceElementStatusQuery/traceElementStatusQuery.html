@@ -1,0 +1,470 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div id="queryScreen" class="white-bk" style="padding:20px">
+            <div class="row">   
+                <div class="col-md-5 col-sm-12">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].SERIAL_NUMBER}}" >{{vari[0].SERIAL_NUMBER}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <input id='traceElementStatusQuery1' type="text" class="form-control"  [(ngModel)]="domain.queryData.serialNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:0')">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6 has-feedback">
+                            <input id='traceElementStatusQuery2' type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:1')">
+                            <datalist id="partNumberMRUList">
+                                <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            </datalist>
+                            <span (click)="openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].WORK_ORDER}}" >{{vari[0].WORK_ORDER}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6 has-feedback">
+                            <input id='traceElementStatusQuery3' type="text" class="form-control" list="workOrderMRUList" [(ngModel)]="domain.queryData.workOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:2')">
+                            <datalist id="workOrderMRUList">
+                                <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                            <span (click)="openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PART_REVISION}}" >{{vari[0].PART_REVISION}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <input id='traceElementStatusQuery4' type="text" class="form-control" maxlength = "20"  [(ngModel)]="domain.queryData.partRevision" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:3')">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].LAST_OPERATION}}" >{{vari[0].LAST_OPERATION}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6 has-feedback">
+                            <input id='traceElementStatusQuery5' type="text" class="form-control"  [(ngModel)]="domain.queryData.lastOperation" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LAST_OPERATION, 'Last_Operation', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:4')"><span (click)="openOperationFindFormModal('LO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].STEP_ORDER}}" >{{vari[0].STEP_ORDER}}</label>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <input id='traceElementStatusQuery6' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.stepOrder" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:5')">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].SUB_STEP_ORDER}}" >{{vari[0].SUB_STEP_ORDER}}</label>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <input id='traceElementStatusQuery7' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.subStepOrder" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:6')">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" attr.title="{{vari[0].OPERATION_CONTROL}}">{{vari[0].OPERATION_CONTROL}}</legend>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4">
+                                        <label >{{vari[0].INSPECTION}} 
+                                            <dx-check-box 
+                                                id="inspection" 
+                                                [(value)]="domain.queryData.insp" 
+                                                (onValueChanged)="checkBoxToggled($event)" 
+                                                (focus)="helpModalListener(vari[0].INSPECTION, 'Operation_Control_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:7')"
+                                            ></dx-check-box>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label >{{vari[0].MANUFACTURING}}
+                                             <dx-check-box 
+                                                id="manufacturing" 
+                                                [(value)]="domain.queryData.manuf" 
+                                                (onValueChanged)="checkBoxToggled($event)" 
+                                                (focus)="helpModalListener(vari[0].MANUFACTURING, 'Operation_Control_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:8')"
+                                            ></dx-check-box>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label >{{vari[0].OSP}}                                     
+                                            <dx-check-box 
+                                                id="osp" 
+                                                [(value)]="domain.queryData.osp" 
+                                                (onValueChanged)="checkBoxToggled($event)"
+                                                (focus)="helpModalListener(vari[0].OSP, 'Operation_Control_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:9')">
+                                            </dx-check-box>
+                                        </label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PASS_OR_FAIL}}" >{{vari[0].PASS_OR_FAIL}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <input id='traceElementStatusQuery8' type="text" class="form-control"  [(ngModel)]="domain.queryData.passOrFail" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PASS_OR_FAIL, 'Pass_Fail_Status', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:10')">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NEXT_OPERATION}}" >{{vari[0].NEXT_OPERATION}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6 has-feedback">
+                            <input id='traceElementStatusQuery9' type="text" class="form-control"  [(ngModel)]="domain.queryData.nextOperation"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NEXT_OPERATION, 'Next_Operation_Local', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:11')"><span (click)="openOperationFindFormModal('NO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NEXT_OPERATION_STEP_ORDER}}" >{{vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <input id='traceElementStatusQuery10' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.nextOpStepOrder" (focus)="helpModalListener(vari[0].NEXT_OPERATION_STEP_ORDER, 'Step_Order_Sub_Step_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:12')">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}" >{{vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <input id='traceElementStatusQuery11' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.nextOpSubStepOrder" (focus)="helpModalListener(vari[0].NEXT_OPERATION_SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:13')">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].FACTORY_CODE}}" >{{vari[0].FACTORY_CODE}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6 has-feedback">
+                            <input id='traceElementStatusQuery12' type="text" class="form-control"  [(ngModel)]="domain.queryData.factoryCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:14')"><span (click)="openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].LOCATION_CODE}}" >{{vari[0].LOCATION_CODE}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6 has-feedback">
+                            <input id='traceElementStatusQuery13' type="text" class="form-control"  [(ngModel)]="domain.queryData.locationCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:15')"><span (click)="openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].OPERATOR}}" >{{vari[0].OPERATOR}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6 has-feedback">
+                            <input id='traceElementStatusQuery14' type="text" class="form-control"  [(ngModel)]="domain.queryData.operator" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATOR, 'Operator_Local', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:16')"><span (click)="openPersonApprovalGroupModalScreen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION_FROM}}" >{{vari[0].DATE_OF_OPERATION_FROM}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <tip-date-field  
+                                [elementId]="'opFromId'"
+                                [inputId]="'opFromInputId'"
+                                className="form-control" 
+                                type="date" 
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [(value)]="domain.queryData.dateOfOperationFrom"
+                                (onFocusIn)="helpModalListener(vari[0].DATE_OF_OPERATION_FROM, 'Date_of_Operation', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:17')"
+                            >
+                            </tip-date-field>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION_TO}}" >{{vari[0].DATE_OF_OPERATION_TO}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <tip-date-field  
+                                [elementId]="'opToId'"
+                                [inputId]="'opToInputId'"
+                                className="form-control" 
+                                type="date" 
+                                min="1900-01-01"
+                                max="9999-12-31"
+                                [(value)]="domain.queryData.dateOfOperationTo"
+                                (onFocusIn)="helpModalListener(vari[0].DATE_OF_OPERATION_TO, 'Date_of_Operation', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:18')"
+                            >
+                            </tip-date-field>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NC_SEQUENCE_NUMBER}}" >{{vari[0].NC_SEQUENCE_NUMBER}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <input id='traceElementStatusQuery15' type="text" class="form-control"  [(ngModel)]="domain.queryData.ncSeqNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NC_SEQUENCE_NUMBER, 'NC_Sequence_Number', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:19')">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].WORK_CENTER}}" >{{vari[0].WORK_CENTER}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6 has-feedback">
+                            <input id='traceElementStatusQuery16' type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="domain.queryData.workCenter" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:20')"><span (click)="openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <datalist id="workCenterMRUList">
+                                <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].NEXT_WORK_CENTER}}" >{{vari[0].NEXT_WORK_CENTER}}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6 has-feedback">
+                            <input id='traceElementStatusQuery28' type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="domain.queryData.nextWorkCenter" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NEXT_WORK_CENTER, 'NEXT_WORK_CENTER', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:38')"><span (click)="openNextWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <datalist id="workCenterMRUList">
+                                <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" attr.title="{{vari[0].ITEM_TYPE}}">{{vari[0].ITEM_TYPE}}</legend>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4">                                        
+                                        <input id='traceElementStatusQuery17' 
+                                            type="checkbox" 
+                                            tipTrueFalseValue 
+                                            trueValue="T" 
+                                            falseValue="F"  
+                                            (ngModelChange)="domain.recordIsEdited()" 
+                                            [(ngModel)]="domain.queryData.engineering" 
+                                            (focus)="helpModalListener(vari[0].ENGINEERING, 'Item_Type_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:21')"
+                                        />
+                                        <label>{{vari[0].ENGINEERING}}</label>                                    
+                                    </div>
+                                    <div class="col-md-4">                                       
+                                        <input id='traceElementStatusQuery18' 
+                                            type="checkbox" 
+                                            tipTrueFalseValue 
+                                            trueValue="T" 
+                                            falseValue="F"  
+                                            (ngModelChange)="domain.recordIsEdited()" 
+                                            [(ngModel)]="domain.queryData.manufacturing" 
+                                            (focus)="helpModalListener(vari[0].MANUFACTURING, 'Item_Type_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:22')"
+                                        />
+                                        <label >{{vari[0].MANUFACTURING}} </label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input id='traceElementStatusQuery19' 
+                                            type="checkbox" 
+                                            tipTrueFalseValue 
+                                            trueValue="T" 
+                                            falseValue="F"  
+                                            (ngModelChange)="domain.recordIsEdited()" 
+                                            [(ngModel)]="domain.queryData.phatom" 
+                                            (focus)="helpModalListener(vari[0].PHANTOM, 'Item_Type_GB', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:23')"
+                                        />
+                                        <label>{{vari[0].PHANTOM}}</label> 
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 col-sm-12">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" attr.title="{{vari[0].TRACEABILITY}}">{{vari[0].TRACEABILITY}}</legend>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_CODE}}" >{{vari[0].DATE_CODE}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input id='traceElementStatusQuery20' type="text" class="form-control"  [(ngModel)]="domain.queryData.dateCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:24')">
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].LOT_CODE}}" >{{vari[0].LOT_CODE}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input id='traceElementStatusQuery21' type="text" class="form-control"  [(ngModel)]="domain.queryData.lotCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:25')">
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].HEAT_CODE}}" >{{vari[0].HEAT_CODE}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input id='traceElementStatusQuery22' type="text" class="form-control"  [(ngModel)]="domain.queryData.heatCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:26')">
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].TRACE_CODE}}" >{{vari[0].TRACE_CODE}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input id='traceElementStatusQuery23' type="text" class="form-control"  [(ngModel)]="domain.queryData.traceCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Trace_Code', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:27')">
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" attr.title="{{vari[0].WORK_ORDER_FIELDS}}">{{vari[0].WORK_ORDER_FIELDS}}</legend>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PROJECT}}" >{{vari[0].PROJECT}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 has-feedback">
+                                        <input id='traceElementStatusQuery24' type="text" class="form-control"  [(ngModel)]="domain.queryData.project" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:28')"><span (click)="openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].ROUTING_TEMPLATE_USED}}">{{vari[0].ROUTING_TEMPLATE_USED}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 has-feedback">
+                                        <input id='traceElementStatusQuery25' type="text" class="form-control"  [(ngModel)]="domain.queryData.routeTempUsed" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ROUTING_TEMPLATE_USED, 'Routing_Template_Used', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:29')"><span (click)="openRouteCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].HEAT_CODE}}">{{vari[0].ROUTING_TEMPLATE_REVISION}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input id='traceElementStatusQuery26' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryData.routeTempRev" (focus)="helpModalListener(vari[0].ROUTING_TEMPLATE_REVISION, 'Routing_Template_Revision', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:30')">
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PLANNER}}" >{{vari[0].PLANNER}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input id='traceElementStatusQuery27' type="text" class="form-control"  [(ngModel)]="domain.queryData.planner" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:31')">
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_RELEASED_FROM}}" >{{vari[0].DATE_RELEASED_FROM}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">                               
+                                        <tip-date-field
+                                            [elementId]="'releasedFromId'"
+                                            [inputId]="'releasedFromInputId'"  
+                                            className="form-control" 
+                                            type="date" 
+                                            min="1900-01-01"
+                                            max="9999-12-31"
+                                            [(value)]="domain.queryData.dateReleasedFrom"
+                                            (onFocusIn)="helpModalListener(vari[0].DATE_RELEASED_FROM, 'Date_Released', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:32')"
+                                        >
+                                        </tip-date-field>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_RELEASED_TO}}" >{{vari[0].DATE_RELEASED_TO}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <tip-date-field  
+                                            [elementId]="'releasedToId'"
+                                            [inputId]="'releasedToInputId'"
+                                            className="form-control" 
+                                            type="date" 
+                                            min="1900-01-01"
+                                            max="9999-12-31"
+                                            [(value)]="domain.queryData.dateReleasedTo"
+                                            (onFocusIn)="helpModalListener(vari[0].DATE_RELEASED_TO, 'Date_Released', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:33')"
+                                        >
+                                        </tip-date-field>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_COMP_SCHED_FROM}}" >{{vari[0].DATE_COMP_SCHED_FROM}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <tip-date-field 
+                                            [elementId]="'compSchedFromId'"
+                                            [inputId]="'compSchedFromInputId'" 
+                                            className="form-control" 
+                                            type="date" 
+                                            min="1900-01-01"
+                                            max="9999-12-31"
+                                            [(value)]="domain.queryData.dateCompSchedFrom"
+                                            (onFocusIn)="helpModalListener(vari[0].DATE_COMP_SCHED_FROM, 'Date_Completion_Scheduled', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:34')"
+                                        >
+                                        </tip-date-field>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_COMP_SCHED_TO}}" >{{vari[0].DATE_COMP_SCHED_TO}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <tip-date-field  
+                                            [elementId]="'compSchedToId'"
+                                            [inputId]="'compSchedToInputId'"
+                                            className="form-control" 
+                                            type="date" 
+                                            min="1900-01-01"
+                                            max="9999-12-31"
+                                            [(value)]="domain.queryData.dateCompSchedTo"
+                                            (onFocusIn)="helpModalListener(vari[0].DATE_COMP_SCHED_TO, 'Date_Completion_Scheduled', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:35')"
+                                        >
+                                        </tip-date-field>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].WORK_ORDER_STATUS}}" >{{vari[0].WORK_ORDER_STATUS}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <select id='traceElementStatusQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.workOrderStatus" 
+                                            (focus)="helpModalListener(vari[0].WORK_ORDER_STATUS, 'Work_Order_Status', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:36')">
+                                            <option *ngFor="let status of workOrderStatusListWithEmptyString" [value]="status.key">{{status.display}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PRIORITY}}" >{{vari[0].PRIORITY}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <select id='traceElementStatusQueryDropdown2' class="form-control" [(ngModel)]="domain.queryData.priority" (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '191a647ccf02617d5c21fd001e7b895e72ed6d4a222da95143ebd79a73863bde:37')">
+                                            <option *ngFor='let select of ["1","2","3"]' value="{{select}}">{{select}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-query>
+
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)= "selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindFormComponent.componentLoaded" [lookupParams]="operationFindFormParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-factory-find-form [lang]='vari[0]' *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-work-center-find-form *ngIf="workCenterFindFormComponent.componentLoaded" [lang]="vari[0]"  (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassigneeFindForm.componentLoaded" (onOkClicked)="approvalGroupClickOk($event)" 
+    [fromModuleScreen]="'LOGIN_ID'" [parentScope]="this"></tip-reassignee-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked) = "projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+<tip-work-center-find-form #nextWorkCenterFindFormComponentId *ngIf="nextWorkCenterFindFormComponent.componentLoaded" [lang]="vari[0]"  (onOkClicked)="nextWorkCenterFindFormGridClickOK($event)"></tip-work-center-find-form>

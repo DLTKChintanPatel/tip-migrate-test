@@ -1,0 +1,27 @@
+import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { amTypeEscalationState } from "./amTypeEscalation.state";
+import { AmTypeEscalationComponent } from "./amTypeEscalation.component";
+import { CommonModule } from "@angular/common";
+
+@NgModule({
+    imports: [
+        CommonModule,
+        TipAttributeDirectivesModule,
+        FormsModule,
+		TipTrimSpaceModule,
+        NotificationTemplateFindFormModule,
+        UIRouterModule.forChild({
+            states: [
+                amTypeEscalationState
+            ]
+        }),
+    ],
+    declarations: [AmTypeEscalationComponent],
+})
+class AmTypeEscalationModule {};
+export { AmTypeEscalationModule };

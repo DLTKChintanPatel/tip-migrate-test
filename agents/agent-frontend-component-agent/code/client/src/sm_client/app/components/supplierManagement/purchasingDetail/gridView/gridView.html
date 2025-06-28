@@ -1,0 +1,59 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_gridview">
+    <div class="white-bk">
+        <div class="row">
+            <div *ngIf="purchasingDetailService.userCanEdit" class="col-sm-12">
+                <button id='gridViewButton1' class="btn btn-primary" title="{{vari[0].MASS_UPDATE }}" attr.title="{{vari[0].MASS_UPDATE }}" (click)="massUpdatePopup()" [disabled]="this.massUpdateDisabled"><div class="fixed-length" style="width: 86px;">{{vari[0].MASS_UPDATE }}</div></button>
+                <label>
+                    <input type="checkbox" id="multipleSelection" [(ngModel)]="purchasingDetailService.multipleSelection" (ngModelChange)="toggleSelection()">
+                    {{vari[0].MULTIPLE_SELECTIONS}}
+                </label>
+            </div>
+        </div>            
+        <tip-grid 
+            [gridContainer]="gridContainer"
+            [stateGenericName]="purchaseGridGenericName"
+            [gridConfig]="gridConfig"
+            [results]="purchasingDetailService.poLineList"
+            [lang]="vari[0]"
+            [gridHelper]="gridHelper">
+        </tip-grid>
+    </div>
+</div>
+<!-- PO Line Item Mass Update box modal -->
+<div class="modal" #massUpdate tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="col-sm-6">
+                    <label for="routeCode" >{{vari[0].ROUTE_CODE}}</label>
+                    <!-- TODO: Add autocomplete text box.  The autocomplete results do not display very well in the modal window -->
+                    <!-- <input type="text" class="form-control input-sm ui-autocomplete" id="routeCode" [(ngModel)]="routeCode">   -->
+                    <input id='routeCode' type="text" class="form-control uppercase" maxlength="10" [(ngModel)]="routeCode" name="none" autocomplete="off" 
+                    maxlength="10" (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'a642e00ff28b95c09e35fe1f0fb93e4d872a87ae1732602c35da4d782996abcc:0')" >
+                    <span (click)="findRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 22px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+                <div class="col-sm-12">
+                    <label >
+                        <input id='gridView1' type="checkbox" 
+                            id="inspectionRequired" 
+                            [disabled]="!purchasingDetailService.userCanEdit || purchasingDetailService.riSetupData.poInspRequiredValidate=='P' || purchasingDetailService.riSetupData.lockInspectionRequired=='T' " 
+                            placeholder="" 
+                            [(ngModel)]="inspectionRequired" (focus)="helpModalListener(vari[0].INSPECTION_REQUIRED, 'Inspection_Required', 'a642e00ff28b95c09e35fe1f0fb93e4d872a87ae1732602c35da4d782996abcc:1')"
+                        >
+                        {{vari[0].INSPECTION_REQUIRED}}
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='gridViewButton2' type="button" class="btn btn-primary" (click)="updatePOLines()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='gridViewButton3' class="btn btn-default " type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL }} </div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded"
+                          (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+

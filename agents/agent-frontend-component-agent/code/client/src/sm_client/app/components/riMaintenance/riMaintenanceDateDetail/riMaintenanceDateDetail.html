@@ -1,0 +1,120 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_datedetail" style="margin-bottom: 100px">
+    <div id="RIDateDetailParentId" class="white-bk">
+        <div>
+            <tip-admin-ui-drawer
+                connectWith="#RIDateDetailParentId .tipitem"
+                [elementsArray]="RIDrawerView"
+                [isVisible]="true"
+                [lang]="vari[0]"
+                *ngIf="isFromRiUIConfig && userData.isWebAdmin"
+                [sortableOptions]="sortableOptionsRIDrawer">
+            </tip-admin-ui-drawer>
+            <div>
+                <tip-ui-sortable
+                    connectWith="#RIDateDetailParentId .tipitem"
+                    className="tipitem margin-betn-divs"
+                    [(list)]="criticalView"
+                    [options]="sortableOptionsCriticalView"
+                    *ngIf="isFromRiUIConfig || (criticalView && criticalView.length > 0)">
+                    <div *ngFor="let element of criticalView"
+                         class="tip-ui-sortable-item"
+                         [ngClass]="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}"
+                         >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            </div>
+        </div>
+        <div class="row" style="margin-bottom:10px;margin-top:10px;">
+            <div class="col-md-4">
+                <label>{{vari[0].DELIVERY_DATE_DETAILS}}</label>
+            </div>
+            <div class="col-md-8 pull-right">
+                <div class="row">
+            <div class="col-md-12">
+                <button id='riMaintenanceDateDetailButton1' class="btn" title="Beginning" [disabled]="!allowFirstDateDetail()" (click)="firstDateDetail()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton2' class="btn" title="Back" [disabled]="!allowPrevDateDetail()" (click)="prevDateDetail()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton3' class="btn" title="Forward" [disabled]="!allowNextDateDetail()" (click)="nextDateDetail()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton4' class="btn" title="End" [disabled]="!allowLastDateDetail()" (click)="lastDateDetail()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton5' class="btn" title="New" [disabled]="domain.isScreenReadOnly || !canCreateDateDetail() || domain.isRecordInactive()" (click)="createDateDetail()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton6' class="btn" title="Delete" [disabled]="domain.isScreenReadOnly || !canDeleteDateDetail() || domain.isRecordInactive()" (click)="deleteDateDetail()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton7' class="btn" title="Save" [disabled]="!canSaveDateDetail() || domain.isRecordInactive()" (click)="saveDateDetailChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='riMaintenanceDateDetailButton8' class="btn" title="Cancel" [disabled]="!canCancelDateDetail() || domain.isRecordInactive()" (mousedown)="cancelDateDetailChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <tip-grid
+                    [gridContainer]="riMaintenanceDateDetailListGridContainer" 
+                    [gridConfig]="riMaintenanceDateDetailListGridConfig" 
+                    [results]="riMaintenanceDateDetailListData" 
+                    [stateGenericName]="riMaintenanceDateDetailListGenericName"
+                    [gridHelper]="riMaintenanceDateDetailGridHelper"
+                    [lang]="vari[0]">
+                </tip-grid>
+            </div>
+        </div>
+        <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin && isFromRiUIConfig"></tip-validation-type-info>
+    </div>
+</div>
+
+<!-- riComments model on save function-->
+<div class="modal" #commentsModal id="commentsModal" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content" >
+            <div class="modal-header" >
+                <div class="modal-title text-center">{{vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING}}</div>
+            </div>
+            <div class="modal-body" style="overflow-y: visible;">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea id="riModalComment" [readOnly]='false' [(ngModel)]="domain.modifiedRiIdentRec.riRecord.riComment" class="form-control textarea-smaller" rows="5" ></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='riMaintenanceDateDetailButton9' type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='riMaintenanceDateDetailButton10' type="button" class="btn btn-primary" (click)="saveComments('save')" data-dismiss="modal" attr.title="{{vari[0].SAVE}}"><div class="fixed-length" style="width: 60px;">{{vari[0].SAVE}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- riComments model on Delete function-->
+<div class="modal" #deleteCommentsModal id="deleteCommentsModal" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content" >
+            <div class="modal-header" >
+                <div class="modal-title text-center">{{vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING}}</div>
+            </div>
+            <div class="modal-body" style="overflow-y: visible;">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <textarea id="riModalComment" [readOnly]='false' [(ngModel)]="domain.modifiedRiIdentRec.riRecord.riComment" class="form-control textarea-smaller" rows="5" ></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='riMaintenanceDateDetailButton11' type="button" class="btn btn-default"  data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='riMaintenanceDateDetailButton12' type="button" class="btn btn-primary" (click)="saveComments('delete')" data-dismiss="modal" attr.title="{{vari[0].SAVE}}"><div class="fixed-length" style="width: 60px;">{{vari[0].SAVE}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- General warning model -->
+<div class="modal" id="RIDateDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button id='riMaintenanceDateDetailButton13' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
+                </div>
+            </div>
+        </div>
+    </div>

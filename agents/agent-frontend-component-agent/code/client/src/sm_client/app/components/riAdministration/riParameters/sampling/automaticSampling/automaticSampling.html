@@ -1,0 +1,175 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].AUTOMATIC_SAMPLING}}</legend>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].NUMBER_OF_GOOD_RECEIPTS_REQUIRED_FOR_GREATER_CONFIDENCE}}</label>
+                        <input id='automaticSampling1' type="text" validate-number [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            class="form-control" max-length="" [(ngModel)]="domain.currentSelectedRevision.riGoodRcpts"
+                            (ngModelChange)="valueChanged()" style="width: 20%;"
+                            (focus)="helpModalListener(vari[0].NUMBER_OF_GOOD_RECEIPTS_REQUIRED_FOR_GREATER_CONFIDENCE, 'Number_of_Good_Insps', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:0')" />
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].TIME_FRAME__IN_DAYS_IN_WHICH_RI_RECEIPTS_MUST_OCCUR_BLANK_FOR_DONT_CARE}}</label>
+                        <input id='automaticSampling2' type="text" validate-number [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            class="form-control" max-length="" [(ngModel)]="domain.currentSelectedRevision.riGoodDays"
+                            (ngModelChange)="valueChanged()" style="width: 20%;"
+                            (focus)="helpModalListener(vari[0].TIME_FRAME__IN_DAYS_IN_WHICH_RI_RECEIPTS_MUST_OCCUR_BLANK_FOR_DONT_CARE, 'Time_Frame_for_Good_Records', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:1')" />
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].INITIAL_AUTOMATIC_LEVEL_INSERTED_FOR_RECORD_CREATED_BASED_ON_RI_ACTIVITY}}</label>
+                        <select id='automaticSamplingDropdown1' [disabled]="isFieldDisabled() || isFieldReadOnly()" [(ngModel)]="domain.currentSelectedRevision.riInitAutoLevel" class="form-control"
+                            (ngModelChange)="valueChanged()" style="width: 50%;"
+                            (focus)="helpModalListener(vari[0].INITIAL_AUTOMATIC_LEVEL_INSERTED_FOR_RECORD_CREATED_BASED_ON_RI_ACTIVITY, 'Initial_Auto_level_inserted', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:2')" >
+                            <option *ngFor="let type of riInitAutoLevelOptions" [value]="type.level">{{type.label}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].NUMBER_OF_NONCONFORMANCE_REQUIRED_FOR_REDUCED_CONFIDENCE}}</label>
+                        <input id='automaticSampling3' type="text" validate-number [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            class="form-control" max-length="" [(ngModel)]="domain.currentSelectedRevision.ncBadQty"
+                            (ngModelChange)="valueChanged()" style="width: 20%;"
+                            (focus)="helpModalListener(vari[0].NUMBER_OF_NONCONFORMANCE_REQUIRED_FOR_REDUCED_CONFIDENCE, 'Number_of_NCs', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:3')" />
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].TIMEFRAME__IN_DAYS_IN_WHICH_NCS_MUST_OCCUR_BLANK_FOR_DONT_CARE}}</label>
+                        <input id='automaticSampling4' type="text" validate-number [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            class="form-control" max-length="" [(ngModel)]="domain.currentSelectedRevision.ncBadDays"
+                            (ngModelChange)="valueChanged()" style="width: 20%;"
+                            (focus)="helpModalListener(vari[0].TIMEFRAME__IN_DAYS_IN_WHICH_NCS_MUST_OCCUR_BLANK_FOR_DONT_CARE, 'Time_Frame_in_Days', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:4')" />
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].NUMBER_OF_DAYS_AFTER_REDUCED_CONFIDENCE_BEFORE_A_CHANGE_TO_GREATER_CONFIDENCE_IS_ALLOWED}}</label>
+                        <input id='automaticSampling5' type="text" validate-number [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            class="form-control" max-length="" [(ngModel)]="domain.currentSelectedRevision.dayOverrideTight"
+                            (ngModelChange)="valueChanged()" style="width: 20%;"
+                            (focus)="helpModalListener(vari[0].NUMBER_OF_DAYS_AFTER_REDUCED_CONFIDENCE_BEFORE_A_CHANGE_TO_GREATER_CONFIDENCE_IS_ALLOWED, 'Number_Days_After_Reduced', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:5')" />
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].WHEN_SAMPLING_MANUFACTURER_ONLY_EXCLUDE_PART_NUMBERS_ENDING_WITH}}</label>
+                        <input id='automaticSampling6' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
+                            max-length="" [(ngModel)]="domain.currentSelectedRevision.excludePn" (ngModelChange)="valueChanged()" style="width: 20%;" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].WHEN_SAMPLING_MANUFACTURER_ONLY_EXCLUDE_PART_NUMBERS_ENDING_WITH, 'When_Sampling_Manufacturer', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:6')" />
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].Z14_SAMPLING}}</legend>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <div>
+                            <label>
+                                <input id='automaticSampling7' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                    tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.z14StopSampling"
+                                    (focus)="helpModalListener(vari[0].DISCONTINUE_SAMPLING_IF_ITEM_REMAINS_ON_Z14T_FOR_SPECIFIED_NUMBER_OF_CONSECUTIVE_INSPECTIONS, 'Discontinue_Sampling_if_item_remains', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:7')" />
+                                {{vari[0].DISCONTINUE_SAMPLING_IF_ITEM_REMAINS_ON_Z14T_FOR_SPECIFIED_NUMBER_OF_CONSECUTIVE_INSPECTIONS}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].NUMBER_OF_CONSECUTIVE_INSPECTIONS_UNDER_Z14T_BEFORE_DISCONTINUATION_OF_SAMPLING}}</label>
+                        <input id='automaticSampling8' type="text" validate-number [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            class="form-control" max-length="3" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.z14NumStopSamp"
+                            (ngModelChange)="valueChanged()" style="width: 20%;"
+                            (focus)="helpModalListener(vari[0].NUMBER_OF_CONSECUTIVE_INSPECTIONS_UNDER_Z14T_BEFORE_DISCONTINUATION_OF_SAMPLING, 'Number_of_Consecutive_Insp', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:8')" />
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].INITIAL_SAMPLE_LEVEL_FOR_Z14_SAMPLING}}</label>
+                        <select id='automaticSamplingDropdown2' [disabled]="isFieldDisabled() || isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.z14InitSampLvl" class="form-control"
+                             style="width: 50%;"
+                            (focus)="helpModalListener(vari[0].INITIAL_SAMPLE_LEVEL_FOR_Z14_SAMPLING, 'Initial_Sample_Lvl_Z14', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:9')" >
+                            <option *ngFor="let type of z14InitSampLvlOptions" [value]="type.level">{{type.label}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <div>
+                            <label>
+                                <input id='automaticSampling9' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                    tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.lockoutZCritAql"
+                                    (focus)="helpModalListener(vari[0].LOCKOUT_AND_IGNORE_CRITERIA_AQL_FOR_Z14, 'Lockout_and_Ignore', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:10')" />
+                                {{vari[0].LOCKOUT_AND_IGNORE_CRITERIA_AQL_FOR_Z14}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <div>
+                            <label>
+                                <input id='automaticSampling10' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                    tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.lockoutZCritInspLevel"
+                                    (focus)="helpModalListener(vari[0].LOCKOUT_AND_IGNORE_CRITERIA_INSPECTION_LEVEL_FOR_Z14, 'Lockout_and_Ignore', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:11')" />
+                                {{vari[0].LOCKOUT_AND_IGNORE_CRITERIA_INSPECTION_LEVEL_FOR_Z14}}</label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].LABEL_1916_SAMPLING}}</legend>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MINOR_CRITICALITY}}</label>
+                        <select id='automaticSamplingDropdown3' [disabled]="isFieldDisabled() || isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.initMinorSampLvl1916" class="form-control"
+                             style="width: 50%;"
+                            (focus)="helpModalListener(vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MINOR_CRITICALITY, 'Initial_Default_Sample_MIL', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:12')" >
+                        <option [ngValue]="null"></option>
+                        <option *ngFor="let type of initMinorSampLvl1916Options" [value]="type.level">{{type.label}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MAJOR_CRITICALITY}}</label>
+                        <select id='automaticSamplingDropdown4' [disabled]="isFieldDisabled() || isFieldReadOnly()" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.initMajorSampLvl1916" class="form-control"
+                             style="width: 50%;"
+                            (focus)="helpModalListener(vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MILSTD1916_SAMPLE_METHOD_FOR_MAJOR_CRITICALITY, 'Initial_Default_Sample_MIL', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:13')" >
+                        <option [ngValue]="null"></option>
+                        <option *ngFor="let type of initMajorSampLvl1916Options" [value]="type.level">{{type.label}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].TIMEFRAME__IN_DAYS_NORMAL_TO_REDUCED_STEADY_PRODUCTION_BLANK_FOR_DONT_CARE}}</label>
+                        <input id='automaticSampling11' type="text" validate-number [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            class="form-control" max-length="3" [(ngModel)]="domain.currentSelectedRevision.riGoodDays1916"
+                            (ngModelChange)="valueChanged()" style="width: 20%;"
+                            (focus)="helpModalListener(vari[0].TIMEFRAME__IN_DAYS_NORMAL_TO_REDUCED_STEADY_PRODUCTION_BLANK_FOR_DONT_CARE, 'Time_Frame_in_NtR', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:14')" />
+                    </div>
+                </div>
+                <div class="row" style="">
+                    <div class="col-md-12">
+                        <label>{{vari[0].TIMEFRAME__IN_DAYS_REDUCED_TO_NORMAL__IRREGULAR_PRODUCTION_BLANK_FOR_DONT_CARE}}</label>
+                        <input id='automaticSampling12' type="text" validate-number [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                            class="form-control" max-length="3" [(ngModel)]="domain.currentSelectedRevision.riBadDays1916"
+                            (ngModelChange)="valueChanged()" style="width: 20%;"
+                            (focus)="helpModalListener(vari[0].TIMEFRAME__IN_DAYS_REDUCED_TO_NORMAL__IRREGULAR_PRODUCTION_BLANK_FOR_DONT_CARE, 'Time_Frame_in_RtN', '2d591d460ff5135247a0c8c39cfdfac5b9ee19b18c81c6d398c7adf591f634c0:15')" />
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showChildQueryCheckBox] = "true">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" [attr.title]="vari[0].STOCK_ROOM">{{vari[0].STOCK_ROOM}}</label>
+                    <input id='stockRoomQuery1' type="text" maxlength="2" class="form-control" [(ngModel)]="domain.queryData.stockRoom"
+                        capitalize="true" id="stockRoom" name="stockRoom" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', '562bae72bb5cf5041c0cf6339207cf9909497438171c65872ad2652168fccf4a:1')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.stockRoomDesc" id="stockRoomDesc" name="stockRoomDesc" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '562bae72bb5cf5041c0cf6339207cf9909497438171c65872ad2652168fccf4a:2')">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

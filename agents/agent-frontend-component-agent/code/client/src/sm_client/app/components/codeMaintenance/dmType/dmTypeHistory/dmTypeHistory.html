@@ -1,0 +1,36 @@
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk">
+    <div class="row margin-btn-rows">   
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <tip-grid #dmTypeHistoryGrid
+                [gridContainer]="dmTypeHistoryListGridContainer" 
+                [gridConfig]="dmTypeHistoryListGridConfig" 
+                [results]="dmTypeHistoryList"
+                [lang]= "vari[0]"
+                [stateGenericName]="dmTypeHistoryListGenericName"
+                [gridHelper]="gridHelper">
+            </tip-grid>  
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                    <dx-html-editor id='dmTypeHistoryHTMLEditor1' #commentsTextContainer
+                        [(value)]="commentsForType"
+                        [readOnly]="true"
+                        [disabled]="false"
+                        [height]="250">
+                    </dx-html-editor>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <tip-attachment-bar #dmTypeHistoryAttachment
+                                [vari]="vari"
+                                [(settings)]="commentAttachmentSetting">
+                            </tip-attachment-bar>
+                        </div>
+                    </div> 
+            </fieldset>
+        </div>
+    </div>
+</div>

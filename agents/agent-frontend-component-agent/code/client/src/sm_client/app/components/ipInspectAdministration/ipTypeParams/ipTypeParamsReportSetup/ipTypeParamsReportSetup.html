@@ -1,0 +1,68 @@
+<!-- --ignore-html-conversion -->
+<div id="reportSetup" class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].DEFAULT_REPORT_LAYOUT_SELECTION}}">{{vari[0].DEFAULT_REPORT_LAYOUT_SELECTION}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-6 col-xs-6 ">
+                        <input id='ipTypeParamsReportSetup1' type="radio"  value="S" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.defaultReportLayout"
+                        (focus)="helpModalListener(vari[0].STANDARD_INSPECTION_REPORT, 'Standard_Inspection_Report', 'b4f7ae286d461f0f25ff2cc559420d2af979d9367b2158d3eedaa7a1679d172f:0')" />
+                        <label>{{vari[0].STANDARD_INSPECTION_REPORT}}</label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-6 col-xs-6 ">
+                        <input id='ipTypeParamsReportSetup2' type="radio" value="A"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.defaultReportLayout"
+                        (focus)="helpModalListener(vari[0].ABBREVIATED_SUMMARY_FOR_REPORT, 'Report_Layout', 'b4f7ae286d461f0f25ff2cc559420d2af979d9367b2158d3eedaa7a1679d172f:1')" />
+                        <label>{{vari[0].ABBREVIATED_SUMMARY_FOR_REPORT}}</label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">   
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].REPORT_HEADER}}">{{vari[0].REPORT_HEADER}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-3 col-xs-4 ">
+                        <label>{{vari[0].SHOW_HEADER}}</label>
+                        <input id='ipTypeParamsReportSetup3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                        [(ngModel)]="domain.selectedListRow.addPageHeader"
+                        (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', 'b4f7ae286d461f0f25ff2cc559420d2af979d9367b2158d3eedaa7a1679d172f:2')"/>
+                    </div>
+                    <div class="col-md-10 col-sm-9 col-xs-8">
+                        <!-- <div id="reportHeaderCommentsContainer" dx-html-editor="getEditorConfigHeader()"></div> -->
+                        <dx-html-editor id='ipTypeParamsReportSetupHTMLEditor1' #reportHeaderComments
+                            [(value)]="reportHeaderCommentsText"
+                            [readOnly]="!domain.setScreenAccess()">
+                        </dx-html-editor>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">   
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].REPORT_FOOTER}}">{{vari[0].REPORT_FOOTER}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-3 col-xs-4">
+                        <label>{{vari[0].SHOW_FOOTER}}</label>
+                        <input id='ipTypeParamsReportSetup4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                        [(ngModel)]="domain.selectedListRow.addPageFooter"
+                        (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', 'b4f7ae286d461f0f25ff2cc559420d2af979d9367b2158d3eedaa7a1679d172f:3')" />
+                    </div>
+                    <div class="col-md-10 col-sm-9 col-xs-8">
+                        <!-- <div id="reportFooterCommentsContainer" dx-html-editor="getEditorConfigFooter()"></div> -->
+                        <dx-html-editor id='ipTypeParamsReportSetupHTMLEditor2' #reportFooterComments
+                            [(value)]="reportFooterCommentsText"
+                            [readOnly]="!domain.setScreenAccess()">
+                        </dx-html-editor>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

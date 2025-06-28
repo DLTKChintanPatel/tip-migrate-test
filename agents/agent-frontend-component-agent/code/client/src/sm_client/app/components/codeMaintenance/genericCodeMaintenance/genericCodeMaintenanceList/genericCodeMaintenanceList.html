@@ -1,0 +1,18 @@
+<!-- --ignore-html-conversion -->
+<ng-content select="[beforeGrid]"></ng-content>
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class='col-xs-12'>
+            <tip-grid 
+                [gridContainer]="gridInfo.gridContainer"
+                [gridConfig]="gridInfo.gridConfig"
+                [results]="domain.originalGridData"
+                [stateGenericName]="gridInfo.gridGenericName"
+                [gridHelper]="gridInfo.gridHelper"
+                [templates]="templates"
+                [lang]="lang">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+<ng-content select="[afterGrid]"></ng-content>

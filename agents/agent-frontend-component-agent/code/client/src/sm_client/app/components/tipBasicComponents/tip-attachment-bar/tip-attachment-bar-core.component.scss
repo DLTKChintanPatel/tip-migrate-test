@@ -1,0 +1,76 @@
+@import '../../../sass/variables.scss';
+
+.centerText {
+    text-align: center;
+}
+
+.disabled {
+    color: $tipweb-bg-clr-gray;
+}
+
+.enabled {
+    color: $tipweb-attach-enabled-clr;
+}
+
+.light {
+    color: $tipweb-attach-light-clr;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+td+td,
+th+th {
+    border-left: 1px solid $tipweb-attach-enabled-clr;
+}
+
+tr+tr {
+    border-top: 1px solid $tipweb-attach-enabled-clr;
+}
+
+.smallPadding {
+    padding: 5px;
+}
+
+.smallText {
+    font-size: 9pt;
+}
+
+.mediumText {
+    font-size: 10pt;
+}
+
+.largeText {
+    font-size: 11pt;
+}
+
+.padLeft {
+    padding-left: 5px;
+}
+
+.padRight {
+    padding-right: 5px;
+}
+
+.noOutline {
+    background: none !important;
+    border: none;
+    padding-top: 0px;
+}
+
+.hidden {
+    display: none;
+}
+
+.well-sm {
+    padding: 0px;
+    margin-bottom: 0px;
+    margin-top: 0px;
+}
+
+.noMargin {
+    padding-top: 0px;
+    margin-top: -10px;
+    margin-left: 2px;
+}

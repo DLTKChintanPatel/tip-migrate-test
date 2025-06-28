@@ -1,0 +1,111 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-8">
+            <div class="row" style="margin-bottom: 10px !important;">
+                <div class="col-sm-2">
+                    <label>{{vari[0].CH_TYPE}}</label>
+                </div>
+                <div class="col-sm-1">
+                    <input id='chType1' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.chType" capitalize="true" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CH_TYPE, 'CH_Type', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:0')" >
+                </div>
+                <div class="col-sm-4">
+                    <input id='chType2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CH_TYPE, 'CH_Type', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:1')" >
+                </div>
+                <div class="col-sm-2 text-right">
+                    <label>{{vari[0].BUSINESS_UNIT}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='chType3' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:2')" >
+                </div>
+                <div class="col-sm-1">
+                    <button id='chTypeButton1' class="btn btn-default" *ngIf="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{vari[0].HISTORY}}" (click)="toggleHistory()">{{vari[0].HISTORY}}</button>
+                    <button id='chTypeButton2' class="btn btn-primary" *ngIf="domain.showHistory" title="{{vari[0].CURRENT}}" (click)="toggleHistory()">{{vari[0].CURRENT}}</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="pull-right">
+                <button id='chTypeButton3' class="btn" title="Beginning" [disabled]="disablePrev() || isLanguageEdited()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='chTypeButton4' class="btn" title="Back" [disabled]="disablePrev() || isLanguageEdited()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='chTypeButton5' class="btn" title="Forward" [disabled]="disableNext() || isLanguageEdited()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='chTypeButton6' class="btn" title="End" [disabled]="disableNext() || isLanguageEdited()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+                <button id='chTypeButton7' class="btn" title="New" [disabled]="disableAdd() || isLanguageEdited()" *ngIf="!domain.showHistory" (click)="createNewChType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='chTypeButton8' class="btn" title="Delete" [disabled]="disableDelete() || isLanguageEdited()" *ngIf="!domain.showHistory" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                
+                <button id='chTypeButton9' class="btn" title="Save" [disabled]="disableSaveOrCancel() && !isLanguageEdited()" *ngIf="!domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='chTypeButton10' class="btn" title="Cancel" [disabled]="disableSaveOrCancel() && !isLanguageEdited()" *ngIf="!domain.showHistory" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+            </div>
+        </div>
+    </div>
+</div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_ca_type_list" attr.title="{{domain.showHistory ? vari[0].HISTORY : vari[0].CH_TYPE_LIST}}" class="inner_tab wrap-label" uiSref="app.chtype.chtypelist" aria-controls="tab_disposition" role="tab">
+                    {{domain.showHistory ? vari[0].HISTORY : vari[0].CH_TYPE_LIST}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" uiSref="app.chtype.chactivation" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].ACTIVATION}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <span uiSref="app.chtype.chtypeuiconfig" style="display: none"></span>
+                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-label" uiSref="app.chtype.chtypeuiconfig.identification" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].UI_CONFIG}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_integration" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-label" uiSref="app.chtype.chintegration" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].INTEGRATION}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <span uiSref="app.chtype.chcodeusage" style="display: none"></span>
+                <a id="nav_tab_code_usage" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-label" uiSref="app.chtype.chcodeusage.chforcecodeusage" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].CODE_USAGE}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <span uiSref="app.chtype.chtypepopup" style="display: none"></span>
+                <a id="nav_tab_code_usage" attr.title="{{vari[0].POP_UP_DETAILS}}" class="inner_tab wrap-label" uiSref="app.chtype.chtypepopup" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].POP_UP_DETAILS}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_void_revision_reassignment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" uiSref="app.chtype.chvoidrevisionreassignment" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].VOID_REVISION_REASSIGNMENT}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">                                                               
+                <a id="nav_tab_escalation" attr.title="{{vari[0].ESCALATION}}" class="inner_tab wrap-label" uiSref="app.chtype.chtypeescalation" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].ESCALATION}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_defaults" attr.title="{{vari[0].DEFAULTS}}" class="inner_tab wrap-label" uiSref="app.chtype.chdefaults" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].DEFAULTS}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_ca_type_comments" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" uiSref="app.chtype.chtypecomments" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].COMMENTS}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <span uiSref="app.chtype.chtyperelations" style="display: none"></span>
+                <a id="nav_tab_ch_relations" attr.title="{{vari[0].CH_TYPE_RELATIONS}}" class="inner_tab wrap-label" uiSref="app.chtype.chtyperelations.chtyperelcatype" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].CH_TYPE_RELATIONS}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

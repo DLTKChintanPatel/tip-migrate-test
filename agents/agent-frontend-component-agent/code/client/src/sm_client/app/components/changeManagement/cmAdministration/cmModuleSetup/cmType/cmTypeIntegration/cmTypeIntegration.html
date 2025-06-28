@@ -1,0 +1,22 @@
+<!-- --ignore-html-conversion -->
+<div id="cm_integration" class=" white-bk" style="padding:20px">
+    <div id="print-view-container">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li role="presentation" uiSrefActive="active">
+                    <a id="nav_sub_tab_integration" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" uiSref="app.cmtype.cmtypeintegration.cmtypeintegrationintegration" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].INTEGRATION}}
+                    </a>
+                </li>
+                <li role="presentation" uiSrefActive="active">
+                    <a id="nav_sub_tab_module_integration" attr.title="{{vari[0].MODULE_INTEGRATION}}" class="inner_tab wrap-lablel" uiSref="app.cmtype.cmtypeintegration.cmtypemoduleintegration" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].MODULE_INTEGRATION}}
+                    </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
+    </div>
+</div>

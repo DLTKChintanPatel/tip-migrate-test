@@ -1,0 +1,404 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="CHProductComplaintParentId" class="white-bk">
+         <div class="row">
+            <div class="col-sm-4">
+                <button id='chProductComplaintButton1' class="btn btn-default" (click)="clickFirst()" [disabled] = "!allowPrev()" attr.title="{{vari[0].FIRST_LETTER}}">
+                    <span class="glyphicon glyphicon-step-backward "></span>
+                </button>
+                <button id='chProductComplaintButton2' class="btn btn-default" (click)="clickPrevious()" [disabled] = "!allowPrev()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                    <span class="glyphicon glyphicon-backward "></span>
+                </button>
+                <button id='chProductComplaintButton3' class="btn btn-default" (click)="clickNext()" [disabled] = "!allowNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                    <span class="glyphicon glyphicon-forward "></span>
+                </button>
+                <button id='chProductComplaintButton4' class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()" attr.title="{{vari[0].LAST_LETTER}}">
+                    <span class="glyphicon glyphicon-step-forward "></span>
+                </button>
+                <button id='chProductComplaintButton5' class="btn btn-default" [disabled]="isStatusViewOnly" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickAdd(true)" attr.title="{{vari[0].ADD_LETTER}}">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+                <button id='chProductComplaintButton6' class="btn btn-default" [disabled]="!canDeleteLetter()" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
+                    <span class="glyphicon glyphicon-minus"></span>
+                </button>
+                <button id='chProductComplaintButton7' class="btn btn-default" [disabled]="isStatusViewOnly || hasDependency" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button>
+            </div>
+
+            <div class="col-sm-8">
+                <div class="pull-right">
+                    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                        <button 
+                            id='preFillClosureCommentsButtonId'
+                            class="btn btn-sm btn-primary btn-md" 
+                            type="button" 
+                            *ngIf="isPreFillClosureButtonVisible()"
+                            [disabled]="isPreFillClosureButtonDisabled()"
+                            (click)="openClosureComments()" 
+                        >{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        <button id='chProductComplaintButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chType && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isChNonTraceable || isStatusViewOnly">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button id='chProductComplaintButton9' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_TEXT}}</button>
+                        <button id='chProductComplaintButton10' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="viewLetterList()" [disabled]="domain.isFromChUIConfig">{{vari[0].VIEW_LETTER_LIST}}</button>
+                        <button id='popUpDetailsBtn' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(chTypeObject.typeCompPopup)"
+                        [ngClass]="{'required-button': chTypeObject?.frcCmpltCompPop == 'T'}"
+                        [hidden]="chTypeObject?.typeCompPopup === 0"
+                        [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || isStatusViewOnly">{{vari[0].POP_UP_DETAILS}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <tip-admin-ui-drawer 
+            connectWith="#CHProductComplaintParentId .tipitem"
+            [elementsArray]="CHDrawerView"
+            [isVisible]="true"
+            [lang]="vari[0]"
+            *ngIf="domain.isFromChUIConfig && userData.isWebAdmin"
+            [sortableOptions]="sortableOptionsCHDrawer">
+        </tip-admin-ui-drawer>
+        <div>
+            <tip-ui-sortable
+                connectWith="#CHProductComplaintParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
+                [(list)]="generalView"
+                [options]="sortableOptionsGeneralView"
+                *ngIf="domain.isFromChUIConfig || (generalView && generalView.length > 0)">
+                <div *ngFor="let element of generalView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                </div>
+                <div style="clear: both;"></div>
+            </tip-ui-sortable>
+        </div>
+        <div class="row">
+            <div class="col-md-2" *ngIf="!isChNonTraceable">
+                <tip-grid #serialAssignGrid
+                    [gridContainer]="serialAssignGridContainer" 
+                    [gridConfig]="serialAssignGridConfig"
+                    [results]="serialAssignGridData" 
+                    [stateGenericName]="serialAssignGridGenericName" 
+                    [gridHelper]="serialAssignGridHelper"
+                    [lang]="vari[0]">
+                </tip-grid>
+            </div>
+            <div [ngClass]="{'col-md-12' : isChNonTraceable, 'col-md-10' : !isChNonTraceable}">
+                <div>
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li id="productTab" role="presentation" class="productComplaintTablinks active"  (click)="openTab($event, 'product', 'productComplaintTab', 'productComplaintTablinks')" *ngIf="domain.userCanViewProduct">
+                            <a id="productTabId" attr.title="{{vari[0].PRODUCT}}" (click)="productComplaintTabChanged(false)" class="inner_tab wrap-lablel " aria-controls="">
+                                {{vari[0].PRODUCT}}
+                            </a>
+                        </li>
+                        <li id="complaintTab" role="presentation" class="productComplaintTablinks" (click)="openTab($event, 'complaint', 'productComplaintTab', 'productComplaintTablinks')" *ngIf="domain.userCanViewComplaint">
+                            <a id="complaintTabId" attr.title="{{vari[0].COMPLAINT}}" (click)="productComplaintTabChanged(true)" class="inner_tab wrap-lablel " aria-controls="">
+                                {{vari[0].COMPLAINT}}
+                            </a>
+                        </li>
+                    </ul>
+                    <div id="product" class="productComplaintTab" [ngStyle]="{'display': !complaintVisible ? 'block' : 'none'}">
+                        <tip-ui-sortable
+                            connectWith="#CHProductComplaintParentId .tipitem" 
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="productInfoView"
+                            [options]="sortableOptionsProductInfoView"
+                            *ngIf="domain.isFromChUIConfig || (productInfoView && productInfoView.length > 0)">
+                            <div *ngFor="let element of productInfoView"
+                                class="tip-ui-sortable-item"
+                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
+                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
+                        <tip-ui-sortable
+                            connectWith="#CHProductComplaintParentId .tipitem" 
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="productCommentView"
+                            [options]="sortableOptionsProductCommentView"
+                            *ngIf="domain.isFromChUIConfig || (productCommentView && productCommentView.length > 0)">
+                            <div *ngFor="let element of productCommentView"
+                                class="tip-ui-sortable-item {{element.width}} form-group"
+                                [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'{{element.width}}': element.width != null && element.isVisible}" >
+                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui> 
+                            </div>
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
+                    </div>
+                    <div id="complaint" class="productComplaintTab" [ngStyle]="{'display': complaintVisible ? 'block' : 'none'}">
+                        <tip-ui-sortable
+                            connectWith="#CHProductComplaintParentId .tipitem" 
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="complaintView"
+                            [options]="sortableOptionsComplaintView"
+                            *ngIf="domain.isFromChUIConfig || (complaintView && complaintView.length > 0)">
+                            <div *ngFor="let element of complaintView"
+                                class="tip-ui-sortable-item"
+                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
+                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
+                        <tip-ui-sortable
+                            connectWith="#CHProductComplaintParentId .tipitem" 
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="problemDescriptionView"
+                            [options]="sortableOptionsProblemDescriptionView"
+                            *ngIf="domain.isFromChUIConfig || (problemDescriptionView && problemDescriptionView.length > 0)">
+                            <div *ngFor="let element of problemDescriptionView"
+                                class="tip-ui-sortable-item {{element.width}}"
+                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
+                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="margin-betn-divs" *ngIf="domain.isFromChUIConfig && userData.isWebAdmin">
+            <i class="fa fa-lock"></i>&nbsp;<label>{{vari[0].V_TYPE_LOCKED}}</label><br/>
+            <i class="fa fa-eye"></i>&nbsp;<label>{{vari[0].V_TYPE_LOOKUP}}</label><br/>
+            <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{vari[0].V_TYPE_ALLOW_NULL}}</label><br/>
+            <i class="fa fa-registered"></i>&nbsp;<label>{{vari[0].V_TYPE_REQUIRED}}</label><br/>
+            <i class="fa fa-shield"></i>&nbsp;<label>{{vari[0].V_TYPE_VALIDATE}}</label><br/>
+            &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_OFF}}</label><br/>
+            &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_DISABLED}}</label><br/>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal2" id="warningMessChDiscrep" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='chProductComplaintButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickOkWarnModal()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning Model -->
+<div class="modal" id="warningMessYesNoChDiscrep" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='chProductComplaintButton13' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button id='chProductComplaintButton14' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning Model Validation-->
+<div class="modal2" id="warningMessYesNoValidation" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-wrap;">{{warningMessage}}</div>
+            <div class="modal-footer">
+                <button id='chProductComplaintButton15' type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYesValidation()">
+                    <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
+                </button>
+                <button id='chProductComplaintButton16' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNoValidation()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Delete warning Model -->
+<div class="modal" id="warningMessYesNoDeleteLetter" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='chProductComplaintButton17' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickDelete(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button id='chProductComplaintButton18' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" data-dismiss="modal"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- loginIdModal model -->
+<div class="modal" id="loginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tip-grid #loginIdGrid
+                            [gridContainer]="loginIdContainer" 
+                            [gridConfig]="loginIdGridConfig"
+                            [results]="loginIdGridData" 
+                            [stateGenericName]="loginIdGridGenericName" 
+                            [gridHelper]="loginIdGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                    <button id='chProductComplaintButton19' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='chProductComplaintButton20' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Alllocate/Deallocate Modal  -->
+<div class="modal" id="allocateDeallocate" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span>{{vari[0].UNASSIGNED}}</span>
+                                <tip-grid #traceGrid
+                                    [gridContainer]="traceGridContainer" 
+                                    [gridConfig]="traceGridConfig"
+                                    [results]="traceGridData" 
+                                    [stateGenericName]="traceGridGenericName" 
+                                    [gridHelper]="traceGridHelper"
+                                    [lang]="vari[0]">
+                                </tip-grid>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2" style="padding:40px;text-align: center">
+                        <div class="row" style="margin-bottom:40%">
+                            <div class="col-sm-12">
+                                <button id='chProductComplaintButton23' class="btn btn-default" (click)="moveTraceToAssign()">
+                                    <span class="glyphicon glyphicon-chevron-right"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <button id='chProductComplaintButton24' class="btn btn-default" (click)="moveAssignToTrace()">
+                                    <span class="glyphicon glyphicon-chevron-left"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span>{{vari[0].ASSIGNED}}</span>
+                                <tip-grid #assignGrid
+                                    [gridContainer]="assignGridContainer" 
+                                    [gridConfig]="assignGridConfig"
+                                    [results]="assignGridData" 
+                                    [stateGenericName]="assignGridGenericName" 
+                                    [gridHelper]="assignGridHelper"
+                                    [lang]="vari[0]">
+                                </tip-grid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='chProductComplaintButton25' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='chProductComplaintButton26' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="closeAllocateDeallocate()">{{vari[0].SAVE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--CH Letter List-->
+<div class="modal" id="letterList" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].CH_LETTER_LIST}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tip-grid #letterListGrid
+                            [gridContainer]="letterListGridContainer" 
+                            [gridConfig]="letterListGridConfig"
+                            [results]="letterListGridData" 
+                            [stateGenericName]="letterListGridGenericName" 
+                            [gridHelper]="letterListGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='chProductComplaintButton27' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CLOSE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="closureCommentsModal" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].CLOSURE_COMMENTS}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">
+                    <dx-html-editor id='closureCommentsHTMLEditor' #closureCommentsEditorComponent
+                        [(value)]="closureCommentsModel"
+                        [readOnly]="getIsStatusViewOnly()"
+                    ></dx-html-editor>
+                </div>
+                <div class="row">
+                    <tip-attachment-bar #closureAttachmentBarComponent
+                        [vari]="vari"
+                        [(settings)]="closureAttachmentSettings"
+                        (saveAttachmentGrp)="saveClosureAttachment($event)"
+                    ></tip-attachment-bar>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='saveClosureCommentsButtonId' type="button" class="btn btn-default" 
+                    (click)="saveClosureComments()"
+                >{{vari[0].OK}}</button>
+                <button id='cancelClosureCommentsButtonId' type="button" class="btn btn-primary" 
+                    data-dismiss="modal" ng-mousedown="cancelClosureComments()"
+                >{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-corrective-action-find-form [lang]="vari[0]" *ngIf="correctiveActionFindFormComponent.componentLoaded" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
+
+<tip-part-number-find-form #partNumberFindFormFromChProdComp [lang]="vari[0]" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindFormComponent.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindFormComponent.componentLoaded" moduleType="CH" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindFormComponent.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-alternate-part-find-form [lang]="vari[0]" *ngIf="alternateFindFormComponent.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
+<tip-program-find-form [lang]="vari[0]" *ngIf="programFindFormComponent.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+<tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindFormComponent.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+

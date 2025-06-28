@@ -1,0 +1,28 @@
+
+<!-- ignore html conversion -->
+<tip-code-maintenance titleLabel="PROJECT_TO_NCR_APPROVAL_RELATION_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+    [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+    <div class="white-bk" headerFields>
+        <div class="row" >
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-sm-2 col-md-1 col-lg-1">
+                        <label>{{vari[0].PROJECT}}</label>
+                    </div>
+                    <div class="col-md-5 col-md-5 col-lg-5">
+                        <input id='projectToNcrApprovalRelation1' type="text" class="form-control" [value]="domain.currentSelectedRecord?.project" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '6de5bb11c2322cb88da6d06a73c2c8982262f590bfe7dd6e293eccf176b6a4e4:0')" >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</tip-code-maintenance>

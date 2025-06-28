@@ -1,0 +1,48 @@
+<!-- --ignore-html-conversion -->
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a uiSref="app.suppliercommadmin.letterlist">{{vari[0].SUPPLIER_COMM_ADMIN}}</a>
+        </li>
+    </ul>
+</div>
+<h3 class="page-title"><i class="fa fa-bullhorn"></i> {{vari[0].COMMUNICATIONS}}</h3>
+<div class="col-sm-12">
+    <div class="col-sm-2">
+        <label for="letterSetupType">{{vari[0].LETTER_SETUP_TYPE}}</label>
+    </div>
+    <div class="col-sm-2">
+        <input type="text" class="form-control input-sm uppercase" id="letterSetupType" [readOnly]="isConfigDisabled()"
+               (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRecord.configName"
+               name="letterSetupType" autocomplete="off" maxlength="10"
+               (focus)="helpModalListener(vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', '487120545eb7dbffb62fd81ca4f8ace9e2d83ccbe30d1630c29e204c396c994f:0')">
+    </div>
+    <div class="col-sm-2" style="margin: 0; padding: 0px">
+        <label for="businessUnit">{{vari[0].BUSINESS_UNIT}}</label>
+    </div>
+    <div class="col-sm-1" style="margin: 0; padding: 0px">
+        <input type="text" style="width:100%" class="form-control input-sm" id="businessUnit" readonly
+               [value]="domain.currentSelectedRecord.businessUnit" name="businessUnit" autocomplete="off"
+               (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '487120545eb7dbffb62fd81ca4f8ace9e2d83ccbe30d1630c29e204c396c994f:1')">
+    </div>
+    <div class="col-sm-5">
+        <button id='supplierCommAdminButton1' class="btn" title="New"
+                [disabled]="domain.newRecord || domain.recordEdited || domain.isViewOnly()"
+                (click)="getNewLetterType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+        <button id='supplierCommAdminButton2' class="btn" title="Delete"
+                [disabled]="!domain.currentSelectedRecord || domain.currentSelectedRecord.businessUnit != userData.businessUnit || domain.newRecord || domain.recordEdited || (domain.originalGridData == null || domain.originalGridData.length == 0) || domain.isViewOnly()"
+                (click)="openDeleteConfirm()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        <button id='supplierCommAdminButton3' class="btn" title="Save"
+                [disabled]="!domain.newRecord && !domain.recordEdited || isFieldReadOnly()"
+                (click)="saveLetterType()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+        <button id='supplierCommAdminButton4' class="btn" title="Cancel"
+                [disabled]="!domain.newRecord && !domain.recordEdited || isFieldReadOnly()"
+                (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+    </div>
+</div>
+<tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+</tip-code-maintenance-tabs>

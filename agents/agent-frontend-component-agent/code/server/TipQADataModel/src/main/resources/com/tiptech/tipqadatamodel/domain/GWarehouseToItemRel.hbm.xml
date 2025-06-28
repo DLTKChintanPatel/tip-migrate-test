@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel" optimistic-lock="version" table="G_WAREHOUSE_TO_ITEM_REL">
+    <comment></comment>
+    <composite-id name="gWarehouseToItemRelId" class="com.tiptech.tipqadatamodel.domain.GWarehouseToItemRelId">
+      <key-property name="businessUnit" type="string">
+        <column length="3" name="BUSINESS_UNIT" not-null="true">
+          <comment>Business Unit</comment>
+        </column>
+      </key-property>
+      <key-property name="partNumber" type="string">
+        <column name="PART_NUMBER" length="50" not-null="true">
+          <comment>Part Number</comment>
+        </column>
+      </key-property>
+      <key-property name="warehouse" type="string">
+        <column name="WAREHOUSE" length="8" not-null="true">
+          <comment>Warehouse</comment>
+        </column>
+      </key-property>
+    </composite-id>
+    <property name="itemType" type="string">
+      <column name="ITEM_TYPE" length="1" not-null="true"/>
+    </property>
+    <property name="traceBySerialNumber" type="string">
+      <column name="TRACE_BY_SERIAL_NUMBER" length="1" not-null="true"/>
+    </property>
+    <property name="traceByLotCode" type="string">
+      <column name="TRACE_BY_LOT_CODE" length="1" not-null="true"/>
+    </property>
+    <property name="traceByDateCode" type="string">
+      <column name="TRACE_BY_DATE_CODE" length="1" not-null="true"/>
+    </property>
+    <property name="traceByTraceCode" type="string">
+      <column name="TRACE_BY_TRACE_CODE" length="1" not-null="true"/>
+    </property>
+    <property name="traceByHeatCode" type="string">
+      <column name="TRACE_BY_HEAT_CODE" length="1" not-null="true"/>
+    </property>
+    <property name="traceByShelfLife" type="string">
+      <column name="TRACE_BY_SHELF_LIFE" length="1" not-null="true"/>
+    </property>
+    <property name="shelfLife" type="java.lang.Long">
+      <column name="SHELF_LIFE" precision="10" scale="0"/>
+    </property>
+    <property name="rStatus" type="string">
+      <column name="R_STATUS" length="1" not-null="true"/>
+    </property>
+    <property name="whoModified" type="string">
+      <column name="WHO_MODIFIED" length="8"/>
+    </property>
+    <property name="dateModified" type="timestamp">
+      <column name="DATE_MODIFIED" length="8"/>
+    </property>
+    <property name="hostOrganization" type="string">
+      <column length="10" name="HOST_ORGANIZATION">
+        <comment>Any alphanumeric value that is used by the ERP to denote their organization id</comment>
+      </column>
+    </property>
+
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_WAREHOUSE_TO_ITEM_REL_PK" ON "G_WAREHOUSE_TO_ITEM_REL" ("BUSINESS_UNIT", "WAREHOUSE", "PART_NUMBER", "HOST_ORGANIZATION")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

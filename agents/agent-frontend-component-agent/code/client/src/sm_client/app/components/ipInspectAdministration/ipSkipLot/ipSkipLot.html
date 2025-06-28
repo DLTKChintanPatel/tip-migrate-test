@@ -1,0 +1,44 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vari[0].SKIP_LOT }}</h4>
+        </div>
+        <div class="col-md-8 col-sm-8">
+            <div class="pull-right">
+                <button id='ipSkipLotButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='ipSkipLotButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='ipSkipLotButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='ipSkipLotButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+                <button id='ipSkipLotButton5' class="btn" title="New" [disabled]="domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain?.currentSelectedRecord?.rStatus == 'I'" (click)="createNewRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='ipSkipLotButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain?.currentSelectedRecord?.rStatus == 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                
+                <button id='ipSkipLotButton7' class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain?.currentSelectedRecord?.rStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='ipSkipLotButton8' class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain?.currentSelectedRecord?.rStatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+            </div>
+        </div>
+    </div>
+</div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_query" [attr.title]="vari[0].QUERY" class="inner_tab wrap-lablel" uiSref="app.ipskiplot.ipskiplotquery" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].QUERY}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_list" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" uiSref="app.ipskiplot.ipskiplotlist" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].LIST}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_clause_id" [attr.title]="vari[0].SKIP_LOT" class="inner_tab wrap-lablel" uiSref="app.ipskiplot.ipskiplotformview" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].SKIP_LOT}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

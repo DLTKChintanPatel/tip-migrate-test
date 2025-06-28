@@ -1,0 +1,116 @@
+<!-- ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
+            <input id='gtMasterTestStation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtMaster.useAsTstStation" [disabled]="tabViewOnly || domain.isGtMasterRecReadOnly || gtMasterTestStationListGridData.length > 0" (ngModelChange)="testStationToggled()" (focus)="helpModalListener(vari[0].USE_AS_A_TEST_STATION, 'Use_as_Test_Station', 'db1796974618f810f1a991de48c54615168d1ea530e321b721f3424141998433:0')" >
+            <label>{{vari[0].USE_AS_A_TEST_STATION}}</label>
+        </div>
+        <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
+            <button id='gtMasterTestStationButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(relationDataEdited == true) || tabViewOnly || domain.isGtMasterRecReadOnly " (click)="openAssetNumberFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='gtMasterTestStationButton2' class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showTestStationAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button>
+        </div>
+        <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
+            <button id='gtMasterTestStationButton3' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='gtMasterTestStationButton4' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='gtMasterTestStationButton5' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='gtMasterTestStationButton6' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='gtMasterTestStationButton7' class="btn" title="New" [disabled]="tabViewOnly || domain.isGtMasterRecReadOnly || relationDataEdited == true || !useAsTestStation" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+                (click)="addTestStation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button id='gtMasterTestStationButton8' class="btn" title="Delete" [disabled]="disableDeleteBtn()"
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="deleteTestStationData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button id='gtMasterTestStationButton9' class="btn" title="Save" [disabled]="!domain.saveDataDisable || tabViewOnly || relationDataEdited == false || disSaveCancleBtn()" 
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="saveTestStation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='gtMasterTestStationButton10' class="btn" title="Cancel" [disabled]="!domain.saveDataDisable || tabViewOnly || relationDataEdited == false || disSaveCancleBtn()"
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+        </div>
+    </div>
+</div>
+
+<div class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid #testStationListGrid
+                [gridContainer]="gridTestStationListContainer" 
+                [gridConfig]="testStationListConfig" 
+                [results]="gtMasterTestStationListGridData"
+                [stateGenericName]="gridTestStationListGenericName"
+                [gridHelper]="testStationListGridHelper"
+                [lang]="vari[0]"
+                [templates]="[
+                    {templateName: 'subToolNumViewTemplate', template: subToolNumViewTemplate},
+                    {templateName: 'subToolNumEditTemplate', template: subToolNumEditTemplate},
+                ]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #subToolNumViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.subToolNum}}
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !domain.isGtMasterRecReadOnly"
+            class="fa fa-ellipsis-v pull-right"
+            (click)="openGridAssetNumberFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #subToolNumEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.value" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="onSubToolNumValueChanged($event, options)">
+        </dx-text-box>
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !domain.isGtMasterRecReadOnly" 
+            class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openGridAssetNumberFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<!-- Audit Trail -->
+<div class="modal" id="testStationAuditTrail" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vari[0].AUDIT_TRAIL}}
+            </div>
+            <div class="modal-body">
+                <div class="row" style="padding-bottom: 10px;">
+                    <div class="col-sm-2 text-right">
+                        <label class="wrap-lablel">{{vari[0].TOOL_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input id='gtMasterTestStation2' type="text" class="form-control" attr.title="{{vari[0].TOOL_NUMBER}}" [(ngModel)]="domain.currentSelectedRecord.toolNum"
+                            readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TOOL_NUMBER, 'Tool_Number', 'db1796974618f810f1a991de48c54615168d1ea530e321b721f3424141998433:1')" >
+                    </div>
+                    <div class="col-sm-2 text-right">
+                        <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <input id='gtMasterTestStation3' type="text" class="form-control" attr.title="{{vari[0].DESCRIPTION}}" [(ngModel)]="domain.currentSelectedRecord.toolNumDesc"
+                            readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'db1796974618f810f1a991de48c54615168d1ea530e321b721f3424141998433:2')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-lg-12 col-sm-12">
+                        <tip-grid #testStationAuditTrailGrid
+                            [gridContainer]="testStationAuditTrailGridContainer" 
+                            [gridConfig]="testStationAuditTrailGridConfig" 
+                            [results]="testStationAuditTrailData"
+                            [stateGenericName]="testStationAuditTrailGenericName"
+                            [gridHelper]="testStationAuditTrailGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='gtMasterTestStationButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>

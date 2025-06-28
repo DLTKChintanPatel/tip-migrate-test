@@ -1,0 +1,66 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" [attr.title]="vari[0].TRANSACTION_DATE">{{vari[0].TRANSACTION_DATE}}</label><br><br>
+                    <div class="row">
+                        <div class="col-md-6 col-sm-6">
+                                {{vari[0].FROM}}
+                                <tip-date-field
+                                    inputId="transactionLogQuery1"
+                                    className="form-control"
+                                    [(value)]="domain.queryData.fromDate"
+                                    (onFocusIn)="helpModalListener(vari[0].FROM, 'From', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:0')">
+                                </tip-date-field>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                    {{vari[0].TO}}
+                        <tip-date-field
+                            inputId="transactionLogQuery2"
+                            className="form-control"
+                            [(value)]="domain.queryData.toDate"
+                            (onFocusIn)="helpModalListener(vari[0].TO, 'To', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:1')">
+                        </tip-date-field>
+                                </div>
+                            </div>
+                    
+                        
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" [attr.title]="vari[0].LOGIN_ID">{{vari[0].LOGIN_ID}}</label>
+                    <input id='transactionLogQuery3' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.loginId"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:2')" ><span (click)="lookupAssignedTo()"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
+                                        class="form-control-feedback">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].TRANSACTION_TYPE">{{vari[0].TRANSACTION_TYPE}}</label>
+                    <select id='transactionLogQueryDropdown1' class="form-control" [disabled]="domain.viewOnly" [(ngModel)]="domain.queryData.userType" (focus)="helpModalListener(vari[0].TRANSACTION_TYPE, 'Transaction_Type', '188bcf2722b91f973cc0fbc3843e6a6f08b7842d07d589b2472613b9670fab0d:3')" >
+                        <option *ngFor="let select of transactionType" value="{{select}}">{{select}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-login-id-find-form
+    [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)">
+</tip-login-id-find-form>

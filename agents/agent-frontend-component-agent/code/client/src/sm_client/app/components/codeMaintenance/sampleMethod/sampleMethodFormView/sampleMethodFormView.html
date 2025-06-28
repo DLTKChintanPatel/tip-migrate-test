@@ -1,0 +1,76 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].SAMPLE_METHOD}}</label>
+                    <input id="planCode" type="text" class="form-control" capitalize="true" [(ngModel)]="record.planCode"
+                        [disabled]="!domain.newRecord" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='20'  name="planCode" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:0')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input id='sampleMethodFormView1' type="text" class="form-control" [(ngModel)]="record.planName" [disabled]="readOnly"
+                        (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='60'  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:1')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DISPLAY_ORDER}}</label>
+                    <input id='sampleMethodFormView2' type="text" validate-number class="form-control" [(ngModel)]="record.planOrder" [disabled]="readOnly"
+                        (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='10' (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:2')"/>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <label> {{vari[0].APPLIES_TO_RECEIVING_INSPECTION}} </label>
+                <input id='sampleMethodFormView3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"  [(ngModel)]="record.samplForRiTrace" [disabled]="readOnly"
+                (focus)="helpModalListener(vari[0].APPLIES_TO_RI, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:3')">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <label> {{vari[0].APPLIES_TO_INPROCESS_INSPECTION}} </label>
+                <input id='sampleMethodFormView4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.samplForIpTrace" [disabled]="readOnly"
+                (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_To', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:4')">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].BUSINESS_UNIT}}</label>
+                    <input id='sampleMethodFormView5' type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]='true' name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:5')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].REVISED_BY}}</label>
+                    <input id='sampleMethodFormView6' type="text" class="form-control" [(ngModel)]="record.revisedBy" [disabled]='true' name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:6')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DATE_REVISED}}</label>
+                    <input id='sampleMethodFormView7' type="text" class="form-control" [(ngModel)]="record.dateRevised" [disabled]='true' name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:7')" />
+                </div>
+            </div>
+        </div>
+    
+    </div>
+</tip-code-maintenance-form-view>

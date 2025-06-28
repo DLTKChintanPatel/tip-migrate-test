@@ -1,0 +1,33 @@
+import { SrBaseScale } from '../domain/srBaseScale.model';
+import {BaseInterface} from "./baseInterface.model";
+export interface SpSettings extends BaseInterface {
+    srSetupPk?: number;
+    businessUnit?: string;
+    srCategory?: string;
+    srCategoryDesc?: string;
+    rstatus?: string;
+    srCategoryRev?: number;
+    earlyShipDays?: number;
+    lateShipDays?: number;
+    useRecDateScheduled?: string;
+    useRecDatePromised?: string;
+    useRecDateMRP?: string;
+    winOrScaleDel?: string;
+    srRiScales?: SrBaseScale[];
+    qualUsesDateRec?: string;
+    poEarlyShipDays?: number;
+    poLateShipDays?: number;
+    usePoDateScheduled?: string;
+    usePoDatePromised?: string;
+    usePoDateMRP?: string;
+    poRateMethod?: string;
+    srPoScales?: SrBaseScale[];
+    caPoints?: number;
+    caLateFlwPnts?: number;
+    caIncludeLateTasks?: string;
+    caLatePoints?: number;
+    caAllowNegative?: string;
+    ncWeightLots?: number;
+    ncWeightPieces?: number;
+    srNcScales?: SrBaseScale[];
+}

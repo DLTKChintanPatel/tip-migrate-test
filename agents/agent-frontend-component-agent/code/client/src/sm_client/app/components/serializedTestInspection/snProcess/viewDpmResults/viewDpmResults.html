@@ -1,0 +1,25 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div role="tabpanel" class="tab-pane active">
+        <div class="white-bk" id="panelTest">
+            <div class="row">
+                <div class="col-md-10">
+                    <h4>{{ vari[0].VIEW_DPM_RESULTS }}</h4>
+                </div>
+                <div class="col-md-2">
+                    <div class="pull-right">
+                        <button id='viewDpmResultsButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button id='viewDpmResultsButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button id='viewDpmResultsButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button id='viewDpmResultsButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    </div>
+                </div>
+            </div>
+            <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+            </tip-code-maintenance-tabs>
+        </div>
+    </div>
+</div>
+
+
+

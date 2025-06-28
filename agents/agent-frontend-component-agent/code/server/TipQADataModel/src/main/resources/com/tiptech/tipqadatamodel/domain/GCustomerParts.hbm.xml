@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GCustomerParts" optimistic-lock="version" table="G_CUSTOMER_PARTS">
+        <comment>Customer to Part Number master relationship table.</comment>
+        <id name="GCustomerPartsPk" type="long">
+            <column name="G_CUSTOMER_PARTS_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_CUSTOMER_PARTS_SEQ</param>
+            </generator>
+        </id>
+        <property name="customerNumber" type="string">
+            <column length="30" name="CUSTOMER_NUMBER" not-null="true">
+                <comment>Customer Number: A unique identifier established and maintained for each Customer in the system</comment>
+            </column>
+        </property>
+        <property name="partNumber" type="string">
+            <column length="50" name="PART_NUMBER" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system.</comment>
+            </column>
+        </property>
+        <property name="autoGenSerialNumber" type="string">
+            <column length="1" name="AUTO_GEN_SERIAL_NUMBER" default="'O'">
+                <comment>A code for the method allowed, if any for auto generation of customer serial numbers. Valid Values:
+                    O Off
+                    S From Screen
+                    I From Interface
+                    R Remote Call
+                </comment>
+            </column>
+        </property>
+        <property name="serialNumberUniqueness" type="string">
+            <column length="1" name="SERIAL_NUMBER_UNIQUENESS" default="'P'">
+                <comment>A code for uniqueness of serial numbers. Valid Values:
+                    P Part Serial
+                    F Part Family
+                </comment>
+            </column>
+        </property>
+        <property name="autoAssignSerial" type="string">
+            <column length="1" name="AUTO_ASSIGN_SERIAL" default="'F'">
+                <comment>A T/F field for auto-assign</comment>
+            </column>
+        </property>
+        <property name="startingSerialNumber" type="string">
+            <column length="40" name="STARTING_SERIAL_NUMBER">
+                <comment>Starting Serial Number for this Part</comment>
+            </column>
+        </property>
+        <property name="endingSerialNumber" type="string">
+            <column length="40" name="ENDING_SERIAL_NUMBER">
+                <comment>Ending Serial Number for this Part</comment>
+            </column>
+        </property>
+        <property name="lastSerialNumberUsed" type="string">
+            <column length="40" name="LAST_SERIAL_NUMBER_USED">
+                <comment>Ending Serial Number for this Part</comment>
+            </column>
+        </property>
+        <property name="patternNumber" type="string">
+            <column length="40" name="PATTERN_NUMBER">
+                <comment>Pattern for Serial Number for this Part. Formatting Characters are:
+                    ^ -- Alpha Character
+                    # -- Numeric Character
+                    ? -- Numberic Run (1 to any number of digits, i.e., 9 is a valid match, 2945 is a valid match)
+                </comment>
+            </column>
+        </property>
+        <property name="partFamily" type="string">
+            <column length="50" name="PART_FAMILY">
+                <comment>Field for Part Family (a part family is a G_ITEM_MASTER record where the part number = the part family</comment>
+            </column>
+        </property>
+        <property name="origBusinessUnit" type="string">
+            <column name="ORIG_BUSINESS_UNIT" length="3">
+                <comment>The Business Unit Part Number originates from.</comment>
+            </column>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_CUSTOMER_PARTS_PK" ON "G_CUSTOMER_PARTS" ("G_CUSTOMER_PARTS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_CUSTOMER_PARTS001" ON "G_CUSTOMER_PARTS" ("CUSTOMER_NUMBER", "PART_NUMBER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_CUSTOMER_PARTS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "G_CUSTOMER_PARTS_TRG" 
+      BEFORE INSERT ON G_CUSTOMER_PARTS
+      FOR EACH ROW 
+       WHEN ((NEW.G_CUSTOMER_PARTS_PK IS NULL) OR (NEW.G_CUSTOMER_PARTS_PK &lt; 1)) BEGIN
+        :NEW.G_CUSTOMER_PARTS_PK := G_CUSTOMER_PARTS_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

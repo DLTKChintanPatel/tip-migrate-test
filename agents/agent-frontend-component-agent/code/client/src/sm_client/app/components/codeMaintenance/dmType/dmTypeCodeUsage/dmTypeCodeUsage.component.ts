@@ -1,0 +1,65 @@
+import $log from 'hlog';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DmTypeDomain } from '../dmType.domain';
+import { DmTypeCodeUsageService } from './dmTypeCodeUsage.service';
+import { DmTypeCommonController } from '../dmTypeCommon.controller';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { DmTypeService } from '../dmType.service';
+
+@Component({
+	selector: 'dm-type-code-usage',
+    templateUrl: './dmTypeCodeUsage.html'
+  })
+export class DmTypeCodeUsage extends DmTypeCommonController  implements OnInit, OnDestroy {
+    screenIsViewOnly: boolean;
+    
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
+        private dmTypeCodeUsageService: DmTypeCodeUsageService, dmTypeService: DmTypeService) {
+        super("dmTypeCodeUsage", domain, tipSharedService, dmTypeService);
+        this.angularDataService = tipSharedService.angularDataService;
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.manageScreenAccess();
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
+		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.manageScreenAccess();
+        });
+		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+            this.manageScreenAccess();
+        });
+		this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+            this.manageScreenAccess();
+        });
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    manageScreenAccess(): void {
+        this.screenIsViewOnly = false;
+        if (this.isDMTypeModuleViewOnly()) {
+            this.screenIsViewOnly = true;
+        }
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info( "cleanup eventType =" + eventType );
+        switch ( eventType ) {
+            case "stateChange": {
+                super.cleanup();
+                $log.info( "goingtostate=", transitionInfo.goingToState );
+                if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
+                    this.showWarningMessage("SAVE_DATA_WARNING");
+                    return false;
+                }
+            }
+            break;
+        }
+        return true;
+    }
+}
+

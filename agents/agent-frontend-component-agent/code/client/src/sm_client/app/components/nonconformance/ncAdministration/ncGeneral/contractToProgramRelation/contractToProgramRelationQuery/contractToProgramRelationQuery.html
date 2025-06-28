@@ -1,0 +1,24 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-8 has-feedback">
+                <label>{{vari[0].CONTRACT}}</label>
+                <input id='contractToProgramRelationQuery1' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.contract" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', 'b5ab4937851fbcffded56302ecb38a869ddb9c880dfd25d7ab3a46924f0e00c1:0')" >
+                <span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 20px" class="form-control-feedback" (click)="openFindForm()">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-contract-find-form 
+    [lang]="vari[0]" (onOkClicked)="findFormOkClicked($event)"> 
+</tip-contract-find-form>

@@ -1,0 +1,444 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vari[0].CHANGE_MANAGEMENT_TRACKING}}</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='cmTrackingReportButton1' class="btn btn-md" (click)="resetFields()"
+                        attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
+                <button id='cmTrackingReportButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
+                        class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <!-- Column-1 -->
+        <div class="col-md-1" style="height: 600px">
+            <label class="wrap-lablel" attr.title="{{vari[0].CM_TYPE}}">{{vari[0].CM_TYPE}}</label>
+            <select id='cmTrackingReportDropdown1' [(ngModel)]="record.cmType" style="height:inherit" multiple class="form-control">
+                <option *ngFor="let x of cmTypes" [value]="x">{{x}}</option>
+            </select>
+        </div>
+
+        <div class="col-md-11">
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- Column-2 -->
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].DATE_CREATED}}">
+                                        {{vari[0].DATE_CREATED}}</legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                            <tip-date-field
+                                                    inputId="dateCreatedFrom"
+                                                    className="form-control"
+                                                    min="1900-01-01"
+                                                    max="9999-12-31"
+                                                    (onFocusIn)="helpModalListener(vari[0].FROM, 'From')"
+                                                    [(value)]="record.dateCreatedFrom">
+                                            </tip-date-field>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                            <tip-date-field
+                                                    inputId="dateCreatedTo"
+                                                    className="form-control"
+                                                    min="1900-01-01"
+                                                    max="9999-12-31"
+                                                    (onFocusIn)="helpModalListener(vari[0].TO, 'To')"
+                                                    [(value)]="record.dateCreatedTo">
+                                            </tip-date-field>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].BUYER}}">{{vari[0].BUYER}}</label>
+                                <input id='cmTrackingReport1' type="text" class="form-control" capitalize="true" [(ngModel)]="record.partBuyer"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUYER, 'Buyer', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:008')" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PLANNER}}">{{vari[0].PLANNER}}</label>
+                                <input id='cmTrackingReport2' type="text" class="form-control" capitalize="true" [(ngModel)]="record.planner"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:009')" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                                <input id='cmTrackingReport3' type="text" class="form-control" capitalize="true" [(ngModel)]="record.partNumber" (blur)="loadPartNumberDetails(record.partNumber)"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:010')" />
+                                <span (click)="openPartFind()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].END_USE_PART_MODEL_NUM}}">{{vari[0].END_USE_PART_MODEL_NUM}}</label>
+                                <input id='cmTrackingReport4' type="text" class="form-control" capitalize="true" [(ngModel)]="record.modelNumber"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].END_USE_PART_MODEL_NUM, 'End_Use_Part_Model_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:011')" />
+                                <span (click)="openModelNumberFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].OWNER}}">{{vari[0].OWNER}}</label>
+                                <input id='cmTrackingReport5' type="text" class="form-control" [(ngModel)]="record.owner" name="none"
+                                       autocomplete="off" (focus)="helpModalListener(vari[0].OWNER, 'Owner', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:012')" />
+                                <span (click)="openLoginIdForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].CUSTOMER}}">{{vari[0].CUSTOMER}}</label>
+                                <input id='cmTrackingReport6' type="text" class="form-control" capitalize="true" [(ngModel)]="record.customer" [disabled] = "supplierRestricted"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:013')" />
+                                <span (click)="!supplierRestricted && openCustomerFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
+                                <input id='cmTrackingReport7' type="text" class="form-control" capitalize="true" [(ngModel)]="record.supplierNumber"
+                                       name="none" autocomplete="off" (blur)="getSiteCodeList()" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:014')" />
+                                <span (click)="openSupplierFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 form-group has-feedback">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
+                                <select id='cmTrackingReportDropdown2' [(ngModel)]="record.siteCode" class="form-control">
+                                    <option *ngFor="let x of siteCodeList" value="{{x}}">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PO_NUMBER}}">{{vari[0].PO_NUMBER}}</label>
+                                <input id='cmTrackingReport8' type="text" class="form-control" capitalize="true" [(ngModel)]="record.poNumber"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:015')" />
+                                <span (click)="openPoNumberFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PART_CRITICALITY_CODE}}">{{vari[0].PART_CRITICALITY_CODE}}</label>
+                                <input id='cmTrackingReport9' type="text" class="form-control" capitalize="true"
+                                       [(ngModel)]="record.partCriticalityCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:016')" />
+                                <span (click)="openPartCriticalityForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column-3 -->
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].DATE_DUE}}">
+                                        {{vari[0].DATE_DUE}}</legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                            <tip-date-field
+                                                    inputId="dateDueFrom"
+                                                    className="form-control"
+                                                    min="1900-01-01"
+                                                    max="9999-12-31"
+                                                    (onFocusIn)="helpModalListener(vari[0].FROM, 'From')"
+                                                    [(value)]="record.dateDueFrom">
+                                            </tip-date-field>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                            <tip-date-field
+                                                    inputId="dateDueTo"
+                                                    className="form-control"
+                                                    min="1900-01-01"
+                                                    max="9999-12-31"
+                                                    (onFocusIn)="helpModalListener(vari[0].TO, 'To')"
+                                                    [(value)]="record.dateDueTo">
+                                            </tip-date-field>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].COMMODITY_CODE}}">{{vari[0].COMMODITY_CODE}}</label>
+                                <input id='cmTrackingReport10' type="text" class="form-control" capitalize="true" [(ngModel)]="record.commRefNum"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:017')" />
+                                <span (click)="openCommodityFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PRODUCT_GROUP}}">{{vari[0].PRODUCT_GROUP}}</label>
+                                <input id='cmTrackingReport11' type="text" class="form-control" capitalize="true" [(ngModel)]="record.productGroup"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:018')" />
+                                <span (click)="openProdGroupFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].PROGRAM_CODE}}</label>
+                                <input id='cmTrackingReport12' type="text" class="form-control" capitalize="true" [(ngModel)]="record.programCode"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:019')" />
+                                <span (click)="openProgramFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
+                                <input id='cmTrackingReport13' type="text" class="form-control" capitalize="true" [(ngModel)]="record.project" [disabled] = "supplierRestricted"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROJECT, 'Project', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:020')" />
+                                <span (click)="!supplierRestricted && openProjectFindForm()"
+                                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                      class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].DRAWING_NUMBER}}">{{vari[0].DRAWING_NUMBER}}</label>
+                                <input id='cmTrackingReport14' type="text" class="form-control" capitalize="true" [(ngModel)]="record.cmDrawNum"
+                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DRAWING_NUMBER, 'Drawing_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:021')" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].PO_LINE_NUMBER}}">{{vari[0].PO_LINE_NUMBER}}</label>
+                                <input id='cmTrackingReport15' type="number" validate-number min="0" class="form-control" [(ngModel)]="record.poLine" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:022')" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 form-group has-feedback">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].CHANGE_CLASSIFICATION}}">{{vari[0].CHANGE_CLASSIFICATION}}</label>
+                                <select id='cmTrackingReportDropdown3' [(ngModel)]="record.changeClassification" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_CLASSIFICATION, 'Change_Classification', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:023')">
+                                    <option *ngFor="let x of changeClassificationList" value="{{x}}">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 form-group has-feedback">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].CHANGE_DISPOSITION}}">{{vari[0].CHANGE_DISPOSITION}}</label>
+                                <select id='cmTrackingReportDropdown4' [(ngModel)]="record.changeDisposition" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_DISPOSITION, 'Change_Disposition', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:024')">
+                                    <option *ngFor="let x of changeDispositionList" value="{{x}}">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 form-group has-feedback">
+                                <label class="wrap-lablel"
+                                       attr.title="{{vari[0].CHANGE_PRIORITY}}">{{vari[0].CHANGE_PRIORITY}}</label>
+                                <select id='cmTrackingReportDropdown5' [(ngModel)]="record.changePriority" class="form-control" (focus)="helpModalListener(vari[0].CHANGE_PRIORITY, 'Priority', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:025')">
+                                    <option *ngFor="let x of changePriorityList" value="{{x}}">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Column-4 -->
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">
+                                        {{vari[0].GROUP_BY}}
+                                    </legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='cmTrackingReport16' type="radio" [(ngModel)]="record.groupBy" value="cmType"/>
+                                                    <label>{{vari[0].CM_TYPE }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='cmTrackingReport17' type="radio" [(ngModel)]="record.groupBy" value="customer"/>
+                                                    <label>{{vari[0].CUSTOMER }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='cmTrackingReport18' type="radio" [(ngModel)]="record.groupBy"
+                                                           value="drawingNumber"/>
+                                                    <label>{{vari[0].DRAWING_NUMBER }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='cmTrackingReport19' type="radio" [(ngModel)]="record.groupBy" value="owner"/>
+                                                    <label>{{vari[0].OWNER }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='cmTrackingReport20' type="radio" [(ngModel)]="record.groupBy" value="partNumber"/>
+                                                    <label>{{vari[0].PART_NUMBER }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='cmTrackingReport21' type="radio" [(ngModel)]="record.groupBy"
+                                                           value="changeDisposition"/>
+                                                    <label>{{vari[0].CHANGE_DISPOSITION }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='cmTrackingReport22' type="radio" [(ngModel)]="record.groupBy"
+                                                           value="changePriority"/>
+                                                    <label>{{vari[0].CHANGE_PRIORITY }}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <input id='cmTrackingReport23' type="radio" [(ngModel)]="record.groupBy"
+                                                           value="changeClassification"/>
+                                                    <label>{{vari[0].CHANGE_CLASSIFICATION }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].CM_STATUS}}">
+                                        {{vari[0].CM_STATUS}}</legend>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <button id='cmTrackingReportButton3' class="btn btn-md" (click)="setCmStatus()"
+                                                    attr.title="{{vari[0].ALL_OPEN}}">{{vari[0].ALL_OPEN}}</button>
+                                            <button id='cmTrackingReportButton4' class="btn btn-md" (click)="clearCmStatus()"
+                                                    attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <select id='cmTrackingReportDropdown6' [(ngModel)]="record.cmStatus" style="height:200px" multiple class="form-control">
+                                                <option *ngFor="let x of cmStatuses" value="{{x.value}}">{{x.text}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2">
+            <input id='cmTrackingReport24' type="checkbox" [(ngModel)]="record.includeInactive" (ngModelChange)="includeExcludeInactiveCmTypes()"  (focus)="helpModalListener(vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:026')" />
+            <label>{{vari[0].INCLUDE_INACTIVE_TYPES}}</label>
+        </div>
+    </div>
+</div>
+
+<!-- Find Form -->
+<tip-part-number-find-form
+        [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
+</tip-part-number-find-form>
+
+<tip-commodity-find-form
+        [lang]="vari[0]" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)">
+</tip-commodity-find-form>
+
+<tip-po-number-find-form
+        [lang]="vari[0]" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)">
+</tip-po-number-find-form>
+
+<tip-supplier-find-form
+        [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)">
+</tip-supplier-find-form>
+
+<tip-customer-find-form
+        [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)">
+</tip-customer-find-form>
+
+<tip-contract-find-form
+        [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)">
+</tip-contract-find-form>
+
+<tip-project-find-form
+        [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)">
+</tip-project-find-form>
+
+<tip-program-find-form
+        [lang]="vari[0]" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)">
+</tip-program-find-form>
+
+<tip-model-number-find-form
+        [lang]="vari[0]" *ngIf="modelNumberFindForm.componentLoaded" (onOkClicked)="modelNumberFindFormGridClickOK($event)">
+</tip-model-number-find-form>
+
+<tip-part-criticality-find-form
+        [lang]="vari[0]" *ngIf="partCriticalityFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)">
+</tip-part-criticality-find-form>
+
+<tip-product-group-find-form
+        [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)">
+</tip-product-group-find-form>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" [parentScope]="this"
+                        (onOkClicked)="loginIdFindFormGridClickOK($event)">
+</tip-login-id-find-form>
+
+<tip-download-file [vari]="vari"></tip-download-file>

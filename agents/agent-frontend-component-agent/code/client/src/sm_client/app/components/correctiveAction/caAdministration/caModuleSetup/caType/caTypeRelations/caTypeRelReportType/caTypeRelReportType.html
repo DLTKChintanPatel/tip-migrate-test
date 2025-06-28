@@ -1,0 +1,41 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="repor">
+    <div class="row ">
+        <!-- <div class="col-md-8 col-xs-12">
+            <button id='caTypeRelReportTypeButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="relationIsScreenReadOnly || domain.relationDataEdited" (click)="insertMultipleRelation()">{{vari[0].INSERT_MULTIPLE}}</button>
+        </div> -->
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button id='caTypeRelReportTypeButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.relationDataEdited == true || relationIsScreenReadOnly"
+                    (click)="addRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='caTypeRelReportTypeButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.relationDataEdited == true  || relationIsScreenReadOnly || disableDeleteButton"
+                    (click)="openDeleteRelationConfirmation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='caTypeRelReportTypeButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.relationDataEdited == false || relationIsScreenReadOnly"
+                    (click)="saveRelationChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='caTypeRelReportTypeButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.relationDataEdited == false || relationIsScreenReadOnly"
+                    (click)="cancelRelationChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid #caTypeRelReportTypeGrid 
+            [gridContainer]="gridContainer"
+            [gridConfig]="gridConfig"
+            [results]="gridData"
+            [stateGenericName]="gridContainerGenericName"
+            [gridHelper]="gridHelper" 
+            [lang]="vari[0]"
+            [templates]="[]">
+        </tip-grid>
+        </div>
+    </div>
+</div>

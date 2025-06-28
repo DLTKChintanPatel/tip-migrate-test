@@ -1,0 +1,30 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_list" style="margin-bottom: 100px">
+    <div class="white-bk">
+        <div class="row">
+            <div class='col-xs-12'>
+                <div id="QueryParentId" class="white-bk">
+                    <tip-query-builder 
+                        [queryBuilderConfig]="queryArg" 
+                        [lang]="vari[0]" 
+                        (query)="queryData($event)">
+                    </tip-query-builder>
+                </div>      
+            </div>
+        </div>
+    </div>
+    <div class="white-bk">
+        <div class="row">
+            <div class='col-xs-12'>
+                <tip-grid 
+                    [gridContainer]="fmeListGridContainer" 
+                    [gridConfig]="fmeListGridConfig" 
+                    [results]="fmeListGridData" 
+                    [stateGenericName]="fmeListGenericName"
+                    [gridHelper]="fmeListGridHelper"
+                    [lang]="vari[0]">
+                </tip-grid>
+            </div>
+        </div>
+    </div>
+</div>

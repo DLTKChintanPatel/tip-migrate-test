@@ -1,0 +1,49 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+        <div class="row margin-btn-rows">
+            <div class="col-md-4 col-sm-4">
+                <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
+                <input id='dmHeaderPage1' type="text" maxlength="10" class="form-control col-md-5 col-sm-5 uppercase" readonly [(ngModel)]="domain.currentSelectedRecord.rptHeader"
+                name="none" capitalize="true" autocomplete="off" (focus)="helpModalListener(vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', '39f6ef736f8937818937762538aead0324987e7071876dec9f8358aa31053618:0')" >
+            </div>
+            <div class="col-sm-5">
+                <div class="pull-right">
+                    <button id='dmHeaderPageButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button id='dmHeaderPageButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button id='dmHeaderPageButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button id='dmHeaderPageButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+                    <button id='dmHeaderPageButton5' class="btn" title="New" [disabled]="!domain.saveDataDisable || !(userData.menuAccessMap.DMfrmDMRptSetup651 && userData.menuAccessMap.DMfrmDMRptSetup651.accessType == 'E')" (click)="createNewDmHeaderPage()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button id='dmHeaderPageButton6' class="btn" title="Delete" [disabled]="!domain.saveDataDisable || domain.isScreenReadOnly" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+
+                    <button id='dmHeaderPageButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='dmHeaderPageButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_list" class="inner_tab wrap-label" uiSref="app.dmheaderpage.dmheaderpagelist" aria-controls="tab_disposition"
+                   role="tab">
+                    {{vari[0].LIST}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_general" class="inner_tab wrap-label" uiSref="app.dmheaderpage.dmheaderpagegeneral" aria-controls="tab_disposition"
+                   role="tab">
+                    {{vari[0].GENERAL}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_body_and_closing" class="inner_tab wrap-label" uiSref="app.dmheaderpage.dmheaderpagebody" aria-controls="tab_disposition"
+                   role="tab">
+                    {{vari[0].BODY}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

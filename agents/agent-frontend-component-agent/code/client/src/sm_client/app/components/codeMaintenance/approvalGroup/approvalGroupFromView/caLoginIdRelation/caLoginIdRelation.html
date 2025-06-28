@@ -1,0 +1,79 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="repor">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <!-- Remove if not necessary -->
+            <button id='caLoginIdRelationButton1' class="btn btn-md btn-sm btn-primary ng-binding"
+                [disabled]="relationIsScreenReadOnly || domain.relationDataEdited"
+                (click)="insertMultipleRelation()">{{vari[0].INSERT_MULTIPLE}}</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='caLoginIdRelationButton2' class="btn" attr.title="{{vari[0].NEW}}"
+                    [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='caLoginIdRelationButton3' class="btn" attr.title="{{vari[0].DELETE}}"
+                    [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
+                    (click)="openDeleteRelationConfirmation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='caLoginIdRelationButton4' class="btn" attr.title="{{vari[0].SAVE}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="saveRelationChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='caLoginIdRelationButton5' class="btn" attr.title="{{vari[0].CANCEL}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="cancelRelationChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid  #caLoginIdRelationGrid
+                [gridContainer]="gridContainer" 
+                [gridConfig]="gridConfig"
+                [results]="gridData" 
+                [stateGenericName]="gridContainerGenericName" 
+                [gridHelper]="gridHelper"
+                [lang]="vari[0]" 
+                [templates]="[
+                {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
+                {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate}
+                ]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+
+<ng-template #loginIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="glyphicon glyphicon-info-sign show-pointer"
+         (click)="drilldownLoginId(options)"></i>
+         <i class="fa fa-ellipsis-v pull-right cell-findform"  *ngIf="showFindFormEllipsis(options.data)"
+         (click)="openLoginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #loginIdEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.loginid"  [inputAttr]="{'style': 'text-transform: lowercase'}"  
+        (onValueChanged)="onLoginIdValueChanged($event, options)" 
+>
+        </dx-text-box>
+        <i 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            *ngIf="showFindFormEllipsis(options.data)"
+            (click)="openLoginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>

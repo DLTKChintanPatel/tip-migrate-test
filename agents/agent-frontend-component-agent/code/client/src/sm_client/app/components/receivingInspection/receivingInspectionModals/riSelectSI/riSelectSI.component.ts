@@ -1,0 +1,159 @@
+// LINT_TAG B11B4344C7F47BE76FB24A958682BF46907B877BDBBD8BCDF97063359E66EEE
+'use strict';
+import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
+import { OnInit, OnDestroy, AfterViewInit, Input, Output, EventEmitter, ViewChild, ElementRef, Component } from '@angular/core';
+import { ReceivingInspectionService } from '../../receivingInspection.service';
+import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { RiSelectSIService } from './riSelectSI.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+
+@Component({
+    selector: 'ri-select-si-modal',
+    templateUrl: './riSelectSI.html'
+})
+
+export class RiSelectSI extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
+    @Input() lang: any;
+    @Output() okfunction= new EventEmitter<any>();
+    @Output() cancelfunction= new EventEmitter<any>();
+    riSelectSIListGridContainer: string;
+    riSelectSIListGenericName: string;
+    riSelectSIListGridConfig: TipGridConfig<any>;
+    selectedRow: any;
+    riSelectSIListGridData: any[];
+    selectedRelationIndex: number;
+    selectedReceiverNum: any;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild('riselectsimodal', { static: false }) riselectsimodal: ElementRef;
+    constructor(public riSelectSIService: RiSelectSIService , public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
+        super("riSelectSI", receivingInspectionService, domain, notificationService, tipSharedService);
+     
+    }
+
+    ngOnInit(): void {
+         super.onInit();
+        this.riSelectSIListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_SELECT_SI_LIST_GRID_CONTAINER;
+        this.riSelectSIListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_SELECT_SI_LIST_GENERIC_NAME;
+    }
+    ngOnDestroy(): void {
+       super.onDestroy();
+    }
+    ngAfterViewInit(): void {
+       
+    }
+
+    selectSI() {
+        const self = this;
+        const params = {
+            "businessUnit": this.userData.businessUnit,
+            "poNumber":     this.domain.currentSelectedRI.poNumber,
+            "lineNumber":   this.domain.currentSelectedRI.lineNumber,
+            "releaseNum":   this.domain.currentSelectedRI.releaseNum,
+            // "partNumber":   this.domain.currentSelectedRI.partNumber
+        };
+
+        if (!this.riSelectSIListGridConfig) {
+            this.riSelectSIListGridConfig = this.getRiSelectSIListGridConfig();
+        }
+
+        this.selectedRow = null;
+
+        this.riSelectSIService.getSiRecordsByPOWithRemainingQty(params)
+            .subscribe(data => {
+                if (data.message || !data.siRecordList || data.siRecordList.length === 0) {
+                    //self.parentscope.riSelectSIClickCancel();
+                    this.cancelfunction.emit();
+                } else {
+                   // angular.element('#riselectsimodal').modal('show');
+                   ($(this.riselectsimodal.nativeElement) as any).modal('show');
+                    self.riSelectSIListGridData = data.siRecordList;
+                    setTimeout(() => {
+                        this.dataGrid.getGridInstance().refresh();
+                    }, 0);
+                }
+            });
+    }
+
+    getRiSelectSIListGridConfig() {
+        let self = this;
+        let gridConfig = GridComponent.getGridDefaultConfig(this.riSelectSIListGridContainer);
+        gridConfig.columns = this.riSelectSIService.getRiSelectSIGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 500;
+        gridConfig.selection.mode = 'single';
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
+            superOnContentReady( e );
+            let keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
+                self.selectedRelationIndex = 0;
+                setTimeout(() => {
+                    self.selectedReceiverNum = e.component.getSelectedRowsData()[0] ? e.component.getSelectedRowsData()[0].receiverNum : null;
+                }, 0);
+            }
+            e.component.endUpdate();
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            self.selectedReceiverNum = e.selectedRowsData[0] ? e.selectedRowsData[0].receiverNum : null;
+        };
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.isSelected) {
+                if (gridDoubleClick(e)) {
+                    self.clickOK();
+                }
+            }
+        };
+        return gridConfig;
+    }
+
+    clickOK() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        let row = dataGrid.getSelectedRowsData()[0];
+        //angular.element('#riselectsimodal').modal('hide');
+        ($(this.riselectsimodal.nativeElement) as any).modal('hide');
+        if (row) {
+            if (row.srcRmainQtyAcpt >= this.domain.currentSelectedRI.lotQty) {
+               // this.parentscope[this.okfunction](row);
+                this.okfunction.emit(row);
+            } else {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('RECEIVER_QUANTITY_GREATER_THAN_SI_QUANTITY'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                      //this.parentscope[this.okfunction](row);
+                      this.okfunction.emit(row);
+                    } else {
+                        //this.parentscope[this.cancelfunction]();
+                        this.cancelfunction.emit();
+                    }
+                });
+            }
+        } else {
+            //this.parentscope[this.cancelfunction]();
+            this.cancelfunction.emit();
+        }
+    }
+
+    clickCancel() {
+        //this.parentscope[this.cancelfunction]();
+        this.cancelfunction.emit();
+    }
+
+    openRiSelectSIModal() {
+        this.selectSI();
+    }
+
+}
+
+
+

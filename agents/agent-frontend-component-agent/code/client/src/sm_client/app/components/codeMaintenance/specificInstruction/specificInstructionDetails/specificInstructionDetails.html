@@ -1,0 +1,249 @@
+<!-- --ignore-html-conversion -->
+<br/>
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div *ngIf="displaySpecInstHeader">
+        <div class="row">   
+            <div class="col-md-4 col-sm-4">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+                    <input id='specificInstructionDetails1' type="text" class="form-control" [(ngModel)]="dateModified" readonly name="dateModified" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:0')" >    
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-4">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                    <input id='specificInstructionDetails2' type="text" class="form-control" [(ngModel)]="specificInstructionRecord.whoModified" readonly name="whoModified" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:1')" >    
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-2">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
+                    <input id='specificInstructionDetails3' type="text" class="form-control" [(ngModel)]="specificInstructionRecord.specInstRev" readonly name="specInstRev" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:2')" >    
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-2">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" attr.title="{{vari[0].DISPLAY_ORDER}}">{{vari[0].DISPLAY_ORDER}}</label>
+                    <input id='specificInstructionDetails4' type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" 
+                    [disabled]="domain.screenIsViewOnly || specificInstructionRecord.businessUnit != userData.businessUnit"
+                    (ngModelChange)="dataModified()" [(ngModel)]="specificInstructionRecord.specInstOrder" class="form-control" name="specInstOrder"
+                    (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:3')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">   
+            <div class="col-md-4 col-sm-4">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PLAN_NUMBER}}">{{vari[0].PLAN_NUMBER}}</label>
+                    <input id='specificInstructionDetails5' type="text" validate-number class="form-control" [(ngModel)]="specificInstructionRecord.planNumber" readonly name="planNumber" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:4')" >    
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-4">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].APPROVAL_STATUS}}">{{vari[0].APPROVAL_STATUS}}</label>
+                    <input id='specificInstructionDetails6' type="text" class="form-control" [(ngModel)]="specificInstructionRecord.planApprovalStatus" readonly name="planApprovalStatus" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].APPROVAL_STATUS, 'APPROVAL_STATUS', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:5')" >    
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-2">
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SEQUENCE_NUMBER}}">{{vari[0].SEQUENCE_NUMBER}}</label>
+                    <input id='specificInstructionDetails7' type="text" class="form-control" [(ngModel)]="specificInstructionRecord.specInstSn" readonly name="specInstSn" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:9')" >    
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].VISIBLE_ATTACHMENT}}">{{vari[0].VISIBLE_ATTACHMENT}}</label>
+                <tip-attachment-bar #visibleAttachement
+                    [vari]="vari"
+                    [(settings)]="visibleAttachmentSettings"
+                    (saveAttachmentGrp)="saveVisibleAttachment($event)"
+                    (focus)="helpModalListener(vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:6')">
+                </tip-attachment-bar>
+            </div>
+        </div>
+        <div class="col-md-2 col-sm-2">
+                <button id='specificInstructionDetailsButton1' class="btn btn-md" *ngIf="isInMfgPlanSpecificInstruction()" [ngClass]="{'btn-default': displaySpecInstHeader == false, 'btn-primary': displaySpecInstHeader == true}" (click)="toggleSpecInstHeader()">{{vari[0].HEADER}}</button>
+        </div>
+    </div>
+    <!-- <div class="row">
+        <div class="col-md-12 col-sm-12">
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}">{{vari[0].SPECIFIC_INSTRUCTIONS}}</label> -->
+                <!-- <div id="htmlEditorContainer" dx-html-editor="getEditorConfig()"></div>
+            </div>
+        </div>
+    </div> -->
+    <!--  -->
+    <div class="row">
+        <div class="col-md-12 col-sm-12">
+            <button id='specificInstructionDetailsButton2' class="btn btn-md btn-primary" [disabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
+            <editor #tinyMceEditor 
+            [init]="tinyMceConfig"
+            [(ngModel)]="specificInstructionRecord.specificInstruction"
+            />
+            <tip-attachment-bar #specificInstructionAttachment
+                    [vari]="vari"
+                    [(settings)]="specificInstructionAttachmentSettings"
+                    (saveAttachmentGrp)="saveSpecificInstructionVisibleAttachment($event)"
+                    >
+            </tip-attachment-bar>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal2" id="specificInstructionDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='specificInstructionDetailsButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Audit Trail Modal -->
+<div class="modal" id="specificInstructionAuditTrailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].SPECIFIC_INSTRUCTIONS_HISTORY}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                        <tip-grid #specificInstructionAuditListComponent
+                            [gridContainer]="specificInstructionAuditTrailListGridContainer" 
+                            [gridConfig]="specificInstructionAuditTrailListGridConfig" 
+                            [results]="specificInstructionAuditTrailListGridData" 
+                            [stateGenericName]="specificInstructionAuditTrailListGenericName"
+                            [lang]="vari[0]"
+                            >
+                        </tip-grid> 
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].VISIBLE_ATTACHMENT}}">{{vari[0].VISIBLE_ATTACHMENT}}</label>
+                            <tip-attachment-bar #auditTrailVisibleAttachement
+                                        [vari]="vari"
+                                        [(settings)]="auditTrailVisibleAttachmentSettings"
+                                        (focus)="helpModalListener(vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:7')"
+                                        >
+                            </tip-attachment-bar>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}">{{vari[0].SPECIFIC_INSTRUCTIONS}}</label>
+                            <div id="auditTrialDataSegment" [innerHTML]="specificInstructionAuditTrailSelectedRecord.specificInstruction"  class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
+                            <tip-attachment-bar #specificInstructionAuditTrailAttachment
+                            [vari]="vari"
+                            [(settings)]="specificInstructionAuditTrailAttachmentSettings"
+                            (focus)="helpModalListener(vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:8')"
+                            >
+                            </tip-attachment-bar>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='specificInstructionDetailsButton4' type="button" class="btn btn-primary" (click)="closeAuditModal()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="assetTypeDataSegmentModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="text-center">
+                    <h4>{{ assetTypePromtHeader }}</h4>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="col-sm-12">
+                    <tip-grid #recordAssetGroupsGridComponent
+                        [gridContainer]="recordAssetGroupsGridContainer"
+                        [gridConfig]="recordAssetGroupsGridConfig"
+                        [results]="domain.recordAssetGroupsGridData"
+                        [lang]= "vari[0]"
+                        [templates]="[
+                                {templateName: 'assetNumberViewTemplate', template: assetNumberViewTemplate},
+                                {templateName: 'assetNumberEditTemplate', template: assetNumberEditTemplate},
+                                {templateName: 'assetFamilyViewTemplate', template: assetFamilyViewTemplate},
+                                {templateName: 'assetFamilyEditTemplate', template: assetFamilyEditTemplate},
+                            ]"
+                        >
+                    </tip-grid>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="text-center">
+                    <button id='specificInstructionDetailsButton5' type="button" class="btn-sm btn-primary" (click)="assetPromptClickOk()">{{vari[0].OK}}</button>
+                    <button id='specificInstructionDetailsButton6' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #assetNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.assetValue}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openAssetNumberFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #assetNumberEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.assetValue" [maxLength]="8" 
+            (onValueChanged)="onAssetValueChange($event)">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openAssetNumberFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #assetFamilyViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.assetValue}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openAssetFamilyFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #assetFamilyEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.assetValue" [maxLength]="8" 
+            (onValueChanged)="onAssetValueChange($event)">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openAssetFamilyFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<!-- Data segment find form -->
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindFormComponent.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-family-find-form [lang]="vari[0]" *ngIf="assetFamilyFindFormComponent.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+<tip-operation-update-form [lang]="vari[0]"></tip-operation-update-form>
+
+

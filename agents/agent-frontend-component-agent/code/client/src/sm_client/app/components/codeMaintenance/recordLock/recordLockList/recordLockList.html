@@ -1,0 +1,20 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-sm-12 equal-margin text-center">
+            <button id='recordLockListButton1' class="btn" title="{{vari[0].UNLOCK_ALL}}" [disabled]="!domain.saveDataDisable || domain.readOnly || domain.originalGridData.length < 1" (click)="openUnlockAllWarningModal()">{{vari[0].UNLOCK_ALL}}</button>     
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <tip-grid 
+                [gridContainer]="recordLockListGridContainer" 
+                [gridConfig]="recordLockGridConfig" 
+                [stateGenericName]="recordLockListGridGenericName"
+                [results]="domain.originalGridData"
+                [gridHelper]="recordLockGridHelper"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>

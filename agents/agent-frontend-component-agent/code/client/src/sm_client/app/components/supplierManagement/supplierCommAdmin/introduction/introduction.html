@@ -1,0 +1,168 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane" id="tab_introduction" style="margin-bottom: 10%">
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                        {{vari[0].SHOW_TODAYS_DATE}}
+                        <input type="checkbox" id="showDate" [disabled]="isFieldReadOnly()"
+                               [(ngModel)]="domain.currentSelectedRecord.showTodaysDate"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                               (focus)="helpModalListener(vari[0].SHOW_TODAYS_DATE, 'Show_Todays_Date', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:0')">
+                    </label>
+                </div>
+
+                <div class="col-sm-5">
+                    <tip-date-field
+                        inputId="introduction1"
+                        className="form-control input-sm"
+                        [value]="todaysDate" 
+                        readOnly="true">
+                    </tip-date-field>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                        {{vari[0].SHOW_ATTENTION_LINE}}
+                        <input type="checkbox" id="showAttenLines" [disabled]="isFieldReadOnly()"
+                               [(ngModel)]="domain.currentSelectedRecord.showAttention"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                               (focus)="helpModalListener(vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:1')">
+                    </label>
+                </div>
+
+                <div class="col-sm-5">
+                    <input id='introduction2' type="text" maxlength="30" [disabled]="isShowAttentionDisabled()"
+                           class="form-control input-sm" id="attenLines"
+                           [(ngModel)]="domain.currentSelectedRecord.attention" (ngModelChange)="valueChanged()"
+                           name="attenLines" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                        {{vari[0].SHOW_SUBJECT_LINE}}
+                        <input type="checkbox" id="showSubjectLine" [disabled]="isFieldReadOnly()"
+                               [(ngModel)]="domain.currentSelectedRecord.showSubjectLine"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                               (focus)="helpModalListener(vari[0].SHOW_SUBJECT_LINE, 'Show_Subject_Line', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:2')">
+                    </label>
+                </div>
+
+                <div class="col-sm-5">
+                    <input id='introduction3' type="text" maxlength="76" [disabled]="isShowSubjectLineDisabled()"
+                           class="form-control input-sm" id="subjectLines"
+                           [(ngModel)]="domain.currentSelectedRecord.subjectLine" (ngModelChange)="valueChanged()"
+                           name="subjectLines" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                        {{vari[0].SHOW_SALUTATION}}
+                        <input type="checkbox" id="showSalutation" [disabled]="isFieldReadOnly()"
+                               [(ngModel)]="domain.currentSelectedRecord.showSalutation"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                               (focus)="helpModalListener(vari[0].SHOW_SALUTATION, 'Show_Salutation', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:3')">
+                    </label>
+                </div>
+
+                <div class="col-sm-5">
+                    <input id='introduction4' type="text" maxlength="30" [disabled]="isShowSalutationDisabled()"
+                           class="form-control input-sm" id="salutation"
+                           [(ngModel)]="domain.currentSelectedRecord.salutation" (ngModelChange)="valueChanged()"
+                           name="salutation" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                        {{vari[0].SHOW_REPORT_TITLE}}
+                        <input type="checkbox" id="showReportTitle" [disabled]="isFieldReadOnly()"
+                               [(ngModel)]="domain.currentSelectedRecord.showReportTitle"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                               (focus)="helpModalListener(vari[0].SHOW_REPORT_TITLE, 'Show_Report_Title', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:4')">
+                    </label>
+                </div>
+
+                <div class="col-sm-5">
+                    <input id='introduction5' type="text" maxlength="60" [disabled]="isShowReportTitleDisabled()"
+                           class="form-control input-sm" id="reportTitle"
+                           [(ngModel)]="domain.currentSelectedRecord.reportTitle" (ngModelChange)="valueChanged()"
+                           name="reportTitle" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label class="pull-right">
+                        {{vari[0].SHOW_DATE_RANGE_LABEL}}
+                        <input type="checkbox" id="showDateRangeLbl" [disabled]="isFieldReadOnly()"
+                               [(ngModel)]="domain.currentSelectedRecord.showRangeLbl"
+                               tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                               (focus)="helpModalListener(vari[0].SHOW_DATE_RANGE_LABEL, 'Show_Date_Range', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:5')">
+                    </label>
+                </div>
+
+                <div class="col-sm-5">
+                    <input id='introduction6' type="text" maxlength="20" [disabled]="isShowRangeLblDisabled()"
+                           class="form-control input-sm" id="dateRangeLbl"
+                           [(ngModel)]="domain.currentSelectedRecord.rangeLbl" (ngModelChange)="valueChanged()"
+                           name="dateRangeLbl" autocomplete="off">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <label>
+                    <input type="checkbox" id="dispSupplierBefore" [disabled]="isFieldReadOnly()"
+                           [(ngModel)]="domain.currentSelectedRecord.showSupplierLbl"
+                           tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                           (focus)="helpModalListener(vari[0].DISPLAY_LABEL_SUPPLIER_BEFORE, 'Display_Label_Supplier_Before_Displaying_The_Supplier_Name', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:6')">
+                    {{vari[0].DISPLAY_LABEL_SUPPLIER_BEFORE}}
+                </label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <label>
+                    <input type="checkbox" id="dispSupplierAddress" [disabled]="isFieldReadOnly()"
+                           [(ngModel)]="domain.currentSelectedRecord.showAddressLbl"
+                           tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                           (focus)="helpModalListener(vari[0].DISPLAY_LABEL_SUPP_ADDRESS, 'Display_Label_Supplier_Address_Before_Displaying_The_Supplier_Address', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:7')">
+                    {{vari[0].DISPLAY_LABEL_SUPP_ADDRESS}}
+                </label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <label>
+                    <input type="checkbox" id="showIntroText" [disabled]="isFieldReadOnly()"
+                           [(ngModel)]="domain.currentSelectedRecord.showIntroMtsn"
+                           tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                           (focus)="helpModalListener(vari[0].SHOW_INTRODUCTION, 'Show_Intro', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:8')">
+                    {{vari[0].SHOW_INTRODUCTION}}
+                </label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <dx-html-editor id='introductionHTMLEditor1' #introductionTextEditor
+                                [(value)]="domain.commAdminMemoData.introText"
+                                [readOnly]="isIntroductionTextEditorDisabled()">
+                </dx-html-editor>
+            </div>
+        </div>
+    </div>
+</div>

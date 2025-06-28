@@ -1,0 +1,39 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="chListNav" class="white-bk">
+        <div class="row">
+            <div [hidden]="domain.isShopFloorCh">
+                <div id="QueryParentId">
+                    <tip-query-builder 
+                        [queryBuilderConfig]="queryArg"
+                        [lang]='vari[0]'
+                        (query)="queryCh($event)">
+                    </tip-query-builder>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div id="chListGrid" class="white-bk margin-betn-divs">
+            <tip-grid 
+                [gridContainer]="chListGridContainer" 
+                [gridConfig]="chListGridConfig"
+                [results]="chListGridCustomStore" 
+                [stateGenericName]="chListGenericName" 
+                [gridHelper]="chListGridHelper"
+				[currentGridState]="domain.gridStateInfo"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<tip-pivot-grid
+    [pivotGridContainer]="pivotGridContainer"
+    [stateGenericName]="pivotGridGenericName"
+    [pivotGridConfig]="pivotGridConfig"
+    [results]="pivotDataSource"
+    [pivotGridHelper]="pivotGridHelper"
+    [lang]="vari[0]">
+</tip-pivot-grid>

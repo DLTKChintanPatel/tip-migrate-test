@@ -1,0 +1,17 @@
+<!-- --ignore-html-conversion -->
+<generic-history
+    [gridContainer]="caActionHistoryGridContainer"
+    [results]="caActionHistoryData" 
+    [stateGenericName]="caActionHistoryGenericName" 
+    [gridConfig]="caActionHistoryGridConfig"
+    [gridScrollingMode]=""
+    [vari]="vari"
+    [moduleType]="'CA'"
+    [commentMtsnFieldName]="'agingMtsn'"
+    (onContentReady)="activate()"
+    (setupAttachBars)="setupAttachBars($event)"
+    [canEdit]="canEditActionHistory"
+    (recordUpdated)="dataModified()"
+    (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
+    >
+</generic-history>

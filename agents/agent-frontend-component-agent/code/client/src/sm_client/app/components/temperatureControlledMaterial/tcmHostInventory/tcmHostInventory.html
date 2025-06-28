@@ -1,0 +1,23 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4">
+            <label>{{vari[0].HOST_INVENTORY}}</label>
+        </div>
+    </div>
+</div>
+
+
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.tcmhostinventory.tcmhostinventorylist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].LIST}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

@@ -1,0 +1,333 @@
+<!-- --ignore-html-conversion -->
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a uiSref="app.auditprocess.auditlist">{{vari[0].AUDIT_MANAGEMENT}}</a>
+        </li>
+    </ul>
+</div>
+
+<h4 class="header-contents" style="margin: 0px;">
+    <div class="row">
+        <div class="hidden-xs" style="display: inline-block;">
+            <span class="left-menu-icon">
+                <img src="images/icons/black_icons/audit_management_black.png" title="Audit">
+            </span>
+        </div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].SEQUENCE}}">{{vari[0].SEQUENCE}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.sequenceNumber}}">{{domain.sequenceNumber}}</div>
+        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].AUDIT_STATUS}}">{{vari[0].AUDIT_STATUS}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 1em; display: inline-block;" attr.title="{{vari[0][domain.auditStatus]}}">{{domain.auditStatus}}</div>
+        <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].ASSIGNED_TO}}">{{vari[0].ASSIGNED_TO}} : &nbsp;</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{domain.assignedTo}}">{{domain.assignedTo}} <i class="glyphicon glyphicon-info-sign" (click)="drilldownAssignedTo()"></i></div>
+        <div class="hidden-xs" style="display: inline-block;">
+            <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
+        </div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}">
+            <button id='auditProcessButton1' [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
+        </div>   
+    </div>
+    <div class="pull-right">
+        <!-- <div class="div-display-inline"> -->
+
+            <button *ngIf="canClickDone()" id='auditProcessButton15' class="btn btn-primary btn-md" type="button" name="button" (click)="onDoneClick()">{{vari[0].DONE}}</button>
+        <!-- </div> -->
+        <!-- <div class="div-display-inline" > -->
+            <button [hidden]="!viewPreviewCriteriaButton()" id='auditProcessButton16' class="btn btn-primary btn-md" type="button" name="button" (click)="clickPreviewCrit()">{{vari[0].PREVIEW_CRITERIA}}</button>
+        <!-- </div> -->
+        <!-- <div class="div-display-inline" > -->
+            <button [hidden]="!viewInitializeButton()" id='auditProcessButton17' class="btn btn-primary btn-md" type="button" name="button" (click)="clickInitiate()">{{vari[0].INITIATE}}</button>
+        <!-- </div> -->
+        <!-- <div class="div-display-inline" > -->
+            <button [hidden]="!viewReassignButton()" id='auditProcessButton18' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isAuditApproved()" (click)="clickReassign()">{{vari[0].REASSIGN}}</button>
+        <!-- </div> -->
+        <!-- <div class="div-display-inline" > -->
+                <button [hidden]="!viewReverseButton()" id='auditProcessButton19' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isAuditApproved()" (click)="clickReverse()">{{vari[0].REVERSE}}</button>
+        <!-- </div> -->
+        <!-- <div class="div-display-inline" > -->
+            <button [hidden]="!viewGenerateCAButton()" id='auditProcessButton20' class="btn btn-primary btn-md" type="button" name="button" (click)="clickGenerateCA()">{{vari[0].GENERATE_CA}}</button>
+        <!-- </div> -->
+        <!-- <div class="div-display-inline" > -->
+            <button [hidden]="true" id="offlineButton" (click)="clickOfflineAudit()" class="btn btn-primary btn-md"  type="submit" name="button">
+                <i class="fa fa-dashboard"></i>
+            </button>
+        <!-- </div> -->
+        <!-- <div class="div-display-inline" > -->
+            <button [hidden]="!viewCompleteButton()" id="complete" (click)="clickComplete()" [disabled]="!isCompleteEnabled()" class="btn btn-primary btn-md" name="button">{{vari[0].COMPLETE}}</button>
+        <!-- </div> -->
+    </div>
+    <div class="pull-right">
+        <button id='auditProcessButton2' class="btn btn-primary btn-md" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+        <button id='auditProcessButton3' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
+        
+		<tip-nav-bar 
+		*ngIf = "!isHidden()"
+		[lang]= "vari[0]"
+		[currentGridState] = "domain.gridStateInfo"
+		[allowPrevious] = "allowPrev()"
+		[allowNext] = "allowNext()"
+		(onNavigation) = "navigationClicked($event)"
+			></tip-nav-bar>    
+        <button id='auditProcessButton8' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canEditAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="scheduleAudit()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+        <button id='auditProcessButton9' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="canDeleteAudit()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+        <button id='auditProcessButton10' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveOrCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+        <button id='auditProcessButton11' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canSaveOrCancelAudits()" [hidden]="domain.getQuery().rStatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+        <button id='auditProcessButton12' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!domain.sequenceNumber" [hidden]="domain.getQuery().rStatus == 'I' || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
+        <button id='auditProcessButton13' class="btn btn-primary btn-md" attr.title="{{vari[0].REACTIVATE}}" type="button" name="button" [hidden]="!viewReactivateButton()"  (click)="reactivateWarning()">{{vari[0].REACTIVATE}}</button>
+        <button id='auditProcessButton14' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" [disabled]="!canPrintOrPreviewReport()" [hidden]="domain.getQuery().rStatus == 'I'" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>        
+    </div>
+</h4>
+<div style="clear:both;">
+    <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
+        <p>{{vari[0].SEQUENCE}}: <span class="blue-text">{{domain.sequenceNumber}}</span></p>
+        <p>{{vari[0].REVISION}}: <span class="blue-text">{{domain.revision}}</span></p>
+        <p>{{vari[0].AUDIT_STATUS}}: <span class="blue-text">{{domain.auditStatus}}</span></p>
+        <p>{{vari[0].ASSIGNED_TO}}: <span class="blue-text">{{domain.assignedTo}}</span><i class="glyphicon glyphicon-info-sign" (click)="drilldownAssignedTo()"></i></p>
+        <p>{{vari[0].AUDIT_TYPE}}: <span class="blue-text">{{domain.auditType}}</span></p>
+        <p>{{vari[0].DATE_AUDIT_DUE}}: <span class="blue-text">{{domain.dateAuditDue}}</span></p>
+        <p>{{vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{domain.businessUnit}}</span></p>
+    </div>
+</div>
+<div class="audit-process-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <!-- UI Config was moved to Type -->
+        <!-- <li id="auditTypeList" role="presentation" *ngIf="userData.isWebAdmin" uiSref-active="active" style="max-width:14em">
+            <a id="uiConfig" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" uiSref="app.auditprocess.audittypelist"
+                aria-controls="tab_disposition" role="tab">
+                        {{vari[0].UI_CONFIG}}
+                    </a>
+        </li> -->
+        <!--<li id="auditSchedulingQuery" *ngIf="!userData.restrictSupplier" role="presentation" uiSref-active="active" style="max-width:7em">
+                <a id="tab_1" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.auditprocess.auditschedulingquery" aria-controls="tab_disposition"
+                    role="tab">
+                        {{vari[0].QUERY}}
+                    </a>
+        </li> -->
+        <li id="auditList" role="presentation" uiSrefActive="active" style="max-width:7em">
+            <a id="audits" attr.title="{{vari[0].AUDITS}}" class="inner_tab wrap-lablel" uiSref="app.auditprocess.auditlist" aria-controls="tab_disposition"
+                role="tab" >
+                    {{vari[0].AUDITS}}
+                </a>
+        </li>
+        <li id="auditIdentification" role="presentation" uiSrefActive="active" style="max-width:16em">
+            <a id="tab_2" attr.title="{{vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.auditprocess.auditidentification"
+                aria-controls="tab_disposition" role="tab">
+                    {{vari[0].AUDIT_IDENTIFICATION}}
+                </a>
+        </li>
+        <li id="auditResults" role="presentation" uiSrefActive="active" style="max-width:12em">
+            <a id="tab_3" attr.title="{{vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel" uiSref="app.auditprocess.auditresult"
+                aria-controls="tab_disposition" role="tab">
+                    {{vari[0].AUDIT_RESULTS}}
+                </a>
+        </li>
+    </ul>
+
+    <ui-view></ui-view>
+</div>
+
+<!-- AM Type Select -->
+<div class="modal" id="AmTypeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_AM_TYPE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tip-grid 
+                            [gridContainer]="amTypeListGridContainer" 
+                            [gridConfig]="amTypeListGridConfig" 
+                            [results]="amTypeListGridData">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='auditProcessButton21' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='auditProcessButton22' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="amTypeSelectOkClick()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div> 
+</div>
+
+<!--Reverse Completed Warning -->
+<div class="modal" id="AmRevFromC" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vari[0].CONFIRM_REVERSE_FROM_CLOSED}}
+            </div>
+            <div class="modal-footer">
+                <button id='auditProcessButton23' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='auditProcessButton24' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="reverseComp()">{{vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Reverse Completed Warning Clear Review/Approval  -->
+<div class="modal" id="AmRevClearReview" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vari[0].CLEAR_DATA_FROM_THE_REVIEW_APPROVAL}}
+            </div>
+            <div class="modal-footer">
+                <button id='auditProcessButton25' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="reverseAudit('False')">{{vari[0].NO}}</button>
+                <button id='auditProcessButton26' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="reverseAudit('True')">{{vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Reverse Started Warning  -->
+<div class="modal" id="AmRevFromS" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vari[0].CONFIRM_REVERSE_FROM_STARTED}}<br><br>
+                {{vari[0].ADDITIONAL_INFORMATION}}<br><br>
+                {{vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}
+            </div>
+            <div class="modal-footer">
+                <button id='auditProcessButton27' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='auditProcessButton28' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="reverseAudit('False')">{{vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div> 
+
+<!-- Delete Warning -->
+<div class="modal" id="deleteWarning" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vari[0].DELETE_AUDIT}}
+            </div>
+            <div class="modal-footer">
+                <button id='auditProcessButton29' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='auditProcessButton30' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteAudit()">{{vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div> 
+
+<!-- General AM Warning -->
+<div class="modal" id="generalWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='auditProcessButton31' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reactivate Warning -->
+<div class="modal" id="reactivateWarning" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vari[0].REACTIVATE_AUDIT}}
+            </div>
+            <div class="modal-footer">
+                <button id='auditProcessButton32' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='auditProcessButton33' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="reactivateAudit()">{{vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div> 
+
+<!-- CA Process Print -->
+<div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 900px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button id='auditProcessButton32' type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vari[0].AUDIT_MANAGEMENT_REPORT}}</h5>
+                <div class="modal-title text-right">    
+                    <button id='auditProcessButton33' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='auditProcessButton34' type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button id='auditProcessButton35' type="button" class="btn-sm btn-primary" (click)="downloadProcessReport()" [disabled]="processReport.useEmail"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='auditProcess1' type="radio" [(ngModel)]="processReport.reportOption" value="selectedHeaderAm"
+                                    (focus)="helpModalListener(vari[0].PRINT_CURRENT_RECORD, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:4')" />
+                                    <label>{{vari[0].PRINT_CURRENT_RECORD}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='auditProcess4' type="radio" [(ngModel)]="processReport.reportOption" value="selectedAm"
+                                    (focus)="helpModalListener(vari[0].PRINT_SELECTED_AUDITS, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:3')" />
+                                    <label>{{vari[0].PRINT_SELECTED_AUDITS}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='auditProcess3' type="radio" [(ngModel)]="processReport.reportOption" value="allAmInCq"
+                                    (focus)="helpModalListener(vari[0].PRINT_ALL_AUDITS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
+                                    <label>{{vari[0].PRINT_ALL_AUDITS_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='auditProcess2' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllAm"
+                                    (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
+                                    <label>{{vari[0].PRINT_LIST_OF_ALL_AUDIT_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <div class="row"> 
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                                        <input id='auditProcess5' [disabled]="printRelAttachDisable()" type="checkbox" [(ngModel)]="processReport.printRelatedAttachments"
+                                        (focus)="helpModalListener(vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:5')" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                        <input id='auditProcess6' type="checkbox" [(ngModel)]="processReport.headerImage"
+                                        (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:7')" />
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-email-report [vari]="vari" (reportSelectChoice)="reportSelectChoice($event)"></tip-email-report>
+<tip-download-file [vari]="vari"></tip-download-file>
+<tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-audit-trail *ngIf="auditTrailComponent.componentLoaded" [vari]="vari"></tip-audit-trail>
+<tip-popup [lang]="vari[0]" *ngIf="domain.tipPopupComponent.componentLoaded" [moduleType]="'AM'" (onOkClicked)="ncPopuDataClickOk($event)" (onCancelClicked)="ncPopupDataClickCancel()"></tip-popup>

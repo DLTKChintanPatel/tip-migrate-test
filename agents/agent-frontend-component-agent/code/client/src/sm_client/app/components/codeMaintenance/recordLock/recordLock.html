@@ -1,0 +1,45 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vari[0].RECORD_LOCK}}</h4>
+        </div>
+        <div class="col-md-8 col-sm-8">
+            <div class="pull-right">
+                <button id='recordLockButton1' class="btn" title="Beginning" [disabled]="disablePrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='recordLockButton2' class="btn" title="Back" [disabled]="disablePrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='recordLockButton3' class="btn" title="Forward" [disabled]="disableNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='recordLockButton4' class="btn" title="End" [disabled]="disableNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='recordLockButton5' class="btn" title="Delete" [disabled]="!domain.saveDataDisable || domain.readOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='recordLockButton6' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.readOnly" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='recordLockButton7' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.readOnly" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active">
+                <a id="recordLockQueryTabNav" class="inner_tab wrap-lablel" 
+                    uiSref="app.codemaintenance.recordlock.recordlockquery" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].QUERY}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="recordLockListTabNav" class="inner_tab wrap-lablel"
+                uiSref="app.codemaintenance.recordlock.recordlocklist" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].LIST}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="recordLockTabNav" class="inner_tab wrap-lablel"
+                uiSref="app.codemaintenance.recordlock.recordlockformview" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].RECORD_LOCK}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

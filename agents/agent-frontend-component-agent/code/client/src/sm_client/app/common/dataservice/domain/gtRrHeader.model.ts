@@ -1,0 +1,36 @@
+export class GtRrHeader {
+    gtRrHeaderPk?: number;
+    gtrrsn?: number;
+    businessUnit?: string;
+    customerName?: string;
+    partNumber?: string;
+    toolNum?: string;
+    characteristic?: string;
+    nominal?: number;
+    tolerancePlus?: number;
+    toleranceMinus?: number;
+    dateModified?: Date;
+    whoModified?: string;
+    repEv?: number;
+    repAv?: number;
+    rr?: number;
+    partPv?: number;
+    totalTv?: number;
+    eqpvar?: number;
+    apprvari?: number;
+    rrpercent?: number;
+    partvari?: number;
+    eqptol?: number;
+    apprtol?: number;
+    rrpercenttol?: number;
+    partvartol?: number;
+    xbarbar?: number;
+    rbarbar?: number;
+    xucl?: number;
+    xlcl?: number;
+    rucl?: number;
+    rlcl?: number;
+    rp?: number;
+    xdiff?: number;
+    toolFamily?: string;
+}

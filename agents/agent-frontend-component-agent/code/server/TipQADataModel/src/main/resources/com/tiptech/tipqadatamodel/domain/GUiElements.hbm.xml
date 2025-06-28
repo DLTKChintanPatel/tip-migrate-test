@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GUiElements" table="G_UI_ELEMENTS" optimistic-lock="version">
+        <id name="GUiElementsPk" type="long">
+            <column name="G_UI_ELEMENTS_PK" precision="10" scale="0" />
+            <generator class="native">
+                <param name="sequence">G_UI_ELEMENTS_SEQ</param>
+            </generator>
+        </id>
+        <property name="elementId" type="long">
+            <column name="ELEMENT_ID" precision="10" scale="0" not-null="true"  default="0"/>
+        </property>
+        <property name="label" type="string">
+            <column name="LABEL" length="40" not-null="true" />
+        </property>
+        <property name="elementType" type="string">
+            <column name="ELEMENT_TYPE" length="30" not-null="true" />
+        </property>
+        <property name="attributes" type="clob">
+            <column name="ATTRIBUTES" />
+        </property>
+        <property name="revision" type="long">
+            <column name="REVISION" precision="10" scale="0" not-null="true" />
+        </property>
+        <property name="RStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true" />
+        </property>
+        <property name="mruCapable" type="string">
+            <column name="MRU_CAPABLE" length="1" not-null="true" />
+        </property>
+        <property name="groupName" type="string">
+            <column name="GROUP_NAME" length="40" />
+        </property>
+        <property name="whoModified" type="string">
+            <column name="WHO_MODIFIED" length="8" />
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column name="DATE_MODIFIED" />
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="appliesToOperation" type="string">
+            <column name="APPLIES_TO_OPERATION" length="1" not-null="true" />
+        </property>
+        <property name="appliesToNC" type="string">
+            <column name="APPLIES_TO_NC" length="1" not-null="true" />
+        </property>
+        <property name="appliesToRI" type="string">
+            <column name="APPLIES_TO_RI" length="1" not-null="true" />
+        </property>
+        <property name="appliesToIP" type="string">
+            <column name="APPLIES_TO_IP" length="1" not-null="true"  default="'F'"/>
+        </property>
+        <property name="appliesToCH" type="string">
+            <column name="APPLIES_TO_CH" length="1" not-null="true" />
+        </property>
+        <property name="appliesToCA" type="string">
+            <column name="APPLIES_TO_CA" length="1" not-null="true" />
+        </property>
+        <property name="appliesToAM" type="string">
+            <column name="APPLIES_TO_AM" length="1" not-null="true" />
+        </property>
+        <property name="appliesToDM" type="string">
+            <column name="APPLIES_TO_DM" length="1" not-null="true" />
+        </property>
+        <property name="appliesToGT" type="string">
+            <column name="APPLIES_TO_GT" length="1" not-null="true" />
+        </property>
+        <property name="appliesToSR" type="string">
+            <column name="APPLIES_TO_SR" length="1" not-null="true" default="'F'">
+                <comment>Applies To SR : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the SR module. When false it is not used in
+                    SR module.</comment>
+            </column>
+        </property>
+        <property name="dataCaptureLevel" type="string">
+            <column name="DATA_CAPTURE_LEVEL" length="1"/>
+        </property>
+        <property name="carryForwardData" type="string">
+            <column name="CARRY_FORWARD_DATA" length="1" not-null="true" default="'F'"/>
+        </property>
+        <property name="machineCapable" type="string">
+            <column length="1" name="MACHINE_CAPABLE"/>
+        </property>
+        <property name="machineDataRetrievalMethod" type="string">
+          <column length="1" name="MACHINE_DATA_RETRIEVAL_METHOD">
+            <comment>Retrieval Method: Radio button value where S means Static, P means Polling</comment>
+          </column>
+        </property>
+        <property name="machineDataDeviceId" type="string">
+          <column length="40" name="MACHINE_DATA_DEVICE_ID"/>
+        </property>
+        <property name="machineDataTestName" type="string">
+          <column length="40" name="MACHINE_DATA_TEST_NAME"/>
+        </property>
+        <property name="appliesToAPQ" type="string">
+            <column name="APPLIES_TO_APQ" length="1" not-null="true" default="'F'">
+                <comment>Applies To APQ : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the APQ module. When false it is not used in
+                    APQ module.</comment>
+            </column>
+        </property>
+        <property name="appliesToRSK" type="string">
+            <column name="APPLIES_TO_RSK" length="1" not-null="true" default="'F'">
+                <comment>Applies To RSK : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the RSK module. When false it is not used in
+                    RSK module.</comment>
+            </column>
+        </property>
+        <property name="appliesToFME" type="string">
+            <column name="APPLIES_TO_FME" length="1" not-null="true" default="'F'">
+                <comment>Applies To FME : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the FME module. When false it is not used in
+                    FME module.</comment>
+            </column>
+        </property>
+        <property name="appliesToCM" type="string">
+            <column name="APPLIES_TO_CM" length="1" not-null="true" default="'F'">
+                <comment>Applies To CM : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the CM module. When false it is not used in
+                    CM module.</comment>
+            </column>
+        </property>
+        <property name="toleranceValidation" type="string">
+            <column name="TOLERANCE_VALIDATION" length="1" default="'N'" not-null="true">
+                <comment> Tolerance validation type of data segment </comment>
+            </column>
+        </property>
+        <property name="appliesToFleetManagement" type="string">
+            <column name="APPLIES_TO_FLEET_MANAGEMENT" length="1" default="'F'">
+                <comment>Applies to Fleet Management</comment>
+            </column>
+        </property>
+        <property name="segmentStyle" type="string">
+            <column name="SEGMENT_STYLE" length="1" default="'F'">
+                <comment>Segment style: 'F' for Form Data, 'I' for Incremental</comment>
+            </column>
+        </property>
+        <property name="segmentStyleFormData" type="string">
+            <column name="SEGMENT_STYLE_FORM_DATA" length="1" default="'O'">
+                <comment>Segment style: 'O' for Data Only, 'H' for Maintain Maximum, 'L' for Maintain Minimum</comment>
+            </column>
+        </property>
+        <property name="segmentStyleHours" type="string">
+            <column name="SEGMENT_STYLE_HOURS" length="1" default="'F'">
+            </column>
+        </property>
+        <property name="segmentStyleUse" type="string">
+            <column name="SEGMENT_STYLE_USE" length="1" default="'F'">
+            </column>
+        </property>
+        <property name="appliesToSN" type="string">
+            <column name="APPLIES_TO_SN" length="1" not-null="true" default="'F'">
+                <comment>Applies To SN : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the SN module. When false it is not used in SN module.</comment>
+            </column>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_UI_ELEMENTS_PK" ON "G_UI_ELEMENTS" ("G_UI_ELEMENTS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_UI_ELEMENTS001" ON "G_UI_ELEMENTS" ("ELEMENT_ID", "REVISION") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_UI_ELEMENTS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE TRIGGER "G_UI_ELEMENTS_TRG" BEFORE INSERT ON G_UI_ELEMENTS FOR EACH ROW  WHEN ((NEW.G_UI_ELEMENTS_PK IS NULL) OR (NEW.G_UI_ELEMENTS_PK = 0)) BEGIN :NEW.G_UI_ELEMENTS_PK := G_UI_ELEMENTS_SEQ.NEXTVAL; END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

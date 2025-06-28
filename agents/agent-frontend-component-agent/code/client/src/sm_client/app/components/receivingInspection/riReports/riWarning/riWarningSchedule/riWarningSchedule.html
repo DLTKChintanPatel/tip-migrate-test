@@ -1,0 +1,147 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-sm-9 col-sm-9"></div>
+        <div class="col-md-2 col-sm-2" style="float: right;">
+            <button id='riWarningScheduleButton1' type="button" class="btn btn-default" title="{{vari[0].CANCEL}}"
+            (mousedown)="cancelSaving()" [disabled]="screenIsViewOnly || !recordEdited">
+                {{vari[0].CANCEL}}
+            </button>
+            <button id='riWarningScheduleButton2' type="button" class="btn btn-default" title="{{vari[0].SAVE}}"
+                (click)="saveScheduleData()" [disabled]="screenIsViewOnly || !recordEdited">
+                {{vari[0].SAVE}}
+            </button>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-6 col-md-6">
+            <div class="row margin-btn-rows">
+                <div class="col-md-4" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel"
+                        title="{{vari[0].SCHEDULE_TYPE}}">{{vari[0].SCHEDULE_TYPE}}</label>
+                </div>
+                <div class="col-md-3">
+                    <select id='riWarningScheduleDropdown1' class="form-control" [disabled]="screenIsViewOnly"
+                        [(ngModel)]="tRIWarningOptions.ScheduleType" (change)="valueChanged()"
+                        (focus)="helpModalListener(vari[0].SCHEDULE_TYPE, 'Schedule_Type', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:0')" >
+                        <option *ngFor="let select of scheduledTypes" [value]="select">{{select}}</option>
+                    </select>
+                </div>
+                <div class="col-md-3" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel"
+                        title="{{vari[0].SCHEDULE_INTERVAL}}"
+                        *ngIf="tRIWarningOptions.ScheduleType" >{{vari[0].SCHEDULE_INTERVAL}}</label>
+                </div>
+                <div *ngIf="tRIWarningOptions.ScheduleType == 'Weekly'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <select id='riWarningScheduleDropdown2' [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDay"
+                            (change)="valueChanged()" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:1')">
+                            <option *ngFor="let select of daysList" [value]="select">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div *ngIf="tRIWarningOptions.ScheduleType == 'Monthly'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <select id='riWarningScheduleDropdown3' [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="ScheduleDate"
+                            (change)="valueChanged()" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:2')">
+                            <option *ngFor="let select of monthList" [ngValue]="select">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div
+                    *ngIf="tRIWarningOptions.ScheduleType == 'Minutes' || tRIWarningOptions.ScheduleType == 'Hours'">
+                    <div class="col-md-2" style="padding-left: 0;">
+                        <input id='riWarningSchedule1' [disabled]="screenIsViewOnly" type="text" validate-number class="form-control"
+                            (change)="hourMinuteTimeValidation()"
+                            onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                            [(ngModel)]="ScheduleIntervalNumber" style="color: rgb(153, 153, 153);"
+                            (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:3')">
+                    </div>
+                </div>
+                <div
+                    *ngIf="tRIWarningOptions.ScheduleType == 'Daily' || tRIWarningOptions.ScheduleType == 'Weekly' || tRIWarningOptions.ScheduleType == 'Monthly'">
+                    <div class="col-md-3" style="padding-left: 0;">
+                        <input id='riWarningSchedule2' [disabled]="screenIsViewOnly" type="time" class="form-control"
+                            [(ngModel)]="ScheduleTime" style="color: rgb(153, 153, 153);" (change)="valueChanged()"
+                            step="1" (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:4')">
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" title="{{vari[0].LOGGING_LEVEL}}">{{vari[0].LOGGING_LEVEL}}</label>
+                </div>
+                <div class="col-md-3">
+                    <select id='riWarningScheduleDropdown4' [disabled]="screenIsViewOnly" class="form-control" (change)="valueChanged()" [disabled]="screenIsViewOnly" [(ngModel)]="tRIWarningOptions.ErrorLoggingName"
+                    (focus)="helpModalListener(vari[0].LOGGING_LEVEL, 'LOGGING_LEVEL', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:5')">
+                            <option *ngFor="let select of loggingLevel" [value]="select">{{select}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" title="{{vari[0].PAGE_CONTENT}}">{{vari[0].EMAIL_PAGE_CONTENT}}</label>
+                </div>
+                <div class="col-md-8">
+                    <input id='riWarningSchedule3' [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="PageContent" (change)="valueChanged()"
+                    (focus)="helpModalListener(vari[0].EMAIL_PAGE_CONTENT, 'CONTENT', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:7')"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-5 col-md-5">
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label>
+                </div>
+                <div class="col-md-5">
+                    <input id='riWarningSchedule4' class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus"
+                    (focus)="helpModalListener(vari[0].AGENT_STATUS, 'AGENT_STATUS', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:8')"/>    
+                </div>
+                <div class="col-md-2">
+                    <button id='riWarningScheduleButton3' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="getAgentDetailRiWarningSchedule()"><i class="fa fa-refresh"></i></button>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" title="{{vari[0].LAST_COMPLETE_TIME}}">{{vari[0].LAST_COMPLETE_TIME}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input id='riWarningSchedule5' class="form-control" [disabled]="true" [(ngModel)]="queryData.lastRunTime"
+                    (focus)="helpModalListener(vari[0].LAST_COMPLETE_TIME, 'LAST_COMPLETE_TIME', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:9')"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-5" style="text-align:right; padding-top:8px">
+                    <label class="wrap-lablel" title="{{vari[0].NEXT_START_TIME}}">{{vari[0].NEXT_START_TIME}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input id='riWarningSchedule6' class="form-control" [disabled]="true" [(ngModel)]="queryData.nextStartTime"
+                    (focus)="helpModalListener(vari[0].NEXT_START_TIME, 'Next_Start_Time', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:10')" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-9 col-sm-9"></div>
+        <div class="col-md-3 col-sm-3" style="float: right;">
+            <button id='riWarningScheduleButton4' type="button" class="btn btn-default" (click)="changeAgentStatus()" [disabled]="screenIsViewOnly || queryData.agentStatus == 'RunOnce'">
+                {{queryData.agentStatus == 'Stopped' || queryData.agentStatus == 'RunOnce' ? vari[0].ACTIVE_AGENT : vari[0].DEACTIVATE_AGENT}}
+            </button>
+            <button id='riWarningScheduleButton5' type="button" class="btn btn-default" (click)="triggerRunOnce()"
+                [disabled]="screenIsViewOnly || queryData.agentStatus != 'Stopped'">
+                {{vari[0].RUN_ONCE}}
+            </button>
+        </div>
+    </div>
+</div>
+<style>
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        margin: 0;
+    }
+</style>

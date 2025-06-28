@@ -1,0 +1,99 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && queryData()">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box id='manufacturerQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
+                </span>
+                <label>
+                    <dx-check-box id='manufacturerQueryCheckbox2' [(value)]="domain.active" text={{vari[0].ACTIVE}}></dx-check-box>
+                </label>
+                <button id='manufacturerQueryButton1' type="button" class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='manufacturerQueryButton2' type="submit" class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].MANUFACTURER}}</label>
+                <input id='manufacturerQuery1' type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.manufacturer"
+                    maxlength='25'  name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', '5bfa3004642424e58e1beb9a15f4cd8c25bec03f7160788f06a1ce82f04b3dba:0')" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].DESCRIPTION}}</label>
+                <input id='manufacturerQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.manufacturerDesc" maxlength='40'  name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5bfa3004642424e58e1beb9a15f4cd8c25bec03f7160788f06a1ce82f04b3dba:1')" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].CITY}}</label>
+                <input id='manufacturerQuery3' type="text" class="form-control" [(ngModel)]="domain.queryData.city" maxlength='30'  name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].CITY, 'City', '5bfa3004642424e58e1beb9a15f4cd8c25bec03f7160788f06a1ce82f04b3dba:2')" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].STATE}}</label>
+                <input id='manufacturerQuery4' type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.state"
+                    maxlength='2'  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STATE, 'State', '5bfa3004642424e58e1beb9a15f4cd8c25bec03f7160788f06a1ce82f04b3dba:3')" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].ZIP_CODE}}</label>
+                <input id='manufacturerQuery5' type="text" class="form-control" [(ngModel)]="domain.queryData.zip" maxlength='20'  name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].ZIP_CODE, 'Zip', '5bfa3004642424e58e1beb9a15f4cd8c25bec03f7160788f06a1ce82f04b3dba:4')" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].COUNTRY_CODE}}</label>
+                <input id='manufacturerQuery6' type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.country"
+                    maxlength='30'  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', '5bfa3004642424e58e1beb9a15f4cd8c25bec03f7160788f06a1ce82f04b3dba:5')" />
+                <span (click)="openCountryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].ISSUING_AGENCY_CODE}}</label>
+                <select id='manufacturerQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.issuingAgencyCode" [disabled]="queryIssuingDisabled()"
+                    (focus)="helpModalListener(vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', '5bfa3004642424e58e1beb9a15f4cd8c25bec03f7160788f06a1ce82f04b3dba:6')" >
+                        <option value="{{option}}" *ngFor="let option of issuingAgencyCodeOptions">{{option}}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].ENTERPRISE_IDENTIFIER}}</label>
+                <input id='manufacturerQuery7' type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.enterpriseIdentifier"
+                    maxlength='40'  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ENTERPRISE_IDENTIFIER, 'Enterprise_Identifier', '5bfa3004642424e58e1beb9a15f4cd8c25bec03f7160788f06a1ce82f04b3dba:7')" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-country-code-find-form 
+    [lang]="vari[0]" (onOkClicked)="countryCodeGridClickOK($event)"> 
+</tip-country-code-find-form>

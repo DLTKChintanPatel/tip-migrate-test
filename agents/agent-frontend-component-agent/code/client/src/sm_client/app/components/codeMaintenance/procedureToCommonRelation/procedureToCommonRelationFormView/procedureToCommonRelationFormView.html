@@ -1,0 +1,67 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <button id='procedureToCommonRelationFormViewButton1' class="btn btn-md btn-sm btn-primary" [disabled]="domain.viewOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openCommonCriteriaFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='procedureToCommonRelationFormViewButton2' class="btn" [disabled]="relationDataEdited == true || domain.viewOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
+                    (click)="addCriteriaRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='procedureToCommonRelationFormViewButton3' class="btn" [disabled]="relationDataEdited == true  || domain.viewOnly || disableDeleteButton || !domain.currentSelectedRecord || (domain.currentSelectedRecord && !domain.currentSelectedRecord.commDesc)"
+                    (click)="deleteCriteriaRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='procedureToCommonRelationFormViewButton4' class="btn" [disabled]="relationDataEdited == false || domain.viewOnly"
+                    (click)="saveProcedureToCommonRelationClick()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='procedureToCommonRelationFormViewButton5' class="btn" [disabled]="relationDataEdited == false || domain.viewOnly"
+                    (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid 
+                [gridContainer]="procedureToCommonCodeRelGridContainer"
+                [gridConfig]="procedureToCommCodeRelGridConfig"
+                [results]="procedureToCommonRelationGridData"
+                [stateGenericName]="procedureToCommonCodeRelGenericName"
+                [gridHelper]="procedureToCommCodeRelGridHelper"
+                [templates]="[
+                    {templateName: 'critCodeViewTemplate', template: critCodeViewTemplate},
+                    {templateName: 'critCodeEditTemplate', template: critCodeEditTemplate}
+                ]"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #critCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  *ngIf="!domain.viewOnly && (options.data.businessUnit == userData.businessUnit)" 
+           class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openCommonCriteriaFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #critCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.critCode" [maxLength]="20" (onValueChanged)="onCritCodeValueChanged($event)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i  *ngIf="!domain.viewOnly && (options.data.businessUnit == userData.businessUnit)"
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openCommonCriteriaFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)" *ngIf="commonCriteriaFindForm.componentLoaded"></tip-common-criteria-find-form>

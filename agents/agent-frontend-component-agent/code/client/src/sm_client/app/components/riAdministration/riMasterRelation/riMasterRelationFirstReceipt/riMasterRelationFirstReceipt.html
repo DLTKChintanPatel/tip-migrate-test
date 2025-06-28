@@ -1,0 +1,175 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    
+    <div id="reporting" class=" white-bk" style="padding:20px">
+        <div class="row margin-btn-rows">   
+            <div class="col-md-8 col-sm-9">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6">
+                        <label class="wrap-lablel" style="float: right">{{vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING}}</label>
+                    </div>
+                    <div class="col-md-1 col-sm-6">
+                        <input id='riMasterRelationFirstReceipt1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.record.useAsFirstRcpt" (ngModelChange)="actuallyDataChanged()" 
+                        [disabled]="domain.readOnly" (focus)="helpModalListener(vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING, 'Record_used_in_First_Receipt', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:0')">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6">
+                        <label class="wrap-lablel" style="float: right">{{vari[0].DATE_OF_FIRST_RECEIPT}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <tip-date-field
+                            inputId="riMasterRelationFirstReceipt2"
+                            className="form-control"
+                            [(value)]="domain.record.firstDate"
+                            (onValueChanged)="actuallyDataChanged()"
+                            [readOnly]="domain.readOnly" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_OF_FIRST_RECEIPT, 'Date_First_Receipt', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:1')">
+                        </tip-date-field>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6">
+                        <label class="wrap-lablel" style="float: right">{{vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT}}</label>
+                    </div>
+                    <div class="col-md-1 col-sm-6">
+                        <input id='riMasterRelationFirstReceipt3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.record.forceFOnNextR" (ngModelChange)="actuallyDataChanged()" [disabled]="domain.readOnly"
+                        (focus)="helpModalListener(vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT, 'Mark_Inspection_Type', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:2')" >
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">  
+            <div class="col-md-7 col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].REVISION}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].REVISION}}</label>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <input id='riMasterRelationFirstReceipt4' type="text" validate-number class="form-control" [(ngModel)]="domain.record.frstRcptRev" readOnly
+                            (focus)="helpModalListener(vari[0].REVISION, 'Revision', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:3')" >
+                        </div>
+                        <div class="col-md-2 col-sm-6">
+                            <button id='riMasterRelationFirstReceiptButton1' class="btn btn-md btn-default" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'" [disabled]="domain.isNewRecord()" 
+                            (click)="getFirstReceiptAuditList()">{{ vari[0].AUDIT_TRAIL }}</button>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].DATE_REVISED}}</label>
+                        </div>
+                        <div class="col-md-7 col-sm-6">
+                            <input id='riMasterRelationFirstReceipt5' type="text" class="form-control" [(ngModel)]="this.domain.record.frstRcptDateMod" readOnly name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:4')" >
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-4 col-sm-6">
+                            <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].REVISED_BY}}</label>
+                        </div>
+                        <div class="col-md-7 col-sm-6">
+                            <input id='riMasterRelationFirstReceipt6' type="text" class="form-control" [(ngModel)]="domain.record.frstRcptWhoMod" readOnly name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:5')" >
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+
+</tip-code-maintenance-form-view>
+
+<!-- Audit Trail Modal -->
+<div class="modal" id="firstReceiptAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].FIRST_RECEIPT_HISTORY}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row margin-btn-rows">  
+                    <div class="col-md-2 col-sm-3">
+                        <label class="wrap-lablel" style="float: right">{{vari[0].PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3">
+                        <input id='riMasterRelationFirstReceipt7' type="text" class="form-control" [ngModel]="domain.record.partNumber" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:6')">
+                    </div>
+                    <div class="col-md-2 col-sm-2">
+                        <label class="wrap-lablel" style="float: right">{{ vari[0].MANUFACTURER }}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-4">
+                        <input id='riMasterRelationFirstReceipt8' type="text" class="form-control" [ngModel]="domain.record.manufacturer" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:7')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">  
+                    <div class="col-md-2 col-sm-3">
+                        <label class="wrap-lablel" style="float: right">{{vari[0].PART_REVISION}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3">
+                        <input id='riMasterRelationFirstReceipt9' type="text" class="form-control" maxlength = "20" [ngModel]="domain.record.partRevision" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:8')" >
+                    </div>
+                    <div class="col-md-2 col-sm-3">
+                        <label class="wrap-lablel" style="float: right">{{ vari[0].SUPPLIER }}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3">
+                        <input id='riMasterRelationFirstReceipt10' type="text" class="form-control" [ngModel]="domain.record.supplier" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:9')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">  
+                    <div class="col-md-2 col-sm-3">
+                        <label class="wrap-lablel" style="float: right">{{vari[0].SITE_CODE}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3">
+                        <input id='riMasterRelationFirstReceipt11' type="text" class="form-control" [ngModel]="domain.record.siteCode" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:10')" >
+                    </div>
+                    <div class="col-md-2 col-sm-3">
+                        <label class="wrap-lablel" style="float: right">{{ vari[0].REVISION }}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3">
+                        <input id='riMasterRelationFirstReceipt12' type="text" validate-number class="form-control" [ngModel]="domain.record.partRevision" readonly
+                        (focus)="helpModalListener(vari[0].REVISION, 'Revision', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:11')">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">  
+                    <div class="col-md-2 col-sm-3">
+                        <label class="wrap-lablel" style="float: right">{{vari[0].STATUS}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3">
+                        <input id='riMasterRelationFirstReceipt13' type="text" class="form-control" [ngModel]="domain.record.rstatus" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].STATUS, 'Status_Code', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:12')" > 
+                    </div>
+                    <div class="col-md-2 col-sm-3">
+                        <label class="wrap-lablel" style="float: right">{{ vari[0].ASSIGNED_TO }}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3">
+                        <input id='riMasterRelationFirstReceipt14' type="text" class="form-control" [ngModel]="domain.record.frstRcptWhoMod" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:13')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tip-grid 
+                            #dataGridHist
+                            [gridContainer]="auditRiMasterRelationFirstReceiptGridContainer"
+                            [gridConfig]="firstReceiptHistoryListGridConfig"
+                            [results]="firstReceiptHistoryList"
+                            [stateGenericName]="auditRiMasterRelationFirstReceiptGridGenericeName"
+                            [gridHelper]="auditRiMasterRelationListGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='riMasterRelationFirstReceiptButton2' type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

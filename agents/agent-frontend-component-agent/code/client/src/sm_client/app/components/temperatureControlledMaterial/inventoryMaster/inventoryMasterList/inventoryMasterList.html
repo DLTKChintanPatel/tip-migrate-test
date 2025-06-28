@@ -1,0 +1,337 @@
+<!-- --ignore-html-conversion -->
+<div id="">
+    <div class="row">
+        <div class="col-md-1 col-sm-1"></div>
+        <div class="col-md-11 col-sm-11">
+            <div class="equal-margin form-group-checkbox pl128 active-box">
+                <dx-check-box id='inventoryMasterListCheckbox1'
+                    [(value)]="domain.containerOpened"
+                    (onValueChanged)="checkBoxToggled($event)"
+                    (focus)="helpModalListener(vari[0].CONTAINER_OPENED, 'Container_Opened')" ></dx-check-box>&nbsp;
+                <label attr.title="{{vari[0].CONTAINER_OPENED}}">{{vari[0].CONTAINER_OPENED}}</label>
+            </div>
+        </div>
+    </div>
+    <div id="QueryParentId" class="white-bk">
+        <tip-query-builder
+            [queryBuilderConfig]="queryArg"
+            [quickFindQuery]="domain.qfQuery"
+            (query)="queryData($event)"
+            (barCodeHandle)="barCodeHandleMethod()"
+            (clearQuery)="clearQuery()"
+            [lang]="vari[0]">
+        </tip-query-builder>
+    </div>
+    <div style="clear: both;"></div>
+    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+        <div class="pull-right">
+            <button id='inventoryMasterListButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.isScreenReadOnly" 
+                (click)="massUpdateOpen()" >{{vari[0].MASS_UPDATE}}</button>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class='col-xs-12'>
+            <tip-grid    
+                [gridContainer]="inventoryMasterListGridContainer"
+                [gridConfig]="inventoryMasterListGridConfig"
+                [results]="domain.inventoryMasterListGridData"
+                [stateGenericName]="inventoryMasterListGenericName"
+                [gridHelper]="inventoryMasterListGridHelper"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<!-- Mass Update modal -->
+<div class="modal" id="inventoryMassUpdateModal" tabindex="-1" role="dialog" data-backdrop="static"
+     aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">{{vari[0].MASS_REQ_UPDATE}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <div class = "row">
+                                    <div class = "col-md-6">
+                                        <label>{{vari[0].REQUALIFICATION}}</label>
+                                        <input id='inventoryMasterList1' type="radio" name="massUpdateType" [(ngModel)]="massUpdateType" [disabled]="!requalificationEnabled" value="requalification"/>
+                                    </div>
+                                    <div class = "col-md-6">
+                                        <label>{{vari[0].UPDATE}}</label>
+                                        <input id='inventoryMasterList2' type="radio" name="massUpdateType" [(ngModel)]="massUpdateType" [disabled]="!requalificationEnabled" value="update"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class = "col-md-6">
+                                <label class="formText">{{vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
+                                <tip-date-field
+                                    inputId="newShelfLife"
+                                    className="form-control"
+                                    [(value)]="newShelfLifeExpirationDate"
+                                    [readOnly]="!allowShelfLifeExpEdit || statusUpdateOnly" 
+                                    width="80%">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <div class = "row">
+                                    <div class = "col-md-6">
+                                        <label>{{vari[0].INVENTORY_STATUS}}</label>
+                                    </div>
+                                    <div class = "col-md-6">
+                                        <select id='inventoryMasterListDropdown1' class="form-control" [(ngModel)]="newInvnStatus">
+                                            <option *ngFor="let option of domain.inventoryStatusListForChangeStatus" [value]="option">{{option}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class = "col-md-6">
+                                <label class="formText">{{vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
+                                <tip-date-field
+                                    [(value)]="newShelfLifeWipExpirationDate"
+                                    type="datetime"
+                                    [cssClassMap]="{'form-control': true}"
+                                    width="80%">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <fieldset class="scheduler-border">
+                            <div class="row margin-btn-rows" style="padding-left:1.2em">
+                                <label class="formText">{{vari[0].NEW_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
+                                <input id="newRoomMinutes" type="text" validate-number class="form-control" [disabled]="!allowEditRemainingRoomMinutes || remainingRoomMinutesUpdate || statusUpdateOnly" 
+                                    [(ngModel)]="newRemainingRoomMinutes" (keypress)="onKeyPress($event)" style="width:80%">
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <fieldset class="scheduler-border" style="width:80%">
+                                    <div class ="row margin-btn-rows">
+                                        <div class = "col-md-6">
+                                            <label class="formText">{{vari[0].REMAINING_MECHANICAL_LIFE_MINUTES_UPDATE}}</label>
+                                            <input id='inventoryMasterList3' type="text" validate-number [(ngModel)]="remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
+                                                    [disabled]="!allowEditRemainingRoomMinutes || newRemainingRoomMinutes || statusUpdateOnly" class="form-control" style="width:80%">
+                                        </div>
+                                        <div class ="col-md-6">
+                                            <label>{{vari[0].INCREASE}}</label>
+                                            <label class="switch">
+                                                <input id="increaseRemRoomMins" type="checkbox" [disabled]="!allowEditRemainingRoomMinutes || newRemainingRoomMinutes || statusUpdateOnly"
+                                                    (click)="triggerRoomMinIncDec()" [checked]="increaseRemRoomMins" />
+                                                <span class="slider round"></span>
+                                            </label> <br>
+                                            <label>{{vari[0].DECREASE}}</label>
+                                            <label class="switch">
+                                                <input id="decreaseRemRoomMins" type="checkbox" [disabled]="!allowEditRemainingRoomMinutes || newRemainingRoomMinutes || statusUpdateOnly" 
+                                                    (click)="triggerRoomMinIncDec()" [checked]="decreaseRemRoomMins"/>
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6 col-md-offset-6">
+                                <label class="formText">{{vari[0].NEW_STORAGE_LIFE_EXPIRATION_DATE}}</label>
+                                <tip-date-field
+                                    inputId="newStorageLife"
+                                    className="form-control"
+                                    [(value)]="newStorageLifeExpirationDate"
+                                    [readOnly]="!allowShelfLifeExpEdit || statusUpdateOnly" 
+                                    width="80%">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <fieldset class="scheduler-border">
+                            <div class="row margin-btn-rows" style="padding-left:1.2em">
+                                <label class="formText">{{vari[0].NEW_REMAINING_HANDLING_LIFE_MINUTES}}</label>
+                                <input id="newHandlingLifeMinutes" type="text" validate-number class="form-control" [disabled]="!allowEditRemainingRoomMinutes || remainingHandlingLifeMinutesUpdate || statusUpdateOnly" 
+                                        [(ngModel)]="newRemainingHandlingLifeMinutes" (keypress)="onKeyPress($event)" style="width:80%">
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <fieldset class="scheduler-border" style="width:80%">
+                                    <div class ="row margin-btn-rows">
+                                        <div class="col-md-6">
+                                            <label class="formText">{{vari[0].REMAINING_HANDLING_LIFE_MINUTES_UPDATE}}</label>
+                                            <input id='inventoryMasterList11' type="text" validate-number [(ngModel)]="remainingHandlingLifeMinutesUpdate" (keypress)="onKeyPress($event)"
+                                                    [disabled]="!allowEditRemainingRoomMinutes || newRemainingHandlingLifeMinutes || statusUpdateOnly" class="form-control" style="width:80%">
+                                        </div>
+                                        <div class ="col-md-6">
+                                            <label>{{vari[0].INCREASE}}</label>
+                                            <label class="switch">
+                                                <input id="increaseRemHandlingLifeMins" type="checkbox" [disabled]="!allowEditRemainingRoomMinutes || newRemainingHandlingLifeMinutes || statusUpdateOnly"
+                                                    (click)="triggerHandlingLifeMinIncDec()" [checked]="increaseRemHandlingLifeMins" />
+                                                <span class="slider round"></span>
+                                            </label> <br>
+                                            <label>{{vari[0].DECREASE}}</label>
+                                            <label class="switch">
+                                                <input id="decreaseRemHandlingLifeMins" type="checkbox" [disabled]="!allowEditRemainingRoomMinutes || newRemainingHandlingLifeMinutes || statusUpdateOnly" 
+                                                    (click)="triggerHandlingLifeMinIncDec()" [checked]="decreaseRemHandlingLifeMins"/>
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <div class="row margin-btn-rows">
+                            <fieldset class="scheduler-border">
+                                <div class="col-md-6">
+                                    <label class="formText">{{vari[0].INVETORY_MASTER_SHELF_LIFE_CALCULATION_DATE}}</label>
+                                    <div class="form-group col-xs-12 col-sm-6 col-md-6" *ngFor="let option of shelfLifeCalcDateTypeOptions">
+                                        <input id='inventoryMasterList4' 
+											type="radio" 
+											name="shelfLifeCalcDateType" 
+											[(ngModel)]="shelfLifeCalcDateType" 
+											[value]="option.displayKey || option"
+											(ngModelChange)="handleMassUpdateShelfLifeCalcDateTypeChange()" />
+										{{option.displayValue || option}}
+                                    </div>
+                                </div>
+                                <div class="col-md-6 form-inline">
+                                    <label class="formText">{{vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED}}</label>
+                                    <br>
+                                    <tip-date-field
+                                        [(value)]="dateOfInvManRecShi"
+                                        type="datetime"
+                                        showMessageInModal="true"
+                                        [cssClassMap]="{'form-control': true}">
+                                    </tip-date-field>
+                                    <button id='inventoryMasterListButton2' class="btn btn-default" attr.title="{{vari[0].REFRESH}}"
+                                            [disabled]="dateOfInvManRecShi == null" (click)="confirmShelfLifeExpirationRecalculation()">
+                                        <i class="fa fa-refresh"></i>
+                                    </button>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-3">
+                                <label>{{vari[0].PRE_RELEASE_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input id='inventoryMasterList5' type="text" [(ngModel)]="preReleaseNumberUpdate" [disabled]="clearPreReleaseNumber == 'T'" 
+                                        capitalize="true" class="form-control" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <label>
+                                <input id='inventoryMasterList6' type="checkbox" [(ngModel)]="clearPreReleaseNumber" (ngModelChange)="preReleaseNumberUpdate = ''"
+                                        tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:5')">
+                                {{vari[0].CLEAR_EXISTING}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <fieldset class="scheduler-border">
+                            <div class="row margin-btn-rows" style="padding-left:1.2em">
+                                <label class="formText">{{vari[0].NEW_REMAINING_CONTAINER_QUANTITY}}</label>
+                                <input id="inventoryMasterList7" type="text" class="form-control" style="width:80%" 
+                                    validate-number min="0" makeValidFloatingPointData [integerLen]="10" [floatLen]="4" 
+                                    [(ngModel)]="newRemainingContainerQty" [disabled]="remainingContainerQtyUpdate || statusUpdateOnly">
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <fieldset class="scheduler-border" style="width:80%">
+                                    <div class ="row margin-btn-rows">
+                                        <div class="col-md-6">
+                                            <label class="formText">{{vari[0].REMAINING_CONTAINER_QTY_UPDATE}}</label>
+                                            <input id='inventoryMasterList8' type="text" class="form-control" style="width:80%" 
+                                            validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="4" 
+                                                [(ngModel)]="remainingContainerQtyUpdate" [disabled]="newRemainingContainerQty || statusUpdateOnly">
+                                        </div>
+                                        <div class ="col-md-6">
+                                            <label>{{vari[0].INCREASE}}</label>
+                                            <label class="switch">
+                                                <input id="inventoryMasterList9" type="checkbox" [disabled]="newRemainingContainerQty || statusUpdateOnly"
+                                                    (click)="triggerContainerQtyIncDec()" [checked]="increaseRemContainerQty"/>
+                                                <span class="slider round"></span>
+                                            </label> <br>
+                                            <label>{{vari[0].DECREASE}}</label>
+                                            <label class="switch">
+                                                <input id="inventoryMasterList10" type="checkbox" [disabled]="newRemainingContainerQty || statusUpdateOnly" 
+                                                    (click)="triggerContainerQtyIncDec()" [checked]="decreaseRemContainerQty"/>
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+							<div class="margin-btn-rows width-percentage-80">
+								<label class="wrap-lablel" attr.title="{{vari[0].REASON_FOR_ADJUSTMENT}}" >{{vari[0].REASON_FOR_ADJUSTMENT}}</label>
+								<textarea id="massUpdateReasonForAdjustmentTextId" 
+									[ngClass]="{'required-field': isReasonForAdjustmentRequired()}"
+									[(ngModel)]="massReasonForAdjustmentOfContainerQty" 
+									rows="5" maxlength="200"
+									class="form-control textarea-smaller">
+								</textarea>
+							</div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class = "row margin-btn-rows">
+                    <div class = "col-md-12">
+                        <div class="divider py-1 bg-dark"><hr></div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class = "col-md-4"> 
+                        <label for="" >{{ vari[0].COMMENTS }}</label>
+                        <div id="massCommentsContainer">
+                            <dx-html-editor id='inventoryMasterListHTMLEditor1' #massCommentsEditor
+                                [(value)]="massCommentsText">
+                            </dx-html-editor>
+                        </div>
+                        <tip-attachment-bar #inventoryMassUpdateAttachement
+                            [(settings)]="attachmentSettings"
+                            (saveAttachmentGrp)="attachmentSaveEvent($event)"
+                            [vari]="vari">
+                        </tip-attachment-bar>
+                    </div>
+                    <div class = "col-md-8">
+                        <div *ngIf = "showWarningMsgForRequalification">
+                            <div class="text-danger">{{vari[0].WARNING_MSG_FOR_REQUALIFICATION}}</div>
+                        </div>
+                        <div>
+                            <tip-grid
+                                [gridContainer]="inventoryMasterMassListGridContainer"
+                                [gridConfig]="inventoryMasterMassListGridConfig"
+                                [results]="selectedRowsDataForMassUpdate"
+                                [stateGenericName]="inventoryMasterMassListGenericName"
+                                [gridHelper]="inventoryMasterMassListGridHelper"
+                                [lang]="vari[0]">
+                            </tip-grid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='inventoryMasterListButton3' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal" (click)="resetMassUpdateData()">
+                    <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
+                </button>
+                <button id='inventoryMasterListButton4' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" 
+                    (click)="massUpdateClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-condition-format [lang]="vari[0]" moduleType="TCM_INVENTORY_MASTER" [isQueryViewOnly]="false" [currentDate]="currentDate"
+                        (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
+</tip-condition-format>

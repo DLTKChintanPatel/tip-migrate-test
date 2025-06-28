@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-6 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input id="notifiTempltReassigned" type="text" class="form-control" [disabled]="domain.isScreenReadOnly" 
+                        [(ngModel)]="domain.currentSelectedRecord.notifiTempltReassigned" (ngModelChange)="dataModified()" 
+                        (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" (blur)="validateNotificationTemplate('notifiTempltReassigned')"/>
+                    <span (click)="openNotificationTemplateFindForm()" [hidden]="domain.isScreenReadOnly" 
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-12 col-sm-12">
+                    <input id='rskTypeNotification1' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly" 
+                        [(ngModel)]="domain.currentSelectedRecord.useEmailForRsk" (ngModelChange)="dataModified()" 
+                        (focus)="helpModalListener(vari[0].SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments')" />
+                    <label attr.title="{{vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
+                        {{vari[0].SEND_EMAILS_WITH_RSK_REASSIGNMENTS}}
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-notification-template-find-form *ngIf="notificationTemplateFindForm.componentLoaded"
+    [lang]="vari[0]"
+    moduleType="RSK"
+    (onOkClicked)="notificationTemplateGridClickOK($event)">
+</tip-notification-template-find-form>

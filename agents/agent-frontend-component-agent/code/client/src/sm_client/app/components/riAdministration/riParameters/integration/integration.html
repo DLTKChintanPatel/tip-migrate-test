@@ -1,0 +1,220 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border"> {{vari[0].GENERAL}} </legend>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label>
+                        <input id='integration1' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.usingNcTrace"
+                        (focus)="helpModalListener(vari[0].IS_NC_BEING_USED_WITHIN_RI, 'Is_NC_Used_within_IP_RI_SN_Mod', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:0')" />
+                    {{vari[0].IS_NC_BEING_USED_WITHIN_RI}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label>
+                        <input id='integration2' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.usingNcTrace == 'F'" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.preventCompleteWoNc"
+                        (focus)="helpModalListener(vari[0].PREVENT_AN_INSPECTION_FROM_BEING_COMPLETED_WITH_FAILED_CRITERIA_AND_NO_NC_LINKED_TO_THE_INSPECTION, 'Prevent_Insp_Comp_with_Failed_Crit', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:1')"/>
+                    {{vari[0].PREVENT_AN_INSPECTION_FROM_BEING_COMPLETED_WITH_FAILED_CRITERIA_AND_NO_NC_LINKED_TO_THE_INSPECTION}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label>
+                        <input id='integration3' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.holdOpenInMrb"
+                        (focus)="helpModalListener(vari[0].PREVENT_AN_INSPECTION_FROM_BEING_COMPLETED_IF_DISPOSITION_QUANTITY_NCR_IS_GREATER_THAN_ZERO, 'Prevent_Insp_Completed_NCR_is', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:2')"/>
+                    {{vari[0].PREVENT_AN_INSPECTION_FROM_BEING_COMPLETED_IF_DISPOSITION_QUANTITY_NCR_IS_GREATER_THAN_ZERO}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label>
+                        <input id='integration4' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.usingNcTrace == 'F'" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.allowNcWoMrb"
+                        (focus)="helpModalListener(vari[0].ALLOW_GENERATION_OF_NONCONFORMANCES_FOR_QUANTITIES_GREATER_THAN_THE_CURRENT_NC_FIELD, 'Allow_Generation_of_NC_Quantities_Greater', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:3')" />
+                    {{vari[0].ALLOW_GENERATION_OF_NONCONFORMANCES_FOR_QUANTITIES_GREATER_THAN_THE_CURRENT_NC_FIELD}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label>
+                        <input id='integration5' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activatePurchOutbound"
+                        (focus)="helpModalListener(vari[0].CREATE_OUTBOUND_PURCHASING_DETAIL_CHANGE_RECORDS, 'Create_Outbound_Purchase_Detail', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:4')" />
+                    {{vari[0].CREATE_OUTBOUND_PURCHASING_DETAIL_CHANGE_RECORDS}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label>
+                        <input id='integration6' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.enableConfigUpdate"
+                        (focus)="helpModalListener(vari[0].ENABLE_CONFIGURATION_UPDATES_FROM_INSPECTION_TRANSACTIONS, 'Enable_Config_Updates_from', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:5')" />
+                    {{vari[0].ENABLE_CONFIGURATION_UPDATES_FROM_INSPECTION_TRANSACTIONS}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label><input id='integration7' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                  tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
+                                  [(ngModel)]="domain.currentSelectedRevision.promptToAssociateInventory"
+                                  (focus)="helpModalListener(vari[0].PROMPT_TO_ASSOCIATE_INVENTORY, 'PROMPT_TO_ASSOCIATE_INVENTORY', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:6')" />
+                        {{vari[0].PROMPT_TO_ASSOCIATE_INVENTORY}}</label>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border"> {{vari[0].TEXT_FLOW_TO_NC}} </legend>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label>
+                        <input id='integration8' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.usingNcTrace == 'F'" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.critInstToNc"
+                        (focus)="helpModalListener(vari[0].TRANSFER_CRITERIA_INSTRUCTION_TEXT_WHEN_GENERATING_A_NONCONFORMANCES, 'Transfer_Crit_Instr_When_Gen_NC', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:7')" />
+                    {{vari[0].TRANSFER_CRITERIA_INSTRUCTION_TEXT_WHEN_GENERATING_A_NONCONFORMANCES}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label>
+                        <input id='integration9' type="checkbox" [disabled]="isFieldDisabled()|| domain.currentSelectedRevision.usingNcTrace == 'F' || domain.currentSelectedRevision.critInstToNc == 'F'" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.critInstHeaderToNc"
+                        (focus)="helpModalListener(vari[0].INCLUDE_A_HEADER_WHEN_INSTRUCTIONS_FLOW_OVER, 'Include_a_Header', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:8')" />
+                    {{vari[0].INCLUDE_A_HEADER_WHEN_INSTRUCTIONS_FLOW_OVER}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label>
+                        <input id='integration10' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.usingNcTrace == 'F'" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.critRmrkToNc"
+                        (focus)="helpModalListener(vari[0].TRANSFER_CRITERIA_REMARKS_TEXT_WHEN_GENERATING_A_NONCONFORMANCE, 'Transfer_Crit_Instr_When_Gen_NC', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:9')" />
+                    {{vari[0].TRANSFER_CRITERIA_REMARKS_TEXT_WHEN_GENERATING_A_NONCONFORMANCE}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label>
+                        <input id='integration11' type="checkbox" [disabled]="isFieldDisabled()|| domain.currentSelectedRevision.usingNcTrace == 'F' || domain.currentSelectedRevision.critRmrkToNc == 'F'" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.critRmrkHeaderToNc"
+                        (focus)="helpModalListener(vari[0].INCLUDE_A_HEADER_WHEN_REMARKS_FLOW_OVER, 'Include_a_Header', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:10')" />
+                    {{vari[0].INCLUDE_A_HEADER_WHEN_REMARKS_FLOW_OVER}}</label>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border">{{vari[0].PROVIDE_OUTGOING_REJECTION_DOCUMENT_NUMBER_WHEN_DISPOSITIONING_A_RECEIVER}}</legend>
+        <div class="row equal-margin">
+            <div class="col-sm-4">
+                <label>
+                    <input id='integration12' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.outboundArdType" value="D" [disabled]="isFieldDisabled()"
+                        [readonly]="isFieldReadOnly()" (focus)="helpModalListener(vari[0].DISABLED, 'Provide_Outgoing_Rejection_Doc', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:11')" />
+                    {{vari[0].DISABLED }}</label>
+            </div>
+            <div class="col-sm-4">
+                <label>
+                    <input id='integration13' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.outboundArdType" value="A" [disabled]="isFieldDisabled()"
+                        [readonly]="isFieldReadOnly()" (focus)="helpModalListener(vari[0].ALTERNATE_REJECTION_DOCUMENT_WILL_BE_RECORDED, 'Provide_Outgoing_Rejection_Doc', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:12')" />
+                    {{vari[0].ALTERNATE_REJECTION_DOCUMENT_WILL_BE_RECORDED }}</label>
+            </div>
+            <div class="col-sm-4">
+                <label>
+                    <input id='integration14' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.outboundArdType" value="N" [disabled]="isFieldDisabled()"
+                        [readonly]="isFieldReadOnly()" (focus)="helpModalListener(vari[0].TIPQA_NC_NUMBER_WILL_BE_RECORDED, 'Provide_Outgoing_Rejection_Doc', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:13')" />
+                    {{vari[0].TIPQA_NC_NUMBER_WILL_BE_RECORDED }}</label>
+            </div>
+        </div>
+
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label>
+                        <input id='integration15' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.outboundArdType == 'D'" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.reqArdOrNc"
+                        (focus)="helpModalListener(vari[0].REQUIRE_AN_ALTERNATE_REJECTION_DOCUMENT_OR_NC_TO_BE_ENTERED_FOR_ANY_RTV_DISPOSITION, 'Provide_Outgoing_Rejection_Doc', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:14')" />
+                    {{vari[0].REQUIRE_AN_ALTERNATE_REJECTION_DOCUMENT_OR_NC_TO_BE_ENTERED_FOR_ANY_RTV_DISPOSITION}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="">
+            <div class="col-md-12">
+                <div>
+                    <label>
+                        <input id='integration16' type="checkbox" [disabled]="isFieldDisabled() || domain.currentSelectedRevision.outboundArdType == 'D'" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.ardNumAtTrace"
+                        (focus)="helpModalListener(vari[0].ENTER_ALTERNATE_REJECTION_DOCUMENT_NUMBER_AT_TRACEABLE_ELEMENT_LEVEL, 'Provide_Outgoing_Rejection_Doc', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:15')" />
+                    {{vari[0].ENTER_ALTERNATE_REJECTION_DOCUMENT_NUMBER_AT_TRACEABLE_ELEMENT_LEVEL}}</label>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border">{{vari[0].CUSTOM_FIELD_LABELING}}</legend>
+        <div class="row equal-margin">
+            <div class="col-sm-4">
+                <label>{{vari[0].TRANSACT_GRID_CUSTOM1_LABEL}}</label>
+                <input id='integration17' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
+                       maxlength="50" [(ngModel)]="domain.currentSelectedRevision.custom1Label" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].TRANSACT_GRID_CUSTOM2_LABEL, 'Label', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:16')"/>
+            </div>
+            <div class="col-sm-4">
+                <label>
+                    <input id='integration18' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                           tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.custom1Lock" (focus)="helpModalListener(vari[0].LOCK, 'Lock_Status', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:17')"/>
+                    {{vari[0].LOCK}}</label>
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-sm-4">
+                <label>{{vari[0].TRANSACT_GRID_CUSTOM2_LABEL}}</label>
+                <input id='integration19' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
+                       maxlength="50" [(ngModel)]="domain.currentSelectedRevision.custom2Label" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].TRANSACT_GRID_CUSTOM2_LABEL, 'Label', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:18')"/>
+            </div>
+            <div class="col-sm-4">
+                <label>
+                    <input id='integration20' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                           tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.custom2Lock" (focus)="helpModalListener(vari[0].LOCK, 'Lock_Status', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:19')" />
+                    {{vari[0].LOCK}}</label>
+            </div>
+        </div>
+        <div class="row equal-margin">
+            <div class="col-sm-4">
+                <label>{{vari[0].TRANSACT_GRID_CUSTOM3_LABEL}}</label>
+                <input id='integration21' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
+                       maxlength="50" [(ngModel)]="domain.currentSelectedRevision.custom3Label" (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].TRANSACT_GRID_CUSTOM2_LABEL, 'Label', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:20')"/>
+            </div>
+            <div class="col-sm-4">
+                <label>
+                    <input id='integration22' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                           tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.custom3Lock" (focus)="helpModalListener(vari[0].LOCK, 'Lock_Status', '0010adbe2f9afd43b7aef3f0ae4c545f3d3fdecf5a8f0a7fe16314273c4b8a1f:21')"/>
+                    {{vari[0].LOCK}}</label>
+            </div>
+        </div>
+    </fieldset>
+</div>

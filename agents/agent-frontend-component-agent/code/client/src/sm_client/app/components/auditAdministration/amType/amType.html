@@ -1,0 +1,136 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-8">
+            <div class="row" style="margin-bottom: 10px !important;">
+                <div class="col-sm-1">
+                    <label>{{vari[0].AM_TYPE}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='amType1' type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.auditTypeCode" [(ngModel)]="domain.currentSelectedRecord.auditTypeCode"
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].AM_TYPE, 'Audit_Type', '67e64f1e13d9afdf59080583765005de7ffdec0cebaf33152df3ccb13d9fc79e:0')" >
+                </div>
+                <div class="col-sm-4">
+                    <input id='amType2' type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.typeDesc" [(ngModel)]="domain.currentSelectedRecord.typeDesc"
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '67e64f1e13d9afdf59080583765005de7ffdec0cebaf33152df3ccb13d9fc79e:1')" >
+                </div>
+                <div class="col-sm-2 text-right">
+                    <label>{{vari[0].BUSINESS_UNIT}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='amType3' type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.businessUnit" [(ngModel)]="domain.currentSelectedRecord.businessUnit"
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '67e64f1e13d9afdf59080583765005de7ffdec0cebaf33152df3ccb13d9fc79e:2')" >
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-2">
+                    <label>{{vari[0].REVISION}}</label>
+                </div>
+                <div class="col-sm-1">
+                    <input id='amType4' type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.typeRev" [(ngModel)]="domain.currentSelectedRecord.typeRev"
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '67e64f1e13d9afdf59080583765005de7ffdec0cebaf33152df3ccb13d9fc79e:3')" >
+                </div>
+                <div class="col-sm-1 text-right">
+                    <label>{{vari[0].REVISED_BY}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='amType5' type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.whoModified" [(ngModel)]="domain.currentSelectedRecord.whoModified"
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '67e64f1e13d9afdf59080583765005de7ffdec0cebaf33152df3ccb13d9fc79e:4')" >
+                </div>
+                <div class="col-sm-2 text-right">
+                    <label>{{vari[0].DATE_REVISED}}</label>
+                </div>
+                <div class="col-sm-3">
+                    <input id='amType6' type="text" class="form-control" [attr.title]="domain.currentSelectedRecord.revDate" [(ngModel)]="domain.currentSelectedRecord.revDate"
+                    readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '67e64f1e13d9afdf59080583765005de7ffdec0cebaf33152df3ccb13d9fc79e:5')" >
+                </div>
+                <div class="col-sm-1">
+                    <button id='amTypeButton1' class="btn btn-default" [hidden]="domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="!domain.saveDataDisable || isLanguageEdited()" title="{{vari[0].HISTORY}}" (click)="toggleHistory()">{{vari[0].HISTORY}}</button>
+                    <button id='amTypeButton2' class="btn btn-primary" [hidden]="!domain.showHistory" title="{{vari[0].CURRENT}}" (click)="toggleHistory()">{{vari[0].CURRENT}}</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="pull-right">
+                <button id='amTypeButton3' class="btn" title="Beginning" [disabled]="!domain.saveDataDisable || isLanguageEdited() || disablePrevRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='amTypeButton4' class="btn" title="Back" [disabled]="!domain.saveDataDisable || isLanguageEdited() || disablePrevRecord()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='amTypeButton5' class="btn" title="Forward" [disabled]="!domain.saveDataDisable || isLanguageEdited() || disableNextRecord()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='amTypeButton6' class="btn" title="End" [disabled]="!domain.saveDataDisable || isLanguageEdited() || disableNextRecord()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+                <button id='amTypeButton7' class="btn" title="New" [disabled]="!domain.saveDataDisable || isLanguageEdited() || !(userData.menuAccessMap && userData.menuAccessMap.AMfrmAmType472 && userData.menuAccessMap.AMfrmAmType472.accessType 
+                && userData.menuAccessMap.AMfrmAmType472.accessType == 'E')  || domain.showHistory" (click)="createNewAmType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='amTypeButton8' class="btn" title="Delete" [disabled]="!domain.saveDataDisable || isLanguageEdited() || domain.isScreenReadOnly || domain.showHistory || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                
+                <button id='amTypeButton9' class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='amTypeButton10' class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.showHistory" [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+            </div>
+        </div>
+    </div>
+</div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_am_type_list" [attr.title]="domain.showHistory ? vari[0].HISTORY : vari[0].AM_TYPE_LIST" class="inner_tab wrap-label" uiSref="app.amtype.amtypelist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].AM_TYPE_LIST}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_activation" [attr.title]="vari[0].ACTIVATION" class="inner_tab wrap-label" uiSref="app.amtype.amtypeactivation" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].ACTIVATION}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_activation" [attr.title]="vari[0].INTEGRATION" class="inner_tab wrap-label" uiSref="app.amtype.amtypeintegration" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].INTEGRATION}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_activation" [attr.title]="vari[0].CRITERIA" class="inner_tab wrap-label" uiSref="app.amtype.amtypecriteria" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].CRITERIA}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_activation" [attr.title]="vari[0].POP_UP" class="inner_tab wrap-label" uiSref="app.amtype.amtypepopup" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].POP_UP}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_activation" [attr.title]="vari[0].AM_TYPE_RELATION" class="inner_tab wrap-label" uiSref="app.amtype.amtyperelations.amtypecatyperelation" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].AM_TYPE_RELATION}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_activation" [attr.title]="vari[0].ESCALATION" class="inner_tab wrap-label" uiSref="app.amtype.amtypeescalation" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].ESCALATION}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_0" [attr.title]="vari[0].VALIDATION" class="inner_tab wrap-lablel" uiSref="app.amtype.amtypevalidation"
+                    aria-controls="" role="tab">
+                    {{vari[0].VALIDATION}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_0" [attr.title]="vari[0].UI_CONFIG" class="inner_tab wrap-lablel" uiSref="app.amtype.amtypeuiconfig.identification"
+                    aria-controls="" role="tab">
+                    {{vari[0].UI_CONFIG}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_activation" [attr.title]="vari[0].COMMENTS" class="inner_tab wrap-label" uiSref="app.amtype.amtypecomments" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].COMMENTS}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

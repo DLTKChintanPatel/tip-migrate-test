@@ -1,0 +1,97 @@
+<!-- --ignore-html-conversion --> 
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row equal-margin">
+        <div class="row col-md-4">
+            <label>{{vari[0].PROGRAM_CODE_ACCESS}}</label>
+            <select class="form-control col-md-2" id="allow-deny"
+                [disabled]="domain.isScreenReadOnly"
+                (ngModelChange)="programCodeAccessChanged()"
+                [(ngModel)]="domain.currentBusinessUnitDetail.programCodeAccess"> 
+                <option value = "A">A</option>
+                <option value = "D">D</option>
+            </select>
+            <label class="col-md-10" for="allow-deny">
+                <p>
+                    A = {{vari[0].ALLOW_ACCESS_TO_ONLY_THESE_PROGRAM_CODES}}<br>
+                    D = {{vari[0].DENY_ACCESS_TO_THESE_PROGRAM_CODES}}
+                </p>
+            </label>
+        </div>
+        <div class="col-sm-12 col-md-8">
+            <button id='loginIdProgramCodeAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="addProgramCodeAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button id='loginIdProgramCodeAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="deleteProgramCodeAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button id='loginIdProgramCodeAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" attr.title="{{vari[0].AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
+            <button id='loginIdProgramCodeAccessButton4' class="btn btn-md  btn-primary" (click)="openAllBusinessUnitsModal()" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}">{{ vari[0].ALL_BUSINESS_UNITS }}</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+
+            <tip-grid
+            [gridContainer]="loginIdProgramCodeAccessGridContainer"
+            [gridConfig]="loginIdProgramCodeAccessGridConfig"
+            [results]="loginIdProgramCodeAccessGridData"
+            [stateGenericName]="loginIdProgramCodeAccessGenericName"
+            [lang]="vari[0]"
+            [gridHelper]="loginIdProgramCodeAccessGridHelper"
+            >
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<!--Login ID ProgramCode Access Audit Trail -->
+<div class="modal" id="programCodeAccessAuditTrail" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vari[0].AUDIT_TRAIL}}
+            </div>
+            <div class="modal-body">
+                <tip-grid
+                [gridContainer]="programCodeHistoryGridContainer"
+                [gridConfig]="programCodeHistoryGridConfig"
+                [results]="programCodeHistoryData"
+                [stateGenericName]="programCodeHistoryGenericName"
+                [lang]="vari[0]"
+                [gridHelper]="programCodeHistoryGridHelper"
+                >
+                </tip-grid>
+            </div>
+            <div class="modal-footer">
+                <button id='loginIdProgramCodeAccessButton5' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Login ID Program Code Access All Business Units -->
+<div class="modal" id="programCodeAccessAllBusinessUnits" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vari[0].ALL_BUSINESS_UNITS}}
+            </div>
+            <div class="modal-body">
+                
+                <tip-grid
+                [gridContainer]="allBusinessUnitsGridContainer"
+                [gridConfig]="allBusinessUnitsGridConfig"
+                [results]="allBusinessUnitsData"
+                [stateGenericName]="allBusinessUnitsGenericName"
+                [lang]="vari[0]"
+                [gridHelper]="allBusinessUnitsGridHelper"
+                >
+
+                </tip-grid>
+            </div>
+            <div class="modal-footer">
+                <button id='loginIdProgramCodeAccessButton6' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Program Code Find Form -->
+
+<tip-program-find-form [lang]="vari[0]" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>

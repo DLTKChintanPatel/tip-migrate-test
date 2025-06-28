@@ -1,0 +1,28 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].ASSET_CATEGORY}}</label>
+                    <input id='assetCategoryQuery1' type="text" maxlength="5" class="form-control" [(ngModel)]="domain.queryData.category"
+                        capitalize="true" id="category" name="category" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_CATEGORY, 'Asset_Category')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.categoryDesc" id="categoryDesc" autocomplete="off" name="categoryDesc"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '228fd32a36ce94d47102b78e8e17ecc9a675871b1dacf8500ece515a90d680b2:1')" />
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

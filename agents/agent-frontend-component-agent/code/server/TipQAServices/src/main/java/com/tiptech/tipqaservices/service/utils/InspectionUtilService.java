@@ -1,0 +1,489 @@
+// LINT_TAG E1C27AF1263AA3CDE21849B74A44884B2FE1596A7BE7675C5680FC6137F14406
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.service.utils;
+
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceClosureDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
+import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
+import com.tiptech.tipqaservices.service.SerialService;
+import com.tiptech.tipqaservices.service.ShopFloorService;
+import com.tiptech.tipqaservices.service.SnProcService;
+import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
+
+@Service(value = "InspectionUtilService")
+@Scope("singleton")
+public class InspectionUtilService {
+
+    final static Logger logger = LogManager.getLogger(InspectionUtilService.class);
+    @Autowired
+    WorkOrderDAO workOrderDAO;
+
+    @Autowired
+    private NonconformanceClosureDAO nonconformanceClosureDAO;
+
+    @Autowired
+    private SnProcService snProcService;
+
+    @Autowired
+    private DateUtils dateUtils;
+    
+    @Autowired
+    private SerialService serialService;
+
+    @Autowired
+    private ShopFloorService shopFloorService;
+    
+    @Autowired
+    private GSerialAssignDAO serialAssignDAO;
+
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
+
+    public String updateWOAndWOOperationStepRecords(
+            String workOrder,
+            String businessUnit,
+            String masterBusinessUnit,
+            String operationCode,
+            long stepOrder,
+            long subStepOrder,
+            boolean updateQty,
+            BigDecimal inspectionQty, BigDecimal scrapQty, String whoModified, Date modifiedDate) throws Exception {
+        return updateWOAndWOOperationStepRecords(workOrder, businessUnit, masterBusinessUnit, operationCode, stepOrder, subStepOrder,
+                updateQty, inspectionQty, scrapQty, whoModified, modifiedDate, BigDecimal.ZERO, BigDecimal.ZERO, false, false);
+    }
+    public String updateWOAndWOOperationStepRecords(
+            String workOrder,
+            String businessUnit,
+            String masterBusinessUnit,
+            String operationCode,
+            long stepOrder,
+            long subStepOrder,
+            boolean updateQty,
+            BigDecimal inspectionQty,
+            BigDecimal scrapQty,
+            String whoModified,
+            Date modifiedDate,
+            BigDecimal acceptedMrbQty,
+            BigDecimal ncrQtyToReduce,
+            boolean donotExceedWoQty,
+            boolean isFromInterface) throws Exception {
+        return updateWOAndWOOperationStepRecords(workOrder, businessUnit, masterBusinessUnit, operationCode, stepOrder, subStepOrder,
+                updateQty, inspectionQty, scrapQty, whoModified, modifiedDate, BigDecimal.ZERO, BigDecimal.ZERO, false, false, BigDecimal.ZERO);
+    }
+
+    public String updateWOAndWOOperationStepRecords(
+            String workOrder,
+            String businessUnit,
+            String masterBusinessUnit,
+            String operationCode,
+            long stepOrder,
+            long subStepOrder,
+            boolean updateQty,
+            BigDecimal inspectionQty,
+            BigDecimal scrapQty,
+            String whoModified,
+            Date modifiedDate,
+            BigDecimal acceptedMrbQty,
+            BigDecimal ncrQtyToReduce,
+            boolean donotExceedWoQty,
+            boolean isFromInterface,
+            BigDecimal scrapSerialNumberCount) throws Exception {
+
+        String woCloseVerificationMsg = null;
+        if (StringHelper.isNullorEmpty(workOrder)
+                || StringHelper.isNullorEmpty(businessUnit)
+                || StringHelper.isNullorEmpty(operationCode)
+                || stepOrder == 0
+                || subStepOrder == 0) {
+            logger.debug("Unable to updateRelation WO And WOOperationStep records due to insufficient inputs.");
+            return woCloseVerificationMsg;
+        }
+
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
+        if(gWorkOrders != null){
+            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Long.toString(stepOrder), Long.toString(subStepOrder),businessUnit, "");
+            if(gWorkOrderOperationSteps != null){
+                if("REL".equals(gWorkOrders.getWorkOrderStatus())){
+                    gWorkOrders.setWorkOrderStatus("WIP");
+                    if(gWorkOrders.getRouteRev() == null) {
+                        gWorkOrders.setRouteRev(0L);
+                    }
+                    gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
+                    gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
+                    gWorkOrders.setWhoModifiedRouting(whoModified);
+                    gWorkOrders.setDateModifiedRouting(modifiedDate);
+                    workOrderDAO.saveGWorkOrders(gWorkOrders);
+                }
+                gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
+                gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
+                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrderOperationSteps.getStepQty() == null ? gWorkOrders.getOrderQty() : gWorkOrderOperationSteps.getStepQty(),
+                        gWorkOrderOperationSteps, acceptedMrbQty, ncrQtyToReduce, donotExceedWoQty, isFromInterface, scrapSerialNumberCount);
+                if (isNullorEmpty(woCloseVerificationMsg)) {
+                    WoOperationStepCompletionQtyUpdateRequestDTO req = shopFloorService.getWoOperationStepCompletionReq(gWorkOrders, gWorkOrderOperationSteps);
+                    shopFloorService.updateSnTransToSpecificInstructionRelation(req, true, null);
+                }
+	    }
+        }
+        return woCloseVerificationMsg;
+    }
+
+    private String updateQtyAndStatusInWOOperationSteps(
+            boolean updateQty,
+            BigDecimal inspQty,
+            BigDecimal scrapQty,
+            BigDecimal orderQty,
+            GWorkOrderOperationSteps gWorkOrderOperationSteps,
+            BigDecimal acceptedMrbQty,
+            BigDecimal ncrQtyToReduce,
+            boolean donotExceedWoQty,
+            boolean isFromInterface,
+            BigDecimal scrapSerialNumberCount) throws Exception {
+        String woCloseVerificationMsg = null;
+        if (updateQty) {
+            BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
+            qtyInspected = qtyInspected.add(acceptedMrbQty);
+            if (gWorkOrderOperationSteps.getQtyAccepted() != null) {
+                gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(qtyInspected));
+            } else {
+                gWorkOrderOperationSteps.setQtyAccepted(qtyInspected);
+            }
+            if (donotExceedWoQty && gWorkOrderOperationSteps.getQtyAccepted().compareTo(orderQty) > 0) {
+                gWorkOrderOperationSteps.setQtyAccepted(orderQty);
+            }
+            BigDecimal qtyScrapped = ((scrapQty != null) ? scrapQty : BigDecimal.ZERO);
+            if (gWorkOrderOperationSteps.getQtyScrap()!= null) {
+                gWorkOrderOperationSteps.setQtyScrap(gWorkOrderOperationSteps.getQtyScrap().add(qtyScrapped));
+            } else {
+                gWorkOrderOperationSteps.setQtyScrap(qtyScrapped);
+            }
+
+            if (gWorkOrderOperationSteps.getQtyNcr() != null) {
+                gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().subtract(acceptedMrbQty));
+                if (gWorkOrderOperationSteps.getQtyNcr().compareTo(BigDecimal.ZERO) > 0) {
+                    gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().subtract(ncrQtyToReduce));
+                }
+            }
+        }
+        GWorkOrders wo = null;
+        String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface, scrapSerialNumberCount);
+        if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
+            gWorkOrderOperationSteps.setOperationStatus(newStatus);
+            wo = workOrderDAO.getGWorkOrder(gWorkOrderOperationSteps.getWorkOrder(), gWorkOrderOperationSteps.getBusinessUnit());
+            WorkOrderCompleteResponse workOrderCompleteResponse = shopFloorService.checkValidationForLastOperationStep(wo,
+                    wo.getRouteRev(),
+                    gWorkOrderOperationSteps.getOperationStatus(),
+                    gWorkOrderOperationSteps.getBusinessUnit());
+            if(workOrderCompleteResponse.isChangeOperationStatusToS()) {
+                gWorkOrderOperationSteps.setOperationStatus("S");
+                woCloseVerificationMsg = workOrderCompleteResponse.getResults() == null ? null : String.join("\n", workOrderCompleteResponse.getResults());
+            }
+            shopFloorService.sendSfeOpStepEmail(gWorkOrderOperationSteps, newStatus);
+        }
+        if (isNullorEmpty(woCloseVerificationMsg)) {
+            workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+            if ("C".equals(gWorkOrderOperationSteps.getOperationStatus()) && wo!= null) {
+                SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
+                org.springframework.beans.BeanUtils.copyProperties(gWorkOrderOperationSteps, sfeToolUsageDTO);
+                sfeToolUsageDTO.setPartNumber(wo.getPartNumber());
+                sfeToolUsageDTO.setOperation(gWorkOrderOperationSteps.getOperationCode());
+                shopFloorService.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
+            }
+        }
+        if("C".equals(gWorkOrderOperationSteps.getOperationStatus())) {
+            UpdateWorkOrderOperationStepsRequestDTO parentCheckRequest = new UpdateWorkOrderOperationStepsRequestDTO();
+            BeanUtils.copyProperties(parentCheckRequest, gWorkOrderOperationSteps);
+            parentCheckRequest.setMfgQty(gWorkOrderOperationSteps.getQtyAccepted().longValue());
+            shopFloorService.checkUpdateParentOperation(parentCheckRequest, null);
+        }
+
+        return woCloseVerificationMsg;
+    }
+
+    private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty, boolean isFromInterface) throws Exception {
+        return getNewOperationStatus(operationStep, orderQty, isFromInterface, BigDecimal.ZERO);
+    }
+
+    private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty, boolean isFromInterface, BigDecimal scrapSerialNumberCount) throws Exception {
+        String response = "S";
+        Long minStepSn = shopFloorDAO.getMinStepSn(operationStep.getWorkOrder(), operationStep.getOperationCode(), operationStep.getStepOrder(), operationStep.getStepOrderSub(), operationStep.getBusinessUnit());
+        List<GSerialAssign> gSerialAssignList = serialAssignDAO.getSerialNumbersByStep(minStepSn, operationStep.getBusinessUnit());
+        BigDecimal scrapQtyCount = BigDecimal.ZERO;
+        if(!gSerialAssignList.isEmpty()) {
+            String partNumber = gSerialAssignList.get(0).getPartNumber();
+            List<String> assignedSerials = gSerialAssignList.stream().map(GSerialAssign::getSerialnum).collect(Collectors.toList());
+            //Get serials which are dispositioned to scrap or distroyed
+            SerialListResponseDTO serialWithFailedDisposition = serialService.serialDispositionValidation( partNumber, operationStep.getBusinessUnit(), assignedSerials, isFromInterface );
+            scrapQtyCount = new BigDecimal(serialWithFailedDisposition.getSerialList().size());
+        } else {
+            scrapQtyCount = operationStep.getQtyScrap();
+        }
+        //Use scrap qty within all operation in work order, not just one operation step
+        BigDecimal qtyAcceptedAndQtyScrappedCount;
+        if (operationStep.getQtyAccepted() == null) {
+            qtyAcceptedAndQtyScrappedCount = scrapQtyCount;
+        } else if (operationStep.getQtyScrap() == null){
+            qtyAcceptedAndQtyScrappedCount = operationStep.getQtyAccepted();
+        } else {
+            qtyAcceptedAndQtyScrappedCount = operationStep.getQtyAccepted().add(scrapQtyCount);
+        }
+        qtyAcceptedAndQtyScrappedCount = qtyAcceptedAndQtyScrappedCount.add(scrapSerialNumberCount);
+
+        if(("T".equals(operationStep.getOpControlManufacturing()) &&
+                (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg().add(scrapQtyCount)) == 0) &&
+                "F".equals(operationStep.getOpControlInspection()))) {
+            response = "C";
+        } else if(("I".equals(operationStep.getLaunchExternalType()) || "F".equals(operationStep.getOpControlManufacturing())) &&
+                (orderQty != null && qtyAcceptedAndQtyScrappedCount != null && orderQty.compareTo(qtyAcceptedAndQtyScrappedCount) == 0) &&
+                "T".equals(operationStep.getOpControlInspection())){
+            response = "C";
+        } else if("T".equals(operationStep.getOpControlManufacturing()) &&
+                (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg()) == 0) &&
+                "T".equals(operationStep.getOpControlInspection()) &&
+               (qtyAcceptedAndQtyScrappedCount != null && orderQty.compareTo(qtyAcceptedAndQtyScrappedCount) == 0)){
+            response = "C";
+        }
+        return response;
+    }
+
+    public void updateWOAndWOOperationStepRecordsForNC(
+            String workOrder,
+            String businessUnit,
+            String operationCode,
+            long stepOrder,
+            long subStepOrder,
+            BigDecimal inspectionQty, BigDecimal rejectQuantity, BigDecimal ncrQuantity, String whoModified, Date modifiedDate, boolean isFromInterface) throws Exception {
+
+        if (StringHelper.isNullorEmpty(workOrder)
+                || StringHelper.isNullorEmpty(businessUnit)
+                || StringHelper.isNullorEmpty(operationCode)
+                || stepOrder == 0
+                || subStepOrder == 0) {
+            logger.debug("Unable to updateRelation WO And WOOperationStep records due to insufficient inputs.");
+            return;
+        }
+
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(workOrder, businessUnit);
+        if(gWorkOrders != null){
+            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(workOrder, operationCode, Long.toString(stepOrder), Long.toString(subStepOrder),businessUnit, "");
+            if(gWorkOrderOperationSteps != null){
+                if("REL".equals(gWorkOrders.getWorkOrderStatus())){
+                    gWorkOrders.setWorkOrderStatus("WIP");
+                    if(gWorkOrders.getRouteRev() == null) {
+                        gWorkOrders.setRouteRev(0L);
+                    }
+                    gWorkOrders.setRouteRev(gWorkOrders.getRouteRev() + 1);
+                    gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
+                    gWorkOrders.setWhoModifiedRouting(whoModified);
+                    gWorkOrders.setDateModifiedRouting(modifiedDate);
+                    workOrderDAO.saveGWorkOrders(gWorkOrders);
+                }
+                gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
+                gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
+                updateQtyAndStatusInWOOperationStepsForNC(inspectionQty, rejectQuantity, ncrQuantity, gWorkOrderOperationSteps.getStepQty(),
+                        gWorkOrderOperationSteps, isFromInterface, gWorkOrders);
+            }
+        }
+    }
+
+    private void updateQtyAndStatusInWOOperationStepsForNC(
+            BigDecimal inspQty,
+            BigDecimal rejectQty,
+            BigDecimal ncrQty,
+            BigDecimal orderQty,
+            GWorkOrderOperationSteps gWorkOrderOperationSteps,
+            boolean isFromInterface, GWorkOrders gWorkOrders) throws Exception {
+
+        BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
+        BigDecimal qtyRejected = ((rejectQty != null) ? rejectQty : BigDecimal.ZERO);
+        BigDecimal qtyNonconform = ((ncrQty != null) ? ncrQty : BigDecimal.ZERO);
+
+        if (gWorkOrderOperationSteps.getQtyAccepted() != null) {
+            gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(qtyInspected));
+        } else {
+            gWorkOrderOperationSteps.setQtyAccepted(qtyInspected);
+        }
+
+        if (gWorkOrderOperationSteps.getQtyScrap() != null) {
+            gWorkOrderOperationSteps.setQtyScrap(gWorkOrderOperationSteps.getQtyScrap().add(qtyRejected));
+        } else {
+            gWorkOrderOperationSteps.setQtyScrap(qtyRejected);
+        }
+
+        if (gWorkOrderOperationSteps.getQtyNcr() != null) {
+            boolean updateNcrQty = (gWorkOrderOperationSteps.getQtyNcr().add(qtyNonconform)).compareTo(BigDecimal.ZERO) >= 0;
+            if(updateNcrQty) {
+                gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().add(qtyNonconform));
+            }
+        } else {
+            boolean updateNcrQty = qtyNonconform.compareTo(BigDecimal.ZERO) >= 0;
+            if(updateNcrQty) {
+                gWorkOrderOperationSteps.setQtyNcr(qtyNonconform); 
+            }
+        }
+
+        String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface);
+        if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
+            gWorkOrderOperationSteps.setOperationStatus(newStatus);
+        }
+
+        if ("C".equals(gWorkOrderOperationSteps.getOperationStatus()) ) {
+            SFEToolUsageDTO sfeToolUsageDTO = new SFEToolUsageDTO();
+            org.springframework.beans.BeanUtils.copyProperties(gWorkOrderOperationSteps, sfeToolUsageDTO);
+            sfeToolUsageDTO.setPartNumber(gWorkOrders.getPartNumber());
+            sfeToolUsageDTO.setOperation(gWorkOrderOperationSteps.getOperationCode());
+            shopFloorService.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
+        }
+
+        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+    }
+
+    public void updateWOAndWOOperationStepRecordsForNonSerializedIP(String businessUnit, String masterBusinessUnit, Long ncsn,IpRecord ipInspection, String loginId)throws Exception{
+        List<Object[]> queryResponse = nonconformanceClosureDAO.getNcClsNonserialDisp(businessUnit, masterBusinessUnit, ncsn);
+
+        if (queryResponse.isEmpty()){
+            return;
+        }
+
+        long accept = 0;
+        long reject = 0;
+        long scrap = 0;
+        long destroy = 0;
+
+        for (Object[] row : queryResponse){
+            if (isNull(row[1])) {;
+                logger.debug("MRP Disposition code is null for this ipInspection :"+ ipInspection);
+                return;
+            }
+            long physicalQtyInNcClosure = ((isNull(row[0])) ? 0L: ((BigDecimal)row[0]).longValueExact());
+            String mrpDispositionCode = (String) row[1];
+            switch(mrpDispositionCode) {
+                case "A":
+                    accept +=physicalQtyInNcClosure;
+                    break;
+                case "R":
+                    reject +=physicalQtyInNcClosure;
+                    break;
+                case "S":
+                    scrap +=physicalQtyInNcClosure;
+                    break;
+                case "D":
+                    destroy +=physicalQtyInNcClosure;
+                    break;
+                default:
+                    logger.debug("UnSupported MRP Disposition code for this ipInspection :"+ ipInspection);
+                    break;
+            }
+        }
+
+        BigDecimal acceptQty = new BigDecimal(BigInteger.ZERO);
+        BigDecimal rejectQty = new BigDecimal(BigInteger.ZERO);
+//        for(Object[] serial : queryResponse){
+                boolean isPass = false;
+                boolean isAcceptOrScrap = false;
+
+                if(accept > 0){
+                    isPass = true;
+                    isAcceptOrScrap = true;
+                }
+                else if(scrap > 0){
+                    isPass = false;
+                    isAcceptOrScrap = true;
+                }
+
+                if(isAcceptOrScrap){
+                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(
+                        ipInspection.getWorkOrder(),
+                        ipInspection.getOperationCode(),
+                        ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0),
+                        ((ipInspection.getStepOrderSub() != null) ? ipInspection.getStepOrderSub(): 0),
+                        null,
+                        businessUnit,
+                       isPass);
+                    BigDecimal acceptedQty = new BigDecimal(accept);
+                    BigDecimal scrapedQty = new BigDecimal(scrap);
+
+                    if(isPass){
+                        if(BigDecimal.ONE.equals(inspectionQtyToAcceptOrScrap)){
+                            acceptQty = acceptQty.add(acceptedQty);
+                        }
+
+                    }else{
+                         if(BigDecimal.ONE.equals(inspectionQtyToAcceptOrScrap)){
+                            rejectQty = rejectQty.add(scrapedQty);
+                        }
+                    }
+
+                    Date currentDBDate = dateUtils.getCurrentUTCDate();
+                    updateWOAndWOOperationStepRecordsForNC(
+                        ipInspection.getWorkOrder(),
+                        businessUnit,
+                        ipInspection.getOperationCode(),
+                        ((ipInspection.getStepOrder() != null) ? Math.toIntExact(ipInspection.getStepOrder()): 0),
+                        ((ipInspection.getStepOrderSub() != null) ? Math.toIntExact(ipInspection.getStepOrderSub()): 0),
+                        acceptQty,
+                        rejectQty,
+                        BigDecimal.ZERO,
+                        loginId,
+                        currentDBDate,
+                        false);
+                }
+    }
+
+    public boolean isAllOpStepsAreCompletedForWO(List<GWorkOrderOperationSteps> operationStepsList) {
+        boolean allOpStepsCompleted = true;
+        List<WorkOrderOperationsResponseDTO> workOrderOperationsDTOList = new ArrayList<>();
+        for (GWorkOrderOperationSteps opStep : operationStepsList) {
+            WorkOrderOperationsResponseDTO workOrderOperationsDTO = new WorkOrderOperationsResponseDTO();
+            copyProperties(opStep, workOrderOperationsDTO);
+            workOrderOperationsDTOList.add(workOrderOperationsDTO);
+        }
+
+        for (WorkOrderOperationsResponseDTO opStep : workOrderOperationsDTOList) {
+            if (!opStep.getOperationStatus().equals("C")) {
+                if ("Y".equals(opStep.getAltOperation()) && opStep.getAlternateGrp() == null) {
+                    //consider it as complete
+                } else if ("Y".equals(opStep.getAltOperation()) && opStep.getAlternateGrp() != null
+                        && shopFloorService.allSubStepsInAlternateGroupComplete(opStep, workOrderOperationsDTOList)) {
+                    //consider it as complete
+                } else {
+                    allOpStepsCompleted = false;
+                    break;
+                }
+            }
+        }
+        return allOpStepsCompleted;
+    }
+}

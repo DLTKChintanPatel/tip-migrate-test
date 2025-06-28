@@ -1,0 +1,41 @@
+'use strict';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FmeTypeService } from './../fmeType.service';
+import { FmeTypeDomain } from './../fmeType.domain';
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
+
+@Component({
+    selector: 'fme-type-integration',
+    templateUrl: './fmeTypeIntegration.html' 
+})
+export class FmeTypeIntegrationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
+    nmpOptions: { id: string; name: string; }[];
+
+    constructor(public domain: FmeTypeDomain, 
+        public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
+        super("fmeTypeIntegration", domain, tipSharedService, fmeTypeService);
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+        this.nmpOptions = [
+            {
+                "id":   'N',
+                "name": this.vari[0].NMP_NO_MESSAGE
+            }, 
+            {
+                "id":   'M',
+                "name": this.vari[0].NMP_MESSAGE
+            }, 
+            {
+                "id":   'P',
+                "name": this.vari[0].NMP_PREVENT
+            }
+        ];
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

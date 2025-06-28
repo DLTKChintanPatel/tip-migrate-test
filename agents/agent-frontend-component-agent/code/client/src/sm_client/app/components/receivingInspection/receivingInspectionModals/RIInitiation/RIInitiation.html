@@ -1,0 +1,102 @@
+<!-- --ignore-html-conversion -->
+<div class="modal" #riinitiationmodal id="riinitiationmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="z-index:1045">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vari[0].SET_INSPECTION_PARAMETERS}}</h4>
+                <h5 *ngIf="!isSourceInspRecord()" class="{{ inspectionParams?.iitype == 'L' ? 'text-center' : 'red-color text-center'}}">**{{modalHeader}}**</h5>
+            </div>
+            <div *ngIf="!isSourceInspRecord()" id="RIInitiationParentId" class="modal-body">
+                <tip-ui-sortable
+                    connectWith="#riinitiationmodal .tipitem" 
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="criticalView"
+                    [options]="sortableOptionsCriticalView"
+                    *ngIf="isFromUIConfig || (criticalView && criticalView.length > 0)">
+                    <div *ngFor="let element of criticalView"
+                        class="tip-ui-sortable-item"
+                        [ngClass]="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}" >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            </div>
+            <div *ngIf="isSourceInspRecord()" class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h5><b>{{vari[0].SOURCE_INSP_TRACEABILITY}}</b></h5>
+                        <label>{{vari[0].THIS_SOURCE_INSPECTION_REQ_THE_FOLLOWING_TRACEABILITY}}</label>
+                    </div>
+                </div>
+                <div class = "row">
+                    <div class="col-sm-12">
+                        <input id='RIInitiation1' type="checkbox" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.isSerialized" [disabled]="true"
+                        tipTrueFalseValue trueValue="T" falseValue="F"  class="sqm-checkbox">
+                        <label>{{vari[0].SERIALIZED_SOURCE_INSP}}</label>
+                    </div>
+                </div>
+                <div class = "row">          
+                    <div class="col-sm-12">
+                        <input id='RIInitiation2' type="checkbox" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.isLotControlled" [disabled]="true"
+                        tipTrueFalseValue trueValue="T" falseValue="F"  class="sqm-checkbox">
+                        <label>{{vari[0].TRACEABLE_SOURCE_INSP}}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class = "col-sm-12 col-md-2">
+                        <button id='RIInitiationButton1' type="button" class="btn btn-md btn-sm btn-primary" [disabled]="disableAddSerialsBtn()"
+                            (click)="openAddOrRemoveSerialModal()">{{vari[0].ADD_SERIALS}}</button>
+                    </div>
+                    <div class = "col-sm-12 col-md-2">
+                        <button id='RIInitiationButton2' type="button" class="btn btn-md btn-sm btn-primary" [disabled]="disableTraceabilityBtn()"
+                            (click)="openRITraceabilityModal()">{{vari[0].TRACEABILITY}}</button>
+                    </div>
+                    <div class="col-sm-12 col-md-3">
+                        <button id='RIInitiationButton3' type = "button" class ="btn btn-md btn-sm btn-primary" [hidden] = "disableAddSubTier()" (click)="openRIAssociatedSubTierModal()">{{vari[0].ADD_SUB_TIER_SUPPORT}}</button>
+                    </div>
+                    <div class="col-sm-12 col-md-3">
+                        <button id='RIInitiationButton4' type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelChanges()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    </div>
+                    <div class="col-sm-12 col-md-2">
+                            <button id='RIInitiationButton5' type="submit" class="btn btn-md btn-sm btn-primary" (click)="clickOK()">{{vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Message Modal-->
+
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='RIInitiationButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" moduleType="RI" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-manufacturer-find-form [lang]="lang" *ngIf="manufacturerFindFormComponent.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+<tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindFormComponent.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
+
+<ri-associated-subtier-suppliers-listing-modal
+*ngIf="subTierModal.componentLoaded"
+[lang]="vari[0]"
+(okfunction) = "showRIInitiationModal()"
+(cancelfunction) ="showRIInitiationModal()"
+></ri-associated-subtier-suppliers-listing-modal>
+
+<ri-serial-number-modal *ngIf="riSerialNumberModal.componentLoaded" [parentScope]="parentScope" (saveEvent)="updateSerialList($event)" (confirmModalYesEvent)="reinspectRecord()" (warningModalOkEvent)="reinspectRecord()"></ri-serial-number-modal>
+<tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)"
+ *ngIf="programCodeFindForm.componentLoaded"></tip-program-find-form>
+ <tip-project-find-form [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)"
+ *ngIf="projectFindForm.componentLoaded"></tip-project-find-form>

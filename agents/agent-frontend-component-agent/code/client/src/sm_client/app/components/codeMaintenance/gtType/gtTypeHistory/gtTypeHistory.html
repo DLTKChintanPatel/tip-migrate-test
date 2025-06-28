@@ -1,0 +1,49 @@
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk">
+    <div class="row margin-btn-rows">   
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <tip-grid #gtTypeHistoryGrid
+                [gridContainer]="gtTypeHistoryListGridContainer" 
+                [gridConfig]="gtTypeHistoryListGridConfig" 
+                [results]="gtTypeHistoryList"
+                [lang]= "vari[0]"
+                [stateGenericName]="gtTypeHistoryListGenericName"
+                [gridHelper]="gridHelper">
+            </tip-grid>  
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" [title]="vari[0].CERTIFICATION_REPORT_MEMO">{{vari[0].CERTIFICATION_REPORT_MEMO}}</legend>
+                    <dx-html-editor id='gtTypeHistoryHTMLEditor1' #certificationReportTextContainer
+                        [(value)]="certificationReportForType"
+                        [readOnly]="true"
+                        [disabled]="false"
+                        [height]="250">
+                    </dx-html-editor>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                    <dx-html-editor id='gtTypeHistoryHTMLEditor2' #commentsTextContainer
+                        [(value)]="commentsForType"
+                        [readOnly]="true"
+                        [disabled]="false"
+                        [height]="250">
+                    </dx-html-editor>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <tip-attachment-bar #gtTypeHistoryAttachment
+                                [vari]="vari"
+                                [(settings)]="commentAttachmentSetting">
+                            </tip-attachment-bar>
+                        </div>
+                    </div> 
+            </fieldset>
+        </div>
+    </div>
+</div>

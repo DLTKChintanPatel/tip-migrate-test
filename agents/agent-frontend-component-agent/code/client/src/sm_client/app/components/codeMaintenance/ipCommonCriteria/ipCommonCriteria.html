@@ -1,0 +1,105 @@
+<!-- --ignore-html-conversion -->
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a uiSref="app.ipcommoncriteria.ipcommoncriteriaquery">{{vari[0].COMMON_CRITERIA}}</a>
+        </li>
+    </ul>
+</div>
+
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div class="white-bk">
+        <div class="row margin-btn-rows">
+            <div class="col-md-4 col-sm-4">
+                <h4>{{vari[0].COMMON_CRITERIA}}</h4>
+            </div>
+            <div class="col-md-4 col-sm-4">
+                <div style="text-align: center; color: red;" *ngIf="displayToleranceWarning == true">
+                    <h4>{{vari[0].CUSTOM_DATA_NOT_DEFINED}}</h4>
+                </div>
+            </div>
+            <div id="buttonbar" class="col-md-4 col-sm-4">
+                <button id='ipCommonCriteriaButton1' class="btn" title="Beginning" (click)="firstRecord()" [disabled]="ipCommonCriteriaDomain.currentGridResults ? ipCommonCriteriaDomain.currentCritRecordIndex === 0 : true">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button id='ipCommonCriteriaButton2' class="btn" title="Back" (click)="prevRecord()" [disabled]="ipCommonCriteriaDomain.currentGridResults ? ipCommonCriteriaDomain.currentCritRecordIndex === 0 : true">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button id='ipCommonCriteriaButton3' class="btn" title="Forward" (click)="nextRecord()" [disabled]="ipCommonCriteriaDomain.currentGridResults ? ipCommonCriteriaDomain.currentCritRecordIndex >= ipCommonCriteriaDomain.currentGridResults.length - 1 : true">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button id='ipCommonCriteriaButton4' class="btn" title="End" (click)="lastRecord()" [disabled]="ipCommonCriteriaDomain.currentGridResults ? ipCommonCriteriaDomain.currentCritRecordIndex >= ipCommonCriteriaDomain.currentGridResults.length - 1 : true">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+                <button class="btn" id="createNewCritButton" title="New" (click)="createNewCrit()" [disabled]="ipCommonCriteriaDomain.createNewDisable">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" id="deleteRecordButton" title="Delete" (click)="deleteRecord()" [disabled]="ipCommonCriteriaDomain.deleteDisable">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" id="saveRecordButton" title="Save" (click)="saveRecord()" [disabled]="ipCommonCriteriaDomain.saveDataDisable">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" id="cancelRecordChangesButton" title="Cancel" (click)="cancelRecordChanges()" [disabled]="ipCommonCriteriaDomain.saveDataDisable">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-9">
+                <div class="row">
+                    <div class="col-sm-4 form-group has-feedback">
+                        <label>{{vari[0].COMMON_CRITERIA_CODE}}</label>
+                        <input id="commonCriteriaCode" type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.headerData.critCode" [readOnly]="true" capitalize="true"
+                        name="commonCriteriaCode" autocomplete="off" (focus)="helpModalListener(vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '6a40f9a76d2a2ee95aff8e2f751d4be2f866db7cb1ef50da17f6c06957120f42:0')" />
+                    </div>
+                    <div class="col-sm-4 form-group has-feedback">
+                        <label>{{vari[0].CRITERIA_STATUS}}</label>
+                        <input id='ipCommonCriteria1' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.headerData.critStatus" [readOnly]="true"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].CRITERIA_STATUS, 'Criteria_Status', '6a40f9a76d2a2ee95aff8e2f751d4be2f866db7cb1ef50da17f6c06957120f42:1')"/>
+                    </div>
+                    <div class="col-sm-4 form-group has-feedback">
+                        <label>{{vari[0].BUSINESS_UNIT}}</label>
+                        <input id='ipCommonCriteria2' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.headerData.businessUnit" [readOnly]="true"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6a40f9a76d2a2ee95aff8e2f751d4be2f866db7cb1ef50da17f6c06957120f42:2')"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div>
+<div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="ipTypes" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <a id="iptype" attr.title={{vari[0].QUERY}} class="inner_tab wrap-lablel" uiSref="app.ipcommoncriteria.ipcommoncriteriaquery"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].QUERY}}
+                    </a>
+            </li>
+            <li id="ipListing" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <a id="iplist" attr.title={{vari[0].LISTING}} class="inner_tab wrap-lablel" uiSref="app.ipcommoncriteria.ipcommoncriterialist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].LIST}}
+                    </a>
+            </li>
+            <li id="ipIdentification" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <a id="ipIdent" attr.title={{vari[0].COMMON_CRITERIA}} class="inner_tab wrap-lablel" uiSref="app.ipcommoncriteria.ipcommoncriteriadetail"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].COMMON_CRITERIA}}
+                    </a>
+            </li>
+            <li id="ipInspection" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <a id="ipInspect" attr.title={{vari[0].REVIEW_APPROVAL}} class="inner_tab wrap-lablel" uiSref="app.ipcommoncriteria.ipcommoncriteriareview"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].REVIEW_APPROVAL}}
+                    </a>
+            </li>
+        </ul>
+    </div>
+</div>
+<ui-view></ui-view>

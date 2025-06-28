@@ -1,0 +1,74 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <fieldset class="scheduler-border"> 
+            <div class="col-md-4 col-sm-6">
+                <select id='gtProcessListDropdown1' [(ngModel)]="domain.processChoice" class="form-control" (change)="changeProcessChoice()">
+                    <option *ngFor="let temp of domain.processChoices" [value]="temp.id">{{temp.name}}</option>
+                </select>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <span  *ngIf="domain.processChoice == 'C'">
+                    <select id='gtProcessListDropdown2' [(ngModel)]="domain.calStatus" class="form-control">
+                        <option *ngFor="let temp of domain.calStatusChoices" [value]="temp.id">{{temp.name}}</option>
+                    </select>
+                </span>
+                <span *ngIf="domain.processChoice == 'P'">
+                    <select id='gtProcessListDropdown3' [(ngModel)]="domain.pmStatus" class="form-control">
+                        <option *ngFor="let temp of domain.pmStatusChoices" [value]="temp.id">{{temp.name}}</option>
+                    </select>
+                </span>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <span *ngIf="domain.processChoice == 'P'">
+                    <select id='gtProcessListDropdown4' [(ngModel)]="domain.pmTypes" class="form-control" multiple>
+                        <option *ngFor="let temp of domain.pmTypeChoices" [value]="temp.id">{{temp.name}}</option>
+                    </select>
+                </span>
+            </div>
+        </fieldset>
+    </div>
+    <div id="" class="white-bk">
+        <div id="QueryParentId" class="white-bk">
+            <tip-query-builder
+                [lang]='vari[0]'
+                [queryBuilderConfig]="queryArg"
+                [quickFindQuery]="domain.qfQuery"
+                (query)="queryData($event)"
+                (clearQuery)="clearGtQuery()"
+                (assetTypeChanged)="changeGTAssetType($event)">
+            </tip-query-builder>
+        </div>
+        <div style="clear: both;"></div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <tip-grid 
+                [gridContainer]="gtProcessGridContainer"
+                [gridConfig]="gtProcessGridConfig"
+                [results]="domain.gtProcessListGridData"
+                [stateGenericName]="gtProcessGenericName"
+                [lang]="vari[0]"
+                [gridHelper]="gtProcessGridHelper">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<!-- Modal dialogs-->
+<div class="modal2" id="warningMessGtList" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='gtProcessListButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{ vari[0].OK }}
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

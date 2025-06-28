@@ -1,0 +1,110 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="SMListParentId" class="white-bk">
+        <div class="row">
+            <div class="col-sm-4">
+                <button id='smAssociatedDocumentsButton1' type="button" class="btn btn-primary" (click)="initSubmitDocument()" [hidden]="internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly || domain.dmPwadmin?.allowDocumentCreation == 'F'" attr.title="{{ vari[0].SUBMIT_DOC }}">
+                    <div class="fixed-length" style="width: 150px;">{{vari[0].SUBMIT_DOC}}</div>
+                </button>
+                <button id='smAssociatedDocumentsButton2' class="btn btn-default" [hidden]="!internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly" (click)="openDmDocumentFindForm()">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+                <button id='smAssociatedDocumentsButton3' class="btn btn-default" [hidden]="!internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly || disableDeleteButton()" (click)="clickDelete()">
+                    <span class="glyphicon glyphicon-minus"></span>
+                </button>
+            </div>
+            <div class="col-md-8 ">
+                <p>{{vari[0].DOUBLE_CLICK_TO_VIEW_DOC}}</p>
+            </div>
+        </div>
+        <tip-grid #smAssociatedDocumentsGrid
+            [gridContainer]="smAssociatedDocumentsGridContainer"
+            [gridConfig]="smAssociatedDocumentsGridConfig"
+            [stateGenericName]="smAssociatedDocumentsGenericName"
+            [gridHelper]="smAssociatedDocumentsGridHelper"
+            [results]="smAssociatedDocumentsGridData"
+            [lang]="vari[0]"
+            [templates]="[
+                {templateName: 'filenameViewTemplate', template: filenameViewTemplate},
+            ]">
+        </tip-grid>
+    </div>
+</div>
+
+<ng-template #filenameViewTemplate let-options="options">
+    <div *ngIf="options.data.filename && options.data.dmStatus == 'REL'">
+        {{options.data.filename}}
+        <i class="glyphicon glyphicon-download-alt show-pointer" (click)="showDocumentByRowIndex(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<!--Modal to Submit Document-->
+<div class="modal" id="submitDocument" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].DOC_SUBMITTAL}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="pull-right">
+                        <button id='smAssociatedDocumentsButton4' class="btn btn-md btn-primary" (click)="selectFiles()" [disabled]="initViewOnlyDocSubmittal" attr.title="{{vari[0].SELECT_FILES}}">{{vari[0].SELECT_FILES}}</button>
+                        <button id='smAssociatedDocumentsButton5' class="btn btn-md btn-primary" (mousedown)="cancelDocumentSubmit()" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
+                        <button id='smAssociatedDocumentsButton6' class="btn btn-md btn-primary" (click)="submitAttachedDocs()" [disabled]="disableSubmitBtn" attr.title="{{vari[0].SUBMIT}}">{{vari[0].SUBMIT}}</button>
+                        <span  style="padding-right: 15px;">&nbsp;&nbsp;&nbsp;</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <label for="mdRoutingNum">{{vari[0].DOCUMENT_TYPE}}</label>
+                        <select id='smAssociatedDocumentsDropdown1' [(ngModel)]="smDocumentsSubmittal.selectedDmType" (click)="getDmType()" class="form-control input-sm" (focus)="helpModalListener(vari[0].DOCUMENT_TYPE, 'Document_Type', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:0')">
+                            <option *ngFor="let dmType of smDocumentsSubmittal.dmTypeList" [ngValue]="dmType.dmTypeCode">{{dmType.dmTypeCode}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <label for="mdRoutingNum">{{vari[0].DESCRIPTION}}</label>
+                        <input id='smAssociatedDocuments1' class="form-control  input-sm" [(ngModel)]="smDocumentsSubmittal.dmTypeDesc" readonly capitalize="true" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:1')">
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                        <label for="mdRoutingNum">{{vari[0].RECEIVER_NUMBER}}</label>
+                        <input id='smAssociatedDocuments2' class="form-control   input-sm" [(ngModel)]="smDocumentsSubmittal.receiverNum" [disabled]="initViewOnlyDocSubmittal || typeCodeNotR" capitalize="true" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:2')">
+                        <span (click)="openReceiverFindForm()" [hidden]="!enableReceiverNumFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                        <label for="mdRoutingNum">{{vari[0].PO_NUMBER}}</label>
+                        <input id='smAssociatedDocuments3' class="form-control   input-sm" [(ngModel)]="smDocumentsSubmittal.poNumber" [disabled]="initViewOnlyDocSubmittal || typeCodeNotP" capitalize="true" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:3')" >
+                        <span (click)="insertPoNumber()" [hidden]="!enablePoNumberFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <label for="mdRoutingNum">{{vari[0].PO_REL_NUM}}</label>
+                        <input id='smAssociatedDocuments4' class="form-control   input-sm" [(ngModel)]="smDocumentsSubmittal.poReleaseNum" [disabled]="initViewOnlyDocSubmittal || typeCodeNotP" capitalize="true" (focus)="helpModalListener(vari[0].PO_REL_NUM, 'Release_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:4')">
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <label for="mdRoutingNum">{{vari[0].PO_LINE_NUMBER}}</label>
+                        <input id='smAssociatedDocuments5' class="form-control   input-sm" [(ngModel)]="smDocumentsSubmittal.poLineNum" [disabled]="initViewOnlyDocSubmittal || typeCodeNotP" capitalize="true" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:5')">
+                    </div>
+                </div>
+                <tip-grid #smDocumentsSubmittalGrid
+                    [gridContainer]="smDocumentsSubmittalGridContainer"
+                    [gridConfig]="smDocumentsSubmittalGridConfig"
+                    [stateGenericName]="smDocumentsSubmittalGenericName"
+                    [gridHelper]="smDocumentsSubmittalGridHelper"
+                    [results]="smDocumentsSubmittalGridData"
+                    [lang]="vari[0]">
+                </tip-grid>
+            </div>
+            <div class="modal-footer"></div>
+        </div>
+    </div>
+</div>
+
+<tip-receiver-find-form [lang]="vari[0]" *ngIf="receiverFindForm.componentLoaded" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
+<tip-po-number-find-form [lang]="vari[0]" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+<tip-dm-document-find-form [lang]="vari[0]" *ngIf="dmDocumentFindForm.componentLoaded" (onOkClicked)="selectDmDocumentFind($event)"></tip-dm-document-find-form>
+<tip-download-file [vari]="vari"></tip-download-file>

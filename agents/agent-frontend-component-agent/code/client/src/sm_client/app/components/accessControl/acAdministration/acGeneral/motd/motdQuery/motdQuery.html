@@ -1,0 +1,180 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button id='motdQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='motdQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vari[0].MOTD_TITLE}}</label>
+                <input id="motdQueryTitle" type="text" maxlength="40" class="form-control input-sm" [(ngModel)]="domain.queryData.motdTitle" (focus)="helpModalListener(vari[0].MOTD_TITLE, 'Title_Summary', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:0')"/>
+            </div>
+        </div>
+    </div>
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border">{{ vari[0].MOTD_EXPIRE_DATE}}</legend>
+        <div class="row" style="margin-top: 10px !important; margin-bottom: 10px !important;">
+            <div class="col-sm-1">
+                <label class="wrap-lablel">{{vari[0].DATE_FROM}}</label>
+            </div>
+            <div class="col-sm-5">
+                <tip-date-field
+                    inputId="motdQueryDateFrom"
+                    className="form-control"
+                    [(value)]="domain.queryData.expireDateFrom"
+                    (onValueChanged)="dateChanged('expireDateFrom')"
+                    (onFocusIn)="helpModalListener(vari[0].DATE_FROM, 'Date_MOTD_Expires', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:1')">
+                </tip-date-field>
+            </div>
+            <div class="col-sm-1">
+                <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
+            </div>
+            <div class="col-sm-5" style="padding-left: 0 !important;">
+                <tip-date-field
+                    inputId="motdQueryDateTo"
+                    className="form-control"
+                    [(value)]="domain.queryData.expireDateTo"
+                    (onValueChanged)="dateChanged('expireDateTo')"
+                    (onFocusIn)="helpModalListener(vari[0].DATE_TO, 'Date_MOTD_Expires', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:2')">
+                </tip-date-field>
+            </div>
+        </div>
+    </fieldset>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vari[0].MOTD_READ_EVERY_LOGIN}}</label>
+                <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="readEveryLogin"  [(ngModel)]="domain.queryData.readEveryLogin"
+                (focus)="helpModalListener(vari[0].MOTD_READ_EVERY_LOGIN, 'Require_MOTD_to_be', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:3')" ></dx-check-box>
+            </div>
+        </div>
+    </div>
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border">{{ vari[0].MOTD_APPLIES_TO}}</legend>
+        <div class="row margin-btn-rows">
+            <button id='motdQueryButton3' class="btn" title="{{vari[0].MOTD_CHECK_ALL}}" [hidden]="!domain.queryData.toggledCheck" (click)="checkAll()">{{vari[0].MOTD_CHECK_ALL}}</button>
+            <button id='motdQueryButton4' class="btn" title="{{vari[0].MOTD_UNCHECK_ALL}}" [hidden]="domain.queryData.toggledCheck" (click)="uncheckAll()">{{vari[0].MOTD_UNCHECK_ALL}}</button>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-2">
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="ac" title="{{vari[0].ACCESS_CONTROL}}">{{vari[0].AC_MODULE}}</label>
+                    <dx-check-box id="motdQueryAC" (onValueChanged)="checkBoxToggled($event)" [(ngModel)]="domain.queryData.appliesToAc"
+                    (focus)="helpModalListener(vari[0].AC_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:4')" ></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="am" title="{{vari[0].AUDIT_MANAGEMENT}}">{{vari[0].AM_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToAm" name="appliesToAm" ngDefaultControl [(ngModel)]="domain.queryData.appliesToAm"
+                    (focus)="helpModalListener(vari[0].AM_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:5')" ></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="ca" title="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToCa" [(ngModel)]="domain.queryData.appliesToCa"
+                    (focus)="helpModalListener(vari[0].CA_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:6')" ></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="ch" title="{{vari[0].COMPLAINT_HANDLING}}">{{vari[0].CH_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToCh"  [(ngModel)]="domain.queryData.appliesToCh"
+                    (focus)="helpModalListener(vari[0].CH_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:7')" ></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="dm" title="{{vari[0].DOCUMENT_MANAGEMENT}}">{{vari[0].DM_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToDm"  [(ngModel)]="domain.queryData.appliesToDm"
+                    (focus)="helpModalListener(vari[0].DM_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:8')" ></dx-check-box>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="gt" title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToGt"  [(ngModel)]="domain.queryData.appliesToGt"
+                    (focus)="helpModalListener(vari[0].GT_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:9')" ></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="ip" title="{{vari[0].INPROCESS_INSPECTION}}">{{vari[0].IP_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToIp"  [(ngModel)]="domain.queryData.appliesToIp"
+                    (focus)="helpModalListener(vari[0].IP_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:10')" ></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="nc" title="{{vari[0].NC}}">{{vari[0].NC_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToNc"  [(ngModel)]="domain.queryData.appliesToNc"
+                    (focus)="helpModalListener(vari[0].NC_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:11')" ></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="ri" title="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToRi"  [(ngModel)]="domain.queryData.appliesToRi"
+                    (focus)="helpModalListener(vari[0].RI_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:12')" ></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="sn" title="{{vari[0].SERIALIZED_TEST_INSPECTION}}">{{vari[0].SN_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToSn"  [(ngModel)]="domain.queryData.appliesToSn"
+                    (focus)="helpModalListener(vari[0].SN_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:13')" ></dx-check-box>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="spc" title="{{vari[0].STATISTICAL_PROCESS_CONTROL}}">{{vari[0].SPC_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToSpc"  [(ngModel)]="domain.queryData.appliesToSpc"
+                    (focus)="helpModalListener(vari[0].SPC_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:14')" ></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="sr" title="{{vari[0].SUPPLIER_RATING}}">{{vari[0].SR_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToSr"  [(ngModel)]="domain.queryData.appliesToSr"
+                    (focus)="helpModalListener(vari[0].SR_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:15')" ></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="tm" title="{{vari[0].TRAINING_MANAGEMENT}}">{{vari[0].TM_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToTm"  [(ngModel)]="domain.queryData.appliesToTm"
+                    (focus)="helpModalListener(vari[0].TM_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:16')"></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="sfe" title="{{vari[0].SHOP_FLOOR_EXECUTION}}">{{vari[0].SFE_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToSfe"  [(ngModel)]="domain.queryData.appliesToSfe"
+                    (focus)="helpModalListener(vari[0].SFE_MODULE, 'Modules_MOTD_Applies_to', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:17')" ></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="apq" title="{{vari[0].ADV_PRODUCT_QUALITY}}">{{vari[0].APQ_MODULE}}</label>
+                    <dx-check-box id="appliesToApq" [(ngModel)]="domain.queryData.appliesToApq" 
+                    (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(vari[0].APQ_MODULE, 'Modules_MOTD_Applies_to')">
+                    </dx-check-box>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="rsk" title="{{vari[0].RISK_MANAGEMENT}}">{{vari[0].RSK_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToRsk"  [(ngModel)]="domain.queryData.appliesToRsk" (focus)="helpModalListener(vari[0].RSK_MODULE, 'Modules_MOTD_Applies_to')"></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="rsk" title="{{vari[0].FAILURE_MODE_EFFECTS}}">{{vari[0].FME_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToFme"  [(ngModel)]="domain.queryData.appliesToFme" (focus)="helpModalListener(vari[0].FME_MODULE, 'Modules_MOTD_Applies_to')"></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 30px" for="cm" title="{{vari[0].CHANGE_MANAGEMENT}}">{{vari[0].CM_MODULE}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToCm"  [(ngModel)]="domain.queryData.appliesToCm" (focus)="helpModalListener(vari[0].CM_MODULE, 'Modules_MOTD_Applies_to')"></dx-check-box>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border">{{ vari[0].MOTD_SETTINGS_FOR_DM_VIEWER}}</legend>
+
+        <div class="row margin-btn-rows">
+            <div class="col-sm-2">
+                <div class="row margin-btn-rows">
+                    <label style="width: 85px" for="ac">{{vari[0].MOTD_DM_VIEWER}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="appliesToDmv"  [(ngModel)]="domain.queryData.appliesToDmv"
+                    (focus)="helpModalListener(vari[0].MOTD_DM_VIEWER, 'MOTD_Settings_DM_Viewers', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:18')" ></dx-check-box>
+                </div>
+                <div class="row margin-btn-rows">
+                    <label style="width: 85px" for="am">{{vari[0].UNRESTRICTED}}</label>
+                    <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="dmvUnrestricted" [(ngModel)]="domain.queryData.dmvUnrestricted"
+                    (focus)="helpModalListener(vari[0].UNRESTRICTED, 'MOTD_Settings_DM_Viewers', '71c0d35a6cef72a21157c172d1c7746c9575596b9a638a89b49458b68552798d:19')" ></dx-check-box>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+</div>

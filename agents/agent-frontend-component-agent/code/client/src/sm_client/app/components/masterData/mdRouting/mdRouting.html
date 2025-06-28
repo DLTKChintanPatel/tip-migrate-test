@@ -1,0 +1,326 @@
+<!-- --ignore-html-conversion -->
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a uiSref="app.masterdata.mdrouting.mdroutingquery">{{vari[0].ROUTING}}</a>
+        </li>
+    </ul>
+</div>
+
+
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-6">
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" attr.title="{{vari[0].ROUTING}}">{{vari[0].ROUTING}}</label>
+        </div>
+        <div class="col-md-6">
+            <div class="pull-right">
+                <button id='mdRoutingButton1' class="btn btn-md btn-primary" [disabled]="!allowCopy() || domain.screenIsViewOnly" (click)="openCopyRouting()" >{{vari[0].COPY_ROUTING}}</button>
+                <button id='lockRecordBtn' 
+                class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" 
+                [hidden]="domain.lockedSn == 0 && !domain.lockedByOther || domain.accessType != 'E'" 
+                [disabled] = "isNullOrEmpty(domain.selectedRouting)">
+                    <i class="fa fa-lock fa-lg"></i>
+            </button>
+            <button id='lockRecordBtn' 
+                class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
+                [hidden]="(domain.lockedSn != 0 || domain.lockedByOther) && domain.accessType == 'E'" 
+                [disabled] = "isNullOrEmpty(domain.selectedRouting)">
+                    <i class="fa fa-unlock fa-lg"></i>
+            </button> 
+                <button id='mdRoutingButton2' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button id='mdRoutingButton3' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button id='mdRoutingButton4' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button id='mdRoutingButton5' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowLast()" (click)="lastRecord()">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+                <button id='mdRoutingButton6' class="btn" attr.title="{{vari[0].NEW}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!allowCreate()" (click)="createRouting()" >
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='mdRoutingButton7' class="btn" attr.title="{{vari[0].DELETE}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.selectedRouting || !allowDelete() || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="requestDelete()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='mdRoutingButton8' class="btn" attr.title="{{vari[0].SAVE}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.recordEdited == true" (click)="requestSave()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='mdRoutingButton9' class="btn" attr.title="{{vari[0].CANCEL}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.recordEdited == true" (mousedown)="cancelRouting()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+                <button id='mdRoutingButton10' class="btn btn-primary" attr.title="{{vari[0].REACTIVATE}}" [disabled] = 'domain.screenIsViewOnly' [hidden]="domain.routingData?.routeCode?.rstatus != 'I' || domain.routingData?.routeCode?.planNumber != 0" (click)="reactivateRoutingInit()">
+                    {{vari[0].REACTIVATE}}
+                </button>
+                <button id='mdRoutingButton11' class="btn" attr.title="{{vari[0].AUDIT_HISTORY}}" [disabled]="!domain.selectedRouting" (click)="openAuditHistory()">
+                    <i class="fa fa-history noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3">
+            <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_CODE}}">{{vari[0].ROUTE_CODE}}</label>
+            <input id='mdRouting1' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeCode" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:0')" >
+        </div>
+        <div class="col-md-2">
+            <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_REVISION}}">{{vari[0].ROUTE_REVISION}}</label>
+            <input id='mdRouting2' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeRev" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].ROUTE_REVISION, 'Route_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:1')" >
+        </div>
+        <div class="col-md-2">
+            <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_NUMBER}}">{{vari[0].ROUTING_NUMBER}}</label>
+            <input id='mdRouting3' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeNumber" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:2')" >
+        </div>
+        <div class="col-md-3">
+            <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label>
+            <input id='mdRouting4' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.mrpRouteRev" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:3')" >
+        </div>
+        <div class="col-md-2">
+            <label class="wrap-lablel" attr.title="{{vari[0].PLAN_NUMBER}}">{{vari[0].PLAN_NUMBER}}</label>
+            <input id='mdRouting5' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.planNumber" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:4')" >
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-5">
+            <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+            <input id='mdRouting6' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeDesc" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:5')" >
+        </div>
+        <div class="col-md-2">
+            <label class="wrap-lablel" attr.title="{{vari[0].ALTERNATE}}">{{vari[0].ALTERNATE}}</label>
+            <input id='mdRouting7' type="text" maxlength = "60" class="form-control" [(ngModel)]="domain.routingData.routeCode.alternate" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].ALTERNATE, 'Alternate_Routing', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:6')" >
+        </div>
+        <div class="col-md-3">
+            <label class="wrap-lablel" attr.title="{{vari[0].HOST_ORGANIZATION}}">{{vari[0].HOST_ORGANIZATION}}</label>
+            <input id='mdRouting8' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.hostOrganization" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].HOST_ORGANIZATION, 'Host_Organization', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:7')" >
+        </div>
+        <div class="col-md-2">
+            <label class="wrap-lablel" attr.title="{{vari[0].PLAN_REVISION}}">{{vari[0].PLAN_REVISION}}</label>
+            <input id='mdRouting9' type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.planRevision" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:8')" >
+        </div>
+    </div>
+</div>
+<div class="Header-drawable-wrapper">
+    <div class="row"> 
+        <div class="col-md-12">  
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdrouting.mdroutingquery"
+                        aria-controls="" role="tab">
+                            {{vari[0].QUERY}}
+                        </a>
+                </li>
+                <li id="list" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdrouting.mdroutinglist"
+                        aria-controls="" role="tab">
+                            {{vari[0].LIST}}
+                        </a>
+                </li>
+                <li id="routing" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_2" attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdrouting.mdroutingroute"
+                        aria-controls="" role="tab">
+                            {{vari[0].ROUTING}}
+                        </a>
+                </li>
+                <li id="stepRelation" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_3" attr.title="{{vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdrouting.mdroutingopstep"
+                        aria-controls="" role="tab">
+                            {{vari[0].OPERATION_STEP_RELATION}}
+                        </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <ui-view></ui-view>
+</div>
+
+
+<!-- General routing Warning -->
+<div class="modal2" id="generalRoutingWarningModal" style="z-index:4000;" tabindex="1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='mdRoutingButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General routing yes model -->
+<div class="modal" id="yesRoutingWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='mdRoutingButton13' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='mdRoutingButton14' type="button" class="btn-sm btn-primary" (click)="modelYes()" data-dismiss="modal">{{vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AUDIT History -->
+<div class="modal" id="auditModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 80%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].ROUTING_HISTORY}}</h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li role="presentation" class="active"  uiSrefActive="active" style="max-width:14em">
+                        <a attr.title="{{vari[0].ROUTE_CODE_HISTORY}}" href="#historyRouteCode" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
+                            {{vari[0].ROUTE_CODE_HISTORY}}
+                        </a>
+                    </li>
+                    <li role="presentation"  uiSrefActive="active" style="max-width:14em">
+                        <a attr.title="{{vari[0].OPERATION_STEP_RELATION}}" href="#historyOpSteps" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
+                            {{vari[0].OPERATION_STEP_RELATION}}
+                        </a>
+                    </li>
+                </ul>
+                <!-- Tab content -->
+                <div class="tab-content">
+                    <div id="historyRouteCode" class="tab-pane fade in active">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tip-grid #historyRouteCodeGridComponent
+                                    [gridContainer]="historyRouteCodeGridContainer" 
+                                    [gridConfig]="historyRouteCodeGridConfig" 
+                                    [results]="historyRouteCodeGridData" 
+                                    [stateGenericName]="historyRouteCodeGenericName"
+                                    [lang]="vari[0]"
+                                    >
+                                </tip-grid>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="historyOpSteps" class="tab-pane">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tip-grid #historyOpStepGridComponent
+                                    [gridContainer]="historyOpStepsGridContainer" 
+                                    [gridConfig]="historyOpStepsGridConfig" 
+                                    [results]="historyOpStepsGridData" 
+                                    [stateGenericName]="historyOpStepsGenericName"
+                                    [lang]="vari[0]" 
+                                    >
+                                </tip-grid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='mdRoutingButton15' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Copy Route Code Modal -->
+<div class="modal" id="copyRouteCodeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog mode-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].COPY_ROUTE_CODE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="margin-btn-rows">
+                    <label>{{ vari[0].COPY_FROM }}</label>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vari[0].OLD_ROUTE_CODE }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='mdRouting10' type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routeCode" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vari[0].OLD_DESCRIPTION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='mdRouting11' type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routeDesc" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vari[0].OLD_ROUTING_NUMBER }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='mdRouting12' type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routeNumber" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vari[0].OLD_MRP_REVISION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='mdRouting13' type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.mrpRouteRev" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="margin-btn-rows">
+                    <label>{{ vari[0].COPY_TO }}</label>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vari[0].NEW_ROUTE_CODE }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='mdRouting14' maxlength="50" type="text" class="form-control uppercase"   [(ngModel)]="newRouteCode" capitalize="true" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vari[0].NEW_DESCRIPTION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='mdRouting15' maxlength="60" type="text" class="form-control"  [(ngModel)]="newRouteCodeDesc" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vari[0].NEW_ROUTING_NUMBER }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='mdRouting16' type="number" max="9999999999" onKeyPress="if(this.value.length==10) return false;" class="form-control"  [(ngModel)]="newRouteCodeNumber" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vari[0].NEW_MRP_REVISION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='mdRouting17' type="text" maxlength="20" class="form-control"  [(ngModel)]="mrpRouteRev" capitalize="true" maxlength="6" name="none" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='mdRoutingButton16' type="button" class="btn btn-default" (mousedown)="cancelRouting()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 50px;">{{vari[0].CANCEL}}</div></button>
+                <button id='mdRoutingButton17' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="copyRouting()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

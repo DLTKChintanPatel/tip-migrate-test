@@ -1,0 +1,96 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="row equal-margin">
+                    <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DM_CODE}}">{{vari[0].DM_ESCALATION_QUERY_TYPE_CODE}}</label>
+                        <input id='dmEscalationQuery1' type="text" class="form-control  has-feedback" [(ngModel)]="domain.queryData.dmTypeCode" capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DM_ESCALATION_QUERY_TYPE_CODE, 'DM_Type_Code', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:0')">
+                            <span (click)="openDmTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DM_NUMBER}}">{{vari[0].DM_NUMBER}}</label>
+                        <input id='dmEscalationQuery2' type="number" validate-number class="form-control  has-feedback" list="dmNumberMRUList" [(ngModel)]="domain.queryData.dmsn"  name="none" autocomplete="off">
+                        <datalist id="dmNumberMRUList">
+                            <option *ngFor="let mruData of dmNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                        </datalist>
+                        <span
+                            (click)="openDmNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback"
+                            (focus)="helpModalListener(vari[0].DM_NUMBER, 'DM_Number')">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row equal-margin" style="margin-top:5px">
+                    <div class="col-xs-12 col-sm-12 col-lg-10 col-md-10">
+                        <div class="has-feedback">
+                            <label class="wrap-lablel" attr.title="{{vari[0].DATE_AWARE}}" (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:2')" >{{vari[0].DATE_NEXT_ESC_DUE}}</label>
+                            <div class="row equal-margin">
+                                <div class="col-sm-1">
+                                    <label class="wrap-lablel">{{vari[0].DATE_FROM}}</label>
+                                </div>
+                                <div class="col-sm-5">
+                                    <tip-date-field
+                                        inputId="dmEscalationQuery3"
+                                        className="form-control"
+                                        [(value)]="domain.queryData.nextEscDateFrom"
+                                        (onValueChanged)="dateChanged('nextEscDateFrom')"
+                                        (onFocusIn)="helpModalListener(vari[0].DATE_FROM, 'DATE_FROM', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:3')">
+                                    </tip-date-field>
+                                </div>
+                                <div class="col-sm-1">
+                                    <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
+                                </div>
+                                <div class="col-sm-5" style="padding-left: 0 !important;">
+                                    <tip-date-field
+                                        inputId="dmEscalationQuery4"
+                                        className="form-control"
+                                        [(value)]="domain.queryData.nextEscDateTo"
+                                        (onValueChanged)="dateChanged('nextEscDateTo')"
+                                        (onFocusIn)="helpModalListener(vari[0].DATE_TO, 'DATE_TO', '1713c8bb9fba4873461863afdb3b8897fca0ef207611e2cd765b1abacdbc357d:4')">
+                                    </tip-date-field>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="row">
+                    <div class="col-xs-9 col-sm-9 col-lg-8 col-md-8">
+                        <fieldset class="scheduler-border text-center">
+                            <legend class="scheduler-border" attr.title="{{vari[0].STATUS_SELECTED}}" title="{{vari[0].STATUS_SELECTED}}">{{vari[0].STATUS_SELECTED}}</legend>
+                            <button id='dmEscalationQueryButton1' type="button" class="btn btn-default" (click)="selectAllOpenStatus()">{{domain.toggleBtn
+                                ? vari[0].ALL_OPEN : vari[0].CLEAR}}</button><br />
+                            <br />
+                            <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="domain.queryData.selectedStatus"
+                                    style="height:130px;width: 100%;">
+                                <option value="WE">{{vari[0].NC_STATUS_WE}}</option>
+                                <option value="WA">{{vari[0].NC_STATUS_WA}}</option>
+                                <option value="WR">{{vari[0].NC_STATUS_WR}}</option>
+                                <option value="REL">{{vari[0].NC_STATUS_REL}}</option>
+                                <option value="OBS">{{vari[0].NC_STATUS_OBS}}</option>
+                                <option value="VD">{{vari[0].NC_STATUS_VD}}</option>
+                            </select><br />
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-dm-number-find-form  [lang]="vari[0]" (onOkClicked)="dmNumberFindFormGridClickOK($event)" ></tip-dm-number-find-form>
+<tip-dm-type-find-form [lang]="vari[0]"  (onOkClicked)="dmTypeFindFormGridClickOK($event)"></tip-dm-type-find-form>
+

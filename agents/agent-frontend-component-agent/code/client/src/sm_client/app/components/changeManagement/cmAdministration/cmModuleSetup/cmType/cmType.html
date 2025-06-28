@@ -1,0 +1,127 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-8">
+            <div class="col-md-12 col-sm-12">
+                <div class="row" style="margin-bottom: 10px !important;">
+                    <div class="col-sm-1">
+                        <label>{{vari[0].CM_TYPE}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input id='cmType1' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.type" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CM_TYPE, 'CM_Type', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:078')" />
+                    </div>
+                    <div class="col-sm-4">
+                        <input id='cmType2' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CM_TYPE_DESC, 'Description', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:079')" />
+                    </div>
+                    <div class="col-sm-2">
+                        <label>{{vari[0].BUSINESS_UNIT}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input id='cmType3' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:080')" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-1">
+                        <label>{{vari[0].REVISION}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input id='cmType4' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISION, 'Revision', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:081')" />
+                    </div>
+                    <div class="col-sm-2">
+                        <label>{{vari[0].REVISED_BY}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input id='cmType5' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_Or_Reviewed_By', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:082')" />
+                    </div>
+                    <div class="col-sm-2">
+                        <label>{{vari[0].DATE_REVISED}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input id='cmType6' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.dateModified" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_Or_Date_Reviewed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:083')" />
+                    </div>
+                    <div class="col-sm-2">
+                        <button id='cmTypeButton1' class="btn btn-default" [hidden]="domain.showHistory" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{vari[0].HISTORY}}" (click)="toggleHistory()">{{vari[0].HISTORY}}</button>
+                        <button id='cmTypeButton2' class="btn btn-primary" [hidden]="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vari[0].CURRENT}}" (click)="toggleHistory()">{{vari[0].CURRENT}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="pull-right">
+                <button id='cmTypeButton3' class="btn" title="Beginning" [disabled]="!domain.saveDataDisable || domain.relationDataEdited || disablePrevRecord() || isLanguageEdited()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='cmTypeButton4' class="btn" title="Back" [disabled]="!domain.saveDataDisable || domain.relationDataEdited || disablePrevRecord() || isLanguageEdited()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='cmTypeButton5' class="btn" title="Forward" [disabled]="!domain.saveDataDisable || domain.relationDataEdited || disableNextRecord() || isLanguageEdited()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='cmTypeButton6' class="btn" title="End" [disabled]="!domain.saveDataDisable || domain.relationDataEdited || disableNextRecord() || isLanguageEdited()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='cmTypeButton7' class="btn" title="New" [disabled]="!domain.saveDataDisable || domain.relationDataEdited || userData.menuAccessMap.CMfrmCmType1135.accessType != 'E'  || domain.showHistory || isLanguageEdited()" (click)="createNewCmType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='cmTypeButton8' class="btn" title="Delete" [disabled]="!domain.saveDataDisable || domain.relationDataEdited || domain.isScreenReadOnly || domain.showHistory || domain.cmTypeGridResults.length == 0 || isLanguageEdited()" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='cmTypeButton9' class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='cmTypeButton10' class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.isScreenReadOnly || domain.showHistory" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div>
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_cm_type_list" attr.title="{{domain.showHistory ? vari[0].HISTORY : vari[0].CM_TYPE_LIST}}" class="inner_tab wrap-label" uiSref="app.cmtype.cmtypelist" aria-controls="tab_disposition" role="tab">
+                    {{domain.showHistory ? vari[0].HISTORY : vari[0].CM_TYPE_LIST}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" uiSref="app.cmtype.cmtypeactivation" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].ACTIVATION}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <span uiSref="app.cmtype.cmtypeintegration" style="display: none"></span>
+                <a id="nav_tab_integration" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" uiSref="app.cmtype.cmtypeintegration.cmtypeintegrationintegration"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vari[0].INTEGRATION}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_validation" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-label" uiSref="app.cmtype.cmtypevalidation" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].VALIDATION}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_void_revision_reassingment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" uiSref="app.cmtype.cmtypevoidrevisionreassign" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].VOID_REVISION_REASSIGNMENT}}
+                </a>
+            </li>
+           <li role="presentation" uiSrefActive="active">
+                <span uiSref="app.cmtype.cmtypeuiconfig" style="display: none"></span>
+                <a id="nav_tab_cm_type_uiConfiguration" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-label" 
+                    uiSref="app.cmtype.cmtypeuiconfig.cmidentification" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].UI_CONFIG}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <span uiSref="app.cmtype.cmtyperelations" style="display: none"></span>
+                <a id="nav_tab_cm_type_relations" attr.title="{{vari[0].CM_TYPE_RELATIONS}}" class="inner_tab wrap-label" 
+                    uiSref="app.cmtype.cmtyperelations.cmtyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].CM_TYPE_RELATIONS}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <span uiSref="app.cmtype.cmtypenotifications" style="display: none"></span>
+                <a id="nav_tab_cm_type_notifications" attr.title="{{vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" 
+                    uiSref="app.cmtype.cmtypenotifications.cmtypenotification" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].NOTIFICATIONS}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_cm_type_relations" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" 
+                    uiSref="app.cmtype.cmtypecomments" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].COMMENTS}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

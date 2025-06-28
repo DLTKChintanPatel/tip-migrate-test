@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgLotTransactions" optimistic-lock="version" table="STG_LOT_TRANSACTIONS">
+        <comment></comment>
+        <id name="stgLotTransactionsId" type="long">
+            <column name="STG_LOT_TRANSACTIONS_ID" precision="10" scale="0" not-null="true"/>
+            <generator class="native">
+                <param name="sequence">STG_LOT_TRANSACTIONS_SEQ</param>
+            </generator>
+        </id>
+        <property name="hostLastImportDate" type="timestamp">
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
+        </property>
+        <property name="hostLastModifiedDate" type="timestamp">
+            <column name="HOST_LAST_MODIFIED_DATE" length="8" />
+        </property>
+        <property name="hostOrganization" type="string">
+            <column name="HOST_ORGANIZATION" length="20" />
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="warehouse" type="string">
+            <column name="WAREHOUSE" length="8"/>
+        </property>
+        <property name="partNumber" type="string">
+            <column name="PART_NUMBER" length="50" not-null="true"/>
+        </property>
+        <property name="partDesc" type="string">
+            <column name="PART_DESC" length="240"/>
+        </property>
+        <property name="partDesc2" type="string">
+            <column name="PART_DESC2" length="240"/>
+        </property>
+        <property name="unitOfMeasure" type="string">
+            <column name="UNIT_OF_MEASURE" length="3"/>
+        </property>
+        <property name="partRevision" type="string">
+            <column name="PART_REVISION" length="20"/>
+        </property>
+        <property name="locatorId" type="java.lang.Long">
+            <column name="LOCATOR_ID" precision="10" scale="0"/>
+        </property>
+        <property name="locationDescription" type="string">
+            <column name="LOCATION_DESCRIPTION" length="50"/>
+        </property>
+        <property name="row" type="string">
+            <column name="ROW" length="40"/>
+        </property>
+        <property name="rack" type="string">
+            <column name="RACK" length="40"/>
+        </property>
+        <property name="bin" type="string">
+            <column name="BIN" length="40"/>
+        </property>
+        <property name="projectId" type="java.lang.Long">
+            <column name="PROJECT_ID"  precision="10" scale="0"/>
+        </property>
+        <property name="taskId" type="java.lang.Long">
+            <column name="TASK_ID"  precision="10" scale="0"/>
+        </property>
+        <property name="delimiter" type="string">
+            <column name="DELIMITER" length="1"/>
+        </property>
+        <property name="locator" type="string">
+            <column name="LOCATOR" length="204"/>
+        </property>
+        <property name="lotNumber" type="string">
+            <column name="LOT_NUMBER" length="80"/>
+        </property>
+        <property name="expirationDate" type="timestamp">
+            <column name="EXPIRATION_DATE" length="8"/>
+        </property>
+        <property name="planningGroup" type="string">
+            <column name="PLANNING_GROUP" length="30"/>
+        </property>
+        <property name="transactionQuantity" type="big_decimal">
+            <column name="TRANSACTION_QUANTITY" precision="22" scale="10"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
+        </property>
+        <property name="transType" type="string">
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
+        </property>
+        <property name="errorCode" type="java.lang.Integer">
+            <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsgClob" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+        <property name="hostMrpType" type="string">
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
+        </property>
+        <property name="subinventory" type="string">
+            <column name="SUBINVENTORY" length="20" not-null="true"/>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_LOT_TRANSACTIONS_PK" ON "STG_LOT_TRANSACTIONS" ("STG_LOT_TRANSACTIONS_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_LOT_TRANSACTIONS_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "STG_LOT_TRANSACTIONS_SEQ_TR" 
+      BEFORE INSERT ON STG_LOT_TRANSACTIONS
+      FOR EACH ROW 
+       WHEN ((NEW.STG_LOT_TRANSACTIONS_ID IS NULL) OR (NEW.STG_LOT_TRANSACTIONS_ID &lt; 1)) BEGIN
+        :NEW.STG_LOT_TRANSACTIONS_ID := STG_LOT_TRANSACTIONS_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

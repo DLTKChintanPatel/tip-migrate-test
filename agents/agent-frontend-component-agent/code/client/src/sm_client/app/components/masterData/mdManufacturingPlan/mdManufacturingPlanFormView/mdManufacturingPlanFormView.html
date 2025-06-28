@@ -1,0 +1,323 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <!-- Audit Trail Modal -->
+    <div class="modal" id="mdManufacturingPlanAuditTrailListModal" tabindex="-1" role="dialog"
+        data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vari[0].MANUFACTURING_PLAN_HISTORY}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-12">
+                            <tip-grid #mdManufactruingAuditGrid
+                                [gridContainer]="mdManufacturingPlanAuditTrailListGridContainer"
+                                [gridConfig]="mdManufacturingPlanAuditTrailListGridConfig"
+                                [results]="mdManufacturingPlanAuditTrailListGridData"
+                                [stateGenericName]="mdManufacturingPlanAuditTrailListGenericName"
+                                [lang]="vari[0]" >
+                            </tip-grid>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id='mdManufacturingPlanFormViewButton1' type="button" class="btn btn-primary" data-dismiss="modal"
+                        attr.title="{{vari[0].OK}}">
+                        <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <!-- Form -->
+        <div class="row">
+            <div class="grooveBorder" style="margin-top: 10px; padding: 5px;">
+                <div class="row">
+                    <div class="col-md-4 has-feedback">
+                        <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                        <span class="required">*</span>
+                        <input id="partNumber" list="partNumberMRUList" type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partNumber"
+                        [disabled]="domain.isScreenReadOnly || !domain.newRecord" capitalize="true" maxlength="50" (blur)="loadPartNumberDetails()"
+                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:0')" >
+                        <!-- [disabled]="domain.isScreenReadOnly || !domain.newRecord" -->
+                        <datalist id="partNumberMRUList">
+                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData">{{partNumberMRUData}}</option>
+                        </datalist>
+                        <span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" (click)="insertPartNumber()" [hidden]="domain.isScreenReadOnly || !domain.newRecord">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                        <input id='mdManufacturingPlanFormView1' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partDesc" readonly
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:1')" >
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" attr.title="{{vari[0].PART_REVISION}}">{{vari[0].PART_REVISION}}</label>
+                        <span class="required">*</span>
+                        <input id="partRevisionMfg" type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partRevision"
+                        [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus != 'NEW'" (change)="recordChanged()" capitalize="true" maxlength="20"
+                        (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:2')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <!-- <div class="col-md-4">
+                        <label class="wrap-lablel" attr.title="{{vari[0].ALTERNATE}}">{{vari[0].ALTERNATE}}</label>
+                        <input id='mdManufacturingPlanFormView2' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.alternate" [disabled]="domain.isScreenReadOnly || !domain.newRecord">
+                    </div> -->
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" attr.title="{{vari[0].PLANNING_TYPE}}">{{vari[0].PLANNING_TYPE}}</label>
+                        <select id='mdManufacturingPlanFormViewDropdown1' [(ngModel)]="domain.currentSelectedRecord.planningType" class="form-control input-sm"
+                        [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus != 'NEW'" (change)="recordChanged()"
+                        (focus)="helpModalListener(vari[0].PLANNING_TYPE, 'PLANNING_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:3')" >
+                            <option *ngFor="let planningType of domain.planningTypeList" [value]="planningType">{{planningType}}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" attr.title="{{vari[0].PLANNING_APPROVAL_TYPE}}">{{vari[0].PLANNING_APPROVAL_TYPE}}</label>
+                        <span class="required">*</span>
+                        <select id='mdManufacturingPlanFormViewDropdown2' [(ngModel)]="domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm"
+                        [disabled]="domain.isScreenReadOnly || (domain.sfeSetup.alwEditApprType == 'F') || domain.currentSelectedRecord.planApprovalStatus != 'NEW'"
+                         (change)="recordChanged()"
+                        (focus)="helpModalListener(vari[0].PLANNING_APPROVAL_TYPE, 'PLANNING_APPROVAL_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:4')" >
+                        <option *ngFor="let planningApprovalType of domain.planningApprovalTypeList" [value]="planningApprovalType">{{planningApprovalType}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                        <label for="">{{vari[0].PLANNER}}</label>
+                        <input id='mdManufacturingPlanFormView3' class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partPlanner" readonly
+                        (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:5')" >
+                        <span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" attr.title="{{vari[0].PART_GROUP}}">{{vari[0].PART_GROUP}}</label>
+                        <input id='mdManufacturingPlanFormView4' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partGroup" readonly
+                        (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:6')" >
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" attr.title="{{vari[0].PRODUCT_GROUP}}">{{vari[0].PRODUCT_GROUP}}</label>
+                        <input id='mdManufacturingPlanFormView5' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.prodGroup" readonly
+                        (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:7')" >
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" attr.title="{{vari[0].END_USE_PART}}/{{vari[0].MODEL_NUMBER}}">{{vari[0].END_USE_PART}} / {{vari[0].MODEL_NUMBER}}</label>
+                        <input id='mdManufacturingPlanFormView6' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.modelNumber" readonly
+                        (focus)="helpModalListener(vari[0].END_USE_PART + ' / ' + vari[0].MODEL_NUMBER, 'End_Use_Part_Model_Number', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:8')" >
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" attr.title="{{vari[0].COMMODITY_CODE}}">{{vari[0].COMMODITY_CODE}}</label>
+                        <input id='mdManufacturingPlanFormView7' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.commRefNum" readonly
+                        (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:9')" >
+                    </div>
+                    <div class="col-md-4">
+                        <label class="wrap-lablel" attr.title="{{vari[0].MSDS_NUMBER}}">{{vari[0].MSDS_NUMBER}}</label>
+                        <input id='mdManufacturingPlanFormView8' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.msdsNumber" readonly
+                        (focus)="helpModalListener(vari[0].MSDS_NUMBER, 'MSDS_Number', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:10')" >
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <label>{{vari[0].CONFIGURATION_MANAGEMENT}}</label>
+            <div class="grooveBorder" style="margin-top: 10px; padding: 5px;">
+                <div class="row">
+                    <div class="col-md-3 ">
+                        <label class="wrap-lablel" attr.title="{{vari[0].CM_NUMBER}}">{{vari[0].CM_NUMBER}}</label>
+                        <input id="cmNumber" type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.cmNumber" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DATE_CREATED}}">{{vari[0].DATE_CREATED}}</label>
+                        <input id="cmDateCreated" type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.cmDateCreated" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" attr.title="{{vari[0].STATUS}}">{{vari[0].STATUS}}</label>
+                        <input id="cmStatus" type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.cmStatus" readonly >
+                    </div>
+                    <div class="col-md-3">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DATE_CLOSED}}">{{vari[0].DATE_CLOSED}}</label>
+                        <input id="cmDateClosed" type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.cmDateClosed" readonly >
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="row">
+                <div class="col-xs-3">
+                    <label>{{vari[0].SHOP_FLOOR_HEADER}}</label>
+                </div>
+                <div class="col-xs-3">
+                    <label>{{vari[0].ENABLE}}</label>
+                    <label class="switch">
+                        <input id="shopHeaderEnable" type="checkbox" (click)="toggleShopFloorHeaderEnable()" 
+                            (checked)="sfHeaderEnableState" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor1' #sfHeaderContainer
+                    [(value)]="demoModel3"
+                    [readOnly]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !sfHeaderEnableState">
+                    </dx-html-editor>
+                    <tip-attachment-bar  #sfHeaderText
+                    [vari]="vari"
+                    [(settings)]="sfHeaderAttachmentSettings"
+                    (saveAttachmentGrp)="saveSfHeaderAttachment($event)">
+                    </tip-attachment-bar>
+                </div>
+            </div>
+        </div>
+        <br>
+
+        <!-- Table -->
+        <div class="row">
+            <div class="row">
+                <div class="col-xs-12">
+                    <label>{{vari[0].SUMMARY_CHANGE_ITEMS_FOR_THIS_REVISION}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class='col-xs-12'>
+                    <tip-grid #summaryChangeGrid
+                    [gridContainer]="summaryChangeGridContainer" 
+                    [gridConfig]="gridListConfig" 
+                    [results]="domain.summeryChanges"
+                    [stateGenericName]="summaryChangeGridGenericName"
+                    [lang]= "vari[0]"
+                    [templates]="[
+                        {templateName: 'checkBoxViewTemplate', template: checkBoxViewTemplate},
+                    ]"
+                    >
+                    </tip-grid>    
+                </div>
+            </div>
+        </div>
+        <br>
+        <!-- [templates]="[
+                    {templateName: 'checkBoxViewTemplate', template: checkBoxViewTemplate},
+                    ]" -->
+        <!-- Textarea -->
+        <div class="row">
+            <div class="row">
+                <div class="col-xs-12">
+                    <label>{{vari[0].CHANGE_COMMENTS}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor2' #changeCommentsContainer
+                [(value)]="demoModel1"
+                [readOnly]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
+                </dx-html-editor>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <div class="well well-sm">
+                        <tip-attachment-bar #changeComments
+                        [vari]="vari"
+                        [(settings)]="changeCommentsAttachmentSettings"
+                        (saveAttachmentGrp)="saveChangeCommentsAttachment($event)"
+                        (focus)="helpModalListener(vari[0].CHANGE_COMMENTS, 'Comments_Global', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:12')">
+                        </tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Textarea -->
+        <div class="row">
+            <div class="row">
+                <div class="col-xs-12">
+                    <label>{{vari[0].PLAN_COMMENTS}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor3' #planCommentsContainer
+                    [(value)]="demoModel2"
+                    [readOnly]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
+                    </dx-html-editor>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <div class="well well-sm">
+                        <tip-attachment-bar #planComments
+                        [vari]="vari"
+                        [(settings)]="planCommentsAttachmentSettings"
+                        (focus)="helpModalListener(vari[0].PLAN_COMMENTS, 'Comments_Global', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:14')"
+                        (saveAttachmentGrp)="savePlanCommentsAttachment($event)">
+                        </tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <!-- Input Fields -->
+    <div class="row">
+        <div class="col-md-4 col-lg-4">
+            <label for="">{{vari[0].DATE_REVISED}}</label>
+            <input id='mdManufacturingPlanFormView9' class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.dateModified" readonly
+            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:15')" >
+        </div>
+        <div class="col-md-4 col-lg-4 has-feedback">
+            <label for="">{{vari[0].REVISED_BY}}</label>
+            <input id='mdManufacturingPlanFormView10' class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.whoModified" readonly
+            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:16')" >
+            <span (click)="viewInfoDrillDown(domain.currentSelectedRecord.whoModified, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+        </div>
+        <div class="col-md-4 col-lg-4">
+            <label for="">{{vari[0].AUDIT_REVISION}}</label>
+            <input id='mdManufacturingPlanFormView11' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.auditRevision" readonly
+            (focus)="helpModalListener(vari[0].AUDIT_REVISION, 'AUDIT_REVISION', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:17')" >
+        </div>
+    </div>
+
+<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+
+<!-- Modal to select Planning Approval Type -->
+<div class="modal2" id="planningApprovalTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width: 300px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                <label class="wrap-lablel" attr.title="{{vari[0].PLANNING_APPROVAL_TYPE}}">{{vari[0].PLANNING_APPROVAL_TYPE}}</label>
+                <select id='mdManufacturingPlanFormViewDropdown3' [(ngModel)]="selectedPlanningApprovalType" class="form-control input-sm"
+                (focus)="helpModalListener(vari[0].PLANNING_APPROVAL_TYPE, 'PLANNING_APPROVAL_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:18')">
+                <option *ngFor="let planningApprovalType of domain.planningApprovalTypeList" [value]="planningApprovalType">{{planningApprovalType}}</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <div class="text-center">
+                    <button id='mdManufacturingPlanFormViewButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" style="width:70px;">{{vari[0].CANCEL}}</button>
+                    <button id='mdManufacturingPlanFormViewButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="planningApprovalTypeSelected()" style="width:70px;">{{vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
+
+
+<div align="left" #checkBoxTemplate>
+</div>
+<ng-template #checkBoxViewTemplate let-options="options">
+    <div align="left">
+         <dx-check-box id='mdManufacturingPlanFormViewCheckbox1'
+         activeStateEnabled="false" 
+         [value]="options.data.changed == 'T'? true: false"
+         [text]="options.data.changeEvent == 'R'? 'Routing': options.data.changeEvent =='S'? 'Specific Instruction': 'Operation Code'">
+        </dx-check-box>
+    </div>
+</ng-template>

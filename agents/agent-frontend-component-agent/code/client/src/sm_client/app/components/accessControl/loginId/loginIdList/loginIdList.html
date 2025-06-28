@@ -1,0 +1,117 @@
+<!-- --ignore-html-conversion --> 
+<div id="reporting" class=" white-bk">
+    <div class="row equal-margin">
+        <div class="col-sm-12 col-md-12 text-center">
+            <button id='loginIdListButton1' class="btn btn-md  btn-primary" attr.title="{{vari[0].MASS_UPDATE}}" [disabled]="domain.isScreenReadOnly" (click)="openMassUpdateModal()">{{ vari[0].MASS_UPDATE }}</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <tip-grid
+            [gridContainer]="loginIdListGridContainer"
+            [gridConfig]="loginIdListGridConfig"
+            [results]="customStore"
+            [stateGenericName]="loginIdListGenericName"
+            [gridHelper]="gridHelper"
+            [lang]="vari[0]"
+            [currentGridState]="domain.gridStateInfo"
+            >
+        </tip-grid>
+        </div>
+    </div>
+</div>
+
+<!-- Mass Update Modal -->
+<div class="modal" id="loginIdMassUpdateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].MASS_UPDATE_SCREEN}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4"></div>
+                    <div style="border: 1px solid #e2e0e1; padding: 10px;" class="col-md-8">
+                        <label class="wrap-label equal-margin" attr.title="{{vari[0].SHOW_PART_COST}}" (focus)="helpModalListener(vari[0].SHOW_PART_COST, 'Show_Part_Cost', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:0')" >{{vari[0].SHOW_PART_COST}}</label>
+                        <div class="row">
+                            <div class="col-sm-8 col-md-8 text-right">
+                                <!-- <div dx-check-box="{value: false}" [(ngModel)]="massUpdateWhenViewingScreen"
+                                (focus)="helpModalListener(vari[0].WHEN_VIEWING_A_SCREEN, 'WHEN_VIEWING_A_SCREEN', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:1')" ></div> -->
+
+                                  <dx-check-box
+                                    (onValueChanged)="checkBoxToggled($event)" 
+                                    id="massUpdateWhenViewingScreen" 
+                                    name="massUpdateWhenViewingScreen"
+                                    [(value)]="massUpdateWhenViewingScreen" 
+                                    class="dx-check-box-font-fix"
+                                    (focus)="helpModalListener(vari[0].WHEN_VIEWING_A_SCREEN, 'WHEN_VIEWING_A_SCREEN', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:1')"></dx-check-box>
+                                <label>{{vari[0].WHEN_VIEWING_A_SCREEN}}</label>
+                            </div>
+                            <div class="col-sm-8 col-md-8 text-right">
+                                <!-- <div dx-check-box="{value: false}" [(ngModel)]="massUpdateWhenPrintingReport"
+                                (focus)="helpModalListener(vari[0].WHEN_PRINTING_A_REPORT, 'WHEN_PRINTING_A_REPORT', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:2')" ></div> -->
+
+                                <dx-check-box
+                                 (onValueChanged)="checkBoxToggled($event)" 
+                                 id="massUpdateWhenPrintingReport" 
+                                 name="massUpdateWhenPrintingReport"
+                                 [(value)]="massUpdateWhenPrintingReport" 
+                                 class="dx-check-box-font-fix"
+                                (focus)="helpModalListener(vari[0].WHEN_PRINTING_A_REPORT, 'WHEN_PRINTING_A_REPORT', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:2')"></dx-check-box>
+                                <label>{{vari[0].WHEN_PRINTING_A_REPORT}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-4">
+                        <label class="pull-right">{{ vari[0].DEPARTMENT_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-8 has-feedback">
+                        <input id='loginIdList1' type="text" class="form-control" maxlength="20" [(ngModel)]="massUpdateDepartmentNumber"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:3')" ><span
+                            (click)="openDepartmentFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-4">
+                        <label class="pull-right">{{ vari[0].SUPERVISOR }}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-8 has-feedback">
+                        <input id='loginIdList2' type="text" class="form-control" maxlength="8" [(ngModel)]="massUpdateSupervisor"  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SUPERVISOR, 'Supervisor', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:4')" ><span
+                            (click)="openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='loginIdListButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
+                </button>
+                <button id='loginIdListButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
+                    (click)="massUpdateClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Pivot Grid Modal -->
+<tip-pivot-grid
+    [pivotGridContainer]="pivotGridContainer"
+    [stateGenericName]="pivotGridGenericName"
+    [pivotGridConfig]="pivotGridConfig"
+    [results]="pivotDataSource"
+    [pivotGridHelper]="pivotGridHelper"
+    [lang]="vari[0]">
+</tip-pivot-grid>
+
+
+
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-department-find-form [lang]="vari[0]" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>

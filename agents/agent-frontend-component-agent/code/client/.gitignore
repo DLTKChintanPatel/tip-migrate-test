@@ -1,0 +1,25 @@
+# Dependency directory
+# https://docs.npmjs.com/misc/faq#should-i-check-my-node-modules-folder-into-git
+node_modules/
+bower_components/
+typings/
+jspm_packages
+tempFiles
+src/sm_client/app/app.css
+generator/javaClassToTsInterface/log.txt
+generator/javaClassToTsInterface/preview/
+generator/relationTabGenerator/preview/
+# other
+.tmp
+.idea
+report/
+sh.exe.stackdump
+build/
+dist/
+/automation/.vscode
+tmp
+reports
+temp
+.angular
+**/*.html-modified.js
+/.scannerwork

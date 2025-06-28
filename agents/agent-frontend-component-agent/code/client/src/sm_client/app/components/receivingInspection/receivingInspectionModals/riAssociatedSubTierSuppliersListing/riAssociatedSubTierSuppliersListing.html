@@ -1,0 +1,65 @@
+<!-- --ignore-html-conversion -->
+<div class="modal" #selectassociatedsubtiersupplier id="selectassociatedsubtiersupplier" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="pull-left">
+                    <strong>{{vari[0].SELECT_ASSOCIATED_SUB_TIER_SUPPLIERS}}</strong>
+                </div>
+                <div class="pull-right">
+                    <button id='riAssociatedSubTierSuppliersListingButton1' class="btn" attr.title="{{vari[0].NEW}}" (click)="addNewRecord()" >
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button id='riAssociatedSubTierSuppliersListingButton2' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="deleteDisable()" (click)="deleteSubTier()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button id='riAssociatedSubTierSuppliersListingButton3' type="button" class ="btn btn-md btn-sm btn-primary" data-dismiss = "modal" (click)= "clickCancel()">{{vari[0].CANCEL}}
+                    </button>
+                    <button id='riAssociatedSubTierSuppliersListingButton4' type="button" class ="btn btn-md btn-sm btn-primary" data-dismiss = "modal" (click)= "clickOK()">
+                        {{vari[0].OK}}
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <tip-grid
+                        [gridContainer]="associatedSubTierSuppliersGridContainer"
+                        [gridConfig]="assocaitedSubTierSuppliersGridConfig"
+                        [results]="domain.riAssociatedSubTierSuppliersGridData"
+                        [stateGenericName]= "associatedSubTierSuppliersGridGenericName"
+                        [lang]= "vari[0]"
+                        [templates]="[
+                        {templateName: 'supplierViewTemplate', template: supplierViewTemplate},
+                        {templateName: 'supplierEditTemplate', template: supplierEditTemplate}]" 
+                        >
+                </tip-grid>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #supplierViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  
+            class="fa fa-ellipsis-v pull-right"
+           (click)="openSupplierFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #supplierEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.supplierNumber" [maxLength]="30"
+                     [inputAttr]="{'style': 'text-transform: uppercase'}"
+                     (onValueChanged)="supplierValueChanged($event, options)"
+                     >
+        </dx-text-box>
+        <i  
+           class="fa fa-ellipsis-v pull-right form-control-feedback"
+           style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+           (click)="openSupplierFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>

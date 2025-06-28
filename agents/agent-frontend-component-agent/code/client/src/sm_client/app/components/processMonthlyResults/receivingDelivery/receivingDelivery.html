@@ -1,0 +1,230 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+    <div class="row">
+        <div class="col-sm-12">
+            <tip-grid #receivingDeliveryGridData
+                    [gridContainer]="gridListContainer"
+                    [gridConfig]="gridListConfig"
+                    [results]="domain.receivingDeliveryGridData"
+                    [stateGenericName]="gridListGenericName"
+                    [gridHelper]="gridHelper"
+                    [lang]="vari[0]">
+            </tip-grid>
+        </div>
+        <div class="col-sm-12 form-inline">
+            <div class="col-md-4 col-sm-12">
+                <label >{{vari[0].ALLOWABLE_DAYS_EARLY}}</label>
+                <input type="text" size="8" class="form-control input-sm" id="allowableDaysEarly" readonly value={{domain?.settings?.earlyShipDays}}
+                       name="allowableDaysEarly" autocomplete="off" (focus)="helpModalListener(vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:0')" >
+            </div>
+            <div class="col-md-4 col-sm-12">
+                <label >{{vari[0].ALLOWABLE_LATE}}</label>
+                <input type="text" size="8" class="form-control input-sm" id="allowableDaysLate" readonly value={{domain?.settings?.lateShipDays}}
+                       name="allowableDaysLate" autocomplete="off" (focus)="helpModalListener(vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:1')" >
+            </div>
+            <div class="col-md-4 col-sm-12">
+                <label >{{vari[0].DELIVERY_ACTIVITY}}</label>
+                <input type="text" size="8" class="form-control input-sm" id="activityItem" readonly value={{domain?.riDelivery?.activeAbbr}}
+                       name="activityItem" autocomplete="off" (focus)="helpModalListener(vari[0].DELIVERY_ACTIVITY, 'Activity', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:2')" >
+            </div>
+            <hr class="sqm-hr">
+            <div class="col-sm-12">&nbsp;</div>
+            <div class="col-md-6 col-sm-12" style="width: 48%; padding-left: 0px;">
+                <div class="col-sm-12"><label>{{vari[0].DELIVERY}}</label></div>
+                <div class="col-sm-12" style="padding: 2px;">
+                    <div class="col-md-2 col-sm-4"></div>
+                    <div class="col-md-2 col-sm-4">
+                        <label >{{vari[0].PIECES}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <label >{{vari[0].LOTS}}</label>
+                    </div>
+                    <div class="col-md-2 hidden-sm"></div>
+                    <div class="col-md-2 hidden-sm">
+                        <label >{{vari[0].PIECES}}</label>
+                    </div>
+                    <div class="col-md-2 hidden-sm">
+                        <label >{{vari[0].LOTS}}</label>
+                    </div>
+                </div>
+                <div class="col-sm-12" style="padding: 2px;">
+                    <div class="col-md-2 col-sm-4"><label  style="float:right">{{vari[0].RECEIVED}}</label></div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" size="8" class="form-control input-sm" id="receivePieces" readonly value={{domain.riDelivery?.deliveryPieces?.qtyTotal}}
+                               name="receivePieces" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].RECEIVED, 'Received', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:3')">
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" size="8" class="form-control input-sm" id="receivedLots" readonly value={{domain.riDelivery?.deliveryLots?.qtyTotal}}
+                               name="receivedLots" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].RECEIVED, 'Received', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:4')">
+                    </div>
+                    <div class="col-md-2 col-sm-4"><label style="float:right">%&nbsp;{{vari[0].ON_TIME}}</label></div>
+                    <div class="col-md-2 col-sm-4">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="onTimePieces" readonly value={{domain.riDelivery?.deliveryPieces?.resultOnTime}}
+                                   name="onTimePieces" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].ON_TIME, 'On_Time', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:5')">
+                            <span (click)="showRatingCalculation('DELIVERY_PIECES_%_ONTIME', domain.riDelivery?.deliveryPieces?.resultOnTime)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="onTimeLots" readonly value={{domain.riDelivery?.deliveryLots?.resultOnTime}}
+                                   name="onTimeLots" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].ON_TIME, 'On_Time', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:6')">
+                            <span (click)="showRatingCalculation('DELIVERY_LOTS_%_ONTIME', domain.riDelivery?.deliveryLots?.resultOnTime)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                </div>
+                <div class="col-sm-12" style="padding: 2px;">
+                    <div class="col-md-2 col-sm-4"><label style="float:right">{{vari[0].EARLY}}</label></div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" size="8" class="form-control input-sm" id="earlyPieces" readonly value={{domain.riDelivery?.deliveryPieces?.qtyEarly}}
+                               name="earlyPieces" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].EARLY, 'Early', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:7')">
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" size="8" class="form-control input-sm" id="earlyLots" readonly value={{domain.riDelivery?.deliveryLots?.qtyEarly}}
+                               name="earlyLots" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].LOTS_EARLY, 'Early', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:8')">
+                    </div>
+                    <div class="col-md-2 col-sm-4"><label style="float:right">%&nbsp;{{vari[0].EARLY}}</label></div>
+                    <div class="col-md-2 col-sm-4">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentEarlyPieces" readonly value={{domain.riDelivery?.deliveryPieces?.resultEarly}}
+                                   name="percentEarlyPieces" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].EARLY, 'Early', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:9')">
+                            <span (click)="showRatingCalculation('DELIVERY_PIECES_%_EARLY', domain.riDelivery?.deliveryPieces?.resultEarly)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentEarlyLots" readonly value={{domain.riDelivery?.deliveryLots?.resultEarly}}
+                                   name="percentEarlyLots" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].EARLY, 'Early', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:10')">
+                            <span (click)="showRatingCalculation('DELIVERY_LOTS_%_EARLY', domain.riDelivery?.deliveryLots?.resultEarly)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                </div>
+                <div class="col-sm-12" style="padding: 2px;">
+                    <div class="col-md-2 col-sm-4"><label style="float:right">{{vari[0].LATE}}</label></div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" size="8" class="form-control input-sm" id="latePieces" readonly value={{domain.riDelivery?.deliveryPieces?.qtyLate}}
+                               name="latePieces" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].LATE, 'Late', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:11')">
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input type="text" size="8" class="form-control input-sm" id="lateLots" readonly value={{domain.riDelivery?.deliveryLots?.qtyLate}}
+                               name="lateLots" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].LOTS_LATE, 'Lots_Late', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:12')">
+                    </div>
+                    <div class="col-md-2 col-sm-4"><label style="float:right">%&nbsp;{{vari[0].LATE}}</label></div>
+                    <div class="col-md-2 col-sm-4">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentLatePieces" readonly value={{domain.riDelivery?.deliveryPieces?.resultLate}}
+                                   name="percentLatePieces" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].LATE, 'Late', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:13')">
+                            <span (click)="showRatingCalculation('DELIVERY_PIECES_%_LATE', domain.riDelivery?.deliveryPieces?.resultLate)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentLateLots" readonly value={{domain.riDelivery?.deliveryLots?.resultLate}}
+                                   name="percentLateLots" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].LATE, 'Late', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:14')">
+                            <span (click)="showRatingCalculation('DELIVERY_LOTS_%_LATE', domain.riDelivery?.deliveryLots?.resultLate)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                    <hr class="sqm-hr">
+                    <div class="col-sm-12">
+                        <div class="col-sm-2"></div>
+                        <div class="col-sm-4"><label style="float:right">{{vari[0].RI_DELIVERY_RATING}}</label></div>
+                        <div class="col-sm-4">
+                            <span>
+                                <input type="text" size="8" class="form-control input-sm" id="riDeliveryRating" readonly value={{domain.riDelivery?.result}}
+                                       name="riDeliveryRating" autocomplete="off" (focus)="helpModalListener(vari[0].RI_DELIVERY_RATING, 'RI_Delivery_Rating', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:15')" >
+                                <span (click)="showRatingCalculation('RI_DELIVERY_RATING', domain.riDelivery?.result)"
+                                    style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                    <i class="glyphicon glyphicon-info-sign"></i>
+                                 </span>
+                             </span>
+                        </div>
+                        
+                    </div>
+                    <div class="col-sm-12">&nbsp;</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12" style="width: 52%;">
+                <div class="col-md-4 col-sm-12">
+                    <div class="col-sm-12">
+                        <div class="radio">
+                            <label>
+                                <input type="radio" name="dateTypeRadio" id="useRecDateScheduled" disabled [checked]="domain.settings?.useRecDateScheduled == 'T'"
+                                (focus)="helpModalListener(vari[0].DATE_SCHEDULED, 'Date_Scheduled', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:16')">
+                                {{vari[0].DATE_SCHEDULED}}</label>
+                        </div>
+                        <br/>
+                        <div class="radio">
+                            <label>
+                                <input type="radio" name="dateTypeRadio" id="useRecDatePromised" disabled [checked]="domain.settings?.useRecDatePromised == 'T'"
+                                (focus)="helpModalListener(vari[0].DATE_PROMISED, 'Date_Originally_Promised', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:17')" >
+                                {{vari[0].DATE_PROMISED}}</label>
+                        </div>
+                        <br/>
+                        <div class="radio">
+                            <label>
+                                <input type="radio" name="dateTypeRadio" id="useRecDateMRP" disabled [checked]="domain.settings?.useRecDateMRP == 'T'"
+                                (focus)="helpModalListener(vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:18')" >
+                                {{vari[0].DATE_MRP_NEEDED}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">&nbsp;</div>
+                    <div class="col-sm-12">{{vari[0].DATE_RANGE}}</div>
+                    <div class="col-sm-12">
+                        <div class="radio">
+                            <label>
+                                <input id='receivingDelivery1' type="radio" [checked]="domain.settings?.winOrScaleDel != 'Scale'" disabled name="dateRangeRadio"
+                                (focus)="helpModalListener(vari[0].WINDOW, 'Date_Range_Window_or_Scale', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:19')">
+                                {{vari[0].WINDOW}}</label>
+                        </div>
+                        <div class="radio">
+                            <label>
+                                <input id='receivingDelivery2' type="radio" [checked]="domain.settings?.winOrScaleDel == 'Scale'" disabled name="dateRangeRadio"
+                                (focus)="helpModalListener(vari[0].SCALE, 'Date_Range_Window_or_Scale', '40bcced764dc7e4960d34bf89e81dc2ba0bb95ee6de44d97209058edd6acf253:20')" >
+                                {{vari[0].SCALE}}</label>
+                        </div>
+                    </div>
+                </div>
+                <fieldset class="scheduler-border col-md-8 col-sm-12" style="padding: 13px !important;">
+                    <tip-grid
+                            [gridContainer]="gridContainerEarlyLate"
+                            [gridConfig]="gridConfigEarlyLate"
+                            [results]="domain.settings.srRiScales"
+                            [stateGenericName]="gridGenericNameEarlyLate"
+                            [lang]="vari[0]">
+                    </tip-grid>
+                </fieldset>
+            </div>
+
+        </div>
+    </div>
+</div>

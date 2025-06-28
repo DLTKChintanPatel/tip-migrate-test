@@ -1,0 +1,127 @@
+<!-- --ignore-html-conversion --> 
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+    <div class="row ">
+        <div class="col-md-8">                                        
+            <button id='partGroupToCommonCriteriaButton1' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.currentSelectedPartGroupRecord || relationDataEdited || domain.isViewOnly() || !canEditRelationRecordBasedOnBu(domain.currentSelectedPartGroupRecord.businessUnit)" (click)="openCommonCritGridFindForm(false)">Insert Multiple</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='partGroupToCommonCriteriaButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedPartGroupRecord || relationDataEdited || domain.isViewOnly() ) || !canEditRelationRecordBasedOnBu(domain.currentSelectedPartGroupRecord.businessUnit)"
+                (click)="addPartGroupCommonCrit()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='partGroupToCommonCriteriaButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="disableComCritRelDelete()"
+                (click)="openDeleteConfirmationModal()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='partGroupToCommonCriteriaButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!domain.currentSelectedPartGroupRecord || !relationDataEdited || domain.isViewOnly()"
+                (click)="savePartGroupToCommonCritData()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='partGroupToCommonCriteriaButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!domain.currentSelectedPartGroupRecord || !relationDataEdited || domain.isViewOnly()"
+                (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+            </div>
+    </div>
+    <div class="row">        
+        <div class="col-xs-12">
+            <tip-grid
+                [gridContainer]="partGroupToCommonCriteriaGridContainer" 
+                [gridConfig]="partGuoupToCommCritRelationGridConfig" 
+                [results]="partGroupToCommonCriteriaGridData" 
+                [stateGenericName]="partGroupToCommonCriteriaGenericName"
+                [gridHelper]="partGuoupToCommCritRelationGridHelper"
+                [templates]="[
+                    {templateName: 'commCritViewTemplate', template: commCritViewTemplate},
+                    {templateName: 'commCritEditTemplate', template: commCritEditTemplate},
+                    {templateName: 'operationCodeViewTemplate', template: operationCodeViewTemplate},
+                    {templateName: 'operationCodeEditTemplate', template: operationCodeEditTemplate},
+                    {templateName: 'warehouseViewTemplate', template: warehouseViewTemplate},
+                    {templateName: 'warehouseEditTemplate', template: warehouseEditTemplate},
+                ]"
+                [lang]="vari[0]"
+                >
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<!-- Common Crit Find Form -->
+
+<ng-template #commCritViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openCommonCritGridFindForm(true, options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #commCritEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.criteriaCode" [maxLength]="60" (onValueChanged)="onCommCritValueChanged($event,options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openCommonCritGridFindForm(true, options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+
+
+<ng-template #operationCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openOperationFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #operationCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.operationCode" [maxLength]="60" (onValueChanged)="onOperationCodeValueChanged($event,options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openOperationFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+
+
+<ng-template #warehouseViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openWarehouseFindFormModal(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #warehouseEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.warehouse" [maxLength]="60" (onValueChanged)="onWarehouseValueChanged($event,options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openWarehouseFindFormModal(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+
+
+<tip-operation-find-form [lang]="vari[0]"  (onOkClicked)="operationFindFormGridClickOk($event)"></tip-operation-find-form>
+<tip-warehouse-find-form [lang]="vari[0]" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
+<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>

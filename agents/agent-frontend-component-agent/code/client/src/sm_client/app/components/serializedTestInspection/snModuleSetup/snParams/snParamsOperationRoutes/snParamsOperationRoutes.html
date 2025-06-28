@@ -1,0 +1,88 @@
+<!-- --ignore-html-conversion -->
+<div id="opeartionRoutes" class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">
+        <div class="col-md-5 col-sm-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" [attr.title]="vari[0].FORCE_OPERATION_CODE">{{vari[0].FORCE_OPERATION_CODE}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <label style="float:right" >{{ vari[0].ASSIGNMENTS }}</label>
+                    </div>
+                    <div class="col-md-6 has-feedback">
+                        <input id='snParamsOperationRoutes1' type="text" [(ngModel)]="domain.selectedListRow.dfltLabelOpCode" capitalize = "true" class="form-control" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ASSIGNMENTS, 'Force_Op_Codes_For_GB', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:0')"><span (click)="domain.setScreenAccess() && openOperationFindFormModal('A')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <label style="float:right" >{{ vari[0].REASSIGNMENTS }}</label>
+                    </div>
+                    <div class="col-md-6 has-feedback">
+                        <input id='snParamsOperationRoutes2' type="text" [(ngModel)]="domain.selectedListRow.dfltReAsgnOpcde" capitalize = "true" class="form-control" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REASSIGNMENTS, 'Force_Op_Codes_For_GB', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:1')"><span (click)="domain.setScreenAccess() && openOperationFindFormModal('R')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <label style="float:right" >{{ vari[0].UNASSIGNMENTS }}</label>
+                    </div>
+                    <div class="col-md-6 has-feedback">
+                        <input id='snParamsOperationRoutes3' type="text" [(ngModel)]="domain.selectedListRow.dfltUnAsgnOpcde" capitalize = "true" class="form-control" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].UNASSIGNMENTS, 'Force_Op_Codes_For_GB', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:2')"><span (click)="domain.setScreenAccess() && openOperationFindFormModal('U')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <label style="float:right" >{{ vari[0].SCRAP }}</label>
+                    </div>
+                    <div class="col-md-6 has-feedback">
+                        <input id='snParamsOperationRoutes4' type="text" [(ngModel)]="domain.selectedListRow.dfltScrapOpCode" capitalize = "true" class="form-control" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" name="none" autocomplete="off">
+                        <span (click)="domain.setScreenAccess() && openOperationFindFormModal('S')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </fieldset>
+
+        </div>
+        <div class="col-md-5 col-sm-6">
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-9">
+                                <label >{{ vari[0].VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_ON_THE_TEST_INSPECTION_EXIST_ON_THE_ROUTING }}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <select id='snParamsOperationRoutesDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.rnmbrValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_ON_THE_TEST_INSPECTION_EXIST_ON_THE_ROUTING, 'Requirement_Verification', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:3')">
+                                    <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-9">
+                                <label >{{ vari[0].REQUIRE_STEP_ORDER }}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input id='snParamsOperationRoutes5' type="checkbox" [(ngModel)]="domain.selectedListRow.requireStepOrder" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].REQUIRE_STEP_ORDER, 'Require_Step_Order_Sub_Step_Order', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:4')">     
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-9">
+                                <label >{{ vari[0].REQUIRE_SUB_STEP_ORDER }}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input id='snParamsOperationRoutes6' type="checkbox" [(ngModel)]="domain.selectedListRow.requireStepOrderSub" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].REQUIRE_SUB_STEP_ORDER, 'Require_Step_Order_Sub_Step_Order', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:5')">     
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-9">
+                                <label>{{ vari[0].FILTER_THE_OPERATION_CODE_FIND_FORM_BASED_ON_THE_ROUTING_WHEN_CREATING_A_TRACEABLE_CONFIG_OR_TEST_INSPECT_TRANSACTION }}</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input id='snParamsOperationRoutes7' type="checkbox" [(ngModel)]="domain.selectedListRow.filterOpcodeFindForm" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].FILTER_THE_OPERATION_CODE_FIND_FORM_BASED_ON_THE_ROUTING_WHEN_CREATING_A_TRACEABLE_CONFIG_OR_TEST_INSPECT_TRANSACTION, 'Filter_The_Operation_Code_Find_Form_Based_On_The_routing_When_Creating_A_Traceable_Configuration_Or_Test_Inspect_Transaction', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:6')">     
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="{appliesTo: ['APPLIES_TO_ROUTING']}" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>

@@ -1,0 +1,37 @@
+import { BaseRequestDTO } from '../dto/baseRequestDTO.model';
+export interface StandaloneTcCreateRequestDTO extends BaseRequestDTO {
+    workOrder?: string;
+    ulReceiverNumber?: string;
+    ulPartNumber?: string;
+    ulPartRevision?: string;
+    ulSerialNumber?: string;
+    quantity?: number;
+    ulLotCode?: string;
+    ulDateCode?: string;
+    ulHeatCode?: string;
+    ulTraceCode?: string;
+    useTraceBom?: string;
+    usePickList?: string;
+    ulOperation?: string;
+    upperLevelComments?: string;
+    loginId?: string;
+    userAcceptedAllWarnings?: boolean;
+    skipBomUpperLevelValidation?: boolean;
+    onlyCreateSNUpper?: boolean;
+    traceBomPartRev?: string;
+    configEffDate?: string;
+    inventoryItemNumber?: string;
+    ulsn?: number;
+    isPnAccepted?: boolean;
+    isLotCodePnCombAccepted?: boolean;
+    isLotCodeAccepted?: boolean;
+    isTraceCodePnCombAccepted?: boolean;
+    isTraceCodeAccepted?: boolean;
+    isHeatCodePnCombAccepted?: boolean;
+    isHeatCodeAccepted?: boolean;
+    isDateCodePnCombAccepted?: boolean;
+    isDateCodeAccepted?: boolean;
+    isPnSnCombAccepted?: boolean;
+    singleTraceableBomSelected?: boolean;
+    reactivating?: boolean;
+}

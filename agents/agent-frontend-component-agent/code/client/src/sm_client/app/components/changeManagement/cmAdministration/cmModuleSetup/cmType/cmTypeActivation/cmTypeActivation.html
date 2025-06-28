@@ -1,0 +1,187 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].GENERAL}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 text-right">
+                        <label>{{vari[0].CM_TYPE}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input id='cmTypeActivation1' type="text" maxlength="4" class="form-control" (ngModelChange)="dataModified()" [disabled]="!domain.newRecord" [(ngModel)]="domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CM_TYPE, 'CM_Type', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:1')" />
+                    </div>
+                    <div class="col-md-2" style="text-align: right">
+                        <label>{{vari[0].CM_STYLE}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <select id='cmTypeActivationDropdown1' class="form-control" style="width:100%; display:inline" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.cmStyle" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].CM_STYLE, 'Pop_Up_for', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:2')">
+                            <option *ngFor="let option of cmStyleList" [ngValue]="option.value">{{option.label}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 text-right">
+                        <label>{{vari[0].DESCRIPTION}}</label>
+                    </div>
+                    <div class="col-sm-9">
+                        <input id='cmTypeActivation2' type="text" maxlength="30" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:3')" />
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 text-right">
+                        <label>{{vari[0].DISPLAY_ORDER}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <input id='cmTypeActivation3' type="text" validate-number maxlength="10" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeOrder" (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Global', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:4')" />
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].AUTOMATICALLY_REASSIGN_TO_AUTHOR_WHEN_STATUS_EQUALS}}</legend>
+                <div class="row">
+                    <div class="col-sm-4" attr.title="{{ vari[0].ADD_AUTHOR_AS_APPROVAL_ROW }}">
+                        <label>{{vari[0].WAITING_APPROVAL}}</label>
+                        <input id='cmTypeActivation4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                        [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWa" (focus)="helpModalListener(vari[0].WAITING_APPROVAL, 'Waiting_Approval', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:5')"/>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>{{vari[0].WAITING_CLOSE}}</label>
+                        <input id='cmTypeActivation5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly"(ngModelChange)="dataModified()"
+                        [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWcl" (focus)="helpModalListener(vari[0].WAITING_CLOSE, 'Waiting_Close', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:6')"/>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].DOCUMENT_REVIEW}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}</label>
+                        <input id='cmTypeActivation6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                        [(ngModel)]="domain.currentSelectedRecord.activateParallelEmails" (focus)="helpModalListener(vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:7')"/>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].TASK_PLANNING}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP}}</label>
+                        <input id='cmTypeActivation7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                        [(ngModel)]="domain.currentSelectedRecord.restrictTaskCompletion" (focus)="helpModalListener(vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP, 'Restrict_Task_Comlpetion_To', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:8')"/>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED}}</label>
+                        <input id='cmTypeActivation8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                        [(ngModel)]="domain.currentSelectedRecord.editTaskPlanDateComplete" (focus)="helpModalListener(vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:9')"/>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-8">
+                        <label class="wrap-lablel">{{vari[0].VALIDATE_ASSIGNED_TO_AND_DUE_DATE}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <label> {{vari[0].WP_ONLY}}</label> 
+                        <input id='cmTypeActivation16' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.validateAssignedToDueDateWp" 
+                        (focus)="helpModalListener(vari[0].WP, 'Validate_Assigned_To_And_Due_Date', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:15')" />
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].REQUIRE_COMMENT_ON_DATE_EXTENDED}}</label>
+                        <input id='requireCommentOnDateExtended' 
+                            type="checkbox" 
+                            [disabled]="domain.isScreenReadOnly" 
+                            tipTrueFalseValue trueValue="T" falseValue="F" 
+                            [(ngModel)]="domain.currentSelectedRecord.requireCommentOnDateExtended"
+                            (ngModelChange)="dataModified()" />
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].SCHEDULE_MANAGEMENT}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-3">
+                        <label>{{vari[0].DEFAULT_DATE_DUE}}</label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-5">
+                        <input id='cmTypeActivation9' type="text" validate-number maxlength="2" min="0" max="99" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.defaultDateDue" (focus)="helpModalListener(vari[0].DEFAULT_DATE_DUE, 'Date_Due', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:10')" />
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+        <div class="col-sm-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].LOGIN_ID_APPROVAL_GROUP_AUTO_ASSIGN}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 text-right">
+                    </div>
+                    <div class="col-sm-3">
+                        <label>{{vari[0].ASSIGNEE}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>{{vari[0].CC_EMAIL_LOGIN_ID}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>{{vari[0].PRIMARY_INTERNAL_CONTACT}}</label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 text-right">
+                        <label>{{vari[0].WAITING_PROCESSING}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input id='cmTypeActivation10' type="text" maxlength="8" class="form-control" [disabled]="domain.currentSelectedRecord.loginApprWpPriInterCont == 'T' || domain.isScreenReadOnly"
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.loginApprWpAssignee" name="none" autocomplete="off" (blur)="validateLoginId('loginApprWpAssignee')"
+                        (focus)="helpModalListener(vari[0].WAITING_PROCESSING, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:11')" >
+                        <span (click)="openAssigneeFind('loginApprWpAssignee')" [hidden]="domain.isScreenReadOnly || domain.currentSelectedRecord.loginApprWpPriInterCont == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-sm-3 has-feedback">
+                        <input id='cmTypeActivation11' type="text" maxlength="8" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.loginApprWpCcEmail" name="none" autocomplete="off" (blur)="validateLoginId('loginApprWpCcEmail')"
+                        (focus)="helpModalListener(vari[0].WAITING_PROCESSING, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:12')" >
+                        <span (click)="openLoginIdFindForm('loginApprWpCcEmail')" [hidden]="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-sm-3 text-center">
+                        <input id='cmTypeActivation12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.currentSelectedRecord.loginApprWpAssignee || domain.isScreenReadOnly"
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.loginApprWpPriInterCont"/>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 text-right">
+                        <label>{{vari[0].WAITING_CLOSE}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input id='cmTypeActivation13' type="text" maxlength="8" class="form-control" [disabled]="domain.currentSelectedRecord.loginApprWclPriInterCont == 'T' || domain.isScreenReadOnly"
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.loginApprWclAssignee" name="none" autocomplete="off"
+                        (blur)="validateLoginId('loginApprWclAssignee')" (focus)="helpModalListener(vari[0].WAITING_CLOSE, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:13')" >
+                        <span (click)="openAssigneeFind('loginApprWclAssignee')" [hidden]="domain.isScreenReadOnly || domain.currentSelectedRecord.loginApprWclPriInterCont == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-sm-3 has-feedback">
+                        <input id='cmTypeActivation14' type="text" maxlength="8" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.loginApprWclCcEmail" name="none" autocomplete="off" (blur)="validateLoginId('loginApprWclCcEmail')"
+                        (focus)="helpModalListener(vari[0].WAITING_CLOSE, 'Login_ID_Approval', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:14')">
+                        <span (click)="openLoginIdFindForm('loginApprWclCcEmail')" [hidden]="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-sm-3 text-center">
+                        <input id='cmTypeActivation15' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.currentSelectedRecord.loginApprWclAssignee || domain.isScreenReadOnly"
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.loginApprWclPriInterCont"/>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<!-- <tipnotificationtemplatefindform lang="vari[0]" pagescope="vm"></tipnotificationtemplatefindform> -->
+<tip-login-id-find-form *ngIf="loginIdFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" 
+    [lang]="vari[0]"
+    fromModuleScreen="CM_TYPE"
+    [parentScope]="thisContext">
+</tip-reassignee-find-form>

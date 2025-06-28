@@ -1,0 +1,146 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_approvals" style="margin-bottom: 100px">
+    <div id="" class="white-bk">
+        <br />
+
+        <div>
+            <tip-grid #dmApprovalsGrid 
+                [gridContainer]="dmApprovalsGridContainer" 
+                [gridConfig]="dmApprovalsGridConfig"
+                [results]="domain.dmData.approvals"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+        <br />
+        <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+            <div class="pull-right">
+                <button id='dmApprovalsButton1' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowAddReq()"
+                    (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
+                            <button id='dmApprovalsButton2' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowNotApplicable()"
+                    (click)="markNotAppli()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button id='dmApprovalsButton3' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowApproved()"
+                    (click)="markAsApprovedToggle()">{{vari[0].MARK_AS_APPROVED}}</button>
+                <button id='dmApprovalsButton4' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowReject()"
+                    (click)="markAsRejectToggle()">{{vari[0].MARK_AS_REJECT}}</button>
+                <button id='dmApprovalsButton5' class="btn btn-primary btn-sm" type="button" name="button" [disabled]="allowComments()"
+                    (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
+
+            </div>
+        </div>
+        <div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <label>{{vari[0].APPROVAL_COMMENT}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12" id="approvalsContainer">
+                    <dx-html-editor id='dmApprovalsHTMLEditor1' #instructionsMemoContainer
+                        [(value)]="descriptionText"
+                        [readOnly]="true"
+                        [disabled]="false"
+                        [height]="250"
+                        (onFocusIn)="helpModalListener(vari[0].APPROVAL_COMMENT, 'Comments_Global', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:0')">
+                    </dx-html-editor>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <tip-attachment-bar #dmApprovalsAttachment
+                        [vari]="vari"
+                        [(settings)]="commentsAttachSettings">
+                    </tip-attachment-bar>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Change Approval model -->
+<div class="modal" id="changeApprovalModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="container" role="document" style="margin-top: 160px;">
+        <div style="margin-top:50px;" class="col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+            <div class="panel panel-info">
+                <div class="modal-header">
+                    <div class="modal-title text-center">{{vari[0].CHANGE_APPR}}</div>
+                </div>
+                <div class="modal-body">
+                    <div *ngIf="showInvalidLogin" class="row">
+                        <div class="col-md-12">
+                            <div style="color: red"><span>{{ vari[0].INVALID_LOGINID_PASSWORD }}</span></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label>{{vari[0].NOT_AUTHORIZED_TO_MARK_APPROVALS}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label>{{ vari[0].USER}}</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input id='dmApprovals1' type="text" [(ngModel)]="changeAppr.userId" class="form-control" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].USER, 'USER', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:1')" >
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label>{{ vari[0].PASSWORD}}</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input id='dmApprovals2' type="password" [(ngModel)]="changeAppr.password" class="form-control"
+                            (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:2')" >
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id='dmApprovalsButton6' type="button" class="btn btn-default" [attr.title]="vari[0].CANCEL" data-dismiss="modal" (click)="clearChangeAppr()"><div class="fixed-length"  >{{vari[0].CANCEL}}</div></button>
+                    <button id='dmApprovalsButton7' type="button" class="btn btn-primary"  [attr.title]="vari[0].OK" [disabled]="!changeAppr.userId || !changeAppr.password" (click)="validateAppr()"><div class="fixed-length">{{ vari[0].OK}}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ApprovalComments model -->
+<div class="modal" id="approvalCommentsModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title text-center">{{vari[0].APPROVAL_COMMENTS}}</div>
+            </div>
+            <div style="padding-top:30px" class="modal-body">
+                <div style="display:none" class="alert alert-danger col-sm-12"></div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="col-sm-12" id="approvalsContainer">
+                            <dx-html-editor id='dmApprovalsHTMLEditor2' #modalInstructionsMemoContainer
+                                [(value)]="descriptionTextUpdate"
+                                [readOnly]="false"
+                                [disabled]="false"
+                                [height]="250">
+                            </dx-html-editor>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tip-attachment-bar #approvalCommentsModalAttachment
+                            [vari]="vari"
+                            [(settings)]="updatecommentsAttachSettings"
+                            (saveAttachmentGrp)="approvalCommentsModalAttachmentSaveEvent($event)">
+                        </tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='dmApprovalsButton8' type="button" class="btn btn-primary" (click)="cancelComments()" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
+                    <div class="fixed-length">{{vari[0].CANCEL}}</div>
+                </button>
+                <button id='dmApprovalsButton9' type="button" class="btn btn-primary" (click)="saveComments()" data-dismiss="modal" [attr.title]="vari[0].OK">
+                    <div class="fixed-length" data-dismiss="modal" >{{vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

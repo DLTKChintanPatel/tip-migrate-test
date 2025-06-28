@@ -1,0 +1,104 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-sm-4">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" [attr.title]="vari[0].ALLOW_VOID_FROM_STATUS">{{vari[0].ALLOW_VOID_FROM_STATUS}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-center">
+                        <label [attr.title]="vari[0].NEW_ONLY">{{vari[0].NEW_ONLY}}</label>
+                        <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox1' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromNew" (focus)="helpModalListener(vari[0].NEW_ONLY, 'Allow-Void_From_Status')"></dx-check-box>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-center">
+                        <label [attr.title]="vari[0].WP_ONLY">{{vari[0].WP_ONLY}}</label>
+                        <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox2' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromWp" (focus)="helpModalListener(vari[0].WP_ONLY, 'Allow-Void_From_Status')"></dx-check-box>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-center">
+                        <label [attr.title]="vari[0].WA_ONLY">{{vari[0].WA_ONLY}}</label>
+                        <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox3' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromWa" (focus)="helpModalListener(vari[0].WA_ONLY, 'Allow-Void_From_Status')"></dx-check-box>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-center">
+                        <label [attr.title]="vari[0].WCL_ONLY">{{vari[0].WCL_ONLY}}</label>
+                        <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox4' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromWcl" (focus)="helpModalListener(vari[0].WCL_ONLY, 'Allow-Void_From_Status')"></dx-check-box>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 text-center">
+                        <label [attr.title]="vari[0].CLS_ONLY">{{vari[0].CLS_ONLY}}</label>
+                        <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox5' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwVdFromCls" (focus)="helpModalListener(vari[0].CLS_ONLY, 'Allow-Void_From_Status')"></dx-check-box>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-sm-8">
+            <div class="row">
+                <div class="col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" [attr.title]="vari[0].REVISION">{{vari[0].REVISION}}</legend>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label [attr.title]="vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER">{{vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER}}</label>
+                                <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox6' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.restrictCls" (focus)="helpModalListener(vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER, 'Restrict_Closure_Editing')" ></dx-check-box>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label [attr.title]="vari[0].ALLOW_REVERSE_FROM_CLOSE">{{vari[0].ALLOW_REVERSE_FROM_CLOSE}}</label>
+                                <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox7' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.alwRvrsFromCls" (focus)="helpModalListener(vari[0].ALLOW_REVERSE_FROM_CLOSE, 'Allow_Reverse_From_Close')" ></dx-check-box>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label [attr.title]="vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT">{{vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox8' [disabled]="domain.isScreenReadOnly" (ngModelChange)="rvrsCmntPrmptValueModified()" [(ngModel)]="domain.currentSelectedRecord.rvrsCmntPrmpt" (focus)="helpModalListener(vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Or_Reassigning')" ></dx-check-box>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label [attr.title]="vari[0].FORCE_REVERSAL_COMMENT">{{vari[0].FORCE_REVERSAL_COMMENT}}</label>
+                                <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox9' [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.rvrsCmntPrmpt" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceReverseComment" (focus)="helpModalListener(vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment')" ></dx-check-box>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" [attr.title]="vari[0].REASSIGNMENT">{{vari[0].REASSIGNMENT}}</legend>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label [attr.title]="vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT">{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox10' [disabled]="domain.isScreenReadOnly" (ngModelChange)="reasCmntPrmptValueModified()" [(ngModel)]="domain.currentSelectedRecord.reasCmntPrmpt" (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Or_Reassigning')" ></dx-check-box>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label [attr.title]="vari[0].FORCE_REASSIGNMENT_COMMENT">{{vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
+                                <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox11' [disabled]="domain.isScreenReadOnly || !domain.currentSelectedRecord.reasCmntPrmpt" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.forceReassignComment" (focus)="helpModalListener(vari[0].FORCE_REVERSAL_REASSIGNMENT, 'Force_Reversal_Reassignment')" ></dx-check-box>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label [attr.title]="vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION">{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
+                                <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox12' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.resetEscIfReassign" (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_Reassinging_Doc_Reset_Escalation')" ></dx-check-box>
+                            </div>
+                        </div>
+                        <div class="row equal-margin">
+                            <div class="col-sm-12 text-right">
+                                <label [attr.title]="vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY">{{vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY}}</label>
+                                <dx-check-box id='fmeTypeVoidRevisionReassignmentCheckbox13' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.limitReassignToAuthor" (focus)="helpModalListener(vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY, 'Limit_Ability_Reassign')" ></dx-check-box>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.19.1.final using JasperReports Library version 6.19.1-867c00bf88cd4d784d404379d6c05e1b419e8a4c  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="workOrderTravelerSpecificInstructionSubreport" pageWidth="752" pageHeight="555" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="whoModified" class="java.lang.String"/>
+	<field name="specInstSn" class="java.lang.Long"/>
+	<field name="specInstRev" class="java.lang.Long"/>
+	<field name="dateModified" class="java.lang.String"/>
+	<field name="specInstructionEditorDTO" class="java.util.ArrayList"/>
+	<field name="visibleAttachments" class="java.util.ArrayList"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="15" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" mode="Opaque" x="10" y="0" width="150" height="15" backcolor="#C2C2C2" uuid="816cc814-1c71-4129-96a9-4284b6f57bc0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Specific Instructions"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20" splitType="Immediate">
+			<printWhenExpression><![CDATA[$F{specInstructionEditorDTO} != null && $F{specInstructionEditorDTO}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="10" y="0" width="740" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="51b87672-6198-4529-9bab-c70ab8072d86">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{specInstructionEditorDTO})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["SpecInstructionEditorSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="21" splitType="Immediate">
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="10" y="0" width="740" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="20b98a30-6501-412a-b956-ade964ed5737">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{visibleAttachments} != null && $F{visibleAttachments}.size() > 0]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{visibleAttachments})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["SpecInstructionVisibleAttachmentSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

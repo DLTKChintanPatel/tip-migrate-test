@@ -1,0 +1,512 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-6  col-xs-6">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].RECORD_CONTROL}}">{{vari[0].RECORD_CONTROL}}</legend>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vari[0].ACTIVATE_AC_BY_PROJECT_NUM}}</label>
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-2">
+                                <input id="integrationActivateByProjectNum" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.activateProjAccs" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (focus)="helpModalListener(vari[0].ACTIVATE_AC_BY_PROJECT_NUM, 'Activate_AC_by_Proj_Num_for_RI_NC_CA', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:0')" >                                
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vari[0].ACTIVATE_AC_BY_PROGRAM_CODE}}</label>
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-2">
+                                <input id="integrationActivateByProgramCode" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.activateAcByProgCode" tipTrueFalseValue trueValue="T" falseValue="F" >                                
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="domain.currentBuRecord.activateProjAccs == 'T'">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vari[0].LEFT_MOST_SIGNIFICANT_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-2 col-sm-2 col-xs-2">
+                                <input id='businessUnitIntegration1' type="text" validate-number class="form-control" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.sigNumOfPrjCh" 
+                                (focus)="helpModalListener(vari[0].LEFT_MOST_SIGNIFICANT_NUMBER, 'Number_of_Left_Most_Sig', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:1')" >                                
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="domain.currentBuRecord.activateProjAccs == 'T'">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vari[0].ALLOW_LOGIN_ID_ACCESS_TO_NULL_PROJ}}</label>
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-2">
+                                <input id='businessUnitIntegration2' type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.inclNullProjects" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (focus)="helpModalListener(vari[0].ALLOW_LOGIN_ID_ACCESS_TO_NULL_PROJ, 'Allow_Login_Id_Access_To_Null_Proj', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:2')"  >                                
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6" style="padding-top:8px">
+                    <fieldset class="scheduler-border">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vari[0].ACTIVATE_SKILL_LEVEL_REQ}}</label>
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-2">
+                                <input id="integrationActivateSkillLevelReqVal" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.useSkillLevelReq" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (focus)="helpModalListener(vari[0].ACTIVATE_SKILL_LEVEL_REQ, 'Activate_Skill_Level_Req_Val', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:3')" >                                
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right" >{{vari[0].ALLOW_AD_HOC_CRITERIA_MEASUREMENT}}</label>
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-2">
+                                <input id="integrationAllowCriteriaMeasurement" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.allowAdhocMeasurements" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (focus)="helpModalListener(vari[0].ALLOW_AD_HOC_CRITERIA_MEASUREMENT, 'Allow_Ad_Hoc_Criteria_Measurements', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:4')">                                
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-7 col-sm-7 col-xs-8">
+                                <label style="float:right">{{vari[0].SHOW_SHOP_FLOOR_EXCUTION_TIMERS}}</label>
+                            </div>
+                            <div class="col-md-1 col-sm-1 col-xs-2">
+                                <input id="integrationShowShopFloorExecutionTimers" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.showSfeClocks" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (focus)="helpModalListener(vari[0].SHOW_SHOP_FLOOR_EXCUTION_TIMERS, 'SHOW_SHOP_FLOOR_EXECUTION_TIMERS', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:5')" >                                
+                            </div>
+                        </div>
+                    </fieldset>   
+                </div>                 
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].EMAIL_SETTINGS}}">{{vari[0].EMAIL_SETTINGS}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-4 col-xs-12 has-feedback">
+                        <label>{{vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }} </label>
+                        <span>
+                            <input id="integrationSendAdminEmailLoginID" type="input" class="form-control" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
+                            [(ngModel)]="domain.currentBuRecord.adminEmailLoginid" maxlength="8" toLowerCase="true"
+                            (focus)="helpModalListener(vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID, 'Allow_a_restricted_Login_ID', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:6')" >
+                            <span (click)="!screenIsViewOnly && openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px); top: calc(100% - 33px);"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> </span>
+                    </div>
+                </div>
+            </fieldset>  
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].HELP_AND_PRINTING}}">{{vari[0].HELP_AND_PRINTING}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-7">
+                        <div class="col-md-4 col-sm-4 col-xs-6">
+                            <label style="float:right">{{vari[0].WEB_HELP_ROOT_DIRECTORY}}</label>
+                        </div>
+                        <div class="col-md-8 col-sm-8 col-xs-6">
+                            <input id="integrationWebHelpRootDir" type="input" class="form-control" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.webHelpRootDir" maxlength="125"
+                            (focus)="helpModalListener(vari[0].WEB_HELP_ROOT_DIRECTORY, 'Web_Help_Root_Directory', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:7')" >
+                        </div>
+                        <div class="col-md-4 col-sm-4 col-xs-6">
+                            <label style="float:right" >{{vari[0].BUSINESS_SPECIFIC_HELP_FILE}}</label>
+                        </div>
+                        <div class="col-md-8 col-sm-8 col-xs-6">
+                            <input id="integrationBusinessHelpFile" type="input" class="form-control" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.businessHelpFile" maxlength="255"
+                            (focus)="helpModalListener(vari[0].BUSINESS_SPECIFIC_HELP_FILE, 'Business_Specific_Help', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:9')">
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].LABEL_MANAGEMENT}}">{{vari[0].LABEL_MANAGEMENT}}</legend>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="pull-right">
+                                            <label>{{vari[0].PRINT_LABELS}}</label>
+                                            <input id="integrationPrintLabels" type="radio" [disabled]="screenIsViewOnly" [(ngModel)]="domain.currentBuRecord.printCsvLblFile" value="P" (click)="changePurgeDbRecordsOlderThanValue()" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].PRINT_LABELS, 'Print_Label_Local', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:10')"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="pull-right">
+                                            <label> {{vari[0].DEFAULT_TO_CODE_39_EXTENDED }} </label>
+                                            <input id='businessUnitIntegration3' type="checkbox" [disabled]="screenIsViewOnly || domain.currentBuRecord.printCsvLblFile != 'P'" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.useCode39Extended" (focus)="helpModalListener(vari[0].DEFAULT_TO_CODE_39_EXTENDED, 'Default_To_Code39_Extended', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:11')" tipTrueFalseValue trueValue="T" falseValue="F">
+                                        </div>
+                                    </div>
+                                </div> -->
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="pull-right">
+                                            <label>{{vari[0].GENERATE_DATEBASE_RECORD}}</label>
+                                            <input id="integrationGenerateDatabaseRecord" type="radio" [disabled]="screenIsViewOnly" [(ngModel)]="domain.currentBuRecord.printCsvLblFile" value="D" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].GENERATE_DATEBASE_RECORD, 'Generate_Database_Record', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:12')"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="pull-right" style="padding-right: 0;">
+                                            <label> {{vari[0].PURGE_DATABASE_RECORDS_OLDER_THAN }} </label>
+                                            <div style="width: 150px; display: inline-block;">
+                                                <input id="integrationPurgeDatabaseRecord" type="input" class="form-control" [disabled]="screenIsViewOnly || domain.currentBuRecord.printCsvLblFile != 'D'" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.purgeDbRecordsOlderThan"  (focus)="helpModalListener(vari[0].PURGE_DATABASE_RECORDS_OLDER_THAN, 'Purge_Database_Records_Older_Than', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:13')"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="pull-right">
+                                            <label>{{vari[0].GENERATE_CSV_FILE}}</label>
+                                            <input id="integrationGenerateCSV" type="radio" [disabled]="screenIsViewOnly" [(ngModel)]="domain.currentBuRecord.printCsvLblFile" value="C" (click)="changePurgeDbRecordsOlderThanValue()" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].GENERATE_CSV_FILE, 'Generate_Label_File', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:14')"/>
+                                        </div>
+                                    </div>
+                                </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <!-- <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-3 col-xs-6">
+                        <label style="float:right">{{vari[0].PORTAL_SPECIFIC_HELP_FILE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-4 col-xs-6">
+                        <input id='businessUnitIntegration4' type="input" class="form-control" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.portalHelpFile"
+                        (focus)="helpModalListener(vari[0].PORTAL_SPECIFIC_HELP_FILE, 'PORTAL_SPECIFIC_HELP_FILE', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:11')"></span>
+                    </div>
+                </div> -->
+            </fieldset>  
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].SUPPLIER_RATING_SETTINGS}}">{{vari[0].SUPPLIER_RATING_SETTINGS}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3 col-xs-12">
+                        <label> {{vari[0].ACTIVATE_SUPPLIER_BY_SITE_CODE }} <span>
+                            <input id="integrationActivateBySiteCode" type="checkbox" [disabled]="screenIsViewOnly || domain.currentBuRecord.activateSupplierBySiteCode == 'T'" (ngModelChange)="showSMWarningMessage()" [(ngModel)]="domain.currentBuRecord.activateSupplierBySiteCode" tipTrueFalseValue trueValue="T" falseValue="F"
+                            (focus)="helpModalListener(vari[0].ACTIVATE_SUPPLIER_BY_SITE_CODE, 'Activate_Supplier_Management', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:15')" >
+                        </span></label>
+                    </div>
+                    <div class="col-md-2 col-sm-2 col-xs-9" *ngIf="domain.currentBuRecord.activateSupplierBySiteCode == 'T'">
+                        <label style="float:right"> {{vari[0].DEFAULT_SITE_CODE }} </label>
+                    </div>
+                    <div class="col-md-2 col-sm-3 col-xs-3" *ngIf="domain.currentBuRecord.activateSupplierBySiteCode == 'T'">
+                        <input id='businessUnitIntegration5' type="input" [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.defaultSiteCode"
+                        (focus)="helpModalListener(vari[0].DEFAULT_SITE_CODE, 'Default_Site_Code', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:16')" >
+                    </div>
+                    <div class="col-md-3 col-sm-2 col-xs-12">
+                        <label> {{vari[0].INCLUDE_CHILD_SUPPLIERS }}<span>
+                            <input id="integrationIncludeChildSuppliers" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.includeChildSuppliers" tipTrueFalseValue trueValue="T" falseValue="F" 
+                            (focus)="helpModalListener(vari[0].INCLUDE_CHILD_SUPPLIERS, 'Include_ChildSuppliers_Ratings', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:17')" >
+                        </span></label>
+                    </div>
+                </div>
+            </fieldset>  
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-6 col-sm-6 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].TEST_INSP_CONTROL}}">{{vari[0].TEST_INSP_CONTROL}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5 col-sm-5 col-xs-8">
+                        <label style="float:right"> {{vari[0].ACTIVATE_CLASS_K_QUALITY_ASSURANCE }} </label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-4">
+                        <input id="integrationActivateKQA" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.activateClassKLevelQa" tipTrueFalseValue trueValue="T" falseValue="F"
+                        (focus)="helpModalListener(vari[0].ACTIVATE_CLASS_K_QUALITY_ASSURANCE, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:18')" > 
+                    </div>
+                    <div class="col-md-4 col-sm-4 col-xs-8" *ngIf="domain.currentBuRecord.activateClassKLevelQa == 'T'">
+                        <label style="float:right"> {{vari[0].DEFAULT_CLASS_K_LIMIT }} </label>
+                    </div>
+                    <div class="col-md-2 col-sm-2 col-xs-4" *ngIf="domain.currentBuRecord.activateClassKLevelQa == 'T'">
+                        <select id='businessUnitIntegrationDropdown1' class="form-control" [(ngModel)]="domain.currentBuRecord.dfltItemMasterDefectLimit" [disabled]="screenIsViewOnly" (ngModelChange)="dataChanged()"
+                        (focus)="helpModalListener(vari[0].DEFAULT_CLASS_K_LIMIT, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:19')" >
+                            <option *ngFor="let select of limitArray" value="{{select}}">{{select}}</option>
+                        </select> 
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5 col-sm-5 col-xs-8">
+                        <label style="float:right"> {{vari[0].ACTIVATE_EXCESSIVE_REWORK_CONTROL }} </label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-4">
+                        <input id='businessUnitIntegration6' type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.activateExcessiveRework" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (focus)="helpModalListener(vari[0].ACTIVATE_EXCESSIVE_REWORK_CONTROL, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:20')" > 
+                    </div>
+                    <div class="col-md-4 col-sm-4 col-xs-8" *ngIf="domain.currentBuRecord.activateExcessiveRework == 'T'">
+                        <label style="float:right"> {{vari[0].DEFAULT_EXCESSIVE_REWORK_LIMIT }} </label>
+                    </div>
+                    <div class="col-md-2 col-sm-2 col-xs-4" *ngIf="domain.currentBuRecord.activateExcessiveRework == 'T'">
+                        <select id='businessUnitIntegrationDropdown2' class="form-control" [(ngModel)]="domain.currentBuRecord.dfltItemMasterReworkLimit" [disabled]="screenIsViewOnly" (ngModelChange)="dataChanged()"
+                        (focus)="helpModalListener(vari[0].DEFAULT_EXCESSIVE_REWORK_LIMIT, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:21')" >
+                            <option *ngFor="let select of limitArray" value="{{select}}">{{select}}</option>
+                        </select> 
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5 col-sm-5 col-xs-8">
+                        <label style="float:right"> {{vari[0].ACTIVATE_EXCESSIVE_DELIDDING_CONTROL }} </label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-4">
+                        <input id="integrationActivateExcessiveDeliddingControl" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.activateExcessiveDelidding" tipTrueFalseValue trueValue="T" falseValue="F" 
+                        (focus)="helpModalListener(vari[0].ACTIVATE_EXCESSIVE_DELIDDING_CONTROL, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:22')" > 
+                    </div>
+                    <div class="col-md-4 col-sm-4 col-xs-8" *ngIf="domain.currentBuRecord.activateExcessiveDelidding == 'T'">
+                        <label style="float:right"> {{vari[0].DEFAULT_EXCESSIVE_DELIDDING_LIMIT }} </label>
+                    </div>
+                    <div class="col-md-2 col-sm-2 col-xs-4" *ngIf="domain.currentBuRecord.activateExcessiveDelidding == 'T'"
+                    (focus)="helpModalLis(focus)(vari[0].DEFAULT_EXCESSIVE_DELIDDING_LIMIT, 'Test_Insp_Control_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:23')" >
+                        <select id='businessUnitIntegrationDropdown3' class="form-control" [(ngModel)]="domain.currentBuRecord.dfltItemMasterDelidLimit" [disabled]="screenIsViewOnly" (ngModelChange)="dataChanged()">
+                            <option *ngFor="let select of limitArray" value="{{select}}">{{select}}</option>
+                        </select> 
+                    </div>
+                </div>
+            </fieldset>  
+        </div>
+        <div class="col-md-6 col-sm-3 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].ASSET_CONTROL}}">{{vari[0].ASSET_CONTROL}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-4 col-xs-6">
+                        <label style="float:right"> {{vari[0].STARTING_ASSET_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-8 col-xs-6">
+                        <input id="integrationStartingAssetNum" type="text" validate-number [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.startingAssetNumber"
+                        (focus)="helpModalListener(vari[0].STARTING_ASSET_NUMBER, 'Starting_Asset_Number', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:24')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-4 col-xs-6">
+                        <label style="float:right" > {{vari[0].ENDING_ASSET_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-8 col-xs-6">
+                        <input id="integrationEndingAssetNum" type="text" validate-number [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.endingAssetNumber" 
+                        (focus)="helpModalListener(vari[0].ENDING_ASSET_NUMBER, 'Ending_Asset_Number', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:25')">
+                    </div>
+                </div>
+            </fieldset>  
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].SERIAL_NUMBER_UID_CONTROL}}">{{vari[0].SERIAL_NUMBER_UID_CONTROL}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label style="float:right"> {{vari[0].GENERATE_STORED_UID_DURING_SERIAL_NUMBER_ASSIGNMENT }} <span>
+                            <input id="integrationGenerateStoredUIDSerialAssignment" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.generateUidSnAssign" tipTrueFalseValue trueValue="T" falseValue="F" 
+                            (focus)="helpModalListener(vari[0].GENERATE_STORED_UID_DURING_SERIAL_NUMBER_ASSIGNMENT, 'Generate_Stored_UID_during', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:26')" >
+                        </span></label>
+                    </div>
+                    <div class="col-md-5 col-sm-5 col-xs-8">
+                        <label style="float:right">{{vari[0].UID_BARCODE_DELIMETER }} </label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-4">
+                        <input id="integrationUIDDelimiter" type="input" [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.uidDelimiter" maxlength="3"
+                        (focus)="helpModalListener(vari[0].UID_BARCODE_DELIMETER, 'UID_Bar_Code', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:27')">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div *ngIf="domain.currentBuRecord.generateUidSnAssign == 'T'">
+                            <label style="float:right"> {{vari[0].ONLY_GENERATE_UID_FOR_ITEM_MASTER_WHERE_TRACE_BY_UID }} <span>
+                                <input id='businessUnitIntegration7' type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.genUidOnlyUidTraceParts" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                (focus)="helpModalListener(vari[0].ONLY_GENERATE_UID_FOR_ITEM_MASTER_WHERE_TRACE_BY_UID, 'Only_Generate_UID', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:28')" >
+                            </span></label>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-4 col-xs-8">
+                        <label style="float:right"> {{vari[0].DEFAULT_UID_REGISTRY_OUTPUT_DIRECTORY }} </label>
+                    </div>
+                    <div class="col-md-3 col-sm-2 col-xs-4">
+                        <input id="integrationUIDOutputDir" type="input" [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.uidOutputDirectory"
+                        (focus)="helpModalListener(vari[0].DEFAULT_UID_REGISTRY_OUTPUT_DIRECTORY, 'DEFAULT_UID_REGISTRY_OUTPUT_DIRECTORY', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:29')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-4 col-xs-8">
+                        <label style="float:right"> {{vari[0].CONTRACT_TYPE_VALIDATION }} </label> 
+                    </div>
+                    <div class="col-md-2 col-sm-2 col-xs-4">
+                        <span>
+                            <select id="integrationContractTypeValidation" class="form-control" [(ngModel)]="domain.currentBuRecord.contractTypeValidate" [disabled]="screenIsViewOnly"
+                                (ngModelChange)="dataModified()" 
+                                (focus)="helpModalListener(vari[0].CONTRACT_TYPE_VALIDATION, 'CONTRACT_TYPE_VALIDATION', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:30')">
+                                <option *ngFor="let type of contractTypeArray" value="{{type.id}}">{{type.name}}</option>
+                            </select>
+                        </span>            
+                    </div>
+                    <div class="col-md-5 col-sm-5 col-xs-11">
+                        <label style="float:right"> {{vari[0].ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBER }} </label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-1">
+                        <input id="integrationActivateSCSerialNum" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified();showWarningMessage()" [(ngModel)]="domain.currentBuRecord.activateSnSpecialChars" tipTrueFalseValue trueValue="T" falseValue="F"
+                        (focus)="helpModalListener(vari[0].ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBER, 'ACTIVATE_SC_MANAGEMENT_WHEN_WORKING_WITH_SERIAL_NUMBERS', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:31')">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="domain.currentBuRecord.activateSnSpecialChars == 'T'">
+                    <div class="col-md-offset-6 col-md-3 col-sm-offset-6 col-sm-3 col-xs-8">
+                        <label style="float:right"> {{vari[0].SPECIAL_CHARACTER_COMMA_DELIMITED }} </label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-4">
+                        <input id='businessUnitIntegration8' type="input" class="form-control" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.specialCharacters" capitalize="true"
+                        (focus)="helpModalListener(vari[0].SPECIAL_CHARACTER_COMMA_DELIMITED, 'SPECIAL_CHARACTER_COMMA_DELIMITED', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:32')">
+                    </div>
+                </div>
+            </fieldset>  
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].WO_CLOSE_VARIFICATION}}">{{vari[0].WO_CLOSE_VARIFICATION}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: center">
+                        <label> {{vari[0].USE_THESE_VALUES_AS_DEFAULTS_WHEN_PASSING_THROUGH_INTERFACE }} <span>
+                            <input id="integrationUseDefaultValsAnyInterface" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.usePrvntWoDfltInInt" tipTrueFalseValue trueValue="T" falseValue="F"
+                            (focus)="helpModalListener(vari[0].USE_THESE_VALUES_AS_DEFAULTS_WHEN_PASSING_THROUGH_INTERFACE, 'Work_Order_Close_Verification_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:33')" >
+                        </span></label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5 col-sm-5 col-xs-11">
+                        <label style="float:right"> {{vari[0].PREVENT_WO_CLOSE_IF_OPEN_IP_TRANS_EXIST }}</label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-1">
+                        <input id="integrationPreventWOCloseOpenIP" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.prvntWoCloseOpenIp"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].PREVENT_WO_CLOSE_IF_OPEN_IP_TRANS_EXIST, 'Work_Order_Close_Verification_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:34')" > 
+                    </div>
+                    <div class="col-md-5 col-sm-5 col-xs-11">
+                        <label style="float:right"> {{vari[0].PREVENT_WO_CLOSE_IF_INCOMPLETE_CONFIG_EXIST }} </label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-1">
+                        <input id="integrationPreventWOCloseIncompleteConfig" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.prvntWoCloseIncompConfig"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].PREVENT_WO_CLOSE_IF_INCOMPLETE_CONFIG_EXIST, 'Work_Order_Close_Verification_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:35')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5 col-sm-5 col-xs-11">
+                        <label style="float:right"> {{vari[0].PREVENT_WO_CLOSE_IF_OPEN_NCS_EXIST }}</label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-1">
+                        <input id="integrationPreventWOCloseOpenNCs" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.prvntWoCloseOpenNc" tipTrueFalseValue trueValue="T" falseValue="F"
+                        (focus)="helpModalListener(vari[0].PREVENT_WO_CLOSE_IF_OPEN_NCS_EXIST, 'Work_Order_Close_Verification_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:36')" > 
+                    </div>
+                    <div class="col-md-5 col-sm-5 col-xs-11">
+                        <label style="float:right" > {{vari[0].PREVENT_WO_CLOSE_IF_DEVICE_APPR_IS_NOT_COMPLETE }} </label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-1">
+                        <input id="integrationPreventWOCloseDeviceAppr" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.prvntWoCloseDeviceConfig" tipTrueFalseValue trueValue="T" falseValue="F"
+                        (focus)="helpModalListener(vari[0].PREVENT_WO_CLOSE_IF_DEVICE_APPR_IS_NOT_COMPLETE, 'Work_Order_Close_Verification_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:37')"> 
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5 col-sm-5 col-xs-11">
+                        <label style="float:right"> {{vari[0].PREVENT_WO_CLOSE_IF_PART_REQUIRES_A_CONFIG_AND_NONE_EXIST }} </label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-1">
+                        <input id="integrationPreventWOCloseMissingConfig" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.prvntWoCloseMissingConfig"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].PREVENT_WO_CLOSE_IF_PART_REQUIRES_A_CONFIG_AND_NONE_EXIST, 'Work_Order_Close_Verification_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:38')" > 
+                    </div>
+                    <div class="col-md-5 col-sm-5 col-xs-11">
+                        <label style="float:right"> {{vari[0].PREVENT_WO_CLOSE_IF_EACH_ROUTED_OPERATIONS_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETED }} </label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-1">
+                        <input id="integrationPreventWOCloseRoutedOrderQuantity" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.prvntWoCloseRoutedQty"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].PREVENT_WO_CLOSE_IF_EACH_ROUTED_OPERATIONS_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETED, 'Work_Order_Close_Verification_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:39')" > 
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-12 col-xs-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].SKILL_LEVEL_CONTROL}}">{{vari[0].SKILL_LEVEL_CONTROL}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    <label style="float:right"> {{vari[0].ACTIVATE_SKILL_LEVEL_REQUIREMENT_FOR_WORK_ORDER_CLOSE_VERIFICATION }} <span>
+                                        <input id="integrationActivateSkillLevelReq" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.activateSkillLevelWoClose"
+                                        tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVATE_SKILL_LEVEL_REQUIREMENT_FOR_WORK_ORDER_CLOSE_VERIFICATION, 'Activate_Skill_Level_Req_for_WO', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:40')" >
+                                    </span></label>
+                                </div>
+                                <div class="col-md-1 col-sm-2 col-xs-8" *ngIf="domain.currentBuRecord.activateSkillLevelWoClose == 'T'">
+                                    <label style="float:right"> {{vari[0].SKILL_LEVEL }}</label>
+                                </div>
+                                <div class="col-md-5 col-sm-4 col-xs-4 has-feedback" *ngIf="domain.currentBuRecord.activateSkillLevelWoClose == 'T'">
+                                    <input id='businessUnitIntegration9' type="input" [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.skillLevelWoClose" maxlength="10"
+                                    (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:41')" >
+                                    <span (click)="!screenIsViewOnly && openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
+                        </fieldset>  
+                    </div>
+                </div>
+            </fieldset>  
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].ITEM_MASTER_CONTROL}}">{{vari[0].ITEM_MASTER_CONTROL}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label style="float:right"> {{vari[0].USE_BUYER_CODE_FROM_RECEIVER_INSTEAD_OF_FROM_THE_ITEM_MASTER }} <span>
+                            <input id="integrationUseBuyerCodeFromReceiver" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.loadBuyerCodeFromReceiver"
+                            tipTrueFalseValue trueValue="T" falseValue="F"
+                            (focus)="helpModalListener(vari[0].USE_BUYER_CODE_FROM_RECEIVER_INSTEAD_OF_FROM_THE_ITEM_MASTER, 'Use_Buyer_Code_RI', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:42')" >
+                        </span></label>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label style="float:right"> {{vari[0].ACTIVATE_ITEM_MASTER_RELEASED }} <span>
+                            <input id="integrationActivateItemMasterReleased" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.allowReleasedFlag"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVATE_ITEM_MASTER_RELEASED, 'Activate_Item_Master_Released', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:43')">
+                        </span></label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-6 col-md-6 col-sm-offset-6 col-sm-6 col-xs-12">
+                        <label style="float:right" > {{vari[0].ACTIVATE_ITEM_MASTER_MOISTURE_SENSITIVITY_LEVEL }} <span>
+                            <input id="integrationActivateItemMasterMoistureSensitivityLevel" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.allowMslLevel"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVATE_ITEM_MASTER_MOISTURE_SENSITIVITY_LEVEL, 'Activate_Item_Master_Moisture', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:44')">
+                        </span></label>
+                    </div>
+                </div>
+            </fieldset>  
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].ENHANCED_NC_SECTIONS}}">{{vari[0].ENHANCED_NC_SECTIONS}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5 col-sm-5 col-xs-9">
+                        <label style="float:right"> {{vari[0].CLEAR_PREVIOUS_DATE_BY_DETAILS_AS_CHECK_OUT_IN_STATUS_MODIFIED }} </label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-3">
+                        <input id="integrationClearDatesCheckOutInStatus" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.clearDatesOnChkinoutModify" tipTrueFalseValue trueValue="T" falseValue="F"
+                        (focus)="helpModalListener(vari[0].CLEAR_PREVIOUS_DATE_BY_DETAILS_AS_CHECK_OUT_IN_STATUS_MODIFIED, 'Enhanced_NC_Sections_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:45')" >
+                    </div>
+                    <div class="col-md-5 col-sm-5 col-xs-9">
+                        <label style="float:right"> {{vari[0].PROMPT_FOR_CHECK_OUT_LOGIN_ID_WHEN_USING_PHYSICAL_ACCOUNTABILITY }} </label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-3">
+                        <input id="integrationPromptCheckoutLoginID" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.chkoutLoginPrmpt" tipTrueFalseValue trueValue="T" falseValue="F"
+                        (focus)="helpModalListener(vari[0].PROMPT_FOR_CHECK_OUT_LOGIN_ID_WHEN_USING_PHYSICAL_ACCOUNTABILITY, 'Enhanced_NC_Sections_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:46')" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-6 col-md-5 col-sm-offset-6 col-sm-5 col-xs-9">
+                        <label style="float:right"> {{vari[0].FORCE_DISPOSITION_CODE_RESTRICTION_BY_SECURITY_GROUP }}</label>
+                    </div>
+                    <div class="col-md-1 col-sm-1 col-xs-3">
+                        <input id="integrationForceDispositionCodeBySecurityGroup" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.forceDefectCodeBySecgroup" tipTrueFalseValue trueValue="T" falseValue="F"
+                        (focus)="helpModalListener(vari[0].FORCE_DISPOSITION_CODE_RESTRICTION_BY_SECURITY_GROUP, 'Enhanced_NC_Sections_GB', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:47')" > 
+                    </div>
+                </div>
+            </fieldset>  
+        </div>
+    </div>
+</div>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-skill-level-find-form [lang]="vari[0]"  *ngIf="skillLevelFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>

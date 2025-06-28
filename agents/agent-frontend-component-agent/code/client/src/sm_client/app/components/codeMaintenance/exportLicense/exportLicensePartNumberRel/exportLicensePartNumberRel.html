@@ -1,0 +1,162 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_factoryCodeToLocation">
+        <div class="row ">
+            <div class="col-md-12">
+                <div class="pull-right">
+                    <button id='exportLicensePartNumberRelButton1' class="btn" [disabled]="disabledCreateRelation()"
+                        (click)="addNewPartNum(false)">
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button id='exportLicensePartNumberRelButton2' class="btn" [disabled]="disabledDeleteRelation()"
+                        (click)="deletePartNumberRelation(false)">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button id='exportLicensePartNumberRelButton3' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
+                (click)="openPartNumberFindForm(null, false, false, true)">{{vari[0].INSERT_MULTIPLE}}</button> 
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid 
+                    #partNumberUpperGrid
+                    [gridContainer]="partNumberRelationListGridContainer"
+                    [gridConfig]="partNumberRelationListGridConfig"
+                    [results]="partNumberRelationList"
+                    [stateGenericName]="partNumberRelationListGenericName"
+                    [gridHelper]="partNumberRelationListGridHelper"
+                    [templates]="[
+                        {templateName: 'partNumberViewTemplate', template: partNumberViewTemplate},
+                        {templateName: 'partNumberEditTemplate', template: partNumberEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid>
+            </div>
+        </div>
+    
+        <div class="row ">
+            <div class="col-md-12">
+                <div class="pull-right">
+                    <button id='exportLicensePartNumberRelButton4' class="btn" [disabled]="disabledCreateRelation()"
+                        (click)="addNewPartNum(true)">
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button id='exportLicensePartNumberRelButton5' class="btn" [disabled]="disabledDeleteRelationLower()"
+                        (click)="deletePartNumberRelation(true)">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid 
+                    #partNumberLowerGrid
+                    [gridContainer]="lowerPartNumberRelationListGridContainer"
+                    [gridConfig]="lowerPartNumberRelationListGridConfig"
+                    [results]="lowerPartNumberRelationList"
+                    [stateGenericName]="lowerPartNumberRelationListGenericName"
+                    [gridHelper]="lowerPartNumberRelationListGridHelper"
+                    [templates]="[
+                        {templateName: 'lowerPartNumberViewTemplate', template: lowerPartNumberViewTemplate},
+                        {templateName: 'lowerPartNumberEditTemplate', template: lowerPartNumberEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid>
+            </div>
+        </div>
+    </div>    
+</tip-code-maintenance-form-view>
+
+<ng-template #partNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.readOnly && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openPartNumberFindForm(options.rowIndex, false, false, false)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #partNumberEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.partNumber" [maxLength]="3" (onValueChanged)="onPartNumberValueChanged($event)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.readOnly && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openPartNumberFindForm(options.rowIndex, false, false, false)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #lowerPartNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!domain.readOnly && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openPartNumberFindForm(options.rowIndex, true, false, false)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #lowerPartNumberEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedRelation.partNumber" [maxLength]="3" (onValueChanged)="onPartNumberValueChanged($event)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="!domain.readOnly && (options.data.businessUnit == userData.businessUnit)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openPartNumberFindForm(options.rowIndex, true, false, false)">
+        </i>
+    </div>
+</ng-template>
+
+
+<!-- Select BOM Part Revision Modal -->
+<div class="modal" id="bomPartRevisionModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].BOM_PART_REV}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-4"> 
+                        <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
+                    </div>
+                    <div class="col-sm-3"> 
+                        <input id='exportLicensePartNumberRel1' type="text" class="form-control" maxlength = "20" [ngModel]="BOMPartRevRowSelectedData.ulPartRev" readonly name="none" autocomplete="off">
+                    </div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div class="col-sm-12"> 
+                        <label>{{vari[0].INFO_SELECT_PART_REV_FROM_LIST}}</label>
+                    </div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div class="col-sm-12"> 
+                        <tip-grid 
+                            #bomPartRevGrid
+                            [gridContainer]="bomPartRevListGridContainer"
+                            [gridConfig]="bomPartRevListGridConfig"
+                            [results]="snBOMUpperList"
+                            [stateGenericName]="bomPartRevListGenericName"
+                            [gridHelper]="bomPartRevListGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='exportLicensePartNumberRelButton6' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="cancelPartRevSelectOrLowerLevelAdd()">{{vari[0].CANCEL}}</button>
+                <button id='exportLicensePartNumberRelButton7' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="getAllLowerLevelPartList()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>

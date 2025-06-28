@@ -1,0 +1,178 @@
+<!-- --ignore-html-conversion -->
+<style>
+    .module-setup fieldset {
+        padding: 16px;
+    }
+    .module-setup fieldset legend {
+        margin-bottom: 4px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+<div class="modal" id="documentManagementModule" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-center">{{ vari[0].DOCUMENT_MANAGEMENT_SETUP }}</h3>
+            </div>
+            <div class="modal-body module-setup" *ngIf='documentManagement'>
+                <fieldset>
+                    <legend>{{ vari[0].GENERAL_DM_SETUP }}</legend>
+                    <div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox1' (value)='true' [(ngModel)]='documentManagement.modSpecificMotd'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox2' (value)='true' [(ngModel)]='documentManagement.allowDocumentCreation'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_CREATION_OF_NEW_DOCUMENTS}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox3' (value)='true' [(ngModel)]='documentManagement.allowChkinChkout'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_DOCUMENTS_CHECK_IN_OUT}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox4' (value)='true' [(ngModel)]='documentManagement.allowUndochkout'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_UNDO_OF_CHECK_OUT}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox5' (value)='true' [(ngModel)]='documentManagement.allowMarkObs'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_DOCUMENTS_TO_BE_MARKED_OBSOLETE}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].APPROVALS_TAB_SHEET_LOCATED_IN_PROCESS_MENU_ITEM }}</legend>
+                    <div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox6' (value)='true' [(ngModel)]='documentManagement.alwApprGroupAdd'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox7' (value)='true' [(ngModel)]='documentManagement.apprOverride'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].DOCUMENT_MANAGEMENT_PRIVILEGE_AFTER_DATA_IS_PROCESSED }}</legend>
+                    <div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox8' (value)='true' [(ngModel)]='documentManagement.alwReassign'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_REASSIGN}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox9' (value)='true' [(ngModel)]='documentManagement.alwRvrsRvsOther'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_RELEASED}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox10' (value)='true' [(ngModel)]='documentManagement.alwRvrsRvsCls'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_OF_RELEASED}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox11' (value)='true' [(ngModel)]='documentManagement.allowReassignEmailCc'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_SELECTION_OF_CC_EMAIL_LOGIN_ID_WHEN_REASSIGNING_A_DOCUMENT}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox12' (value)='true' [(ngModel)]='documentManagement.alwEditWoRev'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_WITHOUT_REVERSING}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox13' (value)='true' [(ngModel)]='documentManagement.alwProcessRptPrint'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_PROCESS_REPORT_TO_BE_DOWNLOADED}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox14' (value)='true' [(ngModel)]='documentManagement.alwObsoleteDocPrint'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_OBSOLETE_VOID_DOCUMENTS_TO_BE_DOWNLOADED}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox15' (value)='true' [(ngModel)]='documentManagement.alwSupersededDocPrint'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_SUPERSEDED_DOCUMENTS_TO_BE_DOWNLOADED}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].ALLOW_USERS_TO_SUBSCRIBE_TO_DOCUMENTS }}</legend>
+                    <div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox16'
+                                    [(value)]='documentManagement.allowSubscribeOwnLogin'
+                                    (onValueChanged)='allowSubscribeOwnLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
+                                {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='documentManagementModuleCheckbox17'
+                                    [(value)]='documentManagement.allowSubscribeAllLogin'
+                                    (onValueChanged)='allowSubscribeAllLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
+                                {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="row">
+                    <div class="col-sm-6 text-right">
+                        <button id="okButton" type="button" [disabled]="viewOnlyUser" class="btn btn-primary"
+                            (click)="performUpdate()" attr.title="{{vari[0].OK}}"> {{vari[0].OK }} </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button id='documentManagementModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
+                            attr.title="{{vari[0].CANCEL}}"> {{vari[0].CANCEL}} </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

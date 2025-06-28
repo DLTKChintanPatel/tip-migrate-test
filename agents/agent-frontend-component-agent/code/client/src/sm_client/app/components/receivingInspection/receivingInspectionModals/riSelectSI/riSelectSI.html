@@ -1,0 +1,34 @@
+<!-- --ignore-html-conversion -->
+<div class="modal" #riselectsimodal id="riselectsimodal" tabindex="-1" role="dialog" data-backdrop="static"
+     aria-labelledby="myModalLabel" style="z-index:1045">
+    <div class="modal-dialog" role="document" style="margin-top: 90px; width:80%;">
+        <div class="modal-content">
+            <div class="modal-header row">
+                <div class="col-md-4">
+                    <h4 class="modal-title text-left">{{vari[0].SELECT_COMPLETED_SOURCE_INSPECTION}}</h4>
+                </div>
+                <div class="col-md-4">
+                    <div class="row">
+                        <label attr.title="{{vari[0].RECEIVER_NUMBER}}">{{vari[0].RECEIVER_NUMBER}}</label>
+                        <input id='riSelectSI1' type="text" class="form-control input-sm" [(ngModel)]="selectedReceiverNum">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <button id='riSelectSIButton1' class="btn btn-md btn-sm btn-primary" (click)="clickOK()">
+                        {{vari[0].OK}}
+                    </button>
+                    <button id='riSelectSIButton2' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickCancel()">
+                        {{vari[0].CANCEL}}
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <tip-grid 
+                [gridContainer]="riSelectSIListGridContainer" 
+                [gridConfig]="riSelectSIListGridConfig"
+                [results]="riSelectSIListGridData">
+                </tip-grid>
+            </div>
+        </div>
+    </div>
+</div>

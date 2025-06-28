@@ -1,0 +1,112 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+    <div class="row">
+        <div class="col-sm-12">
+            <tip-grid
+                    [gridContainer]="gridListContainer"
+                    [gridConfig]="gridListConfig"
+                    [results]="domain.receivingQualityData"
+                    [stateGenericName]="gridListGenericName"
+                    [gridHelper]="gridHelper"
+                    [lang]="vari[0]">
+            </tip-grid>
+        </div>
+        <div class="col-sm-12 form-inline">
+            <div class="col-sm-12">&nbsp;</div>
+            <div class="col-md-7 col-sm-12">
+                <div class="col-sm-12">
+                    <label>
+                        <input type="checkbox" id="bqrDate" tipTrueFalseValue trueValue="T" falseValue="F" disabled value={{domain.settings?.qualUsesDateRec}}
+                        (focus)="helpModalListener(vari[0].BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2, 'Base_Quality_ratings', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:0')" >
+                        {{vari[0].BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2}}
+                    </label>
+                </div>
+                <div class="col-sm-12">
+                    <label >{{vari[0].QUALITY_ACTIVITY}}</label>
+                    <input type="text" size="8" class="form-control input-sm" id="activityItem" readonly value={{domain.riQuality?.activeAbbr}}
+                           name="activityItem" autocomplete="off" (focus)="helpModalListener(vari[0].QUALITY_ACTIVITY, 'Activity', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:1')" >
+                </div>
+                <div class="col-sm-12" *ngIf="domain.currentResultType == 'byPartNumber' && (domain.riQuality?.dpmo || domain.riQuality?.dpmo == 0)">
+                    <label >{{vari[0].DPMO_VALUE}}</label>
+                    <input type="text" size="8" class="form-control input-sm" id="dpmo" readonly value={{domain.riQuality?.dpmo}} name="dpmo"
+                           autocomplete="off" >
+                </div>
+            </div>
+            <div class="col-md-5 col-sm-12">
+                <div class="col-sm-12">
+                    <div class="col-sm-4"></div>
+                    <div class="col-sm-4">
+                        <label  (focus)="helpModalListener(vari[0].PIECES, 'Pieces_Lots', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:2')" >{{vari[0].PIECES}}</label>
+                    </div>
+                    <div class="col-sm-4">
+                        <label  (focus)="helpModalListener(vari[0].LOTS, 'Pieces_Lots', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:3')" >{{vari[0].LOTS}}</label>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="col-sm-4"><label style="float:right">{{vari[0].ACCEPTED}}</label></div>
+                    <div class="col-sm-4">
+                        <input type="text" size="8" class="form-control input-sm" id="accetedPieces" readonly value={{domain.riQuality?.qualityPieces?.qtyAccepted}}
+                               name="accetedPieces" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].PIECES_ACCEPTED, 'Pieces_Accepted', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:4')" >
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="text" size="8" class="form-control input-sm" id="acceptedLots" readonly value={{domain.riQuality?.qualityLots?.qtyAccepted}}
+                               name="acceptedLots" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].LOTS_ACCEPTED, 'LOTS_ACCEPTED', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:5')" >
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="col-sm-4"><label style="float:right">{{vari[0].REJECTED}}</label></div>
+                    <div class="col-sm-4">
+                        <input type="text" size="8" class="form-control input-sm" id="rejectedPieces" readonly value={{domain.riQuality?.qualityPieces?.qtyRejected}}
+                               name="rejectedPieces" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].PIECES_REJECTED, 'Pieces_Rejected', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:6')">
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="text" size="8" class="form-control input-sm" id="rejectedLots" readonly value={{domain.riQuality?.qualityLots?.qtyRejected}}
+                               name="rejectedLots" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].LOTS_REJECTED, 'LOTS_REJECTED', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:7')">
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="col-sm-4"><label  style="float:right">% {{vari[0].ACCEPTED}}</label></div>
+                    <div class="col-sm-4">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentAcceptedPieces" readonly value={{domain.riQuality?.qualityPieces?.result}}
+                                   name="percentAcceptedPieces" autocomplete="off"
+                                   (focus)="helpModalListener('%' + vari[0].PIECES_ACCEPTED, 'Pieces_Percentage_Acceptable', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:8')" >
+                            <span (click)="showRatingCalculation('QUALITY_PIECES_%_ACCEPTED', domain.riQuality?.qualityPieces?.result)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                    <div class="col-sm-4">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentAcceptedLots" readonly value={{domain.riQuality?.qualityLots?.result}}
+                                   name="percentAcceptedLots" autocomplete="off"
+                                   (focus)="helpModalListener('%' + vari[0].LOTS_ACCEPTED, 'LOTS_PERCENTAGE_ACCEPTABLE', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:9')" >
+                            <span (click)="showRatingCalculation('QUALITY_LOTS_%_ACCEPTED', domain.riQuality?.qualityLots?.result)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                    <div class="col-sm-8"><label style="float:right">{{vari[0].RI_QUALITY_RATING}}</label></div>
+                    <div class="col-sm-4">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="riQualityRating" readonly value={{domain.riQuality?.result}}
+                                   name="riQualityRating" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].RI_QUALITY_RATING, 'RI_Quality_Rating', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:10')" >
+                            <span (click)="showRatingCalculation('RI_QUALITY_RATING', domain.riQuality?.result)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                </div>
+                <div class="col-sm-12">&nbsp;</div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-sm-2">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].CHANGE_DISPOSITION}}</label>
+                    <input id="Change_Disposition" type="text" maxlength="20" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true"
+                    class="form-control uppercase" [(ngModel)]="record.changeDisposition" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off" 
+                    (focus)="helpModalListener(vari[0].CHANGE_DISPOSITION, 'Disposition_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:032')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input id="Change_Disposition_Description" type="text" maxlength="255" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                    class="form-control" [(ngModel)]="record.changeDispositionDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off"  name="none" 
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:033')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                    <input id='changeDispositionFormView1' type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off" 
+                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:034')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                    <input id='changeDispositionFormView2' type="text" class="form-control" [ngModel]="record.revisedBy" readonly name="none" 
+                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:035')" />
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                    <input id='changeDispositionFormView3' type="text" class="form-control" [ngModel]="record.dateRevised" readonly name="none"
+                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:036')" />
+                </div>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-form-view>

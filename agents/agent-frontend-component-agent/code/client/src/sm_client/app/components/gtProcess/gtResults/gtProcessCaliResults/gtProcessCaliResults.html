@@ -1,0 +1,276 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-xs-12 col-md-12" style="padding-top:10px">
+                    <div class="tipitem margin-betn-divs" style="border:0px">
+                        <div name="generalFields" class="form-group col-xs-4" *ngFor="let element of generalFields">
+                            <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="vari[0].STANDARD_TOOL_NUMBERS">{{vari[0].STANDARD_TOOL_NUMBERS}}</legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <button id='gtProcessCaliResultsButton1' class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "!domain.gtSelectRow || !domain.gtSelectRow.businessUnit">{{vari[0].AUDIT_TRAIL}}</button>
+                        <button id='gtProcessCaliResultsButton2' class="btn btn-md btn-primary" (click)="openAssetNumberFindFormModalMutiple()" [disabled]="isReadOnlyOrNoEditClsAccess()">{{vari[0].INSERT_MULTIPLE}}</button>
+                        <div class="pull-right">
+                            <button id='gtProcessCaliResultsButton3' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="addSingleToolRecord()">
+                                <i class="glyphicon glyphicon-plus noMargin"></i>
+                            </button>
+                            <button id='gtProcessCaliResultsButton4' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="deleteTool()">
+                                <i class="glyphicon glyphicon-minus noMargin"></i>
+                            </button>
+                            <button id='gtProcessCaliResultsButton5' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!gridDataModified" (click)="saveToolGridData()">
+                                <i class="glyphicon glyphicon-ok noMargin"></i>
+                            </button>
+                            <button id='gtProcessCaliResultsButton6' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!gridDataModified" (mousedown)="cancelToolGridEdit()">
+                                <i class="glyphicon glyphicon-remove noMargin"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <tip-grid #stdToolNum
+                            [gridContainer]="stdToolNumGridContainer"
+                            [gridConfig]="stdToolNumGridConfig"
+                            [results]="stdToolNumGridData"
+                            [stateGenericName]="stdToolNumGenericName"
+                            [lang]="vari[0]"
+                            [gridHelper]="stdToolNumGridHelper"
+                            [templates]="[
+                                {templateName: 'assetNumberViewTemplate', template: assetNumberViewTemplate},
+                                {templateName: 'assetNumberEditTemplate', template: assetNumberEditTemplate}
+                            ]">
+                        </tip-grid>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <label>{{ vari[0].INSPECTORS_REMARKS }}</label>
+            
+            <dx-html-editor id='gtProcessCaliResultsHTMLEditor1' #inspRemarkContainer
+                [(value)]="currentCalibRec.remarkText"
+                [readOnly]="isReadOnlyOrNoEditClsAccess()"
+                [disabled]="false"
+                (focus)="helpModalListener(vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:0')">
+            </dx-html-editor>
+            
+            <tip-attachment-bar #inspectorRemarks
+                class="dropdown"
+                [vari]="vari"
+                [(settings)]="inspectorsRemarksSettings"
+                (saveAttachmentGrp)="inspectorsRemarksSaveEvent($event)">
+            </tip-attachment-bar>
+        </div>
+    </div>
+    <div class="row" style="margin-top:5px; margin-bottom:5px;">
+        <div class="col-md-12">
+            <button id='gtProcessCaliResultsButton7' type="button" class="btn btn-primary" (click)="openStandardRemarks()" [disabled]="isReadOnlyOrNoEditClsAccess()"> {{vari[0].STANDARD_REMARK}} </button>
+            <button id='gtProcessCaliResultsButton8' type="button" class="btn btn-primary" (click)="handlePrintLabelOption()" *ngIf="domain.gtSelectRow.inspStatus == 'C'"> {{vari[0].PRINT_LABELS}} </button>
+            <button id='gtProcessCaliResultsButton9' type="button" class="btn btn-primary" (click)="printCert()" [disabled]="domain.gtSelectRow.inspStatus != 'C' || domain.gtData.gtPwadmin?.allowPrintCert == 'F'"> {{vari[0].PRINT_CERTIFICATE}} </button>
+            <button id='gtProcessCaliResultsButton10' type="button" class="btn btn-primary" (click)="validateBeforeCompletion()" [disabled]="screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'"> {{completeLabel}} </button>
+            <button id='gtProcessCaliResultsButton11' type="button" class="btn btn-primary" (click)="generateNc()" [disabled]="!allowGenerateNc() || screenIsReadOnly()"> {{vari[0].GENERATE_NC}} </button>
+        </div>
+    </div>
+</div>
+
+<tip-linked-nc-creation-prompt [lang]='vari[0]' *ngIf="linkedNcCreationPrompt.componentLoaded" (createLinkedNcCallback)='createLinkedNcCallback($event)'></tip-linked-nc-creation-prompt>
+<tip-standard-text-find-form [lang]='vari[0]' [businessUnit]="userData.businessUnit" [module]="'appliesToGtResult'" *ngIf="standardTextFindFormComponent.componentLoaded" (onOkClicked)="standardTextFindFormGridClickOK($event)"></tip-standard-text-find-form>
+<tip-asset-number-find-form [lang]='vari[0]' *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-location-find-form [lang]='vari[0]' *ngIf="locationFindFormCompnent.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded" style="z-index: 1070;"></tip-info-drill-down>
+<tip-download-file [vari]="vari[0]"></tip-download-file>
+<!-- Reassign and Find Assignee model -->
+<tip-reassignee-find-form [lang]='vari[0]' *ngIf="reassigneeFindFormComponent.componentLoaded" fromModuleScreen="GT_PROCESS" [parentScope]="parentScope" (onReassign)="setValueFromAssigneeFindForm($event)"></tip-reassignee-find-form>
+
+<!-- General warning modal -->
+<div class="modal2" id="gtCalibResultsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='gtProcessCaliResultsButton12' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{vari[0].OK }}
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes No modal -->
+<div class="modal2" id="gtCalibResultsYesNoWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='gtProcessCaliResultsButton13' type="button" class="btn btn-default" data-dismiss="modal" (click)="warningYesNoClickNo()" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO }}</div></button>
+                <button id='gtProcessCaliResultsButton14' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningYesNoClickYes()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes No modal -->
+<div class="modal2" id="gtCalibResultsYesNoWarningModal2" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningYesNoMessage2}}
+            </div>
+            <div class="modal-footer">
+                <button id='gtProcessCaliResultsButton15' type="button" class="btn btn-default" data-dismiss="modal" (click)="warningYesNoClickNo2()" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO }}</div></button>
+                <button id='gtProcessCaliResultsButton16' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningYesNoClickYes2()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Audit Modal -->
+<div class="modal" id="stdToolUsageAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].GT_CALIBRATION_STD_TOOL_NUM_HISTORY}}</h5>
+            </div>
+            <div class="modal-body" >
+                    <div class="row margin-btn-rows">   
+                        <div class="col-md-2 col-sm-6 col-xs-6">
+                            <label>{{vari[0].ASSET_NUMBER}}</label>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-xs-6">
+                            <input id='gtProcessCaliResults1' type="text" name="toolNm" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNum" readonly autocomplete="off"
+                            (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:2')" >
+                        </div>
+                        <div class="col-md-2 col-sm-6 col-xs-6">
+                            <label>{{vari[0].DESCRIPTION}}</label>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-xs-6">
+                            <input id='gtProcessCaliResults2' type="text" name="toolNumDesc" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNumDesc" readonly autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:3')" >
+                        </div>
+                    </div>  
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tip-grid #stdToolNumHistory
+                            [gridContainer]= "historyListGridContainer"
+                            [gridConfig]= "stdToolNumHistoryListGridConfig"
+                            [results]= "historyList"
+                            [stateGenericName]= "historyListGenericName"
+                            [lang]= "vari[0]"
+                            [gridHelper]="auditListGridHelper">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='gtProcessCaliResultsButton17' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{vari[0].OK}}
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Calibration Label Option-->
+<div class="modal" id="calibrationLabel" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 720px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button id='gtProcessCaliResultsButton18' type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vari[0].CALIBRATION_LABEL_OPTION}}</h5>
+                <div class="modal-title text-right">
+                    <button id='gtProcessCaliResultsButton19' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='gtProcessCaliResultsButton20' type="button" class="btn-sm btn-primary" (click)="printCsvLabel()"> <!-- previously printLabel() -->
+                        <i class="glyphicon glyphicon-download-alt noMargin"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].LABEL_TYPES}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='gtProcessCaliResults3' name="labelType1" type="radio" [(ngModel)]="labelType" value="v1"/>
+                                    <label>{{vari[0].CALIBRATION_LABEL_VERSION1}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='gtProcessCaliResults4' name="labelType2" type="radio" [(ngModel)]="labelType" value="v2"/>
+                                    <label>{{vari[0].CALIBRATION_LABEL_VERSION2}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Calibration Certificate Download modal -->
+<div class="modal" id="reportDownloadModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vari[0].Export_Report}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="col-sm-6">
+                    <select [(ngModel)]="reportType" class="form-control" name="downloadOption">
+                        <option *ngFor="let obj of downloadOptions" [ngValue]="obj">{{obj.text}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='gtProcessCaliResultsButton21' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].CANCEL }}">
+                    <div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div>
+                </button>
+                <button id='gtProcessCaliResultsButton22' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].OK }}" (click)="downloadGtCertificate()">
+                    <div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #assetNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openAssetNumberFindFormModal(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #assetNumberEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.toolNum" [maxLength]="32" (onValueChanged)="onAssetNumberValueChanged($event,options)"
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openAssetNumberFindFormModal(options.rowIndex)"></i>
+    </div>
+</ng-template>

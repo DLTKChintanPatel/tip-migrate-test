@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-xs-12">
+            <h3>LOG              
+            </h3>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+      <div class="col-md-7 col-lg-8" style="text-align:right; padding-top:8px">
+          <label class="wrap-lablel" attr.title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label>
+      </div>
+      <div class="col-md-2 col-lg-2">
+          <input id='agentLog1' class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus"/>
+      </div>
+      <div class="col-md-2 col-lg-1" style="overflow: initial">
+        <button id='agentLogButton1' [disabled]="disableForceStopButton()" class="btn btn-md btn-sm btn-default" (click)="forceStop()"
+                attr.title="{{vari[0].FORCE_STOP}}">{{vari[0].FORCE_STOP}}</button>
+      </div>
+      <div class="col-md-1 col-lg-1">
+          <button id='agentLogButton2' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="refreshLogs()"><i class="fa fa-refresh"></i></button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xs-12">
+          <tip-grid 
+              #agentLog
+              [gridContainer]="gridAgentLogContainer" 
+              [gridConfig]="gridAgentLogConfig"
+              [lang]="vari[0]"
+              [results]="customStore"
+              >
+          </tip-grid>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,76 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="repor">
+    <div class="row ">
+        <div class="col-md-8">
+            <label>{{vari[0].THIS_DOCUMENT_MUST_BE_FLAGGED_AS_A_PARENT_DOCUMENT_TO_ADD_ASSOCIATED_CHILD_DOCUMENTS}}</label>
+            <button id='dmAssociatedChildDocumentButton1' class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [attr.title]="vari[0].AUDIT_TRAIL" (click)="showAuditTrail()" style="margin-top:25px">{{vari[0].AUDIT_TRAIL}}</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='dmAssociatedChildDocumentButton2' class="btn" attr.title="{{vari[0].NEW}}"
+                    [disabled]="disableAddRelation()" (click)="clickAddRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='dmAssociatedChildDocumentButton3' class="btn" attr.title="{{vari[0].DELETE}}"
+                    [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
+                    (click)="openDeleteRelationConfirmation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='dmAssociatedChildDocumentButton4' class="btn" attr.title="{{vari[0].SAVE}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="saveRelationChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='dmAssociatedChildDocumentButton5' class="btn" attr.title="{{vari[0].CANCEL}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="cancelRelationChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <label>{{vari[0].PARENT_DOCUMENT}}</label>
+            <input id='dmAssociatedChildDocument1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="relationIsScreenReadOnly" (change)="dataUpdated()"
+            [(ngModel)]="domain.dmData.dmRecord.parentDocument" (focus)="helpModalListener(vari[0].PARENT_DOCUMENT, 'Parent_Document_CB', 'fb21d487cffe3569c71941c6bfd900c45fcbb1092ed54666c66f50f59c00e57d:0')" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid #dmAssociatedChildDocumentGrid 
+                [gridContainer]="gridContainer" 
+                [gridConfig]="gridConfig"
+                [results]="gridData" 
+                [stateGenericName]="gridContainerGenericName" 
+                [gridHelper]="gridHelper"
+                [lang]="vari[0]" 
+                [templates]="[
+                    {templateName: 'DmNumberViewTemplate', template: DmNumberViewTemplate},
+                    {templateName: 'DmNumberEditTemplate', template: DmNumberEditTemplate},
+                ]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #DmNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openDmNumberFindForm()"></i>
+    </div>
+</ng-template>
+
+<ng-template #DmNumberEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.childDmsn"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="dmNumberUpdated(options, $event)">
+        </dx-text-box>
+        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openDmNumberFindForm()"></i>
+    </div>
+</ng-template>
+
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+<tip-dm-number-find-form  [lang]="vari[0]" *ngIf="dmNumberFindForm.componentLoaded" (onOkClicked)="dmNumberFindFormGridClickOK($event)"></tip-dm-number-find-form>

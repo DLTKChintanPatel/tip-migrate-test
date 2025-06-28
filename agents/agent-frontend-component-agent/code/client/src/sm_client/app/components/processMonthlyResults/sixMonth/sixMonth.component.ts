@@ -1,0 +1,27 @@
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
+import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
+
+
+@Component({
+    selector: 'pmr-six-month',
+    templateUrl: './sixMonth.html'
+})
+export class SixMonth extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy{
+    domain: ProcessMonthlyResultsDomain;
+
+    constructor(processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService) {
+        super("sixMonth", processMonthlyResultsDomain, tipSharedService);
+
+        this.domain = processMonthlyResultsDomain;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

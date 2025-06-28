@@ -1,0 +1,60 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="TM_SKILL_LEVEL_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"  
+        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+    </tip-code-maintenance-header-button-row>
+    <div headerFields class="row margin-btn-rows">
+        <div class="col-md-7 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label >{{ vari[0].SKILL_LEVEL}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6 ">
+                    <input id='tmSkillLevel1' type="text" [value]="domain.currentSelectedRecord?.skillLevel || ''" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'eaf5675917e11bc806422ce6e8b7d51ef3c759ce44c6a93e1ca4600fb408740f:0')">
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-3 col-sm-6">
+                    <label >{{ vari[0].BUSINESS_UNIT}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6 ">
+                    <input id='tmSkillLevel2' type="text" [value]="domain.currentSelectedRecord?.businessUnit || ''" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'eaf5675917e11bc806422ce6e8b7d51ef3c759ce44c6a93e1ca4600fb408740f:1')">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>
+
+<!-- Skill Level Audit Modal -->
+<div class="modal" id="skillLevelAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].SKILL_LEVEL_AUDIT_TRAIL}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row margin-btn-rows">   
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tip-grid 
+                            #skillLevelAuditTrailGrid
+                            [gridContainer]="skillLevelHistoryListGridContainer"
+                            [gridConfig]="skillLevelHistoryListGridConfig"
+                            [lang]="vari[0]"
+                            [stateGenericName]="skillLevelHistoryListGenericName"
+                            [gridHelper]="skillLevelHistoryGridListHelper"
+                            [results]="domain.skillLevelHistoryList">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='tmSkillLevelButton1' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,1202 @@
+// LINT_TAG 7EDE7E1DDD9FAA2ECFB803FDC8F4322C06F6A4EBC85C5FF7DABA9791AA095878
+'use strict';
+
+import $log from 'hlog';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { UIRouter, isNullOrUndefined } from "@uirouter/core";
+import { DxHtmlEditorComponent } from "devextreme-angular";
+import dxDataGrid, { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
+import lodash from "lodash";
+import { ChAppr } from "src/sm_client/app/common/dataservice/domain/chAppr.model";
+import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
+import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
+import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
+import { CHApprovalCommentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/cHApprovalCommentsRequestDTO.model";
+import { ChApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chApprovalsListRequestDTO.model";
+import { ChProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/chProcessToNextStatusRequestDTO.model";
+import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
+import { ChSortApprovalRequestDTO } from "src/sm_client/app/common/dataservice/dto/chSortApprovalRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { showModal, hideModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { isObjectNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
+import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from "../../common/enums-angular";
+import { ReassignFindFormReassignEvent, ReassignParams } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import { getGridInstance, GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridDataSource } from "../../tipBasicComponents/grid/gridDataSource.util";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
+import { ComplaintHandlingDomain } from "../complaintHandling.domain";
+import { ComplaintHandlingService } from "../complaintHandling.service";
+import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
+import { ChApprovalsService } from "./chApprovals.service";
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/chIdentification.model';
+import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+
+@Component({
+    selector: 'ch-approvals',
+    templateUrl: './chApprovals.html'
+})
+export class ChApprovalsComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
+    stateParams: any;
+    fromState: string;
+    siState: string;
+    processClick: boolean;
+    chApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    chApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    chApprovalsGridData: ChAppr[];
+    currentRevision: string;
+    parentScope: ChApprovalsComponent;
+    internalUser: boolean;
+    chApprovalsGridCanEdit: boolean;
+    chApprovalsGridConfig: TipGridConfig<ChAppr>;
+    messageDialogBoxService: MessageDialogBoxService;
+    chApprovalsGridHelper: GridHelper;
+    loginIdGridHelper: GridHelper;
+    @ViewChild('approvalsGrid') chApprovalsDataGrid: GridComponent;
+    @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
+    chPwAdmin: ChPwadmin;
+    chApprovalsDataSource: TipGridDataSource<ChAppr>;
+    apprUserName: string;
+    commentsAttachSettings: TipAttachmentSettings;
+    updatecommentsAttachSettings: TipAttachmentSettings;
+    addApprovalGrp: boolean;
+    isStatusViewOnly: boolean;
+    selectedRowData: ChAppr;
+    chRowData: ChAppr;
+    uiRouter: UIRouter;
+    descriptionText: string;
+    nextStatusAssignee: string;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<any>;
+    loginIdGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    doProcessToNextStatus: boolean;
+    nextOrder: number;
+    infoMessage: string;
+    markAsApprovalMsg: string;
+    assignToTemp: string;
+    apprPassword: string;
+    previousAttachmentGrp: number;
+    @ViewChild("instructionsMemo") instructionsMemoComponent: DxHtmlEditorComponent;
+    @ViewChild("instructionsMemoForModal") instructionsMemoForModalComponent: DxHtmlEditorComponent;
+    @ViewChild("commentsAttachment") commentsAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild("commentsAttachmentFormModal") commentsAttachmentFormModalComponent: TipAttachmentBarComponent;
+    
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
+    
+    constructor (public chApprovalsService: ChApprovalsService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService,
+        public chTypeDomain: ChTypeDomain, public complaintHandlingService: ComplaintHandlingService ) {
+        super( 'chApprovals', domain, tipSharedService, notificationService, complaintHandlingService, chTypeDomain);
+
+        this.uiRouter = tipSharedService.uiRouter;
+
+        /* $scope.$on( 'tip:logout', () => {
+            $log.info( "chClosure tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } ); */
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.fromState = this.tipSharedService.stateInfoService.getTransitionInfo().previousState;
+        this.siState = this.domain.getSiStateData();
+        this.processClick = false;
+        this.chApprovalsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_APPROVALS_GRID_CONTAINER;
+        this.chApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_APPROVALS_GRID_GENERIC_NAME;
+        this.loginIdGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_APPROVAL_GRID_CONTAINER;
+        this.loginIdGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_APPROVAL_GENERIC_NAME;
+        this.chApprovalsGridData = [];
+        this.currentRevision = "";
+        this.parentScope = this;
+        this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
+        this.chApprovalsGridCanEdit = false;
+        this.setIsStatusViewOnly( false );
+        this.domain.sName = this.lastDotName(this.currentStateName);
+
+        this.chPwAdmin = this.domain.getPwadmin();
+
+        let self = this;
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
+            self.vari = self.tipSharedService.angularDataService.returnLanguage();
+            self.chApprovalsGridConfig = self.getApprovalsGridConfig();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "REASSIGN_FIND_FORM_RETURNED", (payload) => {
+            let reassigneeFindFormEvent: ReassignFindFormReassignEvent = payload.payload.event;
+            this.reassignCh(reassigneeFindFormEvent);
+        })
+
+        this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
+            this.saveData();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CH_RECORD_PROCESS", () => {
+            this.process(true);
+        })
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    
+    ngAfterViewInit(): void {
+        this.chApprovalsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.chApprovalsGridContainer, this.chApprovalsGridGenericName, this.chApprovalsDataGrid.getGridInstance());
+        this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdGridContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
+        this.loadData();
+
+        if ( this.vari ) {
+            this.chApprovalsGridConfig = this.getApprovalsGridConfig();
+        } else {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', ()=> {
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
+                this.chApprovalsGridConfig = this.getApprovalsGridConfig();
+            } );
+        }
+        this.setInstructionsMemoEditorConfig();
+        this.setInstructionsMemoForModalEditorConfig();
+    }
+
+    loadData (): void {
+        this.chData = this.domain.getChData();
+        this.chRecord = this.chData.chRecord;
+        this.chType = this.chData.chTypeObject ? this.chData.chTypeObject.chType : this.domain.getChType();
+        this.chTypeObject = this.chData.chTypeObject? this.chData.chTypeObject : this.domain.getChTypeObject();
+
+        if ( this.userData.restrictSupplier ) {
+            this.getDefaultContacts();
+        }
+
+        if ( ( this.chRecord && this.chRecord.chsn ) || this.domain.getIsStateFromChUIConfig() == true ) {
+            this.activate();
+        }
+        // else {
+        //     if (this.domain.isChUpdating || this.domain.isChCreating) {
+        //         self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
+        //         angular.element( '#warningMessChAppr' ).modal( 'show' );
+        //     }
+        // }
+    }
+
+    activate (): void {
+        super.activate();
+        this.initAttachmentBars();
+        this.apprUserName = this.userData.loginId;
+
+        if ( this.chRecord ) {
+            this.loadCHApprovalsGrid();
+            this.commentsAttachSettings.attachmentGrp = this.chRecord.attachGrpAppr;
+            this.setHeaderInfo(this.chRecord);
+            this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
+                if (!this.objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        showModal('#warningMessChAppr');
+                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                            showModal('#warningMessChAppr');
+                        }
+                    } else {
+                        this.subscribeRecordLockUpdate(this.chRecord);
+                    }
+                }
+            });
+        }
+        this.addApprovalGrp = false;
+        if ( !isNullOrUndefined(this.chRecord) ) {
+            this.allowAccess();
+            if ( this.chRecord.approvalMtsn ) {
+                this.loadCommentMemoText();
+            }
+            if (!this.getIsStatusViewOnly()) {
+                super.lockChRecord( this.chRecord.chsn );
+            }
+        }
+    }
+
+    initAttachmentBars (): void {
+        this.commentsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "CH",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.updatecommentsAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "CH",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.commentsAttachSettings );
+        this.setupAttachBars( this.updatecommentsAttachSettings );
+    }
+
+    allowAccess(): void {
+        /*Based on menu item access set following flag
+        For accessType == "E" default permissions will apply*/
+        let accessType: string = lodash.get(this, "userData.menuAccessMap.CHtsApprovals503.accessType", "")
+        if (!this.userData.menuAccessMap.CHtsApprovals503) {
+            this.warningMessage = this.getVariMessage('NOT_AUTHORIZED_CH_WA');
+            this.uiRouter.stateService.go('error', { "data": this.warningMessage});
+        } else if (accessType == "E") {
+            this.setIsStatusViewOnly(false);
+        } else if (accessType == "V") {
+            this.setIsStatusViewOnly(true);
+        }
+        if ((this.chRecord.chStatus != "WA") || (this.chData.recordAlreadyLocked)) {
+            this.setIsStatusViewOnly(true);
+        }
+    }
+
+    setIsStatusViewOnly ( disabled: boolean ): void {
+        this.isStatusViewOnly = disabled;
+        this.domain.setProcessEnabled( !disabled );
+        if (this.isStatusViewOnly) {
+            if (this.chRecord && this.chRecord.chsn > 0) {
+                super.unlockCh(this.chRecord.chsn);
+            }
+        }
+    }
+
+    getIsStatusViewOnly (): boolean {
+        return this.isStatusViewOnly;
+    }
+
+    getApprovalsGridConfig (): TipGridConfig<ChAppr> {
+        let gridConfig: TipGridConfig<ChAppr> = GridComponent.getGridDefaultConfig(this.chApprovalsGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.chApprovalsService.getApprovalsGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedRowData = e.data;
+            }
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let dataGrid: dxDataGrid = this.chApprovalsDataGrid.getGridInstance();
+            if ( !isObjectNullOrEmpty(dataGrid) ) {
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( lodash.size(keys) == 0 ) {
+                    dataGrid.selectRowsByIndexes([0]);
+                    this.chRowData = dataGrid.getSelectedRowsData()[0];
+                    this.selectedRowData = this.chRowData;
+                }
+            }
+
+            if ( !isObjectNullOrEmpty(this.chApprovalsGridData) ) {
+                if ( lodash.size(this.chApprovalsGridData) > 0 && this.chRecord.chStatus == "WA" ) {
+                    let canAutoProcess: boolean = lodash.get(this, "stateParams.canAutoProcess", false);
+                    this.process(canAutoProcess);
+                }
+            }
+        };
+        gridConfig['forceIsoDateParsing'] = false;
+        gridConfig.onRowPrepared = ( e ) => {
+            $log.info( 'rowPrepared', e );
+            if ( e.rowType != 'data' ) {
+                return;
+            }
+            $(e.rowElement).addClass( 'myRow' ).data( 'keyValue', e.key );
+        };
+        gridConfig.rowDragging = {
+            allowReordering: this.chPwAdmin.alwApprGroupAdd == "T" && !this.chData.recordAlreadyLocked,
+            onReorder: this.handleApprovalReorder.bind(this),
+            showDragIcons: false
+        };
+        gridConfig.hoverStateEnabled = true;
+        return gridConfig;
+    }
+
+    handleApprovalReorder(e: RowDraggingReorderEvent) {
+        const visibleRows = e.component.getVisibleRows();
+        const targetIndex:number = this.chApprovalsGridData.indexOf(visibleRows[e.toIndex].data);
+        const draggingIndex: number = this.chApprovalsGridData.indexOf(e.itemData);
+        const draggingRowKey = this.chApprovalsGridData[draggingIndex];
+        const targetRowKey = this.chApprovalsGridData[targetIndex];
+        if (draggingRowKey.revision == this.currentRevision && targetRowKey.revision == this.currentRevision) {
+            let draggingSequence: number = draggingRowKey.asmntOrder;
+            let targetSequence: number = targetRowKey.asmntOrder;
+            let draggingDirection: number = ( targetSequence < draggingSequence ) ? 1 : -1;
+            let moveTo: ChAppr = lodash.cloneDeep( targetRowKey );
+            this.chApprovalsGridData.forEach(row => {
+                if (row.asmntOrder > Math.min(targetSequence, draggingSequence) && row.asmntOrder < Math.max(targetSequence, draggingSequence)) {
+                    row.asmntOrder += draggingDirection;
+                }
+            });
+            this.chApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
+            this.chApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+            this.chApprovalsGridData.splice(draggingIndex, 1);
+            this.chApprovalsGridData.splice(targetIndex, 0, draggingRowKey);
+            this.chApprovalsDataGrid.getGridInstance().refresh();
+            this.chApprovalsDataGrid.getGridInstance().repaint();
+            this.sortApprovals();
+        }
+    }
+
+    loadCHApprovalsGrid (): void {
+        let param: ChApprovalsListRequestDTO = {
+            "chsn":         this.chData.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+        };
+        this.chApprovalsService.getCHApprovalsData( param ).subscribe( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                } else {
+                    this.chApprovalsGridData = data.approvalsResponseDTO;
+                    this.getCurruntRevision( this.chApprovalsGridData );
+                    this.domain.setProcessEnabled(!this.isStatusViewOnly && this.checkAllApproved());
+                }
+            } );
+    }
+
+    getCurruntRevision ( data: ChAppr[] ): void {
+        let revisions: string[] = [];
+        for ( let i = 0; i < data.length; i++ ) {
+            revisions.push( data[i].revision );
+        }
+        revisions.sort();
+        let result: string = revisions[revisions.length - 1];
+        this.currentRevision = result;
+    }
+
+    loadCommentMemoText (): void {
+        let descriptionMemoReqDto: MemoRequestDTO = {
+            "moduleType":   "CH",
+            "rStatus":      "A",
+            "mtsn":         this.chRecord.approvalMtsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        if ( descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0 ) {
+            this.chApprovalsService.getMemoText( descriptionMemoReqDto ).subscribe( data => {
+                    this.descriptionText = data.text;
+                } );
+        } else {
+            this.descriptionText = '';
+        }
+    }
+
+    addMemoText (): void {
+        this.updatecommentsAttachSettings.attachmentGrp = this.chRecord.attachGrpAppr;
+        this.previousAttachmentGrp = this.chRecord.attachGrpAppr;
+        showModal('#approvalCommentsModel')
+    }
+
+    saveComments (): void {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            let coRecordParams: ChIdentification = lodash.cloneDeep( this.chRecord );
+            coRecordParams.chDateCreat = coRecordParams.chDateCreat ? dateToFrmtDate( coRecordParams.chDateCreat ) : null;
+            coRecordParams.chDateReq = coRecordParams.chDateReq ? dateToFrmtDate( coRecordParams.chDateReq ) : null;
+            let descriptionMemoReqDto: CHApprovalCommentsRequestDTO = {
+                "chsn":                this.chRecord.chsn,
+                "approvalDescription": this.descriptionText,
+                "approvalMtsn":        this.chRecord.approvalMtsn,
+                "businessUnit":        this.userData.businessUnit,
+                "chRecord":            coRecordParams
+            };
+            this.chApprovalsService.updateApprovalComment( descriptionMemoReqDto ).subscribe( data => {
+                    this.chRecord = data.chRecord;
+                    this.domain.chData.chRecord = this.chRecord;
+                    hideModal('#approvalCommentsModel');
+                    this.updateDmWhereUsedList();
+                } );
+        });
+    }
+
+    cancelComments (): void {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents);
+    }
+
+    clearComments(): void {
+        // NOTE: placeholder method for testing purpose. used in html but it could be replaced by cancelComments()
+    }
+
+    addRequirement (): void {
+        this.addApprovalGrp = true;
+        this.domain.thisContext = this;
+        this.domain.reassignFindFormSettings = {
+            fromModule: "CH_APPROVALS",
+            parentType: this.chTypeObject,
+            showCCLoginFld: this.domain.getPwadmin().allowReassignEmailCc == 'T'
+        }
+        this.domain.reassignFindFormComponent.loadComponent().then(reassignFindForm => {
+            reassignFindForm.showPersonApprovalFindForm(false);
+        })
+    }
+
+    saveCommentAttachments ( attachmentGrp: number ): void {
+        this.commentsAttachSettings.attachmentGrp = attachmentGrp;
+        this.chRecord.attachGrpAppr = attachmentGrp;
+    }
+
+    process ( canAutoProcess: boolean ): void {
+        if (canAutoProcess && this.checkAllApproved()) {
+            this.processToNextChStatus();
+        }
+    }
+
+    processToNextChStatus (): void {
+        let params: ChProcessToNextStatusRequestDTO = {
+            "chsn":         this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId
+        };
+        this.chApprovalsService.getNextStatusAssignTo( params ).subscribe( data => {
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                showModal('#warningMessChAppr');
+            } else {
+                if ( !isNullOrEmptyZeroAsNotNull(data.approvalGroup) ) {
+                    this.nextStatusAssignee = data.approvalGroup;
+                    if ( this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase() ) {
+                        this.chRecord.chWhoResp = this.nextStatusAssignee;
+                        this.processToNextStatus();
+                    } else {
+                        let params: ApprovalGroupRequestDTO = {
+                            "businessUnit":  this.userData.businessUnit,
+                            "approvalGroup": this.nextStatusAssignee
+                        };
+                        this.chApprovalsService.getApprovalData( params ).subscribe( result => {
+                                if ( result.message ) {
+                                    this.warningMessage = this.vari[0][result.message];
+                                    showModal('#warningMessChAppr');
+                                } else {
+                                    this.loginIdGridData = result.loginIdList;
+                                    if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
+                                        this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                        this.doProcessToNextStatus = true;
+                                        showModal('#loginIdModal');
+                                    } else {
+                                        this.chRecord.chWhoResp = result.approvalGroup;
+                                        this.processToNextStatus();
+                                    }
+                                }
+                            } );
+                    }
+                } else {
+                    this.processToNextStatus();
+                }
+            }
+        } );
+    }
+
+    processToNextStatus (): void {
+        let params: ChProcessToNextStatusRequestDTO = {
+            "chsn":         this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "chWhoResp":    this.chRecord.chWhoResp
+        };
+        this.chApprovalsService.processToNextChStatus( params ).subscribe( data =>{
+                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                    this.warningMessage = this.getVariMessage('COULD_NOT_MOVE_TO_NEXT_CH_STATUS');
+                    showModal('#warningMessChAppr');
+                } else {
+                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                        this.warningMessage = this.getVariMessage('IP_MOD_LINK_CAN_NOT_BE_COMPLETED');
+                        showModal('#warningMessChAppr');
+                    }
+                    let reqParams: ChRecordGetRequestDTO = {
+                        "chnumber":       this.chRecord.chnumber,
+                        "loginId":        this.userData.loginId,
+                        "businessUnit":   this.userData.businessUnit,
+                        "chsn":           this.chRecord.chsn,
+                        "securityGroups": this.userData.securityGroups
+                    };
+                    this.chApprovalsService.getChRecord( reqParams ).subscribe( chData => {
+                            if ( chData.message ) {
+                                this.warningMessage = this.getVariMessage(chData.message);
+                                showModal('#warningMessChAppr');
+                            } else {
+                                this.domain.setChData( chData );
+                                this.chRecord = chData.chRecord;
+                                this.setHeaderInfo(this.chRecord);
+                                // this.eraseRedBorders();
+                                // Based on CH status change the state
+                                this.changeState();
+                            }
+                        } );
+                }
+            } );
+    }
+
+    changeState (): void {
+        if ( this.chRecord.chStatus == 'WA' ) {
+            super.navigateToPage( 'chapprovals' );
+            // this.$state.go('app.complainthandling.chapprovals');
+        } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS') {
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
+            super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
+            // this.$state.go('app.complainthandling.chclosure');
+        } else if ( this.chRecord.chStatus == 'WCA' ) {
+            let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
+            super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
+            // this.$state.go('app.complainthandling.chcausecorrectiveaction');
+        }
+    }
+
+    createCHApprovalGroup ( newWhoResp: string, approvalGroup: string): void {
+        this.incrementOrd();
+        let params: ChProcessToNextStatusRequestDTO = {
+            "chsn":                       this.chRecord.chsn,
+            "businessUnit":               this.userData.businessUnit,
+            "loginId":                    this.userData.loginId,
+            "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
+            "asmntOrder":                 this.nextOrder,
+            "isCreateApprovalGroup":      true,
+            "markNoNaAppr":               this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T"
+        };
+        this.chApprovalsService.createOrUpdateChApproval(params).subscribe( data => {
+            let message: string = data.message;
+            if ( message ) {
+                if ( message.indexOf( "exception" ) >= 0 ) {
+                    this.warningMessage = message;
+                } else {
+                    this.warningMessage = this.getVariMessage(message);
+                }
+                showModal('#warningMessChAppr');
+            } else {
+                hideModal('#findAssigneeModel');
+                this.chData.chRecord = data.chRecord;
+                this.setHeaderInfo( this.chData.chRecord );
+                super.navigateToPage( 'chapprovals', {}, true )
+            }
+        } );
+    }
+
+    incrementOrd (): void {
+        let orders: number[] = [];
+        for ( var i = 0; i < this.chApprovalsGridData.length; i++ ) {
+            orders.push( this.chApprovalsGridData[i].asmntOrder );
+        }
+        orders.sort();
+        let lastOrder: number = orders.slice( -1 ).pop();
+        this.nextOrder = lastOrder + 1;
+    }
+
+    sortApprovals (): void {
+        let sortApprovalsReqDto: ChSortApprovalRequestDTO = {
+            "chsn":         this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "chApprList":   this.chApprovalsGridData
+        };
+        this.chApprovalsService.sortApprovals( sortApprovalsReqDto ).subscribe( () => {
+                this.loadCHApprovalsGrid();
+            }
+        );
+    }
+
+    markNotApplicable ( markedTrue?: boolean, approvalGroup?: string ): void {
+        if ( !markedTrue ) {
+            this.infoMessage = this.getVariMessage("MARK_NOT_APPLICABLE_WARN").replace("%1%", this.selectedRowData.presp);
+            showModal('#infoMess');
+        } else {
+            let params: ChProcessToNextStatusRequestDTO = {
+                "chsn":           this.chRecord.chsn,
+                "chType":         this.chTypeObject.chType,
+                "businessUnit":   this.userData.businessUnit,
+                "groupId":        this.selectedRowData.presp,
+                "chWhoResp":      this.userData.loginId,
+                "approvalStatus": "N/A",
+                "chApprPk":       this.selectedRowData.chApprPk,
+                "asmntOrder":     this.selectedRowData.asmntOrder,
+                "revision":       this.selectedRowData.revision,
+                "markNoNaAppr":   this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T",
+                "apprGroup":      approvalGroup ? approvalGroup : "",
+            };
+            this.chApprovalsService.createOrUpdateChApproval( params ).subscribe( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+                            this.getApprovalData(data.chRecord.chWhoResp, "N/A");
+                        } else {
+                            this.warningMessage = data.message;
+                            showModal('#warningMessChAppr');
+                        }
+                    } else {
+                        this.chData.chRecord = data.chRecord;
+                        super.setHeaderInfo( this.chData.chRecord );
+                        super.navigateToPage( 'chapprovals', { 'canAutoProcess': true }, true );
+                        hideModal('#findAssigneeModel');
+                    }
+                } );
+        }
+    }
+
+    markAsApprove ( clickedYes?: boolean, approvalGroup?: string ): void {
+        if ( !clickedYes ) {
+            if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
+                this.warningMessage = "This approval has already been marked.";
+                showModal('#warningMessChAppr');
+            } else {
+                this.apprModelClear();
+                let params: ValidateApprovedGrpRequestDTO = {
+                    "loginid":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "responsibleForAppr": this.selectedRowData.presp,
+                    "moduleName":         "CH"
+                };
+                this.chApprovalsService.validateApprovedGrp( params ).subscribe( data => {
+                        $log.info( 'Received: ', data );
+                        if ( data.message ) {
+                            this.warningMessage = data.message;
+                            showModal('#warningMessChAppr');
+                        } else {
+                            if ( data.isValid == true ) {
+                                this.markAsApprovalMsg = this.getVariMessage("MARK_LINE_AS_APPROVED").replace("%1%", this.selectedRowData.presp);
+                                showModal('#markAsApproval');
+                            } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
+                                window.localStorage.setItem('moduleSn', this.chRecord.chsn.toString());
+                                window.localStorage.setItem('chType', this.chTypeObject.chType);
+                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                window.localStorage.setItem('groupId', this.selectedRowData.presp);
+                                window.localStorage.setItem('chWhoResp', this.apprUserName ? this.apprUserName : this.userData.loginId);
+                                window.localStorage.setItem('approvalStatus', "ACC");
+                                window.localStorage.setItem('chApprPk', this.selectedRowData.chApprPk.toString());
+                                window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder.toString());
+                                window.localStorage.setItem('revision', this.selectedRowData.revision);
+                                window.localStorage.setItem('markNoNaAppr', this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T");
+                                window.localStorage.setItem('isInsert', 'false');
+                                window.localStorage.setItem('moduleName', 'CH');
+                                window.localStorage.setItem('userChanged', 'true');
+
+                                window.open("../saml/login", '_blank');
+                                showModal('#newuserDetectMessage');
+                            } else {
+                                showModal('#changeApprovalModel');
+                            }
+                        }
+                    } );
+            }
+        } else {
+            let params: ChProcessToNextStatusRequestDTO = {
+                "chsn":           this.chRecord.chsn,
+                "chType":         this.chTypeObject.chType,
+                "businessUnit":   this.userData.businessUnit,
+                "groupId":        this.selectedRowData.presp,
+                "chWhoResp":      this.apprUserName ? this.apprUserName : this.userData.loginId,
+                "approvalStatus": "ACC",
+                "chApprPk":       this.selectedRowData.chApprPk,
+                "asmntOrder":     this.selectedRowData.asmntOrder,
+                "revision":       this.selectedRowData.revision,
+                "markNoNaAppr":   this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T",
+                "apprGroup":      approvalGroup ? approvalGroup : ""
+            };
+            this.chApprovalsService.createOrUpdateChApproval( params ).subscribe( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+                            this.getApprovalData(data.chRecord.chWhoResp, "ACC");
+                        } else {
+                            this.warningMessage = data.message;
+                            showModal('#warningMessChAppr');
+                        }
+                    } else {
+                        this.apprModelClear();
+                        this.chData.chRecord = data.chRecord;
+                        super.setHeaderInfo( this.chData.chRecord );
+                        super.navigateToPage( 'chapprovals', { 'canAutoProcess': true }, true );
+                    }
+                } );
+        }
+    }
+
+    markAsReject( clickedYes?: boolean, approvalGroup?: string ): void {
+        if ( !clickedYes ) {
+            if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
+                this.warningMessage = this.getVariMessage('APPROVAL_HAS_ALREADY_BEEN_MARKED');
+                showModal('#warningMessChAppr');
+            } else {
+                this.apprModelClear();
+                let params: ValidateApprovedGrpRequestDTO = {
+                    "loginid":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "responsibleForAppr": this.selectedRowData.presp,
+                    "moduleName":         "CH"
+                };
+                this.chApprovalsService.validateApprovedGrp( params ).subscribe( data => {
+                        $log.info( 'Received: ', data );
+                        if ( data.message ) {
+                            this.warningMessage = data.message;
+                            showModal('#warningMessChAppr');
+                        } else {
+                            if ( data.isValid == true ) {
+                                this.markAsApprovalMsg = this.getVariMessage('DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO').replace( "%1%", this.selectedRowData.presp );
+                                showModal('#markAsReject');
+                            } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
+                                window.localStorage.setItem('moduleSn', this.chRecord.chsn.toString());
+                                window.localStorage.setItem('chType', this.chTypeObject.chType);
+                                window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                window.localStorage.setItem('groupId', this.selectedRowData.presp);
+                                window.localStorage.setItem('chWhoResp', this.apprUserName ? this.apprUserName : this.userData.loginId);
+                                window.localStorage.setItem('approvalStatus', "REJ");
+                                window.localStorage.setItem('chApprPk', this.selectedRowData.chApprPk.toString());
+                                window.localStorage.setItem('asmntOrder', this.selectedRowData.asmntOrder.toString());
+                                window.localStorage.setItem('revision', this.selectedRowData.revision);
+                                window.localStorage.setItem('markNoNaAppr', this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T");
+                                window.localStorage.setItem('isInsert', 'false');
+                                window.localStorage.setItem('moduleName', 'CH');
+                                window.localStorage.setItem('userChanged', 'true');
+
+                                window.open("../saml/login", '_blank');
+                                showModal('#newuserDetectMessage');
+                            } else {
+                                showModal('#changeRejectModel');
+                            }
+                        }
+                    } );
+            }
+        } else {
+            let params: ChProcessToNextStatusRequestDTO = {
+                "chsn":           this.chRecord.chsn,
+                "chType":         this.chTypeObject.chType,
+                "businessUnit":   this.userData.businessUnit,
+                "groupId":        this.selectedRowData.presp,
+                "chWhoResp":      this.apprUserName ? this.apprUserName : this.userData.loginId,
+                "approvalStatus": "REJ",
+                "chApprPk":       this.selectedRowData.chApprPk,
+                "asmntOrder":     this.selectedRowData.asmntOrder,
+                "revision":       this.selectedRowData.revision,
+                "markNoNaAppr":   this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T",
+                "apprGroup":      approvalGroup ? approvalGroup : "",
+            };
+            this.chApprovalsService.createOrUpdateChApproval( params ).subscribe( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+                            this.getApprovalData(data.chRecord.chWhoResp, "REJ");
+                        } else {
+                            this.warningMessage = data.message;
+                            showModal('#warningMessChAppr');
+                        }
+                    } else {
+                        this.apprModelClear();
+                        this.chData.chRecord = data.chRecord;
+                        super.setHeaderInfo( this.chData.chRecord );
+                        super.navigateToPage( 'chapprovals', {}, true );
+                    }
+                } );
+        }
+    }
+
+    getApprovalData(chWhoResp: string, status: string): void {
+        let params: ApprovalGroupRequestDTO = {
+            "businessUnit":  this.userData.businessUnit,
+            "approvalGroup": chWhoResp
+        };
+        this.chApprovalsService.getApprovalData( params ).subscribe( appData =>  {
+                if ( appData.message ) {
+                    this.warningMessage = this.getVariMessage(appData.message);
+                    showModal('#warningMessNcAppr');
+                } else {
+                    this.loginIdGridData = appData.loginIdList;
+                    if ( this.loginIdGridData && lodash.size(this.loginIdGridData) > 0 ) {
+                        this.loginIdGridConfig = this.getLoginIdGridConfig();
+                        if (status === "ACC") {
+                            showModal('#forceLoginIdModal');
+                        } else if (status === "REJ") {
+                            showModal('#forceLoginIdModalRej');
+                        } else if (status === "N/A") {
+                            showModal('#forceLoginIdModalNa');
+                        }
+                    } else {
+                        if (status === "ACC") {
+                            this.markAsApprove(true, chWhoResp);
+                        } else if (status === "REJ") {
+                            this.markAsReject(true, chWhoResp);
+                        } else if (status === "N/A") {
+                            this.markNotApplicable(true, chWhoResp);
+                        }
+                    }
+                }
+            } );
+    }
+
+    getLoginIdGridConfig (): TipGridConfig<GApprGroupsToLoginRel> {
+        let gridConfig: TipGridConfig<GApprGroupsToLoginRel> = GridComponent.getGridDefaultConfig(this.loginIdGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.chApprovalsService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            let dataGrid: dxDataGrid = this.loginIdDataGrid.getGridInstance();
+            if ( !isObjectNullOrEmpty(dataGrid) ) {
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( lodash.size(keys) == 0 ) {
+                    dataGrid.selectRowsByIndexes( [0] );
+                    this.setData( dataGrid.getSelectedRowsData()[0] );
+                } else {
+                    this.setData( dataGrid.getSelectedRowsData() );
+                }
+            }
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.setData( e.data );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        return gridConfig;
+    }
+
+    setData ( data: any ): void {
+        if ( !isObjectNullOrEmpty(data) ) {
+            this.assignToTemp = data.loginid;
+        }
+    }
+
+    loginIdModalClickOk (): void {
+        this.chRecord.chWhoResp = this.assignToTemp;
+        hideModal('#loginIdModal');
+        if (this.doProcessToNextStatus) {
+            this.processToNextStatus();
+        } else {
+            super.setHeaderInfo( this.chRecord );
+            //this.domain.isChUpdating = true;
+            let reassignParams: ReassignParams = {
+                newWhoResp: this.chRecord.chWhoResp
+            }
+            super.reassignCh( reassignParams );
+        }
+    }
+
+    loginIdModalClickCancel(): void {
+        //do nothing else for now this might be disabled in the future - rjs
+        super.unlockCh(this.chRecord.chsn);
+        hideModal('#loginIdModal');
+    }
+
+    forceLoginIdModalClickCancel(): void {
+        //do nothing else for now this might be disabled in the future - rjs
+        super.unlockCh(this.chRecord.chsn);
+        hideModal('#forceLoginIdModal');
+    }
+
+    forceLoginIdModalClickOk(): void {
+        hideModal('#forceLoginIdModal');
+        this.markAsApprove(true, this.assignToTemp);
+    }
+
+    forceLoginIdModalRejClickCancel(): void {
+        //do nothing else for now this might be disabled in the future - rjs
+        super.unlockCh(this.chRecord.chsn);
+        hideModal('#forceLoginIdModalRej');
+    }
+
+    forceLoginIdModalRejClickOk(): void {
+        hideModal('#forceLoginIdModalRej');
+        this.markAsReject(true, this.assignToTemp);
+    }
+
+    forceLoginIdModalNaClickCancel(): void {
+        //do nothing else for now this might be disabled in the future - rjs
+        super.unlockCh(this.chRecord.chsn);
+        hideModal('#forceLoginIdModalNa');
+    }
+
+    forceLoginIdModalNaClickOk(): void {
+        hideModal('#forceLoginIdModalNa');
+        this.markNotApplicable(true, this.assignToTemp);
+    }
+
+    changeAppr (): void {
+        if ( !this.apprUserName && !this.apprPassword ) {
+            this.warningMessage = this.getVariMessage("ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING");
+            showModal('#warningMessChAppr');
+        } else {
+            let params: ValidateApprovedGrpRequestDTO = {
+                "loginid":            this.apprUserName,
+                "passwd":             this.apprPassword,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "userChanged":        true,
+                "moduleName":         "CH"
+            };
+            this.chApprovalsService.validateApprovedGrp( params ).subscribe( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        hideModal('#changeApprovalModel');
+                        this.warningMessage = data.message;
+                        showModal('#warningMessChAppr');
+                        this.apprModelClear();
+                    } else {
+                        if ( data.isValid == true ) {
+                            hideModal('#changeApprovalModel');
+                            this.markAsApprovalMsg = this.getVariMessage("MARK_LINE_AS_APPROVED").replace("%1%", this.selectedRowData.presp);
+                            showModal('#markAsApproval');
+                        } else {
+                            this.warningMessage = this.getVariMessage('PLEASE_ENTER_VALID_LOGINID_PASS_COMBINATION');
+                            showModal('#warningMessChAppr');
+                            this.apprModelClear();
+                            showModal('#changeApprovalModel');
+                        }
+                    }
+                }
+            );
+        }
+    }
+
+    changeRej (): void {
+        if ( !this.apprUserName && !this.apprPassword ) {
+            this.warningMessage = this.getVariMessage('ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING');
+            showModal('#warningMessChAppr');
+        } else {
+            let params: ValidateApprovedGrpRequestDTO = {
+                "loginid":            this.apprUserName,
+                "passwd":             this.apprPassword,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "userChanged":        true,
+                "moduleName":         "NC"
+            };
+            this.chApprovalsService.validateApprovedGrp( params ).subscribe( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        hideModal("#changeRejectModel");
+                        this.warningMessage = data.message;
+                        showModal('#warningMessChAppr');
+                        this.apprModelClear();
+                    } else {
+                        if ( data.isValid == true ) {
+                            hideModal('#changeRejectModel');
+                            this.markAsApprovalMsg = this.getVariMessage('DO_YOU_WANT_TO_MARK_AS_REJECT_THE_LINE_ASSIGNED_TO').replace( "%1%", this.selectedRowData.presp );
+                            showModal('#markAsReject');
+                        } else {
+                            this.apprModelClear();
+                            showModal('#changeRejectModel');
+                        }
+                    }
+                }
+            );
+        }
+    }
+
+    apprModelClear (): void {
+        this.apprUserName = null;
+        this.apprPassword = null;
+    }
+
+    clickOkWarnModal (): void {
+        hideModal('#warningMessChAppr');
+        if ( this.warningMessage == this.getVariMessage('SAVE_IDENTIFICATION_FIRST') ) {
+            // this.$state.go('app.complainthandling.chidentification');
+            super.navigateToPage( 'chidentification' );
+        }
+    }
+
+    cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ): boolean {
+        $log.info( "cleanup eventType =" + eventType );
+        let doLogout: boolean = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // this.saveData();
+                if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
+                    super.unlockCh( this.chRecord.chsn );
+                    doLogout = false;
+                }
+                //this.domain.lockedByOther = false;
+                break;
+            case "tip:download":
+                if ( this.commentsAttachSettings.viewingDoc || this.updatecommentsAttachSettings.viewingDoc ) {
+                    this.commentsAttachSettings.viewingDoc = false;
+                    this.updatecommentsAttachSettings.viewingDoc = false;
+                    doLogout = false;
+                }
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                super.cleanup();
+                if ( this.chRecord && this.chRecord.chsn > 0 ) {
+                    super.unlockCh( this.chRecord.chsn );
+                }
+                doLogout = false;
+                break;
+        }
+        return true; 
+    }
+
+    getDefaultContacts (): void {
+        if ( this.chRecord && !isNullOrEmpty(this.chRecord.chSupplier)) {
+            let params: SupplierDefaultContactRequestDTO = {
+                "supplier":     this.chRecord.chSupplier,
+                "siteCode":     isNullOrEmpty(this.chRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
+                "businessUnit": this.chRecord.businessUnit
+            };
+            this.complaintHandlingService.getSupplierDefaultContacts( params ).subscribe( data =>{
+                if ( data.message ) {
+                    this.warningMessage = this.getVariMessage('VIEW_PERSON_APPR_GRP');
+                    showModal('#warningMessChAppr');
+                } else {
+                    this.domain.defaultContacts = [];
+                    if ( lodash.size(data.contactList) > 0 ) {
+                        this.domain.defaultContacts[0] = data.contactList[0];
+                        if ( !isNullOrEmpty(data.contactList[1]) ) {
+                            this.domain.defaultContacts[1] = data.contactList[1];
+                        }
+                    }
+                }
+            } );
+        }
+    }
+
+    saveData (): void {
+        this.checkFromState();
+    }
+
+    checkFromState (): void {
+        if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
+            this.uiRouter.stateService.go( 'app.sourceinspection.sourceresults' );
+        } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreate" ) {
+            this.uiRouter.stateService.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+        } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
+            this.uiRouter.stateService.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+        }
+    }
+
+
+    viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
+        this.infoDrillDownComponent
+            .loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(caption, {
+                    drilldownType,
+                    drilldownValue: drilldownValue,
+                    businessUnit: this.userData.businessUnit
+                });
+            });
+    }
+
+
+    drilldownApprovedBy(index: number): void {
+        let datagrid: dxDataGrid  = getGridInstance(this.chApprovalsGridContainer);
+        
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.showInfoDrillDown(this.vari[0].APPROVED_BY, {
+                    drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownValue: data.approvedby,
+                    businessUnit: data.businessUnit
+                });
+            });
+        }
+                
+    }
+
+    setInstructionsMemoEditorConfig(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = true;
+        editorConfig.bindingOptions = {
+            "value":    'descriptionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.instructionsMemoComponent, editorConfig);
+    }
+
+    setInstructionsMemoForModalEditorConfig(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = false;
+        editorConfig.bindingOptions = {
+            "value":    'descriptionText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.instructionsMemoForModalComponent, editorConfig);
+    }
+
+    checkAllApproved(): boolean {
+        return this.chApprovalsGridData.every(record =>
+            !(record.revision == this.chRecord.chRev && isNullOrEmpty(record.datetimeAppr)));
+    }
+
+    updateDmWhereUsedList(): void {
+        this.commentsAttachmentFormModalComponent.settings.prevAttachGrp = this.previousAttachmentGrp;
+        this.commentsAttachmentFormModalComponent.settings.attachmentGrp = this.chRecord.attachGrpAppr;
+        this.commentsAttachmentFormModalComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
+            null, "Approval Comments", this.chRecord.chsn);
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentFormModalComponent]);
+    }
+}

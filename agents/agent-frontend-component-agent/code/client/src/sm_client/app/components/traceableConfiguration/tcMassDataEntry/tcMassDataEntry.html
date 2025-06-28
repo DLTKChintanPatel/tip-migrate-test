@@ -1,0 +1,132 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="" class="white-bk">
+        <div>
+            <div>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" (click)="toggleView(false)" id="shopView" name="shopView">{{vari[0].SHOP_VIEW}}</button>
+            </div>
+            <div>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" (click)="toggleView(true)" id="fullView" name="fullView">{{vari[0].FULL_VIEW}}</button>
+            </div>
+            <div>
+                <button id='tcMassDataEntryButton1' class="btn btn-primary btn-sm btn-inline" type="button" name="button" [disabled]="true">{{vari[0].MASS_DATA_ENTRY}}</button>
+            </div>
+            <div>
+                <button id='tcMassDataEntryButton2' class="btn btn-primary btn-sm btn-inline" type="button" name="button"  (click)="getIndenturedList()">{{vari[0].VIEW_INDENTURE}}</button>
+            </div>
+            <div class="pull-right">
+                <button id='tcMassDataEntryButton3' class="btn btn-default btn-sm" [disabled]=""  (click)="apply()">
+                    <span class="glyphicon glyphicon-ok"></span>
+                </button>
+                <button id='tcMassDataEntryButton4' class="btn btn-default btn-sm" [disabled]=""  (mousedown)="cancel()">
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button>
+            </div>
+        </div> 
+        <div style="display: -webkit-inline-box;">
+            <div class='row' style="width: 92%">
+                <div class="col-md-12 col-sm-12">
+                    
+                    <tip-ui-sortable
+                        connectWith="#APQIdentificationParentId .tipitem"  
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="upperLevelFilterElements"
+                        [options]="sortableObptions3"
+                        *ngIf=" (upperLevelFilterElements && upperLevelFilterElements.length > 0)">
+                        <div *ngFor="let element of upperLevelFilterElements"
+                             class="tip-ui-sortable-item"
+                             [ngClass]="{'form-group col-xs-6 col-sm-4': element.isVisible}" >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+            
+                    </tip-ui-sortable>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class='row'>   
+            <div class='pull-right'>
+                <div class='col-md-2 col-sm-6 col-xs-12'>
+                    <button id='tcMassDataEntryButton5' class="btn btn-primary btn-sm" type="button" name="button" (click)="filterChange()">{{vari[0].QUERY}}</button>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div style="display: -webkit-inline-box;">
+            <div class='row' style="width: 92%">
+                <div class="col-md-12 col-sm-12">
+                    
+                    <tip-ui-sortable
+                        connectWith="#APQIdentificationParentId .tipitem"  
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="lowerLevelEntryElements"
+                        [options]="sortableObptions3"
+                        *ngIf=" (lowerLevelEntryElements && lowerLevelEntryElements.length > 0)">
+                        <div *ngFor="let element of lowerLevelEntryElements"
+                             class="tip-ui-sortable-item"
+                             [ngClass]="{'form-group col-xs-6 col-sm-4': element.isVisible}" >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+            
+                    </tip-ui-sortable>
+                </div>
+            </div>
+        </div>
+        <div class='row'>
+            <div class='col-md-4 col-sm-4 col-xs-12'>
+                <label for="user_lastname" >{{vari[0].PART_NUMBER_FILTER}}</label>
+                <input id='tcMassDataEntry1' type="text" class="form-control input-sm " list="partNumberMRUList" [(ngModel)]="partNumFilter" (keyup.enter)="filterChange()"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER_FILTER, 'Part_Number_Filter', '048c408943fb60d22f021c13db18a795ad17c8eba0d45e0d22f71c76735d8790:0')"/>
+                <datalist id="partNumberMRUList">
+                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                </datalist>
+            </div>
+            <div class='col-md-3 col-sm-3 col-xs-12'>  
+                <div>
+                    <input id="tiOnly" type="checkbox" (change)="filterChange()" [(ngModel)]="tiOnly">{{vari[0].TRACEABLE_ITEMS_ONLY}}>
+                </div>
+            </div>
+            <div class='col-md-3 col-sm-3 col-xs-12'>  
+                <div>
+                    <input id="tiMissing" type="checkbox" (change)="filterChange()" [(ngModel)]="tiMissing">{{vari[0].MISSING_TRACEABILITY_ONLY}}>
+                </div>
+            </div>
+            <div class='col-md-2 col-sm-2 col-xs-12'>
+                <div class='pull-right'>
+                    <button id='tcMassDataEntryButton6' class="btn btn-primary btn-sm" type="button" name="button"  (mousedown)="cancel()">{{vari[0].CANCEL}}</button>
+                    <button id='tcMassDataEntryButton7' class="btn btn-primary btn-sm" type="button" name="button" (click)="apply()">{{vari[0].APPLY}}</button>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <div class='row'>
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <tip-grid 
+                    [gridContainer]= "tcLowerLevelGridContainer" 
+                    [gridConfig]= "tcLowerLevelGridConfig" 
+                    [results]= "domain.tcLowerLevelList" 
+                    
+                    [stateGenericName]= "tcLowerLevelConfigGenericName"
+                    
+                    [lang]= "vari[0]"
+                   >
+                </tip-grid>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMessageTcMassDataEntry" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='tcMassDataEntryButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{lang.OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row" (keyup.enter)="queryData()">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].MRP_STATUS}}</label>
+                    <select id='supplierStatusQueryDropdown1' [(ngModel)]="domain.queryData.statusCode" class="form-control input-sm"
+                            (focus)="helpModalListener(vari[0].MRP_STATUS, 'MRP_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:1')" >
+                        <option *ngFor="let item of mrpList" value={{item}}>{{item}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].SUPPLIER_STATUS}}</label>
+                    <input id='supplierStatusQuery1' type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.supplierStatus" capitalize="true" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].SUPPLIER_STATUS, 'Supplier_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:2')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input id='supplierStatusQuery2' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.queryData.statusDesc"  autocomplete="off" name="none"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:3')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <dx-check-box id="queryTabCheckBox1" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToSupplier" class="dx-check-box-font-fix"
+                                  (focus)="helpModalListener(vari[0].APPLIES_TO_SUPPLIER, 'Apply_to_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:4')" ></dx-check-box>
+                    <label class="wrap-lablel">{{vari[0].APPLIES_TO_SUPPLIER}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <dx-check-box id="queryTabCheckBox2" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToPart" class="dx-check-box-font-fix"
+                                  (focus)="helpModalListener(vari[0].APPLIES_TO_PART, 'Apply_to_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:5')" ></dx-check-box>
+                    <label class="wrap-lablel">{{vari[0].APPLIES_TO_PART}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <dx-check-box id="queryTabCheckBox3" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.appliesToCommodity" class="dx-check-box-font-fix"
+                                  (focus)="helpModalListener(vari[0].APPLIES_TO_COMMODITY, 'Apply_to_Status', '62fc9e32750542397195e37f752388fc8bd3940734253e3118ba3fff72a35737:6')" ></dx-check-box>
+                    <label class="wrap-lablel">{{vari[0].APPLIES_TO_COMMODITY}}</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

@@ -1,0 +1,97 @@
+// LINT_TAG 1BADAA88F27711F3C759BAB524418E4E4BF90C06ACDFE243BEC98BC13D0D09A1
+'use strict';
+import $log from 'hlog';
+import { ApprRejectCommonController } from '../apprRejectCommon.controller';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import {  ApprRejectQueryService } from './apprRejectQuery.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { ApprRejectDomain } from '../apprReject.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {UIRouter} from '@uirouter/angular';
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
+
+@Component({
+	selector: 'appr-reject-query',
+	templateUrl: './apprRejectQuery.html'
+})
+
+export class ApprRejectQuery extends ApprRejectCommonController implements OnInit, OnDestroy {
+
+    apprRejectQueryService:  ApprRejectQueryService;
+    domain: ApprRejectDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+
+    constructor(apprRejectQueryService:  ApprRejectQueryService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('apprRejectQuery', angularDataService, uiRouter, apprRejectDomain, tipSharedService);
+
+        this.apprRejectQueryService = apprRejectQueryService;
+        this.domain = apprRejectDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+
+
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'RECORD_CHANGED', ()=> {
+            $log.info( 'recordChanged' );
+        } );
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        // this.domain.queryData = {};
+        // this.domain.queryData.usingChildren = false;
+        this.domain.active = true;
+        this.domain.queryData = {
+            usingChildren: false
+        };
+    }
+
+    queryData() {
+        $log.info( 'queryData' );
+        let params = {
+            "apprRejectQuery": {
+                "apprRejectReason": this.domain.queryData.apprRejectReason,
+                "apprRejectDesc":   this.domain.queryData.apprRejectDesc,
+                "appliesToCa":      this.domain.queryData.appliesToCa,
+                "appliesToCh":      this.domain.queryData.appliesToCh,
+                "appliesToDm":      this.domain.queryData.appliesToDm,
+                "appliesToNc":      this.domain.queryData.appliesToNc 
+            },
+            "rStatus":      this.domain.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu":     this.domain.queryData.usingChildren
+        };
+        this.convertBooleanQueryDataToString(params.apprRejectQuery, this.domain.booleanFields);
+        this.apprRejectQueryService.getApprRejectList( params )
+            .subscribe( data => {
+                $log.info( 'apprRejectList: ', data );
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.apprRejectList;
+                    this.domain.currentRecordIndex = null;
+                    this.domain.currentSelectedRecord = {};
+                    this.navToListTab();
+                }
+            } );
+    }
+
+    convertBooleanQueryDataToString(params, booleanFields) {
+        booleanFields.forEach(dataField => {
+            params[dataField] = this.domain.queryData[dataField] != null ?  (this.domain.queryData[dataField] ? 'T' : 'F') : null;
+        });
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
+    }
+
+}
+

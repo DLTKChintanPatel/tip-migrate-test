@@ -1,0 +1,107 @@
+// LINT_TAG E687796F04F63DACE669DFA408C0AD34506222B9406D087FDCFD1D58A9F14B46
+'use strict';
+import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import BaseComponentController from '../../../baseComponent.controller';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { RIInventoryMasterService } from './RIInventoryMaster.service';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { AssociatedInventoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRequestDTO.model';
+import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { map } from 'rxjs/operators';
+
+
+@Component({
+    selector: 'ri-inventory-master',
+    templateUrl: './RIInventoryMaster.html'
+})
+export class RIInventoryMaster extends BaseComponentController implements OnInit, OnDestroy {
+    @Input() lang: any;
+    @Output() okfunction= new EventEmitter<any>();
+    @Output() cancelfunction= new EventEmitter<any>();
+    riInventoryListGridContainer: string;
+    riInventoryListGridConfig: TipGridConfig<any>;
+    riInventoryListGridData: AssociatedInventoryRecordDTO[];
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild('riinventorymastermodal', { static: false }) riinventorymastermodal: ElementRef;
+    constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionDomain, tipSharedService: TipSharedService) {
+        super("RIInventoryMaster", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    
+       
+     
+    }
+    ngOnInit(): void {
+        this.riInventoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_INVENTORY_LIST_GRID_CONTAINER;
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    async getAssociatedInventory() {
+        const self = this;
+        const params: AssociatedInventoryRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "poNumber":     this.domain.currentSelectedRI.poNumber,
+            "poLine":       this.domain.currentSelectedRI.lineNumber,
+            "poReleaseNum": this.domain.currentSelectedRI.releaseNum,
+            "partNumber":   this.domain.currentSelectedRI.partNumber
+        };
+
+        let transactList = self.domain.riIdentRec.transactList ? self.domain.riIdentRec.transactList : [];
+
+        params.lotCodeList = transactList.map(transact => transact.lotCode);
+        if (!params.lotCodeList) {
+            this.okfunction.emit({});
+        }
+
+        this.riInventoryListGridConfig = this.getRiInventoryListGridConfig();
+
+      const result = await firstValueFrom(this.angularDataService.getAssociatedInventories(params).pipe(map(response => response.body)));
+          if (result.message || (result.inventoryList && result.inventoryList.length === 0)) {
+              this.okfunction.emit({});
+          }else{
+            self.riInventoryListGridData = result.inventoryList;
+          }
+          
+    }
+
+    getRiInventoryListGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.riInventoryListGridContainer);
+        gridConfig.columns = this.riInventoryMasterService.getRiInventoryGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 500;
+        gridConfig.selection.mode = 'multiple';
+        return gridConfig;
+    }
+
+    clickOK() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        this.okfunction.emit(dataGrid.getSelectedRowsData());
+    }
+
+    clickCancel() {
+        this.cancelfunction.emit();
+    }
+
+    openRIInventoryMasterModal() {
+        ($(this.riinventorymastermodal.nativeElement) as any).modal('show');
+        setTimeout(() => {this.getAssociatedInventory()});
+    }
+
+    closeRIInventoryMasterModal() {
+        ($(this.riinventorymastermodal.nativeElement) as any).modal('hide');
+    }
+}
+
+
+
+

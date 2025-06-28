@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.MessageJob" table="MSG_JOB">
+        <id name="id" type="string">
+            <column name="JID" length="50" not-null="true"/>
+        </id>
+        <property name="nodeId" type="string">
+            <column name="NID" length="50" not-null="true"/>
+        </property>
+        <property name="topic" type="string">
+            <column length="50" name="TOPIC" not-null="true"/>
+        </property>
+        <property name="msgClob" type="clob">
+            <column name="MSG" not-null="true"/>
+        </property>
+        <property name="createdAt" type="timestamp">
+            <column name="CREATED" not-null="true"/>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "MSG_JOB_PK" ON "MSG_JOB" ("JID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+</hibernate-mapping>

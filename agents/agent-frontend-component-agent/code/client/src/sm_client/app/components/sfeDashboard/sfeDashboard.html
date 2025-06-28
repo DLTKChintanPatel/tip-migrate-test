@@ -1,0 +1,242 @@
+<!-- --ignore-html-conversion -->
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <div id="dashboardSfeSummary" class="white-bk" style="display: block;">
+            <div class="col-sm-12">
+                <div class="pull-right">
+                    <button id='sfeDashboardButton1' class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isWorkAssignmentDataEdited"
+                    (click)="saveSfeOperator()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                    </button>
+                    <button id='sfeDashboardButton2' class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isWorkAssignmentDataEdited"
+                        (mousedown)="cancelChange()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="white-bk" id="WORK_ASSIGNMENTS"  >
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].WORK_ASSIGNMENTS}}</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <tip-grid #workAssignmentsDataGrid
+                            [gridContainer]="workAssignmentsGridContainer" 
+                            [gridConfig]="workAssignmentsGridConfig"
+                            [results]="workAssignmentsGridData"
+                            [stateGenericName]="workAssignmentsGridGenericName"
+                            [lang]="vari[0]"
+                            [gridHelper]="workAssignmentsGridHelper"
+                            [templates]="[
+                                {
+                                    templateName: 'operatorAssignedViewTemplate',
+                                    template: operatorAssignedViewTemplate
+                                },
+                                {
+                                    templateName: 'workAssignmentsWorkOrderViewTemplate',
+                                    template: workAssignmentsWorkOrderViewTemplate 
+                                },
+                            ]"
+                        >
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="white-bk" id="OPERATOR_STATUS"  >
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].OPERATORS_STATUS}}</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <tip-grid #sfeDashboardDataGrid
+                            [gridContainer]="sfeDashboardGridContainer" 
+                            [gridConfig]="operatorStatusGridConfig"
+                            [results]="operatorGridData"
+                            [stateGenericName]="sfeDashboardGridGenericName"
+                            [lang]="vari[0]" 
+                            [gridHelper]="sfeDashboardGridHelper"
+                            [templates]="[
+                                {
+                                    templateName: 'operatorIdViewTemplate',
+                                    template: operatorIdViewTemplate
+                                },
+                                {
+                                    templateName: 'operatorStatusWorkOrderViewTemplate',
+                                    template: operatorStatusWorkOrderViewTemplate
+                                },
+                                {
+                                    templateName: 'operatorStatusPercentageConsumedViewTemplate',
+                                    template: operatorStatusPercentageConsumedViewTemplate
+                                }
+                            ]"
+                        >
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="white-bk" [hidden]="!IsVisible">
+                <div class="row">
+                    <div class="form-horizontal">
+                        <button id='sfeDashboardButton3' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '3M'" (click)="intervalForRetrivingGridsData('3M');">{{vari[0].LAST_3_MONTHS}}</button>
+                        <button id='sfeDashboardButton4' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '7D'" (click)="intervalForRetrivingGridsData('7D');">{{vari[0].LAST_7_DAYS}}</button>
+                        <button id='sfeDashboardButton5' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '24H'" (click)="intervalForRetrivingGridsData('24H');">{{vari[0].LAST_24_HOURS}}</button>
+                        <button id='sfeDashboardButton6' type="button" class="btn btn-primary ng-binding" [disabled]="selectedInterval == '8H'" (click)="intervalForRetrivingGridsData('8H');">{{vari[0].LAST_8_HOURS}}</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="white-bk" id="RECENT_ACTIVITY" [hidden]="!IsVisible" >
+                <div class="row" [hidden]="!IsVisible">
+                    <div class="col-sm-12" [hidden]="!IsVisible">
+                        <label>{{vari[0].RECENT_ACTIVITY}}</label>
+                    </div>
+                    <div class="col-sm-12" [hidden]="!IsVisible">
+                        <tip-grid #recentActivityDataGrid
+                            [gridContainer]="recentActivityGridContainer" 
+                            [gridConfig]="recentActivityGridConfig"
+                            [results]="recentActivityGridData" 
+                            [stateGenericName]="recentActivityGridGenericName"
+                            [lang]="vari[0]" 
+                            [gridHelper]="recentActivityGridHelper"
+                            [templates]="[
+                                {
+                                    templateName: 'recentActivityWorkOrderViewTemplate',
+                                    template: recentActivityWorkOrderViewTemplate
+                                },
+                                {
+                                    templateName: 'recentActivityPercentageConsumedViewTemplate',
+                                    template: recentActivityPercentageConsumedViewTemplate
+                                }
+                            ]"
+                        >
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="white-bk" id="NC_ACTIVITY" [hidden]="!IsVisible" >
+                <div class="row" [hidden]="!IsVisible">
+                    <div class="col-sm-12" [hidden]="!IsVisible">
+                        <label>{{vari[0].NC_ACTIVITY}}</label>
+                    </div>
+                    <div class="col-sm-12" [hidden]="!IsVisible">
+                        <tip-grid #ncActivityDataGrid
+                            [gridContainer]="ncActivityGridContainer" 
+                            [gridConfig]="ncActivityGridConfig"
+                            [results]="operatorNCGridData" 
+                            [stateGenericName]="ncActivityGridGenericName"
+                            [lang]="vari[0]"
+                            [gridHelper]="ncActivityGridHelper"
+                            [templates]="[
+                                {
+                                    templateName: 'ncNumberViewTemplate',
+                                    template: ncNumberViewTemplate
+                                }
+                            ]"
+                        >
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="white-bk" id="SKILLS" [hidden]="!IsVisible" >
+                <div class="row" [hidden]="!IsVisible">
+                    <div class="col-sm-12" [hidden]="!IsVisible">
+                        <label>{{vari[0].SKILLS}}</label>
+                    </div>
+                    <div class="col-sm-12" [hidden]="!IsVisible">
+                        <tip-grid #operatorSkillsDataGrid
+                            [gridContainer]="operatorSkillsGridContainer" 
+                            [gridConfig]="operatorSkillsGridConfig"
+                            [results]="operatorSkillsGridData" 
+                            [stateGenericName]="operatorSkillsGridGenericName"
+                            [lang]="vari[0]"
+                            [gridHelper]="operatorSkillsGridHelper"
+                        >
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <br>
+        </div>
+    </div>
+</div>
+
+<ng-template #operatorIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.operator ? options.data.operator : 'Unassgined'}}
+        <i class="glyphicon glyphicon-user pull-right show-pointer"></i>
+    </div>
+</ng-template>
+
+<ng-template #operatorStatusWorkOrderViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.workOrder}}
+        <i *ngIf="options.data.workOrder" class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
+            (click)="navigateToScreen(userData.businessUnit, 'app.shopfloorexecution.sfelist', getWorkOrderTemplateParams(options.data.workOrder))"
+        ></i>
+    </div>
+</ng-template>
+
+<ng-template #operatorStatusPercentageConsumedViewTemplate let-options="options">
+    <div [ngClass]="{'tip-red-background': options.data.timeSpentPercentage > 100, 
+                     'tip-yellow-background': options.data.timeSpentPercentage >= 90 && options.data.timeSpentPercentage < 100,
+                     'tip-green-background': options.data.timeSpentPercentage < 90
+                    }"
+    >
+        {{options.data.timeSpentPercentage}}%
+    
+    </div>
+</ng-template>
+
+<ng-template #recentActivityWorkOrderViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.workOrder}}
+        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
+            (click)="navigateToScreen(userData.businessUnit, 'app.shopfloorexecution.sfelist', getWorkOrderTemplateParams(options.data.workOrder))"
+        ></i>
+    </div>
+</ng-template>
+
+<ng-template #recentActivityPercentageConsumedViewTemplate let-options="options">
+    <div [ngClass]="{'tip-red-background': options.data.timeSpentPercentage > 100, 
+                     'tip-yellow-background': options.data.timeSpentPercentage >= 90 && options.data.timeSpentPercentage < 100,
+                     'tip-green-background': options.data.timeSpentPercentage < 90
+                    }"
+    >
+        {{options.data.timeSpentPercentage}}%
+    
+    </div>
+</ng-template>
+
+<ng-template #ncNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.ncNumber}}
+        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
+            (click)="navigateToScreen(options.data.businessUnit, 'app.nonconformance.nclist', getNcNumberTemplateParams(options.data.ncNumber))">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #operatorAssignedViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <span *ngIf="options.data.operator">
+            {{options.data.operator}}
+            <i  class="glyphicon glyphicon-erase pull-right" style="cursor: pointer"
+                (click)="clearOperatorInWorkAssignmentGrid(options.data.workOrderOperationStepsPk)">
+            </i>
+        </span>
+        <i *ngIf="options.data.isHeader !== 'T'" class="fa fa-ellipsis-v pull-right cell-findform" (click)="getOperatorAssignment(options.data.workOrderOperationStepsPk)"></i>
+    </div>
+</ng-template>
+
+<ng-template #workAssignmentsWorkOrderViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.workOrder}}
+        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
+            (click)="navigateToScreen(userData.businessUnit, 'app.shopfloorexecution.sfelist', getWorkOrderTemplateParams(options.data.workOrder))"
+        ></i>
+    </div>
+</ng-template>
+
+<tip-skill-personnel-find-form [lang]="vari[0]" *ngIf="skillPersonnelFindForm.componentLoaded" (onOkClicked)="skillPersonnelFindFormGridClickOK($event)"></tip-skill-personnel-find-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
+<tip-login-id-find-form *ngIf="operatorAssignLoginIdFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="operatorAssignLoginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

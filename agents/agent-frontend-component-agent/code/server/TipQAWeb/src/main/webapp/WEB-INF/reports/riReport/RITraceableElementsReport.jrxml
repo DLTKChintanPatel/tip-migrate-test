@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="printBarcode" class="java.lang.Boolean"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="dateCode" class="java.lang.String"/>
+	<field name="lotCode" class="java.lang.String"/>
+	<field name="heatCode" class="java.lang.String"/>
+	<field name="traceCode" class="java.lang.String"/>
+	<field name="action" class="java.lang.String"/>
+	<field name="manufacturer" class="java.lang.String"/>
+	<field name="systemLot" class="java.lang.String"/>
+	<field name="shelfLifeExpire" class="java.util.Date"/>
+	<field name="qtySn" class="java.math.BigDecimal"/>
+	<field name="beginningSn" class="java.lang.String"/>
+	<detail>
+		<band height="123" splitType="Stretch">
+			<staticText>
+				<reportElement x="4" y="12" width="90" height="19" uuid="aefce44c-ba10-4542-a485-7cbd5bc19032"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Code]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="97" y="12" width="103" height="19" uuid="fa6fc73d-3a11-4ddc-85c6-fb0474603597">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dateCode}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="97" y="26" width="103" height="19" uuid="22e24c01-ba98-4775-b05b-2ca0a695d5b0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{lotCode}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="26" width="90" height="19" uuid="e3320412-81da-4bfe-9b34-8335ed8bc9d3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Lot Code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="4" y="40" width="90" height="19" uuid="04b785b0-1b77-4633-887f-46049db56f4d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Manufacturer]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="97" y="40" width="103" height="19" uuid="2cc31d9b-915e-449c-93e8-b52056e8be45">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{manufacturer}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="55" width="90" height="19" uuid="91e76c90-9009-41a7-969b-26b1400595fc"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Serial Number]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="97" y="70" width="103" height="19" uuid="2b720c52-197a-40de-a037-a45877662852">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{systemLot}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="97" y="55" width="103" height="19" uuid="acdc60e8-7691-4435-8748-0956b7a74d52">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{beginningSn}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="70" width="90" height="19" uuid="2e50b578-6439-45db-9a49-b17797decd03"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[System Lot]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="3" y="85" width="91" height="19" uuid="d499773b-1eca-45d1-98f4-0e1ce78290b6"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Shelf Life Expire]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="97" y="85" width="103" height="19" uuid="14e82620-b5cd-41a6-9c5a-3129dd1d6f40">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{shelfLifeExpire}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement x="51" y="104" width="149" height="19" isRemoveLineWhenBlank="true" uuid="3a2a50a1-ab13-4b8c-95fe-bfd2d83e2eb0">
+					<printWhenExpression><![CDATA[new Boolean($P{printBarcode})]]></printWhenExpression>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="true" checksumRequired="false">
+					<jr:codeExpression><![CDATA[$F{beginningSn}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<staticText>
+				<reportElement x="260" y="85" width="60" height="19" uuid="642374d8-dde9-453d-80fe-c60cf2192756"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[QTY]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="320" y="85" width="123" height="19" uuid="a793d3b3-5c4c-4c07-830a-3777d113adbf">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{qtySn}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="260" y="40" width="60" height="19" uuid="4d9457c9-ae6e-4f01-b0ce-4690bddeeeac"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Disp Code]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="320" y="40" width="123" height="19" uuid="d0ed746d-b4ed-4b46-a133-6ea51f14bf00">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{action}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="320" y="26" width="235" height="19" uuid="72cd887c-6f9d-4724-b146-c9254b96d8ff">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{traceCode}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="260" y="26" width="60" height="19" uuid="17acd569-c7c1-4f14-9701-6ced7d2a2cb2"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Trace Code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="260" y="12" width="60" height="19" uuid="ef7a76c5-6006-4956-86d1-e6fa4728b2d8"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" markup="none">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Heat Code]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="320" y="12" width="123" height="19" uuid="bebf03f6-d318-4d9f-93bb-fd7654472e51">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{heatCode}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,35 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, Input, Output, EventEmitter, Inject, OnInit} from '@angular/core';
+import { UIRouter } from '@uirouter/angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { GenericCodeMaintenanceCommonController } from '../../genericCodeMaintenanceCommon.controller';
+
+@Component({
+	selector: 'tip-code-maintenance-query-button-row',
+	templateUrl: './genericCodeMaintenanceQueryButtonRow.html'
+  })
+export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
+    @Input() domain: CodeMaintenanceDomainInterface<any, any>;
+	@Input() lang: Map<string, string>;
+    @Input() showActiveCheckBox: boolean = true;
+    @Input() showChildQueryCheckBox: boolean = true;
+    
+    @Output() onQuery = new EventEmitter();
+
+
+    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("genericQueryButtonRowFormView", angularDataService, uiRouter, tipSharedService);
+    }
+
+    ngOnInit(): void {
+        super.onInit(this.domain);
+    }
+
+    queryClicked() {
+        this.onQuery.emit();
+    }
+}

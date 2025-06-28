@@ -1,0 +1,54 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div class="white-bk" (keyup)="$event.keyCode == 13 && queryOk()">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-sm-9 col-xs-6"></div>
+                <div class="col-sm-3 col-xs-6">
+                    <div class="row">
+                        <button id='sampleMethodToSampleSizeQueryButton1' class="btn btn-primary" type="button" (click)="queryClear()" [attr.title]="vari[0].CLEAR">{{vari[0].CLEAR}}</button>
+                        <button id='sampleMethodToSampleSizeQueryButton2' class="btn btn-primary" type="button" (click)="queryOk()" [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" >
+            <div class="col-sm-7">
+                <div class="row">
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vari[0].SAMPLE_METHOD}}</label>
+                        <input id='sampleMethodToSampleSizeQuery1' type="text" class="form-control  has-feedback" [(ngModel)]="domain.query.planCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SAMPLE_METHOD, 'Sample_Method', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:0')" >
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vari[0].DESCRIPTION}}</label>
+                        <input id='sampleMethodToSampleSizeQuery2' type="text" class="form-control  has-feedback" [(ngModel)]="domain.query.planName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:1')" >
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <div id="appliesToRiDiv">
+                            <label>
+                                <dx-check-box  id="appliesToRi" [(value)]="appliesToRi" (focus)="helpModalListener(vari[0].APPLIES_TO_RI, 'Applies_to', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:2')" ></dx-check-box>
+                                {{vari[0].APPLIES_TO_RI}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <div id="appliesToIpDiv">
+                            <label>
+                                <dx-check-box  id="appliesToIp" [(value)]="appliesToIp" (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_to', '5f2731b2f52fac22d1333f0bea07d7399503682ec4394f629991a4b8876f79fa:3')" ></dx-check-box>
+                                {{vari[0].APPLIES_TO_IP}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-skill-level-find-form
+        [lang]="vari[0]" *ngIf="skillLevelFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)">
+</tip-skill-level-find-form>
+<tip-tool-type-find-form
+        [lang]="vari[0]" *ngIf="toolTypeFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)">
+</tip-tool-type-find-form>
+

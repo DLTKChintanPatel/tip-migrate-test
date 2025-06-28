@@ -1,0 +1,28 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="SMListParentId" class="white-bk">
+        <div class="row">
+            <div class="col-sm-7">
+                <div class="div-display-inline"> 
+                    <button id='smAssociatedSubtiersButton1' class="btn btn-default" title="New" [disabled]="!subtAdd || isSmAssocSubViewOnly" (click)="clickAdd()">
+                        <i class="glyphicon glyphicon-plus"></i>
+                    </button>
+                    <button id='smAssociatedSubtiersButton2' class="btn btn-default" title="Delete" [disabled]="!subtDel || isSmAssocSubViewOnly" (click)="clickDelete(false)">
+                        <i class="glyphicon glyphicon-minus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <tip-grid #smAssociatedSubtiersGrid
+            [gridContainer]="smAssociatedSubtiersGridContainer"
+            [gridConfig]="smAssociatedSubtiersGridConfig"
+            [stateGenericName]="smAssociatedSubtiersGenericName"
+            [gridHelper]="smAssociatedSubtiersGridHelper"
+            [results]="smAssociatedSubtiersGridData"
+            [lang]="vari[0]">
+        </tip-grid>
+    </div>
+</div>
+
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>

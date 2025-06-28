@@ -1,0 +1,113 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="repor">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <button id='cmTypeRelApprovalGroupButton1' class="btn btn-md btn-sm btn-primary ng-binding"
+                [disabled]="relationIsScreenReadOnly || domain.relationDataEdited"
+                (click)="insertMultipleRelation()">{{vari[0].INSERT_MULTIPLE}}</button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='cmTypeRelApprovalGroupButton2' class="btn" attr.title="{{vari[0].NEW}}"
+                    [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='cmTypeRelApprovalGroupButton3' class="btn" attr.title="{{vari[0].DELETE}}"
+                    [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
+                    (click)="openDeleteRelationConfirmation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='cmTypeRelApprovalGroupButton4' class="btn" attr.title="{{vari[0].SAVE}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="saveRelationChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='cmTypeRelApprovalGroupButton5' class="btn" attr.title="{{vari[0].CANCEL}}"
+                    [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
+                    (click)="cancelRelationChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid #cmTypeRelApprovalGroupGrid 
+                [gridContainer]="gridContainer" 
+                [gridConfig]="gridConfig"
+                [results]="gridData" 
+                [stateGenericName]="gridContainerGenericName" 
+                [gridHelper]="gridHelper"
+                [lang]="vari[0]" 
+                [templates]="[
+                    {templateName: 'groupIdViewTemplate', template: groupIdViewTemplate},
+                    {templateName: 'groupIdEditTemplate', template: groupIdEditTemplate},
+                    {templateName: 'locateCodeViewTemplate', template: locateCodeViewTemplate},
+                    {templateName: 'locateCodeEditTemplate', template: locateCodeEditTemplate},
+                ]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #groupIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.groupId}}
+        <i *ngIf="showFindFormEllipsis(options.data)" 
+            class="fa fa-ellipsis-v pull-right"
+            (click)="openGridApprovalGroupFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #groupIdEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.data.groupId" 
+            [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" 
+            (onValueChanged)="onGroupIdValueChanged($event, options)">
+        </dx-text-box>
+        <i *ngIf="showFindFormEllipsis(options.data)"
+            class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openGridApprovalGroupFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #locateCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.locateCode}}
+        <i *ngIf="showFindFormEllipsis(options.data)"
+            class="fa fa-ellipsis-v pull-right"
+            (click)="openLocationCodeFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #locateCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.data.locateCode" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="onLocateCodeValueChanged($event, options)">
+        </dx-text-box>
+        <i *ngIf="showFindFormEllipsis(options.data)" 
+            class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openLocationCodeFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-location-find-form *ngIf="locationCodeFindForm.componentLoaded"
+    [lang]="vari[0]"
+    (onOkClicked)="locationFindFormGridClickOK($event)">
+</tip-location-find-form>
+
+<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded"
+    [lang]="vari[0]"
+    fromModuleScreen="CM_APPROVALS_NO_DEFAULT"
+    [approvalOnly]="true"
+    [parentScope]="thisContext">
+</tip-reassignee-find-form>

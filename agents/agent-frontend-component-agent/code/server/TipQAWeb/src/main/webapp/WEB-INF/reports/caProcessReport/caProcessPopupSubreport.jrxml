@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCaPopup" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="8af6b811-b5db-4f31-b2de-116ac558e0ed">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="popupDataList" class="java.util.List"/>
+	<field name="popupId" class="java.lang.Long"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="50">
+			<printWhenExpression><![CDATA[$F{popupDataList} != null && $F{popupDataList}.size() > 0 && $F{popupId} != null && $F{popupId}.intValue() == 59]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="540" height="15" backcolor="#CCCCCC" uuid="27016034-a188-45be-b172-27292728480c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Conclusion Popup"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="0" y="15" width="540" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{popupDataList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caConclusionPopupSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[$F{popupDataList} != null && $F{popupDataList}.size() > 0 && $F{popupId} != null && $F{popupId}.intValue() == 35]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="15" width="540" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{popupDataList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caGenericPopup2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[$F{popupDataList} != null && $F{popupDataList}.size() > 0 && $F{popupId} != null && $F{popupId}.intValue() == 34]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="540" height="15" backcolor="#CCCCCC" uuid="27016034-a188-45be-b172-27292728480c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Discrepancy Popup (1)"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="0" y="15" width="540" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{popupDataList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caDiscrepancyPopup1SubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="41" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{popupDataList} != null && $F{popupDataList}.size() > 0 && $F{popupId} != null && $F{popupId}.intValue() == 65]]></printWhenExpression>
+			<subreport>
+				<reportElement stretchType="ContainerHeight" x="0" y="2" width="545" height="28" uuid="4556c738-9fed-471e-b8e5-fc9fac076a0e"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{popupDataList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caMarineLocationPopup.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,427 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk" style="padding:20px">
+    <fieldset>
+        <div class="row">
+            <!-- Left col-->
+            <div class="col-md-6">
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
+                        <input id='assetTransactionFormView1' type="text" maxlength="" class="form-control" [(ngModel)]="record.toolNum" (ngModelChange)="domain.recordIsEdited()"
+                            capitalize="true" id="toolNum" name="toolNum" autocomplete="off" readonly
+                            (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:0')" >
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].TOOL_TYPE}}">{{vari[0].TOOL_TYPE}}</label>
+                        <input type="text" maxlength="" class="form-control" [(ngModel)]="record.gtype" (ngModelChange)="domain.recordIsEdited()" capitalize="true" id="gtype" name="gtype"
+                        autocomplete="off" readonly (focus)="helpModalListener(vari[0].TOOL_TYPE, 'Tool_Type', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:1')" >
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].TRANSACTION_STATUS}}">{{vari[0].TRANSACTION_STATUS}}</label>
+                        <input id='assetTransactionFormView2' type="text" maxlength="" class="form-control" [(ngModel)]="record.toolNumStatus" (ngModelChange)="domain.recordIsEdited()"
+                            capitalize="true" id="transactionStatus" name="transactionStatus" autocomplete="off" readonly
+                            (focus)="helpModalListener(vari[0].TRANSACTION_STATUS, 'Transaction_Status_local_GT', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:2')">
+                    </div>
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].STATUS_CODE_FROM_GTMASTER}}">{{vari[0].STATUS_CODE_FROM_GTMASTER}}</label>
+                        <input id='assetTransactionFormView3' type="text" maxlength="" class="form-control" [(ngModel)]="record.gtStatusCode" (ngModelChange)="domain.recordIsEdited()"
+                            capitalize="true" id="gtStatusCode" name="gtStatusCode" autocomplete="off" readonly
+                            (focus)="helpModalListener(vari[0].STATUS_CODE_FROM_GTMASTER, 'Tool_Status', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:3')" >
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].IN_EMP}}">{{vari[0].IN_EMP}}</label>
+                        <input id='assetTransactionFormView4' type="text" maxlength="" class="form-control" [(ngModel)]="record.inEmployee" (ngModelChange)="domain.recordIsEdited()"
+                            capitalize="true" id="inEmployee" name="inEmployee" autocomplete="off" readonly
+                            (focus)="helpModalListener(vari[0].IN_EMP, 'Checked_In_Employee_Login_ID', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:4')">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                            (click)="viewInfoDrillDown(record.inEmployee, vari[0].IN_EMP, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].OUT_EMP}}">{{vari[0].OUT_EMP}}</label>
+                        <input id='assetTransactionFormView5' type="text" maxlength="" class="form-control" [(ngModel)]="record.outEmployee" (ngModelChange)="domain.recordIsEdited()"
+                            capitalize="true" id="outEmployee" name="outEmployee" autocomplete="off" readonly
+                            (focus)="helpModalListener(vari[0].OUT_EMP, 'Checked_Out_Employee_Login_ID', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:5')" >
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                            (click)="viewInfoDrillDown(record.outEmployee, vari[0].OUT_EMP, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].OUT_EMP_SUPERVISOR}}">{{vari[0].OUT_EMP_SUPERVISOR}}</label>
+                        <input id='assetTransactionFormView6' type="text" maxlength="" class="form-control" [(ngModel)]="record.outEmployeeSupervisor" (ngModelChange)="domain.recordIsEdited()"
+                            capitalize="true" id="outEmpSupervisor" name="outEmpSupervisor" autocomplete="off" readonly 
+                            (focus)="helpModalListener(vari[0].OUT_EMP_SUPERVISOR, 'Out_Employee_Supervisor')" >
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                            (click)="viewInfoDrillDown(record.outEmployeeSupervisor, vari[0].OUT_EMP_SUPERVISOR, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)">
+                            <i class="glyphicon glyphicon-info-sign"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].CUSTODIAN}}">{{vari[0].CUSTODIAN}}</label>
+                        <input id='assetTransactionFormView7' type="text" maxlength="20" class="form-control" [(ngModel)]="record.custodian" (ngModelChange)="domain.recordIsEdited()"
+                            id="custodian" name="custodian" autocomplete="off" [disabled]="isScreenReadOnly || !['OE', 'IC', 'OC', 'OS'].includes(record.gtStatusCode)"
+                            (focus)="helpModalListener(vari[0].CUSTODIAN, 'Custodian', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:6')" >
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border form-group">
+                        <legend class="scheduler-border" attr.title="{{vari[0].EMP_CHECK_OUT_IN}}">{{vari[0].EMP_CHECK_OUT_IN}}</legend>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" attr.title="{{vari[0].DATE_OF_EXPECTED_RETURN}}">{{vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                                <tip-date-field
+                                    inputId="assetTransactionFormView8"
+                                    className="form-control"
+                                    [(value)]="record.dueDate"
+                                    (onValueChanged)="domain.recordIsEdited()"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:7')" 
+                                    readOnly="true">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
+                                <input id='assetTransactionFormView9' type="text" list="workOrderMRUList" maxlength="50" class="form-control" [(ngModel)]="record.workOrder" (ngModelChange)="domain.recordIsEdited()"
+                                    capitalize="true" id="workOrder" name="workOrder" autocomplete="off"  [disabled]="isScreenReadOnly || record.gtStatusCode != 'OE'"
+                                    (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:8')" >
+                                    <datalist id="workOrderMRUList">
+                                        <option *ngFor="let mruData of workOrderMRUValues" [value]="mruData">{{mruData}}</option>
+                                    </datalist>    
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
+                                <input id='assetTransactionFormView10' type="text" maxlength="" class="form-control" [(ngModel)]="record.project" (ngModelChange)="domain.recordIsEdited()"
+                                    capitalize="true" id="project" name="project" autocomplete="off" [disabled]="isScreenReadOnly || record.gtStatusCode != 'OE'"
+                                    (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:9')" >
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" attr.title="{{vari[0].CONTRACT}}">{{vari[0].CONTRACT}}</label>
+                                <input id='assetTransactionFormView11' type="text" maxlength="" class="form-control" [(ngModel)]="record.contract" (ngModelChange)="domain.recordIsEdited()"
+                                    capitalize="true" id="contract" name="contract" autocomplete="off" readonly
+                                    (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:10')" >
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" attr.title="{{vari[0].FACTORY_CODE}}">{{vari[0].FACTORY_CODE}}</label>
+                                <input id='assetTransactionFormView12' type="text" maxlength="" class="form-control" [(ngModel)]="record.factoryCode" (ngModelChange)="domain.recordIsEdited()"
+                                    capitalize="true" id="factoryCode" name="factoryCode" autocomplete="off" [disabled]="isScreenReadOnly || record.gtStatusCode != 'OE'"
+                                    (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:11')" >
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
+                                <input id='assetTransactionFormView13' type="text" maxlength="" class="form-control" list="workCenterMRUList" [(ngModel)]="record.workCenter" (ngModelChange)="domain.recordIsEdited()"
+                                    capitalize="true" id="workCenter" name="workCenter" autocomplete="off" [disabled]="isScreenReadOnly || record.gtStatusCode != 'OE'"
+                                    (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:12')" >
+                                <datalist id="workCenterMRUList">
+                                    <option *ngFor="let mruData of workCenterMRUValues" [value]="mruData">{{mruData}}</option>
+                                </datalist> 
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" attr.title="{{vari[0].LOCATION_CODE}}">{{vari[0].LOCATION_CODE}}</label>
+                                <input id='assetTransactionFormView14' type="text" maxlength="" class="form-control" [(ngModel)]="record.location" (ngModelChange)="domain.recordIsEdited()"
+                                    capitalize="true" id="location" name="location" autocomplete="off" [disabled]="isScreenReadOnly || record.gtStatusCode != 'OE'"
+                                    (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:13')" >
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].PROGRAM_CODE}}</label>
+                                <input id='assetTransactionFormView15' type="text" maxlength="" class="form-control" [(ngModel)]="record.programCode" (ngModelChange)="domain.recordIsEdited()"
+                                    capitalize="true" id="programCode" name="programCode" autocomplete="off" [disabled]="isScreenReadOnly || record.gtStatusCode != 'IC'"
+                                    (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:14')">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" attr.title="{{vari[0].PARENT_TOOL_NUMBER}}">{{vari[0].PARENT_TOOL_NUMBER}}</label>
+                                <input id='assetTransactionFormView16' type="text" maxlength="20" class="form-control" [(ngModel)]="record.parentToolNum" (ngModelChange)="domain.recordIsEdited()"
+                                    id="parentToolNum" name="parentToolNum" autocomplete="off" readonly
+                                    (focus)="helpModalListener(vari[0].PARENT_TOOL_NUMBER, 'Parent_Tool', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:15')" >
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <!-- Right col-->
+            <div class="col-md-6">
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DATE_CHECKED_OUT}}">{{vari[0].DATE_CHECKED_OUT}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.outDate" id="outDate" (ngModelChange)="domain.recordIsEdited()" name="outDate" autocomplete="off" readonly
+                        (focus)="helpModalListener(vari[0].DATE_CHECKED_OUT, 'Date_Checked_In_Checked_Out', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:16')" >
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DATE_CHECKED_IN}}">{{vari[0].DATE_CHECKED_IN}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.inDate" id="inDate" (ngModelChange)="domain.recordIsEdited()" name="inDate" autocomplete="off" readonly
+                        (focus)="helpModalListener(vari[0].DATE_CHECKED_IN, 'Date_Checked_In_Checked_Out', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:17')" >
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}">{{vari[0].CHECK_OUT_STOCK_ROOM_LOCATION}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.outLocation" capitalize="true" id="outLocation" (ngModelChange)="domain.recordIsEdited()" name="outLocation"
+                        autocomplete="off" readonly (focus)="helpModalListener(vari[0].CHECK_OUT_STOCK_ROOM_LOCATION, 'Stock_Room_Location', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:18')" >
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" attr.title="{{vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}">{{vari[0].CHECK_IN_STOCK_ROOM_LOCATION}}</label>
+                        <input type="text" class="form-control" [(ngModel)]="record.inLocation" capitalize="true" id="inLocation" (ngModelChange)="domain.recordIsEdited()" name="inLocation"
+                        autocomplete="off" readonly (focus)="helpModalListener(vari[0].CHECK_IN_STOCK_ROOM_LOCATION, 'Stock_Room_Location', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:19')" >
+                    </div>
+                </div>
+                <fieldset class="scheduler-border form-group">
+                    <legend class="scheduler-border" attr.title="{{vari[0].SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}">{{vari[0].SUPPLIER_CHECK_OUT_IN_TRANSACTIONS}}</legend>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
+                            <input id='assetTransactionFormView17' type="text" class="form-control" [(ngModel)]="record.vNumber" capitalize="true" (ngModelChange)="domain.recordIsEdited()"
+                                id="supplier" name="supplier" autocomplete="off" readonly (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:20')" >
+                            <span (click)="viewInfoDrillDown(record.vNumber, vari[0].SUPPLIER, enums.INFO_DRILLDOWN_TYPE.SUPPLIER)"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                            <!-- <input id='assetTransactionFormView18' type="text" class="form-control" [(ngModel)]="record.toolNum" capitalize="true"
+                                id="toolNum"> -->
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].PO_NUMBER}}">{{vari[0].PO_NUMBER}}</label>
+                            <input type="text" class="form-control" [(ngModel)]="record.poNumber" capitalize="true" id="poNumber" (ngModelChange)="domain.recordIsEdited()" name="poNumber"
+                            autocomplete="off" [disabled]="isScreenReadOnly || record.gtStatusCode != 'OS'" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:21')" >
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].PO_LINE_NUMBER}}">{{vari[0].PO_LINE_NUMBER}}</label>
+                            <input type="number" class="form-control" [(ngModel)]="record.lineNumber" id="lineNumber" (ngModelChange)="domain.recordIsEdited()"
+                            name="lineNumber" autocomplete="off" [disabled]="isScreenReadOnly || record.gtStatusCode != 'OS'"
+                            (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:22')" >
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].PO_RELEASE_NUMBER}}">{{vari[0].PO_RELEASE_NUMBER}}</label>
+                            <input type="number" class="form-control" [(ngModel)]="record.releaseNum" id="releaseNum" (ngModelChange)="domain.recordIsEdited()"
+                            name="releaseNum" autocomplete="off" [disabled]="isScreenReadOnly || record.gtStatusCode != 'OS'">
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="scheduler-border form-group">
+                    <legend class="scheduler-border" attr.title="{{vari[0].TRANSFERS}}">{{vari[0].TRANSFERS}}</legend>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].IN_TOOL_TYPE}}">{{vari[0].IN_TOOL_TYPE}}</label>
+                            <input id='assetTransactionFormView19' type="text" maxlength="20" class="form-control" [(ngModel)]="record.inToolType" (ngModelChange)="domain.recordIsEdited()"
+                                id="inToolType" name="inToolType" autocomplete="off" readonly (focus)="helpModalListener(vari[0].IN_ASSET_TYPE, 'In_Asset_Type')">
+    
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].OUT_TOOL_TYPE}}">{{vari[0].OUT_TOOL_TYPE}}</label>
+                            <input id='assetTransactionFormView20' type="text" maxlength="20" class="form-control" [(ngModel)]="record.outToolType" (ngModelChange)="domain.recordIsEdited()"
+                                id="outToolType" name="outToolType" autocomplete="off" readonly (focus)="helpModalListener(vari[0].OUT_ASSET_TYPE, 'Out_Asset_Type')">
+    
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <fieldset class="scheduler-border form-group">
+                    <legend class="scheduler-border" attr.title="{{vari[0].CUSTOMER}}">{{vari[0].CUSTOMER_CHECK_OUT_IN_TRANSACTIONS}}</legend>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].CUSTOMER}}">{{vari[0].CUSTOMER}}</label>
+                            <input id='assetTransactionFormView21' type="text" class="form-control  has-feedback" list="customerNumberMRUList" [(ngModel)]="record.customerName" (ngModelChange)="domain.recordIsEdited()"
+                            [disabled]="userData.restrictCustomer || isScreenReadOnly || (record.gtStatusCode != 'IC' && record.gtStatusCode != 'OC')" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:23')" >
+                            <datalist id="customerNumberMRUList">
+                                <option *ngFor="let mruData of customerNumberMRUValues" [value]="mruData">{{mruData}}</option>
+                            </datalist> 
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].OWNING_CONTRACT}}">{{vari[0].OWNING_CONTRACT}}</label>
+                            <input id='assetTransactionFormView22' type="text" maxlength="20" class="form-control" [(ngModel)]="record.owningContract" (ngModelChange)="domain.recordIsEdited()"
+                                id="owningContract" name="owningContract" autocomplete="off" [disabled]="isScreenReadOnly || (record.gtStatusCode != 'IC' && record.gtStatusCode != 'OC')"
+                                (focus)="helpModalListener(vari[0].OWNING_CONTRACT, 'Owning_Contract', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:24')" >
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].RECEIVING_DOCUMENT}}">{{vari[0].RECEIVING_DOCUMENT}}</label>
+                            <input id='assetTransactionFormView23' type="text" maxlength="20" class="form-control" [(ngModel)]="record.receivingDocument" (ngModelChange)="domain.recordIsEdited()"  (focus)="helpModalListener(vari[0].RECEIVING_DOCUMENT, 'Receiving_Document')"
+                                id="receivingDocument" name="receivingDocument" autocomplete="off" [disabled]="isScreenReadOnly || record.gtStatusCode != 'IC'">
+    
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].AUTHORIZING_DOCUMENT_NUMBER}}">{{vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
+                            <input id='assetTransactionFormView24' type="text" maxlength="20" class="form-control" [(ngModel)]="record.contractAuthDoc" (ngModelChange)="domain.recordIsEdited()"
+                                id="contractAuthDoc" name="contractAuthDoc" autocomplete="off" [disabled]="isScreenReadOnly || record.gtStatusCode != 'IC'"
+                                (focus)="helpModalListener(vari[0].AUTHORIZING_DOCUMENT_NUMBER, 'Authorizing_Document_Number', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:25')" >
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].UID_HEADER_SERIAL_NO}}">{{vari[0].UID_HEADER_SERIAL_NO}}</label>
+                            <input id='assetTransactionFormView25' type="text" maxlength="20" class="form-control" [(ngModel)]="record.uidHeaderSerialNum" (ngModelChange)="domain.recordIsEdited()"
+                                id="uidHeaderSerialNum" name="uidHeaderSerialNum" autocomplete="off" readonly (focus)="helpModalListener(vari[0].UID_HEADER_SERIAL_NO, 'UID_Header_Serial_Number')" >
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}">{{vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
+                            <tip-date-field
+                                inputId="assetTransactionFormView26"
+                                className="form-control"
+                                [(value)]="record.contractAuthDate"
+                                (onValueChanged)="domain.recordIsEdited()"
+                                [readOnly]="isScreenReadOnly || record.gtStatusCode != 'IC'" 
+                                (onFocusIn)="helpModalListener(vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:26')">
+                            </tip-date-field>
+    
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel" attr.title="{{vari[0].DATE_CONTRACT_POSTED}}">{{vari[0].DATE_CONTRACT_POSTED}}</label>
+                            <tip-date-field
+                                inputId="assetTransactionFormView27"
+                                className="form-control"
+                                [(value)]="record.contractDate"
+                                (onValueChanged)="domain.recordIsEdited()"
+                                [readOnly]="isScreenReadOnly || record.gtStatusCode != 'IC'" 
+                                (onFocusIn)="helpModalListener(vari[0].DATE_CONTRACT_POSTED, 'Date_Contract_Posted', '8b851be091ed81545b21a346b5bc25452902eafba7d1da94941b19186e81ff41:27')">
+                            </tip-date-field>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <fieldset class="scheduler-border form-group">
+                    <legend class="scheduler-border" attr.title="{{vari[0].OUT_COMMENTS}}">{{vari[0].OUT_COMMENTS}}</legend>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button id='assetTransactionFormViewButton1' type="button"  class="btn btn-primary" (click)="updateCheckInOutMemo(false)" 
+                            [disabled]="isScreenReadOnly || !['OE', 'OC', 'OS'].includes(record.gtStatusCode)" 
+                            attr.title="{{vari[0].UPDATE_CHECK_OUT_MEMO}}"><div class="fixed-length" >{{vari[0].UPDATE_CHECK_OUT_MEMO }}</div></button>
+                        </div> 
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <!-- <div id="outComments" dx-html-editor="getEditorConfigForOutComments()"></div> -->
+                            <dx-html-editor id='assetTransactionFormViewHTMLEditor1' #outCommentsEditor
+                            [value]="outComments"
+                            [readOnly]="true"
+                            ></dx-html-editor>
+                        </div> 
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <fieldset class="scheduler-border form-group">
+                    <legend class="scheduler-border" attr.title="{{vari[0].IN_COMMENTS}}">{{vari[0].IN_COMMENTS}}</legend>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button id='assetTransactionFormViewButton2' type="button"  class="btn btn-primary" (click)="updateCheckInOutMemo(true)" 
+                            [disabled]="isScreenReadOnly || record.gtStatusCode != 'IC'" 
+                            attr.title="{{vari[0].UPDATE_CHECK_IN_MEMO}}"><div class="fixed-length" >{{vari[0].UPDATE_CHECK_IN_MEMO }}</div></button>
+                        </div> 
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <!-- <div id="inComments" dx-html-editor="getEditorConfigForInComments()"></div> -->
+                            <dx-html-editor id='assetTransactionFormViewHTMLEditor2' #inCommentsEditor
+                            [value]="inComments"
+                            [readOnly]="true"
+                            ></dx-html-editor>
+                        </div> 
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+ 
+    <div class="modal" id="warningMessAssetTransactionQuery" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-body">
+                    {{warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button id='assetTransactionFormViewButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="warningMessAssetTransactionFormView" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-body">
+                    {{warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button id='assetTransactionFormViewButton4' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="updateCommentsModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{updateCommentsHeader}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <!-- <div id="updateComments" dx-html-editor="getEditorConfigForUpdateComments()"></div> -->
+                            <dx-html-editor id='assetTransactionFormViewHTMLEditor3' #updateCommentsEditor
+                            [(value)]="updateComments"
+                            [readOnly]="false"
+                            ></dx-html-editor>
+                        </div> 
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id='assetTransactionFormViewButton5' type="button" class="btn btn-primary" (click)="updateCommentsModalOkClicked()" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length">{{vari[0].OK }}</div></button>
+                    <button id='assetTransactionFormViewButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].Cancel }}"><div class="fixed-length">{{vari[0].CANCEL }}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<tip-customer-find-form [lang]="vari[0]" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-info-drill-down [lang]="vari[0]" style="z-index: 1070;"></tip-info-drill-down>

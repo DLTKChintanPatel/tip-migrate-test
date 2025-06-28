@@ -1,0 +1,117 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="CHCauseParentId" class="white-bk">
+        <div class="row">
+            <div class="col-sm-4">
+                <button id='chCauseCorrectiveActionButton1' class="btn btn-default" (click)="clickFirst()" [disabled] = "!allowPrev()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <span class="glyphicon glyphicon-step-backward "></span>
+                </button>
+                <button id='chCauseCorrectiveActionButton2' class="btn btn-default" (click)="clickPrevious()" [disabled] = "!allowPrev()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <span class="glyphicon glyphicon-backward "></span>
+                </button>
+                <button id='chCauseCorrectiveActionButton3' class="btn btn-default" (click)="clickNext()" [disabled] = "!allowNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                <span class="glyphicon glyphicon-forward "></span>
+                </button>
+                <button id='chCauseCorrectiveActionButton4' class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()" attr.title="{{vari[0].LAST_LETTER}}">
+                <span class="glyphicon glyphicon-step-forward "></span>
+                </button>
+                <button id='chCauseCorrectiveActionButton5' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly || hasDependency" attr.title="{{vari[0].CANCEL}}">
+                <span class="glyphicon glyphicon-remove"></span>
+                </button>
+            </div>
+
+            <div class="pull-right">
+                <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                    <button id='chCauseCorrectiveActionButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chTypeObject && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                    <button id='chCauseCorrectiveActionButton7' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(true , false, false)" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_CAUSE_TEXT}}</button>
+                    <button id='chCauseCorrectiveActionButton8' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(false , true, false)" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_CA_TEXT}}</button>
+                    <button id='chCauseCorrectiveActionButton9' class="btn btn-sm btn-primary" type="button" name="button" (click)="openStandardTextFind(false , false, true)" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_PA_TEXT}}</button>
+                    <button id='popUpDetailsBtn' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(chTypeObject.typeCaPopup)"
+                    [ngClass]="{'required-button': chTypeObject?.frcCmpltCaPop == 'T'}"
+                    [hidden]="chTypeObject?.typeCaPopup === 0"
+                    [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || isStatusViewOnly">{{vari[0].POP_UP_DETAILS}}</button>
+                </div>
+            </div>
+        </div>
+
+        <tip-admin-ui-drawer 
+            connectWith="#CHCauseParentId .tipitem"
+            [elementsArray]="CHDrawerView"
+            [isVisible]="true"
+            [lang]="vari[0]"
+            *ngIf="domain.isFromChUIConfig && userData.isWebAdmin"
+            [sortableOptions]="sortableOptionsAdminDrawerView">
+        </tip-admin-ui-drawer>
+        <div>
+            <tip-ui-sortable
+                connectWith="#CHCauseParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
+                [(list)]="generalView"
+                [options]="sortableOptionsGeneralView"
+                *ngIf="domain.isFromChUIConfig || (generalView && generalView.length > 0)">
+                <div *ngFor="let element of generalView"
+                    class="tip-ui-sortable-item  {{element.width}}"
+                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                </div>
+                <div style="clear: both;"></div>
+            </tip-ui-sortable>
+        </div>
+        <div class="margin-betn-divs" *ngIf="domain.isFromChUIConfig && userData.isWebAdmin">
+            <i class="fa fa-lock"></i>&nbsp;<label>{{vari[0].V_TYPE_LOCKED}}</label><br/>
+            <i class="fa fa-eye"></i>&nbsp;<label>{{vari[0].V_TYPE_LOOKUP}}</label><br/>
+            <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{vari[0].V_TYPE_ALLOW_NULL}}</label><br/>
+            <i class="fa fa-registered"></i>&nbsp;<label>{{vari[0].V_TYPE_REQUIRED}}</label><br/>
+            <i class="fa fa-shield"></i>&nbsp;<label>{{vari[0].V_TYPE_VALIDATE}}</label><br/>
+            &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_OFF}}</label><br/>
+            &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_DISABLED}}</label><br/>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal2" id="warningMessChCause" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='chCauseCorrectiveActionButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickOkWarnModal()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- loginIdModal model -->
+<div class="modal" id="loginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tip-grid #loginIdGrid
+                            [gridContainer]="loginIdContainer" 
+                            [gridConfig]="loginIdGridConfig"
+                            [results]="loginIdGridData" 
+                            [stateGenericName]="loginIdGridGenericName" 
+                            [gridHelper]="loginIdGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='chCauseCorrectiveActionButton12' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
+                <button id='chCauseCorrectiveActionButton13' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindFormComponent.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>

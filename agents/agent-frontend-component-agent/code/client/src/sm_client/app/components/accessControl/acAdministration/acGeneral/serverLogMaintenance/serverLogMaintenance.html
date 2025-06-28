@@ -1,0 +1,172 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-xs-12">
+            <button id='serverLogMaintenanceButton1' type="button" class="btn btn-default pull-right" 
+                [disabled]="isReadOnly || !isModuleSelected()" 
+                (click)="openEmailSendingModal()"
+                >{{vari[0].EMAIL}}</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <!-- <tipgrid 
+                gridcontainer="serverLogGridContainer" 
+                gridconfig="serverLogGridConfig"
+                result ="dataSource" 
+                lang="vari[0]">
+            </tipgrid> -->
+            <div class="col-xs-12">
+                <tip-grid 
+                    [gridContainer]="serverLogGridContainer"
+                    [gridConfig]="serverLogGridConfig"
+                    [results]="dataSource"
+                    [lang]="vari[0]"
+                    [templates]="[
+                            {
+                                templateName: 'logButtonEditTemplate',
+                                template: logButtonEditTemplate
+                            }]">
+                </tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #logButtonEditTemplate let-options="options">
+    <div class="dx-link" (click)="getServerLogs(options.data.moduleKey, options.data.logLevel)">{{vari[0].VIEW_LOG}}</div>
+</ng-template>
+
+<!-- View Log Modal -->
+<div class="modal" #viewLogModal tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 70%;">
+        <div class="modal-content">
+            <div class="modal-header"></div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-2" style="padding-top:8px">
+                        <label class="wrap-lablel"
+                            attr.title="{{vari[0].MODULE}}">{{vari[0].MODULE}}</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input id='serverLogMaintenance1' class="form-control" [disabled]="true"
+                            [(ngModel)]="logResponse.module" name="logResponse.module" />
+                    </div>
+                    <div class="col-md-3" style="padding-top:8px">
+                        <label class="wrap-lablel"
+                            attr.title="{{vari[0].LOGGING_LEVEL}}">{{vari[0].LOGGING_LEVEL}}</label>
+                    </div>
+                    <div class="col-md-2">
+                        <input id='serverLogMaintenance2' class="form-control" [disabled]="true"
+                            [(ngModel)]="logResponse.logLevel" name="logResponse.logLevel" />
+                    </div>
+                    <div class="col-md-2">
+                        <button id='serverLogMaintenanceButton2' class="btn btn-sm btn-default pull-right" 
+                        (click)="refreshLogs()" attr.title="{{vari[0].REFRESH}}">
+                        <i class="fa fa-refresh"></i></button>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="wrap-lablel"
+                            attr.title="{{vari[0].LOG}}">{{vari[0].LOG}}</label>
+                    </div>
+                </div>
+                <div class="row" style="padding-top:8px">
+                    <div class="col-md-12" style="overflow-y:auto; height:650px;">
+                        <pre>{{logResponse.logMsg}}</pre>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='serverLogMaintenanceButton3' type="button" class="btn btn-sm btn-primary"
+                    (click)="viewLogModalHide()">{{vari[0].CLOSE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Email Sending Modal -->
+<div class="modal" id="emailSendingModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 100px !important; margin-bottom: 5px; width:1100px;">
+        <form name="emailTemplate">
+            <div class="modal-content">
+                <div class="modal-header">
+                    {{vari[0].EMAIL_LOGS}}
+                </div>
+                <div class="modal-body" style="height: 500px;">
+                    <div class="row">
+                        <div class="col-md-2 text-right" style="line-height: 34px">
+                            <label>{{vari[0].TO_EMAIL}}</label>
+                        </div>
+                        <div class="col-md-4" style="padding-left: 0px">
+                            <input id='serverLogMaintenance3' type="text" class="form-control" name="currentSelectedTemplate.emailTo"
+                            [(ngModel)]="currentSelectedTemplate.emailTo"
+                            name="emailTo" maxlength="100"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 text-right" style="line-height: 34px">
+                            <label>{{vari[0].CC_EMAIL}}</label>
+                        </div>
+                        <div class="col-md-4" style="padding-left: 0px">
+                            <input id='serverLogMaintenance4' type="text" class="form-control"name="currentSelectedTemplate.emailCc"
+                            [(ngModel)]="currentSelectedTemplate.emailCc"
+                            name="emailCc" maxlength="100"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 text-right" style="line-height: 34px">
+                            <label>{{vari[0].FROM_EMAIL}}</label>
+                        </div>
+                        <div class="col-md-4" style="padding-left: 0px">
+                            <input id='serverLogMaintenance5' type="text" class="form-control" name="currentSelectedTemplate.emailFrom"
+                            [(ngModel)]="currentSelectedTemplate.emailFrom"
+                            name="emailFrom" maxlength="100"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 text-right" style="line-height: 34px">
+                            <label>{{vari[0].SUBJECT}}</label>
+                        </div>
+                        <div class="col-md-10" style="padding-left: 0px">
+                            <input id="emailsubject" maxlength="255" type="text" class="form-control" name="currentSelectedTemplate.emailSubject"
+                                [(ngModel)]="currentSelectedTemplate.emailSubject" />
+                        </div>
+                    </div>
+                    <div id="emailSendingEditor" class="margin-btn-rows">
+                        <dx-html-editor id='serverLogMaintenanceHTMLEditor1' #commentsHtmlEditor
+                            [(value)]="currentSelectedTemplate.emailBody"
+                            [readOnly]="false"
+                            [disabled]="false"
+                        ></dx-html-editor>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <tip-attachment-bar #commentsAttachment
+                                [vari]="vari"
+                                [(settings)]="emailAttachmentSettings"
+                                (saveAttachmentGrp)="saveAttachment($event)"
+                            ></tip-attachment-bar>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer text-center">
+                    <button id='serverLogMaintenanceButton4' type="button" class="btn btn-default pull-right" 
+                        (click)="cancelEmailSending()"
+                        (keydown)="keydownFromModal($event)" 
+                        save-parent="saveAttachment(attachmentGrp)"
+                        data-dismiss="modal">
+                        {{vari[0].CANCEL}}
+                    </button>
+                    <button id='serverLogMaintenanceButton5' type="button" class="btn btn-default pull-right" 
+                        (click)="sendEmail()"
+                        data-dismiss="modal">
+                        {{vari[0].SEND}}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

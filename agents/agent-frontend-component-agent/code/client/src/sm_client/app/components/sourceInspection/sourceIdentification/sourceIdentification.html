@@ -1,0 +1,201 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="SIIdentificationParentId" class="white-bk">
+        <!-- <div class="row">
+            <div class="col-sm-7">
+                <button id='sourceIdentificationButton1' class="btn btn-default" (click)="">
+                    <span class="glyphicon glyphicon-step-backward "></span>
+                </button>
+                <button id='sourceIdentificationButton2' class="btn btn-default" (click)="">
+                    <span class="glyphicon glyphicon-backward "></span>
+                </button>
+                <button id='sourceIdentificationButton3' class="btn btn-default" (click)="">
+                    <span class="glyphicon glyphicon-forward "></span>
+                </button>
+                <button id='sourceIdentificationButton4' class="btn btn-default" (click)="">
+                    <span class="glyphicon glyphicon-step-forward "></span>
+                </button>
+            </div>
+        </div> -->
+            <tip-ui-sortable
+            connectWith='#SIIdentificationParentId .tipitem'
+            className="row tipitem margin-betn-divs"
+            [(list)]="criticalView"
+            [options]="sortableOptionsCriticalView"
+           >
+            <div *ngFor="let element of criticalView">
+                <div [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" *ngIf="element.isVisible" >
+                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                </div>
+            </div>
+            <div style="clear: both;"></div>
+        </tip-ui-sortable>
+        <tip-ui-sortable  connectWith='#SIIdentificationParentId .tipitem' className="tipitem margin-betn-divs" [(list)]="quantityView" [options]="sortableOptionsQuantityView">
+            <div *ngFor="let element of quantityView">
+                <div [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" *ngIf="element.isVisible" >
+                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                </div>
+            </div>
+          
+            <div style="clear: both;"></div>
+        </tip-ui-sortable>
+    </div>
+    <div class="fixed-footer-button">
+        <div class="div-display-inline">
+            <button id='sourceIdentificationButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="recordIsViewOnly" *ngIf="canInitiateRecord" (click)="initiateSI()">Initiate</button>
+        </div>
+    </div>
+</div>
+
+<!--UserInput model -->
+<div class="modal" id="userInput" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                <label>"Assign serial numbers to Source Inspection?"</label>
+            </div>
+            <div class="modal-footer">
+                <button id='sourceIdentificationButton6' type="button" class="btn btn-primary" data-dismiss="modal" (click)="yesInitSi()" attr.title="{{vari[0].YES }}">
+                    <div class="fixed-length" style="width: 30px;">Yes</div>
+                </button>
+                <button id='sourceIdentificationButton7' type="button" class="btn btn-primary" data-dismiss="modal" (click)="initiateCrit()" attr.title="{{vari[0].NO }}">
+                    <div class="fixed-length" style="width: 30px;">No</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Serial Modal-->
+<div class="modal" id="siSerial" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].ADD_SERIAL_NUMBERS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label>{{vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input id='sourceIdentification1' type="text" [value]="siRecord.partNumber" class="form-control" disabled name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label>{{vari[0].LOT_QUANTITY}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input id='sourceIdentification2' type="text" [value]="siRecord.lotQty" class="form-control" disabled name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label>{{vari[0].TOTAL_SN}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input id='sourceIdentification3' type="text" class="form-control input-width" readonly [(ngModel)]="numberOfSn" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label attr.title="{{vari[0].SN_PATTERN_FORMAT}}">{{vari[0].SN_PATTERN_FORMAT}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input id='sourceIdentification4' type="text" class="form-control input-width" [(ngModel)]="serialPattern" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label attr.title="{{vari[0].STARTING_SERIAL_NUMBER}}">{{vari[0].STARTING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input id='sourceIdentification5' type="text" class="form-control input-width" [(ngModel)]="startSerialNum" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label attr.title="{{vari[0].ENDING_SERIAL_NUMBER}}">{{vari[0].ENDING_SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <input id='sourceIdentification6' type="text" class="form-control input-width" [(ngModel)]="endSerialNum" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div *ngIf="invalidSerialRange" class="alert alert-danger">
+                                <strong>{{invalidSerialRangeMessage}}</strong>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <button id='sourceIdentificationButton8' type="button" class="btn-sm btn-primary" (click)="clearSerialNums()">{{vari[0].CLEAR}}</button>
+                            <button id='sourceIdentificationButton9' type="button" class="btn-sm btn-primary" (click)="generateSerialNums()">{{vari[0].ADD}}</button>
+                            <!-- <button id='sourceIdentificationButton10' type="button" class="btn-sm btn-primary" (click)="cancleSI()" data-dismiss="modal">{{vari[0].ADD_SN_SIDE}}</button> -->
+                        </div>
+                        <div class="row" style="margin-top: 5px">
+                            <button id='sourceIdentificationButton11' type="button" class="btn-sm btn-primary" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
+                                {{vari[0].ADD_SERIALS_FROM_FILE}}
+                            </button>
+                        </div>
+                        <div class="row">
+                            <label class="smallText" attr.title="{{vari[0].TXT_FILES_ONLY}}">{{vari[0].TXT_FILES_ONLY}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="modal-footer">
+                    <button id='sourceIdentificationButton12' type="button" class="btn-sm btn-primary" (click)="initiateCrit()" data-dismiss="modal" [disabled]="invalidInput">{{vari[0].COMPLETE}}</button>
+                    <button id='sourceIdentificationButton13' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Warring Model-->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='sourceIdentificationButton14' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Duplicate Serial model -->
+<div class="modal" id="infoMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{infoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='sourceIdentificationButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="reinspectRecord()" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
+                <button id='sourceIdentificationButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
+                <button id='sourceIdentificationButton17' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}"><div class="fixed-length" style="width:55px;">{{vari[0].CANCEL}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- General warning model -->
+<div class="modal" id="warnMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{errorMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='sourceIdentificationButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>

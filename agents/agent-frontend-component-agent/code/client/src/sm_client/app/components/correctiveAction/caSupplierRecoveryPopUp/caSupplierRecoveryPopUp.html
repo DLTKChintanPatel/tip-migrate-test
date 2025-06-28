@@ -1,0 +1,206 @@
+<!-- --ignore-html-conversion -->
+
+<!--CA POP UP 78 model -->
+<div class="modal" id="caSupplierRecoveryPopUpForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vari[0].SUPPLIER_RECOVERY_POPUP_TITLE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-1">
+                        <label>{{vari[0].SUPPLIER_RECOVERY_POPUP_LINE}}</label>
+                        <input id='caSupplierRecoveryPopUp1' type="text" [(ngModel)]="caSupplierRecoveryPopupData.caLetter" class="form-control" readonly>  
+                    </div>
+                    <div class="col-md-3">
+                        <label>{{vari[0].CA_NUMBER}}</label>
+                        <input id='caSupplierRecoveryPopUp2' type="text" [(ngModel)]="caSupplierRecoveryPopupData.canumber" class="form-control" readonly> 
+                    </div>
+                    <div class="col-md-2">
+                        <label>{{vari[0].REVISION}}</label>
+                        <input id='caSupplierRecoveryPopUp3' type="text" [(ngModel)]="caSupplierRecoveryPopupData.revision" class="form-control" readonly>
+                    </div>
+                    <div class="col-md-2">
+                        <label>{{vari[0].REVISED_BY}}</label> 
+                        <input id='caSupplierRecoveryPopUp4' type="text" [(ngModel)]="caSupplierRecoveryPopupData.whoModified" class="form-control" readonly>                   
+                    </div>
+                    <div class="col-md-3">
+                        <label>{{vari[0].DATE_REVISED}}</label>  
+                        <input id='caSupplierRecoveryPopUp5' type="text" [(ngModel)]="caSupplierRecoveryPopupData.dateModified" class="form-control" readonly>                  
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4">
+                        <label>{{vari[0].SUPPLIER}}</label>
+                        <input id='caSupplierRecoveryPopUp6' type="text" [(ngModel)]="caSupplierRecoveryPopupData.supplier" class="form-control" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>{{vari[0].SITE_CODE}}</label>
+                        <input id='caSupplierRecoveryPopUp7' type="text" [(ngModel)]="caSupplierRecoveryPopupData.siteCode" class="form-control" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <button id='caSupplierRecoveryPopUpButton1' class="btn btn-md btn-primary" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <fieldset> 
+                            <legend class="scheduler-border" attr.title="{{vari[0].SUMMARY_COST_TOTALS}}">{{vari[0].SUMMARY_COST_TOTALS}}</legend> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_COST_INCURRED}}</label>
+                                    <input id='caSupplierRecoveryPopUp8' type="text" [ngModel]="caSupplierRecoveryPopupData.totalCostIncurred" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_RECOVERED_AMOUNT}}</label>
+                                    <input id='caSupplierRecoveryPopUp9' type="text" [ngModel]="caSupplierRecoveryPopupData.totalCostRecovered" class="form-control" readonly>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label>{{vari[0].RECOVERY_PERCENTAGE}}</label>
+                                    <input id='caSupplierRecoveryPopUp10' type="text" [ngModel]="caSupplierRecoveryPopupData.recoveryPct" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_LABOR_HOURS}}</label>
+                                    <input id='caSupplierRecoveryPopUp11' type="text" [ngModel]="caSupplierRecoveryPopupData.totalLabor" class="form-control" readonly>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_LABOR_COST}}</label>
+                                    <input id='caSupplierRecoveryPopUp12' type="text" [ngModel]="caSupplierRecoveryPopupData.totalLaborCost" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_OTHER_COST}}</label>
+                                    <input id='caSupplierRecoveryPopUp13' type="text" [ngModel]="caSupplierRecoveryPopupData.totalOther" class="form-control" readonly>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_MATERIAL_COST}}</label>
+                                    <input id='caSupplierRecoveryPopUp14' type="text" [ngModel]="caSupplierRecoveryPopupData.totalMaterial" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>{{vari[0].DATE_COMPLETED}}</label>
+                                    <tip-date-field
+                                    input-id="dateFrom"
+                                    class-name="form-control"
+                                    class="margin-btn-rows"
+                                    min="1900-01-01"
+                                    max="9999-12-31"
+                                    [showMessageInModal]="true"
+                                    [(value)]="caSupplierRecoveryPopupData.dateCompleted"
+                                    [readOnly]="isRecordReadOnly"
+                                    (onValueChanged)="recordIsEdited()">
+                                </tip-date-field>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                                    <label class="wrap-lablel equal-margin" attr.title="{{vari[0].SUMMARY_REMARKS}}">{{vari[0].SUMMARY_REMARKS}}</label>
+                                    <dx-html-editor id='caSupplierRecoveryPopUpHTMLEditor1' #summaryRemarksMemoContainer
+                                        [(value)]="summaryRemarks"
+                                        [readOnly]="isRecordReadOnly"
+                                        [disabled]="false"
+                                    ></dx-html-editor>
+                                    <tip-attachment-bar #summaryRemarksAttachmentComponent
+                                        [vari]="vari"
+                                        [(settings)]="summaryRemarksAttachmentSettings"
+                                        (saveAttachmentGrp)="saveSummaryRemarksAttachment($event)"
+                                    ></tip-attachment-bar>
+                                </div>
+                            </div>
+                        </div>  
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset>
+                            <legend>
+                                <div class="pull-left">
+                                    <button id='caSupplierRecoveryPopUpButton2' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                                    <button id='caSupplierRecoveryPopUpButton3' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                                    <button id='caSupplierRecoveryPopUpButton4' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                                    <button id='caSupplierRecoveryPopUpButton5' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                                    <button id='caSupplierRecoveryPopUpButton6' class="btn" title="New" [disabled]="disableAddSupplierRecoveryButton()" (click)="addSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                    <button id='caSupplierRecoveryPopUpButton7' class="btn" title="Delete" [disabled]="disableRemoveSupplierRecoveryButton()" (click)="confirmDeleteSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                    <button id='caSupplierRecoveryPopUpButton8' class="btn" title="Save" [disabled]="saveDataDisable" (click)="saveUpdateSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                    <button id='caSupplierRecoveryPopUpButton9' class="btn" title="Cancel" [disabled]="(isRecordReadOnly || gridDataEdited == false)" (click)="rowCancelChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                </div>
+                            </legend>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tip-grid #caSupplierRecoveryGrid 
+                            [gridContainer]="caSupplierRecoveryContainer" 
+                            [gridConfig]="caSupplierRecoveryGridConfig"
+                            [results]="caSupplierRecoveryDetailGridData" 
+                            [stateGenericName]="caSupplierRecoveryGenericName" 
+                            [gridHelper]="caSupplierRecoveryGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <!-- commenting VIEW_DETAIL_HISTORY button as there is no functionality added to this -->
+                    <!-- <div class="col-md-3">
+                        <button id='caSupplierRecoveryPopUpButton10' class="btn btn-md btn-primary" (click)="viewHeaderHistory()">{{vari[0].VIEW_DETAIL_HISTORY}}</button>
+                    </div> -->
+                    <div class="col-md-2">
+                        <label>{{vari[0].REVISION}}</label>
+                        <input id='caSupplierRecoveryPopUp16' type="text" [value]="selectedRecord?.revision || ''" class="form-control" readonly>
+                    </div>
+                    <div class="col-md-2">
+                        <label>{{vari[0].REVISED_BY}}</label> 
+                        <input id='caSupplierRecoveryPopUp17' type="text" [value]="selectedRecord?.whoModified || ''" class="form-control" readonly>                   
+                    </div>
+                    <div class="col-md-3">
+                        <label>{{vari[0].DATE_REVISED}}</label>  
+                        <input id='caSupplierRecoveryPopUp18' type="text" [value]="selectedRecord?.dateModified || ''" class="form-control" readonly>                  
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                                <label class="wrap-lablel equal-margin" attr.title="{{vari[0].ITEM_SPECIFIC_REMARKS}}">{{vari[0].ITEM_SPECIFIC_REMARKS}}</label>
+                                <dx-html-editor id='caSupplierRecoveryPopUpHTMLEditor2' #itemRemarksMemoContainer
+                                    [(value)]="itemSpecificRemarks"
+                                    [readOnly]="isRecordReadOnly"
+                                    [disabled]="false"
+                                ></dx-html-editor>
+                                <tip-attachment-bar #itemRemarksAttachmentComponent
+                                    [vari]="vari"
+                                    [(settings)]="itemRemarksAttachmentSettings"
+                                    (saveAttachmentGrp)="saveItemRemarksAttachment($event)"
+                                ></tip-attachment-bar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='caSupplierRecoveryPopUpButton11' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
+                    <div class="fixed-length">{{ vari[0].CANCEL }}</div>
+                </button>
+                <button id='caSupplierRecoveryPopUpButton12' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" 
+                    (click)="clickCaSupplierRecoveryPopUpOkFunction()"
+                    [disabled]="disableOkButton()">
+                        <div class="fixed-length">{{ vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- audit trail -->
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>

@@ -1,0 +1,378 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div class="white-bk" style="padding:20px">
+        <div class="row">
+            <div class="pull-right">
+                <dx-check-box id='traceableBOMQueryCheckbox1' [(value)]="domain.query.active" class="dx-check-box-font-fix" 
+                 (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:0')">
+               </dx-check-box>
+
+                <label>{{vari[0].ACTIVE}}</label>
+                <button id='traceableBOMQueryButton1' class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
+                <button id='traceableBOMQueryButton2' class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+            </div>
+        </div>
+    </div>
+    <div class="white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-6">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].UPPER_LEVEL}}">{{vari[0].UPPER_LEVEL}}</legend>
+                    <div class="row">
+                        <div class="col-sm-12 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
+                            <input id='traceableBOMQuery1' type="text" maxlength="50" class="form-control" capitalize = "true" list="partNumberMRUList" [(ngModel)]="domain.query.ulPartNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:1')">
+                            <datalist id="partNumberMRUList">
+                                <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                            <span (click)="openPartNumberFindForm('ulPartNumber', 'ulPartCriticalityCode')" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PART_REVISION}}" >{{vari[0].PART_REVISION}}</label>
+                            <input id='traceableBOMQuery2' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.query.ulPartRevision" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:2')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REVISED_BY}}" >{{vari[0].REVISED_BY}}</label>
+                            <input id='traceableBOMQuery3' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.query.ulRevisedBy" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:3')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DATE_REVISED}}" >{{vari[0].DATE_REVISED}}</label>
+                            <tip-date-field 
+                                type="date"
+                                max='2999-12-31'
+                                min='1753-01-01'
+                                [(value)]="domain.query.ulDateRevised"
+                                class-name="form-control" 
+                                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:4')"
+                                show-message-in-modal="true"
+                                [elementId]="'traceableBomQueryDateRevisedElementId'"
+                                [inputId]="'traceableBomQueryDateRevisedInputId'"
+                            ></tip-date-field>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BOM_REVISION}}" >{{vari[0].BOM_REVISION}}</label>
+                            <input id='traceableBOMQuery4' type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" [(ngModel)]="domain.query.ulBomRevision" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BOM_REVISION, 'BOM_Revision', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:5')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ALTERNATE}}" >{{vari[0].ALTERNATE}}</label>
+                            <input id='traceableBOMQuery5' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.query.ulAlternate" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ALTERNATE, 'Alternate_Routing', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:6')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].HOST_ORG}}" >{{vari[0].HOST_ORG}}</label>
+                            <input id='traceableBOMQuery6' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.query.ulHostOrg" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HOST_ORG, 'Host_Organization', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:7')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORK_ORDER}}" >{{vari[0].WORK_ORDER}}</label>
+                            <input id='traceableBOMQuery7' type="text" maxlength="50" class="form-control" list="workOrderMRUList" [(ngModel)]="domain.query.ulWorkOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:8')">
+                            <datalist id="workOrderMRUList">
+                                <option *ngFor="let mruData of domain.workOrderMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                            <span (click)="openUlWorkOrderFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BOM_CONFIGURATION_ID}}" >{{vari[0].BOM_CONFIGURATION_ID}}</label>
+                            <input id='traceableBOMQuery8' type="text" onkeypress="if(this.value.length == 10) return false;" class="form-control" [(ngModel)]="domain.query.ulBomConfigId" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BOM_CONFIGURATION_ID, 'BOM_Configuration_ID', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:9')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PART_CRITICALITY_CODE}}" >{{vari[0].PART_CRITICALITY_CODE}}</label>
+                            <input id='traceableBOMQuery9' type="text" maxlength="15" class="form-control" [(ngModel)]="domain.query.ulPartCriticalityCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:10')">
+                            <span (click)="openPartCriticalityFindForm('ulPartCriticalityCode')" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PLANNER}}" >{{vari[0].PLANNER}}</label>
+                            <input id='traceableBOMQuery10' type="text" maxlength="12" class="form-control" [(ngModel)]="domain.query.ulPlanner" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:11')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-10">
+                            <label>
+                                <!-- <input id='traceableBOMQuery11' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                    [disabled]="screenIsViewOnly" 
+                                    ng-true-value="'T'" 
+                                    ng-false-value="'F'"
+                                    [(ngModel)]="domain.query.ulExternallyManaged"
+                                /> -->
+
+                                <dx-check-box 
+                                (onValueChanged)="checkBoxToggled($event)" 
+                                id="ulExternallyManaged"
+                                name="ulExternallyManaged" 
+                                [(value)]="domain.query.ulExternallyManaged" 
+                                class="dx-check-box-font-fix" 
+                                [disabled]="screenIsViewOnly"
+                                (focus)="helpModalListener(vari[0].EXTERNALLY_MANAGED, 'Externally_Managed', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:12')">
+                                </dx-check-box>
+                                {{vari[0].EXTERNALLY_MANAGED}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="col-md-6">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].LOWER_LEVEL}}">{{vari[0].LOWER_LEVEL}}</legend>
+                    <div class="row">
+                        <div class="col-sm-12 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
+                            <input id='traceableBOMQuery12' type="text" maxlength="50" class="form-control" capitalize = "true" list="partNumberMRUList" [(ngModel)]="domain.query.llPartNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:13')">
+                            <datalist id="partNumberMRUList">
+                                <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                            <span (click)="openPartNumberFindForm('llPartNumber', 'llPartCriticalityCode')" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PART_CRITICALITY_CODE}}" >{{vari[0].PART_CRITICALITY_CODE}}</label>
+                            <input id='traceableBOMQuery13' type="text" maxlength="15" class="form-control" [(ngModel)]="domain.query.llPartCriticalityCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:14')">
+                            <span (click)="openPartCriticalityFindForm('llPartCriticalityCode')" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STEP_ORDER}}" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:15')" >{{vari[0].STEP_ORDER}}</label>
+                            <input id='traceableBOMQuery14' type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" [(ngModel)]="domain.query.stepOrder" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:16')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PLANNER}}" >{{vari[0].PLANNER}}</label>
+                            <input id='traceableBOMQuery15' type="text" maxlength="12" class="form-control" [(ngModel)]="domain.query.llplanner" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:17')">
+                        </div>
+                        <div class="col-sm-6 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].CURE_STEP_ORDER}}">{{vari[0].CURE_STEP_ORDER}}</label>
+                            <input id='traceableBOMQuery16' type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" [(ngModel)]="domain.query.cureStepOrder" name="none" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="wrap-lablel col-sm-6 text-right" attr.title="{{vari[0].TRACE_BY_SERIAL_NUMBER}}">
+                            {{vari[0].TRACE_BY_SERIAL_NUMBER }}
+
+                            <dx-check-box 
+                            (onValueChanged)="checkBoxToggled($event)" 
+                            id="llTraceBySerialNumber"
+                            name="llTraceBySerialNumber" 
+                            [(value)]="domain.query.llTraceBySerialNumber" 
+                            class="dx-check-box-font-fix" 
+                            [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].TRACE_BY_SERIAL_NUMBER, 'Trace_By_group', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:18')">
+                            </dx-check-box>
+                        </label>
+                        <label class="wrap-lablel col-sm-6 text-right" attr.title="{{vari[0].TRACE_BY_TRACE_CODE}}">
+                            {{vari[0].TRACE_BY_TRACE_CODE }} 
+                            <dx-check-box 
+                            (onValueChanged)="checkBoxToggled($event)" 
+                            id="llTraceByTraceCode"
+                            name="llTraceByTraceCode" 
+                            [(value)]="domain.query.llTraceByTraceCode" 
+                            class="dx-check-box-font-fix" 
+                            [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].TRACE_BY_TRACE_CODE, 'Trace_By_group', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:19')">
+                            </dx-check-box>
+                        </label>
+                    </div>
+                    <div class="row">
+                        <label class="wrap-lablel col-sm-6 text-right" attr.title="{{vari[0].TRACE_BY_HEAT_CODE}}">
+                            {{vari[0].TRACE_BY_HEAT_CODE }}
+                            <dx-check-box 
+                            (onValueChanged)="checkBoxToggled($event)" 
+                            id="llTraceByHeatCode"
+                            name="llTraceByHeatCode" 
+                            [(value)]="domain.query.llTraceByHeatCode" 
+                            class="dx-check-box-font-fix" 
+                            [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].TRACE_BY_HEAT_CODE, 'Trace_By_group', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:20')">
+                            </dx-check-box>
+                        </label>
+                        <label class="wrap-lablel col-sm-6 text-right" attr.title="{{vari[0].TRACE_BY_RECEIVER_NUMBER}}">
+                            {{vari[0].TRACE_BY_RECEIVER_NUMBER }}
+                            <dx-check-box 
+                            (onValueChanged)="checkBoxToggled($event)" 
+                            id="llTraceByReceiverNumber"
+                            name="llTraceByReceiverNumber" 
+                            [(value)]="domain.query.llTraceByReceiverNumber" 
+                            class="dx-check-box-font-fix" 
+                            [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].TRACE_BY_RECEIVER_NUMBER, 'Trace_By_group', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:21')">
+                            </dx-check-box>
+                        </label>
+                    </div>
+                    <div class="row">
+                        <label class="wrap-lablel col-sm-6 text-right" attr.title="{{vari[0].TRACE_BY_DATE_CODE}}">
+                            {{vari[0].TRACE_BY_DATE_CODE }}
+                            <dx-check-box 
+                            (onValueChanged)="checkBoxToggled($event)" 
+                            id="llTraceByDateCode"
+                            name="llTraceByDateCode" 
+                            [(value)]="domain.query.llTraceByDateCode" 
+                            class="dx-check-box-font-fix" 
+                            [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].TRACE_BY_DATE_CODE, 'Trace_By_group', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:22')">
+                            </dx-check-box>
+                        </label>
+                        <label class="wrap-lablel col-sm-6 text-right" attr.title="{{vari[0].TRACE_BY_WORK_ORDER}}">
+                            {{vari[0].TRACE_BY_WORK_ORDER }}
+                            <dx-check-box 
+                            (onValueChanged)="checkBoxToggled($event)" 
+                            id="llTraceByWorkOrder"
+                            name="llTraceByWorkOrder" 
+                            [(value)]="domain.query.llTraceByWorkOrder" 
+                            class="dx-check-box-font-fix" 
+                            [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].TRACE_BY_WORK_ORDER, 'Trace_By_group', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:23')">
+                            </dx-check-box>
+                        </label>
+                    </div>
+                    <div class="row">
+                        <label class="wrap-lablel col-sm-6 text-right" attr.title="{{vari[0].TRACE_BY_LOT_CODE}}">
+                            {{vari[0].TRACE_BY_LOT_CODE }}
+                            <dx-check-box 
+                            (onValueChanged)="checkBoxToggled($event)" 
+                            id="llTraceByLotCode"
+                            name="llTraceByLotCode" 
+                            [(value)]="domain.query.llTraceByLotCode" 
+                            class="dx-check-box-font-fix" 
+                            [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].TRACE_BY_LOT_CODE, 'Trace_By_group', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:24')">
+                            </dx-check-box>
+                        </label>
+                        <label class="wrap-lablel col-sm-6 text-right" attr.title="{{vari[0].TRACE_BY_UID}}">
+                            {{vari[0].TRACE_BY_UID }}
+                                <dx-check-box 
+                                (onValueChanged)="checkBoxToggled($event)" 
+                                id="llTraceByUid"
+                                name="llTraceByUid" 
+                                [(value)]="domain.query.llTraceByUid" 
+                                class="dx-check-box-font-fix" 
+                                [disabled]="screenIsViewOnly"
+                                (focus)="helpModalListener(vari[0].TRACE_BY_UID, 'Trace_By_group', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:25')">
+                                </dx-check-box>
+                        </label>
+                    </div>
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].SOFTWARE_TYPE}}">{{vari[0].SOFTWARE_TYPE}}</legend>
+                        <div class="row">
+                            <label class="wrap-lablel col-sm-4 text-right" attr.title="{{vari[0].NA}}" >
+                                {{vari[0].NA}}
+                                <input id='traceableBOMQuery17' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                    [disabled]="screenIsViewOnly" 
+                                    [(ngModel)]="softwareTypes.N"
+                                    (ngModelChange) = "updateSoftwareTypes()" (focus)="helpModalListener(vari[0].NA, 'Software_Type', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:26')"
+                                />  
+                            </label>
+                            <label class="wrap-lablel col-sm-4 text-right" attr.title="{{vari[0].CSC}}" >
+                                {{vari[0].CSC}}
+                                <input id='traceableBOMQuery18' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                    [disabled]="screenIsViewOnly"
+                                    [(ngModel)]="softwareTypes.C"
+                                    (ngModelChange) = "updateSoftwareTypes()" (focus)="helpModalListener(vari[0].CSC, 'Software_Type', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:27')"
+                                />  
+                            </label>
+                            <label class="wrap-lablel col-sm-4 text-right" attr.title="{{vari[0].CSCI}}" >
+                                {{vari[0].CSCI}}
+                                <input id='traceableBOMQuery19' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                    [disabled]="screenIsViewOnly"
+                                    [(ngModel)]="softwareTypes.I"
+                                    (ngModelChange) = "updateSoftwareTypes()" (focus)="helpModalListener(vari[0].CSCI, 'Software_Type', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:28')"
+                                />  
+                            </label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].ITEM_TYPE}}">{{vari[0].ITEM_TYPE}}</legend>
+                        <div class="row">
+                            <label class="wrap-lablel col-sm-4 text-right" attr.title="{{vari[0].ENGINEERING}}" >
+                                {{vari[0].ENGINEERING}}
+                                <input id='traceableBOMQuery20' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                    [disabled]="screenIsViewOnly"
+                                    [(ngModel)]="itemTypes.E"
+                                    (ngModelChange) = "updateItemTypes()" (focus)="helpModalListener(vari[0].ENGINEERING, 'Item_Type_GB', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:29')"
+                                />  
+                            </label>
+                            <label class="wrap-lablel col-sm-4 text-right" attr.title="{{vari[0].MANUFACTURING}}" >
+                                {{vari[0].MANUFACTURING}}
+                                <input id='traceableBOMQuery21' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                    [disabled]="screenIsViewOnly"
+                                    [(ngModel)]="itemTypes.M"
+                                    (ngModelChange) = "updateItemTypes()" (focus)="helpModalListener(vari[0].MANUFACTURING, 'Item_Type_GB', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:30')"
+                                />  
+                            </label>
+                            <label class="wrap-lablel col-sm-4 text-right" attr.title="{{vari[0].PHANTOM}}" >
+                                {{vari[0].PHANTOM}}
+                                <input id='traceableBOMQuery22' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                                    [disabled]="screenIsViewOnly"
+                                    [(ngModel)]="itemTypes.P"
+                                    (ngModelChange) = "updateItemTypes()" (focus)="helpModalListener(vari[0].PHANTOM, 'Item_Type_GB', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:31')"
+                                />  
+                            </label>
+                        </div>
+                    </fieldset>
+                    <div class="row">
+                        <div class="col-sm-12 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PHANTOM_NEXT_ASSEMBLY}}" >{{vari[0].PHANTOM_NEXT_ASSEMBLY}}</label>
+                            <input id='traceableBOMQuery23' type="text" maxlength="50" class="form-control" [(ngModel)]="domain.query.llPhantomNextAssembly" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PHANTOM_NEXT_ASSEMBLY, 'Phantom_Next_Assy', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:32')">
+                            <span (click)="openPartNumberFindForm('llPhantomNextAssembly', '')" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 equal-margin has-feedback">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ECP_NUMBER}}" >{{vari[0].ECP_NUMBER}}</label>
+                            <input id='traceableBOMQuery24' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.query.llEcpNumber" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ECP_NUMBER, 'ECP_Number', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:33')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-10">
+                            <label>
+                                <dx-check-box 
+                                (onValueChanged)="checkBoxToggled($event)" 
+                                id="llExternallyManaged"
+                                name="llExternallyManaged" 
+                                [(value)]="domain.query.llExternallyManaged" 
+                                class="dx-check-box-font-fix" 
+                                [disabled]="screenIsViewOnly"
+                                (focus)="helpModalListener(vari[0].EXTERNALLY_MANAGED, 'Externally_Managed', '77fd9b7ecc3b01aceb6be7988fa3a4ed32dea5579a66691092ea3f104dd84369:34')">
+                                </dx-check-box>
+                                {{vari[0].EXTERNALLY_MANAGED}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-criticality-find-form [lang]="vari[0]" (onOkClicked)="partCriticalityFindFormGridClickOK($event)"></tip-part-criticality-find-form>
+<tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="workOrderFindFormGridClickOk($event)"></tip-work-order-find-form>

@@ -1,0 +1,153 @@
+<!-- --ignore-html-conversion -->
+<dx-data-grid
+    [id]="gridContainer"
+    [dataSource]="results"
+    [columns]="gridConfig.columns"
+    [allowColumnReordering]="gridConfig.allowColumnReordering"
+    [allowColumnResizing]="gridConfig.allowColumnResizing"
+    [cacheEnabled]="gridConfig.cacheEnabled"
+    [columnAutoWidth]="gridConfig.columnAutoWidth"
+    [columnResizingMode]="gridConfig.columnResizingMode"
+    [customizeColumns]="gridConfig.customizeColumns"
+    [focusedRowEnabled]="gridConfig.focusedRowEnabled"
+    [height]="gridConfig.height"
+    [hoverStateEnabled]="gridConfig.hoverStateEnabled"
+    [rowAlternationEnabled]="gridConfig.rowAlternationEnabled"
+    [wordWrapEnabled]="gridConfig.wordWrapEnabled"
+    [showBorders]="gridConfig.showBorders"
+    [keyExpr]="gridConfig.keyExpr"
+    [columnMinWidth]="gridConfig.columnMinWidth"
+    [remoteOperations]="gridConfig.remoteOperations"
+    (onCellClick)="gridConfig.onCellClick && gridConfig.onCellClick($event)"
+    (onContextMenuPreparing)="gridConfig.onContextMenuPreparing && gridConfig.onContextMenuPreparing($event)"
+    (onContentReady)="gridConfig.onContentReady && gridConfig.onContentReady($event)"
+    (onEditorPreparing)="gridConfig.onEditorPreparing && gridConfig.onEditorPreparing($event)"
+    (onEditingStart)="gridConfig.onEditingStart && gridConfig.onEditingStart($event)"
+    (onExporting)="gridConfig.onExporting && gridConfig.onExporting($event)"
+    (onExported)="gridConfig.onExported && gridConfig.onExported($event)"
+    (onInitNewRow)="gridConfig.onInitNewRow && gridConfig.onInitNewRow($event)"
+    (onRowClick)="gridConfig.onRowClick && gridConfig.onRowClick($event)"
+    (onRowInserted)="gridConfig.onRowInserted && gridConfig.onRowInserted($event)"
+    (onRowInserting)="gridConfig.onRowInserting && gridConfig.onRowInserting($event)"
+    (onRowRemoving)="gridConfig.onRowRemoving && gridConfig.onRowRemoving($event)"
+    (onRowRemoved)="gridConfig.onRowRemoved && gridConfig.onRowRemoved($event)"
+    (onRowUpdated)="gridConfig.onRowUpdated && gridConfig.onRowUpdated($event)"
+    (onRowUpdating)="gridConfig.onRowUpdating && gridConfig.onRowUpdating($event)"
+    (onSelectionChanged)="gridConfig.onSelectionChanged && gridConfig.onSelectionChanged($event)"
+    (onRowPrepared)="gridConfig.onRowPrepared && gridConfig.onRowPrepared($event)"
+    (onCellPrepared)="gridConfig.onCellPrepared && gridConfig.onCellPrepared($event)"
+    (onRowValidating)="gridConfig.onRowValidating && gridConfig.onRowValidating($event)"
+    (onDisposing)="gridConfig.onDisposing && gridConfig.onDisposing($event)"
+    (onInitialized)="gridConfig.onInitialized && gridConfig.onInitialized($event)"
+    (onEditCanceled)="gridConfig.onEditCanceled && gridConfig.onEditCanceled($event)"
+    (onEditorPrepared)="gridConfig.onEditorPrepared && gridConfig.onEditorPrepared($event)"
+    (onOptionChanged)="gridConfig.onOptionChanged && gridConfig.onOptionChanged($event)"
+    (onRowRemoving)="gridConfig.onRowRemoving && gridConfig.onRowRemoving($event)"
+    (onFocusedCellChanging)="gridConfig.onFocusedCellChanging && gridConfig.onFocusedCellChanging($event)"
+    (onFocusedCellChanged)="gridConfig.onFocusedCellChanged && gridConfig.onFocusedCellChanged($event)"
+    (onKeyDown)="gridConfig.onKeyDown && gridConfig.onKeyDown($event)"
+    >
+   
+
+    <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
+        [height]="gridConfig.columnChooser.height" [width]="gridConfig.columnChooser.width"
+        [mode]="gridConfig.columnChooser.mode" [emptyPanelText]="gridConfig.columnChooser.emptyPanelText">
+        <dxo-search
+        [enabled]="true"
+       ></dxo-search>
+  
+      <dxo-selection
+        [allowSelectAll]="true"
+        [selectByClick]="true"
+        [recursive]="false"
+      ></dxo-selection>
+    </dxo-column-chooser>
+    
+    <dxo-editing *ngIf="gridConfig.editing" [mode]="gridConfig.editing.mode" [allowUpdating]="gridConfig.editing.allowUpdating" 
+    [allowDeleting]="gridConfig.editing.allowDeleting" [allowAdding]="gridConfig.editing.allowAdding" 
+    [texts]="gridConfig.editing.texts ?? {}" [confirmDelete]="gridConfig.editing.confirmDelete ?? true"
+    [newRowPosition]="gridConfig.editing.newRowPosition ?? 'viewportTop'">
+    </dxo-editing>
+
+    <dxo-export *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.export.enabled"
+        [fileName]="gridConfig.export.fileName" [allowExportSelectedData]="gridConfig.export.allowExportSelectedData">
+    </dxo-export>
+
+    <dxo-grouping *ngIf="gridConfig.grouping" [autoExpandAll]="gridConfig.grouping.autoExpandAll"
+        [expandMode]="gridConfig.grouping.expandMode">
+    </dxo-grouping>
+
+    <dxo-group-panel *ngIf="gridConfig.groupPanel" [visible]="gridConfig.groupPanel.visible">
+    </dxo-group-panel>
+
+    <dxo-filter-row *ngIf="gridConfig.filterRow" [visible]="gridConfig.filterRow.visible">
+    </dxo-filter-row>
+
+    <dxo-header-filter *ngIf="gridConfig.headerFilter" [visible]="gridConfig.headerFilter.visible"
+        [allowSearch]="gridConfig.headerFilter.allowSearch">
+    </dxo-header-filter>
+
+    <dxo-sorting *ngIf="gridConfig.sorting" [mode]="gridConfig.sorting.mode">
+    </dxo-sorting>
+
+    <dxo-selection *ngIf="gridConfig.selection" [mode]="gridConfig.selection.mode"
+        [allowSelectAll]="getAllowSelectAll()"
+        [selectAllMode]="getSelectAllMode()"
+        [showCheckBoxesMode]="getShowCheckBoxesMode()">
+    </dxo-selection>
+
+
+    <dxo-paging *ngIf="gridConfig.paging" [pageSize]="gridConfig.paging.pageSize" [enabled]="gridConfig.paging.enabled">
+    </dxo-paging>
+
+    <dxo-scrolling *ngIf="gridConfig.scrolling" [mode]="gridConfig.scrolling.mode"
+        [showScrollbar]="gridConfig.scrolling.showScrollbar" [useNative]="gridConfig.scrolling.useNative"
+        [scrollByContent]="gridConfig.scrolling.scrollByContent" [scrollByThumb]="gridConfig.scrolling.scrollByThumb"
+        [columnRenderingMode]="gridConfig.scrolling.columnRenderingMode" [rowRenderingMode]="gridConfig.scrolling.rowRenderingMode"
+        [preloadEnabled]="gridConfig.scrolling.preloadEnabled" [renderAsync]="gridConfig.scrolling.renderAsync">
+    </dxo-scrolling>
+    <dxo-state-storing *ngIf="gridConfig.stateStoring" [enabled]="gridConfig.stateStoring.enabled"
+        [savingTimeout]="gridConfig.stateStoring.savingTimeout" [type]="gridConfig.stateStoring.type"
+        [customLoad]="gridConfig.stateStoring.customLoad" [customSave]="gridConfig.stateStoring.customSave">
+    </dxo-state-storing>
+    <dxo-toolbar *ngIf="gridConfig.toolbar" [items]="gridConfig.toolbar.items"></dxo-toolbar>
+    <dxo-row-dragging *ngIf="gridConfig.rowDragging" [allowReordering]="gridConfig.rowDragging.allowReordering" [onReorder]="gridConfig.rowDragging.onReorder" [showDragIcons]="gridConfig.rowDragging.showDragIcons"></dxo-row-dragging>
+    <dxo-pager *ngIf="gridConfig.pager"
+    [visible]="gridConfig.pager.visible"
+    [allowedPageSizes]="gridConfig.pager.allowedPageSizes"
+    [displayMode]="gridConfig.pager.displayMode"
+    [showPageSizeSelector]="gridConfig.pager.showPageSizeSelector"
+    [showInfo]="gridConfig.pager.showInfo"
+    [showNavigationButtons]="gridConfig.pager.showNavigationButtons"
+    [infoText]="gridConfig.pager.infoText"
+    >
+    </dxo-pager>
+    
+    <dxo-master-detail *ngIf="gridConfig.masterDetail" [enabled]="gridConfig.masterDetail.enabled" [template]="gridConfig.masterDetail.template"></dxo-master-detail>
+    <!-- <dxi-column *ngFor="let item of gridColumns" [alignment]="item.alignment"
+                [dataType]="item.dataType" [dataField]="item.dataField"></dxi-column> -->
+    <ng-content></ng-content>
+
+    <ng-container *ngIf="templates">
+        <ng-container *ngFor="let template of templates">
+            <div *dxTemplate="let options of template.templateName">
+                <ng-template
+                    [ngTemplateOutlet]="template.template"
+                    [ngTemplateOutletContext]="{options: options}">
+                </ng-template>
+            </div>
+        </ng-container>
+    </ng-container>
+    <dxo-load-panel
+        [text]="gridConfig.loadPanel.text"
+        [showIndicator]="gridConfig.loadPanel.showIndicator"
+        [showPane]="gridConfig.loadPanel.showPane">
+  </dxo-load-panel>
+  
+</dx-data-grid>
+
+<div id="{{gridContainer}}recordNumInfo" class="recordNumInfoSelector" style="display:none" *ngIf="lang">
+    <p style="display: inline"> {{lang.RECORDS}}: </p><input id="{{gridContainer}}recordNum" type="text"
+        class="form-control input-sm" readonly style="display: inline; width: 70px;">
+</div>
+<tip-list-common-config [container]="gridContainer" [lang]="lang" [listHelper]="gridHelper" listType="grid"></tip-list-common-config>

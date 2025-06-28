@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.NonconformHist" optimistic-lock="version" table="NONCONFORM_HIST">
+        <comment>Nonconformance Master History Table</comment>
+        <id name="nonconformHistPk" type="long">
+            <column name="NONCONFORM_HIST_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <!--      <generator class="native">-->
+                <param name="sequence">NONCONFORM_HIST_SEQ</param>
+            </generator>
+        </id>
+        <property name="ncsn" type="long">
+            <column name="NCSN" not-null="true" precision="10" scale="0">
+                <comment>Unique Nonconformance Number. Key field. Notes Section</comment>
+            </column>
+        </property>
+        <property name="ncPn" type="string">
+            <column length="50" name="NC_PN">
+                <comment>Part Number: The number assigned to denote a specific part within the system.</comment>
+            </column>
+        </property>
+        <property name="ncStatus" type="string">
+            <column length="3" name="NC_STATUS">
+                <comment>NC Status: The status of the Nonconformance record</comment>
+            </column>
+        </property>
+        <property name="ncType" type="string">
+            <column length="2" name="NC_TYPE">
+                <comment>NC Type: The user-defined NC record types. A two position alpha character field.</comment>
+            </column>
+        </property>
+        <property name="ncTypeRev" type="java.lang.Long">
+            <column name="NC_TYPE_REV" precision="10" scale="0">
+                <comment>Revision: An alpha character denoting the number of times the document, code, type, etc. has been revised from one or more statuses and reprocessed in the
+                    system.</comment>
+            </column>
+        </property>
+        <property name="ncSupplier" type="string">
+            <column length="30" name="NC_SUPPLIER">
+                <comment>Supplier: The number denoting the Supplier associated with a material receipt</comment>
+            </column>
+        </property>
+        <property name="ncDateDis" type="timestamp">
+            <column length="7" name="NC_DATE_DIS">
+                <comment>The Date/Time the Nonconformance was processed past the status of WD</comment>
+            </column>
+        </property>
+        <property name="ncnumber" type="string">
+            <column length="10" name="NCNUMBER">
+                <comment>NC Number: The number of the Nonconformance record. The first two (2) positions indicate the NC Type. The rest of the number is a system assigned sequence
+                    number.</comment>
+            </column>
+        </property>
+        <property name="modLinkSn" type="java.lang.Long">
+            <column name="MOD_LINK_SN" precision="10" scale="0">
+                <comment>Module Link Sequence Number: Denotes the module sequence number from which the CA or NC was generated.</comment>
+            </column>
+        </property>
+        <property name="ncWhoResp" type="string">
+            <column length="10" name="NC_WHO_RESP"/>
+        </property>
+        <property name="ncDeptResp" type="string">
+            <column length="20" name="NC_DEPT_RESP">
+                <comment>Department associated with Login ID of the the person to which an item has been assigned for action.</comment>
+            </column>
+        </property>
+        <property name="ncSummary" type="string">
+            <column length="255" name="NC_SUMMARY">
+                <comment>Summary: Description of the CA or NC Document. Used extensively for reports and query screens to save space.</comment>
+            </column>
+        </property>
+        <property name="ncPnCost" type="big_decimal">
+            <column name="NC_PN_COST" precision="15" scale="4">
+                <comment>Part Standard Cost: The standard cost of the part - generally derived from the host system if interfaced. Otherwise, can be assigned by the user at the
+                    Item Master level.</comment>
+            </column>
+        </property>
+        <property name="ncQtyNc" type="big_decimal">
+            <column name="NC_QTY_NC" precision="14" scale="4">
+                <comment>Quantity Nonconforming: The number of parts within a given lot that have been found to be nonconrforming and for which a NC record is to be generated and
+                    processed.</comment>
+            </column>
+        </property>
+        <property name="ncLotQty" type="big_decimal">
+            <column name="NC_LOT_QTY" precision="14" scale="4">
+                <comment>Lot Quantity: The quantity of parts within a lot.</comment>
+            </column>
+        </property>
+        <property name="ncQtyInsp" type="big_decimal">
+            <column name="NC_QTY_INSP" precision="14" scale="4">
+                <comment>Quantity Inspected: The actual number of parts inspected within a given lot..</comment>
+            </column>
+        </property>
+        <property name="ncDateCreat" type="timestamp">
+            <column length="7" name="NC_DATE_CREAT">
+                <comment>Date Created: The date(s) used to limit the query on when records were created.</comment>
+            </column>
+        </property>
+        <property name="ncPo" type="string">
+            <column length="20" name="NC_PO">
+                <comment>PO Number: Purchase Order Number (from Host).</comment>
+            </column>
+        </property>
+        <property name="ncLn" type="java.lang.Long">
+            <column name="NC_LN" precision="10" scale="0">
+                <comment>PO Line Number: The number of the line item on the purchase order associated with a material receipt (Purchase Order Line Number from Host).</comment>
+            </column>
+        </property>
+        <property name="ncRecNum" type="string">
+            <column length="50" name="NC_REC_NUM">
+                <comment>Receiver Number: The number of the Receiving Report on which the parts were received at the site.</comment>
+            </column>
+        </property>
+        <property name="ncInspector" type="string">
+            <column length="8" name="NC_INSPECTOR">
+                <comment>The default name or ID of the person that wrote the document. This may or may not be the person who created the document.</comment>
+            </column>
+        </property>
+        <property name="ncSupPn" type="string">
+            <column length="50" name="NC_SUP_PN">
+                <comment>Supplier Part Number: The part number used by the supplier to denote their units. This part number may or may not be the part number used by the site to
+                    identify the part.</comment>
+            </column>
+        </property>
+        <property name="ncDrawNum" type="string">
+            <column length="30" name="NC_DRAW_NUM">
+                <comment>Drawing Number: The drawing number of the part associated with the document.</comment>
+            </column>
+        </property>
+        <property name="ncDrawRev" type="string">
+            <column length="10" name="NC_DRAW_REV">
+                <comment>Drawing Revision: Drawing revision of that part number.</comment>
+            </column>
+        </property>
+        <property name="ncDatePre" type="timestamp">
+            <column length="7" name="NC_DATE_PRE">
+                <comment>The Date/Time the Nonconformance was processed past the status of WPD</comment>
+            </column>
+        </property>
+        <property name="ncDateCls" type="timestamp">
+            <column length="7" name="NC_DATE_CLS">
+                <comment>The Date/Time the Nonconformance was processed past the status of WCL</comment>
+            </column>
+        </property>
+        <property name="ncSerials" type="string">
+            <column length="1" name="NC_SERIALS">
+                <comment>Internal flag to denote whether the Nonconformance is a Serialized (True) or Non-Serialized (False) Nonconformance.</comment>
+            </column>
+        </property>
+        <property name="ncBuyer" type="string">
+            <column length="12" name="NC_BUYER">
+                <comment>Buyer: The Buyer of the part (brought over from the host system if interfaced).</comment>
+            </column>
+        </property>
+        <property name="ncCommodity" type="string">
+            <column length="81" name="NC_COMMODITY">
+                <comment>Commodity Code: A user-defined unique code to denote or group similar parts into a broader classification of inspection requirements. Usually, this code
+                    is passed over to TIPQA(TM) as part of the Item Master from the interface with the host MRP/ERP system.</comment>
+            </column>
+        </property>
+        <property name="ncContract" type="string">
+            <column length="130" name="NC_CONTRACT">
+                <comment>Contract: Number for the Displayed Project Number (from host system).</comment>
+            </column>
+        </property>
+        <property name="ncProject" type="string">
+            <column length="50" name="NC_PROJECT"/>
+        </property>
+        <property name="ncPriority" type="string">
+            <column length="30" name="NC_PRIORITY">
+                <comment>Priority: A Predefined Priority Rating Number Assigned to the Contract and Project Number (from host system).</comment>
+            </column>
+        </property>
+        <property name="ncRev" type="string">
+            <column length="2" name="NC_REV">
+                <comment>Revision: An alpha character denoting the number of times the document, code, type, etc. has been revised from one or more statuses and reprocessed in the
+                    system.</comment>
+            </column>
+        </property>
+        <property name="modLinkFrom" type="string">
+            <column length="3" name="MOD_LINK_FROM">
+                <comment>Generated From Module Code: Denotes the module from which the CA or NC was generated.</comment>
+            </column>
+        </property>
+        <property name="ncProgramcode" type="string">
+            <column length="20" name="NC_PROGRAMCODE"/>
+        </property>
+        <property name="ncLocation" type="string">
+            <column length="60" name="NC_LOCATION">
+                <comment>Location Code: An alpha numeric user-defined field for the purpose of providing visibility as to where material is located, transferred and/or stored.
+                    (This is not a required field within the system.)</comment>
+            </column>
+        </property>
+        <property name="patternFormat" type="string">
+            <column length="40" name="PATTERN_FORMAT">
+                <comment>SN Pattern Format: The serialized pattern format position, alpha</comment>
+            </column>
+        </property>
+        <property name="ncDateCca" type="timestamp">
+            <column length="7" name="NC_DATE_CCA">
+                <comment>The Date/Time the Nonconformance was processed past the status of WCA</comment>
+            </column>
+        </property>
+        <property name="ncFactoryCode" type="string">
+            <column length="10" name="NC_FACTORY_CODE">
+                <comment>Factory Code: Alpha numeric user-defined field for separating areas into groups for reporting and filtering of certain code lists.</comment>
+            </column>
+        </property>
+        <property name="ncPnRev" type="string">
+            <column length="20" name="NC_PN_REV">
+                <comment>Part Revision: Revision number for the part number.</comment>
+            </column>
+        </property>
+        <property name="supplierRateQty" type="java.lang.Long">
+            <column name="SUPPLIER_RATE_QTY" precision="10" scale="0">
+                <comment>No Longer Used</comment>
+            </column>
+        </property>
+        <property name="typeSrClass" type="string">
+            <column length="1" name="TYPE_SR_CLASS">
+                <comment>Production or Receiving: Specifies whether the NonConformance Type is Production (P) or Receiving (R).P = Type will look for Work Order data.R = Type will
+                    look for Receiver data</comment>
+            </column>
+        </property>
+        <property name="ncFailChain" type="string">
+            <column length="7" name="NC_FAIL_CHAIN">
+                <comment>Failure Chain: Used to transfer to Inquiry mode for Failure Chains that are automatically generated within the NC TRACE module. A Failure Chain is an
+                    indentured list of NC Records automatically linked by the system, when defined by the user, to display the relationship of removals from one NC record to the
+                    next.</comment>
+            </column>
+        </property>
+        <property name="ncFailChainLvl" type="java.lang.Long">
+            <column name="NC_FAIL_CHAIN_LVL" precision="10" scale="0">
+                <comment>Failure Chain: Used to transfer to Inquiry mode for Failure Chains that are automatically generated within the NC TRACE module. A Failure Chain is an
+                    indentured list of NC Records automatically linked by the system, when defined by the user, to display the relationship of removals from one NC record to the
+                    next.</comment>
+            </column>
+        </property>
+        <property name="ncReferenceDoc" type="string">
+            <column length="15" name="NC_REFERENCE_DOC">
+                <comment>Reference Document: The NC record document number to which a specific NC is linked for failure chain reporting.</comment>
+            </column>
+        </property>
+        <property name="editSerials" type="string">
+            <column length="1" name="EDIT_SERIALS">
+                <comment>Internal flag (True/False) used to denote whether the user can edit the serial numbers associated to the Nonconformance. This will be set to false if the
+                    serial numbers are from another module or host system</comment>
+            </column>
+        </property>
+        <property name="ncDateAppr" type="timestamp">
+            <column length="7" name="NC_DATE_APPR">
+                <comment>The Date/Time the Nonconformance was processed past the status of WA</comment>
+            </column>
+        </property>
+        <property name="whoModified" type="string">
+            <column length="8" name="WHO_MODIFIED">
+                <comment>Revised By: The Login ID of the person who made the revision.</comment>
+            </column>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column length="7" name="DATE_MODIFIED">
+                <comment>Date Revised: The date the revision was posted to the system.</comment>
+            </column>
+        </property>
+        <property name="operationCode" type="string">
+            <column length="15" name="OPERATION_CODE">
+                <comment>Operation Code: The operation code is the user-defined code denoting the operation that will be used to collect data. or for which defects will be
+                    recorded.</comment>
+            </column>
+        </property>
+        <property name="manufacturer" type="string">
+            <column length="25" name="MANUFACTURER">
+                <comment>Manufacturer: The number of the company or person that actually manufactured a purchased part. This can be different than the Supplier Number/Name which
+                    supplies the part.</comment>
+            </column>
+        </property>
+        <property name="modLinkBroken" type="string">
+            <column length="1" name="MOD_LINK_BROKEN">
+                <comment>Internal flag (True/False) used to denote whether the link to the associated module is broken. The module is defined by the MOD_LINK_FROM field. Reversing
+                    a Nonconformance or Generating a Nonconformance for greater than the quantity NCR (in the inspeciton module) will cause this field to be set to TRUE.</comment>
+            </column>
+        </property>
+        <property name="dueDate" type="timestamp">
+            <column length="7" name="DUE_DATE">
+                <comment>Date Due: The date scheduled for this field / item to be completed or returned.</comment>
+            </column>
+        </property>
+        <property name="popupComplete" type="string">
+            <column length="1" name="POPUP_COMPLETE">
+                <comment>Flag (True/False) to denote whether the associated popup is complete and processing can continue.</comment>
+            </column>
+        </property>
+        <property name="nextEscDate" type="timestamp">
+            <column length="7" name="NEXT_ESC_DATE">
+                <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a Supervisory Overdue Action email.</comment>
+            </column>
+        </property>
+        <property name="lastEscLoginid" type="string">
+            <column length="8" name="LAST_ESC_LOGINID">
+                <comment>The last Login ID that was sent an escalation message on this document. This field will be null until the first escalation occurs.</comment>
+            </column>
+        </property>
+        <property name="planner" type="string">
+            <column length="12" name="PLANNER">
+                <comment>Planner: The ID of the person assigned to generate/oversee the planning for a part.</comment>
+            </column>
+        </property>
+        <property name="processCode" type="string">
+            <column length="20" name="PROCESS_CODE">
+                <comment>Process Code: A user-defined code that defines some type of Process or Activity to associate with Audits and/or Suppliers for the purpose of reporting and
+                    criteria establishment.</comment>
+            </column>
+        </property>
+        <property name="workCenter" type="string">
+            <column length="30" name="WORK_CENTER">
+                <comment>Work Center: List of valid areas where Quality related activities can occur and where area level reporting is desired.</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system.</comment>
+            </column>
+        </property>
+        <property name="customerNumber" type="string">
+            <column length="30" name="CUSTOMER_NUMBER">
+                <comment>Customer Number: A unique identifier established and maintained for each Customer in the system</comment>
+            </column>
+        </property>
+        <property name="revision" type="long">
+            <column name="REVISION" not-null="true" precision="10" scale="0">
+                <comment>Revision: Numerical revision of the document.</comment>
+            </column>
+        </property>
+        <property name="ncEndItemSn" type="string">
+            <column length="40" name="NC_END_ITEM_SN"/>
+        </property>
+        <property name="approvalMtsn" type="java.lang.Long">
+            <column name="APPROVAL_MTSN" precision="10" scale="0">
+                <comment>A numerical value used to reference the comments memo field</comment>
+            </column>
+        </property>
+        <property name="attachGrpAppr" type="long">
+            <column name="ATTACH_GRP_APPR" not-null="true" precision="10" scale="0">
+                <comment>A numerical value used to reference the Approval attachment information</comment>
+            </column>
+        </property>
+        <property name="releaseNum" type="java.lang.Long">
+            <column name="RELEASE_NUM" precision="10" scale="0"/>
+        </property>
+        <property name="lotNumber" type="string">
+            <column length="50" name="LOT_NUMBER">
+                <comment>Lot Number: Lot number assigned to part.</comment>
+            </column>
+        </property>
+        <property name="workOrder" type="string">
+            <column length="50" name="WORK_ORDER">
+                <comment>Work Order: The reference number of the work order.</comment>
+            </column>
+        </property>
+        <property name="originatingWorkOrder" type="string">
+            <column length="50" name="ORIGINATING_WORK_ORDER"/>
+        </property>
+        <property name="ncModelNumber" type="string">
+            <column length="50" name="NC_MODEL_NUMBER">
+                <comment>Model Number, or known as End Use Part/Model Number.</comment>
+            </column>
+        </property>
+        <property name="fracasIdentifier" type="string">
+            <column length="15" name="FRACAS_IDENTIFIER">
+                <comment>FRACAS (Failure Reporting, Analysis, and Corrective Action System) Identifier code. Used to assist in the classification of the document for FRACAS
+                    purposes.</comment>
+            </column>
+        </property>
+        <property name="ncDocumentPriority" type="string">
+            <column length="1" name="NC_DOCUMENT_PRIORITY">
+                <comment>The Priority of the Nonconformance Document: The values are 1 to 9, with 9 being the highest priority. This value controls the NC PriorityColorization on
+                    the NC List Tab. (Priority 1-4 = No Change, 5 to 7 = Yellow, 8 to 9 = Red.)</comment>
+            </column>
+        </property>
+        <property name="isIdentPopupRevised" type="string">
+            <column length="1" name="IS_IDENT_POPUP_REVISED" not-null="true">
+                <comment>Is Identification Popup Revised: When set (T)rue this field indicates that the Popup table has been modified.</comment>
+            </column>
+        </property>
+        <property name="isApprovalTextRevised" type="string">
+            <column length="1" name="IS_APPROVAL_TEXT_REVISED" not-null="true">
+                <comment>Is Approval Text Revised: When set (T)rue this field indicates that the text field of a memo has been modified.</comment>
+            </column>
+        </property>
+        <property name="isApprovalAttachmentRevised" type="string">
+            <column length="1" name="IS_APPROVAL_ATTACHMENT_REVISED" not-null="true">
+                <comment>Is Attachment Revised: When set (T)rue this field indicates that the Attachment has been modified.</comment>
+            </column>
+        </property>
+        <property name="isKeyDataModified" type="string">
+            <column length="1" name="IS_KEY_DATA_MODIFIED" not-null="true">
+                <comment>Is Key Data Modified: When set (T)rue, this indicates the key data of the document has been modified.</comment>
+            </column>
+        </property>
+        <property name="siteCode" type="string">
+            <column length="15" name="SITE_CODE"/>
+        </property>
+        <property name="customerNcnumber" type="string">
+            <column length="40" name="CUSTOMER_NCNUMBER">
+                <comment>The Customer Number of the Nonconformance record.</comment>
+            </column>
+        </property>
+        <property name="heatCode" type="string">
+            <column length="20" name="HEAT_CODE">
+                <comment>HEAT_CODE - The Heat Code of the material inspected.</comment>
+            </column>
+        </property>
+        <property name="traceCode" type="string">
+            <column length="60" name="TRACE_CODE">
+                <comment>The Trace Code of the material inspected:Trace Code is system generated by concatenating the Local Business Unit, The Receiver Number, and a 3-character
+                    sequence number.</comment>
+            </column>
+        </property>
+        <property name="taskPlanComplete" type="string">
+            <column length="1" name="TASK_PLAN_COMPLETE" not-null="true">
+                <comment>A (T)rue or (F)alse field which indicates if the Task Plan has been completed.</comment>
+            </column>
+        </property>
+        <property name="dmDocRev" type="string">
+            <column length="5" name="DM_DOC_REV"/>
+        </property>
+        <property name="ncLotControlled" type="string">
+            <column length="1" name="NC_LOT_CONTROLLED" not-null="true"/>
+        </property>
+        <property name="ncPartCriticality" type="string">
+            <column length="15" name="NC_PART_CRITICALITY">
+                <comment>Contains an unique user-defined code used to describe the Criticality of the Nonconformance's Part Number.</comment>
+            </column>
+        </property>
+        <property name="mfgPartNumber" type="string">
+            <column length="50" name="MFG_PART_NUMBER">
+                <comment>Custom Popup Field</comment>
+            </column>
+        </property>
+        <property name="partFamily" type="string">
+            <column length="50" name="PART_FAMILY">
+                <comment>The Part Number that is the top Part Number in the Family that other parts belong to. This forms a Parent / Child relationship in the Item Master
+                    table.</comment>
+            </column>
+        </property>
+        <property name="productGroup" type="string">
+            <column length="16" name="PRODUCT_GROUP"/>
+        </property>
+        <property name="productSubgroup" type="string">
+            <column length="10" name="PRODUCT_SUBGROUP"/>
+        </property>
+        <property name="escsn" type="java.lang.Long">
+            <column name="ESCSN" precision="10" scale="0"/>
+        </property>
+        <property name="workSupervisor" type="string">
+            <column length="8" name="WORK_SUPERVISOR">
+                <comment>TIPQA LoginID of person supervising work. Initial value on Work Order, but can be changed to differ from Work Order value on individual records in NC, CA,
+                    IP and CH.</comment>
+            </column>
+        </property>
+        <property name="dateCheckedIn" type="timestamp">
+            <column length="7" name="DATE_CHECKED_IN"/>
+        </property>
+        <property name="dateCheckedOut" type="timestamp">
+            <column length="7" name="DATE_CHECKED_OUT"/>
+        </property>
+        <property name="dateReleased" type="timestamp">
+            <column length="7" name="DATE_RELEASED">
+                <comment>Date Released: Date the record was processed to the status of REL (released)</comment>
+            </column>
+        </property>
+        <property name="checkedInBy" type="string">
+            <column length="8" name="CHECKED_IN_BY"/>
+        </property>
+        <property name="checkedOutBy" type="string">
+            <column length="8" name="CHECKED_OUT_BY"/>
+        </property>
+        <property name="releasedBy" type="string">
+            <column length="8" name="RELEASED_BY"/>
+        </property>
+        <property name="physAccountMtsn" type="java.lang.Long">
+            <column name="PHYS_ACCOUNT_MTSN" precision="10" scale="0"/>
+        </property>
+        <property name="checkedStatus" type="string">
+            <column length="1" name="CHECKED_STATUS"/>
+        </property>
+        <property name="salesOrderNumber" type="string">
+            <column length="20" name="SALES_ORDER_NUMBER"/>
+        </property>
+        <property name="salesOrderLineNumber" type="string">
+            <column length="10" name="SALES_ORDER_LINE_NUMBER"/>
+        </property>
+        <property name="ncToolNum" type="string">
+            <column length="32" name="NC_TOOL_NUM"/>
+        </property>
+        <property name="gtCommRefNum" type="string">
+            <column length="81" name="GT_COMM_REF_NUM"/>
+        </property>
+        <property name="assocWorkOrderAdded" type="string">
+            <column length="1" name="ASSOC_WORK_ORDER_ADDED" not-null="true"/>
+        </property>
+        <property name="assocReceiverAdded" type="string">
+            <column length="1" name="ASSOC_RECEIVER_ADDED" not-null="true"/>
+        </property>
+        <property name="stepOrder" type="java.lang.Long">
+            <column name="STEP_ORDER" precision="10" scale="0"/>
+        </property>
+        <property name="stepOrderSub" type="java.lang.Long">
+            <column name="STEP_ORDER_SUB" precision="10" scale="0"/>
+        </property>
+        <property name="nonconformPk" type="java.lang.Long">
+            <column name="NONCONFORM_PK" precision="10" scale="0"/>
+        </property>
+        <property name="partExtendedCost" type="big_decimal">
+            <column name="PART_EXTENDED_COST" precision="32" scale="4"/>
+        </property>
+        <property name="holdOperationCode" type="string">
+            <column length="15" name="HOLD_OPERATION_CODE"/>
+        </property>
+        <property name="holdStepOrder" type="java.lang.Long">
+            <column name="HOLD_STEP_ORDER" precision="10" scale="0"/>
+        </property>
+        <property name="holdStepOrderSub" type="java.lang.Long">
+            <column name="HOLD_STEP_ORDER_SUB" precision="10" scale="0"/>
+        </property>
+        <property name="reworkOperationCode" type="string">
+            <column length="15" name="REWORK_OPERATION_CODE"/>
+        </property>
+        <property name="reworkStepOrder" type="java.lang.Long">
+            <column name="REWORK_STEP_ORDER" precision="10" scale="0"/>
+        </property>
+        <property name="reworkStepOrderSub" type="java.lang.Long">
+            <column name="REWORK_STEP_ORDER_SUB" precision="10" scale="0"/>
+        </property>
+        <property name="binLocationCode" type="string">
+            <column length="60" name="BIN_LOCATION_CODE"/>
+        </property>
+        <property name="hostOrganization" type="string">
+            <column length="10" name="HOST_ORGANIZATION"/>
+        </property>
+        <property name="splitFromNc" type="string">
+            <column length="10" name="SPLIT_FROM_NC"/>
+        </property>
+        <property name="hostMrpType" type="string">
+            <column length="20" name="HOST_MRP_TYPE">
+                <comment>Host MRP Type. This contains the name of the MRP system related for the current record.</comment>
+            </column>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column length="7" name="HOST_LAST_IMPORT_DATE">
+                <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
+            </column>
+        </property>
+        <property name="owner" type="string">
+            <column length="8" name="OWNER">
+                <comment>Owner Information for identification</comment>
+            </column>
+        </property>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "NONCONFORM_HIST_PK" ON "NONCONFORM_HIST" ("NONCONFORM_HIST_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE INDEX "NONCONFORM_HIST001" ON "NONCONFORM_HIST" ("NCSN", "BUSINESS_UNIT", "REVISION")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "NONCONFORM_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+    <database-object>
+        <create>
+
+            CREATE OR REPLACE TRIGGER "NONCONFORM_HIST_TRG"
+            BEFORE INSERT ON NONCONFORM_HIST
+            FOR EACH ROW
+            WHEN ((NEW.NONCONFORM_HIST_PK IS NULL) OR (NEW.NONCONFORM_HIST_PK &lt; 1)) BEGIN
+            :NEW.NONCONFORM_HIST_PK := NONCONFORM_HIST_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+</hibernate-mapping>

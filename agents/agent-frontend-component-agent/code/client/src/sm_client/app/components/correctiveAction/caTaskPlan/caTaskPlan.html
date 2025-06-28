@@ -1,0 +1,210 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="CAFollowUpParentId" class="white-bk">
+        <div class="tipitem margin-betn-divs">
+            <tip-grid 
+            #caTaskPlanGrid
+            [gridContainer]="caTaskPlanGridContainer"
+            [gridConfig]="caTaskPlanGridConfig"
+            [lang]="vari[0]"
+            [results]="caTaskPlanGridData"
+            [stateGenericName]="caTaskPlanGridGenericName"
+            [gridHelper]="caTaskPlanGridHelper"
+            [templates]="[
+                {
+                    templateName: 'assignToViewTemplate',
+                    template: assignToViewTemplate
+                },
+                {
+                    templateName: 'assignToEditTemplate',
+                    template: assignToEditTemplate
+                },
+                {
+                    templateName: 'completeByViewTemplate',
+                    template: completeByViewTemplate
+                },
+                {
+                    templateName: 'completeByEditTemplate',
+                    template: completeByEditTemplate
+                }]"
+            ></tip-grid>
+
+        </div>
+        <div class="tipitem margin-betn-divs">
+            <div class="row">
+                <div class="slimAttachmentBar col-md-6 col-sm-12">
+                    <div attr.title="{{vari[0].CA_PA_DESCRIPTION}}">
+                        <span>
+                        <label class="wrap-lablel" style="width:95px">{{vari[0].CA_PA_DESCRIPTION}}</label>
+                        <label (click)="openZoomMemoFormTaskPlan($event, taskElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </span>
+                        <dx-html-editor id='caTaskPlanHTMLEditor1' #taskPlanComments
+                            [(value)]="taskPlanText"
+                            [readOnly]="shouldTaskPlanCommentsBeViewOnly()"
+                            [height]="250"
+                        ></dx-html-editor>
+                        <tip-attachment-bar #taskInsAttachment
+                            [vari]="vari"
+                            [(settings)]="capaAttachSettings"
+                            (saveAttachmentGrp)="saveCapaAttachments($event)"
+                        ></tip-attachment-bar>
+                    </div>
+                </div>
+                <div class="slimAttachmentBar col-md-6 col-sm-12" >
+                    <div attr.title="{{vari[0].FOLLOW_UP_COMMENTS}}">
+                        <span>
+                        <label class="wrap-lablel" style="width:95px">{{vari[0].FOLLOW_UP_COMMENTS}}</label>
+                            <span *ngIf="!followElement.isReadOnly && caRecord.caStatus === 'WFL' && caData.caTypes.reqFollowupCommentTask === 'P'" class="required">*</span>
+                        <label (click)="openZoomMemoFormTaskPlan($event, followElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </span>
+                        <dx-html-editor id='caTaskPlanHTMLEditor2' #followUpComments
+                            [(value)]="followupText"
+                            [readOnly]="shouldFollowUpCommentsBeViewOnly()"
+                            [height]="250"
+                        ></dx-html-editor>
+                        <tip-attachment-bar #followUpAttachment
+                            [vari]="vari"
+                            [(settings)]="followUpAttachSettings"
+                            (saveAttachmentGrp)="saveFollowUpAttachments($event)"
+                        ></tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="fixed-footer-button">
+           <div class="div-display-inline">
+                <button id='caTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly || (caRecord.caStatus != 'WCA' && caRecord.caStatus != 'WFL')" (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='caTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button" [disabled]="screenReadOnly || (caRecord.caStatus != 'WCA' && caRecord.caStatus != 'WFL')" (click)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='caTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button" (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='caTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit || screenReadOnly" (click)="openCorrectiveActionCodeGrid()">{{vari[0].INSERT_TASK}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='caTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="caPwadmin.allowTaskPlanSequence === 'F' || !gridCanEdit || screenReadOnly" (click)="openTaskPlanTemplatesGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='caTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisabled()" (click)="deleteTasks()">{{vari[0].DELETE_TASKS}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='caTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()" [disabled]="completeDisabled()">Complete/Reopen</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Insert Task Model -->
+<div class="modal" id="CategoryCodeSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">Please Select one or multiple Corrective Action Code</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tip-grid 
+                                    #caCodesGrid
+                                    [gridContainer]="caCodesGridContainer"
+                                    [gridConfig]="caCodesGridConfig"
+                                    [lang]="vari[0]"
+                                    [results]="caCodesGridData"
+                                ></tip-grid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='caTaskPlanButton8' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button id='caTaskPlanButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="insertTaskByCaCodes()">Insert</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Task plan templates model -->
+<div class="modal" id="TaskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important ; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">Please Select task plan template</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tip-grid 
+                                    #taskPlanTemplateUpperGrid
+                                    [gridContainer]="taskPlanTemplateUpperGridContainer"
+                                    [gridConfig]="taskPlanTemplateUpperGridConfig"
+                                    [lang]="vari[0]"
+                                    [results]="taskPlanTemplates"
+                                ></tip-grid>
+                            </div>
+                            <div class="col-sm-12">
+                                <tip-grid 
+                                    #taskPlanTemplateLowerGrid
+                                    [gridContainer]="taskPlanTemplateLowerGridContainer"
+                                    [gridConfig]="taskPlanTemplateLowerGridConfig"
+                                    [lang]="vari[0]"
+                                    [results]="taskPlanTemplateLower"
+                                ></tip-grid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='caTaskPlanButton10' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                <button id='caTaskPlanButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="insertTasksUsingTemplate()">Insert</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #assignToViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.assignTo}}
+        <i *ngIf="options.data.assignTo" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.rowIndex)"></i>
+        <i *ngIf="!isTaskCompleted(options.data) && screenReadOnly && gridCanEdit" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #assignToEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onKeyPressValueChanged(options, $event)">
+        </dx-text-box>
+        <i *ngIf="!isTaskCompleted(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #completeByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.verifiedBy}}
+        <i *ngIf="options.data.verifiedBy" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownCompletedBy(options.rowIndex)"></i>
+        <i *ngIf="!isTaskCompleted(options.data) && canEditCompleteBy(options.data)" 
+            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormModal(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #completeByEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onKeyPressValueChanged(options, $event)">
+        </dx-text-box>
+        <i *ngIf="!isTaskCompleted(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindFormModal(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [approvalOnly]="false" [parentScope]="thisContext" ></tip-reassignee-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-task-plan-common *ngIf="taskPlanCommonComponent.componentLoaded" (onReasonDateExtendedModalClosed)="reasonDateExtendedModalClosed($event)"></tip-task-plan-common>

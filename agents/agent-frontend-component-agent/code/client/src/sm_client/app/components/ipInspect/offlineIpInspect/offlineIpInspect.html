@@ -1,0 +1,1565 @@
+<!-- --ignore-html-conversion -->
+<div id="offlineIpInspectParentId" class="white-bk">
+    <div id="offline">
+        <style>
+            .highlight { background-color: #307abb; }
+            .capitalize { text-transform: uppercase; }
+            .scrolly{
+                width: 1000px;
+                height: 380px;
+                overflow: auto;
+                overflow-y: hidden;
+                margin: 0 auto;
+                white-space: nowrap
+            }
+        </style>
+        <div id="ipInspect">
+            <div class="row">
+                <div id="type" class="col-xs-2">
+                    <img src="images/Deltek TipTech-CoLogo.jpg" alt="logo" class="img-responsive">
+                    <div id="inspectionType"><b>Inspection Type:</b> </div>
+                </div>
+                <div  class="col-xs-3"></div>
+                <div  class="col-xs-2">
+                    <b>In-Process Inspection</b>
+                    <select class="form-control update-view" id="ipsn">
+                        <option id="selectIpsn">Select Sequence Number</option>
+                    </select>
+                    </div>
+                <div  class="col-xs-2"></div>
+                <div id="businessUnit"  class="col-xs-2"><b>Business Unit:</b></div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center"><b>Inspection Identification</b></div>
+                <div class="panel-body white-bg">
+                    <div class="row">
+                        <div class="col-md-4 col-xs-4">
+                            <div id="IdentificationPartNumber"><b>Part Number:</b> </div>
+                            <div id="IdentificationPartCriticality"><b>Part Criticality:</b> </div>
+                            <div id="IdentificationProductGroup"><b>Product Group:</b> </div>
+                            <div id="IdentificationFactoryCode"><b>Factory Code:</b> </div>
+                            <div id="IdentificationOperationCode"><b>Operation Code:</b> </div>
+                            <div id="IdentificationStepOrder"><b>Step Order:</b> </div>
+                            <div id="IdentificationDrawingNumber"><b>Drawing Number:</b> </div>
+                            <div id="IdentificationSalesOrderNumber"><b>Sales Order Number:</b> </div>
+                            <div id="IdentificationContract"><b>Contract:</b> </div>
+                            <div id="IdentificationInspectionQuantity"><b>Inspection Quantity:</b> </div>
+                            <div id="IdentificationPlanner"><b>Planner:</b> </div>
+                            <div id="IdentificationDateInspectionStarted"><b>Date Inspection Started:</b> </div>
+                            <div id="IdentificationManufacturingProcessRef"><b>Manufacturing Process Ref:</b> </div>
+                            <div id="IdentificationReInspection"><b>Re-Inspection:</b> 
+                                <input type="checkbox" id="reInspect" name="reInspect"> 
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-xs-4">
+                            <div id="IdentificationPartDescription"><b>Part Description:</b> </div>
+                            <div id="IdentificationCommodityCode"><b>Commodity Code:</b> </div>
+                            <div id="IdentificationProductSubGroup"><b>Product Sub Group:</b> </div>
+                            <div id="IdentificationWareHouse"><b>Warehouse:</b> </div>
+                            <div id="IdentificationCurrentOperation"><b>Current Operation:</b> </div>
+                            <div id="IdentificationSubStepOrder"><b>Sub Step Order:</b> </div>
+                            <div id="IdentificationDrawingRevision"><b>Drawing Revision:</b> </div>
+                            <div id="IdentificationSalesOrderLineNumber"><b>Sales Order Line Number:</b> </div>
+                            <div id="IdentificationProject"><b>Project:</b> </div>
+                            <div id="IdentificationIpType"><b>IP Type:</b> </div>
+                            <div id="IdentificationDateReleased"><b>Date Released:</b> </div>
+                            <div id="IdentificationStartedBy"><b>Started By:</b> </div>
+                            <div id="IdentificationMfgPartNumber"><b>Mfg Part Number:</b> </div>
+                        </div>
+                        <div class="col-md-4 col-xs-4">
+                            <div id="IdentificationPartRevision"><b>Part Revision:</b> </div>
+                            <div id="IdentificationPartGroup"><b>Part Group:</b> </div>
+                            <div id="IdentificationLocationCode"><b>Location Code:</b> </div>
+                            <div id="IdentificationWorkOrder"><b>Work Order:</b> </div>
+                            <div id="IdentificationCurrentOperationDescription"><b>Current Operation Description:</b> </div>
+                            <div id="IdentificationWorkCenter"><b>Work Center:</b> </div>
+                            <div id="IdentificationProgramCode"><b>Program Code:</b> </div>
+                            <div id="IdentificationCustomerNumber"><b>Customer Number:</b> </div>
+                            <div id="IdentificationFracasIdentifier"><b>FRACAS Identifier:</b> </div>
+                            <div id="IdentificationHostOrderNumber"><b>Host Order Number:</b> </div>
+                            <div id="IdentificationDateCompletionScheduled"><b>Date Completion Scheduled:</b> </div>
+                            <div id="IdentificationWorkSupervisor"><b>Work Supervisor:</b> </div>
+                            <div id="IdentificationSupplierPartNumber"><b>Supplier Part Number:</b> </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 col-xs-4">
+                            <div id="IdentificationDateRevised"><b>Date Revised:</b> </div>
+                        </div>
+                        <div class="col-md-4 col-xs-4">
+                            <div id="IdentificationRevisedBy"><b>Revised By:</b> </div>
+                        </div>
+                        <div class="col-md-4 col-xs-4">
+                            <div id="IdentificationRevision"><b>Revision:</b> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="processListVisible"class="panel panel-default">
+                <div class="panel-heading text-center">Process Code List</div>
+                <div class="panel-body white-bg">
+                    <table class="table">
+                        <thread>
+                            <tr>
+                                <th>Process Code</th>
+                                <th>Description</th>
+                                <th>Specification</th>
+                                <th>Customer Approval</th>
+                                <th>Special Process</th>
+                            </tr>
+                        </thread>
+                        <tbody id="processList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="commodityListVisible"class="panel panel-default">
+                <div class="panel-heading text-center">Serial Numbers</div>
+                <div class="panel-body white-bg">
+                    <table class="table">
+                        <thread>
+                            <tr>
+                                <th>Serial Number</th>
+                                <th>Part Number</th>
+                                <th>MRP Status</th>
+                                <th>Business Unit</th>
+                            </tr>
+                        </thread>
+                        <tbody id="commodityList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">Inspection Criteria</div>
+                <div class="panel-body white-bg scrolly">
+                    <table class="table" style="white-space: nowrap;" id="criteriaTable">
+                        <thread>
+                            <tr>
+                                <th>Criteria Code</th>
+                                <th>Description</th>
+                                <th>Serial Number</th>
+                                <th>Piece</th>
+                                <th>Variable Actual</th>
+                                <th>Pass/Fail</th>
+                                <th>Min</th>
+                                <th>Max Limit</th>
+                                <th>Target</th>
+                                <th>Pass Quantity</th>
+                                <th>Fail Quantity</th>
+                                <th>Criteria Status</th>
+                                <th>Defect Code</th>
+                            </tr>
+                        </thread>
+                        <tbody id="criteriaCodes">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel-body white-bg">
+                    <button id="firstIpButton" class="btn btn-default" onclick="firstIP()">
+                        First
+                    </button>
+                    <button id="prevIpButton" class="btn btn-default"  onclick="prevIP()">
+                        Previous
+                    </button>
+                    <button id="nextIpButton" class="btn btn-default" onclick="nextIP()">
+                        Next
+                    </button>
+                    <button id="lastIpButton" class="btn btn-default" onclick="lastIP()">
+                        Last
+                    </button>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">Criteria Instructions</div>
+                <div class="panel-body white-bg" id="criteriaInstructions">
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">Criteria Result Remarks</div>
+                <div class="panel-body white-bg">
+                    <textarea style="width:100%;" rows="5" id="criteriaResults"></textarea>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">Inspection Result</div>
+                <div class="panel-body white-bg">
+                    <div class="row">
+                        <div class="col-md-4 col-xs-4">
+                            <div id="inspectResultsInspectionQuantity"><b>Inspection Quantity:</b></div>
+                            <div id="inspectResultsQuantityAccepted"><b>Quantity Accepted:</b></div>
+                            <div id="inspectResultsQuantityScrapped"><b>Quantity Scrapped:</b></div>
+                            <div id="inspectResultsQuantityNcr"><b>Quantity Nonconforming:</b></div>
+                            <div id="inspectResultsDateInspectionStarted"><b>Date Inspection Started:</b></div>
+                            <div id="inspectResultsCountryOfOrigin"><b>Country of Origin:</b></div>
+                        </div>
+                        <div class="col-md-4 col-xs-4">
+                            <div id="inspectResultsOpenQuantity"><b>Open Quantity:</b></div>
+                            <div id="inspectResultsQuantityAcceptedChanged"><b>Changed Accepted Quantity:</b></div>
+                            <div id="inspectResultsQuantityScrappedChanged"><b>Changed Scrapped Quantity:</b></div>
+                            <div id="inspectResultsQuantityNcrChanged"><b>Changed Nonconforming Quantity:</b></div>
+                            <div id="inspectResultsDateInspectionCompleted"><b>Date Inspection Completed:</b></div>
+                            <div id="inspectResultsAdditionalChanges"><b>Additional Changes:</b></div>
+                        </div>
+                        <div class="col-md-4 col-xs-4">
+                            <div class="blankLine"><b></b></div>
+                            <div id="inspectResultsQuantityAcceptedNew"><b>New Accepted Quantity:</b></div>
+                            <div id="inspectResultsQuantityScrappedNew"><b>New Scrapped Quantity:</b></div>
+                            <div id="inspectResultsQuantityNcrNew"><b>New Nonconforming Quantity:</b></div>
+                            <div id="inspectResultsInspectedBy"><b>Inspected By:</b></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">Inspector Remarks</div>
+                <div class="panel-body white-bg">
+                    <textarea style="width:100%;" rows="5" id="inspectorRemarks"></textarea>
+                </div>
+            </div>
+            <div class="modal" id="ncTypeSelectModal" tabindex="-1" role="dialog" data-backdrop="static">
+                <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title text-center">PLEASE SELECT AN NC TYPE</h5>
+                        </div>
+                        <div class="modal-body">
+                            <div class="panel-body white-bg">
+                                <table class="table" id="ncTypeListTable">
+                                    <thread>
+                                        <tr>
+                                            <th>Type Code</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thread>
+                                    <tbody id="criteriaCodes">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button id='offlineIpInspectButton1' type="button" class="btn-sm" data-dismiss="modal" >CANCEL</button>
+                            <button id="ncTypeListOk" type="button" class="btn-sm btn-primary" data-dismiss="modal" disabled=true onclick="createNC()">OK</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal" id="ncQtySelect" tabindex="-1" role="dialog" data-backdrop="static">
+                <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <div class="row">
+                                <div class="col-xs-12 h2 text-center">Establish Nonconformance Quantities</div>              
+                            </div>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-xs-12 h4 text-center">Set the Inspection and Nonconforming Quantities associated with this Non-Serialized Nonconformance</div>               
+                            </div>
+                            <div class="row form-horizontal">
+                                <div class="col-sm-12 form-group">
+                                    <label class="control-label col-sm-5 text-right">Lot Quantity</label>
+                                    <div class="col-sm-2">
+                                        <input id="ncLotQtyForm" class="form-control input-sm" readonly></input>
+                                    </div>
+                                </div>    
+                            </div>
+                            <div class="row form-horizontal">
+                                <div class="col-sm-12 form-group">
+                                    <label class="control-label col-sm-5 text-right">Inspected Quantity</label>
+                                    <div class="col-sm-2">
+                                        <input id="ncInspectionQtyForm" type="text" validate-number min="0" class="form-control input-sm" readonly></input>
+                                    </div>
+                                </div>
+                            </div>       
+                            <div class="row form-horizontal">
+                                <div class="col-sm-12 form-group">
+                                    <label class="control-label col-sm-5 text-right">Nonconforming Quantity</label>
+                                    <div class="col-sm-2">
+                                        <input id="ncQtyForm" type="text" validate-number min="0" class="form-control input-sm"></input>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button id='offlineIpInspectButton2' type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.onClickCancel()">Cancel</button>
+                            <button id="createOrUpdateNc" type="button" class="btn btn-default" data-dismiss="modal" onclick="ncQtySelectModalClickOk()">Create NC</button>            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="fixed-footer-button">
+                <div class="div-display-inline"> 
+                    <button id="createNcButton" class="btn btn-primary btn-md" type="button" name="button" onclick="openNcTypeSelectModal()" disabled=true>Create NC</button>
+                </div>
+                <div class="div-display-inline"> 
+                    <button id="cancelButton" class="btn btn-primary btn-md" type="button" name="button" onclick="cancelIpInspect()" ng-mousedown="vm.cancelIpInspect()">Cancel</button>
+                </div>
+                <div class="div-display-inline" style="margin-left:15px">
+                    <button id="saveButton" class="btn btn-primary btn-md" type="button" name="button" onclick="saveCriteriaRow()" ng-click="vm.saveIpInspect()">Save</button>
+                </div>
+            </div>
+        </div>
+        <div id="nc">
+            <div class="row">
+                <div id="type" class="col-xs-2">
+                    <img src="/images/Deltek TipTech-CoLogo.jpg" alt="logo" class="img-responsive">
+                </div>
+                <button id='offlineIpInspectButton3' class="pull-right btn btn-md btn-primary" onclick="saveNcEdits()">
+                        DONE
+                </button>
+            </div>
+            <div class="Header-drawable-wrapper">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="identification" role="presentation" ui-sref-active="active" style="max-width:12em">
+                        <a id="identificationA" class="inner_tab wrap-lablel"
+                            aria-controls="tab_disposition" role="tab">
+                                NC Identification
+                            </a>
+                    </li>
+                    <li id="discrepancy" role="presentation" ui-sref-active="active" style="max-width:12em">
+                        <a id="discrepancyA" class="inner_tab wrap-lablel"
+                            aria-controls="tab_disposition" role="tab">
+                                NC Discrepancy
+                            </a>
+                    </li>
+                </ul>
+            </div>
+            <div id="identificationTab">
+                <div class="panel panel-default">
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>NC Summary</label>
+                                <input id="ncSummary" class="form-control input-sm" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Work Order</label>
+                                <input id="workOrder" class="form-control input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Receiver Number</label>
+                                <input id="ncRecNum" class="form-control input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>PO Number</label>
+                                <input id="ncPo" class="form-control input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>PO Line Number</label>
+                                <input type="text" validate-number id="ncLn" class="form-control   input-sm">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Release Number</label>
+                                <input type="text" validate-number id="releaseNum" class="form-control   input-sm">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Supplier</label>
+                                <input id="ncSupplier" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Site Code</label>
+                                <input id="siteCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Work Supervisor</label>
+                                <input id="workSupervisor" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Supplier Part Number</label>
+                                <input id="ncSupPn" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Mfg Part Number</label>
+                                <input id="mfgPartNumber" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Operation Code</label>
+                                <input id="operationCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Step Order</label>
+                                <input type="text" validate-number id="stepOrder" class="form-control   input-sm" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Sub Step Order</label>
+                                <input type="text" validate-number id="stepOrderSub" class="form-control   input-sm" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Work Center</label>
+                                <input id="workCenter" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Work Center Description</label>
+                                <input id="workCenterDesc" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Author</label>
+                                <input id="ncInspector" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Date Created</label>
+                                <input type="date" id="ncDateCreat" class="form-control   input-sm" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Due Date</label>
+                                <input type="date" id="dueDate" class="form-control   input-sm" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Priority</label>
+                                <input id="ncDocumentPriority" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    
+                <div class="panel panel-default">
+                    <div class="panel-heading text-center">Quantity</div>
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Lot</label>
+                                <input type="text" validate-number id="ncLotQty" class="form-control   input-sm" maxlength="50" min=0>
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Inspected</label>
+                                <input type="text" validate-number id="ncQtyInsp" class="form-control   input-sm" maxlength="50" min=0>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Nonconforming</label>
+                                <input type="text" validate-number id="ncQtyNc" class="form-control   input-sm" maxlength="50" min=0>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="panel panel-default">
+                    <div class="panel-heading text-center"><b>Item Details</b></div>
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Part Number</label>
+                                <input id="ncPn" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Part Description</label>
+                                <input id="ncPnDesc" class="form-control   input-sm" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Part Revision</label>
+                                <input id="ncPnRev" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Commodity Code</label>
+                                <input id="ncCommodity" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>End Use Part/Model Number</label>
+                                <input id="ncModelNumber" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Part Criticality</label>
+                                <input id="ncPartCriticality" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Part Family</label>
+                                <input id="partFamily" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Moisture Sensitivity</label>
+                                <input id="mslLevel" class="form-control   input-sm" maxlength="50" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Unit Of Measure</label>
+                                <input id="unitOfMeasure" class="form-control   input-sm" maxlength="50" readonly>
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Product Group</label>
+                                <input id="productGroup" class="form-control   input-sm capitalize" maxlength="16" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Product Sub Group</label>
+                                <input id="productSubgroup" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>End Item Serial Number</label>
+                                <input id="ncEndItemSn" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Buyer</label>
+                                <input id="ncBuyer" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Planner</label>
+                                <input id="planner" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Customer</label>
+                                <input id="customerNumber" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Customer NC Number</label>
+                                <input id="customerNcnumber" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Drawing Number</label>
+                                <input id="ncDrawNum" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Drawing Revision</label>
+                                <input id="ncDrawRev" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Reference Document</label>
+                                <input id="ncReferenceDoc" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Manufacturer</label>
+                                <input id="manufacturer" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Contract</label>
+                                <input id="ncContract" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Project</label>
+                                <input id="ncProject" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Priority Rating</label>
+                                <input id="ncPriority" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Sales Order Number</label>
+                                <input id="salesOrderNumber" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Sales Order Line Number</label>
+                                <input id="salesOrderLineNumber" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Process Code</label>
+                                <input id="processCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>FRACAS Identifier</label>
+                                <input id="fracasIdentifier" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Program Code</label>
+                                <input id="ncProgramcode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Location Code</label>
+                                <input id="ncLocation" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Factory Code</label>
+                                <input id="ncFactoryCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Tool Number</label>
+                                <input id="ncToolNum" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Procedure Code</label>
+                                <input id="gtCommRefNum" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Bin Location Code</label>
+                                <input id="binLocationCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Failuer Chain</label>
+                                <input id="ncFailChain" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Failuer Chain Level</label>
+                                <input id="ncFailChainLvl" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Module Code</label>
+                                <input id="modLinkFrom" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Sequence Number</label>
+                                <input id="modLinkSn" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>DM Document Rev</label>
+                                <input id="dmDocRev" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Originating Work Order</label>
+                                <input id="originatingWorkOrder" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Split from NC number</label>
+                                <input id="splitFromNc" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="discrepancyTab">
+                <div class="panel panel-default">
+                    <div class="panel-body white-bg">
+                        <button id="firstDiscrepancyButton" class="btn btn-default" onclick="firstDiscrepancy()">
+                            First
+                        </button>
+                        <button id="prevDiscrepancyButton" class="btn btn-default"  onclick="prevDiscrepancy()">
+                            Previous
+                        </button>
+                        <button id="nextDiscrepancyButton" class="btn btn-default" onclick="nextDiscrepancy()">
+                            Next
+                        </button>
+                        <button id="lastDiscrepancyButton" class="btn btn-default" onclick="lastDiscrepancy()">
+                            Last
+                        </button>
+                    </div>
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Letter</label>
+                                <input id="ncLetter" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Highest Letter</label>
+                                <input id="letterHighest" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Defect Code</label>
+                                <input id="defectCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Quantity</label>
+                                <input type="text" validate-number id="lineQty" class="form-control   input-sm">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Defect Quantity</label>
+                                <input type="text" validate-number id="defectQty" class="form-control   input-sm">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Predisposition</label>
+                                <input id="disposition" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Defect Location</label>
+                                <input id="defectLocation" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Cause Code</label>
+                                <input id="causeCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Process Code</label>
+                                <input id="processCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>CA Number</label>
+                                <input id="canumber" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Revised By</label>
+                                <input id="loginid" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Date Revised</label>
+                                <input type="ndate" id="operationCode" class="form-control   input-sm" maxlength="50" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    
+                <div class="panel panel-default">
+                    <div class="panel-heading text-center">SUBASSY/COMPONENT PART INFORMATION</div>
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Part Number</label>
+                                <input id="dispPn" class="form-control input-sm  capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Serial Number</label>
+                                <input id="dispPnSn" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Reference Designator</label>
+                                <input id="referenceDesignator" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Nonconformance Discrepancy Description</label>
+                                <textarea style="width:100%;" rows="5" id="ncDesc"></textarea>
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Investigation</label>
+                                <textarea style="width:100%;" rows="5" id="ncInvestigation"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            
+                $('#nc').hide();
+                var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+                window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
+                window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+               
+                var openType = indexedDB.open("offlineIpInspect",1);
+                var tableRow = null;
+                var qtyMrb = null;
+                var criteriaList = [];
+                var ncTypeList = [];
+                var selectedNcType = null;
+                var inspectionData = null;
+                var nonconformanceListDto = null;
+                var user = null;
+                var isInDiscrepancy = false;
+                var changesIdentification = {};
+                var changesDiscrepancy = {};
+                var nonconformanceListDtoFinal = {};
+                var currentPageNo = 0;
+                var totalPage = 0;
+                var pageSize = 6;
+                var currentDiscrepancy = 0;
+                var totalDiscrepancy = 0;
+                $("blankLine").html('  ');
+
+                openType.onsuccess = function(e){
+                    var db = e.target.result;
+                    var tx = db.transaction("offlineIpInspect", "readwrite");
+                    var store = tx.objectStore("offlineIpInspect");
+
+                    var request = store.getAll();
+                    request.onsuccess = function(e){
+                        var ipsn = request.result;
+                        for(var i=0;i<ipsn.length;i++){
+                            $('#ipsn').append('<option>' + ipsn[i] + '</option>');
+                        }
+                    }
+                }
+                
+                var openNcType = indexedDB.open("ncTypeList", 1);
+
+                openNcType.onsuccess = function(e){
+                    var db = e.target.result;
+                    var tx = db.transaction("ncTypeList", "readwrite");
+                    var store = tx.objectStore("ncTypeList");
+
+                    var request = store.getAll();
+                    request.onsuccess = function(e){
+                        ncTypeList = request.result[0];
+                        for (var i=0;i<ncTypeList.length;i++){
+                            $('#ncTypeListTable').append('<tr class="clickable-row" id=' +i+'><td>'+ ncTypeList[i].typeCode +
+                            '</td><td>'+ isNull(ncTypeList[i].typeDesc) +
+                            '</td></tr>');
+                        }
+                    }
+                }
+
+                $("#ncTypeListTable").on('click', '.clickable-row',function(e){
+                    $(this).addClass('highlight').siblings().removeClass('highlight');
+                    selectedNcType = e.currentTarget.id;
+                    $('#ncTypeListOk').attr("disabled", false);
+                });
+                
+                $('#ipsn').on('change', function(){
+                    var selected = $(this).find("option:selected").val();
+                    tableRow = null;
+                    $('#selectAudit').hide();
+                    openCriteria();
+                    tableRow = 0;
+                });
+
+
+                $("#criteriaTable").on('click', '.clickable-row',function(e){
+                    $(this).addClass('highlight').siblings().removeClass('highlight');
+                    var target = e.currentTarget.id;
+                    if(tableRow != null){
+                        saveCriteriaRowInList(tableRow);
+                    }
+                    fillMemoText(target);
+                    tableRow = target;
+                    checkNcbuttonEnable();
+                });
+
+                function fillMemoText(id){    
+                    $('#criteriaInstructions').text("");
+                    $('#criteriaResults').val("");
+                    $('#criteriaInstructions').html(criteriaList[id].instructions);
+                    $('#criteriaResults').val(criteriaList[id].result);
+
+                }
+
+                function isNull(record)
+                {
+                    if (record == null){
+                        return " ";
+                    }
+                    else{                           
+                        return record;
+                    }
+                }
+
+                function isNumberNull(record)
+                {
+                    if (isNaN(record) || record === null){
+                        return 0;
+                    }
+                    else{                           
+                        return record;
+                    }
+                }
+
+                function isTrueFalse(record)
+                {
+                    if (record == "T"){
+                        return true;
+                    }
+                    else{                           
+                        return false;
+                    }
+                }
+
+                function cancelIpInspect(){
+
+                    ipsn = $('#ipsn').val()
+
+                    if(ipsn != "Select Sequence Number"){
+                        console.log("cancelling");
+                        tableRow = null;
+                        openCriteria();
+                        // openIdentification();
+                        // openAuditRemarks();
+                    }
+                }
+
+                function saveCriteriaRowInList(row){
+                    criteriaList[row].result = $('#criteriaResults').val();
+                    criteriaList[row].serialNumber = parseInt($('#serialNumber'+row).val());
+                    criteriaList[row].piece = $('#piece'+row).val();
+                    criteriaList[row].measure = parseInt($('#variable'+row).val());
+                    criteriaList[row].attribute = $('#passFail'+row).val();
+                    criteriaList[row].passQty = parseInt($('#passQty'+row).val());
+                    criteriaList[row].failQty = parseInt($('#failQty'+row).val());
+                    criteriaList[row].operationStatus = $('#operationStatus'+row).val();
+                    criteriaList[row].defectCode = $('#defectCode'+row).val();
+                }
+
+                function saveCriteriaRow(){
+                    if(tableRow != null){
+                        saveCriteriaRowInList(tableRow);
+                    }
+                    var ipsn = $('#ipsn').val();
+                    var open = indexedDB.open(ipsn,1);
+                    $('#criteriaCodes').empty();
+
+                    open.onsuccess = function(e) {
+                        var db = e.target.result;
+                        var tx = db.transaction(ipsn, "readwrite");
+                        var store = tx.objectStore(ipsn)
+
+                        var getInspectionDetail = store.get("inspectDetails");
+
+                        getInspectionDetail.onsuccess = function(){
+                            var inspectData =  getInspectionDetail.result;
+                            for (var row = 0; row < inspectData.specificCriteriaDTOList.length; row++) {
+                                if ( inspectData.specificCriteriaDTOList[row].result !== criteriaList[row].result) {
+                                    inspectData.specificCriteriaDTOList[row].result = criteriaList[row].result;
+                                    inspectData.specificCriteriaDTOList[row].isTextRevised = true;
+                                }
+                                inspectData.specificCriteriaDTOList[row].serialNumber = criteriaList[row].serialNumber;
+                                inspectData.specificCriteriaDTOList[row].piece = criteriaList[row].piece;
+                                inspectData.specificCriteriaDTOList[row].measure = criteriaList[row].measure;
+                                inspectData.specificCriteriaDTOList[row].attribute = criteriaList[row].attribute;
+                                inspectData.specificCriteriaDTOList[row].passQty = criteriaList[row].passQty;
+                                inspectData.specificCriteriaDTOList[row].failQty = criteriaList[row].failQty;
+                                inspectData.specificCriteriaDTOList[row].operationStatus = criteriaList[row].operationStatus;
+                                inspectData.specificCriteriaDTOList[row].defectCode = criteriaList[row].defectCode;
+                            }
+                            var updateCriteria = store.put(inspectData,"inspectDetails");
+                        }
+                    }
+                    tableRow = null;
+                    openCriteria();
+                }
+
+                    // function openAuditRemarks(){
+                    //     var amsn = $('#amsn').val();
+                    //     var open = indexedDB.open(amsn,1);
+
+                    //     open.onsuccess = function(e) {
+                    //         var db = e.target.result;
+                    //         var tx = db.transaction(amsn, "readwrite");
+                    //         var store = tx.objectStore(amsn)
+
+                    //         var getRemarks = store.get("auditRemarks");
+                            
+                    //         getRemarks.onsuccess = function(){
+                                
+                    //             $('#auditRemarks').val(getRemarks.result.text);
+                    //         }
+                            
+
+                    //     }   
+                    // }
+
+                function openCriteria(){
+
+                    var ipsn = $('#ipsn').val();
+                    if(ipsn == "Select Sequence Number") {
+                        return;
+                    }
+                    var open = indexedDB.open(ipsn,1);
+                    $('#criteriaCodes').empty();
+
+                    open.onsuccess = function(e) {
+                        var db = e.target.result;
+                        var tx = db.transaction(ipsn, "readwrite");
+                        var store = tx.objectStore(ipsn)
+
+                        if (user == null) {
+                            var getUser = store.get("user");
+                            getUser.onsuccess = function(){
+                                user = getUser.result;
+                            }
+                        }
+                        
+                        var getInspectionDetail = store.get("inspectDetails");
+
+                        getInspectionDetail.onsuccess = function(){
+                            inspectionData = getInspectionDetail.result;
+                            var inspectData = getInspectionDetail.result.ipRec;
+                            qtyMrb = inspectData.qtyMrb;
+                            $("#businessUnit").html('<b>Business Unit: </b>' + isNull(inspectData.businessUnit));
+                            $("#inspectResultsInspectionQuantity").html('<b>Inspection Quantity: </b>' + isNull(inspectData.lotQty));
+                            $("#inspectResultsOpenQuantity").html('<b>Open Quantity: </b>' + isNull(inspectData.openQuantity));
+                            $("#inspectResultsQuantityAccepted").html('<b>Quantity Accepted: </b>' + isNull(inspectData.qtyAccepted));
+                            $("#inspectResultsQuantityScrapped").html('<b>Quantity Scrapped: </b>' + isNull(inspectData.qtyScrap));
+                            $("#inspectResultsQuantityNcr").html('<b>Quantity NCR: </b>' + isNull(inspectData.qtyMrb));
+                            $("#inspectResultsDateInspectionStarted").html('<b>Date Inspection Started: </b>' + isNull(inspectData.dateInsp));
+                            $("#inspectResultsDateInspectionCompleted").html('<b>Date Inspection Completed: </b>' + isNull(inspectData.dateCompleted));
+                            $("#inspectResultsInspectedBy").html('<b>Inspected By: </b>' + isNull(inspectData.drilldownInspectedBy));
+                            $("#inspectResultsCountryOfOrigin").html('<b>Country of Origin: </b>' + isNull(inspectData.country));
+                            $("#inspectResultsAdditionalChanges").html('<b>Additional Changes: </b>' + isNull(inspectData.additionalChanges));
+
+                            $("#IdentificationPartNumber").html('<b>Part Number: </b>' + isNull(inspectData.partNumber));
+                            $("#IdentificationPartCriticality").html('<b>Part Criticality: </b>' + isNull(inspectData.partCriticalityCode));
+                            $("#IdentificationProductGroup").html('<b>Product Group: </b>' + isNull(inspectData.productGroup));
+                            $("#IdentificationFactoryCode").html('<b>Factory Code: </b>' + isNull(inspectData.factoryCode));
+                            $("#IdentificationOperationCode").html('<b>Operation Code: </b>' + isNull(inspectData.operationCode));
+                            $("#IdentificationStepOrder").html('<b>Step Order: </b>' + isNull(inspectData.stepOrder));
+                            $("#IdentificationDrawingNumber").html('<b>Drawing Number: </b>' + isNull(inspectData.drawingNumber));
+                            $("#IdentificationSalesOrderNumber").html('<b>Sales Order Number: </b>' + isNull(inspectData.salesOrderNumber));
+                            $("#IdentificationContract").html('<b>Contract: </b>' + isNull(inspectData.contract));
+                            $("#IdentificationInspectionQuantity").html('<b>Inspection Quantity: </b>' + isNull(inspectData.lotQty));
+                            $("#IdentificationPlanner").html('<b>Planner: </b>' + isNull(inspectData.partPlanner));
+                            $("#IdentificationDateInspectionStarted").html('<b>Date Inspection Started: </b>' + isNull(inspectData.dateInsp));
+                            $("#IdentificationManufacturingProcessRef").html('<b>Manufacturing Process Ref: </b>' + isNull(inspectData.mfgProcessRef));
+                            $("#IdentificationReInspection").val(inspectData.reinspect === "T" ? true : false);
+                            $("#IdentificationDateRevised").html('<b>Date Revised: </b>' + isNull(inspectData.dateModified));
+                            
+                            $("#IdentificationPartDescription").html('<b>Part Description: </b>' + isNull(inspectData.partDesc));
+                            $("#IdentificationCommodityCode").html('<b>Commodity Code: </b>' + isNull(inspectData.commRefNum));
+                            $("#IdentificationProductSubGroup").html('<b>Product Sub Group: </b>' + isNull(inspectData.productSubgroup));
+                            $("#IdentificationWareHouse").html('<b>Warehouse: </b>' + isNull(inspectData.warehouse));
+                            $("#IdentificationCurrentOperation").html('<b>Current Operation: </b>' + isNull(inspectData.currentOperation));
+                            $("#IdentificationSubStepOrder").html('<b>Sub Step Order: </b>' + isNull(inspectData.stepOrderSub));
+                            $("#IdentificationDrawingRevision").html('<b>Drawing Revision: </b>' + isNull(inspectData.drawingRev));
+                            $("#IdentificationSalesOrderLineNumber").html('<b>Sales Order Line Number: </b>' + isNull(inspectData.salesOrderLineNumber));
+                            $("#IdentificationProject").html('<b>Project: </b>' + isNull(inspectData.project));
+                            $("#IdentificationIpType").html('<b>IP Type: </b>' + isNull(inspectData.typeCode));
+                            $("#IdentificationDateReleased").html('<b>Date Released: </b>' + isNull(inspectData.orderDate));
+                            $("#IdentificationStartedBy").html('<b>Started By: </b>' + isNull(inspectData.startedBy));
+                            $("#IdentificationMfgPartNumber").html('<b>Mfg Part Number: </b>' + isNull(inspectData.mfgPartNumber));
+                            $("#IdentificationRevisedBy").html('<b>Revised By: </b>' + isNull(inspectData.whoModified));
+                            
+                            $("#IdentificationPartRevision").html('<b>Part Revision: </b>' + isNull(inspectData.partRevision));
+                            $("#IdentificationPartGroup").html('<b>Part Group: </b>' + isNull(inspectData.partGroup));
+                            $("#IdentificationLocationCode").html('<b>Location Code: </b>' + isNull(inspectData.location));
+                            $("#IdentificationWorkOrder").html('<b>Work Order: </b>' + isNull(inspectData.workOrder));
+                            $("#IdentificationCurrentOperationDescription").html('<b>Current Operation Description: </b>' + isNull(inspectData.currentOperDesc));
+                            $("#IdentificationWorkCenter").html('<b>Work Center: </b>' + isNull(inspectData.workCenter));
+                            $("#IdentificationProgramCode").html('<b>Program Code: </b>' + isNull(inspectData.programCode));
+                            $("#IdentificationCustomerNumber").html('<b>Customer Number: </b>' + isNull(inspectData.customerNumber));
+                            $("#IdentificationFracasIdentifier").html('<b>FRACAS Identifier: </b>' + isNull(inspectData.fracasIdentifier));
+                            $("#IdentificationHostOrderNumber").html('<b>Host Order Number: </b>' + isNull(inspectData.hostOrderNumber));
+                            $("#IdentificationDateCompletionScheduled").html('<b>Date Completion Scheduled: </b>' + isNull(inspectData.dueDate));
+                            $("#IdentificationWorkSupervisor").html('<b>Work Supervisor: </b>' + isNull(inspectData.workSupervisor));
+                            $("#IdentificationSupplierPartNumber").html('<b>Supplier Part Number: </b>' + isNull(inspectData.supplierPartNumber));
+                            $("#IdentificationRevision").html('<b>Revision: </b>' + isNull(inspectData.revision));
+                
+                            
+                            if(getInspectionDetail.result.specificCriteriaDTOList.length > 0){
+                                criteriaList = getInspectionDetail.result.specificCriteriaDTOList;
+                                console.log(criteriaList);
+                                for (var i=0;i<criteriaList.length;i++){
+                                    $('#criteriaCodes').append('<tr class="clickable-row" id='+i+'><td>'+ criteriaList[i].critCode +
+                                    '</td><td>'+ isNull(criteriaList[i].critDesc) +
+                                    '</td><td>'+ '<input type="text" validate-number id="serialNumber'+i+'" min="0" max="99" value='+ isNumberNull(criteriaList[i].serialNumber)+'>' +
+                                    '</td><td>'+ '<input type="text" id="piece'+i+'" size="4" value='+ isNull(criteriaList[i].piece)+'>' +
+                                    '</td><td>'+ '<input type="text" validate-number id="variable'+i+'" min="0" max="9999" value='+ isNumberNull(criteriaList[i].measure)+'>' +
+                                    '</td><td>'+ '<select id="passFail'+i+'" class="form-control update-view"></select>' +
+                                    '</td><td>'+ isNull(criteriaList[i].specMin) +
+                                    '</td><td>'+ isNull(criteriaList[i].specMax) +
+                                    '</td><td>'+ isNull(criteriaList[i].target) +
+                                    '</td><td>'+ '<input type="text" validate-number id="passQty'+i+'" min="0" max="999" value='+ isNumberNull(criteriaList[i].passQty)+'>' +
+                                    '</td><td>'+ '<input type="text" validate-number id="failQty'+i+'" min="0" max="999" value='+ isNumberNull(criteriaList[i].failQty)+'>' +
+                                    '</td><td>'+ '<select id="operationStatus'+i+'" class="form-control update-view"></select>' +
+                                    '</td><td>'+ '<select id="defectCode'+i+'" class="form-control update-view"></select>' +
+                                    '</td></tr>');
+                                }
+                                for(var a=0;a< $('#criteriaCodes tr').length;a++){
+                                    for(var i=0;i<getInspectionDetail.result.gOperationStatusList.length;i++){
+                                        $('#operationStatus'+a).append('<option>'+ getInspectionDetail.result.gOperationStatusList[i].statusCode +'</option>'); 
+                                    }
+                                    for(var i=0;i<getInspectionDetail.result.defectCodeList.length;i++){
+                                        $('#defectCode'+a).append('<option>'+ getInspectionDetail.result.defectCodeList[i].defectCode +'</option>'); 
+                                    }
+                                    $('#passFail'+a).append('<option>PASS</option>'); 
+                                    $('#passFail'+a).append('<option>FAIL</option>'); 
+                                    $('#passFail'+a).val(criteriaList[a].attribute);
+                                    $('#operationStatus'+a).val(criteriaList[a].operationStatus);
+                                    $('#defectCode'+a).val(criteriaList[a].defectCode);
+                                }
+                                var tableLength = $('#criteriaCodes').length;
+                                if(tableLength >= 1){
+                                    $('#0').addClass('highlight').siblings().removeClass('highlight');
+                                    fillMemoText(0);
+                                }
+                                totalPage = Math.floor((criteriaList.length - 1) / pageSize);
+                                showPage();
+                            }
+                            
+                        }
+                    }
+
+                    return;
+
+                }
+
+                function openNcTypeSelectModal() {
+                    showPageAllNcTypeList();
+                    $('#ncTypeSelectModal').modal('show');
+                }
+
+                function createNC () {
+                    let failedCriteriaList = getAvailableNcCriteria();
+                    
+                    let serials = [];
+                    failedCriteriaList.forEach( row =>{
+                        if ( row.serialNumber ) {
+                            serials.push( row.serialNumber );
+                        }
+                    } );
+                    serials = serials.filter((x, i, a) => a.indexOf(x) == i);
+
+                    //Make a list of unique serial numbers for the TraceableElements.
+                    var traceableElements = [];
+                    serials.forEach( sn => {
+                        const transactSN = inspectionData.serialList.findIndex(row=>row.serialNum === sn);
+                        if (transactSN != -1) {
+                            traceableElements.push( {
+                                "businessUnit":      inspectionData.ipRec.businessUnit,
+                                "transactSn":        0,
+                                "serialNumber":      sn,
+                                "dateCode":          null,
+                                "heatCode":          null,
+                                "lotCode":           null,
+                                "traceCode":         null,
+                                "quantity":          1,
+                                "modLinkTransactSn": inspectionData.serialList[transactSN].ipTransactSn,
+                                "modLinkFrom":       "IP"
+                            } );
+                        }
+                    } );
+
+                    var defects = [];
+
+                    
+                    failedCriteriaList.forEach(row => {
+                        if ( row.instructions ) { //null because this.ipRecordData.ipTypeObj.critInstToNc is "F"alse.
+                            const instruct = row.instructions;
+                            row.instructions = "";
+                            if ( inspectionData.ipTypeObj.critInstHeaderToNc === 'T' ) {
+                                row.instructions = "Criteria Instructions: \n";
+                            }
+                            let wrapped = $( "<div>" + instruct + "</div>" );
+                            wrapped.find( "meta" ).remove();
+                            wrapped.find( "title" ).remove();
+                            row.instructions = row.instructions.concat( wrapped.html() );
+                        } else {
+                            row.instructions = "";
+                        }
+
+                        let resultText = "";
+                        if ( inspectionData.ipTypeObj.critRmrkToNc === 'T' ) {
+                            if ( inspectionData.ipTypeObj.critRmrkHeaderToNc ) {
+                                resultText = "Remarks: \n";
+                            }
+                            resultText = resultText.concat( row.result ? row.result : "" );
+                        } 
+                        var currentCriteria = failedCriteriaList.filter( r =>{
+                                return ( r.critCode === row.critCode ) && ( r.critSN === row.critSN ) && ( r.critType === row.critType ) && ( r.serialNumber );
+                            } );
+                            var serials_ = [];
+                            if ( this.traceableRecord ) {
+                                currentCriteria.forEach( r =>{
+                                    serials_.push( r.serialNumber );
+                                } );
+                                serials_ = serials_.filter((x, i, a) => a.indexOf(x) == i);
+                            }
+                            var critHeader = "";
+                            if ( row.measurementType === 'V' ) {
+                                critHeader = "Criteria Code: ".concat( row.critCode ).concat( " | Criteria Description: " )
+                                    .concat( row.critDesc ).concat( " | Min: " ).concat( row.specMin ).concat( " | Target: " ).concat( row.target )
+                                    .concat( " | Max: " ).concat( row.specMax ).concat( "\n" );
+                                let measurements = inspectionData.specificCriteriaDTOList.filter( c => {
+                                    return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;
+                                } );
+                                measurements.forEach( m =>{
+                                    if ( m.serialNumber ) {
+                                        critHeader = critHeader.concat( "SN: " ).concat( m.serialNumber ).concat( " | " );
+                                    }
+                                    critHeader = critHeader.concat( "Piece: " ).concat( m.piece )
+                                        .concat( " |  Variable: " ).concat( m.measure ).concat( "\n" );
+                                } );
+                            }
+                            defects.push( {
+                                "critCode":        row.critCode,
+                                "critSN":          row.critSN,
+                                "critType":        row.critType,
+                                "defectCode":      row.defectCode,
+                                "failQty":         row.failQty,
+                                "instructions":    row.instructions,
+                                "defectLocation":  "",
+                                "remarks":         resultText,
+                                "measurementText": critHeader,
+                                "loginId":         inspectionData.ipRec.loginId,
+                                "modLinkFrom":     "IP",
+                                "modLinkSn":       inspectionData.ipRec.ipsn,
+                                "serials":         serials_
+                            } );
+                    });
+
+                    nonconformanceListDto = {
+                        "ncsn":                0,
+                        "modLinkSn":           inspectionData.ipRec.ipsn,
+                        "modLinkFrom":         "IP",
+                        "isSerialized":        inspectionData.ipRec.isSerialized == "T",
+                        "lotQty":              inspectionData.ipRec.lotQty,
+                        "ncType":              selectedNcType ? ncTypeList[selectedNcType].typeCode : "",
+                        "ncTypeRev":           selectedNcType ? ncTypeList[selectedNcType].typeRev : 0,
+                        "traceableElements":   traceableElements,
+                        "defects":             defects,
+                        "factoryCode":         inspectionData.ipRec.factoryCode, //JPC 4/12/16 ID#32343 use IP fields to create NC.
+                        "location":            inspectionData.ipRec.location,
+                        "programCode":         inspectionData.ipRec.programCode,
+                        "workCenter":          inspectionData.ipRec.workCenter,
+                        "contract":            inspectionData.ipRec.contract,
+                        "commRefNum":          inspectionData.ipRec.commRefNum,
+                        "project":             inspectionData.ipRec.project,
+                        "partCriticalityCode": inspectionData.ipRec.partCriticalityCode,
+                        "drawingRev":          inspectionData.ipRec.drawingRev
+                    };
+                    if ( inspectionData.serialList && inspectionData.serialList.length > 0 ) {
+                        //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
+                        createNewNCFromIP();
+                    } else {
+                        if ( nonconformanceListDto.defects.length === 1) {
+                            nonconformanceListDto.ncQty = nonconformanceListDto.defects[0].failQty;
+                        } else {
+                            let failedFullQty = nonconformanceListDto.defects.some( defect =>{
+                                return defect.failQty == this.inspectionData.ipRec.lotQty;
+                            } );
+                            if ( failedFullQty ) {
+                                nonconformanceListDto.ncQty = this.inspectionData.ipRec.lotQty;
+                            }
+                        }
+                        
+                        if ( nonconformanceListDto.lotQty == 1 ) {
+                            nonconformanceListDto.ncQty = 1;
+                            nonconformanceListDto.inspectionQty = 1;
+                            createNewNCFromIP();
+                        } else {
+                            openNcQtySelectModal();
+                        }
+
+                        // this.entryStateParams.businessUnit = this.ipRecordData.businessUnit;
+                        // this.entryStateParams.ipsn = this.ipRecordData.ipsn;
+                    }
+                }
+                    
+                function openNcQtySelectModal() {
+                    $('#ncQtySelect').modal('show');
+                    $('#ncLotQtyForm').val(inspectionData.ipRec.lotQty);
+                    $('#ncInspectionQtyForm').val(inspectionData.ipRec.lotQty);
+                    $("#ncQtyForm").attr({
+                        "max" : inspectionData.ipRec.lotQty,
+                        "min" : 0
+                    });
+                }
+                function ncQtySelectModalClickOk() {
+                    nonconformanceListDto.lotQty = $('#ncLotQtyForm').val();
+                    nonconformanceListDto.inspectionQty = $('#ncInspectionQtyForm').val();
+                    nonconformanceListDto.ncQty = $('#ncQtyForm').val();
+                    createNewNCFromIP();
+                }
+                    
+                function createNewNCFromIP () {
+                    let ncQtyNc = 0;
+                    let ncLotQty = 0;
+                    let ncInspQty = 0;
+                    if ( inspectionData.ipRec.isSerialized == "T" ) {
+                        for ( let i = 0; i < nonconformanceListDto.defects.length ;i++ ) {
+                            ncQtyNc = ncQtyNc + nonconformanceListDto.defects[i].failQty;
+                        }
+                        ncLotQty = nonconformanceListDto.lotQty;
+                        ncInspQty = ncQtyNc;
+                    } else {
+                        ncQtyNc = nonconformanceListDto.ncQty;
+                        ncInspQty = nonconformanceListDto.inspectionQty;
+                        ncLotQty = nonconformanceListDto.lotQty;
+                    }
+                    nonconformanceListDtoFinal = {
+                        "ncnumber":          "",
+                        "businessUnit":      inspectionData.ipRec.businessUnit,
+                        "loginId":           user,
+                        "modLinkFrom":       "IP",
+                        "modLinkSn":         inspectionData.ipRec.ipsn,
+                        "defects":           nonconformanceListDto.defects,
+                        "traceableElements": nonconformanceListDto.traceableElements,
+                        "operationCode":     inspectionData.ipRec.operationCode,
+                        "stepOrder":         inspectionData.ipRec.stepOrder,
+                        "stepOrderSub":      inspectionData.ipRec.stepOrderSub,
+                        "workOrder":         inspectionData.ipRec.workOrder,
+                        "ncPn":              inspectionData.ipRec.partNumber,
+                        "ncPnRev":           inspectionData.ipRec.partRevision,
+                        "ncType":            nonconformanceListDto.ncType,
+                        "ncTypeRev":         nonconformanceListDto.ncTypeRev,
+                        "ncQtyInsp":         ncInspQty,
+                        "ncQtyNc":           ncQtyNc,
+                        "ncLotQty":          ncLotQty,
+                        "isFromSFE":         true,
+                        "isIPReinspect":     inspectionData.ipRec.reinspect == "T"
+                    };
+
+                    
+                    $('#ipInspect').hide();
+                    $('#nc').show();
+                    $('#discrepancyTab').hide();
+                    totalDiscrepancy = nonconformanceListDtoFinal.defects.length - 1;
+                    populateIdentification();
+                    
+                }
+
+                function saveNcEdits() {
+                    var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+                    window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
+                    window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+
+                    if (!window.indexedDB) {
+                        window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB);
+                    }
+
+                    var ipsn = $('#ipsn').val();
+                    var open = indexedDB.open(ipsn,1);
+                    $('#criteriaCodes').empty();
+
+                    open.onsuccess = function(e) {
+                        var db = e.target.result;
+                        var tx = db.transaction(ipsn, "readwrite");
+                        var store = tx.objectStore(ipsn)
+
+                        var getInspectionDetail = store.get("inspectDetails");
+                        getInspectionDetail.onsuccess = function(){
+                            var inspectData =  getInspectionDetail.result;
+                            if (!inspectData.nonconformanceListDto) {
+                                inspectData.nonconformanceListDto = [];
+                            }
+                            inspectData.nonconformanceListDto.push(nonconformanceListDtoFinal);
+                            var updateCriteria = store.put(inspectData,"inspectDetails");
+                            openCriteria();
+                            isInDiscrepancy = false;
+                            $('#nc').hide();
+                            $('#ipInspect').show();
+                        }
+                    }
+
+                }
+
+                function populateIdentification() {
+                    //$('#ncSummary').val(nonconformanceListDto.ncSum);
+                    $('#workOrder').val(inspectionData.ipRec.workOrder);
+                    $('#operationCode').val(inspectionData.ipRec.operationCode);
+                    $('#ncInspector').val(user);
+                    $('#ncLotQty').val(nonconformanceListDtoFinal.ncLotQty);
+                    $('#ncQtyNc').val(nonconformanceListDtoFinal.ncQtyNc);
+                    $('#ncQtyInsp').val(nonconformanceListDtoFinal.ncQtyInsp);
+                    $('#ncPn').val(inspectionData.ipRec.partNumber);
+                    $('#modLinkFrom').val("IP");
+                    $('#modLinkSn').val(inspectionData.ipRec.ipsn);
+                    $('#originatingWorkOrder').val(inspectionData.ipRec.workOrder);
+                }
+
+                function populateDiscrepancy() {
+                    //$('#ncSummary').val(nonconformanceListDto.ncSum);
+                    $('#ncLetter').val(String.fromCharCode(65 + currentDiscrepancy));
+                    $('#letterHighest').val(String.fromCharCode(65 + totalDiscrepancy));
+                    $('#defectCode').val(nonconformanceListDtoFinal.defects[currentDiscrepancy].defectCode);
+                    $('#lineQty').val(nonconformanceListDtoFinal.defects[currentDiscrepancy].serials.length);
+                    $('#defectQty').val(nonconformanceListDtoFinal.defects[currentDiscrepancy].failQty);
+                    $('#ncDesc').val(nonconformanceListDtoFinal.defects[currentDiscrepancy].remarks);
+                    $('#loginid').val(user);
+
+                    if (currentDiscrepancy == 0) {
+                        $('#firstDiscrepancyButton').attr("disabled", true);
+                        $('#prevDiscrepancyButton').attr("disabled", true);
+                    } else {
+                        $('#firstDiscrepancyButton').attr("disabled", false);
+                        $('#prevDiscrepancyButton').attr("disabled", false);
+                    }
+                    if (currentDiscrepancy == totalDiscrepancy) {
+                        $('#lastDiscrepancyButton').attr("disabled", true);
+                        $('#nextDiscrepancyButton').attr("disabled", true);
+                    } else {
+                        $('#lastDiscrepancyButton').attr("disabled", false);
+                        $('#nextDiscrepancyButton').attr("disabled", false);
+                    }
+                }
+
+                $(".input-sm").change(function(e){
+                    var fieldChanged = e.currentTarget.id;
+                    if (!fieldChanged.toLowerCase().endsWith("form") ) {
+                        var changedVal = null;
+                        if (e.currentTarget.classList.contains('capitalize')) {
+                            changedVal = $('#' + fieldChanged).val().toUpperCase();
+                        } else {
+                            changedVal= $('#' + fieldChanged).val();
+                        }
+                        if (!isInDiscrepancy) {
+                            nonconformanceListDtoFinal[fieldChanged] = changedVal;
+                        } else { 
+                            nonconformanceListDtoFinal.defects[currentDiscrepancy][fieldChanged] = changedVal;
+                        }
+                    }
+                });
+
+                $("#ncDesc").change(function(e){ 
+                    nonconformanceListDtoFinal.defects[currentDiscrepancy].remarks = $('#' + fieldChanged).val();
+                });
+
+                $("#ncInvestigation").change(function(e){ 
+                    nonconformanceListDtoFinal.defects[currentDiscrepancy].ncInvestigation = $('#' + fieldChanged).val();
+                });
+
+                $('#identificationA').on('click', function(){
+                    console.log("Clicked I ");
+                    isInDiscrepancy = false;
+                    $('#identificationTab').show();
+                    $('#discrepancyTab').hide();
+                    populateIdentification();
+                });
+                $('#discrepancyA').on('click', function(){
+                    console.log("Clicked D ");
+                    isInDiscrepancy = true;
+                    $('#identificationTab').hide();
+                    $('#discrepancyTab').show();
+                    populateDiscrepancy();
+                });
+                
+                function firstIP () {
+                    currentPageNo = 0;
+                    showPage();
+                }
+                
+                function nextIP () {
+                    if(currentPageNo < totalPage) {
+                        currentPageNo += 1;
+                        showPage();
+                    }
+                }
+                
+                function prevIP () {
+                    if(currentPageNo > 0) {
+                        currentPageNo -= 1;
+                        showPage();
+                    }
+                }
+                
+                function lastIP () {
+                    currentPageNo = totalPage;
+                    showPage();
+                }
+
+                function firstDiscrepancy () {
+                    currentDiscrepancy = 0;
+                    populateDiscrepancy();
+                }
+                
+                function nextDiscrepancy () {
+                    if(currentDiscrepancy < totalDiscrepancy) {
+                        currentDiscrepancy += 1;
+                        populateDiscrepancy();
+                    }
+                }
+                
+                function prevDiscrepancy () {
+                    if(currentDiscrepancy > 0) {
+                        currentDiscrepancy -= 1;
+                        populateDiscrepancy();
+                    }
+                }
+                
+                function lastDiscrepancy () {
+                    currentDiscrepancy = totalDiscrepancy;
+                    populateDiscrepancy();
+                }
+                
+                function showPage() {
+                    var firstRow = true;
+                    for (var i = 0; i < criteriaList.length; i++) {
+                        $('#'+i).hide();
+
+                        if ( Math.floor(i/pageSize) === currentPageNo) {
+                            $('#'+i).show();
+                            if (firstRow) {
+                                firstRow = false;
+                                $('#'+i).addClass('highlight').siblings().removeClass('highlight');
+                                tableRow = i;
+                                fillMemoText(tableRow);
+                                checkNcbuttonEnable();
+                            }
+                        }
+                    }
+                    if (currentPageNo == 0) {
+                        $('#firstIpButton').attr("disabled", true);
+                        $('#prevIpButton').attr("disabled", true);
+                    } else {
+                        $('#firstIpButton').attr("disabled", false);
+                        $('#prevIpButton').attr("disabled", false);
+                    }
+                    if (currentPageNo == totalPage) {
+                        $('#lastIpButton').attr("disabled", true);
+                        $('#nextIpButton').attr("disabled", true);
+                    } else {
+                        $('#lastIpButton').attr("disabled", false);
+                        $('#nextIpButton').attr("disabled", false);
+                    }
+                }
+
+                function showPageAllNcTypeList() {
+                    for (var i = 0; i < ncTypeList; i++) {
+                        $('#'+i).show();
+                    }
+                }
+
+                function getAvailableNcCriteria () {
+                    var ncExists = false;
+                    var failedCriteriaTemp = [];
+                    var failedCriteria = [];
+                    //Create list of all failed criteria not already used in a NC.
+                    let critList = criteriaList.filter( c => {
+                        let serialAvailable = false;
+                        //JPC 4/7/16 ID#31949 if serialized then find the criteria's serial number in seriallist
+                        if ( inspectionData.serialList && inspectionData.serialList.length > 0 ) {
+                            //if the serial number doesn't have a childncsn then the criteria can be used for nc generation.
+                            let childNcsn = 0;
+                            let found = false;
+                            for ( let i = 0; i < inspectionData.serialList.length && !found; i++ ) {
+                                if ( inspectionData.serialList[i].serialNum === c.serialNumber ) {
+                                    found = true;
+                                    childNcsn = inspectionData.serialList[i].childNcsn;
+                                    if (childNcsn == null) {
+                                        childNcsn = 0;
+                                    }
+                                }
+                            }
+                            serialAvailable = childNcsn <= 0 ;
+                        }
+                        //set ncExists parameter to true if there is a NC associated to the criteria
+                        if ( c.childNcsn > 0 ) {
+                            ncExists = true;
+                        }
+                        let criteriaHasNoChildNcsn = c.childNcsn == null || c.childNcsn <= 0;
+                        //return c.defectCode && c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable ) && !c.failed; //JPC 4/6/16 ID#31949
+                        if (c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable )) {
+                            failedCriteriaTemp.push(c);
+                        }
+                    } );
+                    //this.failedCritList = critList;
+                    let prevCrit = {};
+                    //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
+                    failedCriteriaTemp.forEach( c => {
+                        let crit = {
+                            "critCode":   c.critCode,
+                            "critSN":     c.critSN,
+                            "critType":   c.critType,
+                            "critSerial": c.serialNumber
+                        };
+                        let diff = JSON.stringify(crit) !== JSON.stringify(prevCrit) 
+                        if ( diff ) {
+                            prevCrit = crit;
+                            c.consumed = false; //Mark criteria as not yet used in a NC.
+                            failedCriteria.push( c );
+                        }
+                    } );
+                    return failedCriteria;
+                }
+
+                function checkNcbuttonEnable() {
+                    let failIndex = criteriaList.findIndex(row => row.attribute === "FAIL");
+                    if (failIndex < 0) {
+                        $('#createNcButton').attr("disabled", true);
+                    } else {
+                        $('#createNcButton').attr("disabled", false);
+                    }
+                }
+
+            </script>
+    </div> 
+    
+</div>
+

@@ -1,0 +1,27 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryProgram()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="row">
+                <div class="col-md-12 has-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].PROGRAM_CODE}}</label>
+                    <input id='programToNotificationRelationQuery1' type="text" class="form-control uppercase" capitalize="true" [(ngModel)]="domain.queryData.programCode" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '7b76b4c88c9500c1f15e22edf47cc498d12f823618c75feb7a0c2ee3c17c9804:0')" >
+                    <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 27px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                    <div class="col-md-12 has-feedback">
+                        <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                        <input id='programToNotificationRelationQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.programDesc" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '7b76b4c88c9500c1f15e22edf47cc498d12f823618c75feb7a0c2ee3c17c9804:1')">
+                    </div>
+                </div>
+        </div>
+    </div>
+</tip-code-maintenance-query>
+
+<tip-program-find-form *ngIf="programFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>

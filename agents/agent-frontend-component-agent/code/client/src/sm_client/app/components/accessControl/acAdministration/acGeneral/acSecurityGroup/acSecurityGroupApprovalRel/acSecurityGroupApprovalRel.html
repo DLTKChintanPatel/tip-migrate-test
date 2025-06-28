@@ -1,0 +1,70 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_secGrpToApproval">
+    <div class="row ">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button id='acSecurityGroupApprovalRelButton1' class="btn btn-sm" attr.title="{{vari[0].NEW}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || relationDataEdited == true || domain.viewOnly)"
+                    (click)="addSecurityGroupRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='acSecurityGroupApprovalRelButton2' class="btn btn-sm" attr.title="{{vari[0].DELETE}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || relationDataEdited == true || domain.viewOnly || disableDeleteButton || !selectedRelation || secGrpToApprRelationGridData.length === 0)"
+                    (click)="deleteSecurityGroupRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='acSecurityGroupApprovalRelButton3' class="btn btn-sm" attr.title="{{vari[0].SAVE}}" [disabled]="relationDataEdited == false || domain.viewOnly"
+                    (click)="saveSecurityGroupRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='acSecurityGroupApprovalRelButton4' class="btn btn-sm" attr.title="{{vari[0].CANCEL}}" [disabled]="relationDataEdited == false || domain.viewOnly"
+                    (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid #secGrpToApprRelationGridComponent
+                [gridContainer]="gridListContainer" 
+                [gridConfig]="gridListConfig" 
+                [results]="secGrpToApprRelationGridData"
+                [lang]="vari[0]" 
+                [templates]="[
+                    {
+                        templateName: 'approvalGroupViewTemplate',
+                        template: approvalGroupViewTemplate
+                    },
+                    {
+                        templateName: 'approvalGroupEditTemplate',
+                        template: approvalGroupEditTemplate
+                    },
+                ]"
+                ></tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #approvalGroupViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openApprovalGroupFindForm(options.rowIndex)">
+        </i>   
+    </div>
+</ng-template>
+
+<ng-template #approvalGroupEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.approvalGroup" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChanged($event, options)">
+        </dx-text-box>
+        <i  class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openApprovalGroupFindForm(options.rowIndex)"></i> 
+    </div>
+</ng-template>
+
+<tip-reassignee-find-form 
+    [lang]="vari[0]" 
+    [fromModuleScreen]="fromModuleScreen" 
+    [approvalOnly]="true"
+    [parentScope]="thisContext">
+</tip-reassignee-find-form>

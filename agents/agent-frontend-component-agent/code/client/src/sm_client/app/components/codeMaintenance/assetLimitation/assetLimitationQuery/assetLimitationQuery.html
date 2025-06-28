@@ -1,0 +1,29 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" attr.title="{{vari[0].ASSET_LIMITATION}}">{{vari[0].ASSET_LIMITATION}}</label>
+                    <input id='assetLimitationQuery1' type="text" maxlength="15" class="form-control" [(ngModel)]="domain.queryData.toolLimitationCode"
+                        capitalize="true" id="toolLimitationCode" name="toolLimitationCode" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].TOOL_LIMITATION_CODE, 'Tool_Limitation_Code')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.toolLimitationDesc" id="toolLimitationDesc"  autocomplete="off"
+                    name="toolLimitationDesc"  (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '0a7e676632284f201787bba6e0febd75994012f8353e1ba830d5def795685b15:1')" />
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

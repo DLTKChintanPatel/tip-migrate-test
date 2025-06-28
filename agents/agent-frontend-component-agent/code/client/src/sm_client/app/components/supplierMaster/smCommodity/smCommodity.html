@@ -1,0 +1,38 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="SMListParentId" class="white-bk">
+         <div class="row">
+            <div class="col-sm-7">
+                <button id='smCommodityButton1' class="btn btn-default" [disabled]="isSmCommodityViewOnly" (click)="clickAdd()">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+                <button id='smCommodityButton2' class="btn btn-default" [disabled]="isSmCommodityViewOnly || disableDeleteButton()" (click)="clickDelete()">
+                    <span class="glyphicon glyphicon-minus"></span>
+                </button>
+                <button id='smCommodityButton3' class="btn btn-default" (click)="clickCancel()" [disabled]="isSmCommodityViewOnly || gridCancelDisable">
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button>
+            </div>
+        </div>
+        <tip-grid #smCommodityGrid
+            [gridContainer]="smCommodityGridContainer"
+            [gridConfig]="smCommodityGridConfig"
+            [stateGenericName]="smCommodityGenericName"
+            [gridHelper]="smCommodityGridHelper"
+            [results]="smCommodityGridData"
+            [lang]="vari[0]"
+            [templates]="[
+                {templateName: 'whoModifiedViewTemplate', template: whoModifiedViewTemplate},
+            ]">
+        </tip-grid>
+    </div>
+</div>
+
+<ng-template #whoModifiedViewTemplate let-options="options">
+    <div *ngIf="options.data.whoModified">
+        {{options.data.whoModified}}
+        <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownRevisedBy(options.value)"></i>
+    </div>
+</ng-template>
+
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>

@@ -1,0 +1,405 @@
+// LINT_TAG 3DDA6C64DECEA382E96AE30EF017FEAC705A77AAC4A43E15B9C8FB4822CB77E
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+import com.tiptech.tipqadatamodel.dao.EmailDAO;
+import com.tiptech.tipqadatamodel.dao.GEscalationDocumentDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.DmChildDocs;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmPwadmin;
+import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
+import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GEscalationDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.util.DebugUtility;
+import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import static java.util.Objects.isNull;
+
+/**
+ *
+ * @author Ryali
+ */
+
+@Service( value = "GEscalationDocumentService" )
+@Scope( "singleton" )
+public class GEscalationDocumentService {
+    
+    final static Logger logger = LogManager.getLogger( GEscalationDocumentService.class );
+
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private BusinessUnitService businessUnitService;
+
+    @Autowired
+    DMDocumentDAO dmDocumentDAO;
+
+    @Autowired
+    private DMTypeDAO dmTypeDAO;
+
+    @Autowired
+    private EmailDAO emailDAO;
+
+    @Autowired
+    private SecurityDAO securityDAO;
+
+    @Autowired
+    private UserDAO userDAO;
+
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    GEscalationDocumentDAO gEscalationDocumentDAO;
+
+    public List<GEscalationDocumentResultDTO> getGEscalationDocumentList ( GEscalationDocumentQueryRequestDTO req ) throws Exception {
+
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        if ( isNull( allowDenyMap ) ) {
+            throw new IllegalArgumentException( DebugUtility.objToString( allowDenyMap, Map.class ) );
+        }
+        List<String> dmTypes = allowDenyMap.get( "DMTypesView" );
+        DmPwadmin dmPwAdmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), req.getBusinessUnit(), DmPwadmin.class );
+        List<GEscalationDocumentResultDTO> responseList = null;
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits( req.getBusinessUnit() );
+        responseList = gEscalationDocumentDAO.getGEscalationDocumentQueryList( req, businessUnitList, dmTypes, dmPwAdmin );
+
+        return responseList;
+    }
+    
+    public dmPwAdminResponseDTO getPwadmin ( pwAdminRequestDTO request ) throws Exception {
+        DmPwadmin dmPwAdmin = securityDAO.getPwadmin( userInfo.getSecurityGroups(), request.getBusinessUnit(), DmPwadmin.class );
+        dmPwAdminResponseDTO response = new dmPwAdminResponseDTO();
+        response.setDmPwadmin( dmPwAdmin );
+        return response;
+    }
+    
+    public DMTypeResponseDTO getDmType ( DmTypeRequestDTO request ) throws Exception {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits( request.getBusinessUnit() );
+        DmType dmType = dmTypeDAO.getDmType( businessUnitList, request.getDmType() );
+        DMTypeResponseDTO response = new DMTypeResponseDTO();
+        response.setDmType( dmType );
+        return response;
+    }
+    
+    public DMTypeListResponseDTO getDmTypeList ( DmTypeListRequestDTO request ) throws Exception {
+
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> dmTypes = allowDenyMap.get( "DMTypesCreate" );
+        if(dmTypes == null || dmTypes.isEmpty()) {
+            throw new IllegalStateException(PropertyUtil.getString("NO_DOC_TYPE_DEFINED"));        
+        }
+        List<DmType> dmTypeList = dmTypeDAO.getDmTypeList( request.getBusinessUnit(), dmTypes, null  );
+        DMTypeListResponseDTO response = new DMTypeListResponseDTO();
+        response.setDmTypeList( dmTypeList );
+        return response;
+    }
+    
+    public DocumentFamilyViewResponseDTO getDocumentFamilyView ( DocumentFamilyViewRequestDTO req ) throws IllegalAccessException, InvocationTargetException {
+        DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
+
+        //Get a parent level dm document
+        DmDocument upperLevel = gEscalationDocumentDAO.getupperLevelDocument( req.getBusinessUnit(), req.getDmsn() );
+
+        DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews( upperLevel );
+
+        //setting parent record for tree view with parentId of 0(top node)
+        List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
+        DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
+        BeanUtils.copyProperties( parentTree, upperLevel );
+        parentTree.setKeyId( upperLevel.getDmsn() );
+        parentTree.setParentId( 0L );
+        tempTree.add( parentTree );
+        tempResponse.setDocumentFamilyTreeView( tempTree );
+
+        response = tempResponse;
+
+        return response;
+    }
+    
+    public DocumentFamilyViewResponseDTO documentFamilyViews ( DmDocument req ) throws IllegalAccessException, InvocationTargetException {
+        DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
+        DocumentFamilyNodeView responseChart = new DocumentFamilyNodeView();
+        DocumentFamilyNodeView childChart = new DocumentFamilyNodeView();
+        List<DocumentFamilyNodeView> chartChildren = new ArrayList<>();
+        List<DocumentFamilyTreeView> responseTree = new ArrayList<>();
+
+        //Get ChildUseGroup number 
+        DmChildDocs dmChildDocs = gEscalationDocumentDAO.getDMChildUseGroup( req.getBusinessUnit(), req.getDmsn(), req.getDocRev() );
+
+        if ( dmChildDocs != null) {
+            List<DMLowerLevelDocumentResponseDTO> lowerList = gEscalationDocumentDAO.getDMLowerLevelDocuments( req.getBusinessUnit(),
+                    req.getDmsn(), userInfo.getLoginId(), dmChildDocs.getChildUseGroup());
+            for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
+                DmDocument upperLevel = gEscalationDocumentDAO.getupperLevelDocument( lowerList1.getBusinessUnit(), lowerList1.getChildDmsn() );
+                DocumentFamilyNodeView tempChart = new DocumentFamilyNodeView();
+                DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
+
+                BeanUtils.copyProperties( tempTree, upperLevel );
+                tempTree.setParentId( req.getDmsn() );
+                if ( "T".equals( lowerList1.getDocSuperseded() ) ) {
+                    tempChart.setClassName( "supersededDoc" );
+                } else if ( "OBS".equals( lowerList1.getDmStatus() ) ) {
+                    tempChart.setClassName( "obsoleteDoc" );
+                }
+                tempChart.setDescription( DMViewerNodeStgGen( lowerList1.getDmsn(), lowerList1.getDocRev(), lowerList1.getDmStatus(), lowerList1.getDocTitle(), lowerList1.getOwnedByParent(), lowerList1.getDocumentRevision(), lowerList1.getDmTypeCode(), null, lowerList1.getDmReferenceDoc(), lowerList1.getDocumentIdentifier() ) );
+
+                if ( upperLevel != null ) {
+                    DocumentFamilyViewResponseDTO responseTemp = new DocumentFamilyViewResponseDTO();
+                    responseTemp = documentFamilyViews( upperLevel );
+                    childChart = responseTemp.getDocumentFamilyNodeView();
+                    chartChildren.add( childChart );
+                    BeanUtils.copyProperties( tempTree, upperLevel );
+                    tempTree.setKeyId( upperLevel.getDmsn() );
+                    responseTree.add( tempTree );
+                    responseTree.addAll( responseTemp.getDocumentFamilyTreeView() );
+
+                } else {
+                    chartChildren.add( tempChart );
+
+                    //Dev Extreme required a keyId to keep from matching with upperlevel ulsn turn negative
+                    tempTree.setKeyId( ( upperLevel.getDmsn() * -1 ) );
+                    responseTree.add( tempTree );
+                }
+            }
+        }
+
+        if ( "T".equals( req.getDocSuperseded() ) ) {
+            responseChart.setClassName( "supersededDoc" );
+        } else if ( "OBS".equals( req.getDmStatus() ) ) {
+            responseChart.setClassName( "obsoleteDoc" );
+        }
+        responseChart.setDescription( DMViewerNodeStgGen( req.getDmsn(), req.getDocRev(), req.getDmStatus(), req.getDocTitle(), null, req.getDocumentRevision(), req.getDmTypeCode(), null, req.getDmReferenceDoc(), req.getDocumentIdentifier() ) );
+        responseChart.setChildren( chartChildren );
+
+        response.setDocumentFamilyTreeView( responseTree );
+
+        response.setDocumentFamilyNodeView( responseChart );
+
+        return response;
+    }
+    
+    public String DMViewerNodeStgGen ( Long dmsn, String docRev, String dmStatus, String docTitle, String ownedByParent, String documentRevision, String dmTypeCode, String dmCategory, String dmReferenceDoc, String documentIdentifier ) {
+        String response = "";
+        if ( dmsn != null ) {
+            response += ( "DMSN: " + dmsn + "</br>" );
+        }
+        if ( docRev != null ) {
+            response += ( "DM Revision: " + docRev + "</br>" );
+        }
+        if ( dmStatus != null ) {
+            response += ( "Status: " + dmStatus + "</br>" );
+        }
+        if ( docTitle != null ) {
+            response += ( "Title: " + docTitle + "</br>" );
+        }
+        if ( ownedByParent != null ) {
+            response += ( "Owned By Parent: " + ownedByParent + "</br>" );
+        }
+        if ( documentRevision != null ) {
+            response += ( "Document Revision: " + documentRevision + "</br>" );
+        }
+        if ( dmTypeCode != null ) {
+            response += ( "DM Type Code: " + dmTypeCode + "</br>" );
+        }
+        if ( dmCategory != null ) {
+            response += ( "DM Category Code: " + dmCategory + "</br>" );
+        }
+        if ( dmReferenceDoc != null ) {
+            response += ( "Reference Document: " + dmReferenceDoc + "</br>" );
+        }
+        if ( documentIdentifier != null ) {
+            response += ( "Identifier: " + documentIdentifier + "</br>" );
+        }
+
+        return response;
+    }
+    
+    public ApplyDMTemplateResponseDTO applyDMTemplate ( ApplyDMTemplateRequestDTO req ) {
+        ApplyDMTemplateResponseDTO response = new ApplyDMTemplateResponseDTO();
+        DMAttachmentRequestDTO dmAttachReq = new DMAttachmentRequestDTO();
+        dmAttachReq.setBusinessUnit( req.getDmsnBusinessUnit() );
+        dmAttachReq.setMasterBusinessUnit( businessUnitDAO.getGBusinessUnit( req.getDmsnBusinessUnit() ).getParentBu() );
+        dmAttachReq.setLoginId( req.getLoginId() );
+        dmAttachReq.setDmsn( req.getDmsn() );
+        dmAttachReq.setFilename( req.getFilename() );
+        dmAttachReq.setAtRev( 0 );
+        AttachmentResponseDTO dmAttachResponse;
+        try {
+            dmAttachResponse = attachmentsDAO.getDMAttachment( dmAttachReq );
+        } catch ( SQLException e ) {
+            response.setMessage( e.getMessage() );
+            return response;
+        }
+        AttachmentUpdateRequestDTO attachUpdateReq = new AttachmentUpdateRequestDTO();
+        attachUpdateReq.setUpdateKind( UpdateKind.Insert );
+        attachUpdateReq.setAttachmentGrp( req.getAttachmentGrp() );
+        attachUpdateReq.setReuseAttachGrp( req.isReuseAttachGrp() );
+        attachUpdateReq.setFilename( req.getFilename() );
+        attachUpdateReq.setDmsn( req.getDmsn() );
+        attachUpdateReq.setDmsnBusinessUnit( req.getDmsnBusinessUnit() );
+        attachUpdateReq.setBusinessUnit( req.getBusinessUnit() );
+        attachUpdateReq.setDocRev( req.getDocRev() );
+        attachUpdateReq.setDocViewed( "F" );
+        attachUpdateReq.setProprietary( req.getProprietary().equals( "T" ) ? "T" : "F" );
+        attachUpdateReq.setAtSn( 0 );
+        attachUpdateReq.setAtRev( 0 );
+        attachUpdateReq.setStoreFile( "T" );
+        attachUpdateReq.setStoreDoc( "T" );
+        attachUpdateReq.setModuleType( req.getModuleType() );
+        attachUpdateReq.setAttachment( dmAttachResponse.getAttachment() );
+        attachUpdateReq.setLoginId(userInfo.getLoginId());
+        AttachmentResponseDTO attachUpdateResponse;
+        try {
+            attachUpdateResponse = attachmentsDAO.updateAttachment( attachUpdateReq );
+        } catch ( SQLException e ) {
+            response.setMessage( e.getMessage() );
+            return response;
+        }
+        response.setAttachmentGrp( attachUpdateResponse.getAttachmentGrp() );
+        response.setAtSn( attachUpdateResponse.getAtSn() );
+        response.setAtRev( attachUpdateResponse.getAtRev() );
+        return response;
+    }
+    
+    
+    private String getDocumentApprovalEmailText ( DmDocument document, String by, String fullName, String email ) {
+        String msgText = null;
+        String base = null;
+
+        long dmsn = document.getDmsn();
+        String title = document.getDocTitle();
+        String status = document.getDmStatus();
+        String bu = document.getBusinessUnit();
+
+        if ( !StringHelper.isUpperCase( document.getWhoResp() ) ) {
+            AcIds assigned = userDAO.getAcIds( document.getWhoResp() );
+            String fullAssign = assigned.getFirstname() + " " + assigned.getLastname();
+            String emailAssign = StringUtils.isNotEmpty( assigned.getEmail() ) ? assigned.getEmail() : "Email not on file";
+            base = "DM document %1$d Title %2$s at Status %3$s in Business Unit %4$s was assigned to %5$s ( %6$s - %7$s )  by %8$s ( %9$s - %10$s )  on %11$Tm/%11$Td/%11$TY %11$Tr without comment.";
+            msgText = String.format( base, dmsn, title, status, bu, assigned.getLoginid(), fullAssign, emailAssign, by, fullName, email, document.getDateModified() );
+        } else {
+            // we're a group not a person
+            base = "DM document %1$d Title %2$s at Status %3$s in Business Unit %4$s was assigned to approval group %5$s by %6$s ( %7$s - %8$s )  on %9$Tm/%9$Td/%9$TY %9$Tr without comment.";
+            msgText = String.format( base, dmsn, title, status, bu, document.getWhoResp(), by, fullName, email, document.getDateModified() );
+        }
+
+        return msgText;
+    }
+    
+    
+    private String getDocumentNotifyEmailText ( DmDocument document /*, String by, String fullName, String email*/ ) {
+        String msgText = null;
+        String base = null;
+
+        long dmsn = document.getDmsn();
+        String title = document.getDocTitle();
+        String status = document.getDmStatus();
+        String bu = document.getBusinessUnit();
+
+        if ( !StringHelper.isUpperCase( document.getWhoResp() ) ) {
+            AcIds assigned = userDAO.getAcIds( document.getWhoResp() );
+            String fullAssign = assigned.getFirstname() + " " + assigned.getLastname();
+//            String emailAssign = StringUtils.isNotEmpty( assigned.getEmail() ) ? assigned.getEmail() : "Email not on file";
+            base = "DM document %1$d Title %2$s at Status %3$s in Business Unit %4$s was assigned to %5$s ( %6$s ) has been released at version %7$s and is available for viewing on %8$Tm/%8$Td/%8$TY %8$Tr.";
+            msgText = String.format( base, dmsn, title, status, bu, assigned.getLoginid(), fullAssign, document.getDocRev(), document.getDateModified() );
+        } else {
+            // we're a group not a person
+            base = "DM document %1$d Title %2$s at Status %3$s in Business Unit %4$s was assigned to approval group %5$s has been released at version %6$s and is available for viewing on %7$Tm/%7$Td/%7$TY %7$Tr.";
+            msgText = String.format( base, dmsn, title, status, bu, document.getWhoResp(), document.getDocRev(), document.getDateModified() );
+        }
+
+        return msgText;
+    }
+    
+    
+    public boolean sendDocumentEmail ( String to_loginId, String type, DmDocument document, Session session ) throws Exception {
+        AcIds user = userDAO.getAcIds( to_loginId );
+        if ( user == null || !"T".equals( user.getReceiveDmEmail() ) || StringUtils.isEmpty( user.getEmail() ) ) {
+            return false;
+        }
+
+        String toEmail = user.getEmail();
+
+        AcIds by = userDAO.getAcIds( userInfo.getLoginId() );
+        String fullBy = by.getFirstname() + " " + by.getLastname();
+        String emailBy = StringUtils.isNotEmpty( by.getEmail() ) ? by.getEmail() : "Email not on file";
+
+        String msgText = null;
+        if ( "approval".equals( type ) ) {
+            msgText = getDocumentApprovalEmailText( document, by.getLoginid(), fullBy, emailBy );
+        } else if ( "notify".equals( type ) ) {
+            msgText = getDocumentNotifyEmailText( document/*, by.getLoginid(), fullBy, emailBy*/ );
+        } else {
+            msgText = "DM Document " + document.getDmsn();
+        }
+
+        GEmailMsgWeb anEmail = new GEmailMsgWeb();
+        anEmail.setRecipientCode( to_loginId );
+        anEmail.setRecipientType( "U" );
+        anEmail.setRecipntEmailAddr( toEmail );
+        anEmail.setMessageType( "DM" );
+        anEmail.setMessageText( msgText );
+        anEmail.setrStatus( "A" );
+        anEmail.setMessageMtsn( 0 );
+        anEmail.setDocumentSn( document.getDmsn() );
+        anEmail.setBusinessUnit( userInfo.getBusinessUnit() );
+
+        if ( session == null ) {
+            emailDAO.insertEmailMsg( anEmail );
+        } else {
+            emailDAO.insertEmailMsg( anEmail, session );
+        }
+
+        return true;
+    }
+    
+}

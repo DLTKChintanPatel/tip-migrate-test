@@ -1,0 +1,85 @@
+<!-- --ignore-html-conversion -->
+<div class="modal" id="tipPopupModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div id="tipPopupModalDialog" class="modal-dialog" role="document" style="margin-top: 90px !important;width:1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{lang[currentPopupInfo.popupTitle]}}</h5>
+            </div>
+            <div id="tipPopupModalBody" class="modal-body">
+                <div *ngFor="let element of currentPopupInfo.elements">
+                    <div *ngIf="element.isAboveAuditGrid == null || element.isAboveAuditGrid == false">
+                        <tip-popup-ui-elements [lang]="lang" [element]="element"></tip-popup-ui-elements>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row margin-btn-rows">
+                    <div class="text-left" [hidden]="!currentPopupInfo.auditTrail">
+                        <button id='popupModalButton1' type="button" class="btn btn-primary"  attr.title="{{lang.AUDIT_TRAIL}}" (click) = "clickAudit()">
+                            <div>{{lang.AUDIT_TRAIL}}</div>
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <button id='popupModalButton2' type="button" class="btn btn-primary" (click)="clickPopupCancelFunction()" data-dismiss="modal" attr.title="{{lang.CANCEL}}">
+                            <div>{{lang.CANCEL}}</div>
+                        </button>
+                        <button id='popupModalButton3' type="button" class="btn btn-primary" attr.title="{{lang.OK}}"
+                              (click)="clickPopupOkFunction()">
+                            <div>{{lang.OK}}</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="tipPopupAuditModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div id="tipPopupAuditModalDialog" class="modal-dialog" role="document" style="margin-top: 90px !important;width:1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{lang[currentPopupHistInfo.popupAuditTitle]}}</h5>
+            </div>
+            <div class="modal-body">
+                <div *ngIf="additionalParams?.showFieldsAboveAuditGrid" class="row">
+                    <div *ngFor="let element of currentPopupInfo.elements">
+                        <div *ngIf="element.isAboveAuditGrid">
+                            <tip-popup-ui-elements [lang]="lang" [element]="element"></tip-popup-ui-elements>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="margin: 5px !important;">
+                    <tip-grid #popupAuditTrailGrid
+                        [gridContainer]="auditGridContainer"
+                        [stateGenericName]="auditGridGenericName"
+                        [gridConfig]="auditGridConfig"
+                        [results]="currentPopupHistDataList"
+                        [lang]="lang"
+                    ></tip-grid>
+                </div>
+                <div class="row">
+                    <div *ngFor="let element of currentPopupHistInfo.elements">
+                        <tip-popup-ui-elements [lang]="lang" [element]="element"></tip-popup-ui-elements>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="text-center">
+                    <button id='popupAuditModalOkButton' type="button" class="btn btn-primary" attr.title="{{lang.OK}}" (click)="auditGridOkClicked()" data-dismiss="modal">
+                        {{auditModalButtonText ?? lang.OK}}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<tip-work-center-find-form [lang]="lang" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-location-find-form [lang]="lang" [moduleType]="'NC'" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-factory-find-form [lang]="lang" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-info-drill-down [lang]="lang" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
+<tip-login-id-find-form [lang]="lang" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-defect-code-find-form [lang]='lang' *ngIf="defectCodeFindForm.componentLoaded" (onOkClicked)="defectCodeFindFormClickOK($event)"></tip-defect-code-find-form>
+<tip-cause-code-find-form [lang]="lang" *ngIf="causeCodeFindForm.componentLoaded" (onOkClicked)="causeCodeFindFormGridClickOK($event)"></tip-cause-code-find-form>
+<tip-part-number-find-form [lang]="lang" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormClickOK($event)"></tip-part-number-find-form>

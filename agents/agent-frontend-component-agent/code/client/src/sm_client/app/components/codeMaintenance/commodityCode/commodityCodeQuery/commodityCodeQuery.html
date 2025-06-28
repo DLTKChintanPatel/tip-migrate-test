@@ -1,0 +1,68 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class=" white-bk" style="padding:20px">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" attr.title="{{vari[0].COMMODITY_CODE}}">{{vari[0].COMMODITY_CODE}}</label>
+                        <input id='commodityCodeQuery1' type="text" maxlength="81" class="form-control" list="commodityCodeNumberMRUList" [(ngModel)]="domain.queryData.commRefNum" capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:1')" >
+                        <datalist id="commodityCodeNumberMRUList">
+                            <option *ngFor="let mruData of commodityCodeMRUValues" value="{{mruData}}">{{mruData}}</option>
+                        </datalist>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" attr.title={{vari[0].DESCRIPTION}}>{{vari[0].DESCRIPTION}}</label>
+                        <input id='commodityCodeQuery2' type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.commDesc" autocomplete="off"  name="none"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:2')" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" attr.title={{vari[0].LOGIN_ID}}>{{vari[0].LOGIN_ID}}</label>
+                        <div class="input-group add-on">
+                            <input id='commodityCodeQuery3' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.queryData.loginId" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:3')" >
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openLoginIdForm()">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" attr.title={{vari[0].CLAUSE_ID}}>{{vari[0].CLAUSE_ID}}</label>
+                        <input id='commodityCodeQuery4' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.clauseCode" capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].CLAUSE_ID, 'Clause_ID', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:4')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" attr.title={{vari[0].OPPORTUNITY_COUNT}}>{{vari[0].OPPORTUNITY_COUNT}}</label>
+                        <input id='commodityCodeQuery5' type="text" validate-number class="form-control" [(ngModel)]="domain.queryData.opportunityCount"
+                        (focus)="helpModalListener(vari[0].OPPORTUNITY_COUNT, 'Opportunity_Count', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:5')" >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+
+<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

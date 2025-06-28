@@ -1,0 +1,101 @@
+<!-- --ignore-html-conversion --> 
+<div id="reporting" class=" white-bk">
+    <div class="row equal-margin">
+        <div class="col-sm-12 col-md-12 text-center">
+            <button id='securityGroupListButton1' class="btn" title="New" [disabled]="domain.isScreenReadOnly || !canAddDeleteSecurityGroup()" (click)="createNewSecurityGroup()">
+                <i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button id='securityGroupListButton2' class="btn" title="Delete" [disabled]="domain.isScreenReadOnly || !canAddDeleteSecurityGroup()" (click)="deleteSecurityGroup()"> 
+                <i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button id='securityGroupListButton3' class="btn btn-md  btn-primary" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="openAuditTrails()" 
+                [disabled]="!domain.currentSelectedLoginIdRecord.loginid" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{
+                vari[0].AUDIT_TRAIL }}</button>
+            <button id='securityGroupListButton4' class="btn btn-md  btn-primary" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}" (click)="openAllBusinessUnits()" 
+                [disabled]="!domain.currentSelectedLoginIdRecord.loginid">{{
+                vari[0].ALL_BUSINESS_UNITS }}</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <tip-grid
+            [gridContainer]="securityGroupListGridContainer"
+            [gridConfig]="securityGroupListGridConfig"
+            [results]="domain.securityGroupGridData"
+            [stateGenericName]="securityGroupListGenericName"
+            [lang]="vari[0]"
+            [gridHelper]="securityGroupListGridHelper"
+            >
+
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<!--Custom Element All Business units -->
+<div class="modal" id="customElementAllBusinessUnits" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vari[0].ALL_BUSINESS_UNITS}}
+            </div>
+            <div class="modal-body">
+              
+                <tip-grid
+                [gridContainer]="allBusinessUnitsGridContainer"
+                [gridConfig]="allBusinessUnitsGridConfig"
+                [results]="allBusinessUnitsData"
+                [stateGenericName]="allBusinessUnitsGridGenericName"
+                [lang]="vari[0]"
+                [gridHelper]="allBusinessUnitsGridHelper"
+                >
+    
+                </tip-grid>
+            </div>
+            <div class="modal-footer">
+                <button id='securityGroupListButton5' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Custom Element Audit Trails -->
+<div class="modal" id="customElementAuditTrail" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                {{vari[0].AUDIT_TRAIL}}
+            </div>
+            <div class="modal-body">
+                <div class="row" style="padding-bottom: 10px;">
+                    <div class="col-sm-2 text-right">
+                        <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input id='securityGroupList1' type="text" attr.title="{{vari[0].LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdRecord.loginid"
+                            readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '17b38bfe69094425b1cf356acd3645a191eb651f01463909e27b02f974a172f7:0')">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                     
+                        <tip-grid
+                        [gridContainer]="auditTrailGridContainer"
+                        [gridConfig]="auditTrailGridConfig"
+                        [results]="auditTrailData"
+                        [stateGenericName]="auditTrailGenericName"
+                        [lang]="vari[0]"
+                        [gridHelper]="auditTrailGridHelper"
+                        >
+            
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='securityGroupListButton6' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<tip-security-group-find-form [lang]="vari[0]" *ngIf="securityGroupFindForm.componentLoaded" (onOkClicked)="securityGroupFindFormGridClickOK($event)"></tip-security-group-find-form>

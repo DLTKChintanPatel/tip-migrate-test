@@ -1,0 +1,70 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.currentSelectedRecord" (recordChange)="recordChanged($event)">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
+        <div class="row ">
+            <div class="col-md-8 col-xs-12">
+                <button id='defectToFactoryRelationFactoryCodeButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="((!domain.currentSelectedRecord) || readOnly) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openFactoryFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            </div>
+            <div class="col-md-4">
+                <div class="pull-right">
+                    <button id='defectToFactoryRelationFactoryCodeButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true || readOnly) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
+                        (click)="addFactoryCodeRelation()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button id='defectToFactoryRelationFactoryCodeButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="((!domain.currentSelectedRecord) || domain.recordEdited == true  || readOnly || disableDeleteButton)"
+                        (click)="deleteFactoryCodeRelation()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button id='defectToFactoryRelationFactoryCodeButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.recordEdited == false || readOnly"
+                        (click)="saveLocationDataRelation()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i>
+                    </button>
+                    <button id='defectToFactoryRelationFactoryCodeButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.recordEdited == false || readOnly"
+                        (click)="rowCancelChanges()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid 
+                    [gridContainer]="defectToFactoryRelationFactoryCodeGridContainer"
+                    [gridConfig]="defectToFactoryRelationFactoryCodeGridConfig"
+                    [results]="defectToFactoryRelationGridData"
+                    [stateGenericName]="defectToFactoryRelationFactoryCodeGridGenericName"
+                    [gridHelper]="defectToFactoryRelationFactoryCodeGridHelper"
+                    [templates]="[
+                        {templateName: 'factoryCodeViewTemplate', template: factoryCodeViewTemplate},
+                        {templateName: 'factoryCodeEditTemplate', template: factoryCodeEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid>
+            </div>
+        </div>
+    </div>
+    
+    <ng-template #factoryCodeViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openGridFactoryFindForm(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <ng-template #factoryCodeEditTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            <dx-text-box [value]="selectedRelation.factoryCode" [maxLength]="60" (onValueChanged)="onFactoryCodeValueChanged($event)" 
+                [inputAttr]="{'style': 'text-transform: uppercase'}">
+            </dx-text-box>
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openGridFactoryFindForm(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <tip-factory-find-form [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+</tip-code-maintenance-form-view>

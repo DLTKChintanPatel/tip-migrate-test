@@ -1,0 +1,13 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="{{ vari[0].VOID_NONCONFORMANCE}} {{domain?.currentSelectedRecord?.ncnumber}}" [lang]="vari[0]" [customTitleLabel]="true" [domain]="domain">
+    <div headerButtonRow class="pull-right">
+        <button id='ncVoidButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button id='ncVoidButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button id='ncVoidButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button id='ncVoidButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+    </div>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

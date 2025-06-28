@@ -1,0 +1,81 @@
+// LINT_TAG 35070666654FB5217F20B7E93FE4E0CA7885FC24754104D527A51B256BA2EBE3
+'use strict';
+import $log from 'hlog';
+import { WorkShiftCommonController} from "../workShiftCommon.controller";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import {UIRouter} from "@uirouter/angular";
+import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { WorkShiftDomain} from "../workShift.domain";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import { WorkShiftQueryService} from "./workShiftQuery.service";
+import { WorkShiftListRequestDTO} from "../../../../common/dataservice/dto/workShiftListRequestDTO.model";
+
+@Component({
+    selector: 'work-shift-query',
+    templateUrl: './workShiftQuery.html',
+})
+
+export class WorkShiftQuery extends WorkShiftCommonController implements OnInit, OnDestroy{
+	workShiftQueryService: WorkShiftQueryService;
+	angularDataService: AngularDataService;
+	domain: WorkShiftDomain;
+	messageDialogBoxService: MessageDialogBoxService;
+	vari: any[];
+
+	constructor(workShiftQueryService: WorkShiftQueryService, angularDataService: AngularDataService, uiRouter: UIRouter,
+		tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
+		super("programCodeQuery", angularDataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
+		this.workShiftQueryService = workShiftQueryService;
+		this.domain = workShiftDomain;
+		this.messageDialogBoxService = messageDialogBoxService;
+		this.angularDataService = angularDataService;
+		this.vari = this.angularDataService.languageObject
+	}
+
+	ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
+            $log.info( 'recordChanged' );
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info('clearQuery');
+        this.domain.active = true;
+        this.domain.queryData = {
+            usingChildren: false
+        };
+    }
+
+    queryData() {
+        $log.info('queryData');
+        let params: WorkShiftListRequestDTO = {
+            workShift: this.domain.queryData.workShift,
+            workShiftDesc: this.domain.queryData.workShiftDesc,
+            rStatus: this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit,
+            includeChild: this.domain.queryData.usingChildren
+        };
+        this.workShiftQueryService.getWorkShiftList(params)
+            .subscribe( data => {
+                $log.info('workShiftList: ', data);
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let modifiedData = data.workShiftList;
+                    this.domain.originalGridData = modifiedData;
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+					this.uiRouter.stateService.go('app.codemaintenance.workshift.workshiftlist');
+                }
+            });
+    }
+
+}

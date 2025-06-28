@@ -1,0 +1,527 @@
+<!-- --ignore-html-conversion -->
+<div id="tab_identification" class="white-bk" style="padding:20px" *ngIf="standalone">
+    <div id="LogEventsViewEventParentId" class="white-bk">
+        <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+            <div class="div-display-inline">
+                <div class="pull-right">
+                    <button id='logEventsViewEventButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfig"
+                            [disabled]="!userData.isWebAdmin || (uiconfigdomain && uiconfigdomain.viewOnly)" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                </div>
+            </div>
+        </div>
+        <tip-admin-ui-drawer
+                connectWith="#LogEventsViewEventParentId .tipitem"
+                [elementsArray]="adminDrawerView"
+                [isVisible]="true"
+                [lang]="vari[0]"
+                *ngIf="isFromUIConfig && userData.isWebAdmin"
+                [sortableOptions]="sortableOptionsAdminDrawer">
+        </tip-admin-ui-drawer>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].ASSEMBLY_DETAILS}}">{{vari[0].ASSEMBLY_DETAILS}}</legend>
+                    <div class="row">
+                        <div class="col-md-6 has-feedback">
+                            <label attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}<span *ngIf="domain.newRecord" class="required">*</span></label>
+                            <input type="text" id="logEventPartNumber" class="form-control" maxlength="50" [disabled]="recordViewOnly" [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="record.partNumber" (blur)="partNumberChanged()" capitalize="true" name="none" autocomplete="off"/>
+                            <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                            <input id='logEventsViewEvent1' type="text" class="form-control" maxlength="255" readonly [(ngModel)]="record.partDesc" name="none" autocomplete="off"/>
+                        </div>
+                        <div class="col-md-6 has-feedback">
+                            <label attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}<span *ngIf="domain.newRecord" class="required">*</span></label>
+                            <input type="text" id="logEventSerialNumber" class="form-control" maxlength="40" [disabled]="recordViewOnly" [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="record.serialNumber" capitalize="true" name="none" autocomplete="off"/>
+                            <span (click)="openSerialAssignFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                        <div class="col-md-6 has-feedback">
+                            <label attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
+                            <input type="text" id="logEventWorkOrder" class="form-control" maxlength="50" [disabled]="recordViewOnly" [(ngModel)]="record.workOrder" (blur)="workOrderChanged()" name="none" autocomplete="off"/>
+                            <span (click)="openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].EVENT_DETAILS}}">{{vari[0].EVENT_DETAILS}}</legend>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label attr.title="{{vari[0].EVENT_TYPE}}">{{vari[0].EVENT_TYPE}}</label>
+                            <input id='logEventsViewEvent2' type="text" class="form-control" maxlength="50" readonly [(ngModel)]="record.eventType" name="none" autocomplete="off"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                            <input id='logEventsViewEvent3' type="text" class="form-control" maxlength="255" readonly [(ngModel)]="record.eventDescription" name="none" autocomplete="off"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label attr.title="{{vari[0].EVENT_DATE}}">{{vari[0].EVENT_DATE}}</label>
+                            <tip-date-field
+                                type="datetime"
+                                inputId="logEventsViewEvent4"
+                                className="form-control"
+                                [(value)]="record.eventDate"
+                                [readOnly]="recordViewOnly">
+                            </tip-date-field>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].EVENT_SEGMENT_CAPTURE}}">{{vari[0].EVENT_SEGMENT_CAPTURE}}</legend>
+                    <div class="row">
+                        <div id="eventSegmentCapture" class="col-md-12" style="resize: both; overflow: auto; max-width: 100%;" on-resize="handleUiResize()">
+                            <tip-ui-sortable
+                                    connectWith="#LogEventsViewEventParentId .tipitem"
+                                    className="row tipitem margin-betn-divs"
+                                    [(list)]="generalView"
+                                    [options]="sortableOptionsGeneralView"
+                                    *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
+                                <div *ngFor="let element of generalView"
+                                     class="tip-ui-sortable-item {{element.width}}"
+                                     [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                </div>
+                                <div style="clear: both;"></div>
+                            </tip-ui-sortable>
+
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].INTERVAL_ITEM_CONTROL}}">{{vari[0].INTERVAL_ITEM_CONTROL}}</legend>
+                            <div class="row">
+                                <div class="col-md-10">
+                                    <label attr.title="{{vari[0].INTERVAL_ITEM_HOURS}}">{{vari[0].INTERVAL_ITEM_HOURS}}</label>
+                                    <input id='logEventsViewEvent5' type="text" validate-number class="form-control" max="999999999" min="-999999999" [disabled]="recordViewOnly || !eventRecord.incrIntervalItems || !eventRecord.incrIntItemHours" [(ngModel)]="record.intervalItemHours" (blur)="dataChanged()" name="none" autocomplete="off"/>
+                                </div>
+                                <div class="col-md-2">
+                                    <span (click)="showEventInfo()" [hidden]="uiconfigdomain" style="pointer-events: auto;cursor:pointer">
+                                        <i class="glyphicon glyphicon-info-sign"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-11">
+                                    <label attr.title="{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}">{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}</label>
+                                    <input id='logEventsViewEvent6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="recordViewOnly || !eventRecord.incrIntervalItems || !eventRecord.incrIntItemUse" [(ngModel)]="record.incrIntervalItemUse" (blur)="dataChanged()" name="none" autocomplete="off"/>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div>
+                                        <dx-html-editor id='logEventsViewEventHTMLEditor1' #commentsTextUiConfig
+                                                        [(value)]="commentsText"
+                                                        [readOnly]="recordViewOnly">
+                                        </dx-html-editor>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <tip-attachment-bar #commentsAttachmentUiConfig
+                                                        [vari]="vari"
+                                                        [(settings)]="commentsAttachSettings"
+                                                        (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
+                                    </tip-attachment-bar>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</legend>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+                                <input id='logEventsViewEvent7' type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)" readonly name="none"
+                                       (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')">
+                            </div>
+                        </div>
+                        <div class="col-sm-2">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                                <input id='logEventsViewEvent8' type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none"
+                                       (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')" >
+                            </div>
+                        </div>
+                        <div class="col-sm-2">
+                            <div class="equal-margin has-feedback form-group">
+                                <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
+                                <input id='logEventsViewEvent9' type="number" class="form-control" [(ngModel)]="record.revision" readonly name="none">
+                            </div>
+                        </div>
+<!--                        There is no AuditTrail() function exist,thats why comment out all the things of audit trail-->
+<!--                        <div class="col-sm-3">-->
+<!--                            <button id='logEventsViewEventButton2' type="button" class="btn btn-primary" [disabled]="domain.newRecord || isFromUIConfig" (click)="auditTrail()" attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>-->
+<!--                        </div>-->
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--View Event modal-->
+<div class="modal" #eventDetails tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" *ngIf="!standalone">
+    <div class="modal-dialog" role="document" style="width: 1000px; margin-top: 5px !important; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h4 class="modal-title">{{vari[0].EVENT_DETAILS}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="white-bk" style="padding:20px">
+                    <div class="white-bk">
+                        <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                            <div class="div-display-inline">
+                                <div class="pull-right">
+                                    <button id='logEventsViewEventButton3' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfig"
+                                            [disabled]="!userData.isWebAdmin || (uiconfigdomain && uiconfigdomain.viewOnly)" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].ASSEMBLY_DETAILS}}">{{vari[0].ASSEMBLY_DETAILS}}</legend>
+                                    <div class="row">
+                                        <div class="col-md-6 has-feedback">
+                                            <label attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}<span *ngIf="domain.newRecord" class="required">*</span></label>
+                                            <input type="text" id="logEventPartNumber1" class="form-control" maxlength="50" [disabled]="recordViewOnly || lockTraceability" [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="record.partNumber" (blur)="partNumberChanged()" capitalize="true" name="none" autocomplete="off"/>
+                                            <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                                            <input id='logEventsViewEvent10' type="text" class="form-control" maxlength="255" readonly [(ngModel)]="record.partDesc" name="none" autocomplete="off"/>
+                                        </div>
+                                        <div class="col-md-6 has-feedback">
+                                            <label attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}<span *ngIf="domain.newRecord" class="required">*</span></label>
+                                            <input type="text" id="logEventSerialNumber1" class="form-control" maxlength="40" [disabled]="recordViewOnly || lockTraceability" [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="record.serialNumber" capitalize="true" name="none" autocomplete="off"/>
+                                            <span (click)="openSerialAssignFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        </div>
+                                        <div class="col-md-6 has-feedback">
+                                            <label attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
+                                            <input type="text" id="logEventWorkOrder1" class="form-control" maxlength="50" [disabled]="recordViewOnly || lockTraceability" [(ngModel)]="record.workOrder" (blur)="workOrderChanged()" name="none" autocomplete="off"/>
+                                            <span (click)="openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].EVENT_DETAILS}}">{{vari[0].EVENT_DETAILS}}</legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label attr.title="{{vari[0].EVENT_TYPE}}">{{vari[0].EVENT_TYPE}}</label>
+                                            <input type="text" class="form-control" id="eventType" maxlength="50" readonly [(ngModel)]="record.eventType" name="none" autocomplete="off"/>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                                            <input id='logEventsViewEvent11' type="text" class="form-control" maxlength="255" readonly [(ngModel)]="record.eventDescription" name="none" autocomplete="off"/>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label attr.title="{{vari[0].EVENT_DATE}}">{{vari[0].EVENT_DATE}}</label>
+                                            <tip-date-field
+                                                type="datetime"
+                                                inputId="logEventsViewEvent12"
+                                                className="form-control"
+                                                [(value)]="record.eventDate"
+                                                [readOnly]="recordViewOnly">
+                                            </tip-date-field>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label attr.title="{{vari[0].EVENT_REVISION}}">{{vari[0].EVENT_REVISION}}</label>
+                                            <input id='logEventsViewEvent13' type="number" class="form-control" readonly [(ngModel)]="record.eventRevision" name="none" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].EVENT_SEGMENT_CAPTURE}}">{{vari[0].EVENT_SEGMENT_CAPTURE}}</legend>
+                                    <div class="row">
+                                        <div id="eventSegmentCapture" class="col-md-12" style="resize: both; overflow: auto; max-width: 100%;" on-resize="handleUiResize()">
+                                            <tip-ui-sortable
+                                                    connectWith="#LogEventsViewEventParentId .tipitem"
+                                                    className="row tipitem margin-betn-divs"
+                                                    [(list)]="generalView"
+                                                    [options]="sortableOptionsGeneralView"
+                                                    *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
+                                                <div *ngFor="let element of generalView"
+                                                     class="tip-ui-sortable-item {{element.width}}"
+                                                     [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
+                                                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                </div>
+                                                <div style="clear: both;"></div>
+                                            </tip-ui-sortable>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <fieldset class="scheduler-border">
+                                            <legend class="scheduler-border" attr.title="{{vari[0].INTERVAL_ITEM_CONTROL}}">{{vari[0].INTERVAL_ITEM_CONTROL}}</legend>
+                                            <div class="row">
+                                                <div class="col-md-10">
+                                                    <label attr.title="{{vari[0].INTERVAL_ITEM_HOURS}}">{{vari[0].INTERVAL_ITEM_HOURS}}</label>
+                                                    <input id='logEventsViewEvent14' type="text" validate-number class="form-control" max="999999999" min="0" [disabled]="recordViewOnly || eventRecord.incrIntervalItems != 'T' || eventRecord.incrIntItemHours != 'T'" [(ngModel)]="record.intervalItemHours" (blur)="dataChanged()" name="none" autocomplete="off"/>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <span (click)="showEventInfo()" [hidden]="uiconfigdomain" style="pointer-events: auto;cursor:pointer">
+                                                        <i class="glyphicon glyphicon-info-sign"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-11">
+                                                    <label attr.title="{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}">{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}</label>
+                                                    <input id='logEventsViewEvent15' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="recordViewOnly || eventRecord.incrIntervalItems != 'T' || eventRecord.incrIntItemUse != 'T'" [(ngModel)]="record.incrIntervalItemUse" (blur)="dataChanged()" name="none" autocomplete="off"/>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <fieldset class="scheduler-border">
+                                            <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <div>
+                                                        <div>
+                                                            <dx-html-editor id='logEventsViewEventHTMLEditor2' #commentsTextEditor
+                                                                            [(value)]="commentsText"
+                                                                            [readOnly]="recordViewOnly">
+                                                            </dx-html-editor>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <tip-attachment-bar
+                                                                        #commentsAttachment
+                                                                        [vari]="vari"
+                                                                        [(settings)]="commentsAttachSettings"
+                                                                        (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
+                                                    </tip-attachment-bar>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</legend>
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <div class="equal-margin has-feedback form-group">
+                                                <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+                                                <input id='logEventsViewEvent16' type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)" readonly name="none"
+                                                       (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <div class="equal-margin has-feedback form-group">
+                                                <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                                                <input id='logEventsViewEvent17' type="text" class="form-control" [(ngModel)]="record.whoModified" readonly name="none"
+                                                       (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')" >
+                                            </div>
+                                        </div>
+                                        <!-- <div class="col-sm-2">
+                                            <div class="equal-margin has-feedback form-group">
+                                                <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
+                                                <input id='logEventsViewEvent18' type="number" class="form-control" [(ngModel)]="record.revision" readonly name="none">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <button id='logEventsViewEventButton4' type="button" class="btn btn-primary" [disabled]="domain.newRecord || isFromUIConfig" (click)="auditTrail()" attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>
+                                        </div> -->
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button id='logEventsViewEventButton5' type="button" *ngIf="domain.newRecord" class="btn btn-sm btn-default" attr.title="{{vari[0].CANCEL}}" (click)="cancelLogEvent()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='logEventsViewEventButton6' type="button" *ngIf="domain.newRecord" class="btn btn-sm btn-primary" attr.title="{{vari[0].OK}}" (click)="saveLogEvent()">{{vari[0].OK}}</button>
+                <button id='logEventsViewEventButton7' type="button" *ngIf="!domain.newRecord" class="btn btn-sm btn-primary" attr.title="{{vari[0].OK}}" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Informational Modal-->
+<div class="modal2" #infoModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="col-sm-4">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].INTERVAL_ITEMS}}">{{vari[0].INTERVAL_ITEMS}}</legend>
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='logEventsViewEvent19' type="checkbox" [(ngModel)]="eventRecord.incrIntervalItems" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].INCREMENT_INTERVAL_ITEMS}}">
+                                    <label attr.title="{{vari[0].INCREMENT_INTERVAL_ITEMS}}">{{vari[0].INCREMENT_INTERVAL_ITEMS}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2"></div>
+                                <div class="col-sm-10">
+                                    <input id='logEventsViewEvent20' type="checkbox" [(ngModel)]="eventRecord.incrIntItemHours" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].HOURS}}">
+                                    <label attr.title="{{vari[0].HOURS}}">{{vari[0].HOURS}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2"></div>
+                                <div class="col-sm-10">
+                                    <input id='logEventsViewEvent21' type="checkbox" [(ngModel)]="eventRecord.incrIntItemUse" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].USE}}">
+                                    <label attr.title="{{vari[0].USE}}">{{vari[0].USE}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='logEventsViewEvent22' type="checkbox" [(ngModel)]="eventRecord.resetIntervalItems" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].RESET_INTEVAL}}">
+                                    <label attr.title="{{vari[0].RESET_INTERVAL}}">{{vari[0].RESET_INTERVAL}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2"></div>
+                                <div class="col-sm-10">
+                                    <input id='logEventsViewEvent23' type="checkbox" [(ngModel)]="eventRecord.resetIntItemHours" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].HOURS}}">
+                                    <label attr.title="{{vari[0].HOURS}}">{{vari[0].HOURS}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2"></div>
+                                <div class="col-sm-10">
+                                    <input id='logEventsViewEvent24' type="checkbox" [(ngModel)]="eventRecord.resetIntItemUse" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].USE}}">
+                                    <label attr.title="{{vari[0].USE}}">{{vari[0].USE}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-sm-8">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].RELATED_SEGMENTS}}">{{vari[0].RELATED_SEGMENTS}}</legend>
+                        <div class="col-sm-6">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label attr.title="{{vari[0].INCREMENT_USE_SEGMENTS}}">{{vari[0].INCREMENT_USE_SEGMENTS}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2"></div>
+                                <div class="col-sm-10">
+                                    <input id='logEventsViewEvent25' type="checkbox" [(ngModel)]="eventRecord.incrUseSegAdvInterval" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].ADVANCE_INTERVAL}}">
+                                    <label attr.title="{{vari[0].ADVANCE_INTERVAL}}">{{vari[0].ADVANCE_INTERVAL}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2"></div>
+                                <div class="col-sm-10">
+                                    <input id='logEventsViewEvent26' type="checkbox" [(ngModel)]="eventRecord.incrUseSegResetInterval" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].RESET_INTERVAL}}">
+                                    <label attr.title="{{vari[0].RESET_INTERVAL}}">{{vari[0].RESET_INTERVAL}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label attr.title="{{vari[0].INCREMENT_HOURS_SEGMENTS}}">{{vari[0].INCREMENT_HOURS_SEGMENTS}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2"></div>
+                                <div class="col-sm-10">
+                                    <input id='logEventsViewEvent27' type="checkbox" [(ngModel)]="eventRecord.incrHoursSegAdvInterval" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].ADVANCE_INTERVAL}}">
+                                    <label attr.title="{{vari[0].ADVANCE_INTERVAL}}">{{vari[0].ADVANCE_INTERVAL}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2"></div>
+                                <div class="col-sm-10">
+                                    <input id='logEventsViewEvent28' type="checkbox" [(ngModel)]="eventRecord.incrHoursSegResetInterval" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" attr.title="{{vari[0].RESET_INTERVAL}}">
+                                    <label attr.title="{{vari[0].RESET_INTERVAL}}">{{vari[0].RESET_INTERVAL}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='logEventsViewEventButton8' type="button" class="btn btn-primary pull-right" data-dismiss="modal" attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Audit Trail Modal-->
+<!--There is no AuditTrail() function exist,thats why comment out all the things of audit trail&ndash-->
+<!--<div class="modal2" #auditTrail tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">-->
+<!--    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">-->
+<!--        <div class="modal-content">-->
+<!--            <div class="modal-header text-center">-->
+<!--                <h4 class="modal-title">{{vari[0].AUDIT_TRAIL}}</h4>-->
+<!--            </div>-->
+<!--            <div class="modal-body">-->
+<!--                <div class="row">-->
+<!--                    <div class="col-sm-12">-->
+<!--                        <button id='logEventsViewEventButton9' type="button" class="btn btn-primary pull-right" data-dismiss="modal"-->
+<!--                            attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="row">-->
+<!--                    <div class="col-sm-12">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-serial-assign-find-form [lang]="vari[0]" *ngIf="serialAssignFindForm.componentLoaded" (onOkClicked) = "serialAssignFindFormGridClickOK($event)"
+></tip-serial-assign-find-form>

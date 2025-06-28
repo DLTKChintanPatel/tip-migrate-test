@@ -1,0 +1,117 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import  { Enums } from '../../enums-angular';
+import { FindFormGridInfo } from '../genericFindForm/findForm.types';
+import { FindFormComponent } from '../genericFindForm/findForm.component';
+import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
+import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/rskPotAreaOfImpact.model';
+
+@Component({
+  selector: 'tip-potential-areas-of-impact-find-form',
+  templateUrl: './potentialAreasOfImpactFindForm.html'
+})
+export class PotentialAreasOfImpactFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<RskPotAreaOfImpact[]>();
+    multiSelect: boolean = false;
+    findFormData: PotentialAreasOfImpactFindFormType;
+    userData: any;
+    gridInfo: FindFormGridInfo<RskPotAreaOfImpact> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    potentialAreasOfImpactMRUValues: string[];
+    
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
+		this.findFormData = {}
+        this.userData = angularDataService.getUser().getUserData();
+        this.potentialAreasOfImpactMRUValues = this.angularDataService.getMRUList("potentialAreasOfImpactMRU");
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+		let gridContainer = "potentialAreasOfImpactListGridContainer";
+        this.gridInfo = {
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+                gridContainer, 
+                this.getPotentialAreasOfImpactListGridColumns(), 
+                this.multiSelect, 
+                this.potentialAreasOfImpactGridClickOK.bind(this)
+                ),
+            "gridData":         []
+        }
+    }
+
+    getPotentialAreasOfImpactListGridColumns() {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'potAreaOfImpactName',
+                "caption":   this.lang.POTENTIAL_AREA_OF_IMPACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   this.lang.BUSINESS_UNIT
+            },
+        ];
+
+        return columns;
+    }
+
+    findPotentialAreasOfImpact() {
+        this.gridInfo.gridData = [];
+        if ( this.findFormData.potentialAreasOfImpact ) {
+            this.angularDataService.addMRUEntry( "potentialAreasOfImpactMRU", this.findFormData.potentialAreasOfImpact );
+        }
+        let params = {
+            "potAreaOfImpactName": this.findFormData.potentialAreasOfImpact,
+            "rStatus":             'A',
+            "businessUnit":        this.userData.businessUnit
+        };
+        this.angularDataService.getPotentialAreasOfImpactList(params)
+            .subscribe(data =>{
+                if (data.message) {
+                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.gridInfo.gridData = data.potentialAreasOfImpactList;
+                    this.findFormComponent.navigateToListTab();
+                }
+            });
+    }
+
+    potentialAreasOfImpactGridClickOK() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    potentialAreasOfImpactGridClickCancel() {
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.findFormComponent.showFindForm();
+        this.clearFields();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+}
+
+type PotentialAreasOfImpactFindFormType = {
+    potentialAreasOfImpact?: string;
+}

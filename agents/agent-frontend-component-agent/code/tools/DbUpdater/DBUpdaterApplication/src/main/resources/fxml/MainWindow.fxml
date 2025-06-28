@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXProgressBar?>
+<?import com.jfoenix.controls.JFXTextArea?>
+<?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.scene.control.Accordion?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="727.0" prefWidth="792.0" style="-fx-background-color: FFFFFF;" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/8.0.191" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tiptech.dbupdaterapplication.jfxcontroller.MainWindowController">
+    <children>
+        <Label layoutX="24.0" layoutY="86.0" prefHeight="28.0" prefWidth="114.0" text="TipQA Directory">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </Label>
+        <Accordion layoutX="527.0" layoutY="133.0" />
+        <Accordion layoutX="523.0" layoutY="357.0" />
+        <Accordion layoutX="527.0" layoutY="381.0" />
+        <TitledPane collapsible="false" layoutX="516.0" layoutY="134.0" prefHeight="247.0" prefWidth="255.0" text="Actions">
+            <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="170.0" prefWidth="253.0" style="-fx-background-color: FFFFFF;">
+                    <children>
+                        <JFXButton fx:id="compareDatabaseBtn" layoutX="14.0" layoutY="14.0" prefHeight="40.0" prefWidth="227.0" styleClass="button-raised" text="Compare Database" />
+                        <JFXButton fx:id="applyLicenceBtn" layoutX="15.0" layoutY="69.0" prefHeight="40.0" prefWidth="224.0" styleClass="button-raised" text="Apply License" />
+                        <JFXButton fx:id="createNewBtn" onAction="#createNewClicked"  layoutX="16.0" layoutY="126.0" prefHeight="40.0" prefWidth="224.0" styleClass="button-raised" text="Create New Database" />
+                    </children>
+                </AnchorPane>
+            </content>
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </TitledPane>
+        <JFXButton fx:id="connectButton" layoutX="24.0" layoutY="22.0" onAction="#connectButtonClicked" prefHeight="40.0" prefWidth="255.0" styleClass="button-raised" text="Connect" />
+        <JFXTextArea fx:id="logArea" disable="true" editable="false" layoutX="24.0" layoutY="134.0" prefHeight="522.0" prefWidth="464.0" style="-fx-background-color: f0f0f0;" />
+        <JFXTextField fx:id="direcotryTxtBox" disable="true" editable="false" layoutX="142.0" layoutY="88.0" prefHeight="25.0" prefWidth="587.0" />
+        <JFXProgressBar fx:id="logProgressBar" layoutX="24.0" layoutY="661.0" prefHeight="40.0" prefWidth="464.0" progress="0.0" />
+        <JFXButton fx:id="updateButton" layoutX="519.0" layoutY="22.0" prefHeight="40.0" prefWidth="255.0" styleClass="button-raised" text="Update" />
+      <JFXButton fx:id="fileChooser" onAction="#chooseTipDirectory" layoutX="734.0" layoutY="85.0" prefHeight="30.0" prefWidth="36.0" styleClass="fileChooser" text="..." textAlignment="CENTER" />
+    </children>
+    <effect>
+        <DropShadow />
+    </effect>
+</AnchorPane>

@@ -1,0 +1,77 @@
+<!-- --ignore-html-conversion -->
+    <div class="page-bar">
+        <ul class="page-breadcrumb">
+            <li>
+                <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+                <i class="fa fa-circle"></i>
+            </li>
+            <li>
+                <a *ngIf="fromModule == 'IP'" uiSref="app.ipinspect.ipinspectlist">{{vari[0].IN_PROCESS_INSPECTION}}</a>
+                <a *ngIf="fromModule == 'RI'"  uiSref="app.receivinginspection.receivinginspectionlist">{{vari[0].RECEIVING_INSPECTION}}</a>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="white-bk">
+        <div class="col-md-6 col-sm-6">
+            <span class="left-menu-icon">
+                <img src="images/icons/black_icons/receiving_inspection_black.png" title="{{vari[0].RECEIVING_INSPECTION}}">
+            </span>
+            <h4>{{vari[0].DESIGN_DRAWING_READER}}</h4>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-6 col-sm-6">
+                <div class="pull-right">
+                    <button id='charManagementButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button id='charManagementButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button id='charManagementButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button id='charManagementButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+    
+                    <button id='charManagementButton5' class="btn" title="New" [disabled]="!canCreateRecord()" *ngIf="domain.currentSelectedRecord?.rStatus !== 'I' && domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (click)="create()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button id='charManagementButton6' class="btn" title="Delete" [disabled]="!canDeleteRecord()" *ngIf="domain.currentSelectedRecord?.rStatus !== 'I' && domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (click)="deleteOrReactivateRecord(true)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    
+                    <button id='charManagementButton7' class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isViewOnly()" *ngIf="domain.currentSelectedRecord?.rStatus !== 'I' && domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='charManagementButton8' class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isViewOnly()" *ngIf="domain.currentSelectedRecord?.rStatus !== 'I' && domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button id='charManagementButton9' class="btn btn-primary" title="Reactivate" [disabled]="!domain.userHasEditAccess" *ngIf="domain.currentSelectedRecord?.rStatus == 'I' || domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus == 'I'" (click)="deleteOrReactivateRecord(false)"> {{ vari[0].REACTIVATE }} </button>   
+                    <button id='charManagementButton10' class="btn" title="Report" [disabled]="!canExport()" *ngIf="domain.currentSelectedRecord?.rStatus !== 'I' && domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I'" (click)="exportBubbleDraw()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>    
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="print-view-container">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li role="presentation" uiSrefActive="active">
+                    <a id="tab_7_query" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.charmanagement.charmanagementquery" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].QUERY}}
+                    </a>
+                </li>
+                <li role="presentation" uiSrefActive="active">
+                    <a id="tab_7_list" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.charmanagement.charmanagementlist" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].LIST}}
+                    </a>
+                </li>
+                <li role="presentation" uiSrefActive="active" *ngIf="domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus != 'I' && domain.currentSelectedRecord?.rStatus != 'I'">
+                    <a id="tab_7_clause_id" attr.title="{{vari[0].CHARECTERISTICS}}" class="inner_tab wrap-lablel" uiSref="app.charmanagement.charmanagementformview" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].CHARECTERISTICS}}
+                    </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
+    </div>
+
+    
+    <tip-operation-find-form [lang]="vari[0]" *ngIf="domain.operationFindForm.componentLoaded" (onOkClicked)="operationFindGridClickOK($event)"></tip-operation-find-form>
+    <tip-process-find-form [lang]="vari[0]" *ngIf="domain.processFindForm.componentLoaded" (onOkClicked)="processFindFormGridClickOK($event)"></tip-process-find-form>
+    <tip-customer-find-form [lang]="vari[0]" *ngIf="domain.customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+    <tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+    <tip-po-number-find-form [lang]="vari[0]" *ngIf="domain.poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+    <tip-supplier-find-form [lang]="vari[0]" *ngIf="domain.supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+    <tip-manufacturer-find-form [lang]="vari[0]" *ngIf="domain.manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+
+
+

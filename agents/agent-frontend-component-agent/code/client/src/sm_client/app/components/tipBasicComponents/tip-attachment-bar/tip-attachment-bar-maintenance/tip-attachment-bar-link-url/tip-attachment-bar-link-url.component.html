@@ -1,0 +1,14 @@
+<!-- --ignore-html-conversion -->
+<ng-template #inputModal>
+    <div class="modal-header">
+        {{forFileUrl ? vari[0].ENTER_FILE_LOCATION : vari[0].ENTER_A_WEB_ADDRESS}}
+    </div>
+    <div class="modal-body">
+        {{vari[0].FILE_LOCATION}}
+        <input id='tip-attachment-bar-link-url.component1' type="text" class="form-control" [(ngModel)]="url" name="none" autocomplete="off"/>
+    </div>
+    <div class="modal-footer">
+        <button id='tip-attachment-bar-link-url.componentButton1' class="btn btn-primary" type="button" (click)="okClicked()">{{vari[0].OK}}</button>
+        <button id='tip-attachment-bar-link-url.componentButton2' class="btn btn-primary" type="button" (click)="cancelClicked()">{{vari[0].CANCEL}}</button>
+    </div>
+</ng-template>

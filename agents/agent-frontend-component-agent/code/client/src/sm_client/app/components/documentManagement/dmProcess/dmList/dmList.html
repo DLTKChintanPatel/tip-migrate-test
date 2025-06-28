@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div class="row">
+        <div id="QueryParentId">
+            <tip-query-builder 
+                [queryBuilderConfig]="queryArg" 
+                [lang]='vari[0]'
+                [quickFindQuery]='domain.qfQuery'
+                (query)="queryDm($event)"
+                (clearQuery)="clearDmQuery()">
+            </tip-query-builder>
+        </div>
+    </div>
+    <div class="row">
+        <div id="dmListGrid" class="white-bk margin-betn-divs">
+                <tip-grid #dmListGrid 
+                [gridContainer]="dmListGridContainer" 
+                [gridConfig]="dmListGridConfig"
+                [results]="dmListGridCustomStore" 
+                [stateGenericName]="dmListGenericName" 
+                [gridHelper]="gridHelper"
+                [currentGridState]="domain.gridStateInfo"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<!-- Pivot Grid Modal -->
+<tip-pivot-grid
+    [pivotGridContainer]="pivotGridContainer"
+    [stateGenericName]="pivotGridGenericName"
+    [pivotGridConfig]="pivotGridConfig"
+    [results]="pivotDataSource"
+    [pivotGridHelper]="pivotGridHelper"
+    [lang]="vari[0]">
+</tip-pivot-grid>

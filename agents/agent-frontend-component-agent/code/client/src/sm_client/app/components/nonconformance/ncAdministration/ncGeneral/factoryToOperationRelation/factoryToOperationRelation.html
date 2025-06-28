@@ -1,0 +1,28 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="" [lang]="vari[0]" [domain]="domain">
+
+    <div headerFields class="row">
+        <div class="col-sm-2 col-md-1 col-lg-1">
+            <label>{{vari[0].FACTORY_CODE}}</label>
+        </div>
+        <div class="col-md-4 col-md-4 col-lg-4">
+            <input id='factoryToOperationRelation1' type="text" class="form-control" value="{{domain.currentSelectedRecord?.factoryCode}}" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '07d2791271e22b5f589a543456d81d362849b96c02a5f2c9d1ec69be18a44227:0')" >
+        </div>
+        <div class="col-sm-3 col-md-2 col-lg-2">
+            <label>{{vari[0].DESCRIPTION}}</label>
+        </div>
+        <div class="col-md-5 col-md-5 col-lg-5">
+            <input id='factoryToOperationRelation2' type="text" class="form-control" value="{{domain.currentSelectedRecord?.factoryDesc}}" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '07d2791271e22b5f589a543456d81d362849b96c02a5f2c9d1ec69be18a44227:1')" >
+        </div>
+    </div>
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

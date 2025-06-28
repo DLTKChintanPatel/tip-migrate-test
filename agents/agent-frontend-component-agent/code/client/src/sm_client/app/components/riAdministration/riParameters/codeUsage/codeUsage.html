@@ -1,0 +1,96 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border"> {{vari[0].GENERAL}} </legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div>
+                            <label>
+                                <input id='codeUsage1' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.allowDefectCode"
+                                (focus)="helpModalListener(vari[0].ALLOW_DEFECT_CODE_ENTRY_DURING_INSPECTIONS, 'Allow_Defect_Code_Entry', '1282e18bf5d807d7d48b1a2e273edb14afb6c7e51763607548c448ddd5bd7d29:0')" />
+                            {{vari[0].ALLOW_DEFECT_CODE_ENTRY_DURING_INSPECTIONS}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>{{vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA}}</label>
+                        <select id='codeUsageDropdown1' (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.frcDefectCodeFailCrit" class="form-control" [disabled]="isFieldReadOnly() || domain.currentSelectedRevision.allowDefectCode == 'F'"
+                            (focus)="helpModalListener(vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA, 'Force_Use_Defect_Code', '1282e18bf5d807d7d48b1a2e273edb14afb6c7e51763607548c448ddd5bd7d29:1')" >
+                            <option *ngFor="let type of frcDefectCodeFailCritOptions" [value]="type.id">{{type.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div>
+                            <label>
+                                <input id='codeUsage2' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.useProjectToProgram"
+                                (focus)="helpModalListener(vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION, 'Use_Project_to_Program_Code', '1282e18bf5d807d7d48b1a2e273edb14afb6c7e51763607548c448ddd5bd7d29:2')"/>
+                            {{vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div>
+                            <label>
+                                <input id='useLocationFactoryRelCheckbox' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                    tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.useLocationFactoryRel" />
+                                {{vari[0].USE_LOCATION_FACTORY_RELATION}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border"> {{vari[0].TRACE_CODE_MANAGEMENT}} </legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div>
+                            <label>
+                                <input id='codeUsage3' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                                tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="defaultShortValueUsed(); valueChanged()" [(ngModel)]="domain.currentSelectedRevision.allowAutoGenTraceCode"
+                                (focus)="helpModalListener(vari[0].ACTIVATE_AUTO_GENERATION_OF_TRACE_CODES, 'Activate_AutoGen_Trace_Code', '1282e18bf5d807d7d48b1a2e273edb14afb6c7e51763607548c448ddd5bd7d29:3')" />
+                            {{vari[0].ACTIVATE_AUTO_GENERATION_OF_TRACE_CODES}}</label>
+                        </div>
+                    </div>
+                </div>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].TRACE_CODE_METHOD}}</legend>
+                    <div class="row equal-margin">
+                        <div class="col-sm-6">
+                            <label>
+                                <input id='codeUsage4' type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.traceCodeMethod" value="L"
+                                    [disabled]="isFieldDisabled() || domain.currentSelectedRevision.allowAutoGenTraceCode == 'F'" [readonly]="isFieldReadOnly()"
+                                    (focus)="helpModalListener(vari[0].LONG_VERSION, 'Trace_Code_Method_GB', '1282e18bf5d807d7d48b1a2e273edb14afb6c7e51763607548c448ddd5bd7d29:4')" />
+                                {{vari[0].LONG_VERSION }}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <label>
+                                <input id='codeUsage5' type="radio" (ngModelChange)="defaultShortValueUsed(); valueChanged()" [(ngModel)]="domain.currentSelectedRevision.traceCodeMethod" value="S"
+                                    [disabled]="isFieldDisabled() || domain.currentSelectedRevision.allowAutoGenTraceCode == 'F'" [readonly]="isFieldReadOnly()"
+                                    (focus)="helpModalListener(vari[0].SHORT_VERSION, 'Trace_Code_Method_GB', '1282e18bf5d807d7d48b1a2e273edb14afb6c7e51763607548c448ddd5bd7d29:5')" />
+                                {{vari[0].SHORT_VERSION }}</label>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="row">
+                    <div class="col-md-7">
+                        <label>{{vari[0].LAST_SHORT_VALUE_USED}}</label>
+                        <input id='codeUsage6' type="text" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()" class="form-control"
+                            maxlength="5" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.lastShortValueUsed" (ngModelChange)="valueChanged()"
+                            name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LAST_SHORT_VALUE_USED, 'Last_Short_Value_Used', '1282e18bf5d807d7d48b1a2e273edb14afb6c7e51763607548c448ddd5bd7d29:6')" />
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

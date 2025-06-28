@@ -1,0 +1,53 @@
+<!-- --ignore-html-conversion -->
+<div id="ipCommonCritDetailScreen" class=" white-bk" style="padding:20px">
+    <div class="tipitem margin-betn-divs">
+        <label class="section-font-size-header">{{ vari[0].COMPLETION }}</label>
+        <div class="row margin-btn-rows">   
+            <div class="col-sm-3">
+                <button id='ipCommonCriteriaReviewButton1' class="btn btn-md btn-primary" (click)="readyForApproval()" [disabled]="isScreenReadOnly || (ipCommonCriteriaDomain.ipSetup.reqNewCritReadyAppr == 'F' && ipCommonCriteriaDomain.ipSetup.reqCritApproval == 'T')  || !critRecord || critRecord.critStatus =='W' || critRecord.critStatus =='A'">{{vari[0].READY_FOR_APPROVAL}}</button>
+            </div>
+            <div class="col-sm-3">
+                <label>{{ vari[0].DATE_COMPLETED }}</label>
+                <input id='ipCommonCriteriaReview1' type="text" class="form-control" [(ngModel)]="dateCompleted" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DATE_COMPLETED, 'Date_Completed', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:0')" >
+            </div>
+            <div class="col-sm-3">
+                <label>{{ vari[0].COMPLETED_BY }}</label>
+                <input id='ipCommonCriteriaReview2' type="text" class="form-control" [(ngModel)]="critRecord.completedBy" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].COMPLETED_BY, 'Completed_By', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:1')" >
+            </div>
+        </div>
+    </div>
+    <div class="tipitem margin-betn-divs">
+        <label class="section-font-size-header" (focus)="helpModalListener(vari[0].APPROVAL, 'Approval_Group', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:2')" >{{ vari[0].APPROVAL }}</label>
+        <div class="row margin-btn-rows">   
+            <div class="col-sm-3">
+                <button id='ipCommonCriteriaReviewButton2' class="btn btn-md btn-primary" (click)="markAsApproved()" [disabled]="isScreenReadOnly || !critRecord || critRecord.critStatus !== 'W' ">{{vari[0].MARK_AS_APPROVED}}</button>
+            </div>
+            <div class="col-sm-3">
+                <label>{{ vari[0].DATE_APPROVED }}</label>
+                <input id='ipCommonCriteriaReview3' type="text" class="form-control" [(ngModel)]="dateApproved" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DATE_APPROVED, 'Date_Approved', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:3')">
+            </div>
+            <div class="col-sm-3">
+                <label>{{ vari[0].APPROVED_BY }}</label>
+                <input id='ipCommonCriteriaReview4' type="text" class="form-control" [(ngModel)]="critRecord.approvedBy" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].APPROVED_BY, 'Approved_By', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:4')" >
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <label>{{ vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
+            <div id="reviewApprovalComments" dx-html-editor="getEditorConfig()"
+            (focus)="helpModalListener(vari[0].REVIEW_APPROVAL_COMMENTS, 'Comments_Global', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:5')" ></div>
+
+           <dx-html-editor id='ipCommonCriteriaReviewHTMLEditor1' #commentsHtmlEditor
+           [(value)]="critRecord.reviewText"
+           [readOnly]="isScreenReadOnly"
+           (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:60')" 
+            ></dx-html-editor>
+        </div>
+    </div>
+</div>
+

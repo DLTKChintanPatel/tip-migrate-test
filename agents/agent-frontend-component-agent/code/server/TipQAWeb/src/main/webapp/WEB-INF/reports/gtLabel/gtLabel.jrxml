@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtLabel" pageWidth="216" pageHeight="360" orientation="Landscape" columnWidth="216" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="4bce79e6-f8d1-4770-828f-475b51cc8992">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<style name="Title" fontSize="50" isBold="true" pdfFontName="Times-Bold"/>
+	<style name="SubTitle" forecolor="#736343" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontSize="12" isBold="true"/>
+	<style name="Detail" fontSize="12"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#E6DAC3"/>
+		</conditionalStyle>
+	</style>
+	<queryString language="SQL">
+		<![CDATA[]]>
+	</queryString>
+	<field name="toolNum" class="java.lang.String"/>
+	<field name="partNumber" class="java.lang.String"/>
+	<field name="completeDate" class="java.util.Date"/>
+	<field name="nextCalDate" class="java.util.Date"/>
+	<field name="passFail" class="java.lang.String"/>
+	<field name="certificationNum" class="java.lang.String"/>
+	<field name="toolNumDesc" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="324" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.layout"/>
+			<staticText>
+				<reportElement style="Column header" x="10" y="7" width="90" height="25" forecolor="#000000" uuid="4c646a65-6fe7-4b1b-9236-0341913cd8dc"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tool Number:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Detail" x="87" y="7" width="115" height="25" uuid="2ce88534-0d19-489f-a532-0dfc4564f1b0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{toolNum}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Detail" x="86" y="100" width="115" height="25" uuid="dfe3af7e-bda9-41e8-8c51-7ab9370540aa"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="10" y="32" width="191" height="20" isRemoveLineWhenBlank="true" uuid="cdf85fdf-66b5-4cc6-8744-aab050316a34">
+					<printWhenExpression><![CDATA[$F{toolNum}.length() <= 15]]></printWhenExpression>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
+					<jr:codeExpression><![CDATA[$F{toolNum}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<staticText>
+				<reportElement style="Column header" x="10" y="52" width="100" height="18" forecolor="#000000" uuid="d4588bac-360c-4fc2-a6cb-55e1460bbf6a"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Description:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="10" y="100" width="90" height="25" forecolor="#000000" uuid="6b420135-ef5e-4225-a6ab-ff999107a5a0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Part Number:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Detail" x="20" y="70" width="170" height="30" uuid="14af512e-0344-4faf-add3-cbdda1a21db2"/>
+				<textElement verticalAlignment="Top">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{toolNumDesc}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="10" y="160" width="140" height="23" forecolor="#000000" uuid="9a1370c9-7f8f-433f-863b-bb2787137fc5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Calibration Completed:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="10" y="200" width="140" height="23" forecolor="#000000" uuid="ef8c4975-8e2e-4d8c-a19e-58230baa7848"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Next Calibration:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" pattern="MMM d, yyyy" isBlankWhenNull="true">
+				<reportElement style="Detail" x="10" y="183" width="140" height="17" uuid="df1b6e57-e975-415e-9caf-5c1bde236525"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{completeDate}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" pattern="MMM d, yyyy" isBlankWhenNull="true">
+				<reportElement style="Detail" x="10" y="223" width="140" height="17" uuid="606829ce-d05c-40d6-b371-d7d1b5362630"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nextCalDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="10" y="240" width="80" height="23" forecolor="#000000" uuid="faba3638-9ed0-495e-a72d-9eb16c57b370"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Pass or Fail:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="100" y="240" width="105" height="23" forecolor="#000000" uuid="07879660-0019-46b3-a7dd-f7a701128f65"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Certification Number:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Detail" x="10" y="263" width="50" height="17" uuid="c38046fa-0c49-4654-be2e-146db1e76a21"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{passFail}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Detail" x="100" y="263" width="90" height="17" uuid="09600d5e-cb99-4d8d-9b86-30259b84531a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{certificationNum}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="10" y="125" width="191" height="20" isRemoveLineWhenBlank="true" uuid="62005f32-73a9-4922-81a1-97dbf38ff3df">
+					<printWhenExpression><![CDATA[$F{partNumber}.length() <= 15]]></printWhenExpression>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
+					<jr:codeExpression><![CDATA[$F{partNumber}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
+			<textField>
+				<reportElement x="10" y="32" width="114" height="20" uuid="1db03cb6-8790-42d1-9019-f433ae7af011">
+					<printWhenExpression><![CDATA[$F{toolNum}.length() > 15]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["BAR CODE TO LONG"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="125" width="114" height="20" uuid="b0c6717e-becf-419f-8abf-5ae280be8f66">
+					<printWhenExpression><![CDATA[$F{partNumber}.length() > 15]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["BAR CODE TO LONG"]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

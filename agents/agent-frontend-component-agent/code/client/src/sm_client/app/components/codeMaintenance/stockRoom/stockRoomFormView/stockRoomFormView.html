@@ -1,0 +1,52 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class="white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" [attr.title]="vari[0].STOCK_ROOM">{{vari[0].STOCK_ROOM}}</label>
+                    <!-- <span class="required" [hidden]="!domain.newRecord">*</span> -->
+                    <input type="text" maxlength="2" id="stockRoom" [disabled]="readOnly || domain.currentSelectedRecord?.rstatus == 'I' || domain.newRecord != true" class="form-control" [(ngModel)]="record.stockRoom" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="stockRoom" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', '9e5d3e9cb9ba37b2e2fbbabcc4162c0e657f4d32af019da25868688d5a18c84d:0')" >
+                </div>
+            </div>
+        </div>
+        <fieldset [disabled]="domain.currentSelectedRecord?.rstatus == 'I' || userData.businessUnit != record.businessUnit">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="40" class="form-control" [(ngModel)]="record.stockRoomDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" id="stockRoomDesc"
+                        [disabled]="readOnly" name="stockRoomDesc" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9e5d3e9cb9ba37b2e2fbbabcc4162c0e657f4d32af019da25868688d5a18c84d:1')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" [attr.title]="vari[0].BUSINESS_UNIT">{{vari[0].BUSINESS_UNIT}}</label>
+                        <input id='stockRoomFormView1' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '9e5d3e9cb9ba37b2e2fbbabcc4162c0e657f4d32af019da25868688d5a18c84d:2')" >
+                    </div>
+                </div>
+            </div>   
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" [attr.title]="vari[0].REVISED_BY">{{vari[0].REVISED_BY}}</label>
+                        <input id='stockRoomFormView2' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9e5d3e9cb9ba37b2e2fbbabcc4162c0e657f4d32af019da25868688d5a18c84d:3')" >
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel" [attr.title]="vari[0].DATE_REVISED">{{vari[0].DATE_REVISED}}</label>
+                        <input id='stockRoomFormView3' type="text" class="form-control" [value]="getDate(record.dateRevised)" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9e5d3e9cb9ba37b2e2fbbabcc4162c0e657f4d32af019da25868688d5a18c84d:4')" >
+                    </div>
+                </div>
+            </div>    
+        </fieldset>
+    </div>
+</tip-code-maintenance-form-view>

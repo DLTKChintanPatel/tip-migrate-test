@@ -1,0 +1,99 @@
+<!-- --ignore-html-conversion -->
+<div #tcmPwadminModule class="modal" id="tcmPwadminModule" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{ vari[0].TEMPERATURE_CONTROLLED_INVENTORY_SETUP }}</h5>
+            </div>
+            <div class="modal-body">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].CONDITIONAL_FORMATTING_ALLOWANCES}}</legend>
+                    <div style="display:flex; justify-content: space-evenly;">
+                        <label><input id='temperatureControlledInventoryModule1' type="radio" [disabled]="viewOnlyUser" [(ngModel)]="tcmPwadmin.conditionalFormattingAllowance" [value]="0" />{{vari[0].DISABLED }}</label>
+                        <label><input id='temperatureControlledInventoryModule2' type="radio" [disabled]="viewOnlyUser" [(ngModel)]="tcmPwadmin.conditionalFormattingAllowance" [value]="1" />{{vari[0].USER }}</label>
+                        <label><input id='temperatureControlledInventoryModule3' type="radio" [disabled]="viewOnlyUser" [(ngModel)]="tcmPwadmin.conditionalFormattingAllowance" [value]="2" />{{vari[0].DEPARTMENT }}</label>
+                        <label><input id='temperatureControlledInventoryModule4' type="radio" [disabled]="viewOnlyUser" [(ngModel)]="tcmPwadmin.conditionalFormattingAllowance" [value]="3" />{{vari[0].NO_RESTRICTION }}</label>
+                    </div>
+                </fieldset>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <dx-check-box id="limitChangeInventoryStatusOnly" [(value)]="checkboxFields.limitChangeInventoryStatusOnly" [disabled]="viewOnlyUser" 
+                            (onValueChanged)="checkBoxToggled('limitChangeInventoryStatusOnly')" [text]="vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY"></dx-check-box>
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <dx-check-box id="allowInventoryRequalification" [(value)]="checkboxFields.allowInventoryRequalification" [disabled]="viewOnlyUser" 
+                            (onValueChanged)="checkBoxToggled('allowInventoryRequalification')" [text]="vari[0].ALLOW_USER_TO_PERFORM_INVENTORY_REQUALIFICATION"></dx-check-box>
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <dx-check-box id="allowPreReleaseCheckOut" [(value)]="checkboxFields.allowPreReleaseCheckOut" [disabled]="viewOnlyUser" 
+                            (onValueChanged)="checkBoxToggled('allowPreReleaseCheckOut')" [text]="vari[0].ALLOW_USER_TO_CHECK_OUT_PRE_RELEASE_MATERIAL"></dx-check-box>
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <dx-check-box id="allowInventoryItemSplit" [(value)]="checkboxFields.allowInventoryItemSplit" [disabled]="viewOnlyUser" 
+                            (onValueChanged)="checkBoxToggled('allowInventoryItemSplit')" [text]="vari[0].ALLOW_USER_TO_SPLIT_INVENTORY_ITEMS"></dx-check-box>
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <dx-check-box id="allowTransAllocLabWork" [(value)]="checkboxFields.allowTransAllocLabWork" [disabled]="viewOnlyUser" 
+                            (onValueChanged)="checkBoxToggled('allowTransAllocLabWork')" [text]="vari[0].ALLOW_TRANSACTION_ALLOCATION_FOR_LAB_WORK"></dx-check-box>
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <dx-check-box id="allowEntryShelflifeExpdate" [(value)]="checkboxFields.allowEntryShelflifeExpdate" [disabled]="viewOnlyUser" 
+                            (onValueChanged)="checkBoxToggled('allowEntryShelflifeExpdate')" [text]="vari[0].ALLOW_ENTRY_OF_SHELF_AND_STORAGE_LIFE_EXPIRATION_DATES"></dx-check-box>
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <dx-check-box id="allowEntryRemRoomMins" [(value)]="checkboxFields.allowEntryRemRoomMins" [disabled]="viewOnlyUser" 
+                            (onValueChanged)="checkBoxToggled('allowEntryRemRoomMins')" [text]="vari[0].ALLOW_ENTRY_UPDATE_OF_REMAINING_MINUTES_FIELDS"></dx-check-box>
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <label>
+                            <dx-check-box id="allowAllocatedMaterialMassUpdate" [(value)]="checkboxFields.allowAllocatedMaterialMassUpdate" [disabled]="viewOnlyUser" 
+                            (onValueChanged)="checkBoxToggled('allowAllocatedMaterialMassUpdate')" [text]="vari[0].ALLOW_USER_TO_PERFORM_ALLOCATED_MATERIAL_MASS_UPDATES"></dx-check-box>
+                        </label>
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 5px">
+                    <div class="col-sm-6 text-right">
+                       
+                    </div>
+                    <div class="col-sm-6">
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer text-center">
+                <button id="okButton" type="button" class="btn btn-primary" [disabled]="viewOnlyUser" (click)="performUpdate()"
+                    [attr.title]="vari[0].OK">{{vari[0].OK }}</button>
+                <button id='temperatureControlledInventoryModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
+                    [attr.title]="vari[0].CANCEL">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>

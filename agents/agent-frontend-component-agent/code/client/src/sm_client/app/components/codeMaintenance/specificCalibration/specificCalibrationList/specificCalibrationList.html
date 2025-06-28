@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-sm-12">
+                <tip-grid
+                    [gridContainer]= "specificCalibrationListGridContainer"
+                    [gridConfig]= "specificCalibrationListGridConfig"
+                    [results]= "domain.currentGridResults"
+                    [stateGenericName]= "specificCalibrationListGenericName"
+                    [gridHelper]="gridHelper"
+                    [lang]= "vari[0]">
+                </tip-grid>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pivot Grid Modal --> <!-- TODO: found no use -->
+<!-- <tippivotgrid
+    pivotgridcontainer="pivotGridContainer"
+    pivotgridconfig="pivotGridConfig.gridConfig"
+    pivotchartconfig="pivotGridConfig.chartConfig"
+    lang= "vari[0]"
+    pagescope= "vm">
+</tippivotgrid> -->

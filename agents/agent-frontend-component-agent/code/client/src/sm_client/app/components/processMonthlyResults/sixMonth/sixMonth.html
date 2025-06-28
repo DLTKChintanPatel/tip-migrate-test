@@ -1,0 +1,265 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+    <div class="row form-inline">
+        <div class="col-sm-12">
+            <div class="col-sm-12">&nbsp;</div>
+            <div class="col-sm-3"></div>
+            <div class="col-sm-9">
+                <label >{{vari[0].BLENDED_RATING}}</label>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-5">
+                </div>
+                <div class="col-sm-1">
+                    <label  (focus)="helpModalListener(vari[0].RESULT, 'Results', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:0')" >{{vari[0].RESULT}}</label>
+                </div>
+                <div class="col-sm-1">
+                    <label  (focus)="helpModalListener(vari[0].QUALITY_SETTINGS, 'Quality_Settings', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:1')" >{{vari[0].QUALITY_SETTINGS}}</label>
+                </div>
+                <div class="col-sm-1">
+                    <label  (focus)="helpModalListener(vari[0].QUALITY_RATING, 'Quality_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:2')" >{{vari[0].QUALITY_RATING}}</label>
+                </div>
+                <div class="col-sm-1">
+                    <label >{{vari[0].DELIVERY_SETTINGS}}</label>
+                </div>
+                <div class="col-sm-1">
+                    <label  (focus)="helpModalListener(vari[0].DELIVERY_RATING, 'Delivery_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:3')" >{{vari[0].DELIVERY_RATING}}</label>
+                </div>
+                <div class="col-sm-1">
+                    <label  (focus)="helpModalListener(vari[0].OVERALL_SETTINGS, 'Overall_Settings', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:4')" >{{vari[0].OVERALL_SETTINGS}}</label>
+                </div>
+                <div class="col-sm-1">
+                    <label  (focus)="helpModalListener(vari[0].OVERALL_RATING, 'Overall_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:5')" >{{vari[0].OVERALL_RATING}}</label>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-5"><label  style="float:right" (focus)="helpModalListener(vari[0].RI_QUALITY_RATING, 'RI_Quality_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:6')" >{{vari[0].RI_QUALITY_RATING}}</label></div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="riqResult" readonly value={{domain.month6Matrix?.riQualityResult}}
+                           name="riqResult" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="riqQualSetting" readonly value={{domain.month6Matrix?.qRiQual}}
+                           name="riqQualSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="riqQualRating" readonly value={{domain.month6Matrix?.qRiQualRate}}
+                           name="riqQualRating" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="riqDelSetting" readonly value="--"
+                           name="riqDelSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="riqDelRating" readonly value="--" name="riqDelRating" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="riqOverSetting" readonly value={{domain.month6Matrix?.rriQual}}
+                           name="riqOverSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="riqOverRating" readonly value={{domain.month6Matrix?.rriQualRate}}
+                           name="riqOverRating" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-5"><label  style="float:right" (focus)="helpModalListener(vari[0].RI_DELIVERY_RATING, 'RI_Delivery_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:7')" >{{vari[0].RI_DELIVERY_RATING}}</label></div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="ridResult" readonly value={{domain.month6Matrix?.riDeliveryResult}}
+                           name="ridResult" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="ridQualSetting" readonly value="--"
+                           name="ridQualSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="ridQualRating" readonly value="--"
+                           name="ridQualRating" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="ridDelSetting" readonly value={{domain.month6Matrix?.receivingDeliveryWeight}}
+                           name="ridDelSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="ridDelRating" readonly value={{domain.month6Matrix?.receivingDeliveryRate}}
+                           name="ridDelRating" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="ridOverSetting" readonly value={{domain.month6Matrix?.rriDel}}
+                           name="ridOverSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="ridOverRating" readonly value={{domain.month6Matrix?.rriDelRate}}
+                           name="ridOverRating" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-5"><label  style="float:right">{{vari[0].PO_DELIVERY}}</label></div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="podResult" readonly value={{domain.month6Matrix?.poDeliveryResult}}
+                           name="podResult" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="podQualSetting" readonly value="--" name="podQualSetting"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="podQualRating" readonly value="--" name="podQualRating"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="podDelSetting" readonly value={{domain.month6Matrix?.poLineDeliveryWeight}}
+                           name="podDelSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="podDelRating" readonly value={{domain.month6Matrix?.poLineDeliveryRate}}
+                           name="podDelRating" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="podOverSetting" readonly value={{domain.month6Matrix?.poLineDeliveryWeightOverall}}
+                           name="podOverSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="podOverRating" readonly value={{domain.month6Matrix?.poLineDeliveryRateOverall}}
+                           name="podOverRating" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-5"><label  style="float:right" (focus)="helpModalListener(vari[0].FINAL_NC_RATING, 'Final_NC_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:8')" >{{vari[0].FINAL_NC_RATING}}</label></div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncResult" readonly value={{domain.month6Matrix?.ncResult}}
+                           name="fncResult" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncQualSetting" readonly value={{domain.month6Matrix?.finalNcRatingWeight}}
+                           name="fncQualSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncQualRating" readonly value={{domain.month6Matrix?.finalNcRate}}
+                           name="fncQualRating" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncDelSetting" readonly value="--" name="fncDelSetting"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncDelRating" readonly value="--" name="fncDelRating"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncOverSetting" readonly value={{domain.month6Matrix?.finalNcRatingWeightOverall}}
+                           name="fncOverSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fncOverRating" readonly value={{domain.month6Matrix?.finalNcRatingRateOverall}}
+                           name="fncOverRating" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-5"><label  style="float:right" (focus)="helpModalListener(vari[0].FINAL_CA_RATING, 'Final_CA_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:9')" >{{vari[0].FINAL_CA_RATING}}</label></div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fcaResult" readonly value={{domain.month6Matrix?.caResult}}
+                           name="fcaResult" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fnaQualSetting" readonly value={{domain.month6Matrix?.qCa}}
+                           name="fnaQualSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fnaQualRating" readonly value={{domain.month6Matrix?.qCaRate}}
+                           name="fnaQualRating" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fnaDelSetting" readonly value="--" name="fnaDelSetting"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fnaDelRating" readonly value="--" name="fnaDelRating"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fnaOverSetting" readonly value={{domain.month6Matrix?.rca}}
+                           name="fnaOverSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="fnaOverRating" readonly value={{domain.month6Matrix?.rcaRate}}
+                           name="fnaOverRating" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-5"><label  style="float:right">{{vari[0].QUALITATIVE_ANALYSIS_RATING}}</label></div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarResult" readonly value={{domain.month6Matrix?.qualitativeResult}}
+                           name="qarResult" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarQualSetting" readonly value={{domain.month6Matrix?.qualitativeAnalysisWeight}}
+                           name="qarQualSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarQualRating" readonly value={{domain.month6Matrix?.qualitativeAnalysisRate}}
+                           name="qarQualRating" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarDelSetting" readonly value="--" name="qarDelSetting"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarDelRating" readonly value="--" name="qarDelRating"
+                           autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarOverSetting" readonly value={{domain.month6Matrix?.qualitativeAnalysisWeightOverall}}
+                           name="qarOverSetting" autocomplete="off">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qarOverRating" readonly value={{domain.month6Matrix?.qualitativeAnalysisRateOverall}}
+                           name="qarOverRating" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-sm-5">
+            </div>
+            <div class="col-sm-7">
+                <hr class="sqm-hr">
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-7">
+                </div>
+                <div class="col-sm-1">
+                    <label  (focus)="helpModalListener(vari[0].QUALITY_6_MONTH, 'Quality_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:10')" >{{vari[0].QUALITY_6_MONTH}}</label>
+                </div>
+                <div class="col-sm-1">
+                </div>
+                <div class="col-sm-1">
+                    <label  (focus)="helpModalListener(vari[0].DELIVERY_6_MONTH, 'Delivery_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:11')" >{{vari[0].DELIVERY_6_MONTH}}</label>
+                </div>
+                <div class="col-sm-1">
+                </div>
+                <div class="col-sm-1">
+                    <label  (focus)="helpModalListener(vari[0].OVERALL_6_MONTH, 'Overall_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:12')" >{{vari[0].OVERALL_6_MONTH}}</label>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="col-sm-7">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="qual1Month" readonly value={{domain.month6Summary?.qualitySummary}}
+                           name="qual1Month" autocomplete="off" (focus)="helpModalListener(vari[0].QUALITY_6_MONTH, 'Quality_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:13')">
+                </div>
+                <div class="col-sm-1">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="del2Month" readonly value={{domain.month6Summary?.deliverySummary}}
+                           name="del2Month" autocomplete="off" (focus)="helpModalListener(vari[0].DELIVERY_6_MONTH, 'Delivery_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:14')">
+                </div>
+                <div class="col-sm-1">
+                </div>
+                <div class="col-sm-1">
+                    <input type="text" size="7" class="form-control input-sm" id="over1Month" readonly value={{domain.month6Summary?.overallSummary}}
+                           name="over1Month" autocomplete="off" (focus)="helpModalListener(vari[0].OVERALL_6_MONTH, 'Overall_Rating', '418a6832ed32947d75eb287c76218ca75ecf5422a16a7aec8784bc066d984be9:15')">
+                </div>
+            </div>
+            <div class="col-sm-12">&nbsp;</div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+// LINT_TAG DAD23A173F1ECD9F0F4769EF756EFBCD9C639C2E759F9F49CD9FCB9C986167BC
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.controller;
+
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqaservices.dto.ValidateRequestDTO;
+import com.tiptech.tipqaservices.service.ValidateRequestService;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import jakarta.servlet.ServletInputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.web.servlet.HandlerInterceptor;
+
+/**
+ *
+ * @author Dhaivat
+ */
+@Component(value = "Test")
+public class Test implements HandlerInterceptor  {
+    
+    @Autowired
+    ValidateRequestService validateRequestService;
+
+    public boolean preHandle(HttpServletRequest request,
+            HttpServletResponse response, Object handler) throws IOException, Exception{
+
+        
+        StringBuffer jb = new StringBuffer();
+        String line = null;
+        
+            ServletInputStream reader = request.getInputStream();
+            BufferedReader read = new BufferedReader(new InputStreamReader(reader, "UTF-8"));
+            while ((line = read.readLine()) != null) {
+                jb.append(line);
+            }
+       System.out.println("Interceptor Request "+ request);
+       System.out.println("Interceptor parameters "+ jb.toString());
+       boolean isVadid = true;
+        if(!jb.toString().isEmpty() && !request.getRequestURI().contains("downloadAttachment")){
+            
+            ValidateRequestDTO req = null;
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.configure(DeserializationFeature.FAIL_ON_MISSING_CREATOR_PROPERTIES, false);
+            mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false); 
+            req = mapper.readValue(jb.toString(),ValidateRequestDTO.class);
+            System.out.println("BU "+ req.getBusinessUnit());
+            System.out.println("LoginId "+ req.getLoginId());
+            if(req.getBusinessUnit() != null && req.getLoginId() != null){
+                isVadid = false;
+                try {
+                    isVadid = validateRequestService.validateRequest(req);
+                    preHandle(request, response, handler);
+                } catch (Exception e) { /*report an error*/ }
+                finally{
+                    System.out.println("Interceptor "+ req);
+                    System.out.println("IsAccessToBu"+ isVadid);
+                }
+            }
+        }
+        return isVadid;
+    }
+}

@@ -1,0 +1,203 @@
+<!-- --ignore-html-conversion -->
+<div class="modal" #rilabeloptionmodal id="rilabeloptionmodal" tabindex="-1" role="dialog" data-backdrop="static"
+     aria-labelledby="myModalLabel" style="z-index:1045">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h4 class="modal-title">{{vari[0].RI_LABEL_OPTION}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].LABEL_TYPES}}">{{vari[0].LABEL_TYPES}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input id='riLabel1' type="radio" value="1" [(ngModel)]="form.riLabelOption">
+                                    <label attr.title="{{vari[0].RECEIVER_LABEL_VERSION_1_3_X_4}}">
+                                            {{vari[0].RECEIVER_LABEL_VERSION_1_3_X_4}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input id='riLabel2' type="radio" value="2" [(ngModel)]="form.riLabelOption">
+                                    <label attr.title="{{vari[0].RECEIVER_LABEL_VERSION_2_2_3125_X_4}}">
+                                    {{vari[0].RECEIVER_LABEL_VERSION_2_2_3125_X_4}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input id='riLabel3' type="radio" value="3" [(ngModel)]="form.riLabelOption">
+                                    <label attr.title="{{vari[0].LIMITED_SHELF_LIFE_VERSION_3_1_X_2_125}}">
+                                        {{vari[0].LIMITED_SHELF_LIFE_VERSION_3_1_X_2_125}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                               
+                                    <input id='riLabel4' type="radio" value="4" [(ngModel)]="form.riLabelOption">
+                                    <label attr.title="{{vari[0].RECEIVER_LABEL_VERSION_4_4_X_5}}">
+                                        {{vari[0].RECEIVER_LABEL_VERSION_4_4_X_5}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                               
+                                    <input id='riLabel5' type="radio" value="5" [(ngModel)]="form.riLabelOption">
+                                    <label attr.title="{{vari[0].LIMITED_SHELF_LIFE_VERSION_5_2_X_1}}">
+                                         {{vari[0].LIMITED_SHELF_LIFE_VERSION_5_2_X_1}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row" *ngIf="isTraceableRecord">
+                                <div class="col-md-12">
+                               
+                                    <input id='riLabel6' type="radio" value="6" [(ngModel)]="form.riLabelOption">
+                                    <label attr.title="{{vari[0].SERIAL_NUMBER_LABEL_VERSION_6_3_X_4}}">
+                                         {{vari[0].SERIAL_NUMBER_LABEL_VERSION_6_3_X_4}}
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='riLabelButton1' type="button" class="btn btn-sm btn-primary" attr.title="{{vari[0].OK}}" data-dismiss="modal" (click)="riLabelOptionOk()">{{vari[0].OK}}</button>
+                <button id='riLabelButton2' type="button" class="btn btn-sm btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" #riqtyperlabelmodal id="riqtyperlabelmodal" tabindex="-1" role="dialog" data-backdrop="static"
+     aria-labelledby="myModalLabel" style="z-index:1045">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h4 class="modal-title">{{vari[0].QUANTITY_PER_LABEL}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-6 text-right">
+                                <label attr.title="{{vari[0].LOT_QUANTITY}}">{{vari[0].LOT_QUANTITY}}</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input id='riLabel7' type="string" validate-number class="form-control" [(ngModel)]="form.lotQty" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 text-right">
+                                <label attr.title="{{vari[0].QUANTITY_ACCEPTED}}">{{vari[0].QUANTITY_ACCEPTED}}</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input id='riLabel8' type="string" validate-number class="form-control" (blur)="updatedQtyAccepted()" [(ngModel)]="form.qtyAccepted">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 text-right">
+                                <label attr.title="{{vari[0].NUMBER_OF_COMPLETE_LABELS}}">{{vari[0].NUMBER_OF_COMPLETE_LABELS}}</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input id='riLabel9' type="string" validate-number class="form-control" (blur)="updatedCompleteLabelCount()" [(ngModel)]="form.completeLabelCount">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 text-right">
+                                <label attr.title="{{vari[0].QUANTITY_PER_LABEL}}">{{vari[0].QUANTITY_PER_LABEL}}</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input id='riLabel10' type="string" validate-number class="form-control" (blur)="updatedQtyPerLabel()" [(ngModel)]="form.qtyPerLabel">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 text-right">
+                                <label attr.title="{{vari[0].ODD_LABEL_QUANTITY}}">{{vari[0].ODD_LABEL_QUANTITY}}</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input id='riLabel11' type="string" validate-number class="form-control" [(ngModel)]="form.oddLabelQty" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='riLabelButton3' type="button" class="btn btn-sm btn-primary" [disabled]="form.completeLabelCount == null || checkIfIsNaN(form.completeLabelCount) || form.qtyAccepted == null || checkIfIsNaN(form.qtyAccepted) || form.qtyPerLabel == null || checkIfIsNaN(form.qtyPerLabel) || form.completeLabelCount > form.qtyAccepted" attr.title="{{vari[0].OK}}" data-dismiss="modal" (click)="qtyPerLabelOk()">{{vari[0].OK}}</button>
+                <button id='riLabelButton4' type="button" class="btn btn-sm btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" #riserialmodal id="riserialmodal" aria-labelledby="myModalLabel" style="z-index:1045">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h4 class="modal-title">{{vari[0].SERIAL_NUMBERS_FOR_LABEL}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <tip-grid 
+                            [gridContainer]="riPrintSerialLabelGridContainer" 
+                            [gridConfig]="riPrintSerialLabelGridConfig"
+                            [results]="riPrintSerialLabelData" 
+                            [stateGenericName]="riPrintSerialLabelGenericName"
+                            [lang]="vari[0]"
+                            >
+                        </tip-grid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-md-12">
+                           
+                                <input id='riLabel12' type="radio" value="1" [(ngModel)]="form.printSerialLabelOption">
+                                <label attr.title="{{vari[0].PRINT_ALL_SERIAL_NUMBERS}}">
+                                    {{vari[0].PRINT_ALL_SERIAL_NUMBERS}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                            
+                                <input id='riLabel13' type="radio" value="2" [(ngModel)]="form.printSerialLabelOption">
+                                <label attr.title="{{vari[0].PRINT_SELECTED_SERIAL_NUMBERS}}">
+                                    {{vari[0].PRINT_SELECTED_SERIAL_NUMBERS}}
+                                 </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="row">
+                            <h5 class="modal-title">{{vari[0].PRINT_OPTION}}</h5>
+                        </div>
+                        <div class="row">
+                            <input id='riLabel14' type="radio"  [(ngModel)]="form.pdfType" 
+                                value="S">
+                            <label>{{vari[0].SINGLE_PAGE}}</label>
+                        </div>
+                        <div class="row">
+                            <input id='riLabel15' type="radio" [(ngModel)]="form.pdfType"
+                                value="M">
+                            <label>{{vari[0].MULTIPLE_PAGE}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='riLabelButton5' type="button" class="btn btn-sm btn-primary" attr.title="{{vari[0].OK}}" data-dismiss="modal" (click)="qtyPerLabelOk()">{{vari[0].OK}}</button>
+                <button id='riLabelButton6' type="button" class="btn btn-sm btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-download-file [vari]="vari"></tip-download-file>

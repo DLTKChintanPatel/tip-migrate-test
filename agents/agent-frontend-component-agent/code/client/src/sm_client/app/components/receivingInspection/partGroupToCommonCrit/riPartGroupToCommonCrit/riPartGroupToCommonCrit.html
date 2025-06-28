@@ -1,0 +1,102 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_audit_list">
+    <div id="" class="white-bk">
+        <div class="row ">
+            <div class="col-md-8">
+                <button id='riPartGroupToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.getCurrentPartGroupData() || relationDataEdited || isScreenReadOnly) || !canEditRelationRecordBasedOnBu(domain.currentPartGroupData.businessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+            </div>
+            <div class="col-md-4">
+                <button id='riPartGroupToCommonCritButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.getCurrentPartGroupData() || relationDataEdited || isScreenReadOnly) || !canEditRelationRecordBasedOnBu(domain.currentPartGroupData.businessUnit)"
+                        (click)="addPartGroupCommonCrit()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='riPartGroupToCommonCritButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!domain.getCurrentPartGroupData() || relationDataEdited  || isScreenReadOnly) || (domain?.currentSelectedRecord?.businessUnit != userData.businessUnit)"
+                        (click)="openDeleteConfirmationModal()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='riPartGroupToCommonCritButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!relationDataEdited || isScreenReadOnly"
+                        (click)="saveRIPartGroupToCommonCritData()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='riPartGroupToCommonCritButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!relationDataEdited || isScreenReadOnly"
+                        (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-sm-12">
+            <tip-grid
+                [gridContainer]="riPartGroupToCommonCritListGridContainer"
+                [gridConfig]="riPartGroupToCommonCritListGridConfig"
+                [results]="domain.riPartGroupToCommonCritListGridData"
+                [gridHelper]="riPGCritGridHelper"
+                [lang]="vari[0]"
+                [templates]="[
+                        {templateName: 'critCodeViewTemplate', template: criteCodeViewTemplate},
+                        {templateName: 'criteCodeEditTemplate', template: criteCodeEditTemplate},
+                        {templateName: 'warehouseViewTemplate', template: warehouseViewTemplate},
+                        {templateName: 'warehouseEditTemplate', template: warehouseEditTemplate},
+                    ]"
+            ></tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #criteCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!isScreenReadOnly && (options.data.businessUnit == userData.businessUnit)"
+           class="fa fa-ellipsis-v absolute-icon-middle-right"
+           (click)="openCommonCritGridFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #criteCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="domain.currentSelectedRecord.critCode" [maxLength]="20"
+                     [inputAttr]="{'style': 'text-transform: uppercase'}"
+                     (onValueChanged)="criteCodeValueChanged($event, options)"
+                     (onFocusOut)="focusOutOfCriteCode($event, options)" >
+        </dx-text-box>
+        <i *ngIf="!isScreenReadOnly && (options.data.businessUnit == userData.businessUnit)"
+           class="fa fa-ellipsis-v absolute-icon-middle-right"
+           (click)="openCommonCritGridFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+
+<ng-template #warehouseViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!isScreenReadOnly && (options.data.businessUnit == userData.businessUnit)"
+           class="fa fa-ellipsis-v absolute-icon-middle-right"
+           (click)="openWarehouseFindFormModal(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #warehouseEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="domain.currentSelectedRecord.warehouse" [maxLength]="8"
+                     (onValueChanged)="warehouseValueChanged($event, options)"
+                     (onFocusOut)="focusOutOfWarehouse($event, options)">
+        </dx-text-box>
+        <i *ngIf="!isScreenReadOnly && (options.data.businessUnit == userData.businessUnit)"
+           class="fa fa-ellipsis-v absolute-icon-middle-right"
+           (click)="openWarehouseFindFormModal(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+
+<tip-common-criteria-find-form
+    [lang]="vari[0]" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)">
+
+</tip-common-criteria-find-form>
+<tip-warehouse-find-form
+    [lang]="vari[0]" *ngIf="warehouseFindForm.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)">
+</tip-warehouse-find-form>

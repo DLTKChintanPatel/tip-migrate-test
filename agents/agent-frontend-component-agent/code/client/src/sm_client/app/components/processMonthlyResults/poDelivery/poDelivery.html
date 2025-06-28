@@ -1,0 +1,199 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_podel">
+    <div class="row ">
+        <div class="col-sm-12">
+            <tip-grid #poDeliveryGridData
+                    [gridContainer]="gridListContainer"
+                    [gridConfig]="gridListConfig"
+                    [results]="domain.poDeliveriesData"
+                    [stateGenericName]="gridListGenericName"
+                    [gridHelper]="gridHelper"
+                    [lang]="vari[0]">
+            </tip-grid>
+        </div>
+        <div class="col-sm-12 form-inline">
+            <div class="col-md-4 col-sm-12">
+                <label >{{vari[0].ALLOWABLE_DAYS_EARLY}}</label>
+                <input type="text" size="8" class="form-control input-sm" id="allowableDaysEarly" readonly value={{domain.settings?.poEarlyShipDays}}
+                       name="allowableDaysEarly" autocomplete="off" (focus)="helpModalListener(vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:0')">
+            </div>
+            <div class="col-md-4 col-sm-12">
+                <label >{{vari[0].ALLOWABLE_LATE}}</label>
+                <input type="text" size="8" class="form-control input-sm" id="allowableDaysLate" readonly value={{domain.settings?.poLateShipDays}}
+                       name="allowableDaysLate" autocomplete="off" (focus)="helpModalListener(vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:1')" >
+            </div>
+            <div class="col-md-4 col-sm-12">
+                <label >{{vari[0].PURCHASING_ACTIVITY}}</label>
+                <input type="text" size="8" class="form-control input-sm" id="activityItem" readonly value={{domain.poDelivery?.activeAbbr}}
+                       name="activityItem" autocomplete="off" (focus)="helpModalListener(vari[0].PURCHASING_ACTIVITY, 'Activity', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:2')" >
+            </div>
+            <div class="col-sm-12">&nbsp;</div>
+            <div class="col-md-6 col-sm-6">
+                <div class="col-sm-12">
+                    <div class="col-md-4 col-sm-6"></div>
+                    <div class="col-md-2 col-sm-6">
+                        <label >{{vari[0].PIECES}}</label>
+                    </div>
+                    <div class="col-md-4 hidden-sm"></div>
+                    <div class="col-md-2 hidden-sm">
+                        <label >{{vari[0].PIECES}}</label>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="col-md-4 col-sm-6"><label  style="float:right">{{vari[0].ORDERED}}</label></div>
+                    <div class="col-md-2 col-sm-6">
+                        <input type="text" size="8" class="form-control input-sm" id="orderedPieces" readonly value={{domain.poDelivery?.deliveryPieces?.qtyOrdered}}
+                               name="orderedPieces" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].ORDERED, 'Ordered', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:3')" />
+                    </div>
+                    <div class="col-md-6 hidden-sm">
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="col-md-4 col-sm-6"><label  style="float:right">{{vari[0].ONTIME}}</label></div>
+                    <div class="col-md-2 col-sm-6">
+                        <input type="text" size="8" class="form-control input-sm" id="onTimePieces" readonly value={{domain.qtyOnTime}} name="onTimePieces"
+                               autocomplete="off"
+                               (focus)="helpModalListener(vari[0].ON_TIME, 'On_Time', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:4')" />
+                    </div>
+                    <div class="col-md-4 col-sm-6"><label  style="float:right">% {{vari[0].ONTIME}}</label></div>
+                    <div class="col-md-2 col-sm-6">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentonTimePieces" readonly value={{domain.poDelivery?.deliveryPieces?.resultOnTime}}
+                                   name="percentonTimePieces" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].ONTIME, 'On_Time', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:5')" />
+                            <span (click)="showRatingCalculation('PO_DELIVERY_PIECES_%_ONTIME', domain.poDelivery?.deliveryPieces?.resultOnTime)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="col-md-4 col-sm-6"><label  style="float:right">{{vari[0].OUTSTANDING}}</label></div>
+                    <div class="col-md-2 col-sm-6">
+                        <input type="text" size="8" class="form-control input-sm" id="outstandingPieces" readonly value={{domain.poDelivery?.deliveryPieces?.qtyOutstanding}}
+                               name="outstandingPieces" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].OUTSTANDING, 'Outstanding', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:6')" />
+                    </div>
+                    <div class="col-md-4 col-sm-6"><label  style="float:right">% {{vari[0].OUTSTANDING}}</label></div>
+                    <div class="col-md-2 col-sm-6">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentOutstandingPieces" readonly value={{domain.poDelivery?.deliveryPieces?.resultOutstanding}}
+                                   name="percentOutstandingPieces" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].OUTSTANDING, 'Outstanding', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:7')" />
+                            <span (click)="showRatingCalculation('PO_DELIVERY_PIECES_%_OUTSTANDING', domain.poDelivery?.deliveryPieces?.resultOutstanding)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="col-md-4 col-sm-6"><label  style="float:right">{{vari[0].EARLY}}</label></div>
+                    <div class="col-md-2 col-sm-6">
+                        <input type="text" size="8" class="form-control input-sm" id="earlyPieces" readonly value={{domain.poDelivery?.deliveryPieces?.qtyEarly}}
+                               name="earlyPieces" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].EARLY, 'Early', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:8')" />
+                    </div>
+                    <div class="col-md-4 col-sm-6"><label  style="float:right">% {{vari[0].EARLY}}</label></div>
+                    <div class="col-md-2 col-sm-6">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentEarlyPieces" readonly value={{domain.poDelivery?.deliveryPieces?.resultEarly}}
+                                   name="percentEarlyPieces" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].EARLY, 'Early', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:9')" />
+                            <span (click)="showRatingCalculation('PO_DELIVERY_PIECES_%_EARLY', domain.poDelivery?.deliveryPieces?.resultEarly)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="col-md-4 col-sm-6"><label  style="float:right">{{vari[0].LATE}}</label></div>
+                    <div class="col-md-2 col-sm-6">
+                        <input type="text" size="8" class="form-control input-sm" id="latePieces" readonly value={{domain.poDelivery?.deliveryPieces?.qtyLate}}
+                               name="latePieces" autocomplete="off"
+                               (focus)="helpModalListener(vari[0].LATE, 'Late', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:10')" />
+                    </div>
+                    <div class="col-md-4 col-sm-6"><label  style="float:right">% {{vari[0].LATE}}</label></div>
+                    <div class="col-md-2 col-sm-6">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="percentLatePieces" readonly value={{domain.poDelivery?.deliveryPieces?.resultLate}}
+                                   name="percentLatePieces" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].LATE, 'Late', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:11')" />
+                            <span (click)="showRatingCalculation('PO_DELIVERY_PIECES_%_LATE', domain.poDelivery?.deliveryPieces?.resultLate)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                    <div class="col-sm-10"><label  style="float:right">{{vari[0].PO_LINE_RATING}}</label></div>
+                    <div class="col-sm-2">
+                        <span>
+                            <input type="text" size="8" class="form-control input-sm" id="poLineRating" readonly value={{domain.poDelivery?.result}}
+                                   name="poLineRating" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].PO_LINE_RATING, 'PO_Line_Rating', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:12')" />
+                            <span (click)="showRatingCalculation('PO_LINE_RATING', domain.poDelivery?.result)"
+                                style="pointer-events: auto;cursor:pointer;left: 70px" class="form-control-feedback">
+                                <i class="glyphicon glyphicon-info-sign"></i>
+                             </span>
+                         </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-6">
+                <div class="col-md-5 col-sm-12">
+                    <div class="col-sm-12">
+                        <div class="radio">
+                            <label>
+                                <input type="radio" name="dateTypeRadio" id="usePoDateScheduled" disabled [checked]="domain.settings?.usePoDateScheduled == 'T'"
+                                (focus)="helpModalListener(vari[0].DATE_SCHEDULED, 'Date_Scheduled', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:13')">
+                                {{vari[0].DATE_SCHEDULED}}</label>
+                        </div>
+                        <br/>
+                        <div class="radio">
+                            <label>
+                                <input type="radio" name="dateTypeRadio" id="usePoDatePromised" disabled [checked]="domain.settings?.usePoDatePromised == 'T'"
+                                (focus)="helpModalListener(vari[0].DATE_PROMISED, 'Date_Originally_Promised', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:14')" >
+                                {{vari[0].DATE_PROMISED}}</label>
+                        </div>
+                        <br/>
+                        <div class="radio">
+                            <label>
+                                <input type="radio" name="dateTypeRadio" id="usePoDateMRP" disabled [checked]="domain.settings?.usePoDateMRP == 'T'"
+                                (focus)="helpModalListener(vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:15')" >
+                                {{vari[0].DATE_MRP_NEEDED}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">&nbsp;</div>
+                    <div class="col-sm-12">{{vari[0].DATE_RANGE}}</div>
+                    <div class="col-sm-12">
+                        <div class="radio">
+                            <label>
+                                <input id='poDelivery1' type="radio" [checked]="domain.settings?.poRateMethod != 'Scale'" disabled name="dateRangeRadio"
+                                (focus)="helpModalListener(vari[0].WINDOW, 'Date_Range_Window_or_Scale', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:16')" >
+                                {{vari[0].WINDOW}}</label>
+                        </div>
+                        <div class="radio">
+                            <label>
+                                <input id='poDelivery2' type="radio" [checked]="domain.settings?.poRateMethod == 'Scale'" disabled name="dateRangeRadio"
+                                (focus)="helpModalListener(vari[0].SCALE, 'Date_Range_Window_or_Scale', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:17')" >
+                                {{vari[0].SCALE}}</label>
+                        </div>
+                    </div>
+                </div>
+                <fieldset class="scheduler-border col-md-7 col-sm-12" style="padding: 13px !important;">
+                    <tip-grid
+                            [gridContainer]="gridContainerEarlyLate"
+                            [gridConfig]="gridConfigEarlyLate"
+                            [results]="domain.settings.srPoScales"
+                            [stateGenericName]="gridGenericNameEarlyLate"
+                            [lang]="vari[0]">
+                    </tip-grid>
+                </fieldset>
+            </div>
+            <div class="col-sm-12">&nbsp;</div>
+        </div>
+    </div>
+</div>

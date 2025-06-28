@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GCaCode" optimistic-lock="version" table="G_CA_CODE">
+    <comment>Corrective Action Code Master Table.</comment>
+    <id name="GCaCodePk" type="long">
+      <column name="G_CA_CODE_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">G_CA_CODE_SEQ</param>
+      </generator>
+    </id>
+    <property name="correctCode" type="string">
+      <column length="3" name="CORRECT_CODE" not-null="true">
+        <comment>Corrective Action Code: An alpha numeric user-defined code for the Corrective Actions utilized by the site.</comment>
+      </column>
+    </property>
+    <property name="correctLongDesc" type="string">
+      <column length="80" name="CORRECT_LONG_DESC">
+        <comment>Corrective Action Code Description: An explanation of the Corrective Action Code.</comment>
+      </column>
+    </property>
+    <property name="ncTrace" type="string">
+      <column length="1" name="NC_TRACE" not-null="true">
+        <comment>Applies To NC: When a box is checked (true), denotes whether or not this setup parameter, code, type, etc., can be used in the NC module. (On Cause Code
+                screen it is more specific and denotes if the Cause Code can be used in creating NonConformance Records in NC-Module Create, Pre and Disposition
+                Screens.)</comment>
+      </column>
+    </property>
+    <property name="caTrace" type="string">
+      <column length="1" name="CA_TRACE" not-null="true">
+        <comment>Applies To CA: When a box is checked (true), denotes whether or not this setup parameter, code, type, etc., can be used in the CAmodule. (On Cause Code
+                screen it is more specific and denotes if the Cause Code can be used in creating NonConformance Records in Cause / Corrective Action Cause of Discrepancy
+                Screen)</comment>
+      </column>
+    </property>
+    <property name="RStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="chTrace" type="string">
+      <column length="1" name="CH_TRACE" not-null="true">
+        <comment>CH Trace : Allow this user to maintain security access toCH (Complaint Handling)</comment>
+      </column>
+    </property>
+    <property name="appliesToFracas" type="string">
+      <column length="1" name="APPLIES_TO_FRACAS" not-null="true">
+        <comment>Applies to FRACAS (Failure Reporting and Corrective Action System). When checked (T)rue a document with this code applied can be identified as a possible
+                FRACAS document. When unchecked (F)alse the document is ignored during FRACAS evaluations.</comment>
+      </column>
+    </property>
+    <property name="appliesToSpr" type="string">
+      <column length="1" name="APPLIES_TO_SPR" not-null="true">
+        <comment>True/False field. Indicates that MOTD applies to SPR. Default is False.</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+        <column length="8" name="REVISED_BY">
+            <comment>Revised By</comment>
+        </column>
+    </property>
+    <property name="dateRevised" type="timestamp">
+        <column length="7" name="DATE_REVISED">
+            <comment>Date Revised</comment>
+        </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_CA_CODE_PK" ON "G_CA_CODE" ("G_CA_CODE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_CA_CODE001" ON "G_CA_CODE" ("CORRECT_CODE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX G_CA_CODE002 ON G_CA_CODE (NC_TRACE, R_STATUS, BUSINESS_UNIT)
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX G_CA_CODE003 ON G_CA_CODE (CA_TRACE, R_STATUS, BUSINESS_UNIT)
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX G_CA_CODE004 ON G_CA_CODE (CH_TRACE, R_STATUS, BUSINESS_UNIT)
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_CA_CODE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "G_CA_CODE_TRG" 
+      BEFORE INSERT ON G_CA_CODE
+      FOR EACH ROW 
+       WHEN ((NEW.G_CA_CODE_PK IS NULL) OR (NEW.G_CA_CODE_PK &lt; 1)) BEGIN
+        :NEW.G_CA_CODE_PK := G_CA_CODE_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

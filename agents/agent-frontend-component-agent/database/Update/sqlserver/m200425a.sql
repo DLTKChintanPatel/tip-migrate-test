@@ -1,0 +1,144 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2020
+    mods by: tab
+       date: 04/25/2020
+    versions: 10.0.0.12
+      issue:  38935
+       desc:  New fields and tables to support Role-based Item Master UI Configuration
+      New Fields: PRIMARY_SEC_GROUP (in AC_IDS and AC_IDS_AUDIT)
+      New Tables: AC_ITEM_MASTER_UI_CONFIG
+*/
+
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+DECLARE @ex int
+select @filename = 'm200425a'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.12';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+
+	set @ex = dbo.columnExists('AC_ID_SECGRP_REL', 'PRIMARY_SEC_GROUP');
+	if @ex < 1
+	begin
+		ALTER TABLE AC_ID_SECGRP_REL ADD PRIMARY_SEC_GROUP NVARCHAR(1) DEFAULT 'F';
+	end;
+	
+	set @ex = dbo.columnExists('AC_ID_SECGRP_REL_AUDIT', 'PRIMARY_SEC_GROUP');
+	if @ex < 1
+	begin
+		ALTER TABLE AC_ID_SECGRP_REL_AUDIT ADD PRIMARY_SEC_GROUP NVARCHAR(1) DEFAULT 'F';
+	end;
+	
+	set @ex = dbo.tableExists('AC_ITEM_MASTER_UI_CONFIG');
+	if @ex < 1
+	begin
+		CREATE TABLE AC_ITEM_MASTER_UI_CONFIG (
+			AC_ITEM_MASTER_UI_CONFIG_PK NUMERIC(10, 0) IDENTITY (1,1) NOT NULL,
+			UI_CONFIG_REV NUMERIC(10, 0) NOT NULL,
+			SECURITY_GROUP NVARCHAR(10) NOT NULL,
+			L_PART_NUMBER NVARCHAR(1) NOT NULL,
+			L_PART_REVISION NVARCHAR(1) NOT NULL,
+			L_PART_IS_ON_HOLD NVARCHAR(1) NOT NULL,
+			L_PART_BUYER NVARCHAR(1) NOT NULL,
+			L_PART_PLANNER NVARCHAR(1) NOT NULL,
+			L_PART_DESC NVARCHAR(1) NOT NULL,
+			L_PROD_GROUP NVARCHAR(1) NOT NULL,
+			L_PRODUCT_SUBGROUP NVARCHAR(1) NOT NULL,
+			L_DRAWING_NUMBER NVARCHAR(1) NOT NULL,
+			L_MSL_LEVEL NVARCHAR(1) NOT NULL,
+			L_PART_CRITICALITY_CODE NVARCHAR(1) NOT NULL,
+			L_UNIT_OF_MEASURE NVARCHAR(1) NOT NULL,
+			L_COMM_REF_NUM NVARCHAR(1) NOT NULL,
+			L_RECEVING_OPPORTUNITY_COUNT NVARCHAR(1) NOT NULL,
+			L_PART_STD_COST NVARCHAR(1) NOT NULL,
+			L_MODEL_NUMBER NVARCHAR(1) NOT NULL,
+			L_CLASS_CODE NVARCHAR(1) NOT NULL,
+			L_INV_CODE NVARCHAR(1) NOT NULL,
+			L_PART_GROUP NVARCHAR(1) NOT NULL,
+			L_FACTORY_CODE NVARCHAR(1) NOT NULL,
+			L_ROUTE_CODE_SN NVARCHAR(1) NOT NULL,
+			L_ROUTE_NUMBER NVARCHAR(1) NOT NULL,
+			L_NATIONAL_STOCK_NUMBER NVARCHAR(1) NOT NULL,
+			L_MANUFACTURING_PLAN_REQUIRED NVARCHAR(1) NOT NULL,
+			L_PLANNING_APPROVAL_TYPE NVARCHAR(1) NOT NULL,
+			L_LIMIT_EDIT_USER_TO_CHANGE_IN NVARCHAR(1) NOT NULL,
+			L_TIME_CONTROLLED_ITEM NVARCHAR(1) NOT NULL,
+			L_LIFE_CYCLE_DURATION NVARCHAR(1) NOT NULL,
+			L_SHELF_LIFE NVARCHAR(1) NOT NULL,
+			L_SHELF_LIFE_WARNING_DAYS NVARCHAR(1) NOT NULL,
+			L_SHELF_LIFE_DAYS_WIP NVARCHAR(1) NOT NULL,
+			L_LIFE_LIMIT_DAYS NVARCHAR(1) NOT NULL,
+			L_REQUIRE_MANUFACTURE_DATE NVARCHAR(1) NOT NULL,
+			L_WARN_DAYS_PAST_MANUFACTURE NVARCHAR(1) NOT NULL,
+			L_TEMPERATURE_CONTROLLED_ITEM NVARCHAR(1) NOT NULL,
+			L_ROOM_LIFE_MINUTES NVARCHAR(1) NOT NULL,
+			L_ROOM_LIFE_WARNING_MINUTES NVARCHAR(1) NOT NULL,
+			L_COOLER_LIFE_MINUTES NVARCHAR(1) NOT NULL,
+			L_MINIMUM_WARMUP_MINUTES NVARCHAR(1) NOT NULL,
+			L_REQUALIFICATION_LIMIT NVARCHAR(1) NOT NULL,
+			L_SUPPRESS_MAT_ALLOC_TO_HOST NVARCHAR(1) NOT NULL,
+			L_CURE_TYPE NVARCHAR(1) NOT NULL,
+			L_TRACE_BY_SERIAL_NUMBER NVARCHAR(1) NOT NULL,
+			L_TRACE_BY_HEAT_CODE NVARCHAR(1) NOT NULL,
+			L_TRACE_BY_LOT_CODE NVARCHAR(1) NOT NULL,
+			L_TRACE_BY_TRACE_CODE NVARCHAR(1) NOT NULL,
+			L_TRACE_BY_DATE_CODE NVARCHAR(1) NOT NULL,
+			L_TRACE_BY_WORK_ORDER NVARCHAR(1) NOT NULL,
+			L_TRACE_BY_RECEIVER_NUMBER NVARCHAR(1) NOT NULL,
+			L_TRACE_BY_UID NVARCHAR(1) NOT NULL,
+			L_TRACE_BY_SHELF_LIFE NVARCHAR(1) NOT NULL,
+			L_TRACE_BY_INVENTORY_ITEM_NUMB NVARCHAR(1) NOT NULL,
+			L_ITEM_TYPE NVARCHAR(1) NOT NULL,
+			L_APPLIES_TO_FRACAS NVARCHAR(1) NOT NULL,
+			L_CONFIGURATION_REQUIRED NVARCHAR(1) NOT NULL,
+			L_LINE_REPLACEABLE_UNIT NVARCHAR(1) NOT NULL,
+			L_HAZMAT_CONTROLLED NVARCHAR(1) NOT NULL,
+			L_MSDS_NUMBER NVARCHAR(1) NOT NULL,
+			L_COTS_ITEM NVARCHAR(1) NOT NULL,
+			L_CUSTOMER_REPORTABLE NVARCHAR(1) NOT NULL,
+			L_SOFTWARE_REQUIRED NVARCHAR(1) NOT NULL,
+			L_SOFTWARE_TYPE NVARCHAR(1) NOT NULL,
+			CONSTRAINT AC_ITEM_MASTER_UI_CONFIG_PK PRIMARY KEY (AC_ITEM_MASTER_UI_CONFIG_PK)
+		);
+	end;
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+end
+go
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+DECLARE @ex int
+select @filename = 'm200425a'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.12';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	UPDATE AC_ID_SECGRP_REL SET PRIMARY_SEC_GROUP = 'F' where PRIMARY_SEC_GROUP IS NULL;
+	UPDATE AC_ID_SECGRP_REL_AUDIT SET PRIMARY_SEC_GROUP = 'F' where PRIMARY_SEC_GROUP IS NULL;
+	if Not exists (select * from sys.indexes where name='AC_ITEM_MASTER_UI_CONFIG1' AND object_id = OBJECT_ID('AC_ITEM_MASTER_UI_CONFIG'))
+	  CREATE UNIQUE INDEX AC_ITEM_MASTER_UI_CONFIG1 ON AC_ITEM_MASTER_UI_CONFIG (SECURITY_GROUP, UI_CONFIG_REV);
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
+

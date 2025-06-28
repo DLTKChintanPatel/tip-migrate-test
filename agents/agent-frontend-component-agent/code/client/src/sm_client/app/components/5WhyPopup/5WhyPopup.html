@@ -1,0 +1,114 @@
+<!-- --ignore-html-conversion -->
+<!-- 5 Why Popup -->
+<div class="modal" id="popup5WhyForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-left">{{modalTitle}}</h5>
+            </div>
+            <div class="modal-body">
+                <div id="popup5WhyFormData" class="white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-1" style="text-align:right">
+                            <label>{{lang.LETTER}}</label>
+                        </div>    
+                        <div class="col-md-2">
+                            <input id='popup5Why1' type="input" class="form-control" [(ngModel)]="popup5WhyData.letter" [disabled]="true">
+                        </div> 
+                        <div class="col-md-1" style="text-align:right">
+                            <label>{{lang.REVISION}}</label>
+                        </div>    
+                        <div class="col-md-2">
+                            <input id='popup5Why2' type="input" class="form-control" [(ngModel)]="popup5WhyData.revision" [disabled]="true">
+                        </div> 
+                        <div class="col-md-1" style="text-align:right">
+                            <label>{{lang.DATE_REVISED}}</label>
+                        </div>    
+                        <div class="col-md-2">
+                            <input id='popup5Why3' type="input" class="form-control" [(ngModel)]="popup5WhyData.dateModified" [disabled]="true">
+                        </div>
+                        <div class="col-md-1" style="text-align:right">
+                            <label>{{lang.REVISED_BY}}</label>
+                        </div>    
+                        <div class="col-md-2">
+                            <input id='popup5Why4' type="input" class="form-control" [(ngModel)]="popup5WhyData.whoModified" [disabled]="true">
+                        </div> 
+                    </div>    
+                    <div class="margin-btn-rows">
+                        <label>{{lang.WHY}}</label> 
+                        <dx-html-editor id='5WhyHTMLEditor1' #5WhyHTMLEditor1
+                            [(value)]="popup5WhyData.fiveWhyText1"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false"
+                            [ngClass]="{'required-field': isRequired}"
+                        ></dx-html-editor>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <label>{{lang.WHY}}</label> 
+                        <dx-html-editor id='5WhyHTMLEditor2' #5WhyHTMLEditor2
+                            [(value)]="popup5WhyData.fiveWhyText2"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false"
+                            [ngClass]="{'required-field': isRequired}"
+                        ></dx-html-editor>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <label>{{lang.WHY}}</label> 
+                        <dx-html-editor id='5WhyHTMLEditor3' #5WhyHTMLEditor3
+                            [(value)]="popup5WhyData.fiveWhyText3"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false"
+                            [ngClass]="{'required-field': isRequired}"
+                        ></dx-html-editor>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <label>{{lang.WHY}}</label> 
+                        <dx-html-editor id='5WhyHTMLEditor4' #5WhyHTMLEditor4
+                            [(value)]="popup5WhyData.fiveWhyText4"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false"
+                            [ngClass]="{'required-field': isRequired}"
+                        ></dx-html-editor>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <label>{{lang.WHY}}</label> 
+                        <dx-html-editor id='5WhyHTMLEditor5' #5WhyHTMLEditor5
+                            [(value)]="popup5WhyData.fiveWhyText5"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false"
+                            [ngClass]="{'required-field': isRequired}"
+                        ></dx-html-editor>
+                    </div>
+                    <div class="margin-btn-rows">
+                        <label>{{lang.ROOT_CAUSE}}</label> 
+                        <dx-html-editor id='5WhyRootCauseHTMLEditor' #5WhyRootCauseHTMLEditor
+                            [(value)]="popup5WhyData.rootCauseText"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false"
+                        ></dx-html-editor>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row margin-btn-rows">
+                    <div class="text-left">
+                        <button id='popup5WhyButton5' type="button" class="btn btn-primary"  attr.title="{{lang.AUDIT_TRAIL}}" (click) = "clickAudit()">
+                            <div>{{lang.AUDIT_TRAIL}}</div>
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <button id='popup5WhyButton6' type="button" class="btn btn-primary" (click)="clickPopup5WhyCancelFunction()" data-dismiss="modal" attr.title="{{lang.CANCEL}}">
+                            <div>{{lang.CANCEL}}</div>
+                        </button>
+                        <button id='popup5WhyButton7' type="button" class="btn btn-primary" attr.title="{{lang.OK}}"
+                              (click)="clickPopup5WhyOkFunction()">
+                            <div>{{lang.OK}}</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-5why-audit-trail *ngIf="auditTrailModal.componentLoaded"> </tip-5why-audit-trail> 

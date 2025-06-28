@@ -1,0 +1,46 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang"  modalTitle="{{modalTitle}}" >
+
+    <div query (keyup)="$event.keyCode == 13 && findMemoText()">
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="memoTextGridClickCancel()" 
+            (onClearClicked)="clearFields()" (onQueryClicked)="findMemoText()" >
+        </find-form-button-row>
+        <br>
+
+        <div class="row">
+            <div class="col-sm-3">
+                <label for="routeCode">{{lang.DESCRIPTION }}</label>
+            </div>
+            <div class="col-sm-9">
+                <input id='memoTextFindForm1' type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+
+    </div>
+
+    <div list (keyup)="$event.keyCode == 13 && memoTextGridClickOK()">
+        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="memoTextGridClickCancel()"
+            (onOkClicked)="memoTextGridClickOK()">
+        </find-form-button-row>
+        <div class="row margin-btn-rows" *ngIf="addCheckBoxForTextAction">
+            <fieldset class = "scheduler-border"> 
+                <legend class="scheduler-border" attr.title="{{lang.INSERT_OPTIONS}}">{{lang.INSERT_OPTIONS}}</legend>
+                <div class="col-md-4 col-sm-4">
+                <span><input id='memoTextFindForm2' type="radio" name="textAction" value="P" [(ngModel)]="textAction" >{{lang.PREPEND}}</span>
+                </div>
+                <div class="col-md-4 col-sm-4">
+                    <span><input id='memoTextFindForm3' type="radio" name="textAction" value="A"  [(ngModel)]="textAction" >{{lang.APPEND}}</span>
+                </div>
+                <div class="col-md-4 col-sm-4">
+                    <span><input id='memoTextFindForm4' type="radio" name="textAction" value="R"  [(ngModel)]="textAction" >{{lang.REPLACE}}</span>
+                </div>
+            </fieldset>
+        </div>
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <div class="col-sm-12">
+            <find-form-text-attachment [lang]="lang" [editorConfig]="editorConfig"
+                [attachmentSettings]="attachmentSettings" [(memoText)]="memoText"></find-form-text-attachment>
+        </div>
+    </div>
+
+</find-form>

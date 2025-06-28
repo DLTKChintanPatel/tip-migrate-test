@@ -1,0 +1,28 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row" (keyup.enter)="queryData()">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].CAPABILITY_CODE}}</label>
+                    <input id='capabilityCodeQuery1' type="text" maxlength="6" class="form-control" [(ngModel)]="domain.queryData.statusCode" name="none" capitalize="true" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].CAPABILITY_CODE, 'Capability', '37356bae3752ec1729a013ee2be1c777a8daec2acc6384675607c42f78b983f4:1')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input id='capabilityCodeQuery2' type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.statusDesc"  autocomplete="off" name="none"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '37356bae3752ec1729a013ee2be1c777a8daec2acc6384675607c42f78b983f4:2')" />
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GCharMngmntBubbles" optimistic-lock="version" table="G_CHAR_MNGMNT_BUBBLES">
+    <comment>Charecteristic Management for RI/IP</comment>
+    <id name="gCharMngmntBubblesPk" type="long">
+      <column name="G_CHAR_MNGMNT_BUBBLES_PK" precision="10" scale="0"/>
+      <generator class="native">
+        <!--      <generator class="native">-->
+        <param name="sequence">G_CHAR_MANAGEMENT_SEQ</param>
+      </generator>
+    </id>
+    <property name="gCharManagementPk" type="long">
+      <column name="G_CHAR_MANAGEMENT_PK" precision="10" scale="0" not-null="true"/>
+    </property>
+    <property name="bubbleNo" type="java.lang.Long">
+      <column name="BUBBLE_NO" precision="10" scale="0" not-null="true">
+        <comment>Bubble No: The number of the bubble on the drawing.</comment>
+      </column>
+    </property>
+    <property name="bubbleLocationClob" type="clob">
+      <column name="BUBBLE_LOCATION">
+        <comment>Bubble Location: Stores the location where the bubble is located in the drawing.</comment>
+      </column>
+    </property>
+    <property name="bubbleState" type="string">
+      <column length="1" name="BUBBLE_STATE">
+        <comment>Bubble State: denotes if the bubble is accepted state or not. </comment>
+      </column>
+    </property>
+    <property name="bubbleTextClob" type="clob">
+      <column name="BUBBLE_TEXT">
+        <comment>Bubble Text: stores the recognized text for the bubble. </comment>
+      </column>
+    </property>
+    <property name="bubbleType" type="string">
+      <column length="1" name="BUBBLE_TYPE">
+        <comment>Bubble Type: denotes if the bubble contains header info or criteria info. </comment>
+      </column>
+    </property>
+    <property name="mappedField" type="string">
+      <column length="30" name="MAPPED_FIELD">
+        <comment>Mapped Field: denotes which header field the bubble is mapped to.</comment>
+      </column>
+    </property>
+    <property name="charDimPropertiesClob" type="clob">
+      <column name="CHAR_DIM_PROPERTIES">
+        <comment>Characteristics Dimensions Properties: the charecter dimension row values for the bubble. </comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+          system.</comment>
+      </column>
+    </property>
+    <property name="dateModified" type="timestamp">
+      <column length="7" name="DATE_MODIFIED" not-null="true">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED" not-null="true">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="rStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+    <property name="revision" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0">
+        <comment>Revision: Numerical revision of the document.</comment>
+      </column>
+    </property>
+    <property name="pageNo" type="long">
+      <column name="PAGE_NO" not-null="true" precision="4" scale="0" default="1">
+        <comment>Page No: The page number of the pdf where the bubble is located.</comment>
+      </column>
+    </property>
+    <property name="critRecordListClob" type="clob">
+      <column name="CRIT_RECORD_LIST">
+        <comment>Crit Record List: stores the criteria record list to be created from the bubble. </comment>
+      </column>
+    </property>
+    <property name="mappedFieldRelPk" type="long">
+      <column name="MAPPED_FIELD_REL_PK" precision="10" scale="0" not-null="true" default="0"/>
+    </property>
+    <property name="bubbleAdditionalPropertiesClob" type="clob">
+      <column name="BUBBLE_ADDITIONAL_PROPERTIES">
+        <comment>Stores additional info about bubble </comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_CHAR_MNGMNT_BUBBLES_PK" ON "G_CHAR_MNGMNT_BUBBLES" ("G_CHAR_MNGMNT_BUBBLES_PK")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_CHAR_MNGMNT_BUBBLES_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+
+      CREATE OR REPLACE TRIGGER "G_CHAR_MNGMNT_BUBBLES_TRG"
+      BEFORE INSERT ON G_CHAR_MNGMNT_BUBBLES
+      FOR EACH ROW
+      WHEN ((NEW.G_CHAR_MNGMNT_BUBBLES_PK IS NULL) OR (NEW.G_CHAR_MNGMNT_BUBBLES_PK &lt; 1)) BEGIN
+      :NEW.G_CHAR_MNGMNT_BUBBLES_PK := G_CHAR_MNGMNT_BUBBLES_SEQ.NEXTVAL;
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

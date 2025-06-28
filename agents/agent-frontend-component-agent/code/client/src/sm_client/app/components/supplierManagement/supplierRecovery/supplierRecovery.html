@@ -1,0 +1,163 @@
+<!-- --ignore-html-conversion -->
+<div class="page-bar" [hidden]="isFromSupplierMaster">
+    <ul class="page-breadcrumb">
+        <li>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a uiSref="app.suppliermanagement.supplierrecovery">{{vari[0].SM_SUPPLIER_RECOVERY}}</a>
+        </li>
+    </ul>
+</div>
+<h4 class="page-title" [hidden]="isFromSupplierMaster">
+    <div>
+         {{vari[0].SM_SUPPLIER_RECOVERY}} : <span id="headerSupplierRecovery" class="blue-text"></span>
+    </div>
+</h4>
+<div class="white-bk">
+    <div class="row">
+        <div class="col-sm-3">
+            <button id='supplierRecoveryButton1' class="btn btn-default" [disabled] = "!allowPrev()" (click)="firstRecord()">
+                <span class="glyphicon glyphicon-step-backward "></span>
+            </button>
+            <button id='supplierRecoveryButton2' class="btn btn-default" [disabled] = "!allowPrev()" (click)="prevRecord()">
+                <span class="glyphicon glyphicon-backward "></span>
+            </button>
+            <button id='supplierRecoveryButton3' class="btn btn-default" [disabled] = "!allowNext()" (click)="nextRecord()">
+                <span class="glyphicon glyphicon-forward "></span>
+            </button>
+            <button id='supplierRecoveryButton4' class="btn btn-default" [disabled] = "!allowNext()" (click)="lastRecord()">
+                <span class="glyphicon glyphicon-step-forward "></span>
+            </button>
+        </div>
+        <div [hidden]="isFromSupplierMaster" class="col-sm-9">
+            <div class="panel panel-default panel-border" id="panel1">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        <a data-toggle="collapse" data-target="#collapseOne" class="collapsed">{{vari[0].QUERY}}</a>
+                    </h4>
+                </div>
+                <div id="collapseOne" class="panel-collapse collapse">
+                    <div class="col-sm-12">
+                        <div class="col-sm-6">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label for="supplier" >{{vari[0].SUPPLIER}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="text" size="25" class="form-control input-sm" id="supplier" placeholder="" list="supplierMRUList" [(ngModel)]="supplier" name="supplier" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:0')">
+                                    <datalist id="supplierMRUList">
+                                        <option *ngFor="let supplierMRUData of supplierMRUValues" [value]="supplierMRUData">{{supplierMRUData}}</option>
+                                    </datalist>
+                                    <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>    
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label for="canum" >{{vari[0].CA_NUMBER}}</label>
+                                </div>
+                            </div>    
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="text" size="25" class="form-control input-sm" id="canum" placeholder="" list="caNumberMRUList" [(ngModel)]="canumber" name="canum" autocomplete="off" (focus)="helpModalListener(vari[0].CA_NUMBER, 'CA_Number', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:1')">
+                                    <datalist id="caNumberMRUList">
+                                        <option *ngFor="let caNumberMRUData of caNumberMRUValues" [value]="caNumberMRUData">{{caNumberMRUData}}</option>
+                                    </datalist>
+                                    <span (click)="openCaNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>   
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="col-sm-6">
+                            <label for="" >{{vari[0].REFERENCE_NUMBER}}</label>
+                            <input type="text" size="40" class="form-control input-sm" id="refNumberId" placeholder="" [(ngModel)]="refNumber" name="" autocomplete="off" (focus)="helpModalListener(vari[0].REFERENCE_NUMBER, 'Reference_Document', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:2')">
+                        </div>
+                        <div class="col-sm-6 ">
+                            <label for="" >{{vari[0].DOCUMENT_TYPE}}</label>
+                            <select [(ngModel)]="docTypes" class="form-control" id="docType"  (focus)="helpModalListener(vari[0].DOCUMENT_TYPE, 'Document_Type', 'd39176aa3a0eef536cd229a01e841c5ce16c3d6e6839f28374cab022b2424154:3')">
+                                <option *ngFor="let codeId of availableDocTypes" [value]="codeId">{{codeId}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="col-sm-2" style="padding: 5px 5px 5px 15px;">
+                            <button id='supplierRecoveryButton5' class="btn btn-primary btn-md ng-binding" (click)="clearFilters()">{{vari[0].CLEAR_FILTERS}}</button>
+                            <button id='supplierRecoveryButton6' class="btn btn-primary btn-md ng-binding" (click)="applyFilters()">{{vari[0].APPLY}}</button>
+                        </div>
+                        <div class="col-sm-10"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <tip-grid #gridDataComponent
+                [gridContainer]="gridListContainer" 
+                [gridConfig]="gridListConfig" 
+                [gridHelper]="gridListHelper"
+                [stateGenericName]="gridListGenericName"
+                [results]="originalGridData"
+                [lang]="vari[0]"
+                [templates]="[
+                    {
+                        templateName: 'enteredByViewTemplate',
+                        template: enteredByViewTemplate
+                    },
+                    {
+                        templateName: 'procesedByViewTemplate',
+                        template: procesedByViewTemplate
+                    }
+                ]"
+            >
+            </tip-grid> 
+        </div>
+    </div>
+    <hr>
+    <div>
+        <div class="row">
+            <div class="col-sm-12">
+                {{vari[0].ITEM_SPECIFIC_REMARKS}}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <dx-html-editor id='supplierRecoveryHTMLEditor1' #specRemarkTextContainer
+                [(value)]="lineRemarks"
+                [readOnly]="true"
+                [disabled]="false">
+                </dx-html-editor>
+                <tip-attachment-bar #specRemarkTextAttachments
+                [vari]="vari"
+                [(settings)]="specificRemarksAttachSettings">
+                </tip-attachment-bar>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #enteredByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.enteredBy}}
+        <i *ngIf="options.data.enteredBy" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownEnteredBy(options.rowIndex)"></i>
+    </div>
+</ng-template>
+<ng-template #procesedByViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.processedBy}}
+        <i *ngIf="options.data.processedBy" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownProcessedBy(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<tip-info-drill-down [lang]='vari[0]'></tip-info-drill-down>
+<tip-supplier-find-form [lang]='vari[0]' (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-corrective-action-find-form [lang]="vari[0]" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>

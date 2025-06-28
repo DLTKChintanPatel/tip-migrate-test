@@ -1,0 +1,86 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].TOOLCONSUMABLE_STATUS}}</label>
+                    <input type="text" maxlength="5" class="form-control" [(ngModel)]="domain.queryData.gtStatusCode" capitalize="true" id="gtStatusCode" name="gtStatusCode" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].TOOLCONSUMABLE_STATUS, 'Asset_Status')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.statusDesc" id="statusDesc"  autocomplete="off" name="statusDesc"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:1')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="row equal-margin form-group-checkbox">
+                            <dx-check-box id="preventModUsage" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.preventModUsage"
+                                          (focus)="helpModalListener(vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION, 'Prevent_Record_Use_Standard_Tool_On_Inspection', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:1')" ></dx-check-box>
+                            <label class="wrap-lablel">{{vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}</label>
+                        </div>
+                        <div class="row equal-margin form-group-checkbox">
+                            <dx-check-box id="preventTransChkOut" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.preventTransChkOut"
+                                          (focus)="helpModalListener(vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:2')" ></dx-check-box>
+                            <label class="wrap-lablel">{{vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-6 mb10">
+                <fieldset class="scheduler-border form-group">
+                    <legend class="scheduler-border">{{vari[0].RECALCULATED_CALIBRATION_DUE_DATE}}</legend>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12  col-md-12">
+                            <div class="equal-margin form-group-checkbox pl10">
+                                <dx-check-box id="recalcCalDueChkOutEmp" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.recalcCalDueChkOutEmp"
+                                              (focus)="helpModalListener(vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS, 'Recalculate_CalDueDate', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:3')" ></dx-check-box>
+                                <label class="wrap-lablel">{{vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
+                            </div>
+                            <div class="equal-margin form-group-checkbox pl10">
+                                <dx-check-box id="recalcCalDueChkOutSup" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.recalcCalDueChkOutSup"
+                                              (focus)="helpModalListener(vari[0].OUT_TO_SUPPLIER_TRANSACTIONS, 'Recalculate_CalDueDate', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:4')" ></dx-check-box>
+                                <label class="wrap-lablel">{{vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>
+                            </div>
+                            <div class="equal-margin form-group-checkbox pl10">
+                                <dx-check-box id="recalcCalDueTransOut" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.recalcCalDueTransOut"
+                                              (focus)="helpModalListener(vari[0].TRANS_OUT_TRANSACTION, 'Recalculate_CalDueDate', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:5')" ></dx-check-box>&nbsp;
+                                <label class="wrap-lablel"
+                                >{{vari[0].TRANS_OUT_TRANSACTION}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-6">
+                <div class="equal-margin form-group-checkbox pl10">
+                    <dx-check-box id="preventToolsFromReport" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.preventToolsFromReport"
+                                  (focus)="helpModalListener(vari[0].FILTER_ASSET_WITH_THIS_STATUS, 'Filter_Tools_with', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:6')" ></dx-check-box>&nbsp;
+                    <label class="wrap-lablel">
+                        {{vari[0].FILTER_ASSET_WITH_THIS_STATUS}}
+                    </label>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

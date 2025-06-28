@@ -1,0 +1,154 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-9 col-sm-9">
+            <div class="row" style="margin-top: 10px;">
+                <div class="col-sm-2 text-right">
+                    <label >{{vari[0].WORK_ORDER}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='spcPastResults1' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.workOrder" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:0')">
+                </div>
+                <div class="col-sm-2 text-right">
+                    <label >{{vari[0].MACHINE_CODE}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='spcPastResults2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.machine" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MACHINE_CODE, 'Machine_Code', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:1')">
+                </div>
+                <div class="col-sm-2 text-right">
+                    <label >{{vari[0].CRITERIA_CODE}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='spcPastResults3' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CRITERIA_CODE, 'Criteria_Code', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:2')">
+                </div>
+            </div>
+            <div class="row" style="margin-top: 10px;">
+                <div class="col-sm-2 text-right">
+                    <label >{{vari[0].PART_NUMBER}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='spcPastResults4' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.partNumber" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:3')">
+                </div>
+                <div class="col-sm-2 text-right">
+                    <label >{{vari[0].PART_REVISION}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='spcPastResults5' type="text" class="form-control" maxlength = "20" [(ngModel)]="domain.currentSelectedRecord.partRevision" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:4')">
+                </div>
+                <div class="col-sm-2 text-right">
+                    <label >{{vari[0].INSPECTION_SN}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <div class="equal-margin has-feedback">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input id='spcPastResults10' type="text" class="form-control input" [(ngModel)]="domain.currentSelectedRecord.modLinkSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSPECTION_SN, 'Inspection_SN', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:4')">
+                            <span *ngIf="domain.currentSelectedRecord.modLinkSn" class="form-control-feedback">
+                                <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(domain.currentSelectedRecord)"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="margin-top: 10px;">
+                <div class="col-sm-2 text-right">
+                    <label >{{vari[0].OPERATION_CODE}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='spcPastResults6' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.operationCode" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:7')">
+                </div>
+                <div class="col-sm-2 text-right">
+                    <label >{{vari[0].WORK_CENTER}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='spcPastResults7' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:7')">
+                </div>
+            </div>
+            <div class="row" style="margin-top: 10px;">
+                <div class="col-sm-2 text-right">
+                    <label >{{vari[0].SPC_SESSION}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='spcPastResults8' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.sessionSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SPC_SESSION, 'SPC_Session', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:8')">
+                </div>
+                <div class="col-sm-2 text-right">
+                    <label>{{vari[0].EMPLOYEE}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='spcPastResults9' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.employee" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].EMPLOYEE, 'Employee')">
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-3">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="pull-right">
+                        <button id='spcPastResultsButton1' class="btn" title="Beginning" [disabled]="!allowFirstRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button id='spcPastResultsButton2' class="btn" title="Back" [disabled]="!allowPrevRecord()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button id='spcPastResultsButton3' class="btn" title="Forward" [disabled]="!allowNextRecord()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button id='spcPastResultsButton4' class="btn" title="End" [disabled]="!allowLastRecord()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="margin-top: 5px;">
+                <div class="col-sm-12">
+                    <div class="pull-right">
+                        <button id='spcPastResultsButton5' class="btn btn-md btn-primary" (click)="createCa()" [disabled]="domain.caPwadmin.allowDocumentCreation != 'T' || !domain.sessionAvailable || domain.readOnly">{{vari[0].CREATE_CA}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_spc_past_results_query" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].QUERY}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_spc_past_results_list" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.statisticalprocesscontrol.spcpastresults.spcpastresultslist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].LIST}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_spc_past_results_detail" attr.title="{{vari[0].SPC_PAST_RESULTS}}" class="inner_tab wrap-lablel" uiSref="app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].SPC_PAST_RESULTS}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>
+
+<div class="modal" id="caTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="col-sm-6">
+                    <h4 class="modal-title">{{vari[0].CREATE_CA}}</h4>
+                </div>
+                <div class="col-sm-6">
+                    <div class="pull-right">
+                        <button id='spcPastResultsButton6' class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                        <button id='spcPastResultsButton7' class="btn btn-md btn-primary" data-dismiss="modal" (click)="selectedCaType()">{{vari[0].OK}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class='col-sm-12'>
+                <tip-grid #spcPartResultGridComponent
+                    [gridContainer]="spcPartResultsCaTypeGridContainer" 
+                    [gridConfig]="caTypeListGridConfig" 
+                    [results]="caTypeListGridData">
+                </tip-grid> 
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+    </div>
+</div>

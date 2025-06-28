@@ -1,0 +1,172 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div id="reporting" class=" white-bk" style="padding:20px">
+            <div class="row">   
+                <div class="col-md-6 col-sm-12">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-3 col-sm-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                        </div>
+                        <div class="col-md-5 col-sm-6 has-feedback">
+                            <input id='ipMasterRelationQuery1' type="text" list="partNumberMRUList" class="form-control uppercase" [(ngModel)]="domain.queryData.partNumber" name="none" autocomplete="off">
+                            <datalist id="partNumberMRUList">
+                                <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                            </datalist>
+                            <span (click)="openPartFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-3 col-sm-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE}}">{{vari[0].OPERATION_CODE}}</label>
+                        </div>
+                        <div class="col-md-5 col-sm-6">
+                            <input id='ipMasterRelationQuery2' type="text" class="form-control " [(ngModel)]="domain.queryData.operationCode" name="none" autocomplete="off" >
+                            <span (click)="openOperationFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].SAMPLING}}">{{vari[0].SAMPLING}}</legend>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CURRENT_LEVEL}}">{{vari[0].CURRENT_LEVEL}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12">
+                                <input id='ipMasterRelationQuery3' type="text" class="form-control " [(ngModel)]="domain.queryData.currLevel" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PREVISOUS_LEVEL}}">{{vari[0].PREVISOUS_LEVEL}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12">
+                                <input id='ipMasterRelationQuery4' type="text" class="form-control " [(ngModel)]="domain.queryData.prevLevel" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CHANGE_DIRECTION}}">{{vari[0].CHANGE_DIRECTION}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12">
+                                <select id='ipMasterRelationQueryDropdown1' class="form-control" [(ngModel)]="domain.queryData.changeDirection">
+                                    <option *ngFor="let temp of directionArray"
+                                        [value]="temp">
+                                        {{temp}}
+                                    </option>
+                                </select> 
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12 has-feedback">
+                                <input id='ipMasterRelationQuery5' type="text" class="form-control " [(ngModel)]="domain.queryData.changeId" name="none" autocomplete="off">
+                                <span (click)="openLoginIdFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CHANGE_SOURCE}}">{{vari[0].CHANGE_SOURCE}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12">
+                                <select id='ipMasterRelationQueryDropdown2' class="form-control" [(ngModel)]="domain.queryData.changeSource">
+                                    <option *ngFor="let temp of sourceArray"
+                                        [value]="temp">
+                                        {{temp}}
+                                    </option>
+                                </select> 
+                            </div>
+                        </div>             
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].REASON_CHANGED}}">{{vari[0].REASON_CHANGED}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12">
+                                <input id='ipMasterRelationQuery6' type="text" class="form-control " [(ngModel)]="domain.queryData.changeReason" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5 col-sm-6">
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CURRENT_LEVEL_REVISION}}">{{vari[0].CURRENT_LEVEL_REVISION}}</label>
+                            </div>
+                            <div class="col-md-7 col-sm-6 col-xs-12">
+                                <input id='ipMasterRelationQuery7' type="text" validate-number min="0" step="1" class="form-control " [(ngModel)]="domain.queryData.currentLevelRevision" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-5 col-sm-6">
+                                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                </div>
+                                <div class="col-md-7 col-sm-6 col-xs-12">
+                                    <tip-date-field
+                                        class-name="form-control"
+                                        class="margin-btn-rows"
+                                        min="1900-01-01"
+                                        max="9999-12-31"
+                                        [showMessageInModal]="true"
+                                        [(value)]="domain.queryData.changeDateFrom"
+                                        [elementTitle]="vari[0].FROM">
+                                    </tip-date-field>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-5 col-sm-6">
+                                    <label class="wrap-lablel"  style="width:170px;float: right" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                </div>
+                                <div class="col-md-7 col-sm-6 col-xs-12">
+                                    <tip-date-field
+                                        class-name="form-control"
+                                        class="margin-btn-rows"
+                                        min="1900-01-01"
+                                        max="9999-12-31"
+                                        [showMessageInModal]="true"
+                                        [(value)]="domain.queryData.changeDateTo"
+                                        [elementTitle]="vari[0].TO">
+                                    </tip-date-field>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-offset-3 col-md-6 col-sm-6">
+                                <dx-check-box 
+                                    id="disContSampl"
+                                    [(value)]="domain.queryData.discontinue"
+                                    class="dx-check-box-font-fix"
+                                    (onValueChanged)="checkBoxToggled($event)">
+                                </dx-check-box>
+                                <label>{{vari[0].DISCONTINUE_SAMPLING}} </label>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-offset-3 col-md-6 col-sm-6">
+                                <dx-check-box 
+                                    id="recordUsedInSampling"
+                                    [(value)]="domain.queryData.useAsSamp"
+                                    class="dx-check-box-font-fix"
+                                    (onValueChanged)="checkBoxToggled($event)">
+                                </dx-check-box>
+                                <label>{{vari[0].RECORD_USED_IN_SAMPLING}} </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        
+        <tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" [parentScope]="this"
+                        (onOkClicked)="loginIdFindFormGridClickOK($event)">
+        </tip-login-id-find-form>
+    </div>
+    
+</tip-code-maintenance-query>

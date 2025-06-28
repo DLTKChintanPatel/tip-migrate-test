@@ -1,0 +1,31 @@
+<!-- --ignore-html-conversion -->
+<div id="default" class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-6 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].IN_PROCESS_INSPECTION}}">{{vari[0].IN_PROCESS_INSPECTION}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-6 col-xs-6 ">
+                        <label>{{vari[0].DEFAULT_INSPECTION_TYPE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6 col-xs-6  ">
+                        <select id='ipTypeParamsDefaultDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.dfltNewInspType"
+                        [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                        (focus)="helpModalListener(vari[0].DEFAULT_INSPECTION_TYPE, 'Default_Inspection_Type', 'adcd3567a53ce2cd36867a8afcc5bf48821bf1e654c3e992acc9a48bc37ac205:0')">
+                            <option *ngFor="let select of defaultInspTypeArray" [value]="select.id">{{select.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3 col-xs-6 ">
+                        <label>{{vari[0].COUNTRY_OF_ORIGIN}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6 ">
+                        <input id='ipTypeParamsDefault1' maxlength="3" type="text" class="form-control"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.country"
+                        name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COUNTRY_OF_ORIGIN, 'Country_of_Origin', 'adcd3567a53ce2cd36867a8afcc5bf48821bf1e654c3e992acc9a48bc37ac205:1')" />
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-list 
+    [lang]="vari[0]" 
+    [domain]="domain" 
+    [gridInfo]="gridInfo" 
+    [templates]="[
+        {templateName: 'taskPlanCompletionTemplate', template: taskPlanCompletionTemplate}
+    ]">
+</tip-code-maintenance-list>
+
+<ng-template #taskPlanCompletionTemplate let-options="options">
+    <div>
+        <dx-radio-group 
+            [items]="taskPlanCompletionRadioItems" 
+            [value]="options.data?.taskPlanCompletion == 'P' ? 'P' : 'T'" 
+            valueExpr="id" 
+            displayExpr="name"
+            readOnly="true" 
+            layout="horizontal">
+        </dx-radio-group>
+    </div>
+</ng-template>

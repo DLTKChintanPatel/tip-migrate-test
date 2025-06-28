@@ -1,0 +1,14 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="LOGGED_IN_USERS" [lang]="vari[0]" [domain]="domain">
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" [showNewButton]="false"
+        [showDeleteButton]="false" [showReactivateButton]="false" [showSaveCancelButton]="false">
+          
+        <button id='loggedInUsersButton1' class="btn" attr.title="{{vari[0].REFRESH}}"  (click)="refresh()">
+            <i class="glyphicon glyphicon-refresh noMargin"></i>
+        </button>
+        
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+</tip-code-maintenance>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="chPareto" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.7715610000000013"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="103"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<parameter name="reportHeader" class="java.lang.String"/>
+	<parameter name="dateRange" class="java.lang.String"/>
+	<parameter name="groupByName" class="java.lang.String"/>
+	<parameter name="columnHeader1" class="java.lang.String"/>
+	<parameter name="columnHeader2" class="java.lang.String"/>
+	<parameter name="columnHeader3" class="java.lang.String"/>
+	<parameter name="chParetoGroupDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="sqlQuery" class="java.lang.String"/>
+	<parameter name="showSql" class="java.lang.Boolean"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<title>
+		<band height="64" splitType="Stretch">
+			<textField>
+				<reportElement positionType="Float" mode="Transparent" x="1" y="0" width="554" height="40" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="40" width="330" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Date Range:  " + $P{dateRange}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="340" y="40" width="200" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8"/>
+				<box rightPadding="5">
+					<topPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Group By:  " + $P{groupByName}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="33">
+			<subreport overflowType="Stretch">
+				<reportElement positionType="Float" x="0" y="0" width="555" height="33" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[!"Description".equals($P{columnHeader3})]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="chParetoGroupDataSource">
+					<subreportParameterExpression><![CDATA[$P{chParetoGroupDataSource}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="columnHeader1">
+					<subreportParameterExpression><![CDATA[$P{columnHeader1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="columnHeader2">
+					<subreportParameterExpression><![CDATA[$P{columnHeader2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportExpression><![CDATA["chParetoSubreport.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport overflowType="Stretch">
+				<reportElement positionType="Float" x="1" y="0" width="555" height="33" uuid="c6b3e176-6595-4ddc-9bc6-a0e7d0128268">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA["Description".equals($P{columnHeader3})]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="chParetoGroupDataSource">
+					<subreportParameterExpression><![CDATA[$P{chParetoGroupDataSource}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="columnHeader1">
+					<subreportParameterExpression><![CDATA[$P{columnHeader1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="columnHeader2">
+					<subreportParameterExpression><![CDATA[$P{columnHeader2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="columnHeader3">
+					<subreportParameterExpression><![CDATA[$P{columnHeader3}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportExpression><![CDATA["chParetoSubreportWithDescription.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="128" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{showSql}]]></printWhenExpression>
+			<rectangle>
+				<reportElement stretchType="ElementGroupHeight" x="8" y="12" width="540" height="116" isPrintWhenDetailOverflows="true" uuid="33600712-0a0a-47cc-a53b-1ae066c773ab"/>
+			</rectangle>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="15" y="31" width="525" height="90" isPrintWhenDetailOverflows="true" uuid="979201cf-f054-420d-837f-f0a03d385cb4"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{sqlQuery}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement stretchType="RelativeToBandHeight" x="15" y="12" width="68" height="28" uuid="43df8d02-11a5-4689-a2cf-f8a1068bbeb7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Query]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="32">
+			<textField>
+				<reportElement x="443" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<textElement textAlignment="Right">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="500" y="13" width="54" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<textElement textAlignment="Left">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM dd, yyyy HH:mm">
+				<reportElement x="0" y="13" width="160" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

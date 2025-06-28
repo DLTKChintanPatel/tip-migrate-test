@@ -1,0 +1,241 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2024
+    mods by: Enosis
+       date: 09/18/2024
+   versions: 10.19
+      issue: 2222448
+       desc: Create the following tables if not exist
+	   		- NC_CLS_POPUP
+			  - NC_GENERIC_POP8
+			  - NC_PD_POPUP
+*/
+
+DECLARE 
+	filename varchar(10);
+	res NUMBER;
+	object_exists EXCEPTION;
+	PRAGMA EXCEPTION_INIT(object_exists, -955);
+	editionable_error EXCEPTION;
+  	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
+	trigger_does_not_exist EXCEPTION;
+	PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
+	
+BEGIN
+	filename := 'o240918c';
+	res := update_begin_step(filename, '10.19');
+	
+	IF res = 1 THEN
+	BEGIN
+		dbms_output.put_line(CONCAT('skipped ', filename));
+		RETURN;
+	END;
+	
+	ELSE
+	BEGIN
+		dbms_output.put_line(CONCAT('execute ', filename));
+		-- ----------------------------------------------------------------------
+		--			Put all SQL statements here
+		-- ----------------------------------------------------------------------
+
+    -- NC_CLS_POPUP
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE TABLE NC_CLS_POPUP (
+        NCSN 			      NUMBER(10,0) NOT NULL,
+        NC_LETTER 		  VARCHAR2(2) NOT NULL,
+        LINE_NUMBER 	  NUMBER(10,0) NOT NULL,
+        QTY 			      VARCHAR2(5),
+        CLOSEOUT 		    VARCHAR2(1) NOT NULL,
+        MFG 			      VARCHAR2(20),
+        MFG_DATE 		    DATE,
+        INSP 			      VARCHAR2(21),
+        INSP_DATE 		  DATE,
+        RESUB_REV_REQ 	VARCHAR2(8),
+        L_I_C_DATE 		  DATE,
+        R_STATUS 		    VARCHAR2(1) NOT NULL,
+        LINE_ITEM_CMPLT VARCHAR2(8),
+        PARTS_BY_MRB 	  VARCHAR2(20),
+        PBM_DATE 		    DATE,
+        PHYSICAL_QTY 	  NUMBER(14,4),
+        CLOSE_COMMENTS 	VARCHAR2(255),
+        SERIALIZED 		  VARCHAR2(1) NOT NULL,
+        RELOAD_TABLES 	VARCHAR2(1) NOT NULL,
+        NC_LETTER_ORD 	NUMBER(10,0),
+        ENG_RELEASE 	  VARCHAR2(15),
+        BUSINESS_UNIT 	VARCHAR2(3) NOT NULL,
+        NC_CLS_POPUP_PK NUMBER(10,0) NOT NULL,
+        CONSTRAINT NC_CLS_POPUP_PK PRIMARY KEY (NC_CLS_POPUP_PK)
+      )';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE UNIQUE INDEX NC_CLS_POPUP001 
+        ON NC_CLS_POPUP (NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT)';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		 BEGIN
+			EXECUTE IMMEDIATE 'CREATE SEQUENCE NC_CLS_POPUP_SEQ MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		BEGIN
+			EXECUTE IMMEDIATE 'DROP TRIGGER NC_CLS_POPUP_TRG';
+			EXCEPTION 
+				WHEN trigger_does_not_exist THEN NULL;
+		END;
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_CLS_POPUP_TRG
+        BEFORE INSERT ON NC_CLS_POPUP
+        FOR EACH ROW
+        WHEN ((NEW.NC_CLS_POPUP_PK IS NULL) OR (NEW.NC_CLS_POPUP_PK < 1)) 
+        BEGIN
+          :NEW.NC_CLS_POPUP_PK := NC_CLS_POPUP_SEQ.NEXTVAL;
+        END;';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+		END;
+
+
+    -- NC_GENERIC_POP8
+    BEGIN
+			EXECUTE IMMEDIATE 'CREATE TABLE NC_GENERIC_POP8 (
+        NCSN 				        NUMBER(10,0) NOT NULL,
+        NC_LETTER 			    VARCHAR2(2) NOT NULL,
+        NC_LETTER_ORD 		  NUMBER(10,0),
+        INSPECTION_TYPE 	  VARCHAR2(4),
+        ESCAPE_TYPE 		    VARCHAR2(3),
+        RESP_FOR_DEFECT 	  VARCHAR2(6),
+        RESP_FOR_ESCAPE 	  VARCHAR2(6),
+        PRODUCTION_ORDER 	  VARCHAR2(20),
+        COM_OR_MIL 			    VARCHAR2(3),
+        WORK_CENTER_RESP 	  VARCHAR2(30),
+        EFFECTIVITY 		    VARCHAR2(6),
+        SHOP_RESP 			    VARCHAR2(1),
+        REWORK_REQ 			    VARCHAR2(1),
+        PICKUP_NBR 			    VARCHAR2(7),
+        ELCTRCL_ELCTRNC 	  VARCHAR2(10),
+        OPTIONAL1 			    VARCHAR2(20),
+        OPTIONAL2 			    VARCHAR2(20),
+        BUSINESS_UNIT 		  VARCHAR2(3) NOT NULL,
+        RESPONSIBLE_QC 		  NUMBER(6,0),
+        NC_BAR_CODE 		    NUMBER(5,0),
+        OBSERVATION_CODE 	  VARCHAR2(5),
+        NC_GENERIC_POP8_PK 	NUMBER(10,0) NOT NULL,
+        CONSTRAINT NC_GENERIC_POP8_PK PRIMARY KEY (NC_GENERIC_POP8_PK)
+      )';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE UNIQUE INDEX NCGENERICPOP8001 
+        ON NC_GENERIC_POP8 (NCSN, NC_LETTER, BUSINESS_UNIT)';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		 BEGIN
+			EXECUTE IMMEDIATE 'CREATE SEQUENCE NC_GENERIC_POP8_SEQ MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		BEGIN
+			EXECUTE IMMEDIATE 'DROP TRIGGER NC_GENERIC_POP8_TRG';
+			EXCEPTION 
+				WHEN trigger_does_not_exist THEN NULL;
+		END;
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_GENERIC_POP8_TRG 
+        BEFORE INSERT ON NC_GENERIC_POP8
+        FOR EACH ROW
+        WHEN ((NEW.NC_GENERIC_POP8_PK IS NULL) OR (NEW.NC_GENERIC_POP8_PK < 1)) 
+        BEGIN
+          :NEW.NC_GENERIC_POP8_PK := NC_GENERIC_POP8_SEQ.NEXTVAL;
+        END;';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+		END;
+
+
+    -- NC_PD_POPUP
+    BEGIN
+			EXECUTE IMMEDIATE 'CREATE TABLE NC_PD_POPUP (
+        NCSN 			      NUMBER(10,0) NOT NULL,
+        NC_LETTER 		  VARCHAR2(2) NOT NULL,
+        ITEM_QTY 		    VARCHAR2(5),
+        DISPOSITION1 	  VARCHAR2(26),
+        DISPOSITION2 	  VARCHAR2(26),
+        LOCATION 		    VARCHAR2(13),
+        CHARGE 			    VARCHAR2(10),
+        CREDIT_PO		    VARCHAR2(10),
+        BUYERS_MEMO 	  VARCHAR2(16),
+        BUYERS_AUTH 	  VARCHAR2(24),
+        BUYERS_DATE 	  DATE,
+        SUPLR_ADDRESS1 	VARCHAR2(27),
+        SUPLR_ADDRESS2 	VARCHAR2(27),
+        SUPLR_ADDRESS3 	VARCHAR2(27),
+        SUPLR_ADDRESS4 	VARCHAR2(27),
+        CONTACT 		    VARCHAR2(23),
+        RETURN_NUMBER 	VARCHAR2(23),
+        R_STATUS 		    VARCHAR2(1) NOT NULL,
+        LINE_NUMBER 	  NUMBER(10,0) NOT NULL,
+        NC_LETTER_ORD 	NUMBER(10,0),
+        BUSINESS_UNIT 	VARCHAR2(3) NOT NULL,
+        NC_PD_POPUP_PK 	NUMBER(10,0) NOT NULL,
+        CONSTRAINT NC_PD_POPUP_PK PRIMARY KEY (NC_PD_POPUP_PK)
+      )';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE UNIQUE INDEX NC_PD_POPUP001 
+        ON NC_PD_POPUP (NCSN, NC_LETTER, LINE_NUMBER, BUSINESS_UNIT)';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		 BEGIN
+			EXECUTE IMMEDIATE 'CREATE SEQUENCE NC_PD_POPUP_SEQ MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		BEGIN
+			EXECUTE IMMEDIATE 'DROP TRIGGER NC_PD_POPUP_TRG';
+			EXCEPTION 
+				WHEN trigger_does_not_exist THEN NULL;
+		END;
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER NC_PD_POPUP_TRG 
+        BEFORE INSERT ON NC_PD_POPUP
+        FOR EACH ROW
+        WHEN ((NEW.NC_PD_POPUP_PK IS NULL) OR (NEW.NC_PD_POPUP_PK < 1)) 
+        BEGIN
+          :NEW.NC_PD_POPUP_PK := NC_PD_POPUP_SEQ.NEXTVAL;
+        END;';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+				WHEN editionable_error THEN NULL;
+		END;
+
+		-- ----------------------------------------------------------------------
+		-- This EXECUTE MUST be here to prevent this batch from running again
+		-- ----------------------------------------------------------------------
+		update_end_step(filename);
+		COMMIT;
+	END;
+	
+	END IF;
+END;
+
+/
+EXIT;

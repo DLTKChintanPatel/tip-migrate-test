@@ -1,0 +1,84 @@
+<!-- --ignore-html-conversion -->
+<div class="row">
+    <h4 class="header-contents" style="margin: 0px;">
+        <div class="hidden-xs" style="display: inline-block;">
+            <span><i class="glyphicon glyphicon-remove-circle"></i></span>
+            {{vari[0].INPROCESS_INSPECTION_MAINTENANCE}}
+        </div>
+        <div class="pull-right">
+            <button id='ipMainButton1' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevIP()" (click)="firstIP()">
+                <i class="glyphicon glyphicon-step-backward noMargin"></i>
+            </button>
+            <button id='ipMainButton2' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevIP()" (click)="prevIP()">
+                <i class="glyphicon glyphicon-backward noMargin"></i>
+            </button>
+            <button id='ipMainButton3' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextIP()" (click)="nextIP()">
+                <i class="glyphicon glyphicon-forward noMargin"></i>
+            </button>
+            <button id='ipMainButton4' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextIP()" (click)="lastIP()">
+                <i class="glyphicon glyphicon-step-forward noMargin"></i>
+            </button>
+            <button id='ipMainButton5' class="btn" attr.title="{{vari[0].NEW}}"  [hidden]="domain.inactiveList" [disabled]="!canEditIP()" (click)="createIPInspect()">
+                <i class="glyphicon glyphicon-plus noMargin"></i>
+            </button>
+            <button id='ipMainButton6' class="btn" attr.title="{{vari[0].DELETE}}" [hidden]="domain.inactiveList" [disabled]="!canDeleteIP()" (click)="deleteIP()">
+                <i class="glyphicon glyphicon-minus noMargin"></i>
+            </button>
+            <button id='ipMainButton7' class="btn" attr.title="{{vari[0].SAVE}}" [hidden]="domain.inactiveList" [disabled]="noSaveCancel()" (click)="saveIPChanges()">
+                <i class="glyphicon glyphicon-ok noMargin"></i>
+            </button>
+            <button id='ipMainButton8' class="btn" attr.title="{{vari[0].CANCEL}}" [hidden]="domain.inactiveList" [disabled]="noSaveCancel()" (mousedown)="cancelIPChanges()">
+                <i class="glyphicon glyphicon-remove noMargin"></i>
+            </button>
+            <button id='ipMainButton9' class="btn" attr.title="{{vari[0].REVERSE}}" [hidden]="domain.inactiveList" [disabled]="!canEditIP() || !domain.inspectDetails || !domain.inspectDetails.ipPwadmin || !domain.inspectDetails.ipRec || domain.inspectDetails.ipRec.inspStatus == 'W' || domain.inspectDetails.ipPwadmin.allowInspectReverse != 'T'"
+                (click)="reverseIP()">
+                {{ vari[0].REVERSE }}
+            </button>
+            <button id='ipMainButton10' class="btn btn-primary" [disabled]="domain.readOnly ||
+                domain.inspectDetails.ipRec?.ipsn == null" [hidden]="!domain.inactiveList"
+                    (click)="deleteOrReactivateIP()">{{vari[0].REACTIVATE}}
+            </button>
+        </div>
+    </h4>
+</div>
+
+<div>
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="ipListing" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" uiSref="app.ipmain.ipmainlist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].LIST}}
+                    </a>
+            </li>
+            <li id="ipIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.ipmain.ipmainident"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].IDENTIFICATION}}
+                    </a>
+            </li>
+            <li id="ipSerial" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="ipserial" attr.title="{{vari[0].SERIAL_NUMBER}}" class="inner_tab wrap-lablel" uiSref="app.ipmain.ipmainserial"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].SERIAL_NUMBER}}
+                    </a>
+            </li>
+        </ul>
+    </div>
+    <ui-view></ui-view>
+</div>
+
+<!-- General warning modal
+<div class="modal2" id="ipInspectParentWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{getIpInspectMessage()}}
+            </div>
+            <div class="modal-footer">
+                <button id='ipMainButton11' type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+ -->

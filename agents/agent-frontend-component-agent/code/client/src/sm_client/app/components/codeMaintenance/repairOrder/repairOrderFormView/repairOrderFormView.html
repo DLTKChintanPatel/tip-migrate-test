@@ -1,0 +1,227 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="triggerSave()">
+    
+    <div id="repairOrderFormViewTab" class="white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-10">
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].REPAIR_NUMBER}}</label><span *ngIf="domain.newRecord" class="required">*</span>
+                            <input type="text" maxlength="30" id="repairNumber" [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.newRecord != true"
+                            class="form-control uppercase" [(ngModel)]="record.repairNumber" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="repairNumber" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].REPAIR_NUMBER, 'Repair_Number_Order', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:0')" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].PART_NUMBER}}</label>
+                            <span class="required">*</span>
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input type="text" maxlength="50" id="partNumber" list="partNumberMRUList" class="form-control input" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.partNumber"
+                                    [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                                    capitalize="true" name="partNumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:1')">
+                                <datalist id="partNumberMRUList">
+                                    <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                                </datalist>
+                                <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer; z-index: 20;" class="form-control-feedback" 
+                                    *ngIf="!domain.viewOnly && domain.currentSelectedRecord.RStatus == 'A' && record.businessUnit == userData.businessUnit">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].PART_REVISION}}</label>
+                            <input id='repairOrderFormView1' type="text" maxlength="20" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.partRevision" capitalize="true"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:2')" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].SERIAL_NUMBER}}</label>
+                            <input id='repairOrderFormView2' type="text" maxlength="40" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.serialNumber" capitalize="true"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:3')" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].PROBLEM_DESCRIPTION}}</label>
+                            <input id='repairOrderFormView3' type="text" maxlength="80" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.problemDescription" name="none"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            autocomplete="off" (focus)="helpModalListener(vari[0].PROBLEM_DESCRIPTION, 'Description', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:4')" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].CUSTOMER_NUMBER}}</label>
+                            <div class="input-group add-on" style="width: 100%;">
+                                <input id='repairOrderFormView4' type="text" maxlength="30" list="customerNumberMRUList" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                                [disabled]="userData.restrictCustomer || domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                                [(ngModel)]="record.customerNumber" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].CUSTOMER_NUMBER, 'Customer', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:5')" >
+                                <datalist id="customerNumberMRUList">
+                                    <option *ngFor="let mruData of domain.customerNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                                </datalist>
+                                <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; z-index: 20;" class="form-control-feedback"
+                                    *ngIf="!domain.viewOnly && domain.currentSelectedRecord.RStatus == 'A' && record.businessUnit == userData.businessUnit">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].SERVICE_REQUEST_NUMBER}}</label>
+                            <input id='repairOrderFormView5' type="text" maxlength="64" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.serviceRequestNumber" capitalize="true"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SERVICE_REQUEST_NUMBER, 'Service_Request_Number', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:6')" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].REQUEST_TYPE}}</label>
+                            <input id='repairOrderFormView6' type="text" maxlength="90" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.requestType" capitalize="true" name="none"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            autocomplete="off" (focus)="helpModalListener(vari[0].REQUEST_TYPE, 'Request_Type', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:7')" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].DATE_CREATED}}</label>
+                            <input id='repairOrderFormView7' type="text" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.dateCreated" readonly name="none" autocomplete="off"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            (focus)="helpModalListener(vari[0].DATE_CREATED, 'Date_Created', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:8')" >
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].DATE_CLOSED}}</label>
+                            <tip-date-field
+                                type="datetime"
+                                inputId="repairOrderFormView8"
+                                className="form-control"
+                                [(value)]="record.dateClosed"
+                                (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                                [readOnly]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" 
+                                (onFocusIn)="helpModalListener(vari[0].DATE_CLOSED, 'Date_Closed', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:9')">
+                            </tip-date-field>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].RESOLVE_BY_DATE}}</label>
+                            <tip-date-field
+                                type="datetime"
+                                inputId="repairOrderFormView9"
+                                className="form-control"
+                                [(value)]="record.resolveByDate"
+                                (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                                [readOnly]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" 
+                                (onFocusIn)="helpModalListener(vari[0].RESOLVE_BY_DATE, 'Resolve_By_Date', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:10')">
+                            </tip-date-field>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].PROMISE_DATE}}</label>
+                            <tip-date-field
+                                type="datetime"
+                                inputId="repairOrderFormView10"
+                                className="form-control"
+                                [(value)]="record.promiseDate"
+                                (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
+                                [readOnly]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit" 
+                                (onFocusIn)="helpModalListener(vari[0].PROMISE_DATE, 'Promise_Date', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:11')">
+                            </tip-date-field>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].QUANTITY}}</label><span class="required">*</span>
+                            <input type="text" validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="4" class="form-control" id="quantity" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.quantity"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:12')" >
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].QUANTITY_RECEIVED}}</label>
+                            <input id='repairOrderFormView11' type="text" validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="4" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.qtyReceived"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            (focus)="helpModalListener(vari[0].QUANTITY_RECEIVED, 'Quantity_Received', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:13')" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].QUANTITY_SHIPPED}}</label>
+                            <input id='repairOrderFormView12' type="text" validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="4" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.qtyShipped"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            (focus)="helpModalListener(vari[0].QUANTITY_SHIPPED, 'Quantity_Shipped', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:14')" >
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].QUANTITY_IN_WIP}}</label>
+                            <input id='repairOrderFormView13' type="text" validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="4" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.qtyInWip"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            (focus)="helpModalListener(vari[0].QUANTITY_IN_WIP, 'Quantity_WIP', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:15')" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].UNIT_OF_MEASURE}}</label>
+                            <input id='repairOrderFormView14' type="text" maxlength="3" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.unitOfMeasure" name="none" autocomplete="off"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            (focus)="helpModalListener(vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:16')" >
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="equal-margin has-feedback">
+                            <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                            <input id='repairOrderFormView15' type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                            [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
+                            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:17')" >
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="row">
+                    <button id='repairOrderFormViewButton1' class="btn btn-primary" title="{{ vari[0].CHECK_REPAIR_ORDER_CLOSE }} " [disabled]="isCheckRepairOrderCloseDisabled() || record.businessUnit != userData.businessUnit" (click)="checkClose()"> {{ vari[0].CHECK_REPAIR_ORDER_CLOSE }} </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</tip-code-maintenance-form-view>
+
+<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-customer-find-form [lang]="vari[0]" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>

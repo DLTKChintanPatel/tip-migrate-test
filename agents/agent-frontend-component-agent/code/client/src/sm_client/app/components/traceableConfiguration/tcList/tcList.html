@@ -1,0 +1,444 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 10px">
+    <div id="" class="white-bk">
+        <div class="pull-right" *ngIf="!massDataEntry">
+            <button id='tcListButton1' class="btn btn-primary" [disabled]="disableMassCompletion() || isScreenViewOnly"
+                (click)="massCompletionClicked()">
+                {{ vari[0].MASS_COMPLETION }}
+            </button>
+            <button id='tcListButton2' class="btn btn-default btn-sm" (click)="firstRecord()" [disabled]="!allowPrev()">
+                <span class="glyphicon glyphicon-step-backward "></span>
+            </button>
+            <button id='tcListButton3' class="btn btn-default btn-sm" (click)="prevRecord()" [disabled]="!allowPrev()">
+                <span class="glyphicon glyphicon-backward "></span>
+            </button>
+            <button id='tcListButton4' class="btn btn-default btn-sm" (click)="nextRecord()" [disabled]="!allowNext()">
+                <span class="glyphicon glyphicon-forward "></span>
+            </button>
+            <button id='tcListButton5' class="btn btn-default btn-sm" (click)="lastRecord()" [disabled]="!allowNext()">
+                <span class="glyphicon glyphicon-step-forward "></span>
+            </button>
+            <button id='tcListButton6' class="btn" title="Report" [disabled]="!allowPrintReport()"
+                (click)="openReportModal()">
+                <i class="glyphicon glyphicon-download-alt noMargin"></i>
+            </button>
+        </div>
+    </div>
+    <div id="" class="white-bk" *ngIf="!domain.externalDomain">
+        <div id="QueryParentId" class="white-bk">
+            <tip-query-builder 
+                [queryBuilderConfig]="queryArg" 
+                [lang]='vari[0]'
+                [quickFindQuery]='domain.qfQuery'
+                (query)="queryData($event)"
+                ></tip-query-builder>
+        </div>
+        <div style="clear: both;"></div>
+    </div>
+    <div id="" class="white-bk">
+        <label style="font-size:1.3em;">{{vari[0].TRACEABLE_CONFIGURATION}}</label>
+        <tip-grid
+            #tcListGrid
+            [gridContainer]= "tcListGridContainer" 
+            [gridConfig]= "tcListGridConfig"
+            [gridHelper]= "tcListGridHelper"
+            [results]= "domain.tcList" 
+            [stateGenericName]= "tcListConfigGenericName"
+            [lang]= "vari[0]"
+        ></tip-grid>
+    </div>
+</div>
+<!-- General warning model -->
+<div class="modal" id="warningMessageTcList" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='tcListButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning Model for report -->
+<div class="modal" id="warningMessageTcReport" style = "z-index: 3000;" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='tcListButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Traceable Configuration Completion and Approval Modal -->
+<div class="modal" #tcCompletionApprovalModal id="tcCompletionApprovalModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].TRACEABLE_CONFIGURATION_COMPLETION_AND_APPROVAL}}</h5>    
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class='col-xs-12 margin-btn-rows'>
+                        <tip-grid 
+                            #tcCompletionApprovalGrid
+                            [gridContainer]="tcCompletionApprovalGridContainer" 
+                            [gridConfig]="tcCompletionApprovalGridConfig" 
+                            [results]="domain.tcCompletionApprovalGridData" 
+                            [stateGenericName]="tcCompletionApprovalGridGenericName"
+                            [templates]="[
+                                {templateName: 'partNumberViewTemplate', template: partNumberViewTemplate}
+                            ]"
+                            [lang]="vari[0]"
+                            >
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='tcListButton9' type="button" class="btn btn-primary" [disabled]="!massCompleteEnabled()" (click)="massCompleteClicked()">{{vari[0].COMPLETE}}</button>
+                <button id='tcListButton10' type="button" class="btn btn-primary" [disabled]="!massApproveEnabled()" (click)="massApproveClicked()">{{vari[0].APPROVE}}</button>
+                <button id='tcListButton11' type="button" class="btn btn-primary" (click)="tcCompletionApprovalModalOkClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Shelf Life Expiration Update Modal -->
+<div class="modal" #shelfLifeUpdateModal id="shelfLifeUpdateModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width:60%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].INVENTORY_ITEM_NUMBER_UPDATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vari[0].INVENTORY_ITEM_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vari[0].ITEM_MASTER_SHELF_LIFE_DAYS}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input id='tcList1' type="text" class="form-control input-sm" [(ngModel)]="shelfLifeUpdateModalData.inventoryItemNumber" readonly/>
+                    </div>
+                    <div class="col-md-6">
+                        <input id='tcList2' type="text" class="form-control input-sm" [(ngModel)]="shelfLifeUpdateModalData.shelfLife" readonly/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vari[0].ITEM_MASTER_ROOM_LIFE_MINUTES }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vari[0].REMAINING_ROOM_MINUTES }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input id='tcList3' type="text" class="form-control input-sm" [(ngModel)]="shelfLifeUpdateModalData.roomLifeMinutes" readonly/>
+                    </div>
+                    <div class="col-md-6">
+                        <input id='tcList4' type="text" class="form-control input-sm required-field" [(ngModel)]="shelfLifeUpdateModalData.remainingRoomMinutes"/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vari[0].DATE_OF_MANUFACTURE }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ vari[0].SHELF_LIFE_EXPIRATION_DATE }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <tip-date-field
+                            inputId="tcList5"
+                            className="form-control input-sm"
+                            [(value)]="shelfLifeUpdateModalData.manufactureDate"
+                            (onValueChanged)="calculateShelfLifeExpirationDate()">
+                        </tip-date-field>
+                    </div>
+                    <div class="col-md-6">
+                        <tip-date-field
+                            inputId="tcList6"
+                            className="form-control input-sm required-field"
+                            [(value)]="shelfLifeUpdateModalData.shelfLifeExpirationDate">
+                        </tip-date-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ vari[0].STORAGE_LOCATION_ASSET_NUMBER }}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <input id='tcList7' type="text" class="form-control uppercase" [(ngModel)]="shelfLifeUpdateModalData.toolNum" [ngClass]="{'required-field': imSetup.reqToolNum == 'T' }">
+                        <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="col-md-6">
+                    <button id='tcListButton12' type="button" class="btn btn-sm btn-primary pull-left" (click)="shelfLifeUpdateModalClickUpdate()" >{{vari[0].UPDATE_FROM_LAST_RECORD}}</button>
+                </div>
+                <div class="col-md-6">
+                    <button id='tcListButton13' type="button" class="btn btn-sm btn-primary pull-right" (click)="shelfLifeUpdateModalClickOk()">{{vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NC Process Print -->
+<div class="modal" #processReport id="processReport" tabindex="-1" style = "z-index: 1050;"  role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button id='tcListButton14' type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vari[0].CONFIGURATION_MANAGEMENT}}</h5>
+                <div class="modal-title text-right">
+                    <button id='tcListButton15' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='tcListButton16' type="button" class="btn-sm btn-primary" [disabled] = "processReport.generateLabelFiles" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="row" style="margin-bottom:60px">
+                            <div class="col-sm-6" style="text-align: right;">
+                                <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-6">
+                                <select id='tcListDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportSetupType" >
+                                    <option *ngFor="let x of domain.reportTypeList" [value]="x">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-bottom:60px">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].SERIAL_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcList8' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.serialNumber"
+                                    [disabled]=""/>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row" style="margin-bottom:60px">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcList9' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.partNumber" list="partNumberMRUList"
+                                    [disabled]="">
+                                <datalist id="partNumberMRUList">
+                                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
+                                <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row" style="margin-bottom:60px"> 
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <input id='tcList10' type="checkbox" [(ngModel)]="processReport.limitNoOfLvls" (change) = "triggerLimitInput()"/>
+                                    <label>{{vari[0].LIMT_NO_OF_LVL}}</label>
+                                    <input id='tcList11' type="number" min="0" max="100" validate-number [(ngModel)]="processReport.levelLimit" [disabled]="disableLimitInput">
+                                </div> 
+                            </div>
+                            <div class="pull-right">
+                                <label><i>{{vari[0].INCLUDED_IN_NUMBER_OF_LEVEL}}</i></label>
+                            </div>
+                            
+                        <br>
+                        </div>
+                         <br>
+                        <div class="row">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].LOT_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcList12' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.lotCode"
+                                    [disabled]="domain.snSetup.activateTraceItemConfig != 'T'"/>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].DATE_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcList13' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.dateCode"
+                                    [disabled]="true"/>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].HEAT_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcList14' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.heatCode"
+                                    [disabled]="true"/>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].TRACE_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcList15' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.traceCode"
+                                    [disabled]="true"/>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3" style="text-align: right;">
+                                <label>{{vari[0].WORK_ORDER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input id='tcList16' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.workOrder"
+                                    [disabled]="true"/>
+                            </div>
+                        <br>
+                        </div>
+                        <div class="row"> 
+                            <div class="col-sm-12">
+                                <div class="text-center">
+                                    <label>{{vari[0].INCLUDE_PART_NUMBER_DESC}}</label>
+                                    <input id='tcList17' type="checkbox" [(ngModel)]="processReport.includePartDesc" [disabled]="printRelAttachDisable"/>
+                                </div> 
+                            </div>
+                        </div>
+                        <div class="row"> 
+                            <div class="col-sm-12">
+                                <div class="text-center">
+                                    <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                    <input id='tcList18' type="checkbox" [(ngModel)]="processReport.includeImageHeader" [disabled]="printRelAttachDisable"/>
+                                </div> 
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].REPORT_SELECTION}}</legend>
+                            <div class="row" style="margin-bottom:60px">
+                                <div class="col-sm-12">
+                                    <input id='tcList19' type="radio" [(ngModel)]="processReport.reportType" (change)="reportTypeChanged()" value="configManagement"/>
+                                    <label>{{vari[0].CONFIG_MANAG_REPORT}}</label>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:60px">
+                                <div class="col-sm-12">
+                                    <input id='tcList20' type="radio" [(ngModel)]="processReport.reportType" (change)="reportTypeChanged()" value="deviceHistory"/>
+                                    <label>{{vari[0].DEVICE_HISTORY_REPORT}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].CONFIGURATION_MANAGEMENT_REPORT_OPTION}}</legend>
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border">{{vari[0].REPORT_SELECTION}}</legend>
+                                <div class="row" style="margin-bottom:60px">
+                                    <div class="col-sm-12">
+                                        <input id='tcList21' type="radio" [(ngModel)]="processReport.reportOptionConfig" [disabled] = "disableConfigManagementReportOpt"  value="byChain"/>
+                                        <label>{{vari[0].CONFIGURATION_MANAGEMENT_BY_CHAIN}}</label>
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-bottom:60px">
+                                    <div class="col-sm-12">
+                                        <input id='tcList22' type="radio" [(ngModel)]="processReport.reportOptionConfig" [disabled] = "disableConfigManagementReportOpt"  value="byLevel"/>
+                                        <label>{{vari[0].CONFIGURATION_MANAGEMENT_BY_LEVEL}}</label>
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-bottom:60px">
+                                    <div class="col-sm-12">
+                                        <input id='tcList23' type="radio" [(ngModel)]="processReport.reportOptionConfig" [disabled] = "disableConfigManagementReportOpt" value="byTrace"/>
+                                        <label>{{vari[0].TRACE_ITEM_CONFIGURATION}}</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <div class="row"> 
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].INCLUDE_NCS}}</label>
+                                        <input id='tcList24' type="checkbox" [(ngModel)]="processReport.includeNcs"  [disabled] = "disableConfigManagementReportOpt"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].GENERATE_LABEL_FILE}}</label>
+                                        <input id='tcList25'  [disabled] = "disableConfigManagementReportOpt" type="checkbox" [(ngModel)]="processReport.generateLabelFiles" (change)="useSupplierEmailChanged()"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].INCLUDE_COMMENTS}}</label>
+                                        <input id='tcList26' type="checkbox" [(ngModel)]="processReport.includeComments" [disabled] = "disableConfigManagementReportOpt"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].INCLUDE_CUSTOMER_SERIAL_NUMBERS}}</label>
+                                        <input id='tcList27' type="checkbox" [(ngModel)]="processReport.includeCustomSerialNum"  [disabled] = "disableConfigManagementReportOpt"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].DEVICE_HISTORY_REPORT_OPTION}}</legend>
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border">{{vari[0].REPORT_SELECTION}}</legend>
+                                <div class="row" style="margin-bottom:60px">
+                                    <div class="col-sm-12">
+                                        <input id='tcList28' type="radio" [(ngModel)]="processReport.reportOptionDevice" [disabled] = "disableDeviceHistoryReportOpt" value="byHistory"/>
+                                        <label>{{vari[0].DEVICE_HISTORY_REPORT}}</label>
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-bottom:60px">
+                                    <div class="col-sm-12">
+                                        <input id='tcList29' type="radio" [(ngModel)]="processReport.reportOptionDevice" [disabled] = "disableDeviceHistoryReportOpt"  value="byHistoryException"/>
+                                        <label>{{vari[0].DEVICE_HISTORY_EXCEPTION_REPORT}}</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<ng-template #partNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+     
+        <i class="glyphicon glyphicon-info-sign pull-right"
+			style = "cursor: pointer"
+           (click)="navigateToDetailScreen(options)">
+        </i>
+    </div>
+</ng-template>

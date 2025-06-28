@@ -1,0 +1,133 @@
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import  { Enums } from '../../enums-angular';
+import { FindFormGridInfo } from '../genericFindForm/findForm.types';
+import { FindFormComponent } from '../genericFindForm/findForm.component';
+import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
+import { FindFormProductGroupRequestDTO } from '../../../../common/dataservice/dto/findFormProductGroupRequestDTO.model';
+import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
+
+@Component({
+  selector: 'tip-product-group-find-form',
+  templateUrl: './productGroupFindForm.html'
+})
+
+export class ProductGroupFindFormComponent implements OnInit {
+	@Input() lang: any;
+    @Output() onOkClicked= new EventEmitter<ProductGroupFindFormEvent>();
+    @Output() onCancelClicked= new EventEmitter<any>();
+    multiSelect: boolean = false;
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridInfo: FindFormGridInfo<ChProductGroup> = {};
+    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    
+    isOKDisabled: boolean;
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
+		this.findFormData = {}
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.angularDataService = angularDataService;
+
+        this.isOKDisabled = false;
+	}
+
+    ngOnInit(): void {
+        this.prepareGridInfo()
+    }
+
+    prepareGridInfo() {
+		let gridContainer = 'productGroupFindFormGridContainer';
+        this.gridInfo = {
+            "gridContainer":    gridContainer,
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
+                                            this.multiSelect, this.clickProductGroupOkFunction.bind(this)),
+            "gridData":         []
+        }
+    }
+
+    getGridColumns() {
+        // Add grid columns here
+        let columns: TipGridColumn[] = [
+            {
+                alignment: 'center',
+                dataField: 'productGroup',
+                caption:   this.lang.PRODUCT_GROUP
+            },
+            {
+                alignment: 'center',
+                dataField: 'productGroupDesc',
+                caption:   this.lang.DESCRIPTION
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption:   this.lang.BUSINESS_UNIT
+            }
+
+        ];
+
+        return columns;
+    }
+
+    findProductGroup() {
+        // Add query method here
+        this.gridInfo.gridData = [];
+        let params : FindFormProductGroupRequestDTO = {
+            description:  this.findFormData.description,
+            productGroup: this.findFormData.productGroup,
+            businessUnit: this.userData.businessUnit
+        };
+        this.angularDataService.findProductGroupList(params).subscribe(data =>{
+            if (data?.message) {
+                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+            } else {
+                this.gridInfo.gridData = data.productGroup;
+                this.findFormComponent.navigateToListTab();
+                if (!this.gridInfo.gridData || !(this.gridInfo.gridData.length > 0) ) {
+                    this.isOKDisabled = true;
+                }
+            }
+        });
+    }
+
+    clickProductGroupOkFunction() {
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.findFormComponent.hideFindForm();
+    }
+
+    productGroupGridClickCancel() {
+        this.onCancelClicked.emit();
+        this.findFormComponent.hideFindForm();
+    }
+
+    clearFields() {
+        this.findFormData = {};
+        this.gridInfo.gridData = [];
+    }
+
+    showFindForm(multiSelect?: boolean) {
+        this.clearFields();
+        this.findFormComponent.showFindForm();
+        this.multiSelect = multiSelect ? multiSelect : false;
+    }
+
+    isOkDisable() {
+        return !(this.gridInfo?.gridData?.length > 0);
+    }
+}
+
+type FindFormDataType = {
+    description?: string;
+    productGroup?: string;
+}
+
+export type ProductGroupFindFormEvent = ChProductGroup[]

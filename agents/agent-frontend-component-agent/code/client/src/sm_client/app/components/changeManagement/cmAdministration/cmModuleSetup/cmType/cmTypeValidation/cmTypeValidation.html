@@ -1,0 +1,49 @@
+<!-- --ignore-html-conversion -->
+<div id="cm_validation" class="white-bk">
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                    <input id='cmTypeValidation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                    [(ngModel)]="domain.currentSelectedRecord.reqCategoryCode" (focus)="helpModalListener(vari[0].REQUIRE_CATEGORY_CODE, 'Category_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:001')"/>
+                    <label for="reqCategoryCode">{{vari[0].REQUIRE_CATEGORY_CODE}}</label>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                    <input id='cmTypeValidation2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                    [(ngModel)]="domain.currentSelectedRecord.reqChangeClassification" (focus)="helpModalListener(vari[0].REQUIRE_CHANGE_CLASSIFICATION, 'Classification_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:002')"/>
+                    <label for="reqChangeClassification">{{vari[0].REQUIRE_CHANGE_CLASSIFICATION}}</label>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                    <input id='cmTypeValidation3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                    [(ngModel)]="domain.currentSelectedRecord.reqChangeDesc" (focus)="helpModalListener(vari[0].REQUIRE_CHANGE_DESC, 'Description', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:003')"/>
+                    <label for="reqChangeDesc">{{vari[0].REQUIRE_CHANGE_DESC}}</label>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                    <input id='cmTypeValidation4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                    [(ngModel)]="domain.currentSelectedRecord.reqChangeEffectivity" (focus)="helpModalListener(vari[0].REQUIRE_CHANGE_EFFECTIVITY, 'Change_Effectivity', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:004')"/>
+                    <label for="reqChangeEffectivity">{{vari[0].REQUIRE_CHANGE_EFFECTIVITY}}</label>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                    <input id='cmTypeValidation5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                    [(ngModel)]="domain.currentSelectedRecord.reqChangePriority" (focus)="helpModalListener(vari[0].REQUIRE_CHANGE_PRIORITY, 'Priority', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:005')"/>
+                    <label for="reqChangePriority">{{vari[0].REQUIRE_CHANGE_PRIORITY}}</label>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12 text-left">
+                    <input id='cmTypeValidation7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" (ngModelChange)="dataModified()"
+                    [(ngModel)]="domain.currentSelectedRecord.reqReasonForChange" (focus)="helpModalListener(vari[0].REQUIRE_REASON_FOR_CHANGE, 'Reason_Changed', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:007')"/>
+                    <label for="reqReasonForChange">{{vari[0].REQUIRE_REASON_FOR_CHANGE}}</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

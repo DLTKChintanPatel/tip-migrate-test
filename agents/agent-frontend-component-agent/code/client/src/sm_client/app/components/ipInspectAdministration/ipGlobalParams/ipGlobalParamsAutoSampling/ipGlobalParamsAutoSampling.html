@@ -1,0 +1,222 @@
+<!-- --ignore-html-conversion -->
+<div id="activation" class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-8 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title={{vari[0].GENERAL}}>{{vari[0].GENERAL}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].NUMBER_OF_GOOD_INSP_REQUIRED_FOR_GREATER_CONFIDENCE}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling1' type="text" validate-number class="form-control" max="9999999999" min="-9999999999" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.ipGoodRcpts" [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].NUMBER_OF_GOOD_INSP_REQUIRED_FOR_GREATER_CONFIDENCE, 'Number_of_Good_Insps', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:0')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].TIME_FRAME_IN_WHICH_INSPECTIONS_MUST_OCCUR}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling2' type="text" validate-number class="form-control" max="9999999999" min="-9999999999" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.ipGoodDays" [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].TIME_FRAME_IN_WHICH_INSPECTIONS_MUST_OCCUR, 'Time_Frame_in_Days', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:1')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].NUMBER_OF_NONCONFORMANCES_REQUIRED_FOR_REDUCED_CONFIDENCE}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling3' type="text" validate-number class="form-control" max="9999999999" min="-9999999999" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.ncBadQty" [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].NUMBER_OF_NONCONFORMANCES_REQUIRED_FOR_REDUCED_CONFIDENCE, 'Number_of_NCs', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:2')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].TIME_FRAME_IN_WHICH_NCS_MUST_OCCUR}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling4' type="text" validate-number class="form-control" max="9999999999" min="-9999999999" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.ncBadDays" [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].TIME_FRAME_IN_WHICH_NCS_MUST_OCCUR, 'Time_Frame_in_Days', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:3')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].NUMBER_OF_DAYS_AFTER_DAYS_REDUCED_CONFIDENCE_BEFORE_A_CHANGE_TO_GREATER_CONFIDENCE_IS_ALLOWED}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling5' type="text" validate-number class="form-control" max="9999999999" min="-9999999999" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.dayOverrideTight" [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].NUMBER_OF_DAYS_AFTER_DAYS_REDUCED_CONFIDENCE_BEFORE_A_CHANGE_TO_GREATER_CONFIDENCE_IS_ALLOWED, 'Number_of_Days', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:4')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].NUMBER_OF_SCRAPS_REQRUIED_FOR_REDUCED_CONFIDENCE}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling6' type="text" validate-number class="form-control" max="9999999999" min="-9999999999" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.ipScrapRcpts" [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].NUMBER_OF_SCRAPS_REQRUIED_FOR_REDUCED_CONFIDENCE, 'Number_of_Scraps', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:5')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].TIME_FRAME_IN_WHICH_SCRAPS_MUST_OCCUR}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling7' type="text" validate-number class="form-control" max="9999999999" min="-9999999999" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.ipScrapDays" [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].TIME_FRAME_IN_WHICH_SCRAPS_MUST_OCCUR, 'Time_Frame_in_Days', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:6')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].DEFAULT_INSPECTION_LEVEL_USED_IF_NONE_ON_FILE}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <span>
+                            <select id='ipGlobalParamsAutoSamplingDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.ipDfltInspLevel" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                            (focus)="helpModalListener(vari[0].DEFAULT_INSPECTION_LEVEL_USED_IF_NONE_ON_FILE, 'Default_Inspection_Level', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:7')">
+                                <option *ngFor="let select of domain.inspectionLevelList" value="{{select}}">{{select}}</option>
+                            </select> 
+                        </span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].INITIAL_AUTOMATIC_LEVEL_TO_BE_INSERTED_FOR_NEW_RECORDS}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <span>
+                            <select id='ipGlobalParamsAutoSamplingDropdown2' class="form-control" [(ngModel)]="domain.selectedListRow.ipInitAutoLevel" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                            (focus)="helpModalListener(vari[0].INITIAL_AUTOMATIC_LEVEL_TO_BE_INSERTED_FOR_NEW_RECORDS, 'Initial_Auto_level_inserted', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:8')" >
+                                <option *ngFor="let select of orderByAutoLevel()" value="{{select}}">{{select}}</option> 
+                            </select> 
+                        </span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].DATE_LAST_CRON_RUN}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling8' type="text" class="form-control"  attr.title={{autoSampRunDate}} (ngModelChange)="dataChanged()" [(ngModel)]="autoSampRunDate" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:9')"/>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-8 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title={{vari[0].Z1_4_SAMPLING}}>{{vari[0].Z1_4_SAMPLING}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].DISCONTINUE_SAMPLING_IF_ITEM_REMAINS_ON_Z1_4T_FOR_SPECIFIED_NUMBER_OF_CONSECUTIVE_INSPECTIONS}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.z14StopSampling"
+                        [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].DISCONTINUE_SAMPLING_IF_ITEM_REMAINS_ON_Z1_4T_FOR_SPECIFIED_NUMBER_OF_CONSECUTIVE_INSPECTIONS, 'Discontinue_Sampling_if_item_remains', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:10')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].NUMBER_OF_CONSECUTIVE_INSPECTIONS_UNDER_Z1_4T_BEFORE_DISCONTINUATION_OF_SAMPLING}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling10' type="text" validate-number class="form-control" max="99999" min="-99999" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.z14NumStopSamp"
+                        [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].NUMBER_OF_CONSECUTIVE_INSPECTIONS_UNDER_Z1_4T_BEFORE_DISCONTINUATION_OF_SAMPLING, 'Number_of_Consecutive_Insp', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:11')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].LOCKOUT_AND_IGNORE_CRITERIA_AQL_FOR_Z1_4}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling11' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.lockoutZCritAql"
+                        [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].LOCKOUT_AND_IGNORE_CRITERIA_AQL_FOR_Z1_4, 'Lockout_and_Ignore', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:12')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].LOCKOUT_AND_IGNORE_CRITERIA_INSPECTION_LEVEL_FOR_Z1_4}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.lockoutZCritInspLevel"
+                        [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].LOCKOUT_AND_IGNORE_CRITERIA_INSPECTION_LEVEL_FOR_Z1_4, 'Lockout_and_Ignore', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:13')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].INITIAL_SAMPLE_LEVEL_FOR_Z1_4_SAMPLING}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <span>
+                            <select id='ipGlobalParamsAutoSamplingDropdown3' class="form-control" [(ngModel)]="domain.selectedListRow.z14InitSampLvl" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                            (focus)="helpModalListener(vari[0].INITIAL_SAMPLE_LEVEL_FOR_Z1_4_SAMPLING, 'Initial_Sample_Lvl_Z14', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:14')" >
+                                <option *ngFor="let select of initSampleLevelArray" value="{{select}}">{{select}}</option>
+                            </select> 
+                        </span>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">   
+        <div class="col-md-8 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title={{vari[0].SAMPLING_1916}}>{{vari[0].SAMPLING_1916}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MIL_STD_1916_SAMPLE_METHOD_WITH_MINOR_CRITICALITY}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <span>
+                            <select id='ipGlobalParamsAutoSamplingDropdown4' class="form-control" [(ngModel)]="domain.selectedListRow.initMinorSampLvl1916" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                            (focus)="helpModalListener(vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MIL_STD_1916_SAMPLE_METHOD_WITH_MINOR_CRITICALITY, 'Initial_Default_Sample_MIL', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:15')" >
+                                <option *ngFor = "let select of initMinorMajorSampLevelArray" value="{{select}}">{{select}}</option>
+                            </select> 
+                        </span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MIL_STD_1916_SAMPLE_METHOD_WITH_MAJOR_CRITICALITY}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <span>
+                            <select id='ipGlobalParamsAutoSamplingDropdown5' class="form-control" [(ngModel)]="domain.selectedListRow.initMajorSampLvl1916" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()"
+                            (focus)="helpModalListener(vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MIL_STD_1916_SAMPLE_METHOD_WITH_MAJOR_CRITICALITY, 'Initial_Default_Sample_MIL', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:16')" >
+                                <option *ngFor="let select of initMinorMajorSampLevelArray" value="{{select}}">{{select}}</option>
+                            </select> 
+                        </span>                    
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].TIME_FRAME_NORMAL_TO_REDUCED_STEADY_PRODUCTION}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling13' type="text" validate-number class="form-control" max="9999999999" min="-9999999999" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.ipGoodDays1916"
+                        [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].TIME_FRAME_NORMAL_TO_REDUCED_STEADY_PRODUCTION, 'Time_Frame_in_NtR', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:17')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-9 col-sm-9 col-xs-9 ">
+                        <label style="float: right;">{{vari[0].TIME_FRAME_REDUCED_TO_NORMAL_IRREGULAR_PRODUCTION}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-9 col-xs-3 ">
+                        <input id='ipGlobalParamsAutoSampling14' type="text" validate-number class="form-control" max="9999999999" min="-9999999999" (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.ipBadDays1916"
+                        [disabled]="!domain.setScreenAccess()"
+                        (focus)="helpModalListener(vari[0].TIME_FRAME_REDUCED_TO_NORMAL_IRREGULAR_PRODUCTION, 'Time_Frame_in_RtN', '5ec06272023661dc5d0a3fb34cbd1340d5e1417b5c3933731583a4ba8c291d56:18')"/>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+

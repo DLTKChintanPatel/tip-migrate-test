@@ -1,0 +1,65 @@
+<!-- --ignore-html-conversion -->
+<!-- Tabs -->
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div id="print-view-container">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="query" role="presentation" uiSrefActive="active">
+                    <a id="nav_sub_tab_ca_type_rel" attr.title="{{vari[0].CA_TYPE}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtyperelations.chtyperelcatype" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].CA_TYPE}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" uiSrefActive="active">
+                    <a id="nav_sub_tab_cause_code_rel" attr.title="{{vari[0].CAUSE_CODE}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtyperelations.chtyperelcausecode" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].CAUSE_CODE}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" uiSrefActive="active">
+                    <a id="nav_sub_tab_source_code_rel" attr.title="{{vari[0].SOURCE_CODE}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtyperelations.chtyperelsourcecode" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].SOURCE_CODE}}
+                    </a>
+                </li>
+                <li id="complaintCodeRelation" role="presentation" uiSrefActive="active">
+                    <a id="nav_sub_tab_complaint_code_rel" attr.title="{{vari[0].COMPLAINT_CODE}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtyperelations.chtyperelcomplaintcode" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].COMPLAINT_CODE}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" uiSrefActive="active">
+                    <a id="nav_sub_tab_process_report_type_rel" attr.title="{{vari[0].PROCESS_REPORT_TYPE}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtyperelations.chtyperelprocessreporttype" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].PROCESS_REPORT_TYPE}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" uiSrefActive="active">
+                    <a id="nav_sub_tab_product_group_rel" attr.title="{{vari[0].PRODUCT_GROUP}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtyperelations.chtyperelproductgroup" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].PRODUCT_GROUP}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" uiSrefActive="active">
+                    <a id="nav_sub_tab_product_sub_group_rel" attr.title="{{vari[0].PRODUCT_SUB_GROUP}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtyperelations.chtyperelproductsubgroup" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].PRODUCT_SUB_GROUP}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" uiSrefActive="active">
+                    <a id="nav_sub_tab_program_code_rel" attr.title="{{vari[0].PROGRAM_CODE}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtyperelations.chtyperelprogramcode" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].PROGRAM_CODE}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" uiSrefActive="active">
+                    <a id="nav_sub_tab_approval_group_rel" attr.title="{{vari[0].APPROVAL_GROUP}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtyperelations.chtyperelapprovalgroup" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vari[0].APPROVAL_GROUP}}
+                    </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
+    </div>
+</div>

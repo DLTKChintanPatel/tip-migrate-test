@@ -1,0 +1,19 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)">
+
+    <div role="tabpanel" class="tab-pane active white-bk" >
+        <div class="row margin-btn-rows">
+            <div class="col-xs-12">
+                <tip-grid 
+                    [gridContainer]="specificCriteriaUsageGridContainer"
+                    [gridConfig]="specificCriteriaUsageListGridConfig"
+                    [results]="specificCriteriaUsage"
+                    [stateGenericName]="specificCriteriaUsageGenericName"
+                    [gridHelper]="specificCriteriaUsageGridHelper"
+                    [lang]="vari[0]">
+                </tip-grid>
+            </div>
+        </div>
+    </div>
+
+</tip-code-maintenance-form-view>

@@ -1,0 +1,22 @@
+<!-- --ignore-html-conversion -->
+<!--Enable global language Modal-->
+<div class="modal" id="enableLanguage" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;width:600px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>
+                        <div attr.title="{{scope?.vari?.[0]?.ENABLE_LANGUAGE}}" class="fixed-length" style="width:500px; font-size:20px;">{{scope?.vari?.[0]?.ENABLE_LANGUAGE}}</div>
+                    </h2>
+                </div>
+                <div class="modal-body enable-language-select">
+                    <ng-multiselect-dropdown name="enableLanguage" [settings]="scope.dropdownSettings" [data]="scope.allLanguages"
+                        style="width:500px;" [(ngModel)]="scope.selectedLanguages">
+                    </ng-multiselect-dropdown>
+                </div>
+                <div class="modal-footer">
+                    <button id='enableLanguageButton1' class="btn btn-primary changePWDModal pull-right" type="button" (click)="scope.saveEnabledLanguages()" attr.title="{{scope?.vari?.[0]?.SUBMIT}}"><div class="fixed-length" style="width: 60px;">{{scope?.vari?.[0]?.SUBMIT}} </div></button>
+                    <button id='enableLanguageButton2' class="btn btn-default changePWDModal pull-right" type="button" (click)="scope.cancelEnabledLanguages()" attr.title="{{scope?.vari?.[0]?.CANCEL}}"><div class="fixed-length" style="width: 60px;">{{scope?.vari?.[0]?.CANCEL}} </div></button>
+                </div>
+            </div>
+        </div>
+    </div>

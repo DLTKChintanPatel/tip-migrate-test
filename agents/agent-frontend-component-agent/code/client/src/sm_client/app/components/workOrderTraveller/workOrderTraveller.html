@@ -1,0 +1,162 @@
+<!-- --ignore-html-conversion -->
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a uiSref="app.workordertraveller">{{vari[0].WORK_ORDER_TRAVELER}}</a>
+        </li>
+    </ul>
+</div>
+
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-md-4 col-sm-12" style="color: black;">
+                <label>{{ vari[0].ONLY_APPROVED_WO_IN_REPORT }}</label>
+            </div>
+            <div class="pull-right">
+                <div class="col-md-8 col-sm-12">
+                    <dx-check-box id='workOrderTravellerCheckbox1' [(value)]="record.printOneReportForEachSerial" text="{{vari[0].PRINT_ONE_REPORT_FOR_EACH_SERIAL}}" class="dx-check-box-font-fix"></dx-check-box>
+                    <button id='workOrderTravellerButton1' class="btn btn-md  btn-primary" (click)="processReport()">{{ vari[0].OK }}</button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-8 col-sm-12">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
+                        <label for="serial">{{vari[0].SERIAL_NUMBER}}</label>
+                        <input id='workOrderTraveller1' class="form-control input-sm" [(ngModel)]="record.serialNmber" maxlength="50" capitalize="true" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:0')" >
+                    </div>
+                    <div class="col-sm-6 text-right" style="color:red">
+                        <label>{{vari[0].AT_LEAST_ONE_CRITERIA_ENTER_NEEDED}}</label>
+                        <br>
+                        <label>{{vari[0].PART_REVISION_NEEDED_PART_NUMBER}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
+                        <label for="PartNumber">{{vari[0].PART_NUMBER}}</label>
+                        <input class="form-control input-sm" maxlength="50" capitalize="true" [(ngModel)]="record.partNumber" type="text"	id="partNumberInput" list="partNumberMRUList"	 (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:1')">
+                        <datalist id="partNumberMRUList">
+                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
+                        <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="includeBatchData" type="checkbox" (change)="updateLocalStorage()" [(ngModel)]="includeBatchData" [attr.title]="vari[0].INCLUDE_COMPLETED_BATCH_DATA" />
+                            <span class="slider round"></span>
+                        </label>
+                        <label [attr.title]="vari[0].INCLUDE_COMPLETED_BATCH_DATA">{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
+                        <label for="partrevision">{{vari[0].PART_REVISION}}</label>
+                        <input id='workOrderTraveller2' class="form-control input-sm" maxlength="20" [(ngModel)]="record.partRevision" capitalize="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:2')">
+                    </div>
+                    <div class="col-sm-6">
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="includeInstructions" type="checkbox" (change)="updateLocalStorage()" [(ngModel)]="includeInstructions" [attr.title]="vari[0].INCLUDE_INSTRUCTIONS" />
+                            <span class="slider round"></span>
+                        </label>
+                        <label [attr.title]="vari[0].INCLUDE_INSTRUCTIONS">{{vari[0].INCLUDE_INSTRUCTIONS}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
+                        <label for="workorder">{{vari[0].WORK_ORDER}}</label>
+                        <input id='workOrderTraveller3' class="form-control input-sm" list="workOrderMRUList" maxlength="50" capitalize="true" [(ngModel)]="record.workOrder" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:3')">
+                            <datalist id="workOrderMRUList">
+                                <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                            <span (click)="openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-sm-6" *ngIf="userData.businessUnitObj.activateTimeCharging == 'T'">
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="includeTimeCharges" type="checkbox" (change)="updateLocalStorage()" [(ngModel)]="includeTimeCharges" [attr.title]="vari[0].INCLUDE_TIME_CHARGES" />
+                            <span class="slider round"></span>
+                        </label>
+                        <label [attr.title]="vari[0].INCLUDE_TIME_CHARGES">{{vari[0].INCLUDE_TIME_CHARGES}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
+                        <label for="workcenter">{{vari[0].WORK_CENTER}}</label>
+                        <input id='workOrderTraveller4' class="form-control input-sm" list="workCenterMRUList" maxlength="50" capitalize="true" [(ngModel)]="record.workCenter" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:4')">
+                        <span (click)="openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <datalist id="workCenterMRUList">
+                            <option *ngFor="let mruData of workCenterMRUValues" value="{{mruData}}"></option>
+                        </datalist>
+                    </div>
+                    <div class="col-sm-6">
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="printRelatedAttachments" type="checkbox" [(ngModel)]="printRelatedAttachments" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}"/>
+                            <span class="slider round"></span>
+                        </label>
+                        <label attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}">{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
+                        <label for="project">{{vari[0].PROJECT}}</label>
+                        <input id='workOrderTraveller5' class="form-control input-sm" maxlength="50" capitalize="true" [(ngModel)]="record.project" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '1e77b33bec8ef67e88fb96e8ec20729403434de970dd1724a902fdcfb2772aa0:5')">
+                        <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="printRelatedAttachmentsAndLinkedDm" type="checkbox" [(ngModel)]="printRelatedAttachmentsAndLinkedDm" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}"/>
+                            <span class="slider round"></span>
+                        </label>
+                        <label attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}">{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
+                        <label for="templateRouteCodeUsed">{{vari[0].ROUTING_TEMPLATE_USED}}</label>
+                        <input id='workOrderTraveller6' class="form-control input-sm" maxlength="50" capitalize="true" [(ngModel)]="record.templateRouteCodeUsed" >
+                        <span (click)="openRouteCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <!-- TODO use seperate from date and to date instead of date range picker -->
+                <!-- <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                        <label for="datereleased">{{vari[0].DATE_RELEASED}}</label>
+                        <input id="date-created" [(ngModel)]="record.jobdate" type="text" class="form-control" name="date-created" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                        <label for="schCompleteDate">{{vari[0].DATE_COMPLETION_SCHEDULED}}</label>
+                        <input id="date-completion" [(ngModel)]="record.schCompleteDate" type="text" class="form-control" name="date-completion" autocomplete="off">
+                    </div>
+                </div> -->
+            </div>
+        </div>
+
+    </div>
+
+<tip-part-number-find-form
+[lang]="vari[0]" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
+</tip-part-number-find-form>
+
+<tip-work-order-find-form
+[lang]="vari[0]" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)">
+</tip-work-order-find-form>
+
+<tip-work-center-find-form
+[lang]="vari[0]" *ngIf="workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)">
+</tip-work-center-find-form>
+
+<tip-project-find-form
+[lang]="vari[0]" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)">
+</tip-project-find-form>
+
+<tip-route-code-find-form
+[lang]="vari[0]" *ngIf="routeCodeFindFormComponent.componentLoaded" (onOkClicked)="routeCodeFindFormGridClickOK($event)">
+</tip-route-code-find-form>
+
+<tip-download-file [vari]="vari"></tip-download-file>

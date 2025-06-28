@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GOperation" optimistic-lock="version" table="G_OPERATION">
+    <comment>Operation Code Master Table.</comment>
+    <id name="GOperationPk" type="long">
+      <column name="G_OPERATION_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">G_OPERATION_SEQ</param>
+      </generator>
+    </id>
+    <property name="operationCode" type="string">
+      <column length="15" name="OPERATION_CODE" not-null="true">
+        <comment>Operation Code: The operation code is the user-defined code denoting the operation that will be used to collect data. or for which defects will be
+                recorded.</comment>
+      </column>
+    </property>
+    <property name="operationDesc" type="string">
+      <column length="60" name="OPERATION_DESC">
+        <comment>Operation Description : and explanation of the operation.</comment>
+      </column>
+    </property>
+    <property name="passFail" type="string">
+      <column length="1" name="PASS_FAIL">
+        <comment>Pass Fail Status: Denotes whether item / field has Passed or Failed</comment>
+      </column>
+    </property>
+    <property name="warnOfOpenNc" type="string">
+      <column length="1" name="WARN_OF_OPEN_NC">
+        <comment>Warn if Open NCR's</comment>
+      </column>
+    </property>
+    <property name="allowProWOpennc" type="string">
+      <column length="1" name="ALLOW_PRO_W_OPENNC">
+        <comment>Allow Process With Open NC's: When checked (true), allows processing of the parts through other operations with open nonconformances recorded against the
+                part.</comment>
+      </column>
+    </property>
+    <property name="allowModsByUsr" type="string">
+      <column length="1" name="ALLOW_MODS_BY_USR">
+        <comment>Flag to specify whether the associated code is a system code. If set to T(rue) then the user may modify details, otherwise the user is
+                restricted.</comment>
+      </column>
+    </property>
+    <property name="operationOffset" type="big_decimal">
+      <column name="OPERATION_OFFSET" precision="10" scale="4">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="operationOrder" type="java.lang.Long">
+      <column name="OPERATION_ORDER" precision="10" scale="0">
+        <comment>Display Order (Global): The display order field is used to indicate the sequencial listing of the data element that will be presented to the
+                user</comment>
+      </column>
+    </property>
+    <property name="RStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+    <property name="defectPopupSn" type="long">
+      <column name="DEFECT_POPUP_SN" not-null="true" precision="10" scale="0">
+        <comment>Defect Popup to Use Group Box: Choices for which Popup to use specific to SN.</comment>
+      </column>
+    </property>
+    <property name="appliesToIp" type="string">
+      <column length="1" name="APPLIES_TO_IP" not-null="true">
+        <comment>Applies To IP : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the IP module. When false it is not used in
+                IP module.</comment>
+      </column>
+    </property>
+    <property name="appliesToRouting" type="string">
+      <column length="1" name="APPLIES_TO_ROUTING" not-null="true"/>
+    </property>
+    <property name="appliesToNc" type="string">
+      <column length="1" name="APPLIES_TO_NC" not-null="true" default="'T'">
+        <comment>Applies To NC : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the NC module. When false it is not used in
+                NC module.</comment>
+      </column>
+    </property>
+    <property name="appliesToSpc" type="string">
+      <column length="1" name="APPLIES_TO_SPC" not-null="true">
+        <comment>Applies To SPC : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the SPC module. When false it is not used
+                in SPC module.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="useAsDevhistRec" type="string">
+      <column length="1" name="USE_AS_DEVHIST_REC" not-null="true">
+        <comment>Use Device History Records Only: When checked (true), only operations within the IP and/or SN modules that have been designated as Device History Record
+                operations will be shown.</comment>
+      </column>
+    </property>
+    <property name="preventIfPriorIncomplete" type="string">
+      <column length="1" name="PREVENT_IF_PRIOR_INCOMPLETE" not-null="true"/>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="dateModified" type="timestamp">
+      <column length="7" name="DATE_MODIFIED">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="snPopupType" type="string">
+      <column length="30" name="SN_POPUP_TYPE" not-null="true">
+        <comment>Defect Popup to Use: Which Popup to use specific to an Opration Code.</comment>
+      </column>
+    </property>
+    <property name="attachmentGrpTemplate" type="long">
+      <column name="ATTACHMENT_GRP_TEMPLATE" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="routeCode" type="string">
+      <column length="50" name="ROUTE_CODE">
+        <comment>Route Code: Alpha/numeric user-defined code for routings maintained within the SN module of TIPQA(TM).</comment>
+      </column>
+    </property>
+    <property name="reqToolUsage" type="string">
+      <column length="1" name="REQ_TOOL_USAGE" not-null="true"/>
+    </property>
+    <property name="minToolsRequired" type="java.lang.Long">
+      <column name="MIN_TOOLS_REQUIRED" precision="10" scale="0"/>
+    </property>
+    <property name="limitConfigAccess" type="string">
+      <column length="1" name="LIMIT_CONFIG_ACCESS" not-null="true"/>
+    </property>
+    <property name="hostMrpType" type="string">
+      <column length="12" name="HOST_MRP_TYPE">
+        <comment>Host MRP Type. This contains the name of the MRP system related for the current record.</comment>
+      </column>
+    </property>
+    <property name="hostOrganization" type="string">
+      <column length="10" name="HOST_ORGANIZATION"/>
+    </property>
+    <property name="hostLastImportDate" type="timestamp">
+      <column length="7" name="HOST_LAST_IMPORT_DATE">
+        <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
+      </column>
+    </property>
+    <property name="launchExternalType" type="string">
+      <column length="1" name="LAUNCH_EXTERNAL_TYPE" not-null="true"/>
+    </property>
+    <property name="opControlFromHost" type="string">
+      <column length="1" name="OP_CONTROL_FROM_HOST" not-null="true"/>
+    </property>
+    <property name="opControlInspection" type="string">
+      <column length="1" name="OP_CONTROL_INSPECTION" not-null="true"/>
+    </property>
+    <property name="opControlManufacturing" type="string">
+      <column length="1" name="OP_CONTROL_MANUFACTURING" not-null="true"/>
+    </property>
+    <property name="opControlOsp" type="string">
+      <column length="1" name="OP_CONTROL_OSP" not-null="true"/>
+    </property>
+    <property name="revision" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="customPopupRevision" type="java.lang.Long">
+      <column name="CUSTOM_POPUP_REVISION" precision="10" scale="0"/>
+    </property>
+    
+    <property name="reworkStep" type="string">
+      <column length="1" name="REWORK_STEP" not-null="true"/>
+    </property>
+    <property name="useForFaiProcessing" type="string">
+      <column length="1" name="USE_FOR_FAI_PROCESSING" default="'T'"/>
+    </property>
+    <property name="planNumber" type="long">
+      <column name="PLAN_NUMBER" precision="10" scale="0" not-null="true" default="0"/>
+    </property>
+    <property name="planRevision" type="long">
+      <column name="PLAN_REVISION" precision="10" scale="0" not-null="true" default="0"/>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_OPERATION_PK" ON "G_OPERATION" ("G_OPERATION_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "GOPERATION002" ON "G_OPERATION" ("R_STATUS", "BUSINESS_UNIT", "OPERATION_CODE", "OPERATION_DESC", "APPLIES_TO_IP", "APPLIES_TO_ROUTING") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GOPERATION001" ON "G_OPERATION" ("OPERATION_CODE", "PLAN_NUMBER", "PLAN_REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_OPERATION_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "G_OPERATION_TRG" 
+      BEFORE INSERT ON G_OPERATION
+      FOR EACH ROW 
+       WHEN ((NEW.G_OPERATION_PK IS NULL) OR (NEW.G_OPERATION_PK &lt; 1)) BEGIN
+        :NEW.G_OPERATION_PK := G_OPERATION_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

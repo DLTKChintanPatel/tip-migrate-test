@@ -1,0 +1,83 @@
+<!-- --ignore-html-conversion -->
+<!-- Tabs -->
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div id="print-view-container">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:20em">
+                    <span uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitsrmonthlyresult" style="display: none"></span>
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].SR_MONTHLY_RESULT}}"
+                        class="inner_tab wrap-lablel"
+                        uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitsrmonthlyresult.agentlog"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vari[0].SR_MONTHLY_RESULT}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:20em">
+                    <span uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitletterdistribution" style="display: none"></span>
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].LETTER_DISTRIBUTION}}"
+                        class="inner_tab wrap-lablel"
+                        uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitletterdistribution.agentlog"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vari[0].LETTER_DISTRIBUTION}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:10em">
+                    <span uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration" style="display: none"></span>
+                    <a id="nav_sub_tab_approval_group" attr.title="{{vari[0].EMAIL}}"
+                        class="inner_tab wrap-lablel"
+                        uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationeventviewer"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vari[0].EMAIL}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:20em">
+                    <span uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitdpmresults" style="display: none"></span>
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].DPM_RESULTS}}"
+                        class="inner_tab wrap-lablel"
+                        uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitdpmresults.agentlog"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vari[0].DPM_RESULTS}}
+                    </a>
+                </li>
+                <li id="RiRoutings" role="presentation" uiSrefActive="active" style="max-width:20em">
+                    <span uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitriroutings" style="display: none"></span>
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].RI_ROUTINGS}}"
+                       class="inner_tab wrap-lablel"
+                       uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitriroutings.agentlog"
+                       aria-controls="tab_disposition" role="tab">
+                        {{vari[0].RI_ROUTINGS}}
+                    </a>
+                </li>
+                <li id="PoDetail" role="presentation" uiSrefActive="active" style="max-width:20em">
+                    <span uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitpodetail" style="display: none"></span>
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].PO_DETAIL}}"
+                        class="inner_tab wrap-lablel"
+                        uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitpodetail.agentlog"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vari[0].PO_DETAIL}}
+                    </a>
+                </li>
+                <li id="AutoSampling" role="presentation" uiSrefActive="active" style="max-width:20em">
+                    <span uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitautosampling" style="display: none"></span>
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].AUTO_SAMPLING}}"
+                       class="inner_tab wrap-lablel"
+                       uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitautosampling.agentlog"
+                       aria-controls="tab_disposition" role="tab">
+                        {{vari[0].AUTO_SAMPLING}}
+                    </a>
+                </li>
+                <li id="LaborDataSync" role="presentation" uiSrefActive="active" style="max-width:20em" *ngIf="showLaborDataSyncTab()">
+                    <span uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitlabordatasync" style="display: none"></span>
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].LABOR_DATA_SYNC}}"
+                       class="inner_tab wrap-lablel"
+                       uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitlabordatasync.agentlog"
+                       aria-controls="tab_disposition" role="tab">
+                        {{vari[0].LABOR_DATA_SYNC}}
+                    </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
+    </div>
+</div>

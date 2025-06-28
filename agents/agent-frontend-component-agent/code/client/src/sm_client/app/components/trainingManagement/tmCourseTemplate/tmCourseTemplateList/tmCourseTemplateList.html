@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk" style="padding:20px">
+    <div class="white-bk">
+        <div id="QueryParentId" class="white-bk">
+            <tip-query-builder
+                [queryBuilderConfig]="domain.queryArg" 
+                [quickFindQuery]="domain.qfQuery"
+                [lang]="vari[0]"
+                (query)="queryData($event)">
+            </tip-query-builder>
+        </div>
+        <div style="clear: both;"></div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <tip-grid
+                [gridContainer]="tmCourseTemplateGridContainer"
+                [gridConfig]="tmCourseTemplateGridConfig"
+                [results]="domain.tmCourseTemplateListData"
+                [stateGenericName]="tmCourseTemplateGenericName"
+                [gridHelper]="tmCourseTemplateListGridHelper"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>

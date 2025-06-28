@@ -1,0 +1,33 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-sm-9 col-xs-12">
+            <div class="row">
+                <div class="col-sm-1 col-xs-2">
+                    <label for="month" >{{vari[0].MONTH}}</label>
+                </div>
+                <div class="col-sm-2 col-xs-2">
+                    <input type="text" validate-number readonly min='1' max="12" class="form-control input-sm" id="month" [(ngModel)]="displayMonth" (focus)="helpModalListener(vari[0].MONTH, 'Month', 'd59ca5dbc9dbd00976b03e5f9526d818ad61e33a715e463c6c9fd71c9d022280:0')">
+                </div>
+                <div class="col-sm-1 col-xs-2">
+                    <label for="year" >{{vari[0].YEAR}}</label>
+                </div>
+                <div class="col-sm-2 col-xs-2">
+                    <input type="text" validate-number readonly min='1' max="3000" class="form-control input-sm" id="year" [(ngModel)]="displayYear" (focus)="helpModalListener(vari[0].YEAR, 'Year', 'd59ca5dbc9dbd00976b03e5f9526d818ad61e33a715e463c6c9fd71c9d022280:1')">
+                </div>
+            </div>
+        </div>
+    </div> 
+    <div class="row margin-btn-rows">
+        <div class="col-sm-12">
+            <tip-grid 
+                [gridContainer]="gridContainer"
+                [stateGenericName]= "viewMonthBySupGenericName"
+                [gridConfig]="gridConfig"
+                [results]="viewMonthlyResultsService.monthlyResultBySupplier"
+                [lang]="vari[0]"
+                [gridHelper]="gridHelper">
+             </tip-grid>
+        </div>
+    </div>
+</div>

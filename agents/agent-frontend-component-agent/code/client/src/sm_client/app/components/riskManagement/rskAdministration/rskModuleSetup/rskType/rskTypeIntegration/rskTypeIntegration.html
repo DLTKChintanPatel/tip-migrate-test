@@ -1,0 +1,65 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border">{{vari[0].CORRECTIVE_ACTION}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <input id='rskTypeIntegration1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.usingCaTrace"/>
+                        <label attr.title="{{vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}">{{vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <input id='rskTypeIntegration2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.reqAllLinkedCaCls" 
+                            (focus)="helpModalListener(vari[0].REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_A_RSK_RECORD, 'Allow_CA_in_SR_Letters', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:0')"/>
+                        <label>{{vari[0].REQUIRE_ALL_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_A_RSK_RECORD}}</label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-md-12">
+                            <label>{{vari[0].ALLOW_INDIVIDUAL_RSK_TASK_PLAN_RECORDS_TO_BE_COMPLETED_WHEN_RECORD_REQUIRES_AS_CA_AND_NO_CA_HAS_BEEN_CREATED}}</label>
+                    </div>
+                    <div class="col-md-12">
+                        <select id='rskTypeIntegrationDropdown1' class="form-control" [(ngModel)]="domain.currentSelectedRecord.alwTaskPlanCompleteWoCa" (ngModelChange)="dataModified()"
+                            style="width:auto; display:inline" [disabled] = "domain.isScreenReadOnly"
+                            (focus)="helpModalListener(vari[0].ALLOW_INDIVIDUAL_RSK_TASK_PLAN_RECORDS_TO_BE_COMPLETED_WHEN_RECORD_REQUIRES_AS_CA_AND_NO_CA_HAS_BEEN_CREATED, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:0')">
+                            <option *ngFor="let option of nmpOptions" [ngValue]="option.id">{{option.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-md-12">
+                            <label>{{vari[0].REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_INDIVIDUAL_TASK_PLAN_RECORD}}</label>
+                    </div>
+                    <div class="col-md-12">
+                        <select id='rskTypeIntegrationDropdown2' class="form-control" [(ngModel)]="domain.currentSelectedRecord.reqClsCaForTaskPlanComp" (ngModelChange)="dataModified()"
+                            tyle="width:auto; display:inline" [disabled] = "domain.isScreenReadOnly"
+                            (focus)="helpModalListener(vari[0].REQUIRE_A_LINKED_CA_TO_BE_CLOSED_WHEN_COMPLETING_INDIVIDUAL_TASK_PLAN_RECORD, 'Requirement_Verification', '096354999af65e04644d596a7e3cac2badcec721b7919f2ffb51e82bb2f7d43d:1')">
+                            <option *ngFor="let option of nmpOptions" [ngValue]="option.id">{{option.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 ">
+                        <input id='rskTypeIntegration3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.transferTextForCa" 
+                            (focus)="helpModalListener(vari[0].TRANSFER_TASK_PLAN_RECORD_TEXT_WHEN_CREATING_A_CA , 'Applies_to_SR', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:1')"/>
+                        <label attr.title="{{vari[0].TRANSFER_TASK_PLAN_RECORD_TEXT_WHEN_CREATING_A_CA}}">{{vari[0].TRANSFER_TASK_PLAN_RECORD_TEXT_WHEN_CREATING_A_CA }}</label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12">
+                        <input id='rskTypeIntegration4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]= "domain.isScreenReadOnly" 
+                            (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useRskTypeToCaTypeRel" 
+                            (focus)="helpModalListener(vari[0].USE_RSK_TYPE_TO_CA_TYPE_RELATION , 'Use_Date_Response_Received', 'a5a49cbb4bf2caccdd096e2cff58a9e2b5cce40f8aea1933c8e0c28118810d6b:2')"/>
+                        <label>{{vari[0].USE_RSK_TYPE_TO_CA_TYPE_RELATION}}</label>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

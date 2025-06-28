@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SpcSession" optimistic-lock="version" table="SPC_SESSION">
+    <comment>Statistical Process Control Master Session Records</comment>
+    <id name="spcSessionPk" type="long">
+      <column name="SPC_SESSION_PK" precision="10" scale="0"/>
+        <generator class="native">
+            <param name="sequence">SPC_SESSION_SEQ</param>
+        </generator>
+    </id>
+    <property name="sessionSn" type="long">
+      <column name="SESSION_SN" not-null="true" precision="10" scale="0">
+        <comment>Session Sequence Number: The system generated sequence number for each Session started within TIPQA(TM).</comment>
+      </column>
+    </property>
+    <property name="sessionDate" type="timestamp">
+      <column length="7" name="SESSION_DATE">
+        <comment>The Date/Time of the SPC Session Transaction</comment>
+      </column>
+    </property>
+    <property name="workOrder" type="string">
+      <column length="50" name="WORK_ORDER">
+        <comment>Work Order: The reference number of the work order.</comment>
+      </column>
+    </property>
+    <property name="operationCode" type="string">
+      <column length="15" name="OPERATION_CODE">
+        <comment>Operation Code: The operation code is the user-defined code denoting the operation that will be used to collect data. or for which defects will be
+                recorded.</comment>
+      </column>
+    </property>
+    <property name="partNumber" type="string">
+      <column length="50" name="PART_NUMBER"/>
+    </property>
+    <property name="partRevision" type="string">
+      <column length="20" name="PART_REVISION">
+        <comment>Part Revision: Revision number for the part number.</comment>
+      </column>
+    </property>
+    <property name="employee" type="string">
+      <column length="8" name="EMPLOYEE">
+        <comment>Employee: Login ID of Employee.</comment>
+      </column>
+    </property>
+    <property name="machine" type="string">
+      <column length="6" name="MACHINE">
+        <comment>The computer name, as returned from MS Windows</comment>
+      </column>
+    </property>
+    <property name="mtsn" type="java.lang.Long">
+      <column name="MTSN" precision="10" scale="0"/>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="modLinkSn" type="java.lang.Long">
+      <column name="MOD_LINK_SN" precision="10" scale="0">
+        <comment>Module Link Sequence Number: Denotes the module sequence number from which the CA or NC was generated.</comment>
+      </column>
+    </property>
+    <property name="modLinkFrom" type="string">
+      <column length="3" name="MOD_LINK_FROM">
+        <comment>Generated From Module Code: Denotes the module from which the CA or NC was generated.</comment>
+      </column>
+    </property>
+    <property name="workCenter" type="string">
+      <column length="30" name="WORK_CENTER">
+        <comment>Work Center: List of valid areas where Quality related activities can occur and where area level reporting is desired.</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_SESSION_PK" ON "SPC_SESSION" ("SPC_SESSION_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_SESSION001" ON "SPC_SESSION" ("SESSION_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SPC_SESSION002" ON "SPC_SESSION" ("WORK_ORDER", "PART_NUMBER", "OPERATION_CODE", "MACHINE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SPC_SESSION_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "SPC_SESSION_TRG" 
+      BEFORE INSERT ON SPC_SESSION
+      FOR EACH ROW 
+       WHEN ((NEW.SPC_SESSION_PK IS NULL) OR (NEW.SPC_SESSION_PK &lt; 1)) BEGIN
+        :NEW.SPC_SESSION_PK := SPC_SESSION_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

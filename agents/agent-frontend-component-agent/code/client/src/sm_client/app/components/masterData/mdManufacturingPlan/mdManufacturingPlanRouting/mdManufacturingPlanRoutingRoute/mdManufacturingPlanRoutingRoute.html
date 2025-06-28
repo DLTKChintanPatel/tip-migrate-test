@@ -1,0 +1,160 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button id='mdManufacturingPlanRoutingRouteButton1' class="btn btn-md" [ngClass]="{'btn-default': domain.displayDetail == false, 'btn-primary': domain.displayDetail == true}" (click)="toggleHeader()">{{vari[0].HEADER}}</button>
+                        </div>
+                    </div>    
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_CODE}}">{{vari[0].ROUTE_CODE}}</label>
+                            <input id="routeCode" capitalize="true" type="text" class="form-control" maxlength="50" [disabled]="domain.routeScreenReadOnly || !domain.newRouteRecord"
+                            (change)="startedEditing()" [(ngModel)]="gRouteCode.routeCode" name="routeCode"
+                            (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:0')" >
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                            <input id='mdManufacturingPlanRoutingRoute1' type="text" class="form-control"  [disabled]="!allowUpdatingRoute()" maxlength="60"[(ngModel)]="gRouteCode.routeDesc" (ngModelChange)="startedEditing()" 
+                            name="none" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:1')" >
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="domain.displayDetail">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].PLAN_NUMBER}}">{{vari[0].PLAN_NUMBER}}</label>
+                            <input id='mdManufacturingPlanRoutingRoute2' type="text" validate-number class="form-control" [disabled]="true" [(ngModel)]="gRouteCode.planNumber" name="none"
+                            (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:2')" >
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].PLAN_REVISION}}">{{vari[0].PLAN_REVISION}}</label>
+                            <input id='mdManufacturingPlanRoutingRoute3' type="text" validate-number class="form-control"  [disabled]="true" [(ngModel)]="gRouteCode.planRevision" name="none"
+                            (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:3')" >
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="domain.displayDetail">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_NUMBER}}">{{vari[0].ROUTING_NUMBER}}</label>
+                            <input id="routeNumber" type="text" validate-number class="form-control" [disabled]="domain.routeScreenReadOnly || !domain.newRouteRecord" max="9999999999"
+                            [(ngModel)]="gRouteCode.routeNumber" (ngModelChange)="startedEditing()" name="none" 
+                            (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:4')" >
+                        </div>
+                        <div class="col-md-6" style="padding-top: 20px" [hidden]="isBUOracleERPIntegrated">
+                            <label>
+                                <input id='mdManufacturingPlanRoutingRoute4' type="checkbox" (ngModelChange)="startedEditing()"
+                                    [disabled]="!allowUpdatingRoute()" [(ngModel)]="gRouteCode.routeReleased"
+                                    tipTrueFalseValue trueValue="T" falseValue="F"  name="none"
+                                    (focus)="helpModalListener(vari[0].ROUTING_RELEASED, 'Routing_Released_CB', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:5')" >
+                                {{vari[0].ROUTING_RELEASED}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="domain.displayDetail">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].BUSINESS_UNIT}}">{{vari[0].BUSINESS_UNIT}}</label>
+                            <input id='mdManufacturingPlanRoutingRoute6' type="text" class="form-control" [value]="gRouteCode.businessUnit" readonly
+                            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:7')" >
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="domain.displayDetail">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label>
+                            <input id='mdManufacturingPlanRoutingRoute7' type="text" capitalize="true" class="form-control"  [disabled]="domain.routeScreenReadOnly || !domain.newRouteRecord" maxlength="20" (ngModelChange)="startedEditing()" [(ngModel)]="gRouteCode.mrpRouteRev">
+                        </div>
+                    </div>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" attr.title="{{vari[0].ROUTING_TYPE}}" *ngIf="domain.displayDetail"
+                        (focus)="helpModalListener(vari[0].ROUTING_TYPE, 'Routing_Type', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:8')" >{{vari[0].ROUTING_TYPE}}</label>
+                    <div class="row" *ngIf="domain.displayDetail">
+                        <div class="col-md-6">
+                            <label>
+                                <input id='mdManufacturingPlanRoutingRoute8' type="radio" (change)="startedEditing()" [disabled]="!allowUpdatingRoute()" [(ngModel)]="gRouteCode.routeType" value="P"
+                                (focus)="helpModalListener(vari[0].PRIMARY, 'Routing_Type', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:9')" >
+                                {{vari[0].PRIMARY}}
+                            </label>
+                        </div>
+                        <div class="col-md-6">
+                            <label>
+                                <input id='mdManufacturingPlanRoutingRoute9' type="radio" (change)="startedEditing()" [disabled]="!allowUpdatingRoute()" [(ngModel)]="gRouteCode.routeType" value="S"
+                                (focus)="helpModalListener(vari[0].STANDARD, 'Routing_Type', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:10')" >
+                                {{vari[0].STANDARD}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="domain.displayDetail">
+                        <div class="col-md-6">
+                            <label>
+                                <input id='mdManufacturingPlanRoutingRoute10' type="radio" (change)="startedEditing()" [disabled]="!allowUpdatingRoute()" [(ngModel)]="gRouteCode.routeType" value="R"
+                                (focus)="helpModalListener(vari[0].REWORK, 'Routing_Type', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:11')" >
+                                {{vari[0].REWORK}}
+                            </label>
+                        </div>
+                        <div class="col-md-6">
+                            <label>
+                                <input id='mdManufacturingPlanRoutingRoute11' type="radio" (change)="startedEditing()" [disabled]="!allowUpdatingRoute()" [(ngModel)]="gRouteCode.routeType" value="O"
+                                (focus)="helpModalListener(vari[0].OTHER, 'Routing_Type', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:12')" >
+                                {{vari[0].OTHER}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="domain.displayDetail">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+                            <input id='mdManufacturingPlanRoutingRoute12' type="text" class="form-control" [value]="gRouteCode.dateModified" readonly
+                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:13')" >
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                            <input id='mdManufacturingPlanRoutingRoute13' type="text" class="form-control" [value]="gRouteCode.whoModified" readonly
+                            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:14')" >
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="domain.displayDetail">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
+                            <input id='mdManufacturingPlanRoutingRoute14' type="text" class="form-control" [value]="gRouteCode.routeRev" readonly
+                            (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:15')" >
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" attr.title="{{vari[0].APPROVAL_STATUS}}">{{vari[0].APPROVAL_STATUS}}</label>
+                            <input id='mdManufacturingPlanRoutingRoute15' type="text" class="form-control" [disabled]="true" [(ngModel)]="gRouteCode.planApprovalStatus" (ngModelChange)="startedEditing()" name="planApprovalStatus"
+                            (focus)="helpModalListener(vari[0].APPROVAL_STATUS, 'APPROVAL_STATUS', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:16')">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General routing Warning -->
+<div class="modal" id="generalRoutingRouteWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='mdManufacturingPlanRoutingRouteButton2' type="button" class="btn-sm btn-primary" (click)="genRouteWarnOK()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Duplicate routing Warning -->
+<div class="modal" id="duplicateRoutingRouteWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='mdManufacturingPlanRoutingRouteButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="routeWarnNo()">{{vari[0].NO}}</button>
+                <button id='mdManufacturingPlanRoutingRouteButton4' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="usehistory()">{{vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>

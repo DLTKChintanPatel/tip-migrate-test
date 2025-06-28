@@ -1,0 +1,115 @@
+<!-- --ignore-html-conversion -->
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a uiSref="app.suppliermanagement.bidcalculator">{{vari[0].BID_CALCULATOR}}</a>
+        </li>
+    </ul>
+</div>
+<h4 class="page-title">
+    <div>
+        <i class="glyphicon glyphicon-th"></i> {{vari[0].BID_CALCULATOR}} : <span id="headerBidCalculator" class="blue-text"></span>
+    </div>
+</h4>
+<div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <label for="" >{{vari[0].PART_NUMBER}}</label>
+            </div>
+            <div class="col-sm-4">
+            </div>
+            <div class="col-sm-3">
+                <label for="" >{{vari[0].COMMODITY_CODE}}</label>
+            </div>
+        </div>
+        <div class="col-sm-12">
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="partnumber" placeholder="" list="partNumberMRUList" [(ngModel)]="partNumber" [disabled]="isBidCalcViewOnly" (blur)="findPart()" capitalize="true" name="partnumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '6640825d85f04d5520e617114cd445aea284a18db0ef4ccab2b6b32b21eb3b96:0')">
+                <datalist id="partNumberMRUList">
+                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
+                </datalist>
+                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                    [hidden]="isBidCalcViewOnly" (click)="loadPartNumber()">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+            <div class="col-sm-4">
+                <input type="text" style="width:100%" class="form-control input-sm" id="pndescription" placeholder="" readonly [(ngModel)]="partNumberDescription" name="pndescription" name="pndescription" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '6640825d85f04d5520e617114cd445aea284a18db0ef4ccab2b6b32b21eb3b96:1')">
+            </div>
+            <div class="col-sm-3">
+                <input type="text" size="25" class="form-control input-sm" id="commoditycode" placeholder="" readonly [(ngModel)]="commodityCode" name="commoditycode" name="commoditycode" autocomplete="off" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '6640825d85f04d5520e617114cd445aea284a18db0ef4ccab2b6b32b21eb3b96:2')">
+            </div>
+            <div class="col-sm-2">
+                <button id='bidCalculatorButton1' type="button" class="btn-sm btn-primary" (click)="clearGrid()" [disabled]="isBidCalcViewOnly">{{vari[0].CLEAR_GRID}}</button>
+                <button id='bidCalculatorButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" [disabled]="reportDownloadDisabled()"  (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> 
+            </div>
+        </div>
+    </div>
+</div>
+<div class="white-bk">
+    <div class="row">
+        <div class="col-sm-12">
+            <tip-grid
+                [gridConfig]="gridConfig"
+                [gridContainer]="gridContainer"
+                [gridHelper]="gridHelper"
+                [lang]="vari[0]"
+                [results]="supplierBidsAndData"
+                [stateGenericName]="supplierBidsGenericName"
+                [templates]="[
+                    { templateName: 'supplierIdViewTemplate', template: supplierIdViewTemplate },
+                    { templateName: 'supplierIdEditTemplate', template: supplierIdEditTemplate },
+                    { templateName: 'siteCodeViewTemplate', template: siteCodeViewTemplate },
+                ]"
+            ></tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #supplierIdViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.supplierId}}
+        <i class="fa fa-ellipsis-v pull-right" (click)="openGridSupplierFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+<ng-template #supplierIdEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.supplierId" [inputAttr]="{'style': 'text-transform: uppercase'}"></dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback"
+           style="pointer-events:auto;cursor:pointer;margin-top:5px;width:20.57px;height:25.74px;padding-right:6px"
+           (click)="openGridSupplierFindForm(options.rowIndex)"
+        ></i>
+    </div>
+</ng-template>
+
+<!-- <ng-template #siteCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.siteCode}}
+        <i class="fa fa-ellipsis-v pull-right" (click)="openGridSiteCodeFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+<ng-template #siteCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.siteCode"></dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+           style="pointer-events:auto;cursor:pointer;margin-top:5px;width:20.57px;height:25.74px;padding-right:6px"
+           (click)="openGridSiteCodeFindForm(options.rowIndex)"
+        ></i>
+    </div>
+</ng-template> -->
+
+<ng-template #siteCodeViewTemplate let-options="options">
+    <div>
+        {{options.value ? options.value : ""}}
+    </div>
+</ng-template>
+
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-download-file [vari]="vari"></tip-download-file>

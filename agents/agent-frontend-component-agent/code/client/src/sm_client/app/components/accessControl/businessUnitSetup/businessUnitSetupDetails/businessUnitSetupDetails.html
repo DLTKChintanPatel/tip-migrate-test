@@ -1,0 +1,174 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].GENERAL}}">{{vari[0].GENERAL}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5  col-xs-3">
+                        <label style="float:right">{{vari[0].BUSINESS_NAME}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <input id="setupBusinessName" type="input" maxlength="80" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.currentBuRecord.businessName"
+                        (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].BUSINESS_NAME, 'Business_Name', '68b1206727008a6ff19b68ca02398914a3267b4d86c76403e4ebe6d991510d0e:0')"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right">{{vari[0].ADDRESS_LINE_1}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input id="setupAddress1" type="input" maxlength="35" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.currentBuRecord.businessAdd1"
+                        (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].ADDRESS_LINE_1, 'Address', '68b1206727008a6ff19b68ca02398914a3267b4d86c76403e4ebe6d991510d0e:1')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right">{{vari[0].ADDRESS_LINE_2}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input id="setupAddress2" type="input" maxlength="35" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.currentBuRecord.businessAdd2"
+                        (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].ADDRESS_LINE_2, 'Address', '68b1206727008a6ff19b68ca02398914a3267b4d86c76403e4ebe6d991510d0e:2')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right">{{vari[0].ADDRESS_LINE_3}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input id="setupAddress3" type="input" maxlength="35" class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="domain.currentBuRecord.businessAdd3"
+                        (ngModelChange)="dataModified()"  (focus)="helpModalListener(vari[0].ADDRESS_LINE_3, 'Address', '68b1206727008a6ff19b68ca02398914a3267b4d86c76403e4ebe6d991510d0e:3')"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right">{{vari[0].TIMEZONE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select id="setupTimezone" [(ngModel)]="domain.currentBuRecord.timeZoneInfo" [disabled]="screenIsViewOnly" style="height:inherit" (ngModelChange)="dataModified()"
+                                class="form-control">
+                                <option *ngFor="let x of domain.allTimeZoneList" [ngValue]="x">{{x.label}}</option>
+                            </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right">{{vari[0].AGENT_SERVER}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select id="setupAgentServer" [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.agentServer" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
+                                class="form-control" >
+                                <option *ngFor="let x of domain.agentServers" value="{{x}}">{{x}}</option>
+                            </select>
+                    </div>
+                    <div class="col-md-4">
+                        <button id='businessUnitSetupDetailsButton1' style="width:30px" class="btn btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="refreshServer()" 
+                                title="{{vari[0].REFRESH}}"><i class="fa fa-refresh"></i></button>
+                        <button id='businessUnitSetupDetailsButton2' style="width:30px" class="btn btn-sm btn-default" [disabled]="screenIsViewOnly" title="{{vari[0].DELETE}}" 
+                                data-toggle="modal" data-target="#serverRemovalModal"><i class="fa fa-remove"></i></button>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].GRAPHIC_IMAGE}}">{{vari[0].GRAPHIC_IMAGE}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-2  col-xs-2">
+                        <button id='businessUnitSetupDetailsButton3' class="btn btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="getImage()">{{ vari[0].GET_IMAGE }}</button>
+                    </div>
+                    <div class="col-md-2 col-sm-2  col-xs-2">
+                        <button id='businessUnitSetupDetailsButton4' class="btn btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="removeImage()">{{ vari[0].REMOVE_IMAGE }}</button>
+                    </div>
+                    <div class="col-md-8 col-sm-8  col-xs-8">
+                        <label>{{vari[0].IMAGE_FILE_NAME}}</label>
+                        <span [hidden]="domain.currentBuRecord.reportImageFilename == null || domain.currentBuRecord.reportImageFilename == '' ">{{ domain.currentBuRecord.reportImageFilename }} </span> 
+                        <div class="row">
+                            <div class="col-md-7 col-sm-7 col-xs-7">
+                                <span> {{vari[0].INCLUDE_IMAGE_ON_REPORTS }} <input id="setupIncludeImgReports" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.printReportImage" tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].INCLUDE_IMAGE_ON_REPORTS, 'Report_Header_Graphic_Image', '68b1206727008a6ff19b68ca02398914a3267b4d86c76403e4ebe6d991510d0e:4')"></span>
+                            </div>
+                            <div class="col-md-5 col-sm-5 col-xs-5">
+                                <span> {{vari[0].INCLUDE_IMAGE_ON_HOME_SCREEN }} <input id="setupIncludeImgHomeScreen" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.includeHomescreenImage" tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].INCLUDE_IMAGE_ON_HOME_SCREEN, 'REPORT_HEADER_GRAPHIC_IMAGE', '68b1206727008a6ff19b68ca02398914a3267b4d86c76403e4ebe6d991510d0e:5')"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-6" style="max-height:350px;overflow:auto;display:inline-block;width:100%;">
+                        <img [hidden]="domain.currentBuRecord.reportHeaderImage == null || domain.currentBuRecord.reportHeaderImage.length == 0 " [src]="getImageHeader()" id="bu-header-image" style="height:inherit;display:block;margin-left:0px;margin-right: auto;"/>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].HOME_SCREEN_COMMENTS}}">{{vari[0].HOME_SCREEN_COMMENTS}}</legend>
+
+                <dx-html-editor id="setupHomeScreenComments" #commentsHtmlEditor
+                [(value)]="commentsText"
+                [readOnly]="this.screenIsViewOnly"
+               ></dx-html-editor>
+
+                <tip-attachment-bar #commentsAttachment
+                [vari]="vari"
+                [(settings)]="homeScreenCommentsAttachSettings"
+                (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
+               ></tip-attachment-bar>
+
+
+            </fieldset>
+        </div>
+    </div>
+   
+</div>
+
+<!-- Warning Modal -->
+<div class="modal" id="businessSetupWarningModal1" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='businessUnitSetupDetailsButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="serverRemovalModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">{{vari[0].SELECT_AGENT_SERVER_TO_REMOVE}}</h4>
+            </div>
+            <div class="modal-body">
+                <button id='businessUnitSetupDetailsButton6' class="btn btn-primary" title="{{vari[0].SELECT_ALL}}" (click)="selectAllServers()">
+                    {{vari[0].SELECT_ALL}}
+                </button>
+                <button id='businessUnitSetupDetailsButton7' class="btn btn-primary" title="{{vari[0].CLEAR}}" (click)="clearSelectedServers()">
+                    {{vari[0].CLEAR}}
+                </button>
+                <select id='businessUnitSetupDetailsDropdown1' multiple [(ngModel)]="agentServersToRemove" class="form-control">
+
+                    <option *ngFor="let x of domain.agentServers" value="{{x}}">{{x}}</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button id='businessUnitSetupDetailsButton8' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].CANCEL }}">
+                    <div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div>
+                </button>
+                <button id='businessUnitSetupDetailsButton9' type="button" class="btn btn-primary" data-dismiss="modal" title="{{vari[0].REMOVE }}" 
+                        (click)="removeServers()" [disabled]="!agentServersToRemove.length">
+                    <div class="fixed-length" style="width: 60px;">{{ vari[0].REMOVE }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

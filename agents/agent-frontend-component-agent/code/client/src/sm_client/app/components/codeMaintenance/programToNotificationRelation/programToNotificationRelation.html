@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="PROGRAMME_TO_NOTIFICATION_GROUP_RELATION" [lang]="vari[0]" [domain]="domain">
+    <div class="row" headerFields>
+        <div class="col-md-2 col-sm-4">
+            <label class="pull-right" attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].PROGRAM_CODE}}</label>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <input id='programToNotificationRelation1' type="text" class="form-control" readonly [ngModel]="domain.currentSelectedRecord?.programCode"
+            (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '0f01223f4c783a5574e483f14a1b0a139d1ffdbd81d7cc955430feaebd36c7f6:0')" />
+        </div>
+        <div class="col-md-2 col-sm-4">
+            <label class="pull-right" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <input id='programToNotificationRelation2' type="text" class="form-control" readonly [ngModel]="domain.currentSelectedRecord?.programDesc"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '0f01223f4c783a5574e483f14a1b0a139d1ffdbd81d7cc955430feaebd36c7f6:1')" />
+        </div>
+    </div>
+
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+</tip-code-maintenance>

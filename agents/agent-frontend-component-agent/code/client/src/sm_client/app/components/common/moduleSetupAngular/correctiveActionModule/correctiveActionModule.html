@@ -1,0 +1,367 @@
+<!-- --ignore-html-conversion -->
+<style>
+    .module-setup fieldset {
+        padding: 4px;
+    }
+    .module-setup fieldset legend {
+        margin-bottom: 4px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+<div class="modal" id="correctiveActionModule" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-center">{{ vari[0].CORRECTIVE_ACTION_SETUP }}</h3>
+            </div>
+            <div class="modal-body module-setup" *ngIf='correctiveAction'>
+                <fieldset>
+                    <legend>{{ vari[0].GENERAL_CA_SETUP }}</legend>
+                    <div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox1' (value)='true' [(ngModel)]='correctiveAction.modSpecificMotd'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox2' (value)='true' [(ngModel)]='correctiveAction.allowDateContainEdit'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_USER_TO_EDIT_DATE_CONTAINMENT_DUE}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox3' (value)='true' [(ngModel)]='correctiveAction.allowDocumentCreation'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_CREATION_OF_CA_DOCUMENTS}}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox4' (value)='true' [(ngModel)]='correctiveAction.allowDateResponseEdit'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_USER_TO_EDIT_DATE_RESPONSE_DUE}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox5' (value)='true' [(ngModel)]='correctiveAction.allowFracasReporting'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_FRACAS_RECORD_IDENTIFICATION_AND_REPORTING}}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox6' (value)='true' [(ngModel)]='correctiveAction.allowDateExtendedEdit'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_USER_TO_EDIT_DATE_EXTENDED}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox7' (value)='true' [(ngModel)]='correctiveAction.allowMassEmail'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_MASS_EMAILING_FROM_CA_PROCESS}}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox8' (value)='true' [(ngModel)]='correctiveAction.allowDateActionEdit'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_USER_TO_EDIT_DATE_ACTION_DUE}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox9' (value)='true' [(ngModel)]='correctiveAction.allowFullAccessDiscrep'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_USERS_WITH_EDIT_CAPABILITY_ACCESS_TO_ALL_UNLOCKED_FIELDS_ELSE_EDITING_LIMITED_TO_CONTAINMENT_ONLY}}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox10' (value)='true'
+                                        [(ngModel)]='correctiveAction.allowEarlyEditWclComments'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_PRE_FILLING_OF_CLOSURE_COMMENTS}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox11' (value)='true' [(ngModel)]='correctiveAction.allowFirstPassYield'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_USER_TO_EDIT_AND_MAINTAIN_FIRST_PASS_YIELD_INFORMATION}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox12' (value)='true' [(ngModel)]='correctiveAction.allowEditCaAssocDocs'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_USER_TO_EDIT_THE_CA_ASSOCIATED_DOCUMENTS_GRID}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox13' (value)='true' [(ngModel)]='correctiveAction.allowEditRiskAssessment'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_USER_TO_EDIT_THE_RISK_ASSESSMENT_ENHANCED_CA_SECTION}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].APPROVALS_TAB_SHEET_LOCATED_IN_PROCESS_MENU_ITEM }}</legend>
+                    <div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox14' (value)='true' [(ngModel)]='correctiveAction.alwApprGroupAdd'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED }}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox15' (value)='true' [(ngModel)]='correctiveAction.apprOverride'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].CORRECTIVE_ACTION_PRIVILEGE_AFTER_DATA_IS_PROCESSED }}</legend>
+                    <div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox16' (value)='true' [(ngModel)]='correctiveAction.alwReassign'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+
+                                    {{vari[0].ALLOW_REASSIGN }}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox17' (value)='true' [(ngModel)]='correctiveAction.alwEditWoRev'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_EDIT_WITHOUT_REVERSING_FOR_STATUSES_OTHER_THAN_CLOSED}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox18' (value)='true' [(ngModel)]='correctiveAction.alwRvrsRvsOther'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_CLOSED }}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox19' (value)='true' [(ngModel)]='correctiveAction.alwEditWoRevCls'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_EDIT_WITHOUT_REVERSING_FOR_STATUS_OF_CLOSED}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox20' (value)='true' [(ngModel)]='correctiveAction.alwRvrsRvsCls'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_OF_CLOSED }}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox21' (value)='true' [(ngModel)]='correctiveAction.allowReassignEmailCc'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_SELECTION_OF_CC_EMAIL_LOGIN_ID_WHEN_REASSIGNING_A_DOCUMENT}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <!-- <div class="col-sm-6">
+                                <label>
+                                    <div dx-check-box="{value: true, bindingOptions : {disabled:'!vm.correctiveAction.alwRvrsRvsCls'}}" 
+                                    ng-model="vm.correctiveAction.alwClearIfRvrs"></div>
+                                    {{vm.vari[0].ALLOW_CLEARING_OF_DATA_WHEN_REVERSING }}
+                                </label>
+                            </div> -->
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox22' (value)='true' [(ngModel)]='correctiveAction.alwProcessRptPrint'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_PROCESS_REPORT_TO_BE_DOWNLOADED}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox23' (value)='true' [(ngModel)]='correctiveAction.alwProcessGridExport'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_PROCESS_DATA_GRID_TO_BE_DOWNLOADED}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{vari[0].TASK_PLANNING }}</legend>
+                    <div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox24' (value)='true' [(ngModel)]='correctiveAction.alwEditTaskPlanFlw'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_EDIT_OF_KEY_TASK_PLANNING_AT_WFL }}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox25' (value)='true' [(ngModel)]='correctiveAction.allowEditTaskPlanReq'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_REQUIRED_CHECKBOX_ON_THE_WCA_TAB}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox26' (value)='true' [(ngModel)]='correctiveAction.allowTaskPlanWca'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_PROCESS_AND_EXECUTION_OF_THE_TASK_PLAN_AT_STATUS_OF_WCA }}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <dx-check-box id='correctiveActionModuleCheckbox27' (value)='true' [(ngModel)]='correctiveAction.allowTaskPlanSequence'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
+                                    {{vari[0].ALLOW_ADD_DELETE_AND_SEQUENCING_OF_TASK_PLAN}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].ALLOW_PROCESS_FROM_STATUS }}</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <label>
+                                <dx-check-box id='correctiveActionModuleCheckbox28' (value)='true' [(ngModel)]='correctiveAction.allowProcNew'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_PROCESS_FROM_NEW }}
+                            </label>
+                        </div>
+                        <div class="col-sm-6">
+                            <label>
+                                <dx-check-box id='correctiveActionModuleCheckbox29' (value)='true' [(ngModel)]='correctiveAction.allowProcWfl'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_PROCESS_FROM_WFL}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <label>
+                                <dx-check-box id='correctiveActionModuleCheckbox30' (value)='true' [(ngModel)]='correctiveAction.allowProcWca'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_PROCESS_FROM_WCA }}
+                            </label>
+                        </div>
+                        <div class="col-sm-6">
+                            <label>
+                                <dx-check-box id='correctiveActionModuleCheckbox31' (value)='true' [(ngModel)]='correctiveAction.allowProcWcl'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_PROCESS_FROM_WCL}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].ALLOW_USERS_TO_SUBSCRIBE_TO_DOCUMENTS }}</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <label>
+                                <dx-check-box id='correctiveActionModuleCheckbox32'
+                                    [(value)]='correctiveAction.allowSubscribeOwnLogin'
+                                    (onValueChanged)='allowSubscribeOwnLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
+                                {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY }}
+                            </label>
+                        </div>
+                        <div class="col-sm-6">
+                            <label>
+                                <dx-check-box id='correctiveActionModuleCheckbox33'
+                                    [(value)]='correctiveAction.allowSubscribeAllLogin'
+                                    (onValueChanged)='allowSubscribeAllLoginUpdated()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
+                                {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].MASS_CORRECTIVE_ACTION_CREATION_PROCESS }}</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <label>
+                                <dx-check-box id='correctiveActionModuleCheckbox34' (value)='true' [(ngModel)]='correctiveAction.allowMassComments'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_MASS_COMMENTS_IN_CA }}
+                            </label>
+                        </div>
+                        <div class="col-sm-6">
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="row">
+                    <div class="col-sm-6 text-right">
+                        <button id="okButton" type="button" [disabled]="viewOnlyUser" class="btn btn-primary"
+                            (click)="performUpdate()" attr.title="{{vari[0].OK}}"> {{vari[0].OK }} </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button id='correctiveActionModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
+                            attr.title="{{vari[0].CANCEL}}"> {{vari[0].CANCEL}} </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

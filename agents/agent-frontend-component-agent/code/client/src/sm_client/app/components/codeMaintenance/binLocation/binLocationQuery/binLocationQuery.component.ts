@@ -1,0 +1,75 @@
+// LINT_TAG 2472B68ACCD9CEDEF7C3D3FA1E615AF13CCF58994A029DF91651F763E8645E27
+'use strict';
+import $log from 'hlog';
+import { BinLocationCommonController } from '../binLocationCommon.controller';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { BinLocationQueryService } from './binLocationQuery.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { BinLocationDomain } from '../binLocation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {UIRouter} from '@uirouter/angular';
+
+@Component({
+	selector: 'bin-location-query',
+	templateUrl: './binLocationQuery.html'
+})
+
+export class BinLocationQuery extends BinLocationCommonController implements OnInit, OnDestroy {
+   
+    binLocationQueryService: BinLocationQueryService;
+    domain: BinLocationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+   
+    constructor(binLocationQueryService: BinLocationQueryService , angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+       
+        super("binLocationQuery",angularDataService, uiRouter, binLocationDomain, tipSharedService);
+        this.binLocationQueryService = binLocationQueryService;
+        this.domain = binLocationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+
+        this.subscribeToEventQueueService(tipSharedService.appDomain,  'RECORD_CHANGED', ()=> {
+            $log.info( 'recordChanged' );
+        } );
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.queryData = {};
+        this.domain.active = true;
+        this.domain.queryData.usingChildren = false;
+    }
+
+    queryData() {
+        $log.info( 'queryData' );
+        let params = {
+            "binLocationCode":     this.domain.queryData.binLocationCode,
+            "binLocationCodeDesc": this.domain.queryData.binLocationCodeDesc,
+            "rStatus":             this.domain.active == true ? "A" : "I",
+            "businessUnit":        this.userData.businessUnit,
+            "queryLbu":            this.domain.queryData.usingChildren
+        };
+        this.binLocationQueryService.getBinLocationList( params )
+            .subscribe( data => {
+                $log.info( 'binLocationList: ', data );
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
+                } else {
+                    this.domain.originalGridData = data.binRecordList;
+                    this.domain.currentRecordIndex = null;
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.createMapSource();
+                    this.navToListTab();
+                }
+            } );
+    }
+}
+

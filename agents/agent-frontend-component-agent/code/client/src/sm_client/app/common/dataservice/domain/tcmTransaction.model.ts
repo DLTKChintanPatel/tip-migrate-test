@@ -1,0 +1,38 @@
+import { DomainBase } from '../domain/domainBase.model';
+export interface TcmTransaction extends DomainBase {
+    lotCode?: string;
+    container?: string;
+    inventoryStatus?: string;
+    toolNum?: string;
+    poNumber?: string;
+    poReleaseNum?: number;
+    poLine?: number;
+    dateOfInventory?: string;
+    receivedBy?: string;
+    shelfLifeExpirationDate?: string;
+    requalificationPerformed?: number;
+    remainingRoomMinutes?: number;
+    receiverNumber?: string;
+    dateReceiverCompleted?: string;
+    inspectedBy?: string;
+    receiverDisposition?: string;
+    certificateNumber?: string;
+    preReleaseNumber?: string;
+    revisedBy?: string;
+    dateRevised?: string;
+    allocationStatus?: string;
+    roomTemperatureExpirationDate?: Date;
+    statusType?: string;
+    inventoryItemNumber?: string;
+    businessUnit?: string;
+    tcmTransactionPk?: number;
+    inDate?: Date;
+    outDate?: Date;
+    locationCode?: string;
+    RStatus?: string;
+    transactionSn?: number;
+    storageType?: string;
+    lifeLimitExpDate?: Date;
+    stockRoomLocation?: string;
+    remainingContainerQty?: number;
+}

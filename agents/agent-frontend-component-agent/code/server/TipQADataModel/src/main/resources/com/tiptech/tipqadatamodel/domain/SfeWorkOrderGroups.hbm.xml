@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups" table = "SFE_WORK_ORDER_GROUPS" optimistic-lock="version">
+      <id name="sfeWorkOrderGroupsPk" type="long">
+            <column name="SFE_WORK_ORDER_GROUPS_PK" precision="10" scale="0" />
+            <generator class="native">
+                <param name="sequence">SFE_WORK_ORDER_GROUPS_SEQ</param>
+            </generator>
+        </id>
+        <property name="whoModified" type="string">
+            <column name="WHO_MODIFIED" length="8" not-null="true" >
+                <comment>To record who modified this group</comment>
+            </column>
+        </property>
+        <property name="groupNumber" type="string">
+            <column name="GROUP_NUMBER" length="20" not-null="true" >
+                <comment>Identify each group with unique name</comment>
+            </column>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column name="DATE_MODIFIED" length="7" not-null="true" >
+                <comment>Record when the group was last modified</comment>
+            </column>
+        </property>
+        <property name="revision" type="long">
+            <column name="REVISION" precision="10" scale="0" not-null="true" >
+                <comment>Indicates how many time this gorup record has been changed</comment>
+            </column>
+        </property>
+        <property name="groupQuantity" type="java.lang.Long">
+            <column name="GROUP_QUANTITY" precision="10" scale="0">
+                <comment>Quantity of the group</comment>
+            </column>
+        </property>
+        <property name="groupStatus" type="string">
+            <column name="GROUP_STATUS" length="1" not-null="true" >
+                <comment>Status of the group</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>Business unit, the group applies to</comment>
+            </column>
+        </property>
+        <property name="snsn" type="long">
+            <column name="SNSN" precision="10" scale="0" not-null="true" >
+                <comment>Indicates which work order operation step is assigned to this group</comment>
+            </column>
+        </property>
+        <property name="startLoginId" type="string">
+            <column length="8" name="START_LOGIN_ID">
+                <comment>To record who started the group</comment>
+            </column>
+        </property>
+        <property name="stopLoginId" type="string">
+            <column length="8" name="STOP_LOGIN_ID">
+                <comment>To record who stopped the group</comment>
+            </column>
+        </property>
+        <property name="startDateTime" type="timestamp">
+            <column name="START_DATE_TIME" length="7">
+                <comment>To record when did the group start</comment>
+            </column>
+        </property>
+        <property name="stopDateTime" type="timestamp">
+            <column name="STOP_DATE_TIME" length="7">
+                <comment>To record when did the group stop</comment>
+            </column>
+        </property>
+        <property name="batchNumber" type="string">
+             <column length="3" name="BATCH_NUMBER">
+                <comment>To store associated operation step data segment batch</comment>
+            </column>
+         </property>
+          <property name="groupNoteMtsn" type="long">
+              <column name="GROUP_NOTE_MTSN" not-null="true" precision="10" scale="0" default="0">
+                  <comment>A numerical value used to reference the Group Note memo field</comment>
+              </column>
+          </property>
+          <property name="groupNoteAttachGrp" type="long">
+              <column name="GROUP_NOTE_ATTACH_GRP" not-null="true" precision="10" scale="0" default="0">
+                  <comment>A numerical value used to reference the Group Note attachment information</comment>
+              </column>
+          </property>
+          <property name="serialNum" type="string">
+              <column length="40" name="SERIALNUM">
+                  <comment>Serial Number associated to the group for serialized groups</comment>
+              </column>
+          </property>
+  </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "SFE_WORK_ORDER_GROUPS_PK" ON "SFE_WORK_ORDER_GROUPS" ("SFE_WORK_ORDER_GROUPS_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "SFE_WORK_ORDER_GROUPS001" ON "SFE_WORK_ORDER_GROUPS" ("SNSN", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "SFE_WORK_ORDER_GROUPS002" ON "SFE_WORK_ORDER_GROUPS" ("GROUP_NUMBER", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "SFE_WORK_ORDER_GROUPS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "SFE_WORK_ORDER_GROUPS_TRG" BEFORE INSERT ON SFE_WORK_ORDER_GROUPS FOR EACH ROW  WHEN ((NEW.SFE_WORK_ORDER_GROUPS_PK IS NULL) OR (NEW.SFE_WORK_ORDER_GROUPS_PK = 0)) BEGIN :NEW.SFE_WORK_ORDER_GROUPS_PK := SFE_WORK_ORDER_GROUPS_SEQ.NEXTVAL; END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+</hibernate-mapping>

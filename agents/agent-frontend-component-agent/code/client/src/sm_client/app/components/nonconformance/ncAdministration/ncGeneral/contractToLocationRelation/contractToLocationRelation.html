@@ -1,0 +1,18 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="CONTRACT_TO_LOCATION_RELATION_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
+    <div class="row" headerFields>
+        <div class="col-md-5" >
+            <label>{{vari[0].CONTRACT}}</label>
+            <input id='contractToLocationRelation1' type="text" class="form-control" [value]="domain.currentSelectedRecord?.contract" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', 'e6f097b6394731784d746c5f0b60c4b936b550cab0fce728c5b4ed9d7b47061e:0')" >
+        </div>
+    </div>
+
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

@@ -1,0 +1,36 @@
+<!-- Tabs -->
+<!-- --ignore-html-conversion -->
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div id="print-view-container">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:20em">
+                    <a id="nav_sub_tab_approval_group" attr.title="{{vari[0].EVENT_VIEWER}}"
+                        class="inner_tab wrap-lablel"
+                        uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationeventviewer"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vari[0].EVENT_VIEWER}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:20em">
+                    <a id="nav_sub_tab_approval_group" attr.title="{{vari[0].SMTP_CONFIG}}"
+                        class="inner_tab wrap-lablel"
+                        uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationsmtpconfig"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vari[0].SMTP_CONFIG}}
+                    </a>
+                </li>
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:20em">
+                    <span uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationescalation" style="display: none"></span>
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].ESCALATION}}"
+                        class="inner_tab wrap-lablel"
+                        uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationescalation.agentlog"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vari[0].ESCALATION}}
+                    </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
+    </div>
+</div>

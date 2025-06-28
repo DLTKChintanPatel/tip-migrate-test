@@ -1,0 +1,28 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].MANUFACTURER_SITE}}</label>
+                    <input id='manufacturerSiteQuery1' type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.manufactureSite" maxlength='30'  name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].MANUFACTURER_SITE, 'Manufacturing_Site', '3aa386835bc5765d57f0261719405624d3633f1b17962de34edeaa690af58432:0')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input id='manufacturerSiteQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.manufactureSiteDesc"
+                           maxlength='60'  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '3aa386835bc5765d57f0261719405624d3633f1b17962de34edeaa690af58432:1')" />
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

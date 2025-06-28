@@ -1,0 +1,42 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div class="white-bk" id="ipInspectCreateUiId">
+        <div id="ipInspectCreateParentId" class="white-bk">
+
+            <tip-admin-ui-drawer
+                connectWith="#ipInspectCreateParentId .tipitem"
+                [elementsArray]="adminDrawerView"
+                [isVisible]="true"
+                [lang]="vari[0]"
+                *ngIf="userData.isWebAdmin"
+                [sortableOptions]="sortableOptionsAdminDrawer"></tip-admin-ui-drawer>
+            <div>
+            <div class="row">
+                <div class="col-md-2"></div>
+                <div class="col-md-8">
+                    <tip-ui-sortable
+                        connectWith="#ipInspectCreateParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="criticalView"
+                        [options]="sortableOptionsCriticalView"
+                        *ngIf="isFromUIConfig || (criticalView && criticalView.length > 0)">
+                        <div *ngFor="let element of criticalView"
+                             class="tip-ui-sortable-item"
+                             [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible}"
+                        >
+                            <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf ="element.isVisible"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>
+                </div>
+            </div>
+        </div>
+            <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin"></tip-validation-type-info>
+    </div>
+</div>
+</div>
+
+
+<tip-zoom-memo-form [lang] = "vari[0]">
+
+</tip-zoom-memo-form>

@@ -1,0 +1,24 @@
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                        <dx-html-editor id='dmTypeCommentsHTMLEditor1' #commentsTextContainer
+                            [(value)]="commentsForType"
+                            [readOnly]="screenIsViewOnly"
+                            [disabled]="false">
+                        </dx-html-editor>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <tip-attachment-bar #dmTypeCommentsAttachment
+                                [vari]="vari"
+                                [(settings)]="commentAttachmentSetting"
+                                (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
+                        </tip-attachment-bar>
+                        </div>
+                    </div> 
+            </fieldset>
+        </div>
+    </div>
+</div>

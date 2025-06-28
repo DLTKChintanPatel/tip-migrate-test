@@ -1,0 +1,256 @@
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { SupplierMasterService } from "../supplierMaster.svc";
+import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
+import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
+import { SupplierQueryService } from "./supplierQuery.svc";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
+import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
+import lodash from "lodash";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../tipBasicComponents/grid/grid.types";
+import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
+import dxDataGrid from "devextreme/ui/data_grid";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import CustomStore from "devextreme/data/custom_store";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { LoadResultObject } from "devextreme/common/data/custom-store";
+import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
+
+
+@Component({
+    templateUrl: './supplierQuery.html',
+    selector: 'supplier-query'
+})
+export class SupplierQueryComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
+    queryArg: QueryBuilderConfig;
+    addCol: {[key: string]: QueryBuilderField;};
+    smListGridContainer: string;
+    smListGenericName: string;
+    pivotGridConfig: TipPivotGridConfig = {};
+    smListGridConfig: TipGridConfig<SupplierListResultDTO>;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
+    smListGridHelper: GridHelper;
+    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
+    @ViewChild('smListGrid') smListGrid: GridComponent;
+    pivotGridHelper: TipPivotGridHelper;
+    pivotDataSource: PivotGridDataSource;
+    smListGridCustomStore: CustomStore;
+
+    constructor( public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public supplierQueryService: SupplierQueryService,
+        public notificationService: NotificationService, public supplierMasterService: SupplierMasterService) {
+        super('supplierQuery', domain, tipSharedService, notificationService, supplierMasterService);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.smListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_CONTAINER;
+        if (this.userData.activateSupplierBySiteCode) {
+            this.smListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUERY_GENERIC_NAME_SITE_MANAGED;
+        } else {
+            this.smListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED;
+        }
+        this.domain.setSupplierSelected(false);
+        this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME;
+
+        this.activate();
+        this.addCol = {};
+        this.addCol.active = {
+            "display": 'ACTIVE',
+            "val":     this.domain.getQuery()?.rStatus != "I"
+        };
+        this.addCol.scheduledAssetsOnly = {
+            "display": this.showChildBUCheckBox(),
+            "label":   'INCLUDE_CHILD_BU',
+            "val":     this.domain.getQuery()?.queryLbu
+        };
+        // query builder component initialization
+        this.queryArg = {
+            "queryType":  'SM',
+            "accessName": 'SRfrmSupplier3',
+            "useDefault": true,
+            "autoLoad":   listNullOrEmpty(this.domain.getListGridCurrentPageResults()),
+            "addCol":     this.addCol
+        };
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+		if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
+			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+		}
+    }
+
+    ngAfterViewInit(): void {
+        this.smListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.smListGridContainer, 
+            this.smListGenericName, this.getGridInstance());
+
+        if (this.vari) {
+            this.smListGridConfig = this.getListGridConfig();
+        } else {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
+                this.smListGridConfig = this.getListGridConfig();
+            });
+        }
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+            this.smListGridConfig = this.getListGridConfig();
+        });
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, 
+            this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+
+		this.loadListGridBasedOnPreviousActions();
+    }
+
+    getGridInstance(): dxDataGrid {
+        return this.smListGrid?.getGridInstance();
+    }
+
+    getListGridConfig(): TipGridConfig<SupplierListResultDTO> {
+        let gridConfig = this.smListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
+        gridConfig.columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0], this.userData.activateSupplierBySiteCode);
+        gridConfig.toolbar = this.smListGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, () => this.openPivotGrid()));
+        return gridConfig;
+    }
+    
+    prepareGetGridConfigParams(): TipGridConfigPreparationParams {
+        return {
+            "isListGrid": true,
+            "dataSource": this.smListGridCustomStore,
+            "gridContainer": this.smListGridContainer,
+            "gridHelper": this.smListGridHelper,
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
+            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "isMultiSelect": true
+        };
+    }
+
+    buildAdditionalGridColumns(): TipGridColumn[] {
+        const columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0], this.userData.activateSupplierBySiteCode);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], this.getGridInstance(), 
+            this.domain.getListGridCurrentPageResults(), columns, []);
+        additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
+        return additionalColumns;
+    }
+    
+    listGridSelect(rowData: SupplierListResultDTO, navigateToPage: boolean): void {
+        this.domain.dataEdited = false;
+        super.clearDone();
+        super.setupDomainValues(rowData);
+        super.setHeaderInfo(rowData);
+        GridHelper.scrollToSelectedListRowStandard(this.getGridInstance(), rowData[this.domain.getKeyName()]);
+        this.getSrSetupRecord(rowData).then(data => {
+            this.domain.setSrSetup(data);
+            if (navigateToPage) {
+                this.navigateToFirstAvailable(rowData);
+            }
+        });
+    }
+    
+    loadListGridBasedOnPreviousActions(): void {
+        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.smListGrid);
+            this.loadSmListGrid();
+        } else if (!isObjectNullOrEmpty(this.domain.query)) {
+            this.queryArg.autoLoad = false;
+            this.loadSmListGrid(this.domain.query);
+        }
+    }
+
+    loadSmListGrid(params?: QueryBuilderQueryType): void {
+        this.domain.gridStateInfo.listQueryInitiated = true;
+        if (isObjectNullOrEmpty(params)) {
+            params = { queryType: "SM", conditions: '{}' };
+        }
+
+        if (!listNullOrEmpty(this.getGridInstance()?.getCombinedFilter())) {
+            let loadoption = {filter: this.getGridInstance().getCombinedFilter()};
+            params.loadOptions = this.smListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+        }
+
+        params.rStatus = this.addCol.active.val ? 'A' : 'I';
+        params.queryLbu = this.addCol.scheduledAssetsOnly.val;
+        this.domain.setQuery(params);
+        this.setupCustomStoreForQuery(params);
+    }
+    
+    setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
+        this.smListGridCustomStore = this.smListGrid.setupCustomStoreForQuery(
+            this.domain.getKeyName(), 
+            params, 
+            (params) => this.performSmListQuery(params)
+        );
+    }
+    
+    async performSmListQuery(params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
+        try {
+            const data = await firstValueFrom(this.supplierMasterService.getSupplierListData(params as QueryRequestDTO));
+            let smListGridData: SupplierListResultDTO[] = data.supplierListResponseDTO ?? [];
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (!isPivotGridQuery && !params.exportingData) {
+                const currentPageIndex = this.getGridInstance().pageIndex();
+                smListGridData.forEach(rowData => rowData.lastReceipt = dateToFrmtDate(rowData.lastReceipt));
+                this.domain.gridStateInfo.pageData.set(currentPageIndex, smListGridData);
+                this.smListGrid.updateSelectedRowIndex(currentPageIndex);
+            }
+            this.domain.isPivotGridUpdated = isPivotGridQuery;
+            return {
+                "data": smListGridData ?? [],
+                "totalCount": data.totalCount ?? 0
+            };
+        } catch (err) {
+            this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return {
+                "data": [],
+                "totalCount": 0
+            };
+        };
+    }
+
+    refreshData(): void {
+        if (this.domain.query) {
+            this.queryArg.autoLoad = false;
+            this.loadSmListGrid(this.domain.query);
+        }
+    }
+
+    queryData(queryParams: QueryParamsType): void {
+        if (queryParams.querySource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
+        }
+		this.domain.initGridStateInfo();
+        this.loadSmListGrid(queryParams.params);
+    }
+    
+    openPivotGrid(): void {		
+        if(!this.domain.isPivotGridUpdated) {
+            this.setPivotGridConfig();
+            this.updatePivotDataSource();
+        }
+    }
+
+    setPivotGridConfig(): void {
+        this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
+        this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
+    }
+
+    updatePivotDataSource(): void {
+        this.performSmListQuery(this.domain.query, true).then((response) => {
+            this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(response.data, this.buildAdditionalGridColumns());
+        });
+    }
+}

@@ -1,0 +1,12 @@
+<!-- --ignore-html-conversion -->
+<find-form [lang]="lang" [gridOnlyFindForm]="true"  modalTitle="{{lang.SELECT_STEP_ORDER_FOR_OPERATION}}" >
+
+    <div gridOnly (keyup)="$event.keyCode == 13 && clickOK()">
+        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-button-row [lang]="lang" forTab="gridOnly" [isOkDisable]="isOkDisable()" 
+            (onCancelClicked)="clickCancel()" (onOkClicked)="clickOK()">
+        </find-form-button-row>
+        <!-- <find-form-text-attachment></find-form-text-attachment>-->
+    </div>
+
+</find-form>

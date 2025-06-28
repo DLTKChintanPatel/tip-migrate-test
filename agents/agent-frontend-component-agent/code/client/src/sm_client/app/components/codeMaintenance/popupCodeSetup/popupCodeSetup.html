@@ -1,0 +1,102 @@
+<div class="Header-drawable-wrapper white-bk">
+    <div class="row">
+        <div class="col-md-6">
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" [attr.title]="vari[0].POPUP_SETUP">{{vari[0].POPUP_SETUP}}</label>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-sm-3 col-md-1 col-lg-1">
+            <label>{{vari[0].POPUP_NAME}}</label>
+        </div>
+        <div class="col-sm-5 col-md-3 col-lg-3">
+            <select id='popupCodeSetupDropdown1' class="form-control" [disabled]="popupCodeSetupDataEdited == true" [(ngModel)]="currentSelectedPopupNameDesc" (change)="updatePopupName()"
+                (focus)="helpModalListener(vari[0].POPUP_NAME, 'Pop_Up_Name', '19283edd04ba325790ec29aacc066ba7f7826b197746b8f2b7b2bb19f012ddda:0')">
+                <option *ngFor="let temp of listOfPopupForms" [value]="temp.formDesc">
+                    {{temp.formDesc}}
+                </option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label>
+                {{vari[0].ACTIVE}}
+                <input id='popupCodeSetup1' type="checkbox" [disabled]="popupCodeSetupDataEdited == true" (change)="populatePopupCodeSetupGridData()" [(ngModel)]="displayActiveRecords"
+                tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '19283edd04ba325790ec29aacc066ba7f7826b197746b8f2b7b2bb19f012ddda:1')" > 
+            </label>                                  
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-sm-3 col-md-1 col-lg-1">
+            <label>{{vari[0].POPUP_CODE}}</label>
+        </div>
+        <div class="col-sm-5 col-md-3 col-lg-3">
+            <select id='popupCodeSetupDropdown2' class="form-control" [disabled]="popupCodeSetupDataEdited == true" [(ngModel)]="currentSelectedPopupCodeName" (change)="updatePopupCode()"
+                (focus)="helpModalListener(vari[0].POPUP_CODE, 'Pop_Up_Code_Type')">
+                <option *ngFor="let temp of listOfPopupCodes" [value]="temp.codeName">
+                    {{temp.codeName}}
+                </option>
+            </select>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-sm-5">
+            <fieldset>
+                <legend>
+                    <div class="pull-left">
+                        <button id='popupCodeSetupButton1' class="btn" title="New" [disabled]="screenIsViewOnly || enableAdd == false || popupCodeSetupDataEdited == true" [hidden]="displayActiveRecords == 'F'" (click)="addPopupCode()" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='popupCodeSetupButton2' class="btn" title="Delete" [disabled]="screenIsViewOnly || enableDelete == false || popupCodeSetupDataEdited == true" [hidden]="displayActiveRecords == 'F'" (click)="deletePopupCode()" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='popupCodeSetupButton3' class="btn" title="Save" [disabled]="screenIsViewOnly || popupCodeSetupDataEdited == false " [hidden]="displayActiveRecords == 'F'" (click)="savePopupCode()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='popupCodeSetupButton4' class="btn" title="Cancel" [disabled]="screenIsViewOnly ||  popupCodeSetupDataEdited == false " [hidden]="displayActiveRecords == 'F'" (click)="rowCancelChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        <button id='popupCodeSetupButton5' class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="screenIsViewOnly || popupCodeSetupGridData.length == 0" [hidden]="displayActiveRecords == 'T'" (click)="reactivateSelectedRecord()">{{ vari[0].REACTIVATE }}</button>
+                    </div>
+                </legend>
+            </fieldset>
+        </div>
+        <div class="col-sm-2">
+            <button id='popupCodeSetupButton6' type="button" class="btn btn-primary" title="{{vari[0].SET_DEFAULT}}" 
+            [disabled]="screenIsViewOnly || popupCodeSetupDataEdited || !enableDelete" [hidden]="displayActiveRecords == 'F'"
+            (click)="setDefault()">{{ vari[0].SET_DEFAULT}}</button>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+    <div class="row margin-btn-rows" style="padding:20px">
+        <div class="col-sm-12">
+            <tip-tree-list
+                [treeListConfig]="popupCodeSetupGridConfig"
+                [treeListContainer]="popupCodeSetupGridContainer"
+                [treeHelper]="treeHelper"
+                [stateGenericName]="treeListGenericName"
+                [results]="popupCodeSetupGridData"
+                [templates]="[
+                        {templateName: 'popupCodeSetupViewTemplate', template: popupCodeSetupViewTemplate},
+                        {templateName: 'popupCodeSetupEditTemplate', template: popupCodeSetupEditTemplate},
+                    ]"
+                [lang]="vari[0]">
+            </tip-tree-list>
+        </div>
+    </div>
+</div>
+
+<ng-template #popupCodeSetupViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  *ngIf="currentSelectedPopupName.formDesc == 'NC Predisposition Popup (13)' &&  currentSelectedPopupCode.codeName == 'Department Responsible' "
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridloginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #popupCodeSetupEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.loginid" [maxLength]="8" (onValueChanged)="onLoginidValueChanged($event,options)" 
+            [inputAttr]="{'style': 'text-transform: lowercase'}">
+        </dx-text-box>
+        <i  *ngIf="currentSelectedPopupName.formDesc == 'NC Predisposition Popup (13)' &&  currentSelectedPopupCode.codeName == 'Department Responsible' "
+            class="fa fa-ellipsis-v absolute-icon-middle-right" 
+            (click)="openGridloginIdFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<!-- Find Form -->
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindFormComponent.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

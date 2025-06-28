@@ -1,0 +1,830 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk">
+    <div class="row">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].INTERFACE_PROFILES}}">{{vari[0].INTERFACE_PROFILES}}</legend>
+
+                    <div class="row ">
+                        <div class="col-md-12 col-xs-12">
+                            <button id='businessUnitGeneralInterfaceButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="screenIsViewOnly || acPwadmin.alwAddEditInterfaceProfile == 'F' || 
+                            (!screenIsViewOnly && acPwadmin.alwAddEditInterfaceProfile == 'T' && !allowProfileAdd)"
+                             (click)="addInterfaceProfile()">{{vari[0].ADD_INTERFACE_PROFILE}}</button>
+                        </div>
+                    </div>
+                <div class="row">
+                    <!-- <div class='col-xs-12'>
+                        <tipgrid gridcontainer="gridInterfaceContainer" gridconfig="gridIntefaceConfig" results="interfaceProfiles"
+                            vari[0]="vari[0]" pagescope="vm"></tipgrid>
+                    </div> -->
+                     <!-- List of saved queries -->
+                     <div class="row" style="height: 100px; overflow: auto;">
+                        <div class="form-group col-xs-12 col-sm-12 col-md-12"  *ngFor="let query of interfaceProfiles">
+                            <div class="row" style="padding-top: 5; padding-bottom: 5;">
+                                <div class="col-xs-12 col-sm-6 col-md-2" style="padding-top: 0; padding-bottom: 0;">{{query.profileName}}</div>
+                                <div class="col-xs-12 col-sm-6 col-md-1" style="padding-top: 0; padding-bottom: 0;">
+                                    <label (focus)="helpModalListener(query.businessUnit, 'Business_Unit', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:0')" >{{query.businessUnit}}</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-6 col-md-2" style="padding-top: 0; padding-bottom: 0;">
+                                    <button id='businessUnitGeneralInterfaceButton2' style="width:30px" [disabled]="acPwadmin.alwAddEditInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" (click)="editProfile(query)" attr.title="{{vari[0].EDIT_INTERFACE_PROFILE}}"><i class="fa fa-edit"></i></button>
+                                    <button id='businessUnitGeneralInterfaceButton3' style="width:30px;color: black" class="btn btn-md btn-sm btn-default" [disabled]="screenIsViewOnly || acPwadmin.interfaceAgentAdministrator == 'F'" (click)="openAgentAdministrationModal(query)" attr.title="{{vari[0].AGENT_ADMINISTRATION}}"><i class="fa fa-database"></i></button>
+                                    <button id='businessUnitGeneralInterfaceButton4' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="redirectTo('CONFIGURE', query)" attr.title="{{vari[0].CONFIGURE_AGENTS}}"><i class="fa fa-gears"></i></button>
+                                    <button id='businessUnitGeneralInterfaceButton5' style="width:30px" [disabled]="screenIsViewOnly || acPwadmin.alwDeleteInterfaceProfile == 'F'" class="btn btn-md btn-sm btn-default" (click)="removeQuery(query)" attr.title="{{vari[0].DELETE_CONFIGURATION}}"><i class="fa fa-remove"></i></button>
+                                </div>
+                                <div class="row margin-btn-rows col-md-5">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input id="interfaceNotifTemplate" type="text" class="form-control" [(ngModel)]="query.notifiTemplt" [disabled]="screenIsViewOnly"/>
+                                        <span (click)="openNotificationTemplateFindForm(query.profileName)" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-xs-12 col-sm-12 col-md-6" style="padding-top: 0; padding-bottom: 0;">
+                                    <div class="col-md-4 col-sm-6">
+                                        <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="scheduler-border">
+            </fieldset>
+        </div>
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].INBOUND_INTERFACE}}">{{vari[0].INBOUND_INTERFACE}}</legend>
+                
+                <div class="col-md-6 col-sm-12"><div class="row margin-btn-rows">
+                    <div class="col-md-12 col-sm-12">
+                        <label>
+                            <input id="interfaceModifySupMRPStatus" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.modSupStatChng" tipTrueFalseValue trueValue="T" falseValue="F"
+                            (focus)="helpModalListener(vari[0].MOD_SUP_STAT_CHNG, 'Automatically_modify_supplier_MRP_Status', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:1')"> 
+                            {{vari[0].MOD_SUP_STAT_CHNG}} 
+                        </label>                                  
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-md-12 col-sm-12">
+                        <label>
+                            <input id="interfaceAllowEditRouteHost" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.allowEditRouteFromHost"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].ALLOW_EDIT_ROUTE_FROM_HOST, 'Automatically_modify_supplier_MRP_Status', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:2')" >
+                            {{vari[0].ALLOW_EDIT_ROUTE_FROM_HOST}}
+                        </label>                                    
+                    </div>
+                </div> 
+                <div class="row">   
+                    <div class="col-md-12 col-sm-12">
+                        <label>
+                            <input id="interfaceUseOrgCriteria" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.useOrgForCriteria"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].USE_ORG_FOR_CRITERIA, 'Use_Org_for_Crit', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:3')">
+                            {{vari[0].USE_ORG_FOR_CRITERIA}}
+                        </label>                                    
+                    </div>
+                </div>    
+                <div class="row">    
+                    <div class="col-md-12 col-sm-12">
+                        <label>
+                            <input id="interfaceReferentialTraceability" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.referentialTraceability"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].REFERENTIAL_TRACEABILITY, 'Populate_Work_Order_Pick', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:4')" > 
+                            {{vari[0].REFERENTIAL_TRACEABILITY}}  
+                        </label>                                 
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-md-12 col-sm-12">
+                        <label>
+                            <input id="interfacePopulateLowerSerializedConfig" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.usePickListCreateConfig"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].USE_PICK_LIST_CREATE_CONFIG, 'Populate_Lower_Level', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:5')"> 
+                            {{vari[0].USE_PICK_LIST_CREATE_CONFIG}}  
+                        </label>                                 
+                    </div>
+                </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].INBOUND_INTERFACE}}">{{vari[0].HOST_ORDER_SUPPRESSION}}</legend>
+                        <div class="row">    
+                            <div class="col-md-12 col-sm-12">
+                                <label>
+                                    <input id="suppHostOrderForWip" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.suppHostOrderForWip"
+                                    tipTrueFalseValue trueValue="T" falseValue="F" > 
+                                    {{vari[0].SUPPRESS_HOST_ORDER_COMPLETION_UPDATES_FOR_WIP_ORDERS}}  
+                                </label>                                 
+                            </div>
+                        </div>
+                        <div class="row">    
+                            <div class="col-md-12 col-sm-12">
+                                <label>
+                                    <input id="suppHostOrderForCompleted" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.suppHostOrderForCompleted"
+                                    tipTrueFalseValue trueValue="T" falseValue="F"> 
+                                    {{vari[0].SUPPRESS_HOST_ORDER_UPDATES_FOR_COMPLETED_ORDERS}}  
+                                </label>                                 
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </fieldset>
+        </div>
+        
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].INTERFACE_GENERAL_DEFAULTS}}">{{vari[0].INTERFACE_GENERAL_DEFAULTS}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2">
+                        <select id="interfaceSRUsedNewSup" class="form-control" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.srCategoryDefault"
+                        (focus)="helpModalListener(vari[0].INTERFACE_SR_CATEGORY_DEFAULT, 'SM_Category_Used_For_A_New_Supplier', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:6')" >
+                            <option *ngFor="let select of srCategoryList" value="{{select}}">{{select}}</option>
+                        </select> 
+                    </div> 
+                    <div class="col-md-3" style="text-align:left">       
+                        <label class="wrap-lablel" attr.title="{{vari[0].INTERFACE_SR_CATEGORY_DEFAULT}}">{{vari[0].INTERFACE_SR_CATEGORY_DEFAULT}}</label>                                  
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">    
+                    <div class="col-md-2">
+                        <select id="interfaceIPTypeForIPInsp" class="form-control" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.ipTypeCodeDefault"
+                        (focus)="helpModalListener(vari[0].INTERFACE_IP_TYPE_CODE_DEFAULT, 'IP_Type_Used_for_IP_Insp', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:7')" >
+                            <option *ngFor="let select of ipTypeCodeList" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div> 
+                    <div class="col-md-3" style="text-align:left">       
+                        <label class="wrap-lablel" attr.title="{{vari[0].INTERFACE_IP_TYPE_CODE_DEFAULT}}">{{vari[0].INTERFACE_IP_TYPE_CODE_DEFAULT}}</label>                                  
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">    
+                    <div class="col-md-2">
+                        <input id="interfaceDefaultSecurityGroup" type="text" [disabled]="screenIsViewOnly" class="form-control  has-feedback"
+                            maxlength="10" [(ngModel)]="domain.currentBuRecord.securityGroupDefault" name="none"
+                            (ngModelChange)="dataModified()"
+                            capitalize="true"
+                            autocomplete="off" (focus)="helpModalListener(vari[0].INTERFACE_SECURITY_GROUP_DEFAULT, 'Default_Security_Group', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:8')" ><span
+                            [hidden]="screenIsViewOnly"
+                            (click)="openSecurityGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                    <div class="col-md-3" style="text-align:left">
+                        <label class="wrap-lablel" attr.title="{{vari[0].INTERFACE_SECURITY_GROUP_DEFAULT}}">{{vari[0].INTERFACE_SECURITY_GROUP_DEFAULT}}</label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-10 col-sm-10">    
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].INTERFACE_REASON_CODE}}">{{vari[0].INTERFACE_REASON_CODE}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-1" style="text-align:right">
+                                    <label>{{vari[0].INTERFACE_REASON_CD_SCRAP}}</label>
+                                </div>    
+                                <div class="col-md-2">
+                                    <input id="interfaceReasonCodeScrap" type="input" class="form-control uppercase" maxlength="1" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentBuRecord.reasonCdScrap" (focus)="helpModalListener(vari[0].INTERFACE_REASON_CD_SCRAP, 'Reason_Code_GB', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:9')" >
+                                </div> 
+                                <div class="col-md-1" style="text-align:right">
+                                    <label>{{vari[0].INTERFACE_REASON_CD_REJECT}}</label>
+                                </div>    
+                                <div class="col-md-2">
+                                    <input id="interfaceReasonCodeReject" type="input" class="form-control uppercase" maxlength="1" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentBuRecord.reasonCdReject" (focus)="helpModalListener(vari[0].INTERFACE_REASON_CD_REJECT, 'Reason_Code_GB', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:10')" >
+                                </div> 
+                                <div class="col-md-1" style="text-align:right">
+                                    <label>{{vari[0].INTERFACE_REASON_CD_DESTROY}}</label>
+                                </div>    
+                                <div class="col-md-2">
+                                    <input id="interfaceReasonCodeDestroy" type="input" class="form-control uppercase" maxlength="1" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()"
+                                    [(ngModel)]="domain.currentBuRecord.reasonCdDestroy" (focus)="helpModalListener(vari[0].INTERFACE_REASON_CD_DESTROY, 'Reason_Code_GB', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:11')" >
+                                </div> 
+                            </div>
+                        </fieldset>
+                    </div>    
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-6 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].HOST_ORGANIZATION_ASL}}">{{vari[0].HOST_ORGANIZATION_ASL}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12 col-sm-12">
+                        <label>
+                            <input id="interfaceEnableHostOrgASL" type="checkbox" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.hostOrganizationAslEnabled"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].HOST_ORGANIZATION_ASL_ENABLED, 'Host_Organization_ASL', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:12')"> 
+                            {{vari[0].HOST_ORGANIZATION_ASL_ENABLED}}  
+                        </label>                                 
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">    
+                    <div class="col-md-2">
+                        <input id="interfaceHostOrgASLDefault" type="input" class="form-control" maxlength="10" [disabled]="screenIsViewOnly || domain.currentBuRecord.hostOrganizationAslEnabled != 'T'"
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.hostOrganizationAslDefault"
+                        (focus)="helpModalListener(vari[0].HOST_ORGANIZATION_ASL_DEFAULT, 'Host_Organization_ASL', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:13')" >
+                    </div> 
+                    <div class="col-md-10" style="text-align:left">       
+                        <label class="wrap-lablel" attr.title="{{vari[0].HOST_ORGANIZATION_ASL_DEFAULT}}">{{vari[0].HOST_ORGANIZATION_ASL_DEFAULT}}</label>                                  
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">    
+                    <div class="col-md-3">
+                        <input id="interfaceHostOrgList" type="input" class="form-control" maxlength="200" [disabled]="screenIsViewOnly || domain.currentBuRecord.hostOrganizationAslEnabled != 'T'"
+                        (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.hostOrganizationAslList"
+                        (focus)="helpModalListener(vari[0].HOST_ORGANIZATION_ASL_LIST, 'HOST_ORGANIZATION_ASL_LIST', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:14')" >
+                    </div> 
+                    <div class="col-md-9" style="text-align:left">       
+                        <label class="wrap-lablel" attr.title="{{vari[0].HOST_ORGANIZATION_ASL_LIST}}">{{vari[0].HOST_ORGANIZATION_ASL_LIST}}</label>                                  
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">    
+                    <div class="col-md-12" style="text-align:left">       
+                        <label class="wrap-lablel" attr.title="{{vari[0].HOST_ORGANIZATION_ASL_LIST_HINT}}">{{vari[0].HOST_ORGANIZATION_ASL_LIST_HINT}}</label>                                  
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-6 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].HOST_MATERIAL_CONSUMPTION}}">{{vari[0].HOST_MATERIAL_CONSUMPTION}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <label>
+                            <input id="interfaceSendWOMaterialTransactions" type="checkbox" [disabled]="screenIsViewOnly"  [(ngModel)]="domain.currentBuRecord.materialTransaction"
+                            (ngModelChange)="dataModified()"  tipTrueFalseValue trueValue="T"
+                                   falseValue="F"/>
+                            {{vari[0].SEND_WORK_ORDER_MATERIAL_TRANSACTIONS_TO_HOST}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input id="interfaceHostMaterialProject" type="radio"  [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.hostMatConsumption" (ngModelChange)="dataModified()" value="P" [disabled]="screenIsViewOnly || domain.currentBuRecord.materialTransaction === 'F' || domain.hasDeltekInterfaceProfile == 0" />
+                        <label>{{vari[0].HOST_MATERIAL_PROJECT}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input id="interfaceHostMaterialTraceable" type="radio"  [(ngModel)]="domain.currentBuRecord.gBusinessUnitExt.hostMatConsumption" (ngModelChange)="dataModified()" value="T" [disabled]="screenIsViewOnly || domain.currentBuRecord.materialTransaction === 'F' || domain.hasDeltekInterfaceProfile == 0" />
+                        <label>{{vari[0].HOST_MATERIAL_TRACEABLE}}</label>
+                    </div>
+                </div>
+            </fieldset>
+
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal2" id="interfaceProfileWarningModal" tabindex="-1" role="dialog" data-backdrop="static" 
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='businessUnitGeneralInterfaceButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Save Modal -->
+<div class="modal" id="interfaceProfileModal" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="width: 700;" role="document" style="margin-top: 160px;">
+        <div class="modal-content" style="width: 900px;">
+            <div class="modal-header">
+                <h5 class="modal-title " attr.title="{{vari[0].ADD_INTERFACE_PROFILE}}">
+                    <div class="fixed-length" style="width: 270px;">{{vari[0].ADD_INTERFACE_PROFILE}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" attr.title="{{vari[0].PROFILE_NAME}}">{{vari[0].PROFILE_NAME}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input id='businessUnitGeneralInterface1' type="input" maxlength="20" class="form-control" [disabled]="screenIsViewOnly || (!screenIsViewOnly && !isProfileEditable)"
+                        [(ngModel)]="queryData.profileName" (focus)="helpModalListener(vari[0].PROFILE_NAME, 'PROFILE_NAME', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:15')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].INTERFACE_TYPE}}">{{vari[0].INTERFACE_TYPE}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <select id='businessUnitGeneralInterfaceDropdown1' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.mrpType" (ngModelChange)="onMrpChange()"
+                        (focus)="helpModalListener(vari[0].INTERFACE_TYPE, 'INTERFACE_TYPE', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:16')">
+                            <option *ngFor="let select of mrpTypes" value="{{select}}">{{getVariMessage(select) ? getVariMessage(select) : select}}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button id='businessUnitGeneralInterfaceButton7' type="button" class="btn btn-primary" [hidden]="queryData.mrpType != 'DELTEK'" [disabled]="screenIsViewOnly" 
+                         (click)="deltekWebServiceConfig()" attr.title="{{vari[0].DELTEK_WEBSERVICE_CONFIG}}">
+                            {{vari[0].DELTEK_WEBSERVICE_CONFIG}}
+                        </button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" [hidden]="queryData.mrpType == 'TIPQA'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" attr.title="{{vari[0].INTERFACE_VERSION}}">{{vari[0].INTERFACE_VERSION}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select id='businessUnitGeneralInterfaceDropdown2' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.mrpVersion" (ngModelChange)="onMrpVersionChange()"
+                        (focus)="helpModalListener(vari[0].INTERFACE_VERSION, 'INTERFACE_VERSION', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:17')">
+                            <option *ngFor="let select of mrpVersions" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3" style="margin-top:5px; margin-left:10px" *ngIf= "queryData.mrpType == 'DELTEK'">
+                        <label style="float:left" attr.title="{{vari[0].VIEW_VERSION_COMPATIBILITY}}">{{vari[0].COSTPOINT_VIEWS_VERSION}}:</label>
+                        <label style="margin-left: 10px" attr.title="{{vari[0].VIEW_VERSION_COMPATIBILITY}}">{{costpointViewVersion}}</label>
+                    </div>
+                    <div class="col-md-3" style="margin-top:5px; margin-left:10px" *ngIf= "queryData.mrpType == 'ORACLE'">
+                        <label style="float:left" attr.title="{{vari[0].VIEW_VERSION_COMPATIBILITY}}">{{vari[0].ORACLE_VIEWS_VERSION}}:</label>
+                        <label style="margin-left: 10px" attr.title="{{vari[0].VIEW_VERSION_COMPATIBILITY}}">{{oracleViewVersion}}</label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" attr.title="{{vari[0].INTERFACE_TIMEZONE}}">{{vari[0].INTERFACE_TIMEZONE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select id='businessUnitGeneralInterfaceDropdown3' [(ngModel)]="queryData.timeZoneInfo" [disabled]="screenIsViewOnly"
+                                class="form-control">
+                            <option *ngFor="let timezone of domain.allTimeZoneList" [ngValue]="timezone">{{timezone.label}}</option>
+                            </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" [hidden]="queryData.mrpType == 'TIPQA' || queryData.mrpType == 'SAP' || queryData.mrpType == 'D365'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" attr.title="{{vari[0].DATABASE_TYPE}}">{{vari[0].DATABASE_TYPE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select id='businessUnitGeneralInterfaceDropdown4' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.interfaceDbType"
+                        (focus)="helpModalListener(vari[0].DATABASE_TYPE, 'DATABASE_TYPE', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:18')" >
+                            <option *ngFor="let select of interfaceDBType" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" [hidden]="queryData.mrpType == 'TIPQA'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" attr.title="{{connectionLabel}}">{{connectionLabel}}</label>
+                    </div>
+                    <div class="col-md-8 col-sm-6">
+                        <input id='businessUnitGeneralInterface2' type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.dbConnUrl"
+                        (focus)="helpModalListener(vari[0].CONNECTION_URL, 'CONNECTION_URL', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:19')"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="queryData.mrpType == 'SAP'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" attr.title="{{vari[0].SAP_CLIENT_ID}}">{{vari[0].SAP_CLIENT_ID}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input id='businessUnitGeneralInterface3' type="input" validate-number [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.sapClientId"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="queryData.mrpType == 'SAP'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" attr.title="{{vari[0].SAP_NAMESPACE}}">{{vari[0].SAP_NAMESPACE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input id='businessUnitGeneralInterface4' type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.sapNamespace"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="queryData.mrpType == 'D365'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" attr.title="{{vari[0].TENANT_ID}}">{{vari[0].TENANT_ID}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input id='businessUnitGeneralInterface5' type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.tenantId"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="queryData.mrpType == 'D365'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" attr.title="{{vari[0].APPLICATION_ID}}">{{vari[0].APPLICATION_ID}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input id='businessUnitGeneralInterface6' type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.clientId"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="queryData.mrpType == 'D365'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" attr.title="{{vari[0].CLIENT_SECRET}}">{{vari[0].CLIENT_SECRET}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input id='businessUnitGeneralInterface7' type="input" [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.clientSecret"/>
+                    </div>
+                    <div class="col-md-3" style="padding-left: 0">
+                        <button id='businessUnitGeneralInterfaceButton8' type="button" class="btn btn-primary" [disabled]="screenIsViewOnly" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                            {{vari[0].TEST_CONNECTION}}
+                        </button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" [hidden]="queryData.mrpType == 'TIPQA' || queryData.mrpType == 'D365'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label style="float:right" attr.title="{{usernameLabel}}">{{usernameLabel}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input id='businessUnitGeneralInterface8' type="text" maxlength="128"  class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="queryData.schemaName" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SCHEMA_NAME, 'SCHEMA_NAME', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:20')">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" [hidden]="queryData.mrpType == 'TIPQA' || queryData.mrpType == 'D365'">
+                    <div class="col-md-3 col-sm-5 col-xs-3">
+                        <label for="schPassword" style="float:right"  attr.title="{{passwordLable}}">{{passwordLable}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <input type="password" [disabled]="screenIsViewOnly" class="form-control" id="schPassword" [(ngModel)]="queryData.schemaPassword"
+                        (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:21')" >
+                    </div>
+                    <div class="col-md-1"  style="padding-left: 0; padding-right: 0">
+                        <button id='businessUnitGeneralInterfaceButton9' type="button" [disabled]="screenIsViewOnly" style="height: 34px; width:30px" class="btn btn-md btn-sm btn-default" (click)="exportDclDml()" attr.title="{{vari[0].EXPORT_DCL_DML}}"><i class="fa fa-share"></i></button>
+                    </div>
+                    <div class="col-md-3" style="padding-left: 0">
+                        <button id='businessUnitGeneralInterfaceButton10' type="button" class="btn btn-primary" [disabled]="screenIsViewOnly" (click)="testConnection()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                            {{vari[0].TEST_CONNECTION}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='businessUnitGeneralInterfaceButton11' type="button" class="btn btn-primary" attr.title="{{vari[0].SAVE}}"
+                     [disabled]="screenIsViewOnly" (click)="softWarnMessageClickYes()">
+                    <div style="width: 35px;">{{vari[0].SAVE}}</div>
+                </button>
+                <button id='businessUnitGeneralInterfaceButton12' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                    <div style="width: 35px;">{{vari[0].CANCEL}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Deltek WebService Config Modal -->
+<div class="modal" id="deltekWebServiceConfigModal" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="width: 850px;" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title " attr.title="{{vari[0].DELTEK_WEBSERVICE_CONFIGURATION}}">
+                    <div class="fixed-length" style="width: 270px;"><strong>{{vari[0].DELTEK_WEBSERVICE_CONFIGURATION}}</strong></div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-10"></div>
+                    <div class="col-md-2">
+                        <button id='businessUnitGeneralInterfaceButton13' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
+                            [disabled]="screenIsViewOnly">
+                            <div style="width: 35px;">{{vari[0].OK}}</div>
+                        </button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].DELTEK_WEBSERVICE_URL}}">{{vari[0].DELTEK_WEBSERVICE_URL}}</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input id='businessUnitGeneralInterface9' type="text"
+                            [(ngModel)]="deltekWebServiceConfigObject.WebServiceURL"
+                            (ngModelChange)="deltekWebServiceConfigObject.handleConfigurationChanged()"
+                            [disabled]="screenIsViewOnly"
+                            class="form-control"
+                            (focus)="helpModalListener(vari[0].DELTEK_WEBSERVICE_URL, 'DELTEK_WEBSERVICE_URL', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:22')"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}">{{vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input id='businessUnitGeneralInterface10' type="text"
+                            [(ngModel)]="deltekWebServiceConfigObject.WSTokenUsername"
+                            (ngModelChange)="deltekWebServiceConfigObject.handleConfigurationChanged()"
+                            class="form-control" [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME, 'WEBSERVICE_SECURITY_TOKEN_USERNAME', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:23')"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].AUTHENTICATION_MODE}}">{{vari[0].AUTHENTICATION_MODE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select id='businessUnitGeneralInterfaceDropdown5' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="deltekWebServiceConfigObject.WSTokenType"
+                        (focus)="helpModalListener(vari[0].AUTHENTICATION_MODE, 'AUTHENTICATION_MODE', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:18')" >
+                            <option *ngFor="let select of authModes" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="deltekWebServiceConfigObject.WSTokenType == 'Password'">
+                    <div class="col-md-3">
+                        <label for="wstPassword" style="float:right" attr.title="{{vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}">{{vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input id='businessUnitGeneralInterface11' type="password"
+                            id="wstPassword"
+                            [(ngModel)]="deltekWebServiceConfigObject.WSTokenPassword"
+                            (ngModelChange)="deltekWebServiceConfigObject.handleConfigurationChanged()"
+                            class="form-control" [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD, 'WEBSERVICE_SECURITY_TOKEN_PASSWORD', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:24')" />
+                    </div>
+                    <div class="col-md-3">
+                        <button id='businessUnitGeneralInterfaceButton14' type="button" class="btn btn-primary" [disabled]="screenIsViewOnly"
+                        [hidden]="queryData.mrpType != 'DELTEK'" (click)="deltekWebServiceMethod()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                            {{vari[0].TEST_CONNECTION}}
+                        </button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="deltekWebServiceConfigObject.WSTokenType == 'JWT Token'">
+                    <div class="col-md-3">
+                        <label for="wstPassword" style="float:right" attr.title="{{vari[0].WEBSERVICE_SECURITY_TOKEN_PRIVATE_KEY}}">{{vari[0].WEBSERVICE_SECURITY_TOKEN_PRIVATE_KEY}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <textarea id="" class="form-control" [disabled]="domain.isScreenReadOnly" rows="5" [(ngModel)]="deltekWebServiceConfigObject.WSTokenPassword"></textarea>
+                    </div>
+                    <div class="col-md-3">
+                        <button id='businessUnitGeneralInterfaceButton15' type="button" class="btn btn-primary" [disabled]="screenIsViewOnly"
+                        [hidden]="queryData.mrpType != 'DELTEK'" (click)="deltekWebServiceMethod()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                            {{vari[0].TEST_CONNECTION}}
+                        </button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].DELTEK_SYSTEM_DB}}">{{vari[0].DELTEK_SYSTEM_DB}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input id='businessUnitGeneralInterface12' type="text"
+                            [(ngModel)]="deltekWebServiceConfigObject.DeltekSystem"
+                            (ngModelChange)="deltekWebServiceConfigObject.handleConfigurationChanged()"
+                            class="form-control" [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].DELTEK_SYSTEM_DB, 'DELTEK_SYSTEM_DB', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:25')" />
+                    </div>
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].CASE_SENSITIVE_SHOULD_MATCH_HOST}}"><i>{{vari[0].CASE_SENSITIVE_SHOULD_MATCH_HOST}}</i></label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].DEF_PERSONNEL_ID_TOBE_SENT_TO_DELTEK}}">{{vari[0].DEF_PERSONNEL_ID_TOBE_SENT_TO_DELTEK}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input id='businessUnitGeneralInterface13' type="text"
+                            [(ngModel)]="deltekWebServiceConfigObject.DefaultPIDForAutoRI"
+                            (ngModelChange)="deltekWebServiceConfigObject.handleConfigurationChanged()"
+                            class="form-control" [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].DEF_PERSONNEL_ID_TOBE_SENT_TO_DELTEK, 'DEF_PERSONNEL_ID_TOBE_SENT_TO_DELTEK', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:26')" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='businessUnitGeneralInterfaceButton16' type="button" class="btn btn-primary" attr.title="{{vari[0].SAVE}}"
+                     [disabled]="screenIsViewOnly || !deltekWebServiceConfigObject.configEdited"
+                     (click)="saveDeltekWebServiceConfiguration()">
+                    <div style="width: 35px;">{{vari[0].SAVE}}</div>
+                </button>
+                <button id='businessUnitGeneralInterfaceButton17' type="button" [disabled]="!deltekWebServiceConfigObject.configEdited" 
+                    (click)="deltekWebServiceConfigObject.cancelChanges()"
+                    class="btn btn-default" attr.title="{{vari[0].CANCEL}}">
+                    <div style="width: 35px;">{{vari[0].CANCEL}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Deltek Test Costpoint WebService Method Modal (including connection) -->
+<div class="modal" id="deltekWebServiceMethodModal" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="width: 850px;" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title " attr.title="{{vari[0].TEST_DELTEK_WEBSERVICE_METHOD}}">
+                    <div class="fixed-length" style="width: 270px;"><strong>{{vari[0].TEST_DELTEK_WEBSERVICE_METHOD}}</strong></div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].DELTEK_SYSTEM_DB}}">{{vari[0].DELTEK_SYSTEM_DB}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input id='businessUnitGeneralInterface14' type="text"
+                            [(ngModel)]="deltekWebServiceMethodObject.DeltekSystem"
+                            class="form-control" [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].DELTEK_SYSTEM_DB, 'DELTEK_SYSTEM_DB', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:27')"/>
+                    </div>
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].CASE_SENSITIVE_SHOULD_MATCH_HOST}}"><i>{{vari[0].CASE_SENSITIVE_SHOULD_MATCH_HOST}}</i></label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].DELTEK_COMPANY_ID}}">{{vari[0].DELTEK_COMPANY_ID}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input id='businessUnitGeneralInterface15' type="text"
+                            [(ngModel)]="deltekWebServiceMethodObject.CompanyID"
+                            class="form-control" [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].DELTEK_COMPANY_ID, 'DELTEK_COMPANY_ID', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:28')"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}">{{vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input id='businessUnitGeneralInterface16' type="text"
+                            [(ngModel)]="deltekWebServiceMethodObject.WSTokenUsername"
+                            class="form-control" [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME, 'WEBSERVICE_SECURITY_TOKEN_USERNAME', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:29')"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].AUTHENTICATION_MODE}}">{{vari[0].AUTHENTICATION_MODE}}</label>
+                    </div>
+                    <div class="col-md-5 col-sm-6">
+                        <select id='businessUnitGeneralInterfaceDropdown6' class="form-control" [disabled]="screenIsViewOnly" [(ngModel)]="deltekWebServiceMethodObject.WSTokenType"
+                        (focus)="helpModalListener(vari[0].AUTHENTICATION_MODE, 'AUTHENTICATION_MODE', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:18')" >
+                            <option *ngFor="let select of authModes" value="{{select}}">{{select}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="deltekWebServiceMethodObject.WSTokenType == 'Password'">
+                    <div class="col-md-3">
+                        <label for="wstPassword" style="float:right" attr.title="{{vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}">{{vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input id='businessUnitGeneralInterface17' type="password"
+                            id="wstPassword"
+                            [(ngModel)]="deltekWebServiceMethodObject.WSTokenPassword"
+                            class="form-control" [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD, 'Password', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:30')"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="deltekWebServiceMethodObject.WSTokenType == 'JWT Token'">
+                    <div class="col-md-3">
+                        <label for="wstPassword" style="float:right" attr.title="{{vari[0].WEBSERVICE_SECURITY_TOKEN_PRIVATE_KEY}}">{{vari[0].WEBSERVICE_SECURITY_TOKEN_PRIVATE_KEY}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <textarea id="" class="form-control" [disabled]="domain.isScreenReadOnly" rows="5" [(ngModel)]="deltekWebServiceMethodObject.WSTokenPassword"></textarea>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].DELTEK_WEBSERVICE_URL}}">{{vari[0].DELTEK_WEBSERVICE_URL}}</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input id='businessUnitGeneralInterface18' type="text"
+                            [(ngModel)]="deltekWebServiceMethodObject.WebServiceURL"
+                            [disabled]="screenIsViewOnly"
+                            class="form-control"
+                            (focus)="helpModalListener(vari[0].DELTEK_WEBSERVICE_URL, 'DELTEK_WEBSERVICE_URL', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:31')"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <!-- @TODO Add other methods in the drop-down
+                            vendorapproval
+                            rcvinsp
+                            tipqapcmcomp
+                            and so on... -->
+                    <div class="col-md-3">
+                        <label style="float:right" attr.title="{{vari[0].DELTEK_METHOD}}">{{vari[0].DELTEK_METHOD}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input id='businessUnitGeneralInterface19' type="text"
+                            value="test vendor"
+                            class="form-control" [disabled]="screenIsViewOnly"
+                            (focus)="helpModalListener(vari[0].DELTEK_METHOD, 'DELTEK_METHOD', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:32')"/>
+                    </div>
+                </div>
+                <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                    <label class="wrap-lablel equal-margin" attr.title="{{vari[0].DELTEK_METHOD_XML}}">{{vari[0].DELTEK_METHOD_XML}}</label>
+                    <textarea id="" class="form-control" [disabled]="domain.isScreenReadOnly" rows="4" [(ngModel)]="deltekWebServiceMethodObject.soapMethodXml"
+                    (focus)="helpModalListener(vari[0].DELTEK_METHOD_XML, 'Comments_Global', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:33')" ></textarea>
+                    <!-- <label class="wrap-lablel equal-margin" attr.title="{{vari[0].DELTEK_METHOD_REQUEST}}" (focus)="helpModalListener(vari[0].SPRsss, 'Comments_Global', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:34')" >{{vari[0].DELTEK_METHOD_REQUEST}}</label>
+                    <textarea id="" class="form-control" [disabled]="domain.isScreenReadOnly" rows="4" [(ngModel)]="deltekWebServiceMethodObject.soapMethodRequest"></textarea> -->
+                    <label class="wrap-lablel equal-margin" attr.title="{{vari[0].DELTEK_METHOD_RESPONSE}}">{{vari[0].DELTEK_METHOD_RESPONSE}}</label>
+                    <textarea id="" class="form-control" [disabled]="domain.isScreenReadOnly" rows="4" [(ngModel)]="deltekWebServiceMethodObject.soapMethodResponse"
+                    (focus)="helpModalListener(vari[0].DELTEK_METHOD_RESPONSE, 'Comments_Global', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:35')" ></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='businessUnitGeneralInterfaceButton18' type="button" class="btn btn-primary" [disabled]="screenIsViewOnly"
+                (click)="testDeltekWebServiceMethod()" attr.title="{{vari[0].TEST_CONNECTION}}">
+                    {{vari[0].TEST_CONNECTION}}
+                    <!-- @TODO: make it toggle - Test Method / Test Connection -->
+                </button>
+                <button id='businessUnitGeneralInterfaceButton19' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"
+                    [disabled]="screenIsViewOnly">
+                    <div style="width: 35px;">{{vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Export DCL / DML Modal -->
+<div class="modal" id="interfaceSelectOutputModal" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title " attr.title="{{vari[0].INTERFACE_SELECT_OUTPUT}}">
+                    <div class="fixed-length" style="width: 270px;">{{vari[0].INTERFACE_SELECT_OUTPUT}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12 col-sm-12">
+                        <label>
+                            <input id='businessUnitGeneralInterface20' type="checkbox" attr.title="{{vari[0].DEFAULT_DCL_DML_HINT}}" [(ngModel)]="exportDefaultDclDml" tipTrueFalseValue trueValue="T" falseValue="F"
+                            (focus)="helpModalListener(vari[0].DEFAULT_DCL_DML, 'DEFAULT_DCL_DML', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:36')"> 
+                            {{vari[0].DEFAULT_DCL_DML}}  
+                        </label>
+                    </div>
+                </div>   
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <label>
+                            <input id='businessUnitGeneralInterface21' type="checkbox" attr.title="{{vari[0].INCLUDE_OPTIONAL_DELETION_TRACKING_HINT}}" [(ngModel)]="exportOptionalDeletionTracking"
+                            tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].INCLUDE_OPTIONAL_DELETION_TRACKING, 'INCLUDE_OPTIONAL_DELETION_TRACKING', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:37')"> 
+                            {{vari[0].INCLUDE_OPTIONAL_DELETION_TRACKING}}  
+                        </label>
+                    </div>
+                </div>  
+            </div>    
+            <div class="modal-footer">
+                <button id='businessUnitGeneralInterfaceButton20' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].EXPORT}}"
+                     [disabled]="exportDefaultDclDml == 'F' && exportOptionalDeletionTracking == 'F'">
+                    <div style="width: 35px;">{{vari[0].EXPORT}}</div>
+                </button>
+                <button id='businessUnitGeneralInterfaceButton21' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                    <div style="width: 35px;">{{vari[0].CANCEL}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Agent Administration Modal -->
+<div class="modal" id="agentAdministrationModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ vari[0].AGENT_ADMINISTRATION }}</h5>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <label>{{vari[0].AGENT_ADMINISTRATION_DESC}}</label>
+                </div>
+                <div class="row equal-margin">
+                    <div class="row" *ngFor="let agentAdminInfo of getFilterAgentAdministrationInfoList('TOQA')">
+                            <div class="col-md-12">
+                                <div class="col-md-4">
+                                    <label>{{agentAdminInfo.agentType == 'Contract'? 'Project' : agentAdminInfo.agentType}}:</label>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>{{vari[0].ENABLE}}:</label>
+                                    <input id='businessUnitGeneralInterface22' type="checkbox" [(ngModel)]="agentAdminInfo.enableAgent" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateAgentAdministration()">
+                                </div>
+                            </div>
+                    </div> 
+                    <div class="row" *ngFor="let agentAdminInfo of getFilterAgentAdministrationInfoList('QATO')">
+                        <div class="col-md-12">
+                            <div class="col-md-4">
+                                <label>{{agentAdminInfo.agentType== 'MaterialTransactions'? 'Material Transactions' : agentAdminInfo.agentType}}:</label>
+                            </div>
+                            <div class="col-md-6">
+                                <label>{{vari[0].ENABLE}}:</label>
+                                <input id='businessUnitGeneralInterface23' type="checkbox" [(ngModel)]="agentAdminInfo.enableAgent" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateAgentAdministration()">
+                            </div>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='businessUnitGeneralInterfaceButton22' type="button" class="btn btn-primary" attr.title="{{vari[0].SAVE}}"
+                     [disabled]="!agentAdministrationUpdated" (click)="saveAgentAdministration()">
+                    <div style="width: 35px;">{{vari[0].SAVE}}</div>
+                </button>
+                <button id='businessUnitGeneralInterfaceButton23' type="button" class="btn btn-default" (click)="cancelAgentAdministration()" attr.title="{{vari[0].CANCEL}}">
+                    <div style="width: 35px;">{{vari[0].CANCEL}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<tip-security-group-find-form [lang]="vari[0]"  *ngIf="securityGroupFindForm.componentLoaded" (onOkClicked)="securityGroupFindFormGridClickOK($event)"></tip-security-group-find-form>
+<tip-notification-template-find-form [lang]="vari[0]" *ngIf="notificationTempFindForm.componentLoaded" 
+(onOkClicked)="notificationTemplateGridClickOK($event)" [moduleType]="'INTERFACE'">
+</tip-notification-template-find-form>

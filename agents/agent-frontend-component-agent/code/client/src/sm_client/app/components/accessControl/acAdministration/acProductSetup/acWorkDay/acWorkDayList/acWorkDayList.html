@@ -1,0 +1,18 @@
+<!-- --ignore-html-conversion -->
+<div id="" class="white-bk" (keyup)="$event.keyCode == 13 && runQuery()">
+    <div id="QueryParentId" class="white-bk">
+        <label for="start">{{vari[0].DATE_FROM}}</label>
+        <tip-date-field
+            inputId="start"
+            [(value)]="dateStart">
+        </tip-date-field>
+        <label for="end">{{vari[0].DATE_TO}}</label>
+        <tip-date-field
+            inputId="end"
+            [(value)]="dateEnd">
+        </tip-date-field>
+        <button id='acWorkDayListButton1' class="btn btn-primary btn-md" type="button" name="query" (click)="runQuery()">{{vari[0].QUERY}}</button>
+    </div>
+</div>  
+<tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
+</tip-code-maintenance-list>

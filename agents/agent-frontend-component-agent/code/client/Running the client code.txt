@@ -1,0 +1,14 @@
+Running the iFrame project:
+
+The project has 2 parts the 
+1) the client javascript code in the iframe respository.  
+2) the Java server code in the source respository.
+
+In the iframe repository folder run this in the command prompt
+
+gulp serve-dev
+
+Browsersync will open your browser to http://localhost:3000/
+
+In Netbeans select the TipQABase project.  Choose clean and build (by right click or the Run menu).  
+Once it's done building select the TipQAWeb project and press the Run Project or Debug Project button on the right side of the button bar.

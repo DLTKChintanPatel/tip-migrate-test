@@ -1,0 +1,43 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk" style="padding:20px">
+    <div class="row equal-margin">
+        <div class="col-md-6 col-sm-12">
+            <label>{{vari[0].PART_CRITICALITY_CODE}}</label>
+            <input type="text" maxlength="15" id="partCriticality" class="form-control" [(ngModel)]="record.partCriticalityCode"
+            [disabled]='domain.isScreenReadOnly || !domain.newRecord' (ngModelChange)="dataModified()" capitalize="true" name="partCriticality" autocomplete="off"
+            (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '1f9cd7298d4639f675f3660b05e312c2cbed7a320e75cee847292826f366b972:0')" />
+        </div>
+    </div>
+    <div class="row equal-margin">
+        <div class="col-md-6 col-sm-12">
+            <label>{{vari[0].DESCRIPTION}}</label>
+            <input id='partCriticalityCodeFormView1' type="text" maxlength="40" class="form-control" [(ngModel)]="record.partCriticalityDesc" [disabled]='domain.isScreenReadOnly' (ngModelChange)="dataModified()"
+            name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '1f9cd7298d4639f675f3660b05e312c2cbed7a320e75cee847292826f366b972:1')"/>
+        </div>
+    </div>
+    <div class="row equal-margin">
+        <div class="col-md-6 col-sm-12">
+            <label>{{vari[0].BUSINESS_UNIT}}</label>
+            <input id='partCriticalityCodeFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]='true' (ngModelChange)="dataModified()" name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '1f9cd7298d4639f675f3660b05e312c2cbed7a320e75cee847292826f366b972:2')" />
+        </div>
+    </div>
+    <div class="row equal-margin">
+        <div class="col-md-6 col-sm-12">
+            <div class="has-feedback">
+                <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                <input id='partCriticalityCodeFormView3' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
+                    autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '1f9cd7298d4639f675f3660b05e312c2cbed7a320e75cee847292826f366b972:3')" >
+            </div>
+        </div>
+    </div>
+    <div class="row equal-margin">
+        <div class="col-md-6 col-sm-12">
+            <div class="has-feedback">
+                <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                <input id='partCriticalityCodeFormView4' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/YYYY HH:mm:ss'}}" readonly name="none"
+                    autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1f9cd7298d4639f675f3660b05e312c2cbed7a320e75cee847292826f366b972:4')" >
+            </div>
+        </div>
+    </div>
+</div>

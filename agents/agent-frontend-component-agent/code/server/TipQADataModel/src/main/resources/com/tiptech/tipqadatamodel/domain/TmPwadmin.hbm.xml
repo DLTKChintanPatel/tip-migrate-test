@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.TmPwadmin" optimistic-lock="version" table="TM_PWADMIN">
+    <comment>Additional Training Management Security Parameters by Security Group.</comment>
+    <id name="tmPwadminPk" type="long">
+      <column name="TM_PWADMIN_PK" precision="10" scale="0"/>
+        <generator class="native">
+            <param name="sequence">TM_PWADMIN_SEQ</param>
+        </generator>
+    </id>
+    <property name="securityGroup" type="string">
+      <column length="10" name="SECURITY_GROUP" not-null="true">
+        <comment>Security Group: A user-defined alpha numeric code established to set security access within the system based on like functionality for the persons that
+                would be assigned to that group. A user can only be assigned to a single Security Group. Security Groups are the cornerstone of the security access within the
+                product.</comment>
+      </column>
+    </property>
+    <property name="modSpecificHlp" type="string">
+      <column length="1" name="MOD_SPECIFIC_HLP" not-null="true">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="modSpecificMotd" type="string">
+      <column length="1" name="MOD_SPECIFIC_MOTD" not-null="true">
+        <comment>Flag to denote whether members of the security group can maintain module specific Message Of The Day (MOTD)</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="personnelAccess" type="long">
+      <column name="PERSONNEL_ACCESS" not-null="true" precision="10" scale="0">
+        <comment>Personnel Access: When set to 0, the parameter limits query access to the Training system only by the individual's Personnel ID in his/ her department.
+                When set to 1, the individual can query with any Personnel ID in the department. When set to 2, the individual can query with any Peronnel ID in any
+                department.</comment>
+      </column>
+    </property>
+    <property name="editInstructorInfo" type="string">
+      <column length="1" name="EDIT_INSTRUCTOR_INFO" not-null="true">
+        <comment>Allow editing of Date Completed field on Course Information screen.</comment>
+      </column>
+    </property>
+    <property name="removePersonnelFromSchedule" type="string">
+      <column length="1" name="REMOVE_PERSONNEL_FROM_SCHEDULE" not-null="true">
+        <comment>Allow removal of personnel from the list of registered personnel for a course.</comment>
+      </column>
+    </property>
+    <property name="editScaFields" type="string">
+      <column length="1" name="EDIT_SCA_FIELDS" not-null="true">
+        <comment>Allow editing of Scheduled, Confirm and Attendance data fields on Course Schedule tab.</comment>
+      </column>
+    </property>
+    <property name="editReasonForAbsence" type="string">
+      <column length="1" name="EDIT_REASON_FOR_ABSENCE" not-null="true">
+        <comment>Allow editing of Reason field on Course Schedule tab to explain reason for absence.</comment>
+      </column>
+    </property>
+    <property name="alwSkillValidationOverride" type="string">
+      <column length="1" name="ALW_SKILL_VALIDATION_OVERRIDE" not-null="true">
+        <comment>True / False field, indicates whether a user can obtain a skill or change an expiration date without regard to class testing results.</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TM_PWADMIN_PK" ON "TM_PWADMIN" ("TM_PWADMIN_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TM_PWADMIN001" ON "TM_PWADMIN" ("SECURITY_GROUP", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "TM_PWADMIN_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "TM_PWADMIN_TRG" 
+      BEFORE INSERT ON TM_PWADMIN
+      FOR EACH ROW 
+       WHEN ((NEW.TM_PWADMIN_PK IS NULL) OR (NEW.TM_PWADMIN_PK &lt; 1)) BEGIN
+        :NEW.TM_PWADMIN_PK := TM_PWADMIN_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

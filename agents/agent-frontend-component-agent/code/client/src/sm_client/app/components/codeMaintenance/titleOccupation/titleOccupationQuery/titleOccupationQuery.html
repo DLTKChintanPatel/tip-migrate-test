@@ -1,0 +1,29 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class=" white-bk" style="padding:20px" (keyup)="$event.keyCode == 13 && performQuery()">
+    <div class="row">
+        <div class="col-md-8 col-sm-8">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" style="width:170px;">{{ vari[0].TITLE_OCCUPATION }}</label>
+                <input id='titleOccupationQuery1' type="text" maxlength="40" class="form-control" [(ngModel)]="titleOccupationQuery.personnelTitle" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].TITLE_OCCUPATION, 'Title_Occupation', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:0')" >
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;">{{ vari[0].DESCRIPTION }}</label>
+                <input id='titleOccupationQuery2' type="text" maxlength="80" class="form-control" [(ngModel)]="titleOccupationQuery.personnelTitleDesc" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:1')" >
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="pull-right">
+                <span *ngIf="showChildBUCheckBox()">
+                    <dx-check-box id='titleOccupationQueryCheckbox1' [(value)]="titleOccupationQuery.includeChildBU" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
+                </span>
+                <dx-check-box id='titleOccupationQueryCheckbox2' [(value)]="domain.active" class="dx-check-box-font-fix" 
+                    (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'cfcf58817a549828a51d3a32edf38f594f10e553c87dbfe65e91f8cf33a44efc:3')"></dx-check-box>
+                <label> {{vari[0].ACTIVE}}</label>
+                <button id='titleOccupationQueryButton1' class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
+                <button id='titleOccupationQueryButton2' class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+            </div>
+        </div>
+    </div>
+</div>

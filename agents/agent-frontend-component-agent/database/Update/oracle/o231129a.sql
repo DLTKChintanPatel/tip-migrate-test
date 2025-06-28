@@ -1,0 +1,184 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2023
+    mods by: Enosis
+       date: 11/29/2023
+   versions: 10.18
+      issue: 1979493
+       desc: Adding 'HOST_LAST_IMPORT_DATE' column into STG tables.
+*/
+
+
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+	
+BEGIN
+  filename := 'o231129a';
+  res := update_begin_step(filename, '10.18');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  
+	 
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_BOM_LOWER ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_BOM_UPPER ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_WO_PICK_LIST ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_WORK_ORDER_ROUTE_HEADER ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_WORK_ORDER_CUSTOMER ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_SERIAL_ASSIGN ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_PO_DISTRIBUTIONS ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_SERIAL_NUM ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_RECEIVER_DATES ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_CUSTOMER_SITES ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_CUSTOMER_SITE_CONTACTS ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_PO_LINE_ITEM_CLAUSE ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_VENDOR_SITES ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_PERSONNEL_BUM ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_PERSONNEL_BUM_JOB ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_NC_DETAIL ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_NC_SERIAL ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_GT_CAL_RESULT ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+	  
+	  BEGIN
+			EXECUTE IMMEDIATE 'ALTER TABLE STG_GT_CAL_STD_USED ADD HOST_LAST_IMPORT_DATE DATE DEFAULT SYSDATE NOT NULL';
+			EXCEPTION
+				WHEN column_exists THEN
+					NULL;
+	  END;
+		
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	
+    end;
+  End If;
+END;
+/
+EXIT;

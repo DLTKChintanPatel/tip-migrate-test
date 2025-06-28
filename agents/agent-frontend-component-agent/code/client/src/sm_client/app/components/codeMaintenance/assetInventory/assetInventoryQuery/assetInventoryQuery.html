@@ -1,0 +1,134 @@
+<!-- --ignore-html-conversion -->
+<!--<div class="white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && queryData()"> -->
+<div class="white-bk" *ngIf="vari && vari[0]" (keydown)="onKeyDown($event)">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button id='assetInventoryQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
+                <button id='assetInventoryQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].REQUESTING_EMPLOYEE}}</label>
+                        <input id='assetInventoryQuery1' [disabled]="domain.queryData.toolOptions != 'E'" type="text" class="form-control" [(ngModel)]="domain.queryData.outEmployee" (focus)="helpModalListener(vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:0')" capitalize="true" name="none" autocomplete="off"><span (click)="openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].GT_SUPPLIER}}</label>
+                        <div [hidden]="userData.restrictSupplier == null">
+                            <select id='assetInventoryQueryDropdown1' [disabled]="domain.queryData.toolOptions != 'S'" class="form-control" (blur)="validateSupplierAndGetSiteCodes()" [(ngModel)]="domain.queryData.supplier" 
+                            (focus)="helpModalListener(vari[0].GT_SUPPLIER, 'Supplier', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:1')" >
+                                <option *ngFor="item for item in domain.queryData.supplierList"></option>
+                            </select>
+                        </div>
+                        <div [hidden]="userData.restrictSupplier != null">
+                            <input id='assetInventoryQuery2' [disabled]="domain.queryData.toolOptions != 'S'" type="text" class="form-control" (blur)="validateSupplierAndGetSiteCodes()" list="supplierMRUList" [(ngModel)]="domain.queryData.supplier" name="none" autocomplete="off">
+                            <datalist id="supplierMRUList">
+                                <option *ngFor="supplierMRUData in supplierMRUValues" value="{{supplierMRUData}}"></option>
+                            </datalist>
+                            <span (click)="openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].SITE_CODE}}</label>
+                        <select id='assetInventoryQueryDropdown2' [disabled]="domain.queryData.toolOptions != 'S'" class="form-control" [(ngModel)]="domain.queryData.siteCode" 
+                        (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:2')" >
+                            <option *ngFor="let siteCodeList of domain.queryData.siteCodeList" [value]="siteCodeList">{{siteCodeList}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                        <input id='assetInventoryQuery3' [disabled]="domain.queryData.toolOptions != 'N'" type="text" class="form-control" [(ngModel)]="domain.queryData.stockRoomLocation" capitalize="true"
+                        name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:3')" >
+                        <span (click)="openStockRoomLocFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
+                        <input id='assetInventoryQuery4' type="text" class="form-control" [(ngModel)]="domain.queryData.itemNumber" capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:4')" >
+                        <span (click)="openAssetNumberFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border">{{vari[0].DATE_OF_INVENTORY}}</legend>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="wrap-lablel">{{vari[0].FROM}}</label>
+                                <tip-date-field
+                                    inputId="assetInventoryQuery5"
+                                    className="form-control"
+                                    [(value)]="domain.queryData.dateOfInventory"
+                                    (onFocusIn)="helpModalListener(vari[0].FROM, 'Date_of_Inventory', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:5')">
+                                </tip-date-field>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="wrap-lablel">{{vari[0].TO}}</label>
+                                <tip-date-field
+                                    inputId="assetInventoryQuery6"
+                                    className="form-control"
+                                    [(value)]="domain.queryData.dateOfInventoryTo"
+                                    (onFocusIn)="helpModalListener(vari[0].TO, 'Date_of_Inventory', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:6')">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].TOOL_INV_OPTIONS}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input id='assetInventoryQuery7' type="radio" [(ngModel)]="domain.queryData.toolOptions" (ngModelChange)="updateInventryOption()" value="E" (focus)="helpModalListener(vari[0].CHECKOUT_BY_EMPLOYEE, 'Asset_Inventory_Options', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:7')"/>
+                                    <label>{{vari[0].CHECKOUT_BY_EMPLOYEE}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input id='assetInventoryQuery8' type="radio" [(ngModel)]="domain.queryData.toolOptions" (ngModelChange)="updateInventryOption()" value="S" (focus)="helpModalListener(vari[0].CHECKOUT_TO_SUPPLIER, 'Asset_Inventory_Options', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:8')"/>
+                                    <label>{{vari[0].CHECKOUT_TO_SUPPLIER}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input id='assetInventoryQuery9' type="radio" [(ngModel)]="domain.queryData.toolOptions" (ngModelChange)="updateInventryOption()" value="N" (focus)="helpModalListener(vari[0].TOOLS_NOT_CHECKEDOUT, 'Asset_Inventory_Options', '3e1c034c9dc2b1dbad8bc79e0d59035fa851f94f015edd7de28558d38c91ebd3:9')"/>
+                                    <label>{{vari[0].TOOLS_NOT_CHECKEDOUT}}</label>
+                                </div>
+                            </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-supplier-find-form [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-stock-room-loc-find-form [lang]="vari[0]" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-loc-find-form>

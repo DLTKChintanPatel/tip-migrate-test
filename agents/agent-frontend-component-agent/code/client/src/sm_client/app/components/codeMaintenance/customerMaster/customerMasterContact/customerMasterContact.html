@@ -1,0 +1,124 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid
+                    [gridContainer]="gridListContainer"
+                    [gridConfig]="gridListConfig"
+                    [results]="siteDataList"
+                    [stateGenericName]="gridListGenericName"
+                    [gridHelper]="gridHelper"
+                    [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+    <br/><br/>
+    <div class="row ">
+        <div class="col-md-6 col-sm-12">
+            <div class="pull-right">
+                <button id='customerMasterContactButton1' class="btn" [disabled]="!allowPrev()"
+                        (click)="firstRecord()">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button id='customerMasterContactButton2' class="btn" [disabled]="!allowPrev()" (click)="prevRecord()">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button id='customerMasterContactButton3' class="btn" [disabled]="!allowNext()"
+                        (click)="nextRecord()">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button id='customerMasterContactButton4' class="btn" [disabled]="!allowNext()" (click)="lastRecord()">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+                <button id='customerMasterContactButton5' class="btn"
+                        [disabled]="(contactDataEdited == true || currentScreenViewOnly)"
+                        (click)="addContact()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='customerMasterContactButton6' class="btn"
+                        [disabled]="(contactDataEdited == true || !(siteDataList?.length != 0)  || currentScreenViewOnly)"
+                        (click)="deleteContact()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='customerMasterContactButton7' class="btn"
+                        [disabled]="contactDataEdited == false || currentScreenViewOnly"
+                        (click)="saveContact()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='customerMasterContactButton8' class="btn"
+                        [disabled]="contactDataEdited == false || currentScreenViewOnly"
+                        (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="row">
+            <div class="col-md-7 col-sm-12">
+                <div class="equal-margin">
+                    <label class="wrap-lablel">{{vari[0].FIRST_NAME}}</label>
+                    <input id='customerMasterContact1' type="text" maxlength="40" class="form-control"
+                           [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
+                           [(ngModel)]="selectedContact.firstName" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:0')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-7 col-sm-12">
+                <div class="equal-margin">
+                    <label class="wrap-lablel">{{vari[0].LAST_NAME}}</label>
+                    <span class="required">*</span>
+                    <input id='customerMasterContact2' type="text" maxlength="50" class="form-control"
+                           [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
+                           [(ngModel)]="selectedContact.lastName" required name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:1')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-7 col-sm-12">
+                <div class="equal-margin">
+                    <label class="wrap-lablel">{{vari[0].PHONE}}</label>
+                    <input id='customerMasterContact3' type="text" maxlength="25" class="form-control"
+                           [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
+                           [(ngModel)]="selectedContact.phoneNumber" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].PHONE, 'Phone', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:2')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-7 col-sm-12">
+                <div class="equal-margin">
+                    <label class="wrap-lablel">{{vari[0].FAX_NUMBER}}</label>
+                    <input id='customerMasterContact4' type="text" maxlength="25" class="form-control"
+                           [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
+                           [(ngModel)]="selectedContact.faxNumber" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].FAX_NUMBER, 'Fax', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:3')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-7 col-sm-12">
+                <div class="equal-margin">
+                    <label class="wrap-lablel">{{vari[0].EMAIL}}</label>
+                    <input id='customerMasterContact5' type="text" maxlength="240" class="form-control"
+                           [disabled]="isContactFieldDisabled()" (ngModelChange)="dataModified()"
+                           [(ngModel)]="selectedContact.emailAddress" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].EMAIL, 'Email_Address', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:4')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-7 col-sm-12">
+                <div class="equal-margin">
+                    <label class="wrap-lablel">{{vari[0].HOST_CONTACT_ID}}</label>
+                    <input id='customerMasterContact6' type="text" maxlength="20" class="form-control" (ngModelChange)="dataModified()"
+                           [(ngModel)]="selectedContact.hostContactId" readonly name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].HOST_CONTACT_ID, 'Host_Contact_ID', '14728e3954137fa968eeaa9a0e1bb9c76a6f2d98992c43903d41b23c1cb31ad6:5')">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,201 @@
+<!-- --ignore-html-conversion -->
+<style>
+    .module-setup fieldset {
+        padding: 16px;
+    }
+    .module-setup fieldset legend {
+        margin-bottom: 4px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+<div class="modal" id="gageAndToolModule" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-center">{{ vari[0].GAGE_AND_TOOL_SETUP }}</h3>
+            </div>
+            <div class="modal-body module-setup" *ngIf='gageAndTool'>
+                <fieldset>
+                    <legend>{{ vari[0].GENERAL_GT_SETUP }}</legend>
+                    <div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox1' (value)='true' [(ngModel)]='gageAndTool.modSpecificMotd'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY }}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].GT_MASTER }}</legend>
+                    <div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox2' (value)='true' [(ngModel)]='gageAndTool.allowMaintainRecalcStatus'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_MAINTAIN_GT_MASTER_WITH_RECALCULATE_CALIBRATION_DUE_TOOL_STATUS
+                                }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox3' (value)='true' [(ngModel)]='gageAndTool.allowEditRecalcDueDate'
+                                    [disabled]="viewOnlyUser || gageAndTool.allowMaintainRecalcStatus "></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_MODIFY_BASELINE_DATE_FOR_RECALCULATE_CALIBRATION_DUE }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox4' (value)='true' [(ngModel)]='gageAndTool.allowEditDueDate'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_DATE_OF_EXPECTED_RETURN_FIELD }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox5' (value)='true' [(ngModel)]='gageAndTool.allowEditCalPf'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_CALIBRATION_INSPECTION_PASS_OR_FAIL }}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].PROPERTY_RECORD_TAB }}</legend>
+                    <div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox6' (value)='true' [(ngModel)]='gageAndTool.editInventoryFields'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_FIELDS_IN_THE_INVENTORY_GROUP_BOX }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox7' (value)='true' [(ngModel)]='gageAndTool.editContractFields'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_FIELDS_IN_THE_CONTRACT_GROUP_BOX }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox8' (value)='true' [(ngModel)]='gageAndTool.allowEditInvLastAccounted'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_ACCOUNTED_FOR_DURING_LAST_INVENTORY }}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].GT_PROCESS }}</legend>
+                    <div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox9' (value)='true' [(ngModel)]='gageAndTool.allowCalibrationInspection'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_CALIBRATION_INSPECTION }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox10' (value)='true' [(ngModel)]='gageAndTool.editClosedCal'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_CLOSED_CALIBRATION }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox11' (value)='true' [(ngModel)]='gageAndTool.insertCriteria'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_INSERT_EDIT_DELTE_OF_CRITERIA_STEPS_FROM_EXISTING_STARTED_OR_COMPLETED_CALIBRATION_PREVENTIVE_MAINTENANCE_INSPECTIONS
+                                }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox12' (value)='true' [(ngModel)]='gageAndTool.allowPreventMaint'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_PREVENTIVE_MAINTENANCE }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox13' (value)='true' [(ngModel)]='gageAndTool.allowEditClosedPm'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_CLOSED_PREVENTIVE_MAINTENANCE }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox14' (value)='true' [(ngModel)]='gageAndTool.allowPrintCert'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_PRINT_CALIBRATION_CERTIFICATE }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox15' (value)='true' [(ngModel)]='gageAndTool.alwRvrsRvsCal'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USERS_TO_REVERSE_CALIBRATION }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox16' (value)='true' [(ngModel)]='gageAndTool.alwRvrsRvsPm'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USERS_TO_REVERSE_PREVENTIVE_MAINTENANCE }}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].TRANSACTIONS }}</legend>
+                    <div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox17' (value)='true' [(ngModel)]='gageAndTool.allowToolTypeTransfer'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_TRANSFER_OF_TOOLS_BETWEEN_TOOL_TYPES }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox18' (value)='true' [(ngModel)]='gageAndTool.allowSubToolDeletion'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_DELETE_SUB_TOOLS_FROM_A_TEST_STATION_TO_PERFORM_A_PARTIAL_INSPECTION
+                                }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox19' (value)='true' [(ngModel)]='gageAndTool.limitRepairToCurrGtype'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].LIMIT_TOOL_REPAIR_TRANSACTIONS_TO_CURRENT_GT_TYPE }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='gageAndToolModuleCheckbox20' (value)='true' [(ngModel)]='gageAndTool.allowEditViewTransaction'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_VIEW_TRANSACTIONS }}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="row">
+                    <div class="col-sm-6 text-right">
+                        <button id="okButton" type="button" [disabled]="viewOnlyUser" class="btn btn-primary"
+                            (click)="performUpdate()" attr.title="{{vari[0].OK}}"> {{vari[0].OK }} </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button id='gageAndToolModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
+                            attr.title="{{vari[0].CANCEL}}"> {{vari[0].CANCEL}} </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

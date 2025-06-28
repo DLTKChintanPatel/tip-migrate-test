@@ -1,0 +1,34 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="CLAUSE_TO_COMMON_RELATION" [lang]="vari[0]" [domain]="domain">
+    
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
+    [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+    
+    <div class="row" headerFields>
+        <div class="col-md-6 col-sm-5">
+            <div class="row">
+                <div class="col-md-4">
+                    <label>{{vari[0].CLAUSE_CODE}}</label>
+                </div>
+                <div class="col-md-5">
+                    <input type="text" id="clauseCode" class="form-control" [value]="domain.currentSelectedRecord?.clauseCode" readonly name="clauseCode" name="clauseCode" autocomplete="off" (focus)="helpModalListener(vari[0].CLAUSE_CODE, 'Clause_Code')">
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-sm-5">
+            <div class="row">
+                <div class="col-md-5">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input type="text" id="clauseDesc" class="form-control" [value]="domain.currentSelectedRecord?.clauseDesc" readonly name="clauseCode" name="clauseDesc" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')">
+                </div>
+             </div>
+        </div>       
+    </div>
+
+</tip-code-maintenance>

@@ -1,0 +1,74 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { UIRouter } from '@uirouter/angular';
+import { SkipLotService } from './skipLot.service';
+import { RiParametersDomain } from '../riParameters.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { RiParametersCommonController } from '../riParametersCommon.controller';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { RiParametersService } from '../riParameters.service';
+@Component({
+    selector: 'ri-parameters-skip-lot',
+    templateUrl: './skipLot.html'
+})
+export class SkipLot extends RiParametersCommonController implements OnInit, OnDestroy {
+    skipLotService: SkipLotService;
+    angularDataService: AngularDataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    checkBoxes: string[];
+
+    loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindFormComponent.componentSetter(element);
+    }
+
+    constructor(skipLotService: SkipLotService,
+            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
+            riParametersService: RiParametersService) {
+        super("skipLot", riParametersService, riParametersDomain, tipSharedService);
+
+        this.skipLotService = skipLotService;
+        this.domain = riParametersDomain;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.checkBoxes = [
+            'skipactive',
+            'skipLotReject',
+            'skipLotScrap',
+            'skipLotMrb',
+        ];
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    openLoginIdForm() {
+        this.loginIdFindFormComponent.loadComponent()
+        .then(component => {
+            component.showFindForm();
+        });
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData: LoginIdFindFormEvent) {
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this.domain.currentSelectedRevision.skipLotEmailTo = selectedRowsData[0].loginId;
+            this.valueChanged();
+        }
+    }
+
+    dateValueChanged() {
+        this.domain.currentSelectedRevision.skipLotRunDate = dateToFrmtDate(this.domain.currentSelectedRevision.skipLotRunDate);
+        this.valueChanged();
+    }
+}

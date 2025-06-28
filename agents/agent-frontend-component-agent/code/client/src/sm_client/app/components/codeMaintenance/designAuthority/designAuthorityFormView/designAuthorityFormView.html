@@ -1,0 +1,50 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].DESIGN_AUTHORITY}}</label>
+                <input id='designAuthorityFormView1' type="text" maxlength="10" [disabled]="domain?.viewOnly || domain?.currentSelectedRecord?.RStatus == 'I' || domain?.newRecord != true || readOnly"
+                class="form-control uppercase" [(ngModel)]="record.designAuthority" (change)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESIGN_AUTHORITY, 'Design_Authority', '27dfd7ecf1275e24889dc66c79fd214873505162e981233f2f94966fed706855:0')" >
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].DESCRIPTION}}</label>
+                <input id='designAuthorityFormView2' type="text" maxlength="30" [disabled]="domain?.viewOnly || domain?.currentSelectedRecord?.RStatus == 'I' || record?.businessUnit != userData.businessUnit || readOnly"
+                class="form-control" [(ngModel)]="record.description" (change)="domain.recordIsEdited()" autocomplete="off"  name="none"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '27dfd7ecf1275e24889dc66c79fd214873505162e981233f2f94966fed706855:1')" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2 col-sm-6">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].BUSINESS_UNIT}}</label>
+                <input id='designAuthorityFormView3' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '27dfd7ecf1275e24889dc66c79fd214873505162e981233f2f94966fed706855:2')" >
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].REVISED_BY}}</label>
+                <input id='designAuthorityFormView4' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
+                    autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '27dfd7ecf1275e24889dc66c79fd214873505162e981233f2f94966fed706855:3')">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label>{{vari[0].DATE_REVISED}}</label>
+                <input id='designAuthorityFormView5' type="text" class="form-control" [(ngModel)]="record.dateRevised" readonly name="none"
+                    autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '27dfd7ecf1275e24889dc66c79fd214873505162e981233f2f94966fed706855:4')" >
+            </div>
+        </div>
+    </div>
+</div>

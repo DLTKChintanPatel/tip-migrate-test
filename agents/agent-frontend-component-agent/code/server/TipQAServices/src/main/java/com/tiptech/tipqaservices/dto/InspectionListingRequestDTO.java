@@ -1,0 +1,273 @@
+//Matthew P Menze - Saturn Systems - 2015
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
+import java.lang.reflect.Field;
+import static java.util.Objects.isNull;
+
+public class InspectionListingRequestDTO extends UserLoginResponseDTO implements TipQADataModelIF {
+
+    private long ipRecordPk;
+    private long ipsn;
+    private String orderNum;
+    private String operation;
+    private String partNum;
+    private Integer stepOrder;
+    private Integer subStepOrder;
+    private String[] serials;
+    private String ipType;
+    private Integer lotQty;
+    private String location;
+    private String factory;
+    private String workCenter;
+    private String drawingRev;
+    private Integer releaseNum;
+    private String warehouse;
+    private String programCode;
+    private String[] processCodes;
+    private String commRefNum;
+    private String partGroup;
+    private String attribute;
+    private String inspectionType;
+    private Boolean lockRecord;
+
+    public InspectionListingRequestDTO() {
+        super();
+    }
+    public String getOrderNum() {
+        return orderNum;
+    }
+
+    public void setOrderNum(String orderNum) {
+        this.orderNum = orderNum;
+    }
+
+    public String getOperation() {
+        return operation;
+    }
+
+    public void setOperation(String operation) {
+        this.operation = operation;
+    }
+
+    public String getPartNum() {
+        return partNum;
+    }
+
+    public void setPartNum(String partNum) {
+        this.partNum = partNum;
+    }
+
+    public Integer getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(Integer stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public Integer getSubStepOrder() {
+        return subStepOrder;
+    }
+
+    public void setSubStepOrder(Integer subStepOrder) {
+        this.subStepOrder = subStepOrder;
+    }
+
+    public String[] getSerials() {
+        return serials;
+    }
+
+    public void setSerials(String[] serials) {
+        this.serials = serials;
+    }
+
+    public String getIpType() {
+        return ipType;
+    }
+
+    public void setIpType(String ipType) {
+        this.ipType = ipType;
+    }
+
+    public Integer getLotQty() {
+        if (lotQty == null) {
+            setLotQty(0);
+        }
+        return lotQty;
+    }
+
+    public void setLotQty(Integer lotQty) {
+        this.lotQty = lotQty;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getFactory() {
+        return factory;
+    }
+
+    public void setFactory(String factory) {
+        this.factory = factory;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getDrawingRev() {
+        return drawingRev;
+    }
+
+    public void setDrawingRev(String drawingRev) {
+        this.drawingRev = drawingRev;
+    }
+
+    public Integer getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Integer releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getProgramCode() {
+        return programCode;
+    }
+
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
+    }
+
+    public String[] getProcessCodes() {
+        return processCodes;
+    }
+
+    public void setProcessCodes(String[] processCodes) {
+        this.processCodes = processCodes;
+    }
+
+    public String getCommRefNum() {
+        return commRefNum;
+    }
+
+    public void setCommRefNum(String commRefNum) {
+        this.commRefNum = commRefNum;
+    }
+
+    public String getPartGroup() {
+        return partGroup;
+    }
+
+    public void setPartGroup(String partGroup) {
+        this.partGroup = partGroup;
+    }
+
+    public long getIpRecordPk() {
+        return ipRecordPk;
+    }
+
+    public void setIpRecordPk(long ipRecordPk) {
+        this.ipRecordPk = ipRecordPk;
+    }
+
+    public long getIpsn() {
+        return ipsn;
+    }
+
+    public void setIpsn(long ipsn) {
+        this.ipsn = ipsn;
+    }
+
+    public String getAttribute() {
+        return attribute;
+    }
+
+    public void setAttribute(String attribute) {
+        this.attribute = attribute;
+    }
+
+    public String getInspectionType() {
+        return inspectionType;
+    }
+    public void setInspectionType(String inspectionType) {
+        this.inspectionType = inspectionType;
+    }
+
+    public Boolean getLockRecord() {
+        return lockRecord;
+    }
+
+    public void setLockRecord(Boolean lockRecord) {
+        this.lockRecord = lockRecord;
+    }   
+    
+    @Override
+    public boolean validate() throws Exception {
+        boolean result = super.validate();
+        if (result && (ipsn == 0)) {
+            /**
+             * Login ID, Business Unit, order num, operation,
+             * step order, sub step order, serials, lot quantity, and 
+             * ip type cannot be null.
+             * They are mandatory for IP Inspection request. 
+             * Login ID has already been validated.
+             * Lot Qty must be populated if there are no serial numbers. 
+             * InspectionType can be either blank, null, "L", "R", or "E".  First Article "F" is not supported. 
+             */
+            if ((getBusinessUnit() == null) || (orderNum == null) || (operation == null) || (getMasterBusinessUnit() == null)
+                    || (stepOrder == null) || (subStepOrder == null) //|| (serials == null)
+                    || (lotQty == null && (serials == null || serials.length == 0)) || (ipType == null)
+                    || ((inspectionType != null) && (!"".equalsIgnoreCase(inspectionType)) && (!"L".equalsIgnoreCase(inspectionType)) && (!"E".equalsIgnoreCase(inspectionType)) && (!"R".equalsIgnoreCase(inspectionType)))) {
+                String message = "IPInspection request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit() + "\nWO Number : " + orderNum + "\nOperation : " + operation + "\nStep Order : " + stepOrder + "\nSub-step order : " + subStepOrder + "\nLot Quantity : " + lotQty + "\nIP Type : " + ipType + "\nInspection Type : " + inspectionType + ".  Accepted Inspection Type values are L, E, R, null or blank.";
+                throw new IllegalArgumentException(message);
+            }
+            result = true;
+        }
+        return result;
+    }
+    
+    @Override
+    public String toString() {
+        StringBuilder strBuilder = new StringBuilder(100);
+        strBuilder.append(this.getClass().getCanonicalName());
+        strBuilder.append(" STARTS \n");
+        strBuilder.append(super.toString());
+        for (Field field : this.getClass().getDeclaredFields()){
+            try {
+                field.setAccessible(true);
+                strBuilder.append(field.getName());
+                strBuilder.append(" : ");
+                if (!isNull(field.get(this))){
+                    strBuilder.append(field.get(this).toString());
+                } else {
+                    strBuilder.append("null");
+                }
+                strBuilder.append("\n");
+            } catch (IllegalArgumentException | IllegalAccessException e) {
+                //do nothing since this method is only for logging
+            }
+        }
+        strBuilder.append(this.getClass().getCanonicalName());
+        strBuilder.append(" ENDS \n");
+        return strBuilder.toString();
+    }
+}

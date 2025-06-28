@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.IpTypeExt" optimistic-lock="version" table="IP_TYPE_EXT">
+        <comment></comment>
+        <id name="ipTypePk" type="long">
+            <column name="IP_TYPE_PK" precision="10" scale="0"/>
+            <generator class="foreign">
+                <param name="property">ipType</param>
+            </generator>
+        </id>
+        <one-to-one name="ipType" constrained="true"/>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="typeCode" type="string">
+            <column name="TYPE_CODE" length="10" not-null="true">
+                <comment>Type Code: The user-defined record types. A two position alpha character field.</comment>
+            </column>
+        </property>
+        <property name="typeRev" type="long">
+            <column name="TYPE_REV" not-null="true" precision="10" scale="0">
+                <comment>Revision: An alpha character denoting the number of times the type has been revised from one or more statuses and reprocessed in the system.</comment>
+            </column>
+        </property>
+        <property name="invokeTraceabilityControlIp" type="string">
+            <column name="INVOKE_TRACEABILITY_CONTROL_IP" length="1" not-null="true" default="'P'">
+                <comment>Allow user to control the validation of IP Traceability. The options are:N = No validation. If this
+                    value is selected, the user can complete IP creation without any traceability validation .M = Message. If this value is selected, the user will see a warning message
+                    if traceability validation fails.The user will have a choice of overriding the warning message and choose to create IP.P = Prevent. If this value is selected,
+                    the user will see an error message window if traceability validation fails
+                </comment>
+            </column>
+        </property>
+        <property name="promptUserForComInpRev" type="string">
+            <column length="1" name="PROMPT_USER_FOR_COM_INP_REV" not-null="true" default="'F'"/>
+        </property>
+        <property name="forceReversalComment" type="string">
+            <column length="1" name="FORCE_REVERSAL_COMMENT" not-null="true" default="'F'"/>
+        </property>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "IP_TYPE_EXT_PK" ON "IP_TYPE_EXT" ("IP_TYPE_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+
+</hibernate-mapping>

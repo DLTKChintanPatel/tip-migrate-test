@@ -1,0 +1,28 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="col-sm-6">
+            <div class="white-bk" (keyup.enter)="queryData()">
+                <div class="row equal-margin">
+                    <div class="col-ms-6 col-sm-12">
+                        <label>{{vari[0].CHANGE_DISPOSITION}}</label>
+                        <input id='changeDispositionQuery1' type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.changeDisposition" autocomplete="off" name="changeDispositionCode" capitalize="true"
+                        (focus)="helpModalListener(vari[0].CHANGE_DISPOSITION, 'Disposition_Code', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:030')" />
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-ms-6 col-sm-12">
+                        <label>{{vari[0].DESCRIPTION}}</label>
+                        <input id='changeDispositionQuery2' type="text" class="form-control" maxlength="255" [(ngModel)]="domain.queryData.changeDispositionDesc" autocomplete="off"  name="changeDispositionCodeDesc"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:031')" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

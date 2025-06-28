@@ -1,0 +1,104 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].PRIORITY}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <select id='riPriorityByPoLineNumberFormViewDropdown1' [(ngModel)]="record.inspPriority" class="form-control" [disabled]="readOnly" (change)="codeMaintenanceFormViewComponent.valueChanged()"
+                            (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:0')" >
+                            <option *ngFor="let item of priorityComboList" value="{{item}}">{{item}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].PO_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input id='riPriorityByPoLineNumberFormView1' type="text" class="form-control" [(ngModel)]="record.poNumber" list="poNumberMRUList" [disabled]='readOnly || !domain.newRecord'
+                                (change)="codeMaintenanceFormViewComponent.valueChanged()" maxlength="16" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:1')" />
+                            <span (click)="openPoNumberFindForm()" [hidden]="readOnly || !domain.newRecord" style="pointer-events: auto;cursor:pointer;"
+                                class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="poNumberMRUList">
+                                <option *ngFor="let mruData of poNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].PO_LINE_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input id='riPriorityByPoLineNumberFormView2' type="text" validate-number step="1" class="form-control" [(ngModel)]="record.lineNumber" [disabled]='readOnly || !domain.newRecord'
+                            (change)="codeMaintenanceFormViewComponent" max="9999999999" onkeypress="if(this.value.length == 10) return false;"
+                            (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:2')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].DATE_PRIORITY_ENDS}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <tip-date-field
+                            inputId="riPriorityByPoLineNumberFormView3"
+                            className="form-control"
+                            [(value)]="record.clearDate" 
+                            [readOnly]="readOnly" 
+                            (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:3')">
+                        </tip-date-field>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].DATE_ADDED_TO_SYSTEM}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input id='riPriorityByPoLineNumberFormView4' type="text" class="form-control" [(ngModel)]="record.dateAdded" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:4')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].ADDED_BY}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input id='riPriorityByPoLineNumberFormView5' type="text" class="form-control" [(ngModel)]="record.addedBy" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].ADDED_BY, 'Added_By', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:5')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].DATE_REVISED}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input id='riPriorityByPoLineNumberFormView6' type="text" class="form-control" [(ngModel)]="record.editDate" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:6')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2 col-sm-4">
+                        <label class="pull-right">{{vari[0].REVISED_BY}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <input id='riPriorityByPoLineNumberFormView7' type="text" class="form-control" [(ngModel)]="record.editBy" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '7b2d23422640aab953850e45838b6095ec08230bd6936efe74ae33e2f27d6fa0:7')"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-form-view>
+
+<tip-po-number-find-form
+    [lang]="vari[0]" (onOkClicked)="poNumberFindFormClickOk($event)">
+</tip-po-number-find-form>

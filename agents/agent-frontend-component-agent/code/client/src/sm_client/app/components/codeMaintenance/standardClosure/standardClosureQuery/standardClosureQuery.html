@@ -1,0 +1,19 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input id='standardClosureQuery1' type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.shortDesc" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f5b183f36d06269d08a0f9fac4c48622dcc0865e5ef653595a57a840d5e16afd:1')" >
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

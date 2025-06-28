@@ -1,0 +1,56 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <tip-grid #segmentRelationGrid
+                              [gridContainer]="eventSegmentRelListGridContainer"
+                              [gridConfig]= "eventSegmentRelListGridConfig"
+                              [results]= "eventSegmentRelList"
+                              [stateGenericName]="eventSegmentRelListGenericName"
+                              [gridHelper]="segRelationGridHelper"
+                              [templates]="[
+                              {templateName: 'relatedPNViewTemplate', template: relatedPNViewTemplate},
+                              ]"
+                [lang]= "vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<!--Related Part Numbers Modal-->
+<div class="modal" #relParts tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h4 class="modal-title">{{vari[0].RELATED_PART_NUMBERS}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button id='eventsSegmentRelationButton1' type="button" class="btn btn-primary pull-right" data-dismiss="modal" [attr.title]="vari[0].OK">{{vari[0].OK}}</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tip-grid #partsRelationModalGrid
+                            [gridContainer]="eventSegmentRelPartsListGridContainer"
+                            [gridConfig]="eventSegmentRelPartsListGridConfig"
+                            [results]="eventSegmentRelPartsList"
+                            [stateGenericName]="eventSegmentRelPartsListGenericName"
+                            [gridHelper]="partRelationGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #relatedPNViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options.data" class="glyphicon glyphicon-info-sign"
+           (click)="openEventSegmentRelPartsModal(options.rowIndex)"></i>
+    </div>
+</ng-template>

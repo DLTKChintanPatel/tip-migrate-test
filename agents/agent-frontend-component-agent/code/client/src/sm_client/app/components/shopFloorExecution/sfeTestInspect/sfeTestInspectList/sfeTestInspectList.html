@@ -1,0 +1,31 @@
+<div class="container-fluid white-bk" >
+    <div class="row">
+        <div class="col-xs-7 col-md-7 h2 margin2">{{vari[0].T_I_LISTING}}</div>
+        <div class="col-xs-2 col-md-2 margin2"><label  id="WarningLabel" [hidden]="!(!userHasSkillLevel || selectedPartOnHold)" >{{disabledMessage}}</label></div>
+        <div class="col-xs-3 col-md-3">
+            <button type="button" id="createTestInspect" class="btn btn-primary" [disabled]="!userHasSkillLevel || selectedPartOnHold || disableCreatetest" (click)="navToTestInspectDetail()">{{vari[0].CREATE_TEST_INSPECTION}}</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid #sfeTestInspectionGrid 
+                [gridContainer]="sfeTestInspectionGridContainer" 
+                [gridConfig]="sfeTestInspectionGridConfig"
+                [results]="sfeTestInspectionGridData" 
+                [lang]="vari[0]"
+                [templates]="[{
+                    templateName: 'operatorViewTemplate',
+                    template: operatorViewTemplate
+                }]">
+            </tip-grid>
+      </div>
+    </div>
+
+<ng-template #operatorViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.operator}}
+        <i *ngIf="options.data.operator" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.data.operator, vari[0].COMPLETED_BY, 'ASSIGNTO')"></i>
+    </div>
+</ng-template>
+
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>

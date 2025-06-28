@@ -1,0 +1,34 @@
+import { Injectable } from "@angular/core";
+import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
+
+type EventType = "INITIALIZE_PO_DETAIL_CRON" | "SAVE_PO_DETAIL_CHANGES" | "CANCEL_PO_DETAIL_CHANGES";
+
+@Injectable({
+   providedIn: 'root'
+})
+export class BusinessUnitPoDetailDomain extends EventQueueService<EventType,any> implements DomainInterface {
+
+    recordEdited: boolean;
+    agentData: AgentInfoDTO;
+    
+    constructor() {
+        super();
+        this.clear();
+    }
+    
+    onBusinessUnitUpdated(userData: any) {}
+
+    shouldClear(userData: any): boolean {
+        return false;
+    }
+
+
+    clear(): void {
+      
+        this.recordEdited = false;
+        this.agentData = {};
+      
+    }
+
+}

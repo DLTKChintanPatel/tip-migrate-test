@@ -1,0 +1,19 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+  <generic-approval
+  [planItem]="'ROUTING'"
+  [planNumber]="domain.routingData.gRouteCode?.planNumber"
+  [planRevision]="domain.routingData.gRouteCode?.planRevision"
+  [businessUnit]="domain.routingData.gRouteCode?.businessUnit"
+  [itemValue]="domain.routingData.gRouteCode?.routeCode"
+  [parentObject]="domain.routingData.gRouteCode"
+  [revision]="domain.routingData.gRouteCode?.routeRev"
+  [planApprovalStatus]="domain.routingData.gRouteCode?.planApprovalStatus"
+  [viewOnly]="isScreenReadOnly"
+  [planApprovalType]="domain.currentSelectedRecord?.planningApprovalType"
+  [specInstSn]="domain.routingData.gRouteCode?.specInstSn"
+  [parentVm]="thisContext"
+  [moduleName]="'SFE'"
+  >
+  </generic-approval>
+</div>

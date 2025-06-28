@@ -1,0 +1,34 @@
+<!-- --ignore-html-conversion -->
+<div id="activation" class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-8 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title={{vari[0].GENERAL}}>{{vari[0].GENERAL}}</legend>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6 col-xs-12 ">
+                        <label>{{vari[0].ACTIVATE_SKIP_LOT_CONTROL}}</label>
+                        <input id='ipGlobalParamsActivation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                        [(ngModel)]="domain.selectedListRow.skipactive"
+                        (focus)="helpModalListener(vari[0].ACTIVATE_SKIP_LOT_CONTROL, 'Activate_Skip_Lot_Control', '678be80f9cb481aeadf8a292975dd7042be08257a5fa9d131e8d073e561aea33:0')" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12 col-xs-12 ">
+                        <label>{{vari[0].ENABLE_CRITERIA_IMPORT}}</label>
+                        <input id='ipGlobalParamsActivation2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                        [(ngModel)]="domain.selectedListRow.enableIpCriteriaImport"
+                        (focus)="helpModalListener(vari[0].ENABLE_CRITERIA_IMPORT, 'ENABLE_CRITERIA_IMPORT', '678be80f9cb481aeadf8a292975dd7042be08257a5fa9d131e8d073e561aea33:1')" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12 col-xs-12 ">
+                        <label>{{vari[0].INCLUDE_IP_SPECIFIC_CRITERIA_IN_SFE_WORK_INSTRUCTION}}</label>
+                        <input id='ipGlobalParamsActivation3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
+                        [(ngModel)]="domain.selectedListRow.inclIpSpecCritInSfe"
+                        (focus)="helpModalListener(vari[0].INCLUDE_IP_SPECIFIC_CRITERIA_IN_SFE_WORK_INSTRUCTION, 'INCLUDE_IP_SPECIFIC_CRITERIA_IN_SFE_WORK_INSTRUCTION', '678be80f9cb481aeadf8a292975dd7042be08257a5fa9d131e8d073e561aea33:2')" />
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="apqGanttChart" pageWidth="842" pageHeight="595" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d881de74-da62-4984-87db-e4799dec5014">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="NO_DATA_ADAPTER"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="NO_DATA_ADAPTER"/>
+		<parameter name="taskData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="start" class="java.util.Date"/>
+		<field name="end" class="java.util.Date"/>
+		<field name="task" class="java.lang.String"/>
+		<field name="subTask" class="java.lang.String"/>
+		<field name="percentage" class="java.math.BigDecimal"/>
+		<field name="label" class="java.lang.String"/>
+	</subDataset>
+	<parameter name="taskData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="headerFieldsData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="footerFieldsData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="40" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement stretchType="ElementGroupHeight" x="170" y="8" width="505" height="26" uuid="f99a8855-e9f7-4589-8eec-c566e7199409"/>
+				<dataSourceExpression><![CDATA[$P{headerFieldsData}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<detail>
+		<band height="330" splitType="Stretch">
+			<ganttChart>
+				<chart isShowLegend="false" evaluationTime="Master" customizerClass="com.tiptech.tipqaservices.util.GanttChartCustomizer" theme="default">
+					<reportElement stretchType="ElementGroupHeight" x="0" y="8" width="800" height="312" isPrintWhenDetailOverflows="true" uuid="20aac4f5-6394-4afb-9e73-52a67d84454d"/>
+					<chartTitle>
+						<font size="12"/>
+					</chartTitle>
+					<chartSubtitle>
+						<font size="12"/>
+					</chartSubtitle>
+					<chartLegend position="Top">
+						<font size="12"/>
+					</chartLegend>
+				</chart>
+				<ganttDataset>
+					<dataset resetType="Report">
+						<datasetRun subDataset="dataset1" uuid="6a1c9128-a7c0-4b93-a5c1-bfc712055317">
+							<dataSourceExpression><![CDATA[$P{taskData}]]></dataSourceExpression>
+						</datasetRun>
+					</dataset>
+					<ganttSeries>
+						<seriesExpression><![CDATA["TaskSeries"]]></seriesExpression>
+						<taskExpression><![CDATA[$F{task}]]></taskExpression>
+						<subtaskExpression><![CDATA[$F{subTask}]]></subtaskExpression>
+						<startDateExpression><![CDATA[$F{start}]]></startDateExpression>
+						<endDateExpression><![CDATA[$F{end}]]></endDateExpression>
+						<percentExpression><![CDATA[$F{percentage}]]></percentExpression>
+					</ganttSeries>
+				</ganttDataset>
+				<barPlot>
+					<plot orientation="Horizontal"/>
+					<itemLabel/>
+					<categoryAxisFormat>
+						<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+					</categoryAxisFormat>
+					<valueAxisFormat>
+						<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+					</valueAxisFormat>
+				</barPlot>
+			</ganttChart>
+		</band>
+		<band height="40" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement stretchType="ElementGroupHeight" x="170" y="14" width="505" height="26" uuid="20481ca6-42b9-46f1-9f63-784007d5374f"/>
+				<dataSourceExpression><![CDATA[$P{footerFieldsData}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

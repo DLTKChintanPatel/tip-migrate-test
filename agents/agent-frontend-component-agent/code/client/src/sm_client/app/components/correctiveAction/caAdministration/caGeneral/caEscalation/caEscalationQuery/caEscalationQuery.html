@@ -1,0 +1,67 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" [showChildQueryCheckBox]="false" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                <label class="wrap-lablel">{{vari[0].CA_TYPE}}</label>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 margin-btn-rows" style="margin-bottom: 10px;">
+                <select id='caEscalationQueryDropdown1' multiple class="form-control" [(ngModel)]="domain.queryData.caType"
+                (focus)="helpModalListener(vari[0].CA_TYPE, 'CA_Type', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:0')" >
+                    <option *ngFor="let item of domain.caTypeList" [value]="item.type">{{ getfullDescription(item) }}</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <label class="wrap-lablel">{{vari[0].CA_NUMBER}}</label>
+                <input id='caEscalationQuery1' type="text" class="form-control  has-feedback" list="caNumberMRUList" [(ngModel)]="domain.queryData.canumber"  name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].CA_NUMBER, 'CA_Number', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:1')" >
+                <datalist id="caNumberMRUList">
+                    <option *ngFor="let caNumberMRUData of caNumberMRUValues" [value]="caNumberMRUData"></option>
+                </datalist>
+                <span (click)="openCaFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
+                <label class="wrap-lablel">{{vari[0].DATE_NEXT_ESC_DUE}}</label>
+                <tip-date-field
+                    [elementId]="'caEscalationQueryNextEscDateElementId'"
+                    [inputId]="'caEscalationQueryNextEscDateInputId'"
+                    class-name="form-control"
+                    class="margin-btn-rows"
+                    min="1900-01-01"
+                    max="9999-12-31"
+                    [showMessageInModal]="true"
+                    [(value)]="domain.queryData.nextEscDate">
+                </tip-date-field>
+            </div><br />
+        </div><br/>
+        <div class="row">
+            <div class="col-xs-9 col-sm-9 col-lg-5 col-md-5">
+                <label for="multipleSelect">{{vari[0].STATUS_SELECTED}}</label><br/>
+                <button id='caEscalationQueryButton1' type="button" class="btn-sm btn-default" style="margin-left:15%" (click)="selectAllOpenStatus()">{{domain.allOpenStatusSelected ? this.vari[0].CLEAR : this.vari[0].ALL_OPEN}}</button><br/>
+                <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="domain.queryData.selectedStatus"
+                (focus)="helpModalListener(vari[0].STATUS_SELECTED, 'Status_Selection', '3a35af4ac55bf80e569cce94a63f824e58dc0c4e54e83e124cfd9df9e7d57989:3')">
+                    <option value="NEW">{{vari[0].NC_STATUS_NEW}}</option>
+                    <option value="WCA">{{vari[0].NC_STATUS_WCA}}</option>
+                    <option value="WA">{{vari[0].NC_STATUS_WA}}</option>
+                    <option value="WFL">{{vari[0].WFL_MULTI_SELECT}}</option>
+                    <option value="WCL">{{vari[0].NC_STATUS_WCL}}</option>
+                    <option value="CLS">{{vari[0].NC_STATUS_CLS}}</option>
+                    <option value="VD">{{vari[0].NC_STATUS_VD}}</option>
+                </select><br/>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+<tip-corrective-action-find-form [lang]="vari[0]"  (onOkClicked)="findFormOkClicked($event)"></tip-corrective-action-find-form>

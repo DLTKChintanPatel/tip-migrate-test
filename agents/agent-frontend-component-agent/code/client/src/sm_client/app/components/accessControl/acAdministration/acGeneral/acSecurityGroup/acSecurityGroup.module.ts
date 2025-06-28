@@ -1,0 +1,65 @@
+// LINT_TAG 2C5E3FDEAE179619E51163A9A3AEED63B3FE122257A934EF5822C7E8F4EA23B5
+
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
+import { FindFormModule } from "../../../../common/findFormAngular/genericFindForm/findForm.module";
+import { AcSecurityGroupComponent } from "./acSecurityGroup.component";
+import { acSecurityGroupState } from "./acSecurityGroup.state";
+import { AcSecurityGroupLoginIdModule } from "./acSecurityGroupLoginId/acSecurityGroupLoginId.module";
+import { AcSecurityGroupQueryModule } from "./acSecurityGroupQuery/acSecurityGroupQuery.module";
+import { AcSecurityGroupRskTypeRelModule } from "./acSecurityGroupRskTypeRel/acSecurityGroupRskTypeRel.module";
+import { AcSecurityGroupSecurityViewModule } from "./acSecurityGroupSecurityView/acSecurityGroupSecurityView.module";
+import { AcSecurityGroupSprTypeRelModule } from "./acSecurityGroupSprTypeRel/acSecurityGroupSprTypeRel.module";
+import { AcSecurityGroupListModule } from "./acSecurityGroupList/acSecurityGroupList.module";
+import { AcSecurityGroupAmTypeRelModule } from "./acSecurityGroupAmTypeRel/acSecurityGroupAmTypeRel.module";
+import { AcSecurityGroupApprovalRelModule } from "./acSecurityGroupApprovalRel/acSecurityGroupApprovalRel.module";
+import { AcSecurityGroupApqTypeRelModule } from "./acSecurityGroupApqTypeRel/acSecurityGroupApqTypeRel.module";
+import { AcSecurityGroupCaTypeRelModule } from "./acSecurityGroupCaTypeRel/acSecurityGroupCaTypeRel.module";
+import { AcSecurityGroupChTypeRelModule } from "./acSecurityGroupChTypeRel/acSecurityGroupChTypeRel.module";
+import { AcSecurityGroupCmTypeRelModule } from "./acSecurityGroupCmTypeRel/acSecurityGroupCmTypeRel.module";
+import { AcSecurityGroupDispCdRelModule } from "./acSecurityGroupDispCdRel/acSecurityGroupDispCdRel.module";
+import { AcSecurityGroupDmTypeRelModule } from "./acSecurityGroupDmTypeRel/acSecurityGroupDmTypeRel.module";
+import { AcSecurityGroupFmETypeRelModule } from "./acSecurityGroupFmETypeRel/acSecurityGroupFmETypeRel.module";
+import { AcSecurityGroupGtTypeRelModule } from "./acSecurityGroupGtTypeRel/acSecurityGroupGtTypeRel.module";
+import { AcSecurityGroupNcTypeRelModule } from "./acSecurityGroupNcTypeRel/acSecurityGroupNcTypeRel.module";
+import { ItemMasterUiConfigModule } from "./itemMasterUiConfig/itemMasterUiConfig.module";
+
+@NgModule({
+    imports: [
+      CommonModule,
+      FormsModule,
+      GridModule,
+      FindFormModule,
+      AcSecurityGroupLoginIdModule,
+      AcSecurityGroupSprTypeRelModule,
+      AcSecurityGroupSecurityViewModule,
+      AcSecurityGroupRskTypeRelModule,
+      AcSecurityGroupQueryModule, 
+      AcSecurityGroupListModule, 
+      AcSecurityGroupAmTypeRelModule,
+      AcSecurityGroupApprovalRelModule,
+      AcSecurityGroupApqTypeRelModule,
+      AcSecurityGroupCaTypeRelModule,
+      AcSecurityGroupChTypeRelModule,
+      AcSecurityGroupCmTypeRelModule,
+      AcSecurityGroupDispCdRelModule,
+      AcSecurityGroupDmTypeRelModule,
+      AcSecurityGroupFmETypeRelModule,
+      AcSecurityGroupGtTypeRelModule,
+      AcSecurityGroupNcTypeRelModule,
+      ItemMasterUiConfigModule,
+      UIRouterModule.forChild({
+        states: [
+          acSecurityGroupState
+        ]
+      }),
+    ],
+    declarations: [AcSecurityGroupComponent]
+  })
+
+class AcSecurityGroupModule { }
+
+export { AcSecurityGroupModule };

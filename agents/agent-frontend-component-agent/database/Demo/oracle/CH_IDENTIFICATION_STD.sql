@@ -1,0 +1,11 @@
+SET DEFINE OFF;
+set serveroutput on;
+whenever sqlerror exit sql.sqlcode;
+begin
+  dbms_output.put_line('CH_IDENTIFICATION_STD');
+end;
+/
+INSERT INTO CH_IDENTIFICATION_STD (CHSN,BUSINESS_UNIT,WHO_MODIFIED,DATE_MODIFIED,REVISION) VALUES (1,'PRD','admin',to_date('27-JUL-15','DD-MON-RR'),3);
+INSERT INTO CH_IDENTIFICATION_STD (CHSN,BUSINESS_UNIT,WHO_MODIFIED,DATE_MODIFIED,REVISION) VALUES (2,'PRD','admin',to_date('09-JUL-15','DD-MON-RR'),2);
+Commit;
+Exit;

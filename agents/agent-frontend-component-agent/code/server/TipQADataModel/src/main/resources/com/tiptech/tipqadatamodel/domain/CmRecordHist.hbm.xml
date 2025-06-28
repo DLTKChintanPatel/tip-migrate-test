@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.CmRecordHist" optimistic-lock="version" table="CM_RECORD_HIST">
+        <comment>Change Management planning master Table</comment>
+        <id name="cmRecordHistPk" type="long">
+            <column name="CM_RECORD_HIST_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">CM_RECORD_HIST_SEQ</param>
+            </generator>
+        </id>
+        <property name="cmsn" type="long">
+            <column name="CMSN" precision="10" scale="0" not-null="true">
+                <comment>The CM number which excludes the Alpha characters and left most zeros in a CM number, i.e.:
+                    CM number IS00000456 would show a
+                    456.
+                </comment>
+            </column>
+        </property>
+        <property name="cmnumber" type="string">
+            <column name="CMNUMBER" length="12" not-null="true">
+                <comment>CM Number: The Change Management Document number based on the CM Type and system
+                    generated sequence number within the CM module.
+                </comment>
+            </column>
+        </property>
+        <property name="cmStatus" type="string">
+            <column name="CM_STATUS" length="3">
+                <comment>Status Code: Indicates the point (status) in the defined process flow of the CM type where
+                    data can be collected. The possible status within CM module are:
+                    NEW, WP(waiting for processing), WA (waiting approval), WCL (waiting closure), CLS (closed), VD
+                    (void).
+                </comment>
+            </column>
+        </property>
+        <property name="cmWhoResp" type="string">
+            <column name="CM_WHO_RESP" length="10">
+                <comment>Assigned To: The Login ID or the Group ID to which the record is assigned for action.</comment>
+            </column>
+        </property>
+        <property name="cmDeptResp" type="string">
+            <column name="CM_DEPT_RESP" length="20">
+                <comment>The Department Number of the Assigned To individual</comment>
+            </column>
+        </property>
+        <property name="cmType" type="string">
+            <column name="CM_TYPE" length="4">
+                <comment>CM Type: A user-defined two position alpha character field defined by the using site to
+                    distinguish between different types of actions documented within
+                    the CM Module.
+                </comment>
+            </column>
+        </property>
+        <property name="typeRev" type="java.lang.Long">
+            <column name="TYPE_REV" precision="10" scale="0">
+                <comment>Revision: An alpha character denoting the number of times the type has been revised from one or
+                    more statuses and reprocessed in the system.
+                </comment>
+            </column>
+        </property>
+        <property name="cmRev" type="string">
+            <column name="CM_REV" length="2">
+                <comment>Revision: An alpha character denoting the number of times the CM has been reversed from one or
+                    more statuses and reprocessed in the
+                    system.
+                </comment>
+            </column>
+        </property>
+        <property name="cmSummary" type="string">
+            <column name="CM_SUMMARY" length="255">
+                <comment>Summary: Description of the Document. Used extensively for reports and query screens to save
+                    space.
+                </comment>
+            </column>
+        </property>
+        <property name="cmPo" type="string">
+            <column name="CM_PO" length="20">
+                <comment>PO Number: Purchase Order Number (from Host).</comment>
+            </column>
+        </property>
+        <property name="cmLn" type="java.lang.Long">
+            <column name="CM_LN" precision="10" scale="0">
+                <comment>PO Line Number: The number of the line item on the purchase order associated with a material
+                    receipt (Purchase Order Line Number from Host).
+                </comment>
+            </column>
+        </property>
+        <property name="releaseNum" type="java.lang.Long">
+            <column name="RELEASE_NUM" precision="10" scale="0">
+                <comment>PO Release Number: The number of the purchase order release.</comment>
+            </column>
+        </property>
+        <property name="cmSupPn" type="string">
+            <column name="CM_SUP_PN" length="50">
+                <comment>Supplier Part Number: The part number used by the supplier to denote their units. This part
+                    number may or may not be the part number used by the site to
+                    identify the part.
+                </comment>
+            </column>
+        </property>
+        <property name="cmSupplier" type="string">
+            <column name="CM_SUPPLIER" length="30">
+                <comment>Supplier: The number denoting the Supplier associated with the document</comment>
+            </column>
+        </property>
+        <property name="siteCode" type="string">
+            <column name="SITE_CODE" length="15">
+                <comment>Supplier: The number denoting the site code associated with the document</comment>
+            </column>
+        </property>
+        <property name="cmDateCreat" type="timestamp">
+            <column name="CM_DATE_CREAT" length="7">
+                <comment>Date Created : The date the document was created.</comment>
+            </column>
+        </property>
+        <property name="mfgPartNumber" type="string">
+            <column name="MFG_PART_NUMBER" length="50">
+                <comment>Mfg part number : The mfg part number associated with the document</comment>
+            </column>
+        </property>
+        <property name="cmPn" type="string">
+            <column name="CM_PN" length="50">
+                <comment>Part number : The part number associated with the document</comment>
+            </column>
+        </property>
+        <property name="cmPnRev" type="string">
+            <column name="CM_PN_REV" length="20">
+                <comment>Part Revision: Revision number for the part number.</comment>
+            </column>
+        </property>
+        <property name="cmCommodity" type="string">
+            <column name="CM_COMMODITY" length="81">
+                <comment>Commodity Code: A user-defined unique code to denote or group similar parts into a broader
+                    classification of inspection requirements. Usually, this code
+                    is passed over to TIPQA(TM) as part of the Item Master from the interface with the host MRP/ERP
+                    system.
+                </comment>
+            </column>
+        </property>
+        <property name="cmModelNumber" type="string">
+            <column name="CM_MODEL_NUMBER" length="50">
+                <comment>Model Number, or known as End Use Part/Model Number.</comment>
+            </column>
+        </property>
+        <property name="cmPartCriticality" type="string">
+            <column name="CM_PART_CRITICALITY" length="15">
+                <comment>Contains an unique user-defined code used to describe the Criticality of the CM's Part
+                    Number.
+                </comment>
+            </column>
+        </property>
+        <property name="cmMslLevel" type="string">
+            <column name="CM_MSL_LEVEL" length="2">
+                <comment>Contains motion and sensitivity level of the CM's Part Number.</comment>
+            </column>
+        </property>
+        <property name="productGroup" type="string">
+            <column name="PRODUCT_GROUP" length="16">
+                <comment>Contains Product Group of the CM's Part Number.</comment>
+            </column>
+        </property>
+        <property name="productSubgroup" type="string">
+            <column name="PRODUCT_SUBGROUP" length="10">
+                <comment>Contains Product Sub Group of the CM's Part Number.</comment>
+            </column>
+        </property>
+        <property name="alternate" type="string">
+            <column name="ALTERNATE" length="60">
+                <comment>Alternate</comment>
+            </column>
+        </property>
+        <property name="cmContract" type="string">
+            <column name="CM_CONTRACT" length="130">
+                <comment>Contract: Number for the Displayed Project Number (from host system).</comment>
+            </column>
+        </property>
+        <property name="cmProject" type="string">
+            <column name="CM_PROJECT" length="50">
+                <comment>Project Number: Project that the product is ordered for (from host system).</comment>
+            </column>
+        </property>
+        <property name="cmPriority" type="string">
+            <column name="CM_PRIORITY" length="30">
+                <comment>Priority: A Predefined Priority Rating Number Assigned to the Contract and Project Number (from
+                    host system).
+                </comment>
+            </column>
+        </property>
+        <property name="cmProgramcode" type="string">
+            <column name="CM_PROGRAMCODE" length="20">
+                <comment>Program: The user-defined value that denotes specific Programs identified by the customer for
+                    reporting purposes.
+                </comment>
+            </column>
+        </property>
+        <property name="cmDrawNum" type="string">
+            <column name="CM_DRAW_NUM" length="30">
+                <comment>Drawing Number: The drawing number of the part associated with the document.</comment>
+            </column>
+        </property>
+        <property name="cmDrawRev" type="string">
+            <column name="CM_DRAW_REV" length="10">
+                <comment>Drawing Revision: Drawing revision of that part number.</comment>
+            </column>
+        </property>
+        <property name="planner" type="string">
+            <column name="PLANNER" length="12">
+                <comment>Planner: The ID of the person assigned to generate/oversee the planning for a part.</comment>
+            </column>
+        </property>
+        <property name="cmBuyer" type="string">
+            <column name="CM_BUYER" length="12">
+                <comment>Buyer: The Buyer of the part (brought over from the host system if interfaced).</comment>
+            </column>
+        </property>
+        <property name="cmInspector" type="string">
+            <column name="CM_INSPECTOR" length="8">
+                <comment>Author: The default name of the person that wrote the document. This may or may not be the
+                    person who created the document.
+                </comment>
+            </column>
+        </property>
+        <property name="whoModified" type="string">
+            <column name="WHO_MODIFIED" length="8">
+                <comment>Revised By: The Login ID of the person who made the revision.</comment>
+            </column>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column name="DATE_MODIFIED" length="7">
+                <comment>Date Revised: The date the revision was posted to the system.</comment>
+            </column>
+        </property>
+        <property name="customerNumber" type="string">
+            <column name="CUSTOMER_NUMBER" length="30">
+                <comment>Customer Number: A unique identifier established and maintained for each Customer in the
+                    system
+                </comment>
+            </column>
+        </property>
+        <property name="salesOrderNumber" type="string">
+            <column name="SALES_ORDER_NUMBER" length="20">
+                <comment>Sales order number</comment>
+            </column>
+        </property>
+        <property name="salesOrderLineNumber" type="string">
+            <column name="SALES_ORDER_LINE_NUMBER" length="10">
+                <comment>Sales order line number</comment>
+            </column>
+        </property>
+        <property name="planNumber" type="java.lang.Long">
+            <column name="PLAN_NUMBER" precision="10" scale="0">
+                <comment>Plan number: Reference plan number that has been used as a reference document</comment>
+            </column>
+        </property>
+        <property name="planRevision" type="java.lang.Long">
+            <column name="PLAN_REVISION" precision="10" scale="0">
+                <comment>Plan revision: Revision of plan number that has been used as a reference document</comment>
+            </column>
+        </property>
+        <property name="refDocModuleCode" type="string">
+            <column name="REF_DOC_MODULE_CODE" length="3">
+                <comment>Module code of reference document</comment>
+            </column>
+        </property>
+        <property name="refDocSequence" type="java.lang.Long">
+            <column name="REF_DOC_SEQUENCE" precision="10" scale="0">
+                <comment>Reference document sequence</comment>
+            </column>
+        </property>
+        <property name="refDocRevision" type="string">
+            <column name="REF_DOC_REV" length="5">
+                <comment>Reference document revision: Revision of associated document</comment>
+            </column>
+        </property>
+        <property name="dueDate" type="timestamp">
+            <column name="DUE_DATE" length="7">
+                <comment>Date Due: The date scheduled for this field / item to be completed or returned.</comment>
+            </column>
+        </property>
+        <property name="cmExtension" type="timestamp">
+            <column name="CM_EXTENSION" length="7">
+                <comment>Date Extension: The new date approved for the document</comment>
+            </column>
+        </property>
+        <property name="category" type="string">
+            <column name="CATEGORY" length="30">
+                <comment>Category for processing</comment>
+            </column>
+        </property>
+        <property name="changePriority" type="string">
+            <column name="CHANGE_PRIORITY" length="20">
+                <comment>Record associated change priority</comment>
+            </column>
+        </property>
+        <property name="changeClassification" type="string">
+            <column name="CHANGE_CLASSIFICATION" length="20">
+                <comment>Record associated change classification</comment>
+            </column>
+        </property>
+        <property name="changeDisposition" type="string">
+            <column name="CHANGE_DISPOSITION" length="20">
+                <comment>Record change disposition</comment>
+            </column>
+        </property>
+        <property name="owner" type="string">
+            <column name="OWNER" length="8">
+                <comment>Owner Information for identification</comment>
+            </column>
+        </property>
+        <property name="changeDescMtsn" type="long">
+            <column name="CHANGE_DESC_MTSN" precision="10" scale="0" not-null="true">
+                <comment>Memo text reference for change description comment</comment>
+            </column>
+        </property>
+        <property name="changeDescAttachGrp" type="long">
+            <column name="CHANGE_DESC_ATTACH_GRP" precision="10" scale="0" not-null="true">
+                <comment>Attachment reference for change description comment</comment>
+            </column>
+        </property>
+        <property name="isChangeDescTextRevised" type="string">
+            <column name="IS_CHANGE_DESC_TEXT_REVISED" length="1" not-null="true">
+                <comment>Is change description Text Revised: When set (T)rue this field indicates that the text field of a memo
+                    has been modified.
+                </comment>
+            </column>
+        </property>
+        <property name="isChangeDescAttachRevised" type="string">
+            <column name="IS_CHANGE_DESC_ATTACH_REVISED" length="1" not-null="true">
+                <comment>Is change description Attachment Revised: When set (T)rue this field indicates that the Attachment has
+                    been modified.
+                </comment>
+            </column>
+        </property>
+        <property name="reasonChangeMtsn" type="long">
+            <column name="REASON_CHANGE_MTSN" precision="10" scale="0" not-null="true">
+                <comment>Memo text reference for change reason comment</comment>
+            </column>
+        </property>
+        <property name="reasonChangeAttachGrp" type="long">
+            <column name="REASON_CHANGE_ATTACH_GRP" precision="10" scale="0" not-null="true">
+                <comment>Attachment reference for change reason comment</comment>
+            </column>
+        </property>
+        <property name="isReasonChangeTextRevised" type="string">
+            <column name="IS_REAS_CHNG_TEXT_REVISED" length="1" not-null="true">
+                <comment>Is change reason Text Revised: When set (T)rue this field indicates that the text field of a memo
+                    has been modified.
+                </comment>
+            </column>
+        </property>
+        <property name="isReasonChangeAttachRevised" type="string">
+            <column name="IS_REAS_CHNG_ATTACH_REVISED" length="1" not-null="true">
+                <comment>Is change reason Attachment Revised: When set (T)rue this field indicates that the Attachment has
+                    been modified.
+                </comment>
+            </column>
+        </property>
+        <property name="processingMtsn" type="long">
+            <column name="PROCESSING_MTSN" precision="10" scale="0" not-null="true">
+                <comment>Memo text reference for Processing comment</comment>
+            </column>
+        </property>
+        <property name="processingAttachGrp" type="long">
+            <column name="PROCESSING_ATTACH_GRP" precision="10" scale="0" not-null="true">
+                <comment>Attachment reference for Processing comment</comment>
+            </column>
+        </property>
+        <property name="isProcessingTextRevised" type="string">
+            <column name="IS_PROCESSING_TEXT_REVISED" length="1" not-null="true">
+                <comment>Is Processing Text Revised: When set (T)rue this field indicates that the text field of a memo
+                    has been modified.
+                </comment>
+            </column>
+        </property>
+        <property name="isProcessingAttachRevised" type="string">
+            <column name="IS_PROCESSING_ATTACH_REVISED" length="1" not-null="true">
+                <comment>Is Processing Attachment Revised: When set (T)rue this field indicates that the Attachment has
+                    been modified.
+                </comment>
+            </column>
+        </property>
+        <property name="dmNum" type="java.lang.Long">
+            <column name="DM_NUM" precision="10" scale="0">
+                <comment>Associated Dm number</comment>
+            </column>
+        </property>
+        <property name="ncNum" type="string">
+            <column name="NC_NUM" length="10">
+                <comment>Associated NC number </comment>
+            </column>
+        </property>
+        <property name="chNum" type="string">
+            <column name="CH_NUM" length="10">
+                <comment>Associated CH number </comment>
+            </column>
+        </property>
+        <property name="caNum" type="string">
+            <column name="CA_NUM" length="10">
+                <comment>Associated CA number </comment>
+            </column>
+        </property>
+        <property name="cmNum" type="string">
+            <column name="CM_NUM" length="12">
+                <comment>Associated CM number </comment>
+            </column>
+        </property>
+        <property name="taskPlanComplete" type="string">
+            <column name="TASK_PLAN_COMPLETE" length="1" not-null="true">
+                <comment>A (T)rue or (F)alse field which indicates if the Task Plan has been completed.</comment>
+            </column>
+        </property>
+        <property name="approvalMtsn" type="java.lang.Long">
+            <column name="APPROVAL_MTSN" precision="10" scale="0">
+                <comment>Memo text reference for Approval comment</comment>
+            </column>
+        </property>
+        <property name="attachGrpAppr" type="long">
+            <column name="ATTACH_GRP_APPR" precision="10" scale="0" not-null="true">
+                <comment>Attachment reference for Approval comment</comment>
+            </column>
+        </property>
+        <property name="isApprovalTextRevised" type="string">
+            <column name="IS_APPROVAL_TEXT_REVISED" length="1" not-null="true">
+                <comment>Is Approval Text Revised: When set (T)rue this field indicates that the text field of a memo
+                    has been modified.
+                </comment>
+            </column>
+        </property>
+        <property name="isApprovalAttachmentRevised" type="string">
+            <column name="IS_APPROVAL_ATTACHMENT_REVISED" length="1" not-null="true">
+                <comment>Is Approval Attachment Revised: When set (T)rue this field indicates that the Attachment has
+                    been modified.
+                </comment>
+            </column>
+        </property>
+        <property name="cmDocumentCompleted" type="string">
+            <column name="CM_DOCUMENT_COMPLETED" length="1" not-null="true">
+                <comment>A (T)rue or (F)alse field which indicates if the CM document has been completed.</comment>
+            </column>
+        </property>
+        <property name="closureMtsn" type="long">
+            <column name="CLOSURE_MTSN" precision="10" scale="0" not-null="true">
+                <comment>Memo text reference for Closure comment</comment>
+            </column>
+        </property>
+        <property name="closureAttachmentGrp" type="long">
+            <column name="CLOSURE_ATTACHMENT_GRP" precision="10" scale="0" not-null="true">
+                <comment>Attachment reference for Closure comment</comment>
+            </column>
+        </property>
+        <property name="isClosureTextRevised" type="string">
+            <column name="IS_CLOSURE_TEXT_REVISED" length="1" not-null="true">
+                <comment>Is Closure Text Revised: When set (T)rue this field indicates that the text field of a memo has
+                    been modified.
+                </comment>
+            </column>
+        </property>
+        <property name="isClosureAttachmentRevised" type="string">
+            <column name="IS_CLOSURE_ATTACHMENT_REVISED" length="1" not-null="true">
+                <comment>Is Closure Attachment Revised: When set (T)rue this field indicates that the Attachment has
+                    been modified.
+                </comment>
+            </column>
+        </property>
+        <property name="processDateWp" type="timestamp">
+            <column name="PROCESS_DATE_WP" length="7">
+                <comment>The Date/Time the CM record was processed past a status of WP</comment>
+            </column>
+        </property>
+        <property name="processDateAppr" type="timestamp">
+            <column name="PROCESS_DATE_APPR" length="7">
+                <comment>The Date/Time the CM record was processed past a status of WA</comment>
+            </column>
+        </property>
+        <property name="processDateWcl" type="timestamp">
+            <column name="PROCESS_DATE_WCL" length="7">
+                <comment>The Date/Time the CM record was processed past a status of WCL</comment>
+            </column>
+        </property>
+        <property name="processDateCls" type="timestamp">
+            <column name="PROCESS_DATE_CLS" length="7">
+                <comment>The Date/Time the CM record was processed past a status of CLS</comment>
+            </column>
+        </property>
+        <property name="nextEscDate" type="timestamp">
+            <column name="NEXT_ESC_DATE" length="7">
+                <comment>Date Next Escalation: The next date the system will send either a Warn the User email or a
+                    Supervisory Overdue Action email.
+                </comment>
+            </column>
+        </property>
+        <property name="lastEscLoginid" type="string">
+            <column name="LAST_ESC_LOGINID" length="8">
+                <comment>The last Login ID that was sent an escalation message on this document. This field will be null
+                    until the first escalation occurs.
+                </comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business
+                    Units defined will be marked to all transactions within the
+                    system.
+                </comment>
+            </column>
+        </property>
+        <property name="cmRecordPk" type="long">
+            <column name="CM_RECORD_PK" precision="10" scale="0" not-null="true">
+                <comment>The primary key of the master CM record</comment>
+            </column>
+        </property>
+        <property name="revision" type="long">
+            <column name="REVISION" precision="10" scale="0" not-null="true">
+                <comment>Revision: Numerical revision of the document.</comment>
+            </column>
+        </property>
+
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "CM_RECORD_HIST_PK" ON "CM_RECORD_HIST" ("CM_RECORD_HIST_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE INDEX "CM_RECORD_HIST001" ON "CM_RECORD_HIST" ( "CMSN" , "REVISION", "BUSINESS_UNIT" )
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE "CM_RECORD_HIST_SEQ" MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH
+            1 CACHE 20 NOORDER NOCYCLE NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "CM_RECORD_HIST_TRG"
+            BEFORE INSERT ON CM_RECORD_HIST
+            FOR EACH ROW
+            WHEN ((NEW.CM_RECORD_HIST_PK IS NULL) OR (NEW.CM_RECORD_HIST_PK &lt; 1)) BEGIN
+            :NEW.CM_RECORD_HIST_PK := CM_RECORD_HIST_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+</hibernate-mapping>
+

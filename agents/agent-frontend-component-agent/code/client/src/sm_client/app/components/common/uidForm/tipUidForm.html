@@ -1,0 +1,227 @@
+<!-- --ignore-html-conversion -->
+<!-- loginId Find Form -->
+<div class="modal" id="uidForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px; width: 70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].UID}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-2 text-right">
+                        <label attr.title="{{vari[0].UID_CONFIRMED}}">{{vari[0].UID_CONFIRMED}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input id='tipUidForm1' type="checkbox" [disabled] = "viewOnly" tipTrueFalseValue  trueValue="'T'" falseValue="'F'" [(ngModel)]="form.uidConfirmed" readonly>
+                    </div>
+                    <div class="col-sm-2 text-right">
+                        <label attr.title="{{vari[0].UID_CONFIRMED_BY}}">{{vari[0].UID_CONFIRMED_BY}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input id='tipUidForm2' type="text" class="form-control" [(ngModel)]="form.whoUidConfirmed" readonly>
+                    </div>
+                    <div class="col-sm-2 text-right">
+                        <label attr.title="{{vari[0].DATE_UID_CONFIRMED}}">{{vari[0].DATE_UID_CONFIRMED}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <tip-date-field
+                            inputId="tipUidForm3"
+                            className="form-control"
+                            [(value)]="form.dateUidConfirmed"
+                            readOnly="true">
+                        </tip-date-field>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label attr.title="{{vari[0].STORED_UID}}">{{vari[0].STORED_UID}}</label>
+                                <input id='tipUidForm4' type="text" class="form-control" [(ngModel)]="form.storedUid" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label attr.title="{{vari[0].SCANNED_UID}}">{{vari[0].SCANNED_UID}}</label>
+                                <input type="text" class="form-control" id="scannedUid" [disabled]="!allowConfirm || viewOnly" (ngModelChange)="scannedUidChanged()" [(ngModel)]="form.scannedUid" capitalize="true" name="">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <fieldset [disabled]="form.obtainFrom != 'SUPPLIER' || viewOnly">
+                                <legend class="scheduler-border" attr.title="{{vari[0].USE_FOR_UID_GENERATION}}">{{vari[0].USE_FOR_UID_GENERATION}}</legend>
+                                <div class="col-sm-2 col-xs-4">
+                                    <input id='tipUidForm5' type="radio" value="D" (ngModelChange)="gVendorSitesChanged()" [(ngModel)]="form.cageCode" attr.title="{{vari[0].CAGE_CODE}}">
+                                    <label>{{vari[0].CAGE_CODE}}</label>
+                                </div>
+                                <div class="col-sm-2 col-xs-4">
+                                    <input id='tipUidForm6' type="radio" value="LD" (ngModelChange)="gVendorSitesChanged()" [(ngModel)]="form.cageCode" attr.title="{{vari[0].DODAAC}}">
+                                    <label>{{vari[0].DODAAC}}</label>
+                                </div>
+                                <div class="col-sm-2 col-xs-4">
+                                    <input id='tipUidForm7' type="radio" value="UN" (ngModelChange)="gVendorSitesChanged()" [(ngModel)]="form.cageCode" attr.title="{{vari[0].DUNS}}">
+                                    <label>{{vari[0].DUNS}}</label>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="row">
+                            <fieldset>
+                                <legend class="scheduler-border" attr.title="{{vari[0].ENTERPRISE_IDENTIFIER}}">{{vari[0].ENTERPRISE_IDENTIFIER}}</legend>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <label attr.title="{{vari[0].OBTAIN_FROM}}">{{vari[0].OBTAIN_FROM}}</label>
+                                    </div>
+                                    <div class="col-sm-3"></div>
+                                    <div class="col-sm-3">
+                                        <label attr.title="{{vari[0].ENTERPRISE_IDENTIFIER}}">{{vari[0].ENTERPRISE_IDENTIFIER}}</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <label attr.title="{{vari[0].ISSUING_AGENCY_CODE}}">{{vari[0].ISSUING_AGENCY_CODE}}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <input id='tipUidForm8' type="radio" value="BUSINESS_UNIT" [disabled] = "viewOnly" [(ngModel)]="form.obtainFrom" (ngModelChange)="setColumns()" attr.title="{{vari[0].BUSINESS_UNIT}}">
+                                        <label>{{vari[0].BUSINESS_UNIT}}</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input id='tipUidForm9' type="text" class="form-control" readonly [(ngModel)]="form.businessUnit" attr.title="{{vari[0].BUSINESS_UNIT}}">
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input id='tipUidForm10' type="text" class="form-control" [(ngModel)]="form.buEnterpriseIdentifier" attr.title="{{vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input id='tipUidForm11' type="text" class="form-control" [(ngModel)]="form.buIssuingAgencyCode" attr.title="{{vari[0].iSSUING_AGENCY_CODE}}" readonly>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <input id='tipUidForm12' type="radio" value="CUSTOMER" [disabled] = "viewOnly" [(ngModel)]="form.obtainFrom" (ngModelChange)="setColumns()" attr.title="{{vari[0].CUSTOMER}}">
+                                        <label>{{vari[0].CUSTOMER}}</label>
+                                    </div>
+                                    <div class="col-sm-3 has-feedback">
+                                        <input id='tipUidForm13' type="text" class="form-control" readonly [(ngModel)]="form.customer" attr.title="{{vari[0].CUSTOMER}}"><span (click)="openCustomerFindForm()" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input id='tipUidForm14' type="text" class="form-control" [(ngModel)]="form.customerEnterpriseIdentifier" attr.title="{{vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input id='tipUidForm15' type="text" class="form-control" [(ngModel)]="form.customerIssuingAgencyCode" attr.title="{{vari[0].iSSUING_AGENCY_CODE}}" readonly>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <input id='tipUidForm16' type="radio" value="SUPPLIER" [disabled] = "viewOnly" [(ngModel)]="form.obtainFrom" (ngModelChange)="getSupplier()" attr.title="{{vari[0].SUPPLIER}}">
+                                        <label>{{vari[0].SUPPLIER}}</label>
+                                    </div>
+                                    <div class="col-sm-3 has-feedback">
+                                        <input id='tipUidForm17' type="text" class="form-control" readonly [(ngModel)]="form.supplier" attr.title="{{vari[0].SUPPLIER}}"><span (click)="openSupplierFindForm()" [hidden]="fromModule == 'RI'" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input id='tipUidForm18' type="text" class="form-control" [(ngModel)]="form.supplierEnterpriseIdentifier" attr.title="{{vari[0].ENTERPRISE_IDENTIFIER}}" readonly>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input id='tipUidForm19' type="text" class="form-control" [(ngModel)]="form.supplierIssuingAgencyCode" attr.title="{{vari[0].iSSUING_AGENCY_CODE}}" readonly>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3 text-right">
+                                <label attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <select class="form-control" id="gVendorSitesSelect" [disabled]="form.obtainFrom != 'SUPPLIER' || fromModule == 'RI' || viewOnly" (ngModelChange)="gVendorSitesChanged()" [(ngModel)]="form.gVendorSites">                                 
+                                    <option *ngFor="let x of gVendorSitesList" [value]="x.siteCode">{{x.siteCode}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <fieldset>
+                                    <legend class="scheduler-border" attr.title="{{vari[0].SERIAL_NUMBERS}}">{{vari[0].SERIAL_NUMBERS}}</legend>
+                                    <div class="col-sm-12">
+                                        <tip-grid #serialNumberGridComponent
+                                            [gridContainer]="serialNumberListGridContainer" 
+                                            [gridConfig]="serialNumberListGridConfig"
+                                            [results]="serialNumberListGridData">
+                                        </tip-grid>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 pull-right">
+                                <button id='tipUidFormButton1' class="btn btn-primary" type="button" [disabled]="!printEnabled" (click)="clickPrint()" attr.title="{{vari[0].PRINT}}">
+                                    {{vari[0].PRINT}}
+                                </button>
+                                <button id='tipUidFormButton2' class="btn btn-primary" type="button" [disabled]="!generateEnabled || viewOnly" (click)="clickGenerate()" attr.title="{{vari[0].GENERATE}}">
+                                    {{vari[0].GENERATE}}
+                                </button>
+                                <button id='tipUidFormButton3' class="btn btn-primary" type="button" [disabled]="!confirmEnabled || !allowConfirm || viewOnly" (click)="clickConfirm()" attr.title="{{vari[0].CONFIRM}}">
+                                    {{vari[0].CONFIRM}}
+                                </button>
+                                <button id='tipUidFormButton4' class="btn btn-primary" type="button" [disabled]="!clearEnabled" (click)="clickClear()" attr.title="{{vari[0].CLEAR}}">
+                                    {{vari[0].CLEAR}}
+                                </button>
+                                <button id='tipUidFormButton5' class="btn btn-primary" type="button" [disabled]="!applyEnabled || viewOnly" (click)="clickApply()" attr.title="{{vari[0].APPLY}}">
+                                    {{vari[0].APPLY}}
+                                </button>
+                                <button id='tipUidFormButton6' class="btn btn-primary" type="button" [disabled]="!cancelEnabled" (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
+                                    {{vari[0].CANCEL}}
+                                </button>
+                                <button id='tipUidFormButton7' class="btn btn-primary" type="button" data-dismiss="modal" (click)="clickUidOkFunction()" attr.title="{{vari[0].OK}}">
+                                    {{vari[0].OK}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- loginId Find Form -->
+<div class="modal" id="labelStyles" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px; width: 300px; z-index: 2000;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].CHOOSE_LABEL_STYLES}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <fieldset>
+                        <legend class="scheduler-border" attr.title="{{vari[0].LABEL_TYPES}}">{{vari[0].LABEL_TYPES}}</legend>
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='tipUidForm20' type="radio" value="T" [(ngModel)]="form.uidLabelWithBarcode" attr.title="{{vari[0].UID_LABEL_WITH_BARCODE}}">
+                                    <label>{{vari[0].UID_LABEL_WITH_BARCODE}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input id='tipUidForm21' type="radio" value="F" [(ngModel)]="form.uidLabelWithBarcode" attr.title="{{vari[0].UID_LABEL_WITHOUT_BARCODE}}">
+                                    <label>{{vari[0].UID_LABEL_WITHOUT_BARCODE}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <div class="row">
+                        <div class="col-sm-12 pull-right">
+                            <button id='tipUidFormButton8' class="btn btn-primary" type="button" data-dismiss="modal" (click)="clickLabelStyleOk()" attr.title="{{vari[0].OK}}">
+                                {{vari[0].OK}}
+                            </button>
+                            <button id='tipUidFormButton9' class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                                {{vari[0].CANCEL}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<tip-download-file [vari]="vari"></tip-download-file>
+<tip-customer-find-form [lang]="vari[0]" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-supplier-find-form [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>

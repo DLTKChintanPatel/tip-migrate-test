@@ -1,0 +1,1238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.RiSetup" optimistic-lock="version" table="RI_SETUP">
+    <comment>Receiving Inspection Module Setup Parameters.</comment>
+    <id name="riSetupPk" type="long">
+      <column name="RI_SETUP_PK" precision="10" scale="0"/>
+        <generator class="native">
+          <param name="sequence">RI_SETUP_SEQ</param>
+        </generator>
+    </id>
+    <property name="risetupSn" type="long">
+      <column name="RISETUP_SN" not-null="true" precision="10" scale="0">
+        <comment>A numeric identifier for each Setup Parameter revision.</comment>
+      </column>
+    </property>
+    <property name="advisoryMessage" type="string">
+      <column length="1" name="ADVISORY_MESSAGE">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="useStatit" type="string">
+      <column length="1" name="USE_STATIT">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="usingNcTrace" type="string">
+      <column length="1" name="USING_NC_TRACE" not-null="true">
+        <comment>Is NC used within IP or RI or SN module:When checked (true), this parameter allows NCs to be generated from within the module.If unchecked (false), the
+                Generate Nonconformance Button on the appropriate screen will not be usable.Activate Inventory / Consumable Function: The Activate Inventory / Consumable Function
+                field determines whether the Inventory / Consumable features of the Gage and Tool module are activated. This parameter is specific to tool type and can be
+                different for different tool types. The possible values are:Checked (true) = The Inventory / Consumable features of the Gage and Tool module are
+                activated.Unchecked (false) = The Inventory / Consumable features of the Gage and Tool module are NOT activated.</comment>
+      </column>
+    </property>
+    <property name="dispRiNcBthHst" type="string">
+      <column length="1" name="DISP_RI_NC_BTH_HST">
+        <comment>Display RI / NC / or Both History: The options available in this parameter are:N = (No display)R = (Display RI History)C = ( Display NC History)B =
+                (Display Both RI and NC History)When this option is activated, it will display each time the record is placed in the edit mode.</comment>
+      </column>
+    </property>
+    <property name="firstReceipt" type="string">
+      <column length="1" name="FIRST_RECEIPT" not-null="true">
+        <comment>Activate First Receipt Checking: When the 'Activate first receipt checking' box is checked (true), the first receipt of a valid combination of part
+                number, part revision, and operation sequence within the IP or RI modules, a sequence as defined on the RI Master Relationship setup parameter tab will be
+                defaulted to inspection type F for first receipt. The inspection type may still be modified by the user unless the 'force the type field to be 'F' if first
+                receipt' is also checked (true). First receipt records are maintained in a table and viewable by the user.</comment>
+      </column>
+    </property>
+    <property name="holdOpenInMrb" type="string">
+      <column length="1" name="HOLD_OPEN_IN_MRB" not-null="true">
+        <comment>Prevent Inspection from being Completed if disposition quantity NCR is greater than zero:When checked (true) this parameter prevents inspections from
+                being marked complete if the quanity in the NCR field on the Lot Results tab is greater than zero.</comment>
+      </column>
+    </property>
+    <property name="reqResultText" type="string">
+      <column length="1" name="REQ_RESULT_TEXT">
+        <comment>Require Text to be Entered in Results Field determines how text entries for each criteria step are validated during an in process inspection. Possible
+                selections are:N = No validation. If this value is selected, the user can complete individual inspection criteria with no text entered in the free form text
+                results field. Text results are entered during on In process inspection using the Inspection Criteria tab.M = Message. If this value is selected, the user will see
+                a warning message window if no text is entered in the free form text results field. The user will have a choice of overriding the warning message and accepting the
+                data as is or entering text in the text results field.P = Prevent. If this value is selected, the user will see an error message window if no text is entered in
+                the free form text results field. The user will have to enter text in the text results field.</comment>
+      </column>
+    </property>
+    <property name="reqPassFail" type="string">
+      <column length="1" name="REQ_PASS_FAIL">
+        <comment>Require Pass/Fail Total to be Greater Than or Equal the Recommended Sample check box is used to determine how the system validates pass/fail quantities
+                against the sample size during an In-Process Inspection. The possible selections are:N = No validation. If this value is selected, the user can enter any values in
+                the pass/fail block of Inspection Criteria and no validation will occur against the sample size.M = Message. If this value is selected the quantities in the
+                pass/fail block of Inspection Criteria will be validated against the sample size. The actual validation is Pass Quantity + Fail Quantity = Sample size. If this
+                validation creates an error condition a warning message window is provided and the user has a choice of overriding the warning and accepting the data as is or
+                correcting the data.P = Prevent. If this value is selected the quantities in the pass/fail block of Inspection Criteria will be validated against the sample size.
+                The actual validation is Pass Quantity + Fail Quantity = Sample size. If this validation creates an error condition an error message window is provided and the
+                user must correct the data.</comment>
+      </column>
+    </property>
+    <property name="alwPfEdAftMeas" type="string">
+      <column length="1" name="ALW_PF_ED_AFT_MEAS">
+        <comment>Allow Pass or Fail Quantity Edit: This setup parameter determines how the software validates the pass / fail quantities against the actual measurements
+                redorded for a given inspection setip during an inspection. This parameter is only applicalbe ti inpsection criteria that have the The options here are:N (no
+                check) = If set to N, this effectively turns off this parameter.M (warning that can be bypassed by user) = If set to M, and the user edits the pass/fail quantities
+                on the Inspection Criteria Screen. The system will tell the user that the quantities should be changed via the Measurement Screen - do you wish to continue? The
+                user can then chose to proceed or not.P (prevents action) = If set to P and the user attempts to edit the pass/fail quantities, the system tells the user the
+                results must be changed via the Measurements Screen and resets the quantities to the values before the attempted edit.</comment>
+      </column>
+    </property>
+    <property name="skipactive" type="string">
+      <column length="1" name="SKIPACTIVE" not-null="true">
+        <comment>Activate Skip Lot Control Checking: When the 'Activate skip lot control' box is checked (true) the system will perform Skip Lot checking when processing
+                an inspection.If this parameter is unchecked (false) no Skip Lot checking will be performed in the designated module.If the box is checked (true), Skip Lot
+                parameters must be defined wihtin that module's setup parameters under the 'Administration - General - Skip Lot'.</comment>
+      </column>
+    </property>
+    <property name="country" type="string">
+      <column length="3" name="COUNTRY">
+        <comment>Country of Origin: This parameter establishes the default Country of Origin so if the data is needed it can be populated automatically. Generally, this
+                data field would come across as part of an interface with a host ERP/MRP system.</comment>
+      </column>
+    </property>
+    <property name="defUnits" type="string">
+      <column length="3" name="DEF_UNITS">
+        <comment>Unit of Measure: Establishes a default unit of measurement that will be filled in automatically when measurements are recorded as part of the planning
+                criteria unless overridden at the criteria level.</comment>
+      </column>
+    </property>
+    <property name="srStatusNotify" type="string">
+      <column length="3" name="SR_STATUS_NOTIFY">
+        <comment>Notify User Supplier Status: The options for these fields are::A (approved)U (unapproved)D (disapproved)If populated with one of the three options, the
+                system will notify the user if the supplier status is not equal to the set parameter. Leaving this field blank is the same as turning off the parameter.</comment>
+      </column>
+    </property>
+    <property name="srStatusPrevent" type="string">
+      <column length="3" name="SR_STATUS_PREVENT">
+        <comment>Prevent Inspection Supplier Status: If this setting is anything other than blank, the system will prevent the inspection unless the Supplier status is
+                anything other than that specified. The options here are also:A (Approved)U (Unapproved)D (Disapproved)blankIf populated with one of the three options the system
+                will not allow the user to complete an inspection unless the supplier status is equal to the set parameter. Leaving this field blank is the same as turning off the
+                parameter and allows authorized users to complete inspections within TIPQA(TM) irrespective to the supplier status.</comment>
+      </column>
+    </property>
+    <property name="forceFiIfFirst" type="string">
+      <column length="1" name="FORCE_FI_IF_FIRST" not-null="true">
+        <comment>Force Type Field to be F: When the 'Force the type field to be F if First Receipt' box is checked (true), the 'F' (First Receipt) inspection type cannot
+                be changed by the user when performing an In process inspection.</comment>
+      </column>
+    </property>
+    <property name="sampMthdDflt" type="string">
+      <column length="20" name="SAMP_MTHD_DFLT">
+        <comment>Sample Method: A user-defined field that indicates within an inspection criteria the selected sample method. This parameter establishes a default Sample
+                Method that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the criteria screen.
+                This functionality is simply a time saving technique.</comment>
+      </column>
+    </property>
+    <property name="inspLevelDflt" type="string">
+      <column length="20" name="INSP_LEVEL_DFLT">
+        <comment>Inspection Level: The level of Inspection associated with Mil Std 105E or ANSI Spec for sampling inspection characteristics. This parameter establishes a
+                default Inspection Level that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the
+                criteria screen. This functionality is simply a time saving technique.</comment>
+      </column>
+    </property>
+    <property name="aqlDflt" type="big_decimal">
+      <column name="AQL_DFLT" precision="6" scale="4">
+        <comment>AQL (Acceptable Quality Level): This parameter establishes a default AQL that will fill in automatically when generating a new Common or Specific
+                criteria. If desired, the user can change this default sample setup on the criteria maintenance screen. This functionality is simply a time saving
+                technique</comment>
+      </column>
+    </property>
+    <property name="useDefIfnoCrit" type="string">
+      <column length="1" name="USE_DEF_IFNO_CRIT" not-null="true">
+        <comment>Use Default Criteria Indicator: When checked (true), the system will call up the Default Criteria for any inspection for which there is no criteria on
+                file. Generally, this parameter provides the same functionality as 'Comments if no Criteria Found' except with 'Use Default Criteria indicator' parameter, the user
+                is not restricted as to the amount of text they can include. This parameter, as with the 'Comments' parameter, allows roll in of inspection criteria by
+                part.CAUTION: If rolling in criteria by part, the Default Criteria will not appear if there is a single criteria found for the appropriate commodity code, part
+                group, supplier, manufacturer, part number, or PO Line Item. It is imperative that all appropriate criteria be complete before activation for a part or acceptance
+                based on a partial inspection could result.</comment>
+      </column>
+    </property>
+    <property name="recOrPartPrior" type="string">
+      <column length="1" name="REC_OR_PART_PRIOR">
+        <comment>Maintain Priority by: Establishes the functionality of maintaining priorities, the Options available arel be:N (No Priority) = This selection will turn
+                off the ability to prioritize any receiver. The users would utilize the MRP need date or some other manual priority system.R (by Receiver) = This selection would
+                allow prioritization by Receiver once the receiver has been initiated.P (by Part Number) = This selection would allow assignment of a priority at a part number
+                level prior to a receiver being initiated. If a priority is assigned to a part number and the part number has some</comment>
+      </column>
+    </property>
+    <property name="allowModPartRev" type="string">
+      <column length="1" name="ALLOW_MOD_PART_REV" not-null="true">
+        <comment>Allow Type Over of Part Revision: When the 'Allow Type Over of Part Revision' box is checked (true), the user can modify the part revision field provided
+                with the data. The actual modification is performed on the identification screen when creating an In-process inspection. CAUTION must be used when standard MRP
+                interfaces are used (BAAN and WDS) since this data will not be updated in the host MRP system. If no revision data is being provided with the interfaced system,
+                this provides a method for recording the revision as part of the 'As-built' data.If the 'Allow Type Over of Part Revision' is unchecked (false), the revision field
+                will appear as a grayed out non-editable field during Inspection or Test processing.</comment>
+      </column>
+    </property>
+    <property name="noCritCmnt1" type="string">
+      <column length="60" name="NO_CRIT_CMNT1">
+        <comment>If the Use Default Criteria check box is unchecked (false), up to three lines of text will be displayed to the user if there are no criteria on file for
+                the inspection they are initiating. This is line one of the text displayed.</comment>
+      </column>
+    </property>
+    <property name="noCritCmnt2" type="string">
+      <column length="60" name="NO_CRIT_CMNT2">
+        <comment>If the Use Default Criteria check box is unchecked (false), up to three lines of text will be displayed to the user if there are no criteria on file for
+                the inspection they are initiating. This is line two of the text displayed.</comment>
+      </column>
+    </property>
+    <property name="noCritCmnt3" type="string">
+      <column length="60" name="NO_CRIT_CMNT3">
+        <comment>If the Use Default Criteria check box is unchecked (false), up to three lines of text will be displayed to the user if there are no criteria on file for
+                the inspection they are initiating. This is line three of the text displayed.</comment>
+      </column>
+    </property>
+    <property name="alwDtEntOnLot" type="string">
+      <column length="1" name="ALW_DT_ENT_ON_LOT" not-null="true">
+        <comment>Allow Entry of Date Inspected Field check box determines whether the Date Inspected can be entered by the operator or if it is system generated.If this
+                box is checked (true) the operator can enter the Date Inspected.If it is unchecked (false)the system will generate the Date Inspected and the field will be
+                non-editable.</comment>
+      </column>
+    </property>
+    <property name="skipCoOfOrigin" type="string">
+      <column length="1" name="SKIP_CO_OF_ORIGIN" not-null="true">
+        <comment>Skip Country of Origin field: When checked (true), this parameter ignores input for country of origin</comment>
+      </column>
+    </property>
+    <property name="dfltContact1" type="string">
+      <column length="60" name="DFLT_CONTACT1">
+        <comment>Display Supplier Disapproval Message: The lines of text, or message, the system displays, if a Supplier has a status of Disapproved. The status checked by
+                the system is that which is maintained in the Supplier Rating Module on the Supplier Master Screen.</comment>
+      </column>
+    </property>
+    <property name="dfltContact2" type="string">
+      <column length="60" name="DFLT_CONTACT2">
+        <comment>Display Supplier Disapproval Message: The lines of text, or message, the system displays, if a Supplier has a status of Disapproved. The status checked by
+                the system is that which is maintained in the Supplier Rating Module on the Supplier Master Screen.</comment>
+      </column>
+    </property>
+    <property name="dfltClearDay" type="java.lang.Long">
+      <column name="DFLT_CLEAR_DAY" precision="10" scale="0">
+        <comment>Default Number of Days before Priority Date can be Cleared: Establishes the number of days a priority can be used before it is automatically cleared by
+                the system. This parameter is designed to prevent someone from adding a priority by part number and then forgetting to remove it when the emergency need has been
+                fulfilled.</comment>
+      </column>
+    </property>
+    <property name="editExpirDate" type="string">
+      <column length="1" name="EDIT_EXPIR_DATE" not-null="true">
+        <comment>Allow Entry of Date of Shelf Life Expiration Field check box determines whether the Date of Shelf Life Expiration can be entered by the operator or if it
+                is system generated.If this box is checked(true) the operator can enter the Date of Shelf Life Expiration.If it is unchecked(false) the system will generate the
+                Date of Shelf Life Expiration and the field will be non-editable.</comment>
+      </column>
+    </property>
+    <property name="lblPrntSetupCom" type="string">
+      <column length="20" name="LBL_PRNT_SETUP_COM">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="prmptBfLblPrint" type="string">
+      <column length="1" name="PRMPT_BF_LBL_PRINT" not-null="true">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="lblPrntActivPnt" type="string">
+      <column length="1" name="LBL_PRNT_ACTIV_PNT">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="dispLotNmbrLabl" type="string">
+      <column length="1" name="DISP_LOT_NMBR_LABL" not-null="true">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="prntNonReqInsp" type="string">
+      <column length="1" name="PRNT_NON_REQ_INSP" not-null="true">
+        <comment>Allow RI Transactions that do not require inspection to be included in reports: Allows receipts that have the Inspection Required Flag = No to be included
+                in the these type of receipts can be seen</comment>
+      </column>
+    </property>
+    <property name="activateTimeTrac" type="string">
+      <column length="1" name="ACTIVATE_TIME_TRAC" not-null="true">
+        <comment>Activate Transaction Time Tracking: This Begin / Continue and Edit Completed Inspection menu items check box determines whether additional transactions
+                are created during the inspection process. These additional inspection records allow measurement of cycle time during the inspection process. If time tracking is
+                not desired, it is recommended that this functionality be turned off to conserve disk space usage. Possible values are:Checked (true)= Time tracking features are
+                enabled. When checked (true), this parameter activates the collection of time spent on each receiver. The time logged is the total time from the time the user goes
+                into the edit mode until they post the edit. If multiple edits are done the time spent is the total accumulated time for all edits.Unchecked (false) = Time
+                tracking features are disabled.</comment>
+      </column>
+    </property>
+    <property name="revisionDate" type="timestamp">
+      <column length="7" name="REVISION_DATE">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="pgrpGrpOrd" type="java.lang.Long">
+      <column name="PGRP_GRP_ORD" precision="10" scale="0">
+        <comment>Display Order of Part Group Criteria (AM, IP or RI) drop down window is used to order individual inspection criteria in the appropriate module. If two
+                steps have the same display order, and one is either specific or part group, this value will determine which is displayed first. For example if a specific criteria
+                and a commodity criteria are both pulled for a given inspection and they both have a display order of 1, this value will be compared against the value for the
+                specific criteria. The one with the lowest value will be displayed first. Priorities are set as below with:1 = highest priorityand 5 = lowest priority</comment>
+      </column>
+    </property>
+    <property name="commGrpOrd" type="java.lang.Long">
+      <column name="COMM_GRP_ORD" precision="10" scale="0">
+        <comment>Display Order of Commodity Criteria (AM, IP or RI) drop down window is used to order individual inspection criteria in the appropriate module. If two
+                steps have the same display order, and one is either specific or part group, this value will determine which is displayed first. For example if a specific criteria
+                and a commodity criteria are both pulled for a given inspection and they both have a display order of 1, this value will be compared against the value for the
+                specific criteria. The one with the lowest value will be displayed first. Priorities are set as below with:1 = highest priorityand 5 = lowest priority</comment>
+      </column>
+    </property>
+    <property name="specGrpOrd" type="java.lang.Long">
+      <column name="SPEC_GRP_ORD" precision="10" scale="0">
+        <comment>Display Order of Specific Criteria: (AM, IP or RI) drop down window is used to order individual inspection criteria in the appropriate module. If two
+                steps have the same display order, and one is either specific or part group, this value will determine which is displayed first. For example if a specific criteria
+                and a commodity criteria are both pulled for a given inspection and they both have a display order of 1, this value will be compared against the value for the
+                specific criteria. The one with the lowest value will be displayed first. Priorities are set as below with:1 = highest priorityand 5 = lowest priority</comment>
+      </column>
+    </property>
+    <property name="statusRequired" type="string">
+      <column length="1" name="STATUS_REQUIRED" not-null="true">
+        <comment>Require Criteria Status Field to be Filled in Before Completing Inspection or Audit: The filed determines if the system will require valid criteria status
+                to be entered for each inspection or audit criteria. This validation occurs when the Inspection Complete Button or Audit Complete is clicked during an in process
+                inspection or audit.If thisfield is false, the user will be allowed to complete an in process inspection or audit without entering a valid status for each criteria
+                step.If this field is true, the user will be required to enter a valid status for each criteria step. If valid statuses have not been entered, the user will be
+                given an error message informing him that the criteria status needs to be added prior to completing the inspection.</comment>
+      </column>
+    </property>
+    <property name="locationValidate" type="string">
+      <column length="1" name="LOCATION_VALIDATE">
+        <comment>Location Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                location field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
+                the user 'The location you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (a location must be an input and
+                it must be accurate when validated against the table or the user cannot continue)N = Null (if a location is input in the field it must be correct as validated
+                against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="manufactrValidate" type="string">
+      <column length="1" name="MANUFACTR_VALIDATE">
+        <comment>Manufacturer Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system
+                will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="factoryValidate" type="string">
+      <column length="1" name="FACTORY_VALIDATE">
+        <comment>Factory Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the field
+                will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the user 'The
+                Factory Code you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a factory and it must be
+                accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the factory field it must be correct as validated against
+                the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="gageValidate" type="string">
+      <column length="1" name="GAGE_VALIDATE">
+        <comment>Lookup Validation Tool Number: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                the field will be accepted)L = Look up (any tool, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
+                system will query the user 'The tool you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
+                data.V = Validate (there must be a tool and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in tool
+                the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="firstRcptKeyRel" type="string">
+      <column length="1" name="FIRST_RCPT_KEY_REL">
+        <comment>First Receipt Relation: If First Receipt Checking is turned on, this parameter establishes the relationship that will be used to determine the receipts
+                which qualify as First Article items. The system supports selection of one of the selections presented under each major heading.</comment>
+      </column>
+    </property>
+    <property name="skipLotKeyRel" type="string">
+      <column length="1" name="SKIP_LOT_KEY_REL">
+        <comment>Skip Lot Relation: If Skip Lot Sampling is used, this parameter establishes the key relationship to be used in the Skip Lot Functionality. The system
+                allows selection of one of the choices, however, the selection can be changed after implementation of the system. If this parameter is changed after
+                implementation, it is very important to fully communicate why the setting was changed because the system may contain records that are qualified to be skipped based
+                on the original setting, but not on the current setting.</comment>
+      </column>
+    </property>
+    <property name="autoSampKeyRel" type="string">
+      <column length="1" name="AUTO_SAMP_KEY_REL">
+        <comment>Automatic Sampling Relation: If Automatic Sampling is used, this parameter establishes the key relationship that will be used to determine the receipts
+                which qualify for Auto Sampling. The system allows selection of one of the choices, however, the selection can be changed after implementation of the system. If
+                this parameter is changed after implementation, it is very important to fully communicate why the setting was changed because the system may contain records that
+                are qualified to be skipped based on the original setting, but not on the current setting.</comment>
+      </column>
+    </property>
+    <property name="dfltKeyRelVal" type="string">
+      <column length="3" name="DFLT_KEY_REL_VAL">
+        <comment>Substitute Value to be used when Supplier or Manufacturer is not used in Relation or either is Null: This parameter establishes a default value for the
+                data entity when it does not exist in an Item master record, or if it is not to be used in the determination of Auto Sampling, Skip Lot, or First
+                Article.</comment>
+      </column>
+    </property>
+    <property name="riGoodRcpts" type="java.lang.Long">
+      <column name="RI_GOOD_RCPTS" precision="10" scale="0">
+        <comment>Number of Good Inspections required for greater confidence parameter sets the number of consecutive good receipts required before automatic sampling moves
+                to a higher confidence level. Good receipts are at the part number and receipt level and could affect multiple auto sampling steps for a given inspection
+                plan.</comment>
+      </column>
+    </property>
+    <property name="riGoodDays" type="java.lang.Long">
+      <column name="RI_GOOD_DAYS" precision="10" scale="0">
+        <comment>Time Frame (in Days) in which Inspections, NC's or Scraps must occur (blank for don't care) defines the window of time in which they must occur in order
+                to move to a lower confidence. For example if the number of nonconformances required for lower confidence is 2 and the time frame is set to 730 days, the time
+                frame between the first and 2nd nonconformance must be no more than 730 days. This value is stated in days and can be up to ten numeric characters
+                (9999999999).</comment>
+      </column>
+    </property>
+    <property name="ncBadQty" type="java.lang.Long">
+      <column name="NC_BAD_QTY" precision="10" scale="0">
+        <comment>Number of Nonconformances Required for Reduced Confidence field determines how many nonconformances are required before automatic sampling moves to a
+                lower confidence level. Automatic sampling is at the part number level so when confidence is reduced, it will change the sampling method for all inspection / test
+                criteria that are set to auto.</comment>
+      </column>
+    </property>
+    <property name="ncBadDays" type="java.lang.Long">
+      <column name="NC_BAD_DAYS" precision="10" scale="0">
+        <comment>Time Frame (in Days) in which Inspections, NC's or Scraps must occur (blank for don't care) defines the window of time in which they must occur in order
+                to move to a lower confidence. For example if the number of nonconformances required for lower confidence is 2 and the time frame is set to 730 days, the time
+                frame between the first and 2nd nonconformance must be no more than 730 days. This value is stated in days and can be up to ten numeric characters
+                (9999999999).</comment>
+      </column>
+    </property>
+    <property name="riDfltInspLevel" type="string">
+      <column length="20" name="RI_DFLT_INSP_LEVEL">
+        <comment>Default Sampling Inspection Level: This parameter establishes the default Inspection Level for Automatic Sampling.</comment>
+      </column>
+    </property>
+    <property name="riInitAutoLevel" type="string">
+      <column length="20" name="RI_INIT_AUTO_LEVEL">
+        <comment>Initial Automatic Level to be Inserted for New Records drop down box defines what sampling level to be used for a first inspection of a part number
+                criteria with sample method auto. In order to complete this item sample methods and automatic sampling adjustment levels must be set-up. A value can then be
+                selected that defines the sample method to be used when a part number is inspected for the first time and the sample method on the criteria is set to auto. If
+                automatic sampling is not used then no value is required. If automatic sampling is utilized, a value is required for the system perform properly.</comment>
+      </column>
+    </property>
+    <property name="dayOverrideTight" type="java.lang.Long">
+      <column name="DAY_OVERRIDE_TIGHT" precision="10" scale="0">
+        <comment>Number of Days after reduced confidence before a change to greater confidence is allowed determines how long a part must stay at its existing sample
+                method before it can be moved to a higher confidence level. This value is expressed in days and defines the minimum number of days a part number will stay at its
+                current sampling level after a nonconformance event has caused it to be moved to a lower confidence level. This will override the good receipts parameter if the
+                part satisfies its consecutive good receipts criteria in fewer days than this parameter is set for. This value is rated in days and can be up to ten numeric
+                characters (9999999999).</comment>
+      </column>
+    </property>
+    <property name="substPartRev" type="string">
+      <column length="20" name="SUBST_PART_REV">
+        <comment>Substitute Value for Part Revision: This parameter establishes a default value for the data entity of Part Revision when it does not exist in an Item
+                master record, or if it is not to be used in the determination of Auto Sampling, Skip Lot, or First Article.</comment>
+      </column>
+    </property>
+    <property name="ignorePartRev" type="string">
+      <column length="1" name="IGNORE_PART_REV" not-null="true">
+        <comment>Turn On / Off Use of Part Revision: Choices are:When checked (true), this parameter requires the system to ignore part revision as a key element.With this
+                parameter unchecked (false), a record for Part A and Part A Rev 2B would be treated as the same part.</comment>
+      </column>
+    </property>
+    <property name="insertAutoSamp" type="string">
+      <column length="1" name="INSERT_AUTO_SAMP" not-null="true">
+        <comment>Allow Insert of New Record: When checked (true), this parameter will automatically insert a record into the 'Current Automatic Sampling Relationships'
+                tables when it meets the criteria defined in the Automatic Sampling Parameters. This parameter eliminates the need to use the move function on the Automatic
+                Sampling\Build Adjustments Screen in order to place a qualifying record into automatic sampling.</comment>
+      </column>
+    </property>
+    <property name="autoSampRunDate" type="timestamp">
+      <column length="7" name="AUTO_SAMP_RUN_DATE">
+        <comment>Date Last Successful Cron Run: The Last Successful Cron Run Date displays the last time the Automatic Sampling background process was successfully run.
+                The background process must be run in order for automatic sampling to work correctly.</comment>
+      </column>
+    </property>
+    <property name="asSampMthdDflt" type="string">
+      <column length="20" name="AS_SAMP_MTHD_DFLT">
+        <comment>Default Sampling Sample Method: This parameter establishes the default Sample Method for Automatic Sampling. Sample Methods are defined in the Sample
+                Setup selection within Administration of RI.</comment>
+      </column>
+    </property>
+    <property name="asAqlDflt" type="big_decimal">
+      <column name="AS_AQL_DFLT" precision="8" scale="4">
+        <comment>Default Sampling AQL: This parameter establishes the default AQL (Acceptable Quality Level) for Automatic Sampling.</comment>
+      </column>
+    </property>
+    <property name="inspTypeDflt" type="string">
+      <column length="1" name="INSP_TYPE_DFLT">
+        <comment>Default Inspection Type: The inspection type that will be automatically input into the appropriate field unless overwritten by the user at time of
+                inspection initiation. The Default Inspection Type is presented to the user each time an inspection is initiated. The options are:F = First Article - Generally
+                used with the first receipt checking parameterL = Lot by Lot ' Generally used for normal test or inspection. This is the most used and therefore, set as the
+                defaultE = Engineering ' Inspection or TestR = Re-test or Re-inspectionS = Skip Lot - When inspections or tests are recorded, different steps can be required for
+                different inspection types.P = Periodic (used in Receiving Inspection)For more help on setting up steps to be performed for a given inspection type refer to the
+                help for Common and Specific criteria</comment>
+      </column>
+    </property>
+    <property name="asPrcntQtyDflt" type="java.lang.Long">
+      <column name="AS_PRCNT_QTY_DFLT" precision="10" scale="0">
+        <comment>Default Sampling Quantity Percentage: This parameter establishes the default Quantity (for fixed sample size) or Percentage (for Percentage sample size)
+                for Automatic Sampling.</comment>
+      </column>
+    </property>
+    <property name="labelSn" type="long">
+      <column name="LABEL_SN" not-null="true" precision="10" scale="0">
+        <comment>Labels Group Box: Sets the options to: print no labels within this module; print labels 10 cm wide by 15 cm high; print labels 15 cm wide by 10 cm high.
+                When label printing is selected, these are customized for each installation and the script has to be modified to use the correct printer strings for the printers
+                in use at the site.</comment>
+      </column>
+    </property>
+    <property name="labelPrinter" type="string">
+      <column length="40" name="LABEL_PRINTER">
+        <comment>Windows Printer Drive Name: The driver needed by the system to print labels from within TIPQA(TM) modules.</comment>
+      </column>
+    </property>
+    <property name="labelPrompt" type="string">
+      <column length="1" name="LABEL_PROMPT" not-null="true">
+        <comment>Prompt Before each label print check box determines whether labels print automatically or whether the user is asked if the want to print labels. Note:
+                labels will not print unless a label has been selected to print.If the box is not checked (false) labels will print automatically when the inspection complete
+                button is pressed.If the box is checked (true) the user will see an informational message window asking whether they want to print labels. The user has the option
+                of clicking yes to print labels or no to not print labels. Note: If no labels are being printed in the in process inspection module this flag should NOT be
+                checked. If it is the pop-up window for labels will appear even though no labels are required.</comment>
+      </column>
+    </property>
+    <property name="skipLotReject" type="string">
+      <column length="1" name="SKIP_LOT_REJECT">
+        <comment>RTV Disposition Qty: When checked (true), this parameter will reset the appropriate skip values indicated in the Supplier Rating Setup Parameters, based
+                on a quantity in the RTV field on the Receiving Inspection Lot Results screen when the inspection is completed. Generally, this parameter is not used if
+                nonconformance documents are used within RI to formally disposition material RTV.</comment>
+      </column>
+    </property>
+    <property name="skipLotScrap" type="string">
+      <column length="1" name="SKIP_LOT_SCRAP">
+        <comment>Scrap Disposition Qty: When checked (true), this parameter will reset the appropriate skip values indicated in the Supplier Rating Setup Parameters, based
+                on a quantity in the Scrap field on the Receiving Inspection Lot Results screen when the inspection is completed. Generally, this parameter is not used if
+                nonconformance documents are used within RI to formally disposition material Scrap.</comment>
+      </column>
+    </property>
+    <property name="skipLotMrb" type="string">
+      <column length="1" name="SKIP_LOT_MRB">
+        <comment>Reset Skip Lot Status values 'Lots Skipped' and 'Qualifications Lots' based on Supplier Rating Settings: 'Use Cause Code (from NC Disposition Tab) for
+                counting: When checked, this parameter will trigger reset of the Skip Lot status values of Lots Skipped and Qualification Lots based on the Cause Code field on the
+                Nonconformance Disposition Tab.</comment>
+      </column>
+    </property>
+    <property name="activateSrcInsp" type="string">
+      <column length="1" name="ACTIVATE_SRC_INSP" not-null="true">
+        <comment>Activate Source Inspection: When checked (true), this will activate the functionality to schedule Source Inspections, accomplish or inquire on Source
+                inspection data within the Receiving Inspection module.</comment>
+      </column>
+    </property>
+    <property name="excludePn" type="string">
+      <column length="10" name="EXCLUDE_PN">
+        <comment>When sampling manufactuer only, exclude Part Numbers ending with . . : This setting allows the input of up to 10 alpha numeric value denoting the ending
+                portion of part numbers that are to be excluded from automatic sampling by Manufacturer.</comment>
+      </column>
+    </property>
+    <property name="checkPartRev" type="string">
+      <column length="1" name="CHECK_PART_REV" not-null="true">
+        <comment>Check Part Number Revision against Item Master only when its Part Revision is not null. When checked (true), this parameter sets the system to check the
+                part revision against the revisions in the item master. If a different revision is found, the system will warn the user that the revisions do not match and will
+                ask the user if they want to continue.</comment>
+      </column>
+    </property>
+    <property name="autofillRcvrCrit" type="string">
+      <column length="1" name="AUTOFILL_RCVR_CRIT" not-null="true">
+        <comment>Auto Fill Receiving Criteria with Matching Source Inspection Criteria: Choices are:M = Message - AutoFill receiving criteria with matching source criteria
+                - Yes / No / Cancel optionA = Always - AutoFill receiving criteria with matching source criteriaN = Never - AutoFill receiving criteria with matching source
+                criteria</comment>
+      </column>
+    </property>
+    <property name="appliesToSiLoc" type="string">
+      <column length="1" name="APPLIES_TO_SI_LOC" not-null="true">
+        <comment>Applies to Source Inspection: When checked (true), denotes whether the Location validation can apply to source inspections.</comment>
+      </column>
+    </property>
+    <property name="appliesToSiMan" type="string">
+      <column length="1" name="APPLIES_TO_SI_MAN" not-null="true">
+        <comment>Applies to Source Inspection: When checked (true), denotes whether the Manufacturer validation can apply to source inspections.</comment>
+      </column>
+    </property>
+    <property name="appliesToSiFac" type="string">
+      <column length="1" name="APPLIES_TO_SI_FAC" not-null="true">
+        <comment>Applies to Source Inspection: When checked (ture), denotes whether the Factory validation can apply to source inspections.</comment>
+      </column>
+    </property>
+    <property name="skipLotRunDate" type="timestamp">
+      <column length="7" name="SKIP_LOT_RUN_DATE">
+        <comment>Date Last Successful Cron Run: The Last Successful Cron Run Date displays the last time the Automatic Sampling background process was successfully run.
+                The background process must be run in order for automatic sampling to work correctly.</comment>
+      </column>
+    </property>
+    <property name="srStatusNotify2" type="string">
+      <column length="3" name="SR_STATUS_NOTIFY2">
+        <comment>Notify User Supplier Status: The options for these fields are::A (approved)U (unapproved)D (disapproved)If populated with one of the three options, the
+                system will notify the user if the supplier status is not equal to the set parameter. Leaving this field blank is the same as turning off the parameter.</comment>
+      </column>
+    </property>
+    <property name="srStatusNotify3" type="string">
+      <column length="3" name="SR_STATUS_NOTIFY3">
+        <comment>Notify User Supplier Status: The options for these fields are::A (approved)U (unapproved)D (disapproved)If populated with one of the three options, the
+                system will notify the user if the supplier status is not equal to the set parameter. Leaving this field blank is the same as turning off the parameter.</comment>
+      </column>
+    </property>
+    <property name="srStatusPrevent2" type="string">
+      <column length="3" name="SR_STATUS_PREVENT2">
+        <comment>Prevent Inspection Supplier Status: If this setting is anything other than blank, the system will prevent the inspection unless the Supplier status is
+                anything other than that specified. The options here are also:A (Approved)U (Unapproved)D (Disapproved)blankIf populated with one of the three options the system
+                will not allow the user to complete an inspection unless the supplier status is equal to the set parameter. Leaving this field blank is the same as turning off the
+                parameter and allows authorized users to complete inspections within TIPQA(TM) irrespective to the supplier status.</comment>
+      </column>
+    </property>
+    <property name="srStatusPrevent3" type="string">
+      <column length="3" name="SR_STATUS_PREVENT3">
+        <comment>Prevent Inspection Supplier Status: If this setting is anything other than blank, the system will prevent the inspection unless the Supplier status is
+                anything other than that specified. The options here are also:A (Approved)U (Unapproved)D (Disapproved)blankIf populated with one of the three options the system
+                will not allow the user to complete an inspection unless the supplier status is equal to the set parameter. Leaving this field blank is the same as turning off the
+                parameter and allows authorized users to complete inspections within TIPQA(TM) irrespective to the supplier status.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="skipLotEmailTo" type="string">
+      <column length="8" name="SKIP_LOT_EMAIL_TO">
+        <comment>TIPQA Login ID that the SkipProce.exe background cron will use to email a list of receivers that can be skipped.</comment>
+      </column>
+    </property>
+    <property name="useSupOrPnCert" type="string">
+      <column length="1" name="USE_SUP_OR_PN_CERT" not-null="true">
+        <comment>Use Certification Value from Supplier Master or from Part Number CertificationOptions available areS = use the Certified Supplier indicator on the
+                Supplier Master Survey Results Tab. This will give credit to a Certified Supplied in the Bid Calculator for all partsP = this option uses the Supplier Master Part
+                Number Certification tab and only gives credit in the Bid Calculator for part numbers shown on this tab marked as checked (true).</comment>
+      </column>
+    </property>
+    <property name="z14StopSampling" type="string">
+      <column length="1" name="Z14_STOP_SAMPLING" not-null="true">
+        <comment>Discontinue Sampling if item remains on Z1.4T for specified number of consecutive inspections. When checked (true), if the number of consecutive lots are
+                completed and remain on tightened inspection, sampling of the next lots will be discontinued and 100% inspection will be indicated.</comment>
+      </column>
+    </property>
+    <property name="z14NumStopSamp" type="int">
+      <column name="Z14_NUM_STOP_SAMP" not-null="true" precision="5" scale="0">
+        <comment>Number of Consecutive Inspections under Z1.4T before discontinuation of sampling. This parameter sets the number of consecutive lots at which sampling
+                will be discontinued if the sample size remains at Tightened inspection.</comment>
+      </column>
+    </property>
+    <property name="z14InitSampLvl" type="string">
+      <column length="4" name="Z14_INIT_SAMP_LVL" not-null="true">
+        <comment>Initial Sample Level for Z1.4 Samplling.</comment>
+      </column>
+    </property>
+    <property name="projectValidate" type="string">
+      <column length="1" name="PROJECT_VALIDATE">
+        <comment>Project Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the project
+                field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the user
+                'The project you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Project and it must be
+                accurate when validated against the table or the user cannot continue)N = Null (if a project is in the field it must be correct as validated against the table,
+                however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="appliesToSiProj" type="string">
+      <column length="1" name="APPLIES_TO_SI_PROJ" not-null="true">
+        <comment>Applies to Source Inspection: When checked (true), denotes whether the Location validation can apply to source inspections.</comment>
+      </column>
+    </property>
+    <property name="lockProjectFld" type="string">
+      <column length="1" name="LOCK_PROJECT_FLD" not-null="true">
+        <comment>Lock Project Field: When checked (true), this parameter prevents changes to the Project field within TIPQA(TM). Generally, this data field is passed over
+                from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+      </column>
+    </property>
+    <property name="supplierValidate" type="string">
+      <column length="1" name="SUPPLIER_VALIDATE">
+        <comment>Supplier Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                supplier field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
+                the user 'The supplier you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a supplier and it
+                must be accurate when validated against the table or the user cannot continue)N = Null (if a supplier is input in the field it must be correct as validated against
+                the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="appliesToSiSup" type="string">
+      <column length="1" name="APPLIES_TO_SI_SUP" not-null="true">
+        <comment>Applies to Source Inspection: When checked (true), denotes whether the Supplier validation can apply to source inspections.</comment>
+      </column>
+    </property>
+    <property name="ignoreCritCert" type="string">
+      <column length="1" name="IGNORE_CRIT_CERT" not-null="true">
+        <comment>Ignore Inspection:When checked (true), this parameter will ignore Criteria that applies to certified Part Numbers or Suppliers when performing a Source
+                Inspection.When unchecked (false), Criteria will be determined based on settings on Criteria screens.</comment>
+      </column>
+    </property>
+    <property name="lockoutZCritAql" type="string">
+      <column length="1" name="LOCKOUT_Z_CRIT_AQL" not-null="true">
+        <comment>When checked ture, this parameter will lock the user out of the AQL drop-down field on the IP and RI Criteria forms. Also, the AQL used in a started
+                inspection will come from the current z1.4 sampling setup. When the parameter is false, the AQL drop-down will be enabled for users. Thus the user can input their
+                own AQL for the criteria. Then when an inspection is started it will contain the specified AQL for the criteria and ignore the current z1.4 AQL for the specific
+                method.</comment>
+      </column>
+    </property>
+    <property name="requireSerialMeasurements" type="string">
+      <column length="1" name="REQUIRE_SERIAL_MEASUREMENTS" not-null="true"/>
+    </property>
+    <property name="invokeTraceControl" type="string">
+      <column length="1" name="INVOKE_TRACE_CONTROL" not-null="true">
+        <comment>Invoke Item Master Trace control.N = No Verification - If N is selected no verification against the data field will occur and therefore no message will be
+                provided.M = Message - If M is selected and the user has not entered a value/data in the appropriate field, the user will see a warning message to properly confirm
+                the value/entry in the specific field. The user will have the option to enter the required data OR override the warning, accept the data and continue with the
+                process.P = Prevent - If P is selected the user will be prevented from further processing without entering the value/data in this field and will have to meet the
+                value/data requirement in order to continue.</comment>
+      </column>
+    </property>
+    <property name="commentsMtsn" type="java.lang.Long">
+      <column name="COMMENTS_MTSN" precision="10" scale="0">
+        <comment>Comments MTSN : numerical field which is used to point to the Comments memo.</comment>
+      </column>
+    </property>
+    <property name="attachmentGrp" type="long">
+      <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+        <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+      </column>
+    </property>
+    <property name="checkDupPnSn" type="string">
+      <column length="1" name="CHECK_DUP_PN_SN" not-null="true"/>
+    </property>
+    <property name="ncStatusRate" type="string">
+      <column length="3" name="NC_STATUS_RATE">
+        <comment>This parameter determines the status level a Nonconformance must have before evaluating for sampling. Choices are WA, WCL, CLS.</comment>
+      </column>
+    </property>
+    <property name="forceRiMaintCmnts" type="string">
+      <column length="1" name="FORCE_RI_MAINT_CMNTS" not-null="true">
+        <comment>Force comments to be entered when the Receiving Inspection Maintenace form is edited. When checked (T) True, the user is required to enter text into the
+                RI Maintenance comments box.</comment>
+      </column>
+    </property>
+    <property name="poNumberValidate" type="string">
+      <column length="1" name="PO_NUMBER_VALIDATE" not-null="true">
+        <comment>PO Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="appliesToSiPoNumber" type="string">
+      <column length="1" name="APPLIES_TO_SI_PO_NUMBER" not-null="true">
+        <comment>Applies to Source Inspection: When checked (ture), denotes whether the PO Number validation can apply to source inspections.</comment>
+      </column>
+    </property>
+    <property name="lockPoFld" type="string">
+      <column length="1" name="LOCK_PO_FLD" not-null="true">
+        <comment>Lock PO Number Field: When checked (true), this parameter prevents changes to the PO Number field within TIPQA(TM). Generally, this data field is passed
+                over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+      </column>
+    </property>
+    <property name="lockPoLineFld" type="string">
+      <column length="1" name="LOCK_PO_LINE_FLD" not-null="true">
+        <comment>Lock PO Line Field: When checked (true), this parameter prevents changes to the PO Line field within TIPQA(TM). Generally, this data field is passed over
+                from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+      </column>
+    </property>
+    <property name="programValidate" type="string">
+      <column length="1" name="PROGRAM_VALIDATE" not-null="true">
+        <comment>Program Code Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                the field will be accepted)L = Look up (any Program, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
+                system will query the user 'The Program you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
+                data.V = Validate (there must be an input Program and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                input in the program field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="appliesToSiProgram" type="string">
+      <column length="1" name="APPLIES_TO_SI_PROGRAM" not-null="true">
+        <comment>Applies to Source Inspection: When checked (ture), denotes whether the Program Code validation can apply to source inspections.</comment>
+      </column>
+    </property>
+    <property name="activatePlanningCheck" type="string">
+      <column length="1" name="ACTIVATE_PLANNING_CHECK" not-null="true"/>
+    </property>
+    <property name="allowAllNcSamp" type="string">
+      <column length="1" name="ALLOW_ALL_NC_SAMP" not-null="true"/>
+    </property>
+    <property name="reqCritApproval" type="string">
+      <column length="1" name="REQ_CRIT_APPROVAL" not-null="true">
+        <comment>Require Criteria Approval: When set (T)rue, the system activates usage of the Criteria Approval system.</comment>
+      </column>
+    </property>
+    <property name="reqApprovalDiff" type="string">
+      <column length="1" name="REQ_APPROVAL_DIFF" not-null="true">
+        <comment>Require Approval Different: When set (T)rue, the system requires that he person modifying the criteria is different than the person who approves the
+                criteria.</comment>
+      </column>
+    </property>
+    <property name="approvalGroup" type="string">
+      <column length="8" name="APPROVAL_GROUP">
+        <comment>Approval Group: A user-defined alpha numeric ID that denotes the Group or Groups that would approve NC and/or CA actions. Individual people can be
+                assigned to one or many approval Groups.</comment>
+      </column>
+    </property>
+    <property name="dfltCritStatus" type="string">
+      <column length="6" name="DFLT_CRIT_STATUS">
+        <comment>Set Default Criteria Status: This field holds a default criteria status code that will auto fill the default value in the criteria status field on the
+                Inspection Criteria Tab.</comment>
+      </column>
+    </property>
+    <property name="autofillManWSup" type="string">
+      <column length="1" name="AUTOFILL_MAN_W_SUP" not-null="true">
+        <comment>Auto fill Manufacturer with Supplier. When set (T)rue, the system will auto fill in the Manufacturer with the Supplier.</comment>
+      </column>
+    </property>
+    <property name="useItemMasterPartGroup" type="string">
+      <column length="1" name="USE_ITEM_MASTER_PART_GROUP" not-null="true">
+        <comment>Use Item Master Part Group override. When the value is set to (T)rue the Part Group added to the inspection record when the interface inserted the
+                receiver in Group. Default value is False.</comment>
+      </column>
+    </property>
+    <property name="allowDefectCode" type="string">
+      <column length="1" name="ALLOW_DEFECT_CODE" not-null="true">
+        <comment>Allow defect code entry during inspections: When checked (true), this parameter will determine whether defect codes entry capability will exist at each
+                criteria step during inspection.</comment>
+      </column>
+    </property>
+    <property name="critInstToNc" type="string">
+      <column length="1" name="CRIT_INST_TO_NC" not-null="true">
+        <comment>Transfer criteria instruction text when generating a nonconformance: When checked (true), this parameter will determine whether criteria instruction text
+                is transferred to the Nonconformance document.</comment>
+      </column>
+    </property>
+    <property name="critInstHeaderToNc" type="string">
+      <column length="1" name="CRIT_INST_HEADER_TO_NC" not-null="true">
+        <comment>Criteria Instructions Header to NC. When checked (T)rue the Criteria Instructions Header will appear when criteria instruction text is transfered to a
+                generated NC.</comment>
+      </column>
+    </property>
+    <property name="critRmrkToNc" type="string">
+      <column length="1" name="CRIT_RMRK_TO_NC" not-null="true">
+        <comment>Criteria Remarks to NC. When checked (T)rue the Criteria Remarks will be transfered to a generated NC.</comment>
+      </column>
+    </property>
+    <property name="critRmrkHeaderToNc" type="string">
+      <column length="1" name="CRIT_RMRK_HEADER_TO_NC" not-null="true">
+        <comment>Criteria Remark Header to NC. When checked (T)rue the Criteria Remarks Header will appear when criteria remark text is transfered to a generated
+                NC.</comment>
+      </column>
+    </property>
+    <property name="allowNcWoMrb" type="string">
+      <column length="1" name="ALLOW_NC_WO_MRB" not-null="true">
+        <comment>Allow Generation of NC's When the NC Quantity Field is 0 check box determines whether a Nonconformance can be generated from within IP with a 0 quantity
+                in the NC field on the Lot Results Tab. The lot results are filled out during an inspection or test operation using menu selection 'Inspection In process
+                inspection'.When this box is checked (true), a Nonconformance can be generated with no quantities posted to the NC status on the Lot Results Tab.When this box is
+                unchecked (false) the quantity must be entered in NC on the results tab before a Nonconformance can be generated. If this status is not being provided to the host
+                MRP system, it may be deemed advantageous to check this box and avoid the extra step in the process.</comment>
+      </column>
+    </property>
+    <property name="lockSiteCode" type="string">
+      <column length="1" name="LOCK_SITE_CODE" not-null="true">
+        <comment>Lock Site Code: When checked (true), this parameter prevents changes to the Supplier's Site Code field within TIPQA(TM). Generally, this data field is
+                passed over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+      </column>
+    </property>
+    <property name="reqPoLineNumSi" type="string">
+      <column length="1" name="REQ_PO_LINE_NUM_SI" not-null="true">
+        <comment>Require a PO Line Number when Creating a Source Inspection:When the parameter is field on the Create Source Inspection window and force the field to be
+                filled in.When the parameter is Number field is optional.</comment>
+      </column>
+    </property>
+    <property name="clauseGrpOrd" type="java.lang.Long">
+      <column name="CLAUSE_GRP_ORD" precision="10" scale="0">
+        <comment>Display Order of Clause ID Criteria (AM, IP or RI) drop down window is used to order individual inspection criteria in the appropriate module. If two
+                steps have the same display order, and one is either specific or part group, this value will determine which is displayed first. For example if a specific criteria
+                and a commodity criteria are both pulled for a given inspection and they both have a display order of 1, this value will be compared against the value for the
+                specific criteria. The one with the lowest value will be displayed first. Priorities are set as below with:1 = highest priorityand 3 = lowest priority.</comment>
+      </column>
+    </property>
+    <property name="allowAutoGenTraceCode" type="string">
+      <column length="1" name="ALLOW_AUTO_GEN_TRACE_CODE" not-null="true">
+        <comment>Allow Auto Generated Trace Code: When true, the system generated a 36 character Trace Code by concatenating the Local Business Unit, The Receiver Number,
+                and a 3-character sequence number.</comment>
+      </column>
+    </property>
+    <property name="reqInspectorAttach" type="string">
+      <column length="1" name="REQ_INSPECTOR_ATTACH" not-null="true">
+        <comment>Require Inspection add an attachment: When set to (T)rue, at least one attachment is required on the Lot Results Inspectors Remarks before completing
+                inspection.</comment>
+      </column>
+    </property>
+    <property name="activateFirstArticle" type="string">
+      <column length="1" name="ACTIVATE_FIRST_ARTICLE" not-null="true">
+        <comment>When set (T)rue this indicates AS9102 First Article Inspection functionaity is enabled.</comment>
+      </column>
+    </property>
+    <property name="notifyFai" type="string">
+      <column length="1" name="NOTIFY_FAI" not-null="true">
+        <comment>Notify First Article Inspection: When set to First Article Inspection record is not marked as complete for a part number, revision, operation combination.
+                Default is</comment>
+      </column>
+    </property>
+    <property name="activateFaiRslt" type="string">
+      <column length="1" name="ACTIVATE_FAI_RSLT" not-null="true">
+        <comment>Activate set to display.</comment>
+      </column>
+    </property>
+    <property name="forceFiIfFirstArticle" type="string">
+      <column length="1" name="FORCE_FI_IF_FIRST_ARTICLE" not-null="true">
+        <comment>Force Type Field to be F: When the Articletype cannot be changed by the user when performing a Receiving Inspection.</comment>
+      </column>
+    </property>
+    <property name="activatePurchDetail" type="string">
+      <column length="1" name="ACTIVATE_PURCH_DETAIL" not-null="true">
+        <comment>Parameter which activates the Purchasing Detail button on the RI Inspection Screen.</comment>
+      </column>
+    </property>
+    <property name="activatePurchOutbound" type="string">
+      <column length="1" name="ACTIVATE_PURCH_OUTBOUND" not-null="true">
+        <comment>Activate Purchase Order outbound transactions. When this parameter is set (T)rue, a record will be written to G_HOST_PURCHASE_UPDATES reflecting the
+                change made to Purchase Order lines in RI.</comment>
+      </column>
+    </property>
+    <property name="outboundArdType" type="string">
+      <column length="1" name="OUTBOUND_ARD_TYPE" not-null="true">
+        <comment>Outbound Alternate Rjection Document Type. Possible values are:'D' - Disabled.'A' - Alternate Rejection Document Number entered in by the user.'N' - The
+                ARD number will be populated with the first Nonconformance associated to a Receiver which does not any traceable items (serials or lot codes).</comment>
+      </column>
+    </property>
+    <property name="preventCompleteWoNc" type="string">
+      <column length="1" name="PREVENT_COMPLETE_WO_NC" not-null="true">
+        <comment>When set to (T)rue, the system will prevent completing an inspection that has a failed criteria and has not generated a nonconformance.</comment>
+      </column>
+    </property>
+    <property name="pageHeaderMtsn" type="java.lang.Long">
+      <column name="PAGE_HEADER_MTSN" precision="10" scale="0">
+        <comment>A numerical value used to reference the extra header field on each page of report.</comment>
+      </column>
+    </property>
+    <property name="pageFooterMtsn" type="java.lang.Long">
+      <column name="PAGE_FOOTER_MTSN" precision="10" scale="0">
+        <comment>A numerical value used to reference the extra footer field on each page of report.</comment>
+      </column>
+    </property>
+    <property name="addPageHeader" type="string">
+      <column length="1" name="ADD_PAGE_HEADER" not-null="true">
+        <comment>True/False field. Option to add an extra header to each page of report. Default is False.</comment>
+      </column>
+    </property>
+    <property name="addPageFooter" type="string">
+      <column length="1" name="ADD_PAGE_FOOTER" not-null="true">
+        <comment>True/False field. Option to add an extra footer to each page of report. Default is False.</comment>
+      </column>
+    </property>
+    <property name="reqInspectorRemarks" type="string">
+      <column length="1" name="REQ_INSPECTOR_REMARKS" not-null="true">
+        <comment>Require inspector remarks to be entered.Possible selections are:N = No validation. If this value is selected, no inspector remarks are required.M =
+                Message. If this value is selected, the user will see a warning message window if no text is entered in the free form inspector remarks field. The user will have a
+                choice of overriding the warning message and accepting the data as is or entering text in the inspector remarks field.P = Prevent. If this value is selected, the
+                user will see an error message window if no text is entered in the free form inspector remarks field. The user will have to enter text in the inspector remarks
+                field.</comment>
+      </column>
+    </property>
+    <property name="skipCoOfMelt" type="string">
+      <column length="1" name="SKIP_CO_OF_MELT" not-null="true">
+        <comment>This parameter indicates whether to skip the country of melt.</comment>
+      </column>
+    </property>
+    <property name="countryOfMelt" type="string">
+      <column length="3" name="COUNTRY_OF_MELT">
+        <comment>Field to identify qualifying country as per Defense Federal Acquisition Regulation Supplement (DFARS) requirement.</comment>
+      </column>
+    </property>
+    <property name="allowLblPrintingStarted" type="string">
+      <column length="1" name="ALLOW_LBL_PRINTING_STARTED" not-null="true">
+        <comment>Print Label button will be highlighted for started Inspections in RI Process screen if this parameter is true.</comment>
+      </column>
+    </property>
+    <property name="partFamilyValidate" type="string">
+      <column length="1" name="PART_FAMILY_VALIDATE" not-null="true">
+        <comment>Part Family Lookup Validation: Parameter to set the system for some level of Data validation. The options are: O = Turn off validation (anything input in
+                the field will be accepted); L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA and if not found the system
+                will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data; V =
+                Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue); N = Null (if anything is
+                input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="useItemMasterPartFamily" type="string">
+      <column length="1" name="USE_ITEM_MASTER_PART_FAMILY" not-null="true">
+        <comment>Use Item Master Part Family Override: When the value is set to (T)rue the Part Family is added to the inspection record from G_ITEM_MASTER for the
+                inspection part number when and inspection is started or created by the interface. Default value is False.</comment>
+      </column>
+    </property>
+    <property name="appliesToSiPartFamily" type="string">
+      <column length="1" name="APPLIES_TO_SI_PART_FAMILY" not-null="true">
+        <comment>Applies to Source Inspection: When checked (true), denotes whether the Part Family validation can apply to source inspections.</comment>
+      </column>
+    </property>
+    <property name="useProjectToProgram" type="string">
+      <column length="1" name="USE_PROJECT_TO_PROGRAM" not-null="true">
+        <comment>Use Project to Program Relationship. When checked (T)rue, the system will use the project to program relationship in nonconformance documents.</comment>
+      </column>
+    </property>
+    <property name="activateSamplingOverride" type="string">
+      <column length="1" name="ACTIVATE_SAMPLING_OVERRIDE" not-null="true">
+        <comment>When set to (T)rue the Sampling Override functionality is enabled.</comment>
+      </column>
+    </property>
+    <property name="numGoodRiSampOverride" type="long">
+      <column name="NUM_GOOD_RI_SAMP_OVERRIDE" not-null="true" precision="10" scale="0">
+        <comment>The threshold of Good Receipts required to Invoke Sampling Override.</comment>
+      </column>
+    </property>
+    <property name="numBadRiStopSampOverride" type="long">
+      <column name="NUM_BAD_RI_STOP_SAMP_OVERRIDE" not-null="true" precision="10" scale="0">
+        <comment>The threshold of Failed Receipts required to reset Sampling Override.</comment>
+      </column>
+    </property>
+    <property name="numNcStopSampOverride" type="long">
+      <column name="NUM_NC_STOP_SAMP_OVERRIDE" not-null="true" precision="10" scale="0">
+        <comment>The threshold of Nonconformances required to reset Sampling Override.</comment>
+      </column>
+    </property>
+    <property name="lockInspectionRequired" type="string">
+      <column length="1" name="LOCK_INSPECTION_REQUIRED" not-null="true">
+        <comment>When true, the Inspection Required flag (on the purchasing detail screen) is locked.</comment>
+      </column>
+    </property>
+    <property name="traceCodeMethod" type="string">
+      <column length="1" name="TRACE_CODE_METHOD" not-null="true"/>
+    </property>
+    <property name="lastShortValueUsed" type="string">
+      <column length="5" name="LAST_SHORT_VALUE_USED"/>
+    </property>
+    <property name="toolNumbersEntered" type="string">
+      <column length="1" name="TOOL_NUMBERS_ENTERED" not-null="true">
+        <comment>Validate Number of Tools entered</comment>
+      </column>
+    </property>
+    <property name="reqArdOrNc" type="string">
+      <column length="1" name="REQ_ARD_OR_NC" not-null="true">
+        <comment>Require an Alternate Rejection Document or NC to be entered for any RTV disposition.</comment>
+      </column>
+    </property>
+    <property name="lockoutZCritInspLevel" type="string">
+      <column length="1" name="LOCKOUT_Z_CRIT_INSP_LEVEL" not-null="true"/>
+    </property>
+    <property name="commCodeValidate" type="string">
+      <column length="1" name="COMM_CODE_VALIDATE" not-null="true"/>
+    </property>
+    <property name="hostOrderNumValidate" type="string">
+      <column length="1" name="HOST_ORDER_NUM_VALIDATE" not-null="true"/>
+    </property>
+    <property name="manProcessRefValidate" type="string">
+      <column length="1" name="MAN_PROCESS_REF_VALIDATE" not-null="true"/>
+    </property>
+    <property name="supplierPartNumValidate" type="string">
+      <column length="1" name="SUPPLIER_PART_NUM_VALIDATE" not-null="true"/>
+    </property>
+    <property name="manPartNumValidate" type="string">
+      <column length="1" name="MAN_PART_NUM_VALIDATE" not-null="true"/>
+    </property>
+    <property name="warehouseValidate" type="string">
+      <column length="1" name="WAREHOUSE_VALIDATE" not-null="true">
+        <comment>Warehouse Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                warehouse field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will
+                query the user 'The warehouse you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Warehouse
+                and it must be accurate when validated against the table or the user cannot continue)N = Null (if a Warehouse is in the field it must be correct as validated
+                against the table, however, a blank entry will be acceptable).</comment>
+      </column>
+    </property>
+    <property name="partGroupValidate" type="string">
+      <column length="1" name="PART_GROUP_VALIDATE" not-null="true" default="'O'"/>
+    </property>
+    <property name="newFaiMonthsNoReceipts" type="java.lang.Long">
+      <column name="NEW_FAI_MONTHS_NO_RECEIPTS" precision="10" scale="0"/>
+    </property>
+    <property name="salesOrdNumValidate" type="string">
+      <column length="1" name="SALES_ORD_NUM_VALIDATE" not-null="true"/>
+    </property>
+    <property name="salesOrdLineNumValidate" type="string">
+      <column length="1" name="SALES_ORD_LINE_NUM_VALIDATE" not-null="true"/>
+    </property>
+    <property name="enableConfigUpdate" type="string">
+      <column length="1" name="ENABLE_CONFIG_UPDATE" not-null="true">
+        <comment>When set (T)rue this allows the user to click on the Configuration Update button in the InProcess Inspection processing screen.</comment>
+      </column>
+    </property>
+    <property name="deactivateFaiForCots" type="string">
+      <column length="1" name="DEACTIVATE_FAI_FOR_COTS" not-null="true"/>
+    </property>
+    <property name="poInspRequiredValidate" type="string">
+      <column length="1" name="PO_INSP_REQUIRED_VALIDATE" not-null="true"/>
+    </property>
+    <property name="useItemMasterCommRefNum" type="string">
+      <column length="1" name="USE_ITEM_MASTER_COMM_REF_NUM" not-null="true"/>
+    </property>
+    <property name="frcDefectCodeFailCrit" type="string">
+      <column length="1" name="FRC_DEFECT_CODE_FAIL_CRIT" not-null="true"/>
+    </property>
+    <property name="ardNumAtTrace" type="string">
+      <column length="1" name="ARD_NUM_AT_TRACE" not-null="true"/>
+    </property>
+    <property name="contractValidate" type="string">
+      <column length="1" name="CONTRACT_VALIDATE" not-null="true"/>
+    </property>
+    <property name="lockContractFld" type="string">
+      <column length="1" name="LOCK_CONTRACT_FLD" not-null="true"/>
+    </property>
+    <property name="appliesToSiContract" type="string">
+      <column length="1" name="APPLIES_TO_SI_CONTRACT" not-null="true"/>
+    </property>
+    <property name="hostOrgFaiExclusionList" type="string">
+      <column length="200" name="HOST_ORG_FAI_EXCLUSION_LIST"/>
+    </property>
+    <property name="initMinorSampLvl1916" type="string">
+      <column length="8" name="INIT_MINOR_SAMP_LVL_1916"/>
+    </property>
+    <property name="initMajorSampLvl1916" type="string">
+      <column length="8" name="INIT_MAJOR_SAMP_LVL_1916"/>
+    </property>
+    <property name="riBadDays1916" type="java.lang.Long">
+      <column name="RI_BAD_DAYS_1916" precision="10" scale="0"/>
+    </property>
+    <property name="riGoodDays1916" type="java.lang.Long">
+      <column name="RI_GOOD_DAYS_1916" precision="10" scale="0"/>
+    </property>
+    <property name="promptToAssociateInventory" type="string">
+      <column length="2" name="PROMPT_TO_ASSOCIATE_INVENTORY" default="'F'">
+        <comment>Prompt User To Associate Inventory Master Records with Receiving Inspection</comment>
+      </column>
+    </property>
+    <property name="activateSubTierSupplier" type="string">
+      <column length = "1" name="ACTIVATE_SUB_TIER_SUPPLIER" />
+    </property>
+    <property name="enableRiCriteriaImport" type="string">
+      <column length="1" name="ENABLE_RI_CRITERIA_IMPORT" default="'F'"/>
+    </property>
+    <property name="autoExpCritInstr" type="string">
+        <column length="1" name="AUTO_EXP_CRIT_INSTR" not-null="true" default="'F'"/>
+    </property>
+      <property name="reqApprPriorComplete" type="string">
+          <column length="1" name="REQ_APPR_PRIOR_COMPLETE"/>
+      </property>
+      <property name="custom1Label" type="string">
+          <column name="CUSTOM1_LABEL" length="50" default="'CUSTOM 1'">
+              <comment>Receiver interface data segment custom 1 field label</comment>
+          </column>
+      </property>
+      <property name="custom2Label" type="string">
+          <column name="CUSTOM2_LABEL" length="50" default="'CUSTOM 2'">
+              <comment>Receiver interface data segment custom 2 field label</comment>
+          </column>
+      </property>
+      <property name="custom3Label" type="string">
+          <column name="CUSTOM3_LABEL" length="50" default="'CUSTOM 3'">
+              <comment>Receiver interface data segment custom 3 field label</comment>
+          </column>
+      </property>
+      <property name="custom1Lock" type="string">
+          <column name="CUSTOM1_LOCK" length="1">
+              <comment>Receiver interface data segment custom 1 field's lock variable. If true Custom 1 field will be readonly in traceable grid</comment>
+          </column>
+      </property>
+      <property name="custom2Lock" type="string">
+          <column name="CUSTOM2_LOCK" length="1" >
+              <comment>Receiver interface data segment custom 2 field's lock variable. If true Custom 2 field will be readonly in traceable grid</comment>
+          </column>
+      </property>
+      <property name="custom3Lock" type="string">
+          <column name="CUSTOM3_LOCK" length="1">
+              <comment>Receiver interface data segment custom 3 field's lock variable. If true Custom 3 field will be readonly in traceable grid</comment>
+          </column>
+      </property>
+      <property name="locationAcceptValidate" type="string">
+          <column length="1" name="LOCATION_ACCEPT_VALIDATE" default="'O'">
+              <comment>To validate Acceptance Location with values.</comment>
+          </column>
+      </property>
+      <property name="lockPartCritCodeFld" type="string">
+          <column length="1" name="LOCK_PART_CRIT_CODE_FLD" default="'F'">
+              <comment>Lock Part Criticality Code Field: When checked (true), this parameter prevents changes to the Part Criticality Code field within TIPQA(TM). Generally, this data field is passed
+                  over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+          </column>
+      </property>
+      <property name="partCritCodeValidate" type="string">
+          <column length="1" name="PART_CRIT_CODE_VALIDATE" default="'O'">
+              <comment>To validate Part Criticality Code with values.</comment>
+          </column>
+      </property>
+      <property name="appliesToSiPartCritCode" type="string">
+          <column length="1" name="APPLIES_TO_SI_PART_CRIT_CODE" default="'F'">
+              <comment>Applies to Source Inspection: When checked (true), denotes whether the Part Criticality Code validation can apply to source inspections.</comment>
+          </column>
+      </property>
+      <property name="lockPartGroupFld" type="string">
+          <column length="1" name="LOCK_PART_GROUP_FLD" default="'F'">
+              <comment>Lock Part Group Field: When checked (true), this parameter prevents changes to the Part Group field within TIPQA(TM). Generally, this data field is passed
+                  over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+          </column>
+      </property>
+      <property name="appliesToSiPartGroup" type="string">
+          <column length="1" name="APPLIES_TO_SI_PART_GROUP" default="'F'">
+              <comment>Applies to Source Inspection: When checked (true), denotes whether the Part Group validation can apply to source inspections.</comment>
+          </column>
+      </property>
+      <property name="promptUserForComInpRev" type="string">
+          <column length="1" name="PROMPT_USER_FOR_COM_INP_REV" not-null="true" default="'F'">
+              <comment>Applies to Source Inspection: When checked (true), it will prompt user for comment input while reversing.</comment>
+          </column>
+      </property>
+      <property name="forceReversalComment" type="string">
+          <column length="1" name="FORCE_REVERSAL_COMMENT" not-null="true" default="'F'">
+              <comment>Applies to Source Inspection: When checked (true), it will force revarsal comment.</comment>
+          </column>
+      </property>
+      <property name="useLocationFactoryRel" type="string">
+          <column name="USE_LOCATION_FACTORY_REL" length="1" default="'F'">
+              <comment>Use Location Code To Factory Code Relation. When set True (T) this parameter will force Receiving Inspection records to use the G_LOCATION_FACTORY_REL Table.</comment>
+          </column>
+      </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_SETUP_PK" ON "RI_SETUP" ("RI_SETUP_PK")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_SETUP001" ON "RI_SETUP" ("RISETUP_SN", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_SETUP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+
+        CREATE OR REPLACE TRIGGER "RI_SETUP_TRG"
+      BEFORE INSERT ON RI_SETUP
+      FOR EACH ROW
+       WHEN ((NEW.RI_SETUP_PK IS NULL) OR (NEW.RI_SETUP_PK &lt; 1)) BEGIN
+        :NEW.RI_SETUP_PK := RI_SETUP_SEQ.NEXTVAL;
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

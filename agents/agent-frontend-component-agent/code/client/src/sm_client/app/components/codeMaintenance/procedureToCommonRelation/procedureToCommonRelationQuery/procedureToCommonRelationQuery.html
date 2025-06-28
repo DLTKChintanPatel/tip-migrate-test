@@ -1,0 +1,39 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryProcedureCode()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="white-bk">
+            <div class="row" (keyup)="$event.keyCode == 13">
+                <div class="col-md-8 col-sm-12">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-12 has-feedback">
+                                    <label class="wrap-lablel">{{vari[0].PROCEDURE_CODE}}</label>
+                                    <input id='procedureToCommonRelationQuery1' type="text" class="form-control uppercase" capitalize="true" [(ngModel)]="domain.queryData.commRefNum" name="none" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].PROCEDURE_CODE, 'Procedure_Code', '5a6e292884b07b609b470e48c67065b3cf5a7f95956c917ab5791371c49a1fe3:0')" >
+                                    <span (click)="openProcedureCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                    class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                    <div class="col-md-12 has-feedback">
+                                        <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                                        <input id='procedureToCommonRelationQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.commDesc" name="none" autocomplete="off"
+                                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5a6e292884b07b609b470e48c67065b3cf5a7f95956c917ab5791371c49a1fe3:1')">
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+<tip-procedure-code-find-form [lang]="vari[0]" (onOkClicked)="findFormOkClicked($event)" *ngIf="procedureCodeFindForm.componentLoaded"></tip-procedure-code-find-form>

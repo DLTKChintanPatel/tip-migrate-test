@@ -1,0 +1,79 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
+    <div beforeGrid class="container-fluid white-bk">
+        <div class="row">
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <button id='documentViewerListButton1' type="button" class="btn btn-primary" (click)="viewDocFamily()" attr.title="{{vari[0].VIEW_DOC_FAMILY}}">
+                    <span class="fa fa-file-o"></span> {{vari[0].VIEW_DOC_FAMILY}}</button>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <p>{{vari[0].DOUBLE_CLICK_TO_VIEW_DOC}}</p>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <div class="pull-right">
+                    <button id='documentViewerListButton2' class="btn" title="{{vari[0].DOWNLOAD}}" (click)="printReportHeader()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-list>
+
+
+<!--Modal to View Document Family-->
+<div class="modal" id="viewDocumentFamily" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].VIEW_DOC_FAMILY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <!-- <div class="white-bk"> -->
+                        <div class="row" style="margin-bottom: 5%">
+                            <div class="col-lg-4 col-md-4 col-sm-4">
+                                <label>{{vari[0].PARENT_DM_NUMBER}}</label>
+                                <input type="input" id="parentDmNumber" [value]="domain.parentDmNumber" style="width: 55px;"
+                                    readonly>
+                            </div>
+                            <div class="col-lg-8 col-md-8 col-sm-8">
+                                <input type="radio" id="showChartView" name="switchView" [(ngModel)]="showChartView" (ngModelChange)="showNodeView()"
+                                    [value]="'T'" checked>
+                                <label>{{vari[0].SHOW_TREE_VIEW}}</label>
+                                <input type="radio" id="showChartView" name="switchView" [(ngModel)]="showChartView" (ngModelChange)="showNodeView()"
+                                    [value]="'F'">
+                                <label>{{vari[0].SHOW_NODE_VIEW}}</label>
+                            </div>
+                        </div>
+                        <hr />
+                        <div id="showChart" [hidden]="showChartView == 'F'">
+                            <tip-tree-list
+                                    [treeListConfig]="treeListOptions"
+                                    [treeListContainer]="treeViewListGridContainer"
+                                    [results]="dmTreeGridList">
+                                </tip-tree-list>
+                        </div>
+                        <div id="showNode" [hidden]="showChartView == 'T'">
+                            <tip-node-view></tip-node-view>
+                        </div>
+                    <!-- </div> -->
+                    <div class="modal-footer">
+                        <div class="row">
+                            <div class="pull-right">
+                                <button id='documentViewerListButton3' type="button" class="btn btn-primary" style="margin-right: 15px;" data-dismiss="modal"
+                                    attr.title="{{vari[0].OK}}">
+                                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Commente out as this seems always hidden -->
+                <!-- <div class="{{pageWidth}}" [hidden]="pageWidth == 'hide'">
+                    <ui-view></ui-view>
+                </div> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-download-file [vari]="vari"></tip-download-file>

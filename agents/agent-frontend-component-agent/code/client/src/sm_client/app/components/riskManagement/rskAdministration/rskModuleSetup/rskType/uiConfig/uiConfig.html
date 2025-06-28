@@ -1,0 +1,32 @@
+<!-- --ignore-html-conversion -->
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">
+        <li id="generalUiConfig" role="presentation" uiSrefActive="active">
+            <a id="tab_0" attr.title="generalUiConfig" 
+                class="inner_tab wrap-lablel" 
+                uiSref="app.rsktype.rsktypeuiconfig.rskidentification"
+                aria-controls="" role="tab">
+                {{vari[0].IDENTIFICATION}}
+            </a>
+        </li>
+        <li id="autoAssign" role="presentation" uiSrefActive="active">
+            <a id="tab_0" attr.title="autoAssign" 
+                class="inner_tab wrap-lablel" 
+                uiSref="app.rsktype.rsktypeuiconfig.rskprocessing"
+                aria-controls="" role="tab">
+                {{vari[0].PROCESSING}}
+            </a>
+        </li>
+
+        <li id="autoAssign" role="presentation" uiSrefActive="active">
+            <a id="tab_0" attr.title="autoAssign" 
+                class="inner_tab wrap-lablel" 
+                uiSref="app.rsktype.rsktypeuiconfig.rskclosure"
+                aria-controls="" role="tab">
+                {{vari[0].CLOSURE}}
+            </a>
+        </li>
+        <tip-language-options [localizationService]="domain.localizationService" [lang]="vari[0]" [isVisible]="true" className="pull-right form-inline"></tip-language-options>
+    </ul>
+</div>
+<ui-view></ui-view>

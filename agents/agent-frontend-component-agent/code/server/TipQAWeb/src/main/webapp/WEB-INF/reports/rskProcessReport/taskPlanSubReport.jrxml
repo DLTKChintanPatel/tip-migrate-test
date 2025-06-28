@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="taskPlanSubReport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="226f821b-2893-4dac-9742-13a1dc95d2c8">
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="taskSequence" class="java.lang.Long"/>
+	<field name="risk" class="java.lang.String"/>
+	<field name="ptAreasOfImp" class="java.lang.String"/>
+	<field name="severity" class="java.lang.String"/>
+	<field name="likelihood" class="java.lang.String"/>
+	<field name="riskImpact" class="java.lang.String"/>
+	<field name="riskRatio" class="java.lang.Long"/>
+	<field name="riskRatioColor" class="java.lang.String"/>
+	<field name="owner" class="java.lang.String"/>
+	<field name="caRequired" class="java.lang.String"/>
+	<field name="caNumber" class="java.lang.String"/>
+	<field name="caStatus" class="java.lang.String"/>
+	<field name="action" class="java.lang.String"/>
+	<field name="assignTo" class="java.lang.String"/>
+	<field name="dateActionDue" class="java.util.Date"/>
+	<field name="dateExtended" class="java.util.Date"/>
+	<field name="reEvalSeverity" class="java.lang.String"/>
+	<field name="reEvalLikelihood" class="java.lang.String"/>
+	<field name="reEvalRiskImpact" class="java.lang.String"/>
+	<field name="reEvalRiskRatio" class="java.lang.Long"/>
+	<field name="reEvalRiskRatioColor" class="java.lang.String"/>
+	<field name="nextEscDate" class="java.util.Date"/>
+	<field name="lastEscLoginid" class="java.lang.String"/>
+	<field name="dateCompleted" class="java.util.Date"/>
+	<field name="completedBy" class="java.lang.String"/>
+	<pageHeader>
+		<band height="21">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="30" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="84b34e87-d973-486a-88ab-53af46e6fc07">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Line #"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="30" y="1" width="106" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="9eb10c62-648f-488f-b6e6-2f049e3ff3fe">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="inch"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Risk"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="136" y="1" width="116" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="4cefa08a-3898-45d6-9844-929badd39aa2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Potential Area of Impact"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="252" y="1" width="44" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="42fda995-50ad-446f-91ee-6a55a57e607a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Severity"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="472" y="1" width="82" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="8e16637c-ecbf-42b3-99f4-b09b3e5150a3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Number / Status"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="296" y="1" width="44" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="9d79d30d-c3e7-4072-866d-67fd5db1fb66">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Likelihood"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="340" y="1" width="44" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="66ad05e7-9adc-446f-9990-e10ab5d5f570">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Risk Impact"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="384" y="1" width="44" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="6ef29d4d-cc28-4513-af24-05c546d3924a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Risk Ratio"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="428" y="1" width="44" height="20" isPrintWhenDetailOverflows="true" backcolor="#8A8A8A" uuid="6cbe7d0a-14fc-4b19-980f-f7fa1712a30f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Owner"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="0" width="30" height="15" isPrintWhenDetailOverflows="true" uuid="31a75538-7f6d-45bd-8506-9389f8124bea">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{taskSequence}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="30" y="0" width="106" height="15" isPrintWhenDetailOverflows="true" uuid="5ff69601-a5d8-4d51-9913-6cbd48830a5d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="inch"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{risk}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="136" y="0" width="116" height="15" isPrintWhenDetailOverflows="true" uuid="3dba4f74-aebd-48df-a337-3683cb46b5b4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ptAreasOfImp}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="252" y="0" width="44" height="15" isPrintWhenDetailOverflows="true" uuid="bef998bf-9bdd-48e4-8df7-dca8cce62044">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{severity}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="472" y="0" width="82" height="15" isPrintWhenDetailOverflows="true" uuid="3a80729a-453d-4865-a208-9528f8447ad4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caNumber} + " / " + $F{caStatus}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="296" y="0" width="44" height="15" isPrintWhenDetailOverflows="true" uuid="fe5b7112-bad5-45af-aaf6-e34e91a465e2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{likelihood}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="340" y="0" width="44" height="15" isPrintWhenDetailOverflows="true" uuid="dcc7a26d-3753-4d75-9e6b-00e81326ea67">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{riskImpact}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="384" y="0" width="44" height="15" isPrintWhenDetailOverflows="true" uuid="528de04f-7624-4d7b-baa2-bed44ed9f342">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{riskRatio}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="428" y="0" width="44" height="15" isPrintWhenDetailOverflows="true" uuid="e32e1ebd-0fa2-4a50-bc26-751c6a00a408">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{owner}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,39 @@
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import {UIRouter} from '@uirouter/angular';
+import {CaEscalationDomain} from './caEscalation.domain';
+import { CaEscalationService } from './caEscalation.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+
+@Component({
+	selector: 'ca-escalation',
+    templateUrl: './caEscalation.html'
+  })
+export class CaEscalation extends BaseComponentController implements OnInit, OnDestroy{
+    vari: any[];
+    domain: CaEscalationDomain;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(private caEscalationService: CaEscalationService,
+        caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("caEscalation", tipSharedService.angularDataService, uiRouter, caEscalationDomain, tipSharedService);
+        this.domain = caEscalationDomain;
+        this.angularDataService =  tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

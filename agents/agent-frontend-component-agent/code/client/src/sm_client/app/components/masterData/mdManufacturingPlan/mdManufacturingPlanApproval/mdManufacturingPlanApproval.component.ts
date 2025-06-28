@@ -1,0 +1,898 @@
+// // LINT_TAG C1F2B67306CE6D3525F3A49CE5201DBD341166EFF91A1660B24DA82B56409168
+// 'use strict';
+import $log from 'hlog';
+import BaseComponentController from '../../../baseComponent.controller';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { MdManufacturingPlanApprovalService } from './mdManufacturingPlanApproval.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
+import { UIRouter } from '@uirouter/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import lodash from 'lodash';
+import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { map } from 'rxjs/operators';
+import { SfePwadmin } from '../../../../common/dataservice/domain/sfePwadmin.model';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { GPlanAppr } from '../../../../common/dataservice/domain/gPlanAppr.model';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommon.controller';
+
+@Component({
+	selector: 'md-manufacturing-plan-approval',
+    templateUrl: './mdManufacturingPlanApproval.html'
+})
+export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy{
+    mdManufacturingPlanApprovalService: MdManufacturingPlanApprovalService;
+    gaApprovalsGridContainer: string;
+    gaListConfigGenericName: string;
+    gaApprovalsgridCanEdit: boolean;
+    isAllApproved: boolean;
+    isAllNotPlanItemSelected: boolean;
+    checkDisabled: boolean;
+    domain: MdManufacturingPlanDomain;
+    sfeSetup: SfePwadmin;
+    angularDataService: AngularDataService;
+    planRevision: any;
+    planNumber: any;
+    ApprUserName: any;
+    planItem: string;
+    businessUnit: any;
+    itemValue: any;
+    parentObject: any;
+    specInstSn: any;
+    revision: any;
+    planApprovalStatus: any;
+    planApprovalType: any;
+    viewOnly: boolean;
+    dateCompleted: any;
+    whoModified: any;
+    commentsAttachSettings: TipAttachmentSettings;
+    authorizedOnly: boolean;
+    selectedRowDataList: any[];
+    memoText: string;
+    gaApprovalsGridData: GPlanAppr[];
+    planAccessType: string;
+    gaApprovalsGridConfig: any;
+    @ViewChild('gaApprovalsGridComponent') gaApprovalsGridComponent: GridComponent;
+    gaApprovalsGridHelper: GridHelper;
+    gaRowData: any[] & Promise<any[]>;
+    selectedRowData: any[] & Promise<any[]>;
+    messageDialogBoxService: MessageDialogBoxService;
+    addApprovalGrp: boolean;
+    currentSelectedIndex: number;
+    nextStatus: any;
+    ApprPassword: any;
+    memoTextModal: string;
+    displayDetail: boolean;
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
+    @ViewChild('memoTextModalContainer') memoTextModalContainer: DxHtmlEditorComponent;
+    @ViewChild('instructionsMemoContainer') instructionsMemoContainer: DxHtmlEditorComponent;
+    @ViewChild('updateCommentsAttachment') updateCommentsAttachmentBar: TipAttachmentBarComponent;
+    updatecommentsAttachSettings: TipAttachmentSettings;
+    originalCommentAttachmentGrpAppr: number;
+       
+    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService) {
+        super("mdManufacturingPlanApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+        this.domain = mdManufacturingPlanDomain;
+        this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
+        this.gaApprovalsGridContainer = 'mfgPlanApprovalsGridContainer';
+        this.gaListConfigGenericName = 'mfgPlanApprovalsGridContainerName';
+        this.gaApprovalsgridCanEdit = false;
+        this.isAllApproved = false;
+        this.isAllNotPlanItemSelected = false;
+        this.checkDisabled = true;
+        this.angularDataService = angularDataService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+
+        this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.activate();
+            this.loadGAApprovalsGrid();
+            if (this.domain?.currentSelectedRecord?.planNumber) {
+                this.lockStatusCheck(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+            }
+        });
+
+        if (this.objectIsEmpty(this.domain.sfeSetup)) {
+            this.getSfeSetup();
+        } else {
+            this.sfeSetup = this.domain.sfeSetup;
+        }
+        
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.viewOnly = true;
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+    }
+
+    ngOnInit() {
+        super.onInit();
+        this.domain.routeScreenReadOnly = false;
+        this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
+        this.domain.isScreenReadOnly = this.domain?.currentSelectedRecord?.rStatus == 'I' || this.planAccessType != 'E';
+        this.activate();
+    }
+
+    ngOnDestroy() {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.getLatestManufacturingPlan();
+        this.gaApprovalsGridHelper = new GridHelper(this.angularDataService, this.gaApprovalsGridContainer, this.gaListConfigGenericName, this.gaApprovalsGridComponent.getGridInstance()); 
+        this.loadGAApprovalsGrid();
+        this.setMemoTextModalEditorConfig();
+        this.setinstructionsMemoEditorConfig();
+    }
+
+    refreshParentData() {
+        let params = {
+            "planNumber":   this.planNumber,
+            "planRevision": this.planRevision,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.mdManufacturingPlanApprovalService.getMfgPlanByNumberAndRevision(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else if (data.gManufacturingPlan) {
+                lodash.merge(this.domain.currentSelectedRecordOriginalData, data.gManufacturingPlan);
+                lodash.merge(this.domain.currentSelectedRecord, data.gManufacturingPlan);
+                this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
+            }
+        });
+    }
+
+    getSfeSetup() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+        };
+        return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body ))
+            .subscribe(data => {
+                this.sfeSetup = data.sfePwAdmin;
+            });
+    }
+
+    activate() {
+        super.activate();
+        this.ApprUserName = this.userData.loginId;
+        if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
+            this.planItem  = "PLAN HEADER";
+            this.planNumber  = this.domain.currentSelectedRecord.planNumber;
+            this.planRevision  = this.domain.currentSelectedRecord.planRevision;
+            this.businessUnit  = this.domain.currentSelectedRecord.businessUnit;
+            this.itemValue  = this.domain.currentSelectedRecord.partNumber;
+            this.parentObject  = this.domain.currentSelectedRecord;
+            this.specInstSn  = this.domain.currentSelectedRecord.specInstSn;
+            this.revision  = this.domain.currentSelectedRecord.auditRevision;
+            this.planApprovalStatus  = this.domain.currentSelectedRecord.planApprovalStatus;
+            this.planApprovalType = this.domain.currentSelectedRecord.planningApprovalType;
+            this.viewOnly = this.domain.isScreenReadOnly;
+            this.dateCompleted = lodash.cloneDeep(this.angularDataService.dateToFrmtDateDetailedWithoutAmPm(this.parentObject.dateModified));
+            this.whoModified = this.parentObject.whoModified;
+            this.setAttachmentBars();
+            if (this.authorizedOnly == null) {
+                this.authorizedOnly = false;
+            }
+            this.memoText = "";
+            this.selectedRowDataList = [];
+            this.loadCommentMemoText();
+            this.originalCommentAttachmentGrpAppr = this.parentObject.attachGrpAppr;
+
+            if (this.domain.currentSelectedRecord.planNumber > 0) {
+                this.lockStatusCheck(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+            }
+        }
+    }
+
+    doOtherApprovalsHasStatus() {
+        let flag = true;
+        this.gaApprovalsGridData.forEach(row => {
+            if (row.planItem != this.planItem && !row.planApprovalStatus) {
+                flag = false;
+            }
+        });
+        return flag;
+    }
+
+    isViewOnly() {
+        return this.viewOnly || this.objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED" ||
+                this.planAccessType != 'E' || !this.domain.ifMfgPlanLatest();
+    }
+
+    loadGAApprovalsGrid() {
+        let param = {
+            "planNumber":     this.planNumber,
+            "planRevision":   this.planRevision,
+            "authorizedOnly": this.authorizedOnly,
+            "businessUnit":   this.businessUnit
+        };
+
+        if (param.planNumber && param.planRevision) {
+            this.mdManufacturingPlanApprovalService.getGAApprovalsData(param)
+                .subscribe(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.gaApprovalsGridData = [];
+                        if (this.authorizedOnly === true) {
+                            for (let i = 0; i < data.gplanApprList.length; i++) {
+                                if (this.objectIsEmpty( data.gplanApprList[i].planApprovalStatus )) {
+                                    this.gaApprovalsGridData.push(data.gplanApprList[i]);
+                                }
+                            }
+                        } else {
+                            this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
+                        }
+                        this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => {
+                            if (a.planRevision === b.planRevision) {
+                                if (a.planItem == b.planItem) {
+                                    return 1;
+                                } else {
+                                    return 1;
+                                }
+                            } else {
+                                return -1;
+                            }
+                        });
+                        this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
+                        let dataGrid = this.gaApprovalsGridComponent.getGridInstance();
+                        if (dataGrid && dataGrid.getCombinedFilter()) {
+                            this.gaApprovalsGridComponent.getGridInstance().clearFilter();
+                            dataGrid.option('selection.mode', this.isViewOnly() ? 'none' : 'multiple');
+                        }
+                        this.isAllApproved = this.doOtherApprovalsHasStatus();
+                    }
+                });
+        }
+    }
+
+    setSelectedRowDataList(data) {
+        this.selectedRowDataList = data ? data : [];
+        for (var i = 0; i < this.selectedRowDataList.length; i++) {
+            if (!this.isAllApproved && this.selectedRowDataList[i].planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
+                this.isAllNotPlanItemSelected = true;
+            } else {
+                let selectedFilter = this.selectedRowDataList.filter(function(rec) {
+                    return rec.planApprovalStatus == null;
+                });
+                let remainigFilter = this.gaApprovalsGridData ? this.gaApprovalsGridData.filter(function(rec) {
+                    return rec.planApprovalStatus == null;
+                }) : [];
+                if (selectedFilter.length != remainigFilter.length) {
+                    this.isAllNotPlanItemSelected = false;
+                    return;
+                } else {
+                    this.isAllNotPlanItemSelected = true;
+                }
+            }
+        }
+    }
+
+    getApprovalsGridConfig(vari) {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gaApprovalsGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.mdManufacturingPlanApprovalService.getApprovalsGridColumns(vari);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.height = 300;
+        let self = this;
+        gridConfig.selection = {
+            "mode": this.isViewOnly() ? 'none' : 'multiple'
+        };
+        
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.setSelectedRowDataList(e.selectedRowsData);
+            // this.selectedRowDataList.forEach(row => {
+            //     if (!this.isAllApproved && row.planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
+            //         this.isAllNotPlanItemSelected = true;
+            //         return;
+            //     } else {
+            //         this.isAllNotPlanItemSelected = false;
+            //     }
+            // });
+
+            // let deselectRows = [];
+            // this.selectedRowDataList.forEach(row => {
+            //     if (row.planItem != this.planItem || row.planApprovalStatus) {
+            //         deselectRows.push(row);
+            //     }
+            // });
+            // e.component.deselectRows(deselectRows);
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var dataGrid = this.gaApprovalsGridComponent.getGridInstance();
+            if (dataGrid) {
+                var keys = dataGrid.getSelectedRowKeys();
+                this.setSelectedRowDataList(keys);
+                if (keys.length == 0) {
+                    e.component.selectRowsByIndexes([0]);
+                    this.gaRowData = e.component.getSelectedRowsData();
+                    this.selectedRowData = this.gaRowData;
+                }
+            }
+        };
+        gridConfig.onRowPrepared = (e) => {
+            $log.info('rowPrepared', e);
+            if (e.rowType != 'data') {
+                return;
+            }
+            $(e.rowElement).addClass('myRow').data('keyValue', e.key);
+        };
+        gridConfig.stateStoring = this.gaApprovalsGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.gaApprovalsGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.rowDragging = {
+            allowReordering: this.sfeSetup && this.sfeSetup.alwAddRequirement == "T" && !this.isViewOnly(),
+            onReorder: this.handleApprovalReorder.bind(this),
+            showDragIcons: false
+        };
+        return gridConfig;
+    }
+
+    handleApprovalReorder(e: RowDraggingReorderEvent) {
+        const visibleRows = e.component.getVisibleRows();
+        const targetIndex = this.gaApprovalsGridData.indexOf(visibleRows[e.toIndex].data);
+        const draggingIndex = this.gaApprovalsGridData.indexOf(e.itemData);
+        const draggingRowKey = this.gaApprovalsGridData[draggingIndex];
+        const targetRowKey = this.gaApprovalsGridData[targetIndex];
+        let draggingSequence = draggingRowKey.asmntOrder;
+        let targetSequence = targetRowKey.asmntOrder;
+        let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
+        let moveTo = lodash.cloneDeep( targetRowKey );
+        this.gaApprovalsGridData.forEach(row => {
+            if (row.asmntOrder > Math.min(targetSequence, draggingSequence) && row.asmntOrder < Math.max(targetSequence, draggingSequence)) {
+                row.asmntOrder += draggingDirection;
+            }
+        });
+        this.gaApprovalsGridData[targetIndex].asmntOrder += draggingDirection;
+        this.gaApprovalsGridData[draggingIndex].asmntOrder = moveTo.asmntOrder;
+        this.gaApprovalsGridData.splice(draggingIndex, 1);
+        this.gaApprovalsGridData.splice(targetIndex, 0, draggingRowKey);
+        this.gaApprovalsGridComponent.getGridInstance().refresh();
+        this.gaApprovalsGridComponent.getGridInstance().repaint();
+        this.sortApprovals();
+        
+    }
+
+    changeAuthority() {
+        this.activate();
+        this.loadGAApprovalsGrid();
+    }
+
+    generateOpCodeNotInRoutingMessage(responseMessage, opCodesList) {
+        let message = this.getVariMessage(responseMessage);
+        let opCodesString = opCodesList[0];
+        for (let i = 1; i < opCodesList.length; i++) {
+            opCodesString = opCodesString.concat(', ', opCodesList[i]);
+        }
+        message = message.replace('%1%', opCodesString);
+        return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    async readyForApproval() {
+        let message = this.vari[0].SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING;
+        const response = await this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
+        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            if (!this.validateOperationStepsList(this.domain.mfgPlanReportOpStepGridData) ) {
+                return;
+            }
+            if (this.doOtherApprovalsHasStatus()) {
+                //checking lock status of plan associated records
+                let isPlanAssociatedRecordLocked = await this.getPlanAssociatedLockedRecordsStatus(this.planNumber, this.planRevision, this.businessUnit);
+                if (isPlanAssociatedRecordLocked) {
+                    return;
+                }
+                if (this.checkForOutdatedPlanAndlockRecord()) {
+                    return;
+                }
+                this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                let params = {
+                    "specInstSn":            this.specInstSn,
+                    "planItem":              this.planItem,
+                    "planNumber":            this.planNumber,
+                    "businessUnit":          this.businessUnit,
+                    "itemValue":             this.itemValue,
+                    "gPlanningApprovalType": this.planApprovalType,
+                    "planRevision":          this.planRevision,
+                };
+                this.mdManufacturingPlanApprovalService.readyForApproval(params).subscribe(data => {
+                    this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                    if (data.message) {
+                        if (data.message === "OP_CODE_NOT_ADDED_TO_ROUTING") {
+                            this.generateOpCodeNotInRoutingMessage(data.message, data.opCodesNotInRouting);
+                        } else {
+                            this.showWarningMessage(data.message);
+                        }
+                        if (data.message === "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST") {
+                            this.refreshParentData();
+                        }
+                    } else if (data.gPlanApprResponse && data.gPlanApprResponse.planApprovalStatus == "APPROVED" && data.workOrderList && data.workOrderList.length > 0) {
+                        let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
+                        message = message.replace("%1%", data.workOrderList.join(','));
+                        this.showWarningMessage(message).then(res => {
+                            this.refreshParentData();
+                        });
+                    } else {
+                        this.refreshParentData();
+                    }
+                });
+            } else {
+                this.showWarningMessage("ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST");
+            }
+        }
+    }
+
+    cancelPlanApproval () {
+        let message = this.getVariMessage('DO_YOU_WISH_TO_CANCEL_PLAN_APPROVAL');
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (this.checkForOutdatedPlanAndlockRecord()) {
+                    return;
+                }
+                this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                let params  = {
+                    "planItem":              this.planItem,
+                    "itemValue":             this.itemValue,
+                    "specInstSn":            this.specInstSn,
+                    "planNumber":            this.planNumber,
+                    "businessUnit":          this.businessUnit,
+                    "planRevision":          this.planRevision,
+                    "gPlanningApprovalType": this.planApprovalType,
+                };
+                this.mdManufacturingPlanApprovalService.cancelPlanApproval(params).subscribe(data => {
+                    this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.refreshParentData();
+                    }
+                });
+            }
+        });
+    }
+
+    addRequirement() {
+        if (this.checkForOutdatedPlanAndlockRecord()) {
+            return;
+        }
+        this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+        this.addApprovalGrp = true;
+        this.reassigneeFindForm.showPersonApprovalFindForm();
+    }
+
+    createCAApprovalGroup(newWhoResp) {
+        let newApproval = {
+            "planItem":     this.planItem,
+            "itemValue":    this.itemValue,
+            "specInstSn":   this.specInstSn,
+            "planNumber":   this.planNumber,
+            "planRevision": this.planRevision,
+            "businessUnit": this.businessUnit,
+            "revision":     "" + this.revision,
+            "approvedBy":   newWhoResp,
+        };
+        let params = {
+            "planNumber":         this.planNumber,
+            "planRevision":       this.planRevision,
+            "businessUnit":       this.businessUnit,
+            "planApprovalStatus": "NULL",
+            "approvalList":       [ newApproval ]
+        };
+       // angular.element('#findAssigneeModel').modal('hide');
+        hideModal("#findAssigneeModel");
+        this.mdManufacturingPlanApprovalService.createUpdatePlanApprovals(params).subscribe(data => {
+            this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+            let message = data.message;
+            if (message) {
+                this.showWarningMessage(message);
+            } else {
+                this.loadGAApprovalsGrid();
+            }
+        });
+    }
+
+    showWarningMessage(message) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    validateApproval(status, index = 0) {
+        if (index == this.selectedRowDataList.length) {
+            this.markApprovalAs(status);
+            return;
+        }
+        this.currentSelectedIndex = index;
+        this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+        let params = {
+            "loginid":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
+            "moduleName":         'SFE'
+        };
+        this.mdManufacturingPlanApprovalService.validateApprovedGrp(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                    this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                } else {
+                    if (data.isValid == true) {
+                        this.validateApproval(status, this.currentSelectedIndex + 1);
+                    } else {
+                        this.nextStatus = status;
+                        showModal("#changeApprovalModel");
+                    }
+                }
+            });
+    }
+
+    changeAppr() {
+        if (!this.ApprUserName && !this.ApprPassword) {
+            this.showWarningMessage("ENTER_VALID_LOGIN_AND_PASSWORD_COMBINATION_BEFORE_CONTINUING");
+        } else {
+            let params = {
+                "loginid":            this.ApprUserName,
+                "passwd":             this.ApprPassword,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
+                "userChanged":        true,
+                "moduleName":         'SFE'
+            };
+            //angular.element('#changeApprovalModel').modal('hide');
+            hideModal("#changeApprovalModel");
+            this.mdManufacturingPlanApprovalService.validateApprovedGrp(params)
+                .subscribe(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                        this.showWarningMessage(data.message);
+                        this.apprModelClear();
+                    } else {
+                        if (data.isValid == true) {
+                            this.validateApproval(this.nextStatus, this.currentSelectedIndex + 1);
+                            this.apprModelClear();
+                        } else {
+                            this.apprModelClear();
+                            showModal("#changeApprovalModel");
+                           // angular.element('#changeApprovalModel').modal('show');
+                        }
+                    }
+                });
+        }
+    }
+
+    markApprovalAs(status) {
+        let message = "";
+        if (status == "ACC") {
+            message = this.getVariMessage("MARK_LINE_AS_APPROVED");
+        } else if (status == "REJ") {
+            message = this.getVariMessage("MARK_LINE_AS_REJECT");
+        } else if (status == "N/A") {
+            message = this.getVariMessage("MARK_NOT_APPLICABLE_WARN");
+        }
+        this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+        let uniqueResult = "";
+        uniqueResult = [ ... new Set(this.selectedRowDataList.map(row => row.approvedBy)) ].join(',');
+        message = message.replace("%1%", uniqueResult);
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.continueMarkApprovalAs(status);
+                } else {
+                    this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                }
+            });
+    }
+
+    continueMarkApprovalAs(status) {
+        if (this.checkForOutdatedPlanAndlockRecord()) {
+            return;
+        }
+        let params = {
+            "planNumber":         this.planNumber,
+            "planRevision":       this.planRevision,
+            "planApprovalStatus": status,
+            "businessUnit":       this.businessUnit,
+            "approvalList":       this.selectedRowDataList
+        };
+        this.mdManufacturingPlanApprovalService.createUpdatePlanApprovals(params).subscribe(data => {
+            this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                // let approved = false;
+                if (data.approvalList && data.approvalList.length) {
+                    let approved  = false;
+                    data.approvalList.forEach(approval => {
+                        if (approval.planItem == this.planItem &&
+                            approval.itemValue == this.itemValue &&
+                            approval.planApprovalStatus == "APPROVED") {
+                            approved = true;
+                        }
+                    });
+                    if (approved && data.workOrderList && data.workOrderList.length) {
+                        let message = this.getVariMessage("THE_ROUTING_ASSOCIATED_TO_THIS_MANUFACTURING_PLAN_HAS_BEEN_APPLIED_TO_THE_FOLLOWING_RELEASED_WORK_ORDERS_LIST");
+                        message = message.replace("%1%", data.workOrderList.join(','));
+                        this.showWarningMessage(message);
+                    }
+                }
+                this.refreshParentData();
+                this.loadGAApprovalsGrid();
+            }
+        });
+    }
+
+    apprModelClear() {
+        this.ApprUserName = null;
+        this.ApprPassword = null;
+    }
+
+    loadCommentMemoText() {
+        let params = {
+            "moduleType":   this.planItem == "INSTRUCTIONS" ? 'SN' : 'G',
+            "rStatus":      "A",
+            "mtsn":         this.parentObject.approvalMtsn ? this.parentObject.approvalMtsn : 0,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.mdManufacturingPlanApprovalService.getMemoText(params)
+            .subscribe(res => {
+                if (res.message) {
+                    this.showWarningMessage(res.message);
+                } else {
+                    this.memoText = res.text;
+                    this.memoTextModal = this.memoText;
+                }
+            });
+    }
+
+    addMemoText() {
+        if (this.checkForOutdatedPlanAndlockRecord()) {
+            return;
+        }
+        this.setAttachmentBars();
+        showModal("#approvalCommentsModel");
+       // angular.element('#approvalCommentsModel').modal('show');
+    }
+
+    //attachement related changes
+    saveComments() {
+        TipAttachmentBarComponent.saveAttachmentBars([ this.updateCommentsAttachmentBar ]).then(() => {
+            let params = {
+                "approvalDescription": this.memoTextModal,
+                "planItem":            this.planItem,
+                "gOperation":          this.planItem == "OPERATION CODE" ? this.parentObject : null,
+                "snSpecInstructions":  this.planItem == "INSTRUCTIONS" ? this.parentObject : null,
+                "gRouteCode":          this.planItem == "ROUTING" ? this.parentObject : null,
+                "gManufacturingPlan":  this.planItem == "PLAN HEADER" ? this.parentObject : null,
+                "businessUnit":        this.userData.businessUnit
+            };
+
+            this.mdManufacturingPlanApprovalService.updateApprovalComment(params)
+                .subscribe(data => {
+                    this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        hideModal("#approvalCommentsModel");
+                        this.memoText = this.memoTextModal;
+                        this.setWithUpdatedValue(data);
+                        this.updateDmWhereUsedList();
+                        this.originalCommentAttachmentGrpAppr = this.parentObject.attachGrpAppr;
+                    }
+                });
+        });
+    }
+
+    updateDmWhereUsedList(): void {
+        this.updateCommentsAttachmentBar.settings.prevAttachGrp = this.originalCommentAttachmentGrpAppr;
+        this.updateCommentsAttachmentBar.settings.attachmentGrp = this.parentObject.attachGrpAppr;
+        this.updateCommentsAttachmentBar.settings.planNumber = this.domain.currentSelectedRecord.planNumber;
+        this.updateCommentsAttachmentBar.settings.planRevision = this.domain.currentSelectedRecord.planRevision;
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachmentBar]);
+    }
+
+    setWithUpdatedValue(data) {
+        if (this.planItem == "PLAN HEADER" && data.gManufacturingPlan) {
+            lodash.merge(this.domain.currentSelectedRecord, data.gManufacturingPlan);
+            this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.manufacturingPlanListGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
+            this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
+            this.parentObject = this.domain.currentSelectedRecord;
+        }
+    }
+
+    clearComments() {
+        TipAttachmentBarComponent.cancelAttachmentBars([ this.updateCommentsAttachmentBar ]).then(() => {
+            this.memoTextModal = this.memoText;
+            this.setOrignalCommentAttachGrpApprOnCancel();
+            this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+        });
+    }
+
+    setOrignalCommentAttachGrpApprOnCancel() {
+        this.commentsAttachSettings.attachmentGrp = this.originalCommentAttachmentGrpAppr;
+        this.parentObject.attachGrpAppr = this.originalCommentAttachmentGrpAppr;
+        this.updatecommentsAttachSettings.attachmentGrp = this.originalCommentAttachmentGrpAppr;
+        this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+    }
+
+    approvalGroupFindFormGridClickCancel(): void {
+        this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+    }
+
+    saveCommentAttachments(attachmentGrp) {
+        this.commentsAttachSettings.attachmentGrp = attachmentGrp;
+        this.parentObject.attachGrpAppr = attachmentGrp;
+    }
+
+    sortApprovals() {
+        let self = this;
+        let sortApprovalsReqDto = {
+            "businessUnit": this.userData.businessUnit,
+            "approvalList": this.gaApprovalsGridData.filter(row => row.planItem == this.planItem)
+        };
+        this.mdManufacturingPlanApprovalService.sortApprovals(sortApprovalsReqDto)
+            .subscribe((data) => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    self.loadGAApprovalsGrid();
+                }
+            });
+    }
+
+    isReadyForApprovalDisabled() {
+        if ((this.sfeSetup && this.sfeSetup.alwAssocMfgPlan != 'T') || this.isViewOnly() || this.planApprovalStatus != 'NEW' ) {
+            return true;
+        } else {
+            this.dateCompleted = '';
+            this.whoModified = '';
+            return false;
+        }
+    }
+
+    isCancelPlanApprovalDisabled() {
+        if ((this.sfeSetup && this.sfeSetup.alwAssocMfgPlan != 'T') || this.isViewOnly() || this.planApprovalStatus != 'WAITING' ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    getEditorConfigIns() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = true;
+        editorConfig.bindingOptions = {
+            "value":    'memoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigModal() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = false;
+        editorConfig.bindingOptions = {
+            "value":    'memoTextModal',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        return editorConfig;
+    }
+
+    toggleHeader() {
+        this.displayDetail = !this.displayDetail;
+    }
+
+    setMemoTextModalEditorConfig(){
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.memoTextModalContainer, editorConfig);
+    }
+    
+    setinstructionsMemoEditorConfig(){
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            removeFontOnPasteFromHtml(quillInstane);
+        };
+        setHtmlConfigToComponent(this.instructionsMemoContainer, editorConfig);
+    }
+
+    setAttachmentBars() {
+        this.commentsAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          'G',
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
+            "viewingDoc":          false
+        };
+
+        this.updatecommentsAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          'G',
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.parentObject.attachGrpAppr ? this.parentObject.attachGrpAppr : 0,
+            "viewingDoc":          false
+        };
+        
+        this.setupAttachBars(this.commentsAttachSettings);
+        this.setupAttachBars(this.updatecommentsAttachSettings);
+    }
+
+    canApprovePlan() {
+        return this.isViewOnly() || this.planApprovalStatus != 'WAITING' 
+            || (this.planApprovalStatus == 'WAITING' && !this.isAllApproved && !this.isAllNotPlanItemSelected);
+    }
+
+    getApprovedBy(): String {
+        return this.selectedRowDataList?.[this.currentSelectedIndex]?.approvedBy ?? "";
+    }
+
+    cleanup(eventType, transitionInfo?) {
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                if (transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedRecord?.planNumber) {
+                    this.unsubscribeRecord(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                if (transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedRecord?.planNumber) {
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                    }
+                    this.unsubscribeRecord(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+                }
+                break;
+        }
+        return true;
+    }
+}
+

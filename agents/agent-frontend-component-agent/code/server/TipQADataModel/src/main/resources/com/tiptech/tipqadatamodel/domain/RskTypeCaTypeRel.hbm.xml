@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.RskTypeCaTypeRel" optimistic-lock="version" table="RSK_TYPE_CA_TYPE_REL">
+        <comment>RSK Type to CA Type Relation table.</comment>
+        <id name="rskTypeCaTypeRelPk" type="long">
+            <column name="RSK_TYPE_CA_TYPE_REL_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">RSK_TYPE_CA_TYPE_REL_SEQ</param>
+            </generator>
+        </id>
+        <property name="rskType" type="string">
+            <column name="RSK_TYPE" length="2" not-null="true">
+                <comment>RSK Type: A user-defined two position alpha character field defined by the using site to distinguish
+                    between different types of actions documented within the RSK Module.</comment>
+
+            </column>
+        </property>
+        <property name="caType" type="string">
+            <column name="CA_TYPE" length="2" not-null="true">
+                <comment>The user-defined name of the CA Type in the relation</comment>
+            </column>
+        </property>
+        <property name="riskImpact" type="string">
+            <column name="RISK_IMPACT" length="20" not-null="true">
+                <comment>Add Risk Impact Column to the RSK_TYPE_CA_TYPE_REL table </comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units
+                    defined will be marked to all transactions within the system.</comment>
+            </column>
+        </property>
+        <property name="revisedBy" type="string">
+            <column length="8" name="REVISED_BY" >
+                <comment>Revised By: The Login ID of the person who made the revision.</comment>
+            </column>
+        </property>
+        <property name="dateRevised" type="timestamp">
+            <column length="7" name="DATE_REVISED" >
+                <comment>Date/Time the record has been modified by a user or system.</comment>
+            </column>
+        </property>
+        <property name="origBusinessUnit" type="string">
+            <column name="ORIG_BUSINESS_UNIT" length="3">
+                <comment>The Business Unit CA Type originates from.</comment>
+            </column>
+        </property>
+
+    </class>
+
+    <database-object>
+        <create>
+        CREATE UNIQUE INDEX "RSK_TYPE_CA_TYPE_REL_PK" ON "RSK_TYPE_CA_TYPE_REL" ("RSK_TYPE_CA_TYPE_REL_PK") 
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "RSK_TYPE_CA_TYPE_REL001" ON "RSK_TYPE_CA_TYPE_REL" ("RSK_TYPE", "CA_TYPE", "RISK_IMPACT", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "RSK_TYPE_CA_TYPE_REL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "RSK_TYPE_CA_TYPE_REL_TRG"
+            BEFORE INSERT ON RSK_TYPE_CA_TYPE_REL
+            FOR EACH ROW
+            WHEN ((NEW.RSK_TYPE_CA_TYPE_REL_PK IS NULL) OR (NEW.RSK_TYPE_CA_TYPE_REL_PK &lt; 1)) BEGIN
+            :NEW.RSK_TYPE_CA_TYPE_REL_PK := RSK_TYPE_CA_TYPE_REL_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+</hibernate-mapping>

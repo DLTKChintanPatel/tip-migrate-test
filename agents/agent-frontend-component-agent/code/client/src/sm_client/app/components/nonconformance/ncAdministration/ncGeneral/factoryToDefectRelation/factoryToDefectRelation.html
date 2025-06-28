@@ -1,0 +1,20 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="CONTRACT_TO_LOCATION_RELATION_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
+    <div class="row" headerFields>
+        <div class="col-sm-12 col-md-12 col-lg-12 form-inline">
+            <label>{{vari[0].FACTORY_CODE}}</label>
+            <input id='factoryToDefectRelation1' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord?.factoryCode" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '29754d34cc2103ca5cd39170b822079c8ed6b8cdf2f9dd63de7b23d7fc7a233e:0')" >
+            <input id='factoryToDefectRelation2' type="text" size="50" class="form-control" [ngModel]="domain.currentSelectedRecord?.factoryDesc" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '29754d34cc2103ca5cd39170b822079c8ed6b8cdf2f9dd63de7b23d7fc7a233e:1')" >
+        </div>
+    </div>
+
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

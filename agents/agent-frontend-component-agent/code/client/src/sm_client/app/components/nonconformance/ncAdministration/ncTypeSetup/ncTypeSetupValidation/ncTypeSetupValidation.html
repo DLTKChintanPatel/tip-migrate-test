@@ -1,0 +1,194 @@
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk">
+    <div class="col-sm-4">
+        <div class="row form-group form-group-sm">
+            <fieldset class="scheduler-border">	
+                <legend class="scheduler-border" attr.title="{{vari[0].KEY_FIELDS}}">{{vari[0].KEY_FIELDS}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-xs-4 col-md-4">
+                        <label attr.title="{{vari[0].RECEIVER_NUMBER}}">{{vari[0].RECEIVER_NUMBER}}</label>
+                    </div>
+                    <div class="col-xs-8 col-md-8">
+                    <select id='ncTypeSetupValidationDropdown1' class="form-control pull-right" [(ngModel)]="domain.ncType.rNmbrValidate"
+                    (ngModelChange)="domain.setEditedNcType('rNmbrValidate', domain.ncType.rNmbrValidate);" [disabled]="true" style="min-width:53px; max-width:160px;"
+                    (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:0')" >
+                        <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
+                    </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-xs-4 col-md-4">
+                        <label attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
+                    </div>
+                    <div class="col-xs-8 col-md-8">
+                        <select id='ncTypeSetupValidationDropdown2' class="form-control pull-right" [(ngModel)]="domain.ncType.woValidate" (ngModelChange)="domain.setEditedNcType('woValidate', domain.ncType.woValidate);"
+                        [disabled]="true" style="min-width:53px; max-width:160px;"
+                        (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:1')" >
+                            <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-xs-4 col-md-4">
+                        <label attr.title="{{vari[0].REQUIRE_MATCHING_PART}}">{{vari[0].REQUIRE_MATCHING_PART}}</label>
+                    </div>
+                    <div class="col-xs-8 col-md-8">
+                        <select id='ncTypeSetupValidationDropdown3' class="form-control pull-right" [(ngModel)]="domain.ncType.forceMatchingPart"
+                        (ngModelChange)="domain.setEditedNcType('forceMatchingPart', domain.ncType.forceMatchingPart);" [disabled]="screenIsViewOnly"
+                        style="min-width:53px; max-width:160px;" 
+                        (focus)="helpModalListener(vari[0].REQUIRE_MATCHING_PART, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:2')" >
+                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="col-sm-8" style="margin-bottom:50px;">
+        <div class="row form-group form-group-sm">
+            <fieldset class="scheduler-border">	
+                <legend class="scheduler-border" attr.title="{{vari[0].OPERATIONS_OR_ROUTING}}">{{vari[0].OPERATIONS_OR_ROUTING}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-xs-8">
+                        <label attr.title="{{vari[0].VALIDATE_OP_CODE_STEP_ORDER}}">{{vari[0].VALIDATE_OP_CODE_STEP_ORDER}}</label>
+                    </div>
+                    <div class="col-xs-4">
+                        <select id='ncTypeSetupValidationDropdown4' class="form-control pull-right" [(ngModel)]="domain.ncType.validateRouting" (ngModelChange)="domain.setEditedNcType('validateRouting', domain.ncType.validateRouting);" [disabled]="screenIsViewOnly" style="min-width:53px; max-width:160px;" 
+                        (focus)="helpModalListener(vari[0].VALIDATE_OP_CODE_STEP_ORDER, 'VALIDATE_OP_CODE_STEP_ORDER', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:3')">
+                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="equal-margin">
+                    <input 
+                        type="checkbox" 
+                        id="filterOpId" 
+                        class="ng-pristine ng-untouched ng-valid ng-empty" 
+                        [disabled]="screenIsViewOnly" 
+                        tipTrueFalseValue trueValue="T" falseValue="F" 
+                        [(ngModel)]="domain.ncType.filterOpcodeFindForm" 
+                        (ngModelChange)="domain.setEditedNcType('filterOpcodeFindForm', domain.ncType.filterOpcodeFindForm);"
+                        (focus)="helpModalListener(vari[0].FILTER_OPERATION_BASED_ON_ROUTING, 'Filter_The_Operation_Code_Find_Form_Based_On_Routing_When_Creating_An_Inspection', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:4')" />
+                    <label class="ng-binding">{{vari[0].FILTER_OPERATION_BASED_ON_ROUTING}}</label>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="col-sm-5">
+        <div class="row form-group form-group-sm">
+            <fieldset class="scheduler-border">	
+                <legend class="scheduler-border" attr.title="{{vari[0].CLOSURE_COMMENTS}}">{{vari[0].CLOSURE_COMMENTS}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-xs-6 col-md-6 col-sm-6">
+                        <label attr.title="{{vari[0].REVISION}}">{{vari[0].REQUIRED_CLOSURE_COMMENTS}}</label>
+                    </div>
+                    <div class="col-xs-6 col-md-6 col-sm-6">
+                        <select id='ncTypeSetupValidationDropdown5' class="form-control pull-right" [(ngModel)]="domain.ncType.mustEnterClosureComment"
+                        (ngModelChange)="domain.setEditedNcType('mustEnterClosureComment', domain.ncType.mustEnterClosureComment);" [disabled]="screenIsViewOnly"
+                        style="min-width:53px; max-width:160px;"
+                        (focus)="helpModalListener(vari[0].REQUIRED_CLOSURE_COMMENTS, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:5')" >
+                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="equal-margin">
+                    <input 
+                        type="checkbox" 
+                        id="applyClosureCmntId" 
+                        class="ng-pristine ng-untouched ng-valid ng-empty" 
+                        [disabled]="screenIsViewOnly" 
+                        tipTrueFalseValue trueValue="T" falseValue="F"
+                        [(ngModel)]="domain.ncType.applyWclComntToEntireNc" 
+                        (ngModelChange)="domain.setEditedNcType('applyWclComntToEntireNc', domain.ncType.applyWclComntToEntireNc);"
+                        (focus)="helpModalListener(vari[0].APPLY_CLOSURE_COMMENTS_TO_ALL, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:6')" />
+                    <label class="ng-binding">{{vari[0].APPLY_CLOSURE_COMMENTS_TO_ALL}}</label>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="row form-group form-group-sm">
+            <fieldset class="scheduler-border">	
+                <legend class="scheduler-border" attr.title="{{vari[0].REQUIRED_FIELDS}}">{{vari[0].REQUIRED_FIELDS}}</legend>            
+                <div class="row equal-margin">
+                    <div class="col-xs-8">
+                        <label attr.title="{{vari[0].REQUIRED_NONCONFORMANCE_DESCRIPTION}}">{{vari[0].REQUIRED_NONCONFORMANCE_DESCRIPTION}}</label>
+                    </div>
+                    <div class="col-xs-4">
+                        <select id='ncTypeSetupValidationDropdown6' class="form-control pull-right" [(ngModel)]="domain.ncType.mustEnterNonconformDesc"
+                        (ngModelChange)="domain.setEditedNcType('mustEnterNonconformDesc', domain.ncType.mustEnterClosureComment);" [disabled]="screenIsViewOnly"
+                        style="min-width:53px; max-width:160px;"
+                        (focus)="helpModalListener(vari[0].REQUIRED_NONCONFORMANCE_DESCRIPTION, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:7')" >
+                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-xs-8">
+                        <label attr.title="{{vari[0].MUST_ENTER_INVESTIGATION}}">{{vari[0].MUST_ENTER_INVESTIGATION}}</label>
+                    </div>
+                    <div class="col-xs-4">
+                        <select id='ncTypeSetupValidationDropdown7' class="form-control pull-right" [(ngModel)]="domain.ncType.mustEnterInvestigation"
+                        (ngModelChange)="domain.setEditedNcType('mustEnterInvestigation', domain.ncType.mustEnterInvestigation);" [disabled]="screenIsViewOnly"
+                        style="min-width:53px; max-width:160px;" 
+                        (focus)="helpModalListener(vari[0].MUST_ENTER_INVESTIGATION, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:8')" >
+                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="col-sm-7 col-md-7">
+        <div class="row form-group form-group-sm">
+            <fieldset class="scheduler-border">	
+                <legend class="scheduler-border" attr.title="{{vari[0].SUBASSEMBLY_COMPONENT_FIELDS}}">{{vari[0].SUBASSEMBLY_COMPONENT_FIELDS}}</legend>            
+                <div class="row equal-margin">
+                    <div class="col-xs-12">
+                        <label attr.title="{{vari[0].APPLIES_TO}}">{{vari[0].APPLIES_TO}}</label>
+                        <select id='ncTypeSetupValidationDropdown8' class="form-control pull-right" [(ngModel)]="domain.ncType.validateOnSubassyAppliesTo"
+                        (ngModelChange)="domain.setEditedNcType('validateOnSubassyAppliesTo', domain.ncType.validateOnSubassyAppliesTo);" [disabled]="screenIsViewOnly"
+                        style="min-width:53px; max-width:160px;"
+                        (focus)="helpModalListener(vari[0].APPLIES_TO, 'Applies_to_Create_Disposition_or_Both', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:9')" >
+                            nmpOptions<option *ngFor="let x of cdbOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                        <label attr.title="{{vari[0].CREATE_DISPOSITION_BOTH}}">{{vari[0].CREATE_DISPOSITION_BOTH}}</label>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-xs-7 col-md-7">
+                        <label attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-xs-5 col-md-5">
+                        <select id='ncTypeSetupValidationDropdown9' class="form-control pull-right" [(ngModel)]="domain.ncType.dispPnValidate" [disabled]="true" style="min-width:53px; max-width:160px;"
+                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:10')" >
+                            <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-xs-7 col-md-7">
+                        <label attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}</label>
+                    </div>
+                    <div class="col-xs-5 col-md-5">
+                        <select id='ncTypeSetupValidationDropdown10' class="form-control pull-right" [(ngModel)]="domain.ncType.dispSnValidate" [disabled]="true" style="min-width:53px; max-width:160px;"
+                        (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:11')" >
+                            <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-xs-7 col-md-7">
+                        <label attr.title="{{vari[0].REFERENCE_DESIGNATOR}}">{{vari[0].REFERENCE_DESIGNATOR}}</label>
+                    </div>
+                    <div class="col-xs-5 col-md-5">
+                        <select id='ncTypeSetupValidationDropdown11' class="form-control pull-right" [(ngModel)]="domain.ncType.dispRefDesigValidate" [disabled]="true" style="min-width:53px; max-width:160px;"
+                        (focus)="helpModalListener(vari[0].REFERENCE_DESIGNATOR, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:12')" >
+                            <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

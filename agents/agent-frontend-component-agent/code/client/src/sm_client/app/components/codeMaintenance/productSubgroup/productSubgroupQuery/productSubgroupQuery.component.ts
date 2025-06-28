@@ -1,0 +1,83 @@
+// LINT_TAG B62C08437326090036AFA5B64AACD53BEEE0AD605C38400B60F198563D1613FB
+'use strict';
+import $log from 'hlog';
+import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import {UIRouter} from "@uirouter/angular";
+import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {ProductSubgroupQueryService} from "./productSubgroupQuery.service";
+import {ProductSubgroupDomain} from "../productSubgroup.domain";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import {ProductSubgroupListRequestDTO} from "../../../../common/dataservice/dto/productSubgroupListRequestDTO.model";
+
+@Component({
+    selector: 'product-subgroup-query',
+    templateUrl: './productSubgroupQuery.html',
+})
+
+export class ProductSubgroupQuery extends ProductSubgroupCommonController implements OnInit, OnDestroy {
+    productSubgroupQueryService: ProductSubgroupQueryService;
+    angularDataService: AngularDataService;
+    domain: ProductSubgroupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    vari: any[];
+    constructor(productSubgroupQueryService: ProductSubgroupQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
+                tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
+
+        super('productSubgroupQuery', angularDataService, uiRouter, productSubgroupDomain, messageDialogBoxService, tipSharedService);
+        this.domain = productSubgroupDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.productSubgroupQueryService = productSubgroupQueryService;
+        this.angularDataService = angularDataService;
+        this.uiRouter = uiRouter;
+        this.vari = this.angularDataService.languageObject
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
+            $log.info( 'recordChanged' );
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    clearQuery() {
+        $log.info( 'clearQuery' );
+        this.domain.queryData = {
+            usingChildren: false,
+            productSubgroup: "",
+            productSubgroupDesc: ""
+        };;
+        this.domain.active = true;
+    }
+
+    queryData() {
+        $log.info( 'queryData' );
+        let params : ProductSubgroupListRequestDTO= {
+            "productSubgroup":     this.domain.queryData.productSubgroup,
+            "productSubgroupDesc": this.domain.queryData.productSubgroupDesc,
+            "rstatus":             this.domain.active == true ? "A" : "I",
+            "businessUnit":        this.userData.businessUnit,
+            "queryLbu":            this.domain.queryData.usingChildren
+        };
+        this.productSubgroupQueryService.getProductSubgroupList( params )
+            .subscribe( data => {
+                $log.info( 'productSubgroupList: ', data );
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.productSubgroupList;
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.currentSelectedRecord = null;
+                    this.navToListTab();
+                }
+            } );
+    }
+}

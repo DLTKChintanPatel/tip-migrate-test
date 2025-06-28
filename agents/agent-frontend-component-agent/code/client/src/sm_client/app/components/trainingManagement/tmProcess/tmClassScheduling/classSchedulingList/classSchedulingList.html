@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-query-builder 
+                [queryBuilderConfig]="queryArg" 
+                [lang]="vari[0]"
+                [quickFindQuery]="domain.qfQuery"
+                (query)="queryFomQueryBuilder($event)"
+                (clearQuery)="clearQuery()">
+            </tip-query-builder>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid
+                [gridContainer]="tmTrainingClassListGridContainer" 
+                [gridConfig]="tmTrainingClassListGridConfig"
+                [results]="tmTrainingClassListData" 
+                [stateGenericName]="tmTrainingClassListGenericName"
+                [gridHelper]="tmTrainingClassListGridHelper"
+                [lang]="vari[0]">
+            </tip-grid>   
+        </div>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.currentSelectedRecord" (recordChange)="recordChanged($event)">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
+        <div class="row ">
+            <div class="col-md-8 col-xs-12">
+                <button id='programToProjectRelationProjectCodeButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.currentSelectedRecord.programCode || relationDataEdited == true || domain.screenIsViewOnly) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openProjectFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            </div>
+            <div class="col-md-4">
+                <div class="pull-right">
+                    <button id='programToProjectRelationProjectCodeButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedRecord.programCode || relationDataEdited == true || domain.screenIsViewOnly) || !canEditRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
+                        (click)="addProjectCodeRelation()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button id='programToProjectRelationProjectCodeButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="disableDelete()"
+                        (click)="deleteProjectCodeRelation()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button id='programToProjectRelationProjectCodeButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="relationDataEdited == false || domain.screenIsViewOnly"
+                        (click)="saveProjectDataRelation()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i>
+                    </button>
+                    <button id='programToProjectRelationProjectCodeButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="relationDataEdited == false || domain.screenIsViewOnly"
+                        (click)="rowCancelChanges()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid 
+                    [gridContainer]="programToProjectRelationProjectCodeGridContainer"
+                    [gridConfig]="programToProjectRelationProjectCodeGridConfig"
+                    [results]="programToProjectRelationGridData"
+                    [stateGenericName]="programToProjectRelationProjectCodeGridGenericName"
+                    [gridHelper]="programToProjectRelationProjectCodeGridHelper"
+                    [templates]="[
+                        {templateName: 'projectCodeViewTemplate', template: projectCodeViewTemplate},
+                        {templateName: 'projectCodeEditTemplate', template: projectCodeEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid>
+            </div>
+        </div>
+
+    
+    <ng-template #projectCodeViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openGridProjectFindForm(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <ng-template #projectCodeEditTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            <dx-text-box [value]="selectedRelation.project" [maxLength]="60" (onValueChanged)="onProjectCodeValueChanged($event)" 
+                [inputAttr]="{'style': 'text-transform: uppercase'}">
+            </dx-text-box>
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openGridProjectFindForm(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <tip-project-find-form [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+</tip-code-maintenance-form-view>

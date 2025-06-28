@@ -1,0 +1,58 @@
+<div class="white-bk">
+    <div style="padding-bottom: 10px" class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button id='workInstructionListButton1' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrev()" (click)="firstRecord()">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button id='workInstructionListButton2' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button id='workInstructionListButton3' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button id='workInstructionListButton4' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNext()" (click)="lastRecord()">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div [hidden]="domain.workInstructions.queryType != 'routing'" class="row">
+        <div class='col-xs-12'>   
+            <tip-grid
+                #routeListGrid
+                [gridContainer]="routeListGridContainer"
+                [gridConfig]="routeListGridConfig"
+                [results]="domain.routeListGridData"
+                [stateGenericName]="routeListGridGenericName"
+                [gridHelper]="routeListGridHelper"
+                [lang]="vari[0]">
+            </tip-grid> 
+        </div>
+    </div>
+    <div [hidden]="domain.workInstructions.queryType != 'workOrder'" class="row">
+        <tip-grid
+            #woListGrid
+            [gridContainer]="woListGridContainer"
+            [gridConfig]="woListGridConfig"
+            [results]="domain.woListGridData"
+            [stateGenericName]="woListGridGenericName"
+            [gridHelper]="woListGridHelper"
+            [lang]="vari[0]">
+        </tip-grid> 
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="generalWorkInstructionListWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='workInstructionListButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,80 @@
+import $log from 'hlog';
+import { OnInit, OnDestroy, Component } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DmTypeDomain } from '../dmType.domain';
+import { DmTypeCommonController } from '../dmTypeCommon.controller';
+import { DmTypeVoidRevReassignService } from './dmTypeVoidRevReassign.service';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { DmTypeService } from '../dmType.service';
+
+@Component({
+	selector: 'dm-type-void-rev-reassign',
+    templateUrl: './dmTypeVoidRevReassign.html'
+  })
+export class DmTypeVoidRevReassign extends  DmTypeCommonController implements OnInit, OnDestroy {
+    screenIsViewOnly: boolean;
+    
+	constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
+       private dmTypeVoidRevReassignService: DmTypeVoidRevReassignService, dmTypeService: DmTypeService) {
+			super("dmTypeVoidRevReassign", domain, tipSharedService, dmTypeService);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.manageScreenAccess();
+
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
+		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.manageScreenAccess();
+        });
+		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+            this.manageScreenAccess();
+        });
+		this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
+            this.manageScreenAccess();
+        });
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    manageScreenAccess(): void {
+        this.screenIsViewOnly = false;
+        if (this.isDMTypeModuleViewOnly()) {
+            this.screenIsViewOnly = true;
+        }
+    }
+
+    reassignPromptModified(): void  {
+        if (this.domain.dmType.promptForCommentsReassign == 'F') {
+            this.domain.dmType.forceReassignComment = 'F';
+        }
+        this.dataModified();
+    }
+
+    reversePromptModified(): void  {
+        if (this.domain.dmType.promptForCommentsReverse == 'F') {
+            this.domain.dmType.forceReverseComment = 'F';
+        }
+        this.dataModified();
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info( "cleanup eventType =" + eventType );
+        switch ( eventType ) {
+            case "stateChange": {
+                super.cleanup();
+                $log.info( "goingtostate=", transitionInfo.goingToState );
+                if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
+                    this.showWarningMessage("SAVE_DATA_WARNING");
+                    return false;
+                }
+            }
+            break;
+        }
+        return true;
+    }
+}

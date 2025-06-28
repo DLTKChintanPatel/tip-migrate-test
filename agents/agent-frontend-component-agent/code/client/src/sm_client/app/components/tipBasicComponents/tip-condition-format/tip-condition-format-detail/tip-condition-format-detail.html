@@ -1,0 +1,142 @@
+<!-- --ignore-html-conversion -->
+<!-- Condition Format: Detail View -->
+<div [hidden]="!isNew"><h4>{{lang["NEW_CONDITION"]}}</h4></div>
+<div [hidden]="isNew"><h4>{{lang["EDIT_CONDITION"]}}</h4></div>
+<div class="row">
+    <div class="col-sm-12" >
+        <label>{{lang["DESCRIPTION"]}}</label>
+        <input id='tip-condition-format-detail1' type="text" style="width:70%" maxlength="255" [(ngModel)]="currentCondition.formatName" [disabled]="!isNew" name="none" autocomplete="off"/>
+        <div class="pull-right" style="margin-bottom: 10px">
+            <button id='tip-condition-format-detailButton1' type="button" class="btn btn-sm btn-default"  (click)="cancelCondition()">{{lang["CANCEL"]}}</button>
+            <button id='tip-condition-format-detailButton2' type="button" class="btn btn-sm btn-default"  (click)="saveCondition()">{{lang["OK"]}}</button>
+        </div>
+    </div>
+    <div class="col-sm-12 col-md-6" [hidden]="moduleType == 'NC' || moduleType == 'CA'" >
+    
+        <input id='tip-condition-format-detail2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="currentCondition.sendEmail" />
+        <label>{{lang["SEND_EMAIL_TO_RECIPIENTS"]}}</label>
+        <div [hidden]="currentCondition.sendEmail == 'F'" class="row" style="padding-top: 7px">
+            <div class="col-md-12">
+                <div><h4>{{lang["EMAIL_TEMPLATE"]}}</h4></div>
+            </div>
+            <div class="col-md-12">
+                <input id='tip-condition-format-detail3' type="text" [(ngModel)]="currentCondition.notifiTemplt" class="form-control" [readonly]="false" autocomplete="off" name="none"/>
+                <span (click)="openNotificationTemplateFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-12 col-md-6" [hidden]="currentCondition.sendEmail == 'F'">
+        <div class="row">
+            <div class="pull-right">
+                <button id='tip-condition-format-detailButton3' class="btn btn-md btn-sm btn-primary" (click)="openLoginFindForm(true)">{{lang["INSERT_MULTIPLE"]}}</button>
+                <button id='tip-condition-format-detailButton4' class="btn" title="New" 
+                     (click)="openLoginFindForm(false)"><i
+                        class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='tip-condition-format-detailButton5' class="btn" title="Delete" [disabled]="deleteDisable"
+                    (click)="openRecipientDeleteConfirmModal()"><i
+                        class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='tip-condition-format-detailButton6' class="btn" title="Cancel" [disabled]="cancelDisable"
+                     (click)="cancelChangeLoginIdList()"><i
+                        class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12"><h4>{{ lang["EMAIL_RECIPIENTS"] }}</h4></div>
+        </div>
+        <div class="row">
+            <tip-grid
+                #conditionFormatEmailGrid
+                [gridContainer]="conditionFormatEmailGridContainer"
+                [stateGenericName]="conditionFormatEmailGridGenericName"
+                [gridHelper]="conditionFormatEmailGridHelper"
+                [gridConfig]="conditionFormatEmailGridConfig"
+                [lang]="lang"
+                [results]="emailRecipientList"
+            ></tip-grid>
+        </div>
+    </div>
+    <div class="col-sm-12" [hidden]="showMessage">
+        <h4>{{lang["CONDITIONS"]}}</h4>
+        <div class="form-group" [class]="{'col-xs-12': row.width == null}" *ngFor="let row of rows">
+            <div class="row" [ngStyle]="getSpace(row)">
+                <hr *ngIf="row.type == 'group'">
+                <div *ngFor="let element of row.elements; let i = index">
+                    <div class="form-group {{element.width}}">
+                        <tip-qa-ui [element]="row.elements[i]" [lang]="lang"></tip-qa-ui>
+                    </div>
+                </div>\
+                <div class="col-xs-12 col-sm-6 col-md-3">
+                    <button id='tip-condition-format-detailButton7' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addCriteria(row)" [attr.title]="lang['ADD_CRITERIA']">
+                        <i class="fa fa-plus"></i>
+                    </button>
+                    <button id='tip-condition-format-detailButton8' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addGroup(row)" [attr.title]="lang['ADD_GROUP']">
+                        <i class="fa fa-code"></i>
+                    </button>
+                    <button id='tip-condition-format-detailButton9' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="removeCriteria(row)" [attr.title]="lang['DELETE']" *ngIf="row.type != 'group'">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                </div>
+            </div>  
+        </div>                             
+    </div>
+    <div class="col-sm-12" [hidden]="showMessage">
+        <h4>{{lang["FORMATTING"]}}</h4>
+        <div class="row">
+            <div class="col-sm-3">
+                <input id='tip-condition-format-detail4' type="checkbox" (ngModelChange)="fillColor()" [(ngModel)]="fillOn"/><label>{{lang["SET_ROW_COLOR"]}}</label>
+            </div>
+            <div class="col-sm-3">
+                <dx-color-box
+                    [(value)]="currentCondition.fillColor"
+                    applyValueMode="instantly"
+                    [disabled]="!fillOn"
+                ></dx-color-box>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3">
+                <input id='tip-condition-format-detail5' type="checkbox" (ngModelChange)="textColor()" [(ngModel)]="textOn"/><label>{{lang["SET_FONT_COLOR"]}}</label>
+            </div>
+            <div class="col-sm-3">
+                <dx-color-box
+                    [(value)]="currentCondition.textColor"
+                    applyValueMode="instantly"
+                    [disabled]="!textOn"
+                ></dx-color-box>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Warning yes/no Modal -->
+<div class="modal2" id="recipientDeleteConfirmModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{lang['DELETE_RECORD_CONFIRM']}}
+            </div>
+            <div class="modal-footer">
+                <button id='tip-condition-format-detailButton10' type="button" class="btn-sm btn-primary"
+                    (click)="closeRecipientDeleteConfirmModal()">
+                    {{lang['NO']}}
+                </button>
+                <button id='tip-condition-format-detailButton11' type="button" class="btn-sm btn-primary"
+                    (click)="deleteSelectedRecipientRecord()">
+                    {{lang['YES']}}
+                </button>
+            </div>
+        </div>
+    </div>
+ </div>
+
+<tip-login-id-find-form
+    [lang]="lang" (onOkClicked)="loginIdFindFormGridClickOK($event)" *ngIf="loginIdFindForm.componentLoaded">
+</tip-login-id-find-form>
+
+<tip-notification-template-find-form 
+    [lang]="lang" [moduleType]="conditionFormatTemplate" [templateDescriptionFromParent]="conditionFormatTemplate" 
+    (onOkClicked)="notificationTemplateGridClickOK($event)" *ngIf="notificationTemplateFindForm.componentLoaded">
+</tip-notification-template-find-form>

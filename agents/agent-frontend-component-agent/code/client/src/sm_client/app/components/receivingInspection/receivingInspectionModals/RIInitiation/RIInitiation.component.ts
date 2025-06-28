@@ -1,0 +1,1310 @@
+'use strict';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import $log from 'hlog';
+import lodash from 'lodash';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { FactoryFindFormComponent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionService } from '../../receivingInspection.service';
+import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
+import { RiAssociatedSubTierSuppliersListing } from '../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component';
+import { RIInitiationService } from './RIInitiation.service';
+import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
+import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
+import { map } from 'rxjs/operators';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
+import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
+
+@Component({
+    selector: 'ri-initiation-modal',
+    templateUrl: './RIInitiation.html'
+})
+export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
+    @Input() lang: any;
+    @Output() okfunction= new EventEmitter<any>();
+    @Output() RIInitiationClickCancel= new EventEmitter<any>();
+    parentScope: RIInitiation;
+    modalHeader: string;
+    headerList:any;
+    inspectionTypeList: any;
+    savedManufacturer:string;
+    inspectionParams: any = {};
+    okOrCancelClickedInInitiationModal: boolean;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    criticalView: TipQaUiElement[];
+    receiving: boolean;
+    transactList: RiTransactDTO[];
+    isFieldsReadOnly:boolean;
+    oldIitype:string;
+    oldIiType: string;
+    originalTransactList: RiTransactDTO[];
+    defaultInspectionTypeSet: boolean;
+    itemMasterData: ItemMasterDTO;
+    @ViewChild('riinitiationmodal', { static: false }) riinitiationmodal: ElementRef;
+    locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    @ViewChild(LocationFindFormComponent) set locationFindFormInit(e: LocationFindFormComponent) {
+        this.locationFindForm.componentSetter(e);
+    }
+    // @ViewChild(RiSerialMod)
+
+    manufacturerFindFormComponent = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
+    @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormComponentInit(element: ManufacturerFindFormComponent) {
+        this.manufacturerFindFormComponent.componentSetter(element);
+    }
+    
+    factoryFindFormComponent = new LazyLoadedChildHelper<FactoryFindFormComponent>();
+    @ViewChild(FactoryFindFormComponent) set factoryFindFormComponentInit(element: FactoryFindFormComponent) {
+        this.factoryFindFormComponent.componentSetter(element);
+    }
+
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
+
+    subTierModal: LazyLoadedChildHelper<RiAssociatedSubTierSuppliersListing> = new LazyLoadedChildHelper();
+    @ViewChild(RiAssociatedSubTierSuppliersListing) set subTierModalInit(element: RiAssociatedSubTierSuppliersListing) {
+        this.subTierModal.componentSetter(element);
+    }
+
+    riSerialNumberModal = new LazyLoadedChildHelper<RISerialNumber>();
+    @ViewChild(RISerialNumber) set riSerialModalInit(e: RISerialNumber) {
+        this.riSerialNumberModal.componentSetter(e);
+    }
+
+    programCodeFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
+    @ViewChild(ProgramFindFormComponent) set ProgramCodeFindFormInit(e: ProgramFindFormComponent) {
+        this.programCodeFindForm.componentSetter(e);
+    }
+
+    projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
+        this.projectFindForm.componentSetter(element);
+    }
+    
+    constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
+        super("RIInitiation", receivingInspectionService, domain, notificationService, tipSharedService);
+        
+       
+        
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.parentScope = this;
+        this.modalHeader = '';
+        this.headerList = {
+            'F': 'FIRST_ARTICLE_INSPECTION_REQUIRED',
+            'L': 'STANDARD_LOT_INSPECTION',
+            'P': 'PERIODIC_INSPECTION',
+            'E': 'ENGINEERING_INSPECTION',
+        };
+        let self = this;
+        this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
+        this.savedManufacturer = null;
+        
+        this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_INITIALIZE_LAYOUT", () => {
+            self.getDefaultUIConfig();
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
+        });
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+     ngAfterViewInit(): void {
+     }
+
+    clickOK() {
+        let promises: Promise<void>[] = [this.validateTraceability()];
+        this.reinspectionConfirmed = false;
+        if (this.savedManufacturer != this.inspectionParams.manufacturer) {
+            promises.push(this.manufacturerChanged());
+        }
+        Promise.all(promises).then(() => {
+            this.validateInitialization(false);
+        });
+    }
+
+    validateInitialization(validateRiIdentification?: boolean): void {
+        this.performNextStep = null;
+        this.domain.initiationData = lodash.cloneDeep(this.inspectionParams);
+        let serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        serialList.forEach(item => {
+            item.dateTransact = dateToFrmtDateDetailed(item.dateTransact);
+            item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+        });
+        
+        // Create basic validation params
+        let params: RICriteriaRequestDTO = {
+            "serialList":               serialList,
+            "businessUnit":             this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            "risn":                     this.domain.modifiedRiIdentRec.riRecord.risn,
+            "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
+            "validateRiIdentification": validateRiIdentification
+        };
+        
+        // Add additional validation parameters based on whether it's identification save or initiation
+        params = {
+            ...params,
+            ...this.inspectParamsForValidation(validateRiIdentification ? this.domain.modifiedRiIdentRec.riRecord 
+                                : this.inspectionParams, validateRiIdentification)};
+        
+        // Call the API to validate
+        this.riInitiationService.validateInitialization(params).subscribe(data => {
+            // if(this.domain.isInitiationCompleting){
+            //     this.domain.isInitiationStarted = false;
+            // }else{
+            //     this.domain.isInitiationStarted = true;
+            // }
+           
+            this.domain.isInitiationStarted = true;
+            console.log("🟢 [RIInitiation] Setting isInitiationStarted = true at line 176", {
+                timestamp: new Date().toISOString(),
+                component: "RIInitiation.validateInitialization",
+                isInitiationStarted: this.domain.isInitiationStarted,
+                stackTrace: new Error().stack
+            });
+            if (data.message) {
+                this.domain.suffixFocusId = 'Initiation';
+                this.valueChanged();
+                
+                // Only handle validation errors if we're validating the identification tab
+                // This skips displaying field validation errors during the initiation modal
+                if (validateRiIdentification) {
+                    this.handleValidationErrors(data.message, false, true);
+                } else {
+                    // For Set Inspection Parameters, only handle traceability validation errors
+                    if (data.message.includes("Serial") || data.message.includes("Traceability") || 
+                        data.message.includes("Lot Code") || data.message.includes("Date Code") || 
+                        data.message.includes("Heat Code")) {
+                        this.handleValidationErrors(data.message, false, true);
+                    } else {
+                        // If not a traceability error, proceed anyway
+                        // Check if we have any transact data (serial numbers OR traceability) that needs to be saved before criteria loading
+                        const hasTransactData = serialList && serialList.length > 0;
+                        
+                        if (hasTransactData) {
+                            // Save serials with full error handling, then proceed if successful
+                            this.saveSerialNumbersWithErrorHandling(serialList).then(() => {
+                                // Only proceed if save was successful (or warnings accepted)
+                                this.loadCriteriaBeforeInitiation();
+                            }).catch(() => {
+                                // If save failed or warnings rejected, stay in modal
+                                console.log("❌ [Initiation] Serial save failed/rejected, staying in modal");
+                                // Don't call loadCriteriaBeforeInitiation() - user stays in modal
+                            });
+                        } else {
+                            // No serials to save, proceed directly
+                            this.loadCriteriaBeforeInitiation();
+                        }
+                    }
+                }
+            } else if (this.domain.isInitiationCompleting) {
+                this.performNextStep = this.saveInitializationData;
+                this.saveInitializationData();
+            } else {
+                this.valueChanged();
+                // Check if we have any transact data (serial numbers OR traceability) that needs to be saved before criteria loading
+                const hasTransactData = serialList && serialList.length > 0;
+                
+                if (hasTransactData) {
+                    // Save serials with full error handling, then proceed if successful
+                    this.saveSerialNumbersWithErrorHandling(serialList).then(() => {
+                        // Only proceed if save was successful (or warnings accepted)
+                        this.loadCriteriaBeforeInitiation();
+                    }).catch(() => {
+                        // If save failed or warnings rejected, stay in modal
+                        console.log("❌ [Initiation] Serial save failed/rejected, staying in modal");
+                        // Don't call loadCriteriaBeforeInitiation() - user stays in modal
+                    });
+                } else {
+                    // No serials to save, proceed directly
+                    this.loadCriteriaBeforeInitiation();
+                }
+            }
+        });
+    }
+
+    saveInitializationData(): void {
+        this.userAcceptedWarnings = this.domain.modifiedRiIdentRec.userAcceptedWarnings;
+        this.transactList = this.domain.modifiedRiIdentRec.transactList;
+        let hasSerialNumber = this.transactList.filter(item => item.beginningSn).length > 0;
+        this.transactList.forEach(item => {
+            if (item.shelfLifeExpire != null) {
+                item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+            }
+        });
+        this.domain.integrationPromptShown = false;
+        
+        // Set the record to non-edited state BEFORE saving to prevent valueChanged from setting it back to true
+        this.domain.recordIsEdited = false;
+        
+        this.saveRITransactList(hasSerialNumber, true, true).then((res:any) => {
+            if (res.yes) {
+                this.reinspectRecord();
+            }
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.initiationRecordsSavedLocally = false;
+            this.okOrCancelClickedInInitiationModal = true;
+            this.domain.modifiedRiIdentRec.riRecord.inspRequired = this.domain.requireRiInspection === "T" ? "T" : "F";
+            
+            // Update record status to "S" (Started) from "W" (Waiting)
+            if (this.domain.modifiedRiIdentRec.riRecord.inspStatus === "W") {
+                this.domain.modifiedRiIdentRec.riRecord.inspStatus = "S";
+                
+                // Keep fields editable after successful save
+                this.domain.isScreenReadOnly = false;
+                
+                // For all types, there should be no pending changes
+                this.domain.recordIsEdited = false;
+            }
+            
+            this.updateRiRecordLocally(res.transactList, hasSerialNumber);
+            this.saveRiRecord().then(() => {
+                // This will trigger navigation to criteria tab through parent component
+                this.okfunction.emit();
+            });
+        });
+    }
+
+    /**
+     * Saves transact data (serial numbers and traceability) with full error handling before criteria loading.
+     * This preserves the same validation and error handling semantics as saveInitializationData
+     * but only saves the transact/serial data without changing record status.
+     */
+    private saveSerialNumbersWithErrorHandling(serialList): Promise<void> {
+        return new Promise((resolve, reject) => {
+            // CRITICAL: Set this.transactList before calling saveRITransactList 
+            // because saveRITransactList() uses this.transactList internally
+            this.transactList = lodash.cloneDeep(serialList);
+            let hasSerialNumber = serialList?.filter(item => item.beginningSn).length > 0;
+            let hasTransactData = serialList && serialList.length > 0;
+            
+            if (hasTransactData) {
+                // Format dates for server (same as saveInitializationData)
+                this.transactList.forEach(item => {
+                    if (item.shelfLifeExpire != null) {
+                        item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+                    }
+                });
+                
+                console.log("🔧 [Initiation] Saving transact data before criteria loading", {
+                    serialCount: hasSerialNumber ? serialList.filter(item => item.beginningSn).length : 0,
+                    totalTransactCount: serialList.length,
+                    timestamp: new Date().toISOString()
+                });
+                
+                // Save transact data with validation - same params as saveInitializationData
+                this.saveRITransactList(hasSerialNumber, true, true).then((res:any) => {
+                    // Handle reinspection case (same as saveInitializationData)
+                    if (res.yes) {
+                        this.reinspectRecord();
+                    }
+                    
+                    // Update the transact list with server response
+                    this.domain.modifiedRiIdentRec.transactList = res.transactList;
+                    this.domain.initiationRecordsSavedLocally = false;
+                    
+                    console.log("✅ [Initiation] Transact data saved successfully before criteria loading", {
+                        savedCount: res.transactList ? res.transactList.length : 0,
+                        reinspectionFlag: !!res.yes,
+                        timestamp: new Date().toISOString()
+                    });
+                    resolve();
+                }).catch((error) => {
+                    // Save failed - user saw error dialog, reject to keep modal open
+                    console.log("❌ [Initiation] Transact data save failed:", {
+                        error: error,
+                        timestamp: new Date().toISOString()
+                    });
+                    reject(error);
+                });
+            } else {
+                // No transact data to save
+                console.log("ℹ️ [Initiation] No transact data to save, proceeding directly to criteria loading");
+                resolve();
+            }
+        });
+    }
+
+    hideModal() {
+        hideModal(this.riinitiationmodal.nativeElement);
+    }
+
+    clickCancel() {
+        this.domain.riAssociatedSubTierSuppliersGridData = [];
+    }
+
+    initUISortingOptions() {
+        let self = this;
+        this.sortableOptionsCriticalView = {
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.criticalView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                            //TODO: this function is called from here but declared in Indentification
+                            //self.updateRIIdentification(self);
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+            }
+        };
+        if (this.userData.isWebAdmin == false) {
+            this.sortableOptionsCriticalView = {
+                "disabled": true,
+            };
+        }
+    }
+
+    initializeUILayout(immediate = false) {
+        let promise:any = null;
+        if (this.objectIsEmpty(this.domain.modifiedRiIdentRec) && !this.objectIsEmpty(this.domain.currentSelectedRI)) {
+            let params: any = {};
+            params.risn = this.domain.currentSelectedRI.risn;
+            params.businessUnit = this.userData.businessUnit;
+            promise = this.riInitiationService.getRIIdent(params).subscribe(result => {
+                let data: any = result;
+                $log.info("getRIIdent results: ", data);
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
+                    this.domain.riIdentRec = data;
+                    if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                        this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailed(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    }
+                    this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
+                    this.initializeUILayout(true);
+                }
+            });
+        }
+        if (promise) {
+            promise.then( () => {
+                this.setInspectParams();
+                this.updateSiteCode();
+                this.getDefaultUIConfig();
+                this.initUISortingOptions();
+                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+                if (immediate) {
+                    this.defaultInspectionTypeSet = true;
+                    this.setDefaultInspectionType();
+                } else {
+                 setTimeout(() => {
+                        if (!this.defaultInspectionTypeSet) {
+                            this.defaultInspectionTypeSet = true;
+                            this.setDefaultInspectionType();
+                        }
+                    }, 100);
+                }
+                this.originalTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+            });
+        } else {
+            this.setInspectParams();
+            this.updateSiteCode();
+            this.getDefaultUIConfig();
+            this.initUISortingOptions();
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+            if (immediate) {
+                this.defaultInspectionTypeSet = true;
+                this.setDefaultInspectionType();
+            } else {
+                setTimeout(() => {
+                    if (!this.defaultInspectionTypeSet) {
+                        this.defaultInspectionTypeSet = true;
+                        this.setDefaultInspectionType();
+                    }
+                }, 100);
+            }
+            this.originalTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        }
+    }
+
+    getMaster() {
+        let params: any = {};
+        params.risn = this.domain.currentSelectedRI.risn;
+        params.businessUnit = this.userData.businessUnit;
+        params.use = "S";
+        this.riInitiationService.getRiMaster(params).subscribe( data => {
+            $log.info("getMaster response: ", data);
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                $log.error(this.warningMessage);
+            } else {
+                this.domain.skipMaster = data.riMaster;
+            }
+        });
+    }
+
+    checkInspectType() {
+        let deferred = $.Deferred();
+
+        let months = this.domain.riSetup.newFaiMonthsNoReceipts;
+        let proms:any[] = [];
+
+        let doReactivate = false;
+        let reactivateReason = '';
+        let completeFai = null;
+
+        // get list of fai
+        let riFaiList:any[] = [];
+        let params: any = {
+            "businessUnit":              this.domain.currentSelectedRI.businessUnit ? this.domain.currentSelectedRI.businessUnit : this.userData.businessUnit,
+            "partNumber":                this.domain.currentSelectedRI.partNumber,
+            "partRevision":              this.domain.riSetup.ignorePartRev != 'T' ? this.domain.currentSelectedRI.partRevision : null,
+            "vnumber":                   this.domain.currentSelectedRI.supplier,
+            "siteCode":                  this.domain.currentSelectedRI.siteCode,
+            "manufacturer":              this.domain.currentSelectedRI.manufacturer,
+            "includeMbu":                this.userData?.businessUnitObj?.controlInspectionsAtMbu == 'T',
+            "filterWithFirstRcptKeyRel": true
+        };
+        let faiPromise = firstValueFrom(this.angularDataService.queryRiFai(params).pipe(map(response => response.body))).then( result => {
+            riFaiList = result.riFaiList;
+            let first = true;
+            for (let fai of riFaiList) {
+                if (first) {
+                    doReactivate = fai.faiComplete == 'T' && fai.forceFiOnNextR == 'T';
+                    reactivateReason = fai.reasonForReactivation;
+                    first = false;
+                }
+                if (fai.faiComplete == 'T') {
+                    completeFai = fai;
+                    break;
+                }
+            }
+        });
+        proms.push(faiPromise);
+
+        let hasReg = false;
+        let regPromise = null;
+        let refDate = null;
+        if (months) {
+            let milliMonth = 2628028800; //(1000 * 60 * 60 * 24 * 30.417)
+            let now = new Date().getTime();
+            refDate = new Date(now - (milliMonth * this.domain.riSetup.newFaiMonthsNoReceipts));
+            $log.info("refDate: ", refDate);
+
+            params.dateCompleted = dateToFrmtDateDetailed(refDate);
+            regPromise = this.riInitiationService.riRecordsinRange(params).subscribe( result => {
+                hasReg = result.success;
+            });
+            proms.push(regPromise);
+        }
+
+        let result: any = {};
+        Promise.all(proms).then( () => {
+            result.riFaiList = riFaiList;
+            result.hasReg = hasReg;
+            result.doReactivate = doReactivate;
+            result.reactivateReason = reactivateReason ? reactivateReason : '';
+            result.completeFai = completeFai;
+            result.refDate = refDate;
+
+            deferred.resolve(result);
+        });
+
+        return deferred.promise();
+    }
+
+    checkIfFirstReceipt() {
+        if (this.domain.riSetup.firstReceipt == 'T') {
+            let params: any = {};
+            params.risn = this.domain.currentSelectedRI.risn;
+            params.businessUnit = this.userData.businessUnit;
+            params.use = "F";
+            return this.riInitiationService.getRiMaster(params).subscribe( data => {
+                $log.info("getMaster response: ", data);
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    $log.error(this.warningMessage);
+                } else {
+                    if (!data.riMaster && this.domain.riSetup.forceFiIfFirst == 'T') {
+                        if (!this.isSourceInspRecord()) {
+                            this.inspectionParams.iitype = 'F';
+                            this.oldIitype = 'F';
+                        }
+                        this.setIITypeRO();
+                    }
+                }
+            });
+        } else {
+            return new Promise((resolve, reject) => {
+                resolve({});
+            });
+        }
+    }
+
+    setDefaultInspectionType () {
+        let self = this;
+        if (!this.isSourceInspRecord()) {
+            self.oldIiType = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
+            self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
+        } else {
+            self.inspectionParams.iitype = 'O';
+        }
+        self.inspectionParams.faiIncomplete = 'F';
+        if (self.criticalView) {
+            self.criticalView.forEach(obj => {
+                if (obj.bindValue == 'iitype') obj.isReadOnly = false;
+            });
+        }
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
+        let params1 = {
+            "businessUnit": self.domain.currentSelectedRI.businessUnit ? self.domain.currentSelectedRI.businessUnit : self.userData.businessUnit,
+            "partNumber":   self.domain.currentSelectedRI.partNumber
+        };
+        firstValueFrom(self.riInitiationService.getItemMaster(params1)).then(result => result).then(data1 => {
+            this.itemMasterData = data1.itemMaster;
+            if (data1.message) {
+                self.tipSharedService.messageDialogBoxService.show(data1.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (self.domain.riSetup.deactivateFaiForCots == 'T' && data1.itemMaster.cotsItem == 'T' && !this.isSourceInspRecord()) {
+                self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
+            } else if (self.domain.riSetup.activateFirstArticle == 'T' && !this.isSourceInspRecord()) {
+                // We are using first article inspections
+                self.checkInspectType().then( chkData => {
+                    let dateCompleted = null;
+                    if (chkData.completeFai?.dateCompleted) {
+                        dateCompleted = new Date(chkData.completeFai.dateCompleted);
+                    }
+                    self.inspectionParams.faiIncomplete = (listNullOrEmpty(chkData.riFaiList) || chkData.completeFai) ? 'F' : 'T';
+                    if (chkData.completeFai && chkData.refDate && dateCompleted && dateCompleted < chkData.refDate && !chkData.hasReg) {
+                        self.inspectionParams.iitype = 'F';
+                        self.initialFaiMessage('FAI_EXPIRED');
+                    } else if (!chkData.completeFai) {
+                        self.inspectionParams.iitype = 'F';
+                        self.initialFaiMessage('FAI_NOT_ON_FILE');
+                    } else if (chkData.doReactivate) {
+                        let line1 = self.getVariMessage('REACTIVATED_FAI_1');
+                        let line2 = self.getVariMessage('REACTIVATED_FAI_2').replace('%1%', chkData.reactivateReason);
+                        let line3 = self.getVariMessage('REACTIVATED_FAI_3');
+                        self.tipSharedService.messageDialogBoxService.show(`${line1}\n\n${line2}\n\n${line3}`, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(choice => {
+                            if (choice == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                                self.inspectionParams.iitype = 'F';
+                            } else if (choice == self.enums.MESSAGE_DIALOG_BOX.NO) {
+                                self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
+                            } else if (choice == self.enums.MESSAGE_DIALOG_BOX.CANCEL) {
+                                self.cancelChanges();
+                                ($(this.riinitiationmodal.nativeElement) as any).modal('hide');
+                            }
+                            self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
+                        });
+                    }
+                    self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
+                });
+                self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
+            } else {
+                if (!this.isSourceInspRecord()) {
+                    self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
+                }
+                self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
+            }
+        });
+        // });
+        self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
+    }
+
+    setInspectParams() {
+        if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
+            this.inspectionParams = {
+                "partRevision":  this.domain.currentSelectedRI.partRevision,
+                "manufacturer":  this.domain.currentSelectedRI.manufacturer,
+                "factoryCode":   this.domain.currentSelectedRI.factoryCode,
+                "location":      this.domain.currentSelectedRI.location,
+                "supplier":      this.domain.currentSelectedRI.supplier,
+                "siteCode":      this.domain.currentSelectedRI.siteCode,
+                "iitype":        this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : (this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L'),
+                "reinspect":     this.domain.currentSelectedRI.reinspect,
+                "faiIncomplete": 'F',
+                "programCode":   this.domain.currentSelectedRI.programCode,
+                "wdsProject":    this.domain.currentSelectedRI.wdsProject,
+            };
+            this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
+            this.oldIitype = this.inspectionParams.iitype;
+            this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+        }
+    }
+
+    manufacturerChanged () {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "manufacturer": this.inspectionParams.manufacturer
+        };
+        return firstValueFrom(this.riInitiationService.getManufacturer(params, true)).then(result => result).then(data => {
+            let manufacturer = this.inspectionParams.manufacturer;
+            let manufacturerDesc = null;
+            if (data.manufacturer) {
+                manufacturer = data.manufacturer.manufacturer;
+                manufacturerDesc = data.manufacturer.manufacturerDesc;
+            }
+            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList) {
+                this.domain.modifiedRiIdentRec.transactList.forEach(transact => {
+                    if (!transact.manufacturer || transact.manufacturer == this.savedManufacturer) {
+                        transact.manufacturer = manufacturer;
+                        transact.manufacturerDesc = manufacturerDesc;
+                    }
+                });
+            }
+            this.savedManufacturer = manufacturer;
+        });
+    }
+
+    updateSerialList(data) {
+        this.transactList = lodash.cloneDeep(data);
+        this.saveRITransactList(true, true).then((res:any) => {
+            if (res.yes) {
+                this.reinspectRecord();
+            }
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
+            this.riSerialNumberModal.unloadComponent();
+            this.saveRiRecord();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+               this.riSerialNumberModal.unloadComponent();
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                this.reinspectRecord();
+            }
+        });
+    }
+
+    cancelChanges() {
+        // Call domain's cancel changes first (clears criteria, resets flags)
+        this.domain.cancelChanges();
+        this.okOrCancelClickedInInitiationModal = true;
+        
+        // Status reversion is now handled in the main component's cancelChanges method
+        
+        // Restore original transaction data
+        if (this.domain.initiationRecordsSavedLocally) {
+            this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
+        }
+        
+        // Emit cancel event to parent component
+        if (this.RIInitiationClickCancel) {
+            this.RIInitiationClickCancel.emit();
+        }
+    }
+
+    getDefaultUIConfig() {
+        this.criticalView = [
+            {
+                "id":             "partRevisionInitiation",
+                "elementType":    "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible":      true,
+                "isReadOnly":     this.isFieldsReadOnly || this.domain.riSetup.ignorePartRev == "T" || this.domain.riSetup.allowModPartRev == 'F',
+                "isRequired":     false,
+                "drawRedBorder":  this.domain.drawRedBorderRiIdent['partRevision'],
+                "dataSource":     this.inspectionParams,
+                "maxlength":      20,
+                "bindValue":      "partRevision",
+            },
+            {
+                "id":             "manufacturerInitiation",
+                "elementType":    "searchableinput",
+                "displayLabelID": "MANUFACTURER",
+                "isVisible":      true,
+                "isReadOnly":     this.isFieldsReadOnly,
+                "isRequired":     this.domain.riSetup.manufactrValidate == 'V',
+                "drawRedBorder":  this.domain.drawRedBorderRiIdent['manufacturer'],
+                "dataSource":     this.inspectionParams,
+                "maxlength":      255,
+                "bindValue":      "manufacturer",
+                "ngBlurEvent":    this.manufacturerChanged.bind(this),
+                "ngClickEvent":   this.openManufacturerFindForm.bind(this)
+            },
+            {
+                "id":             "factoryCodeInitiation",
+                "elementType":    "searchableinput",
+                "displayLabelID": "FACTORY_CODE",
+                "isVisible":      true,
+                "isReadOnly":     this.isFieldsReadOnly,
+                "isRequired":     this.domain.riSetup.factoryValidate == 'V',
+                "drawRedBorder":  this.domain.drawRedBorderRiIdent['factoryCode'],
+                "dataSource":     this.inspectionParams,
+                "maxlength":      255,
+                "bindValue":      "factoryCode",
+                "ngClickEvent":   this.openFactoryFindForm.bind(this),
+                "ngBlurEvent":    this.locationCodeOrFactoryCodeChanged.bind(this),
+            },
+            {
+                "id":             "locationInitiation",
+                "elementType":    "searchableinput",
+                "displayLabelID": "LOCATION_CODE",
+                "isVisible":      true,
+                "isReadOnly":     this.isFieldsReadOnly,
+                "isRequired":     this.domain.riSetup.locationValidate == 'V',
+                "drawRedBorder":  this.domain.drawRedBorderRiIdent['location'],
+                "dataSource":     this.inspectionParams,
+                "maxlength":      255,
+                "bindValue":      "location",
+                "ngClickEvent":   this.openLocationFindForm.bind(this),
+                "ngBlurEvent":    this.locationCodeOrFactoryCodeChanged.bind(this),
+            },
+            {
+                "id":                  "supplierInitiation",
+                "elementType":         "input",
+                "displayLabelID":      "SUPPLIER",
+                "isVisible":           true,
+                "isReadOnly":          true,
+                "isRequired":          this.domain.riSetup.supplierValidate == 'V',
+                "drawRedBorder":       this.domain.drawRedBorderRiIdent['supplier'],
+                "dataSource":          this.inspectionParams,
+                "maxlength":           255,
+                "bindValue":           "supplier",
+                "isDrilldown":         true,
+                "drilldownClickEvent": this.supplierDrillDownOpen.bind(this)
+            },
+            {
+                "id":                "siteCodeInitiation",
+                "elementType":       "dropdown",
+                "displayLabelID":    "SITE_CODE",
+                "isVisible":         true,
+                "isReadOnly":        this.isFieldsReadOnly || this.domain.riSetup.lockSiteCode == 'T',
+                "isRequired":        this.domain.riSetup.supplierValidate == 'V' && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
+                "drawRedBorder":     this.domain.drawRedBorderRiIdent['siteCode'],
+                "dataSource":        this.inspectionParams,
+                "maxlength":         255,
+                "bindValue":         "siteCode",
+                "dropdownselection": 'siteCodeList'
+            },
+            {
+                "id":                "iitypeInitiation",
+                "elementType":       "dropdown",
+                "displayLabelID":    "INSPECTION_TYPE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSource":        this.inspectionParams,
+                "maxlength":         255,
+                "bindValue":         "iitype",
+                "ngChangeEvent":     this.inspectionTypeChanged.bind(this),
+                "dropdownselection": this.inspectionTypeList,
+            },
+            {
+                "id":             "reinspectInitiation",
+                "elementType":    "uicheckbox",
+                "displayLabelID": "REINSPECTION",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     this.inspectionParams,
+                "maxlength":      255,
+                "bindValue":      "reinspect"
+            },
+            {
+                "id":             "programCodeInitiation",
+                "elementType":    "searchableinput",
+                "displayLabelID": "PROGRAM_CODE",
+                "isVisible":      true,
+                "isReadOnly":     this.isFieldsReadOnly,
+                "isRequired":     this.domain.riSetup.programValidate == 'V',
+                "drawRedBorder":  this.domain.drawRedBorderRiIdent['programCode'],
+                "dataSource":     this.inspectionParams,
+                "maxlength":      20,
+                "bindValue":      "programCode",
+                "ngClickEvent":   this.openProgramFindForm.bind(this),
+                "helpdoc_key":    "PROGRAM_CODE"
+            },
+            {
+                "id":             "wdsProjectInitiation",
+                "elementType":    "searchableinput",
+                "displayLabelID": "PROJECT",
+                "isVisible":      true,
+                "isReadOnly":     this.isFieldsReadOnly,
+                "isRequired":     this.domain.riSetup.projectValidate == 'V',
+                "drawRedBorder":  this.domain.drawRedBorderRiIdent['project'],
+                "dataSource":     this.inspectionParams,
+                "maxlength":      50,
+                "bindValue":      "wdsProject",
+                "ngClickEvent":   this.openProjectFindForm.bind(this),
+                "helpdoc_key":    "PROJECT"
+            },
+        ];
+    }
+
+    updateSiteCode() {
+        if (this.inspectionParams) {
+            this.inspectionParams.siteCodeList = [];
+            this.validateSupplierAndGetSiteCodes();
+        }
+    }
+
+    validateSupplierAndGetSiteCodes() {
+        if (this.inspectionParams && this.inspectionParams.supplier) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     this.inspectionParams.supplier
+            };
+            this.riInitiationService.getSupplierName(params).subscribe(data => {
+                this.inspectionParams.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                if (this.inspectionParams.siteCodeList && this.inspectionParams.siteCode && this.inspectionParams.siteCodeList.indexOf(this.inspectionParams.siteCode) < 0) {
+                    this.inspectionParams.siteCode = "";
+                }
+            });
+        }
+    }
+
+    initialFaiMessage (key) {
+        if (this.domain.riSetup.notifyFai == 'T') {
+            let msg = this.vari[0][key];
+            msg = msg.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
+            this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (!this.isSourceInspRecord()) {
+                        this.inspectionParams.iitype = 'F';
+                        this.oldIitype = 'F';
+                    }
+                    if (this.domain.riSetup.forceFiIfFirstArticle == 'T') {
+                        this.setIITypeRO();
+                    }
+                } else {
+                    this.inspectionParams.iitype = this.oldIiType;
+                    $('#iitypeInitiation').focus();
+                }
+                this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+            });
+        }
+    }
+
+    setIITypeRO() {
+        if (this.criticalView) {
+            this.criticalView.forEach(obj => {
+                if (obj.bindValue == 'iitype') obj.isReadOnly = true;
+            });
+        }
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+    }
+
+    inspectionTypeChanged() {
+        if (this.oldIitype == 'F' && this.inspectionParams.iitype != 'F' && this.domain.riSetup.notifyFai == 'T') {
+            let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (!this.isSourceInspRecord()) {
+                        this.inspectionParams.iitype = 'F';
+                        this.oldIitype = 'F';
+                    }
+                    this.modalHeader = this.vari[0][this.headerList['F']];
+                } else {
+                    this.oldIitype = this.inspectionParams.iitype;
+                    this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+                    $('#iitypeInitiation').focus();
+                }
+            });
+        } else {
+            this.oldIitype = this.inspectionParams.iitype;
+            this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+        }
+    }
+
+    // find forms
+
+    openFactoryFindForm() {
+        let useLocatioToFactoryRel: boolean = this.domain.riSetup.useLocationFactoryRel == 'T';
+        this.factoryFindFormComponent.loadComponent().then(element=>{
+            element.showFindForm("RI", false, useLocatioToFactoryRel ? this.inspectionParams.location : null);
+        });
+    }
+    factoryFindFormGridClickOK(rowData) {
+        this.inspectionParams.factoryCode = rowData[0].factoryCode;
+        this.locationCodeOrFactoryCodeChanged();
+    }
+
+    openLocationFindForm() {
+       this.locationFindForm.loadComponent().then(element=>{
+           element.showFindForm();
+       })
+    }
+    locationFindFormGridClickOK(rowData) {
+        this.inspectionParams.location = rowData[0].locateCode;
+        this.locationCodeOrFactoryCodeChanged();
+    }
+
+    openManufacturerFindForm() {
+       this.manufacturerFindFormComponent.loadComponent().then(element =>{
+                element.showFindForm(false);
+       })
+    }
+    manufacturerFindFormGridClickOK(rowData) {
+        if (rowData && rowData.length > 0) {
+            this.inspectionParams.manufacturer = rowData[0].manufacturer;
+            this.manufacturerChanged();
+        }
+        
+    }
+
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.inspectionParams.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit":   this.domain.currentSelectedRI.businessUnit,
+                "drilldownType":  type
+            };
+            this.infoDrillDown.loadComponent().then(element =>{
+                element.showInfoDrilldown(caption, params);
+            })
+        }
+    }
+
+    // Other modals
+
+    openAddOrRemoveSerialModal() {
+        if (this.isEligibleToOpenSerialModal()) {
+            let uniqueTraceableElementList = this.getUniqueTraceableElementList();
+            if (uniqueTraceableElementList.length > 0) {
+                this.takeConfirmationToOpenTraceableElementSelectModal().then(confirm => {
+                    if (confirm) {
+                        this.domain.traceableElementSelectModal.loadComponent().then(element =>{
+                            element.openTraceableElementSelectModal(this, uniqueTraceableElementList);
+                        });
+                    }
+                });
+            } else {
+                this.riSerialNumberModal.loadComponent().then(element =>{
+                    element.openRISerialNumberModal();
+                });
+            }
+        } else {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SERIAL_NUMBERS_CANNOT_BE_ASSIGNED_WITH_ONLY_PARTIAL_TRACEABLE_ELEMENTS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    openRITraceabilityModal() {
+        if (this.isEligibleToOpenTraceabilityModal()) {
+           this.domain.riTraceabilityModal.loadComponent().then(element =>{
+                element.openRITraceabilityModal(true);
+           })
+        } else {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("TRACEABLE_ELEMENTS_CANNOT_BE_ADDED_WITH_ONLY_PARTIAL_SERIAL_NUMBER_ASSIGNMENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    canAddOrRemoveTraceability() {
+        if (this.isSourceInspRecord()) {
+            return !this.isSourceInspAndNotLotControlled();
+        }
+        return ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
+    }
+
+    openRIAssociatedSubTierModal() {
+        if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
+            
+            this.openRiAssociatedSubTierSuppliersModal();
+            return;
+        }
+
+        let associatedSubtiersRequestDTO = {
+            "businessUnit":   this.userData.businessUnit,
+            "supplierNumber": this.domain.currentSelectedRI.supplier,
+            "siteCode":       this.domain.currentSelectedRI.siteCode
+        };
+        this.riInitiationService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
+            .subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.riAssociatedSubTierSuppliersGridData = data.subtiers ? data.subtiers : [];
+                    this.openRiAssociatedSubTierSuppliersModal();
+                }
+            });
+    }
+
+    openRiAssociatedSubTierSuppliersModal() {
+        this.domain.associatedSubtiersIndices = [];
+        ($(this.riinitiationmodal.nativeElement) as any).modal('hide');
+        this.subTierModal.loadComponent().then(element=>{
+            element.openRIAssociatedSubTierSuppliersListingModal('RIInitiation');
+        })
+    }
+
+    showRIInitiationModal() {
+        ($(this.riinitiationmodal.nativeElement) as any).modal('show');
+    }
+
+  
+    disableAddSubTier() {
+        return this.domain.riSetup.activateSubTierSupplier == "D" || this.isSourceInspRecord();
+    }
+
+    isSourceInspRecord() {
+        return this.domain.currentSelectedRI && this.domain.currentSelectedRI.inspOrigin == 'S';
+    }
+
+    isEligibleToOpenSerialModal() {
+        let lotQty: any = lodash.get(this, 'domain.currentSelectedRI.lotQty');
+        let transactList: any = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        transactList = transactList.filter(item => isNullOrEmptyString(item.beginningSn));
+        let totalQty = this.getTotalQtyOfTransactList(transactList);
+        return totalQty == 0 || totalQty == lotQty;
+    }
+
+    isEligibleToOpenTraceabilityModal() {
+        let lotQty: number = lodash.get(this, 'domain.currentSelectedRI.lotQty');
+        let transactList: any = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        transactList = transactList.filter(item => item.beginningSn);
+        return transactList.length == 0 || transactList.length == lotQty;
+    }
+
+    getTotalQtyOfTransactList(transactList) {
+        let totalQty = 0;
+        transactList.forEach(item => totalQty += item.qtySn);
+        return totalQty;
+    }
+
+    setOriginalTransactListIfEscapeButtonClicked(modalId) {
+        $("#" + modalId).on("hide.bs.modal", () => {
+            console.log("⚠️ [RIInitiation] Modal hide event triggered", {
+                timestamp: new Date().toISOString(),
+                modalId: modalId,
+                okOrCancelClicked: this.okOrCancelClickedInInitiationModal,
+                isInitiationStarted: this.domain.isInitiationStarted,
+                willCallCancelChanges: !this.okOrCancelClickedInInitiationModal && !this.domain.isInitiationStarted
+            });
+            
+            if (!this.okOrCancelClickedInInitiationModal && !this.domain.isInitiationStarted) {
+                if(!this.domain.isInitiationStarted) {
+                    console.log("🔥 [RIInitiation] About to call domain.cancelChanges() from modal hide", {
+                        timestamp: new Date().toISOString()
+                    });
+                    this.domain.cancelChanges();
+                }
+                this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
+            }
+            $("#" + modalId).off('hide.bs.modal');
+        });
+    }
+
+    isSourceInspAndNotSerialize() {
+        return this.isSourceInspRecord()
+                && this.domain.currentSelectedRI.isSerialized != 'T';
+    }
+
+    isSourceInspAndNotLotControlled() {
+        return this.isSourceInspRecord()
+                && this.domain.currentSelectedRI.isLotControlled != 'T';
+    }
+    openRIInitiationModal() {
+        ($(this.riinitiationmodal.nativeElement) as any).modal('show');
+        this.getMaster();
+        this.defaultInspectionTypeSet = false;
+        this.initializeUILayout();
+        this.okOrCancelClickedInInitiationModal = false;
+        this.setOriginalTransactListIfEscapeButtonClicked('riinitiationmodal');
+    }
+
+    locationCodeOrFactoryCodeChanged() {
+        this.hasRelLocationCodeWithFactoryCode(this.inspectionParams.factoryCode, this.inspectionParams.location).then((hasRelation) => {
+            if (!hasRelation) {
+                this.inspectionParams.factoryCode = "";
+                let warningMessage = this.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        }) 
+    }
+
+    openProgramFindForm() {
+        let params = {};
+        let riRecord: RiRecord = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord');
+
+        if (!isNullOrEmpty(riRecord)) {
+            params = {
+                "useProjectToProgram": riRecord.wdsProject ? this.domain.riSetup.useProjectToProgram : "F",
+                "project":             riRecord.wdsProject ? riRecord.wdsProject : null
+            };
+        }
+
+        this.programCodeFindForm.loadComponent().then(element=>{
+            element.showFindForm(params);
+        })
+    }
+    programFindFormGridClickOK(rowData: ProgramFindFormEvent) {
+        this.inspectionParams.programCode = rowData[0].programCode;
+    }
+
+    openProjectFindForm() {
+        this.projectFindForm.loadComponent().then(element=>{
+            element.showFindForm();
+        })
+    }
+
+    projectFindFormGridClickOK(rowData: ProjectFindFormEvent) {
+        this.inspectionParams.wdsProject = rowData[0].project;
+    }
+
+    inspectParamsForValidation(riRecord: any, isValidatingIdentificationTab: boolean): RICriteriaRequestDTO {
+        // Field validation parameters for Initialization Modal (only include minimal validations)
+        let riInitiateModalValidatedFields: RICriteriaRequestDTO = {
+            "supplier":             riRecord.supplier,
+            "siteCode":             riRecord.siteCode,
+            "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+            // Removed all other field validations from the initialization modal
+        }
+
+        // Field validation parameters for Identification Tab (include all validations)
+        let identificationTabValidatedFields: RICriteriaRequestDTO = {
+            "supplier":             riRecord.supplier,
+            "siteCode":             riRecord.siteCode,
+            "manufacturer":         riRecord.manufacturer,
+            "location":             riRecord.location,
+            "factoryCode":          riRecord.factoryCode,
+            "programCode":          riRecord.programCode,
+            "wdsProject":           riRecord.wdsProject,
+            "poNumber":             this.domain.modifiedRiIdentRec.riRecord.poNumber,
+            "partRevision":         riRecord.partRevision,
+            "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "contract":             this.domain.modifiedRiIdentRec.riRecord.contract,
+            "partFamily":           this.domain.modifiedRiIdentRec.riRecord.partFamily,
+            "warehouse":            this.domain.modifiedRiIdentRec.riRecord.warehouse,
+            "partCriticalityCode":  this.domain.modifiedRiIdentRec.riRecord.partCriticalityCode,
+            "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partgroup,
+        }
+
+        // Only perform full field validation on the Identification tab save
+        return isValidatingIdentificationTab ? identificationTabValidatedFields : riInitiateModalValidatedFields;
+    }
+
+    
+    validateTraceability(): Promise<void> { 
+        return new Promise<void>((resolve, reject) => {
+            let missingParams = this.getMissingSiRequiredParams();
+            if (!isNullOrEmpty(missingParams)) {
+                if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "P") {
+                    let message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
+                    message = message.replace("%1%", missingParams);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    reject();
+                } else if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "M") {
+                    let message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
+                    message = message.replace("%1%", missingParams);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            resolve();
+                        } else {
+                            this.showRIInitiationModal();
+                            reject();
+                        }
+                    });
+                } else {
+                    resolve();
+                }
+            } else {
+                resolve();
+            }
+        })
+    }
+
+    getMissingSiRequiredParams(): string {
+        let missingParams = [this.shouldWarnSiForSerial(), this.shouldWarnSiForLotCode(), this.shouldWarnSiForDateCode(), this.shouldWarnSiForHeatCode()];
+        let missingParamsMsg = "";
+        missingParams.forEach(param => {
+            if (!isNullOrEmpty(param)) {
+                if (!isNullOrEmpty(missingParamsMsg)) {
+                    missingParamsMsg += ", ";
+                }
+                missingParamsMsg += param;
+            }
+        });
+        return missingParamsMsg;
+    }
+
+    shouldWarnSiForSerial(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isSerialized == 'T' || this.isPartNumTraceBySerial()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        currentTransactList.some(row => !row.beginningSn))) {
+            missingParam = "Serial Numbers";
+        }
+        return missingParam;
+    }
+
+    shouldWarnSiForLotCode(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        currentTransactList.some(row => !row.lotCode))) {
+            missingParam = "Lot Code";
+        } 
+        return missingParam;
+    }
+
+    shouldWarnSiForDateCode(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 
+        || currentTransactList.some(row => !row.dateCode))) {
+            missingParam = "Date Code";
+        } 
+        return missingParam;
+    }
+
+    shouldWarnSiForHeatCode(): string {
+        let missingParam = null;
+        let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        if (this.isSourceInspRecord() 
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled()) 
+        && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 || 
+        currentTransactList.some(row => !row.heatCode) 
+        )) {
+            missingParam = "Heat Code";
+        } 
+        return missingParam;
+    }
+
+    isPartNumLotControlled(): boolean {
+        return this.itemMasterData?.traceByHeatCode == 'T' || this.itemMasterData?.traceByLotCode == 'T'
+        || this.itemMasterData?.traceByDateCode == 'T';
+    }
+
+    isPartNumTraceBySerial(): boolean {
+        return this.itemMasterData?.traceBySerialNumber == 'T';
+    }
+
+    disableAddSerialsBtn(): boolean {
+        return this.isSourceInspAndNotSerialize() && !this.isPartNumTraceBySerial();
+    }
+
+    disableTraceabilityBtn(): boolean {
+        return !this.canAddOrRemoveTraceability() && !this.isPartNumLotControlled();
+    }
+}
+
+ 
+
+

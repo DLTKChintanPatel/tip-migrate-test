@@ -1,0 +1,53 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <div class="col-md-3">
+                <label>{{vari[0].WAREHOUSE}}</label>
+            </div>
+            <div class="col-md-5">
+                <input id='warehouse1' type="text" class="form-control" readonly [value]="(domain.newRecord || !domain.currentSelectedRecord.warehouse) ? '' : domain.currentSelectedRecord.warehouse" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', 'ec4115b8cda26f4677fb12114bd76e75ca35b9002449f4cf1345cda94bd15d12:0')" >
+            </div>
+        </div>
+        <div class="col-md-8 col-sm-8">
+            <div class="pull-right">
+                <button id='warehouseButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
+                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='warehouseButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
+                        class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='warehouseButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
+                        class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='warehouseButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
+                        class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+                <button id='warehouseButton5' class="btn" title="New" [disabled]="!domain.saveDataDisable || domain.readOnly" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+                    (click)="createNewWarehouse()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='warehouseButton6' class="btn" title="Delete" [disabled]="!domain.saveDataDisable || domain.readOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+                    (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+
+                <button id='warehouseButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.readOnly" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+                    (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='warehouseButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.readOnly" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+                    (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+
+                <button id='warehouseButton9' class="btn btn-primary" title="Reactivate"
+                    [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit || domain.readOnly"
+                    [hidden]="!domain.currentSelectedRecord.rstatus || domain.currentSelectedRecord.rstatus != 'I'"
+                    (click)="reactivateSelectedRecord()"> {{ vari[0].REACTIVATE }}</button>
+            </div>
+        </div>
+    </div>
+    <div id="print-view-container">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li role="presentation" uiSrefActive="active" *ngFor="let tabInfo of domain.tabInfoList; trackBy: trackTabBy" [hidden]="tabInfo.name == 'partnumber' && !showPartNumberRelation">
+                    <a id="tab_7" class="inner_tab wrap-lablel" aria-controls="tab_disposition" uiSref="{{tabInfo.url}}" role="tab">
+                        {{vari[0][tabInfo.title]}}
+                    </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
+    </div>
+</div>

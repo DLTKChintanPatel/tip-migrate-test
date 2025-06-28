@@ -1,0 +1,190 @@
+// LINT_TAG B35740E611AA3F605D06E143F35BA645E62DEF0CB3C4E94AD9E2DBC91FFD395B
+
+package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
+import java.util.Date;
+
+public class IpSkipLot extends DomainBase {
+  private String partNumber;
+  private String partRevision;
+  private String operationCode;
+  private String partGroup;
+  private long lotsSkipped;
+  private long currentSkipped;
+  @JsonSerialize(using= UTCDateSerializer.class)
+  @JsonDeserialize(using= UTCDateDeserializer.class)
+  private Date lastSkipDate;
+  private Long lastSkipSn;
+  @JsonSerialize(using= UTCDateSerializer.class)
+  @JsonDeserialize(using= UTCDateDeserializer.class)
+  private Date lastInspection;
+  private long overrideDays;
+  private long qualLotsReq;
+  private long qualLotsCompl;
+  private long qualDays;
+  private String rStatus;
+  private String businessUnit;
+  private long revision;
+  private String whoModified;
+  @JsonSerialize(using= UTCDateSerializer.class)
+  @JsonDeserialize(using= UTCDateDeserializer.class)
+  private Date dateModified;
+  private long ipSkipLotPk;
+
+  public String getPartNumber() {
+    return partNumber;
+  }
+
+  public void setPartNumber(String partNumber) {
+    this.partNumber = partNumber;
+  }
+
+  public String getPartRevision() {
+    return partRevision;
+  }
+
+  public void setPartRevision(String partRevision) {
+    this.partRevision = partRevision;
+  }
+
+  public String getOperationCode() {
+    return operationCode;
+  }
+
+  public void setOperationCode(String operationCode) {
+    this.operationCode = operationCode;
+  }
+
+  public String getPartGroup() {
+    return partGroup;
+  }
+
+  public void setPartGroup(String partGroup) {
+    this.partGroup = partGroup;
+  }
+
+  public long getLotsSkipped() {
+    return lotsSkipped;
+  }
+
+  public void setLotsSkipped(long lotsSkipped) {
+    this.lotsSkipped = lotsSkipped;
+  }
+
+  public long getCurrentSkipped() {
+    return currentSkipped;
+  }
+
+  public void setCurrentSkipped(long currentSkipped) {
+    this.currentSkipped = currentSkipped;
+  }
+
+  public Date getLastSkipDate() {
+    return lastSkipDate;
+  }
+
+  public void setLastSkipDate(Date lastSkipDate) {
+    this.lastSkipDate = lastSkipDate;
+  }
+
+  public Long getLastSkipSn() {
+    return lastSkipSn;
+  }
+
+  public void setLastSkipSn(Long lastSkipSn) {
+    this.lastSkipSn = lastSkipSn;
+  }
+
+  public Date getLastInspection() {
+    return lastInspection;
+  }
+
+  public void setLastInspection(Date lastInspection) {
+    this.lastInspection = lastInspection;
+  }
+
+  public long getOverrideDays() {
+    return overrideDays;
+  }
+
+  public void setOverrideDays(long overrideDays) {
+    this.overrideDays = overrideDays;
+  }
+
+  public long getQualLotsReq() {
+    return qualLotsReq;
+  }
+
+  public void setQualLotsReq(long qualLotsReq) {
+    this.qualLotsReq = qualLotsReq;
+  }
+
+  public long getQualLotsCompl() {
+    return qualLotsCompl;
+  }
+
+  public void setQualLotsCompl(long qualLotsCompl) {
+    this.qualLotsCompl = qualLotsCompl;
+  }
+
+  public long getQualDays() {
+    return qualDays;
+  }
+
+  public void setQualDays(long qualDays) {
+    this.qualDays = qualDays;
+  }
+
+  public String getrStatus() {
+    return rStatus;
+  }
+
+  public void setrStatus(String rStatus) {
+    this.rStatus = rStatus;
+  }
+
+  public String getBusinessUnit() {
+    return businessUnit;
+  }
+
+  public void setBusinessUnit(String businessUnit) {
+    this.businessUnit = businessUnit;
+  }
+
+  public long getRevision() {
+    return revision;
+  }
+
+  public void setRevision(long revision) {
+    this.revision = revision;
+  }
+
+  public String getWhoModified() {
+    return whoModified;
+  }
+
+  public void setWhoModified(String whoModified) {
+    this.whoModified = whoModified;
+  }
+
+  public Date getDateModified() {
+    return dateModified;
+  }
+
+  public void setDateModified(Date dateModified) {
+    this.dateModified = dateModified;
+  }
+
+  public long getIpSkipLotPk() {
+    return ipSkipLotPk;
+  }
+
+  public void setIpSkipLotPk(long ipSkipLotPk) {
+    this.ipSkipLotPk = ipSkipLotPk;
+  }
+}

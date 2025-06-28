@@ -1,0 +1,261 @@
+<!-- --ignore-html-conversion --> 
+<!-- Header -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-7 col-sm-6">
+            <div class="row">
+                <div class="col-md-2">
+                    <label>{{vari[0].LOGIN_ID}}</label>
+                </div>
+                <div class="col-md-4">
+                    <input id='loginId1' type="text" class="form-control" readonly
+
+                    [(ngModel)]="domain.headerData.loginid" name = "none"
+                    autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:0')">
+                </div>
+                <div class="col-md-2">
+                    <label>{{vari[0].PERSONNEL_ID}}</label>
+                </div>
+                <div class="col-md-4 has-feedback">
+                    <input type="text" maxlength="50" class="form-control" id="personnelIdFld"
+                        [(ngModel)]="domain.headerData.personelId" 
+                        [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || domain.disablePersonnelId"
+                        (ngModelChange)="domain.loginIdDataModified = true;dataModified()" 
+                        (blur)="!domain.isScreenReadOnly && personnelIdInserted()" 
+                        name="personnelIdFld" autocomplete="off" capitalize="true">
+                    <span (click)="!(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E')  && openPersonnelIdFindFormModal()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                        [hidden]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || domain.disablePersonnelId"
+                        class="form-control-feedback" 
+                        (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_ID', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:1')">
+                    <i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 col-sm-6">
+            <div class="pull-right" id="navBar">
+               <tip-nav-bar *ngIf = "!isHidden()"
+                [lang]= "vari[0]"
+                [currentGridState] = "domain.gridStateInfo" 
+                [allowPrevious] = "allowPrev()"
+                [allowNext] = "allowNext()"
+                (onNavigation) = "navigationClicked($event)"
+                 ></tip-nav-bar> 
+
+                <button id='loginIdButton5' class="btn" title="New" 
+                [hidden]="domain.showingInactiveRecords" (click)="createNewLoginId()" [disabled]="domain.isScreenReadOnly || domain.isEditMode || domain.isCreatingNew || domain.cantAddNewLoginId"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='loginIdButton6' class="btn" title="Delete" 
+                [hidden]="domain.showingInactiveRecords" (click)="deleteData()" [disabled]="domain.isScreenReadOnly || domain.isEditMode || domain.isCreatingNew  || isDisableDeleteReactive()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='loginIdButton7' class="btn" title="Save" 
+                [hidden]="domain.showingInactiveRecords" (click)="saveData()" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !domain.isEditMode"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='loginIdButton8' class="btn" title="Cancel" 
+                [hidden]="domain.showingInactiveRecords" (click)="cancelData()" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !(domain.isEditMode || domain.isCreatingNew)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='loginIdButton9' class="btn btn-md btn-primary" (click)="reactivateLoginId()" 
+                [disabled]="isDisableDeleteReactive()" [hidden]="!domain.showingInactiveRecords || userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E'">{{vari[0].REACTIVATE}}</button>
+                  </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabs -->
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="query" role="presentation" uiSrefActive="active" style="max-width:7em">
+                <a id="tab_7" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginidquery" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].QUERY}}
+                </a>
+            </li>
+            <li id="list" role="presentation" uiSrefActive="active" style="max-width:7em">
+                <a id="tab_7" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginidlist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].LIST}}
+                </a>
+            </li>
+		    <li id="details" role="presentation" uiSrefActive="active" style="max-width:7em" *ngIf="userCanViewPage('ACtsFormView319')">
+                <a id="tab_7" attr.title="{{vari[0].LOGINS}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginiddetails" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].LOGINS}}
+                </a>
+            </li>
+		    <li id="details" role="presentation" uiSrefActive="active" style="max-width:14em" *ngIf="userCanViewPage('ACtsAccessControlPrivileges319')">
+                <a id="tab_7" attr.title="{{vari[0].CURRENT_BUSINESS_UNIT}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.currentbusinessunit" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].CURRENT_BUSINESS_UNIT}}
+                </a>
+            </li>
+            <li id="supplier-access" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="userCanViewPage('ACtsSupplierAccess319')">
+                <a id="tab_7" attr.title="{{vari[0].SUPPLIER_ACCESS}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginidsupplieraccess" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].SUPPLIER_ACCESS}}
+                </a>
+            </li>
+            <li id="project-access" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="userCanViewPage('ACtsProjAccess319')">
+                <a id="tab_7" attr.title="{{vari[0].PROJECT_ACCESS}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginidprojectaccess" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].PROJECT_ACCESS}}
+                </a>
+            </li>
+            <li id="program-code-access" role="presentation" uiSrefActive="active" style="max-width:14em" *ngIf="userCanViewPage('ACtsProgAccess319')">
+                <a id="tab_7" attr.title="{{vari[0].PROGRAM_CODE_ACCESS}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginidprogramcodeaccess" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].PROGRAM_CODE_ACCESS}}
+                </a>
+            </li>
+            <li id="security-group-list" role="presentation" uiSrefActive="active"
+            *ngIf="userCanViewPage('ACtsSecurityGroups319')">
+                <a id="tab_7" attr.title="{{vari[0].SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.loginidsecuritygrouplist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].SECURITY_GROUP_LIST}}
+                </a>
+            </li>
+            <li id="export_license_list" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="userCanViewPage('ACtsExportLicense319')">
+                <a id="tab_6" attr.title="{{vari[0].EXPORT_LICENSE_LIST}}" class="inner_tab wrap-lablel" uiSref="app.accesscontrol.loginid.exportlicenselist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].EXPORT_LICENSE_LIST}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>
+
+<!-- Change password Modal -->
+<div class="modal" id="modifyPassword" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 165px;">
+        <div class="modal-content" style="height:300px;width:500px;">
+            <div class="modal-header">
+                <h5 class="modal-title " attr.title="{{vari[0].SET_PASSWORD}}">
+                    <div class="fixed-length" style="width: 270px;">{{vari[0].SET_PASSWORD}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-5" >
+                                <label for="passWord">{{vari[0].ENTER_YOUR_PASSWORD}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="password" id="passWord" [hidden]="modifyPassword.ssoUser" [(ngModel)]="modifyPassword.password"
+                                (focus)="helpModalListener(vari[0].ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')" (blur)="authenticateCurrentlyLoggedInUser()"
+                                (ngModelChange)="modifyPassModalPasswordFieldChanged()"/>
+                                <input type="text" id="passWord" [hidden]="!modifyPassword.ssoUser" [(ngModel)]="modifyPassword.password"
+                                (focus)="helpModalListener(vari[0].ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:2')" readonly/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <label for="loginId">{{vari[0].USERNAME}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" id="loginId" [(ngModel)]="modifyPassword.loginIdToChangePassword" readonly  name="loginId" name="loginId" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].USERNAME, 'USERNAME', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:3')"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-5" >
+                                <label for="newPassword">{{vari[0].NEW_PASSWORD}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="password" id="newPassword" [(ngModel)]="modifyPassword.newpassword"
+                                (focus)="helpModalListener(vari[0].NEW_PASSWORD, 'NEW_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:4')"
+                                [disabled]="!currentLoggedInUserAuthenticated"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-5" >
+                                <label for="confirmPassword">{{vari[0].RE_ENTER_PASSWORD}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="password" id="confirmPassword" [(ngModel)]="modifyPassword.confirmpassword"
+                                (focus)="helpModalListener(vari[0].RE_ENTER_PASSWORD, 'RE_ENTER_PASSWORD', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:5')"
+                                [disabled]="!currentLoggedInUserAuthenticated"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-10">
+                                <!-- <div dx-check-box="{value: false}" [(ngModel)]="modifyPassword.chgPwNextLogin"></div> -->
+
+                                <dx-check-box
+                                    id="chgPwNextLogin" 
+                                    name="chgPwNextLogin"
+                                    [(value)]="modifyPassword.chgPwNextLogin" 
+                                    class="dx-check-box-font-fix"
+                                    ></dx-check-box>
+                                <label>{{vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px" align="center">
+                        <button id='loginIdButton10' class="btn btn-primary" type="button" (click)="changePassword()" attr.title="{{vari[0].SUBMIT}}">
+                            <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
+                        </button>
+                        <button id='loginIdButton11' class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                            <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Password Change Success -->
+<div class="modal" id="successUpdate" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="margin-top: 165px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;">
+                {{vari[0].PW_CHANGE_SUCCESS}}
+                <br />
+            </div>
+            <div class="modal-footer">
+                <button id='loginIdButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                    <div class="fixed-length" style="width:30px;">{{vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- pw change failed modal -->
+<div class="modal" id="pwChangeFailed" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vari[0].PW_CHANGE_FAILED}}
+                <br /> {{error}}
+            </div>
+            <div class="modal-footer">
+                <button id='loginIdButton13' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal" id="loginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='loginIdButton14' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- PersonnelId Find Form -->
+<tip-personnel-id-find-form
+    [lang]="vari[0]" [title]="vari[0].FIND_PERSONNEL_ID_W_NO_LOGIN_ID_ASSOCIATION"
+    *ngIf="personnelIdFindForm.componentLoaded"
+    (onOkClicked)="personnelIdFindFormGridClickOK($event)"
+></tip-personnel-id-find-form>
+

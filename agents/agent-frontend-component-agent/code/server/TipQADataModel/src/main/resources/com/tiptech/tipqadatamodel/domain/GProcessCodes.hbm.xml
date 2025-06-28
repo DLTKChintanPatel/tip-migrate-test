@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.GProcessCodes" optimistic-lock="version" table="G_PROCESS_CODES">
+    <comment>Process Code Master Table.</comment>
+    <id name="GProcessCodesPk" type="long">
+      <column name="G_PROCESS_CODES_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">G_PROCESS_CODES_SEQ</param>
+      </generator>
+    </id>
+    <property name="processCode" type="string">
+      <column length="20" name="PROCESS_CODE" not-null="true">
+        <comment>Process Code: A user-defined code that defines some type of Process or Activity to associate with Audits and/or Suppliers for the purpose of reporting and
+                criteria establishment.</comment>
+      </column>
+    </property>
+    <property name="processDesc" type="string">
+      <column length="80" name="PROCESS_DESC">
+        <comment>Process Code Description : an explanation of the process code.</comment>
+      </column>
+    </property>
+    <property name="processSpec" type="string">
+      <column length="20" name="PROCESS_SPEC">
+        <comment>Specification: A Industry-Wide Standard Specification Number and/or a user-defined free form field used to denote the External Specification
+                number</comment>
+      </column>
+    </property>
+    <property name="processSRev" type="string">
+      <column length="4" name="PROCESS_S_REV">
+        <comment>Specification Revision: A user-defined free form field used to denote the revision level, if any, of the External Specification.</comment>
+      </column>
+    </property>
+    <property name="processCategory" type="string">
+      <column length="10" name="PROCESS_CATEGORY">
+        <comment>Category Code: A user-defined free form field used to facilitate Ad Hoc reporting.</comment>
+      </column>
+    </property>
+    <property name="processIntS" type="string">
+      <column length="30" name="PROCESS_INT_S">
+        <comment>Internal Specification: : A user-defined free form field used to denote the Internal Specification number. (customer's own Internal Specification
+                Number)</comment>
+      </column>
+    </property>
+    <property name="processIntSRev" type="string">
+      <column length="4" name="PROCESS_INT_S_REV">
+        <comment>Internal Specification Revision: A user-defined free form field used to denote the revision level, if any, of the Internal Specification.</comment>
+      </column>
+    </property>
+    <property name="appliesToIp" type="string">
+      <column length="1" name="APPLIES_TO_IP" not-null="true">
+        <comment>Applies To IP : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the IP module. When false it is not used in
+                IP module.</comment>
+      </column>
+    </property>
+    <property name="appliesToSr" type="string">
+      <column length="1" name="APPLIES_TO_SR" not-null="true">
+        <comment>Applies To SR : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the SR module. When false it is not used in
+                SR module.</comment>
+      </column>
+    </property>
+    <property name="appliesToAm" type="string">
+      <column length="1" name="APPLIES_TO_AM" not-null="true">
+        <comment>Applies To AM : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the AM module. When false it is not used in
+                AM module.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="RStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+    <property name="appliesToNcIdent" type="string">
+      <column length="1" name="APPLIES_TO_NC_IDENT" not-null="true">
+        <comment>Applies To NC Identification : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the NC Identification tab.
+                When false it is not used in NC Identification module.</comment>
+      </column>
+    </property>
+    <property name="appliesToNcCreate" type="string">
+      <column length="1" name="APPLIES_TO_NC_CREATE" not-null="true">
+        <comment>Applies To NC Create : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the NC Create tab. When false it is
+                not used in NC Create tab.</comment>
+      </column>
+    </property>
+    <property name="appliesToCa" type="string">
+      <column length="1" name="APPLIES_TO_CA" not-null="true">
+        <comment>Applies To CA : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the CA module. When false it is not used in
+                CA module.</comment>
+      </column>
+    </property>
+    <property name="customerApproval" type="string">
+      <column length="3" name="CUSTOMER_APPROVAL" not-null="true">
+        <comment>Customer Approval Verification. The user shall signify if the special process or material source is approved by the customer. The default is</comment>
+      </column>
+    </property>
+    <property name="specialProcess" type="string">
+      <column length="30" name="SPECIAL_PROCESS">
+        <comment>Special Process Supplier Code. The customer given Supplier Code of the organization performing a special process or supplying material.</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY"/>
+    </property>
+    <property name="dateRevised" type="timestamp">
+      <column length="7" name="DATE_REVISED"/>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_PROCESS_CODES_PK" ON "G_PROCESS_CODES" ("G_PROCESS_CODES_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GPROCESSCODES001" ON "G_PROCESS_CODES" ("PROCESS_CODE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_PROCESS_CODES_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "G_PROCESS_CODES_TRG" 
+      BEFORE INSERT ON G_PROCESS_CODES
+      FOR EACH ROW 
+       WHEN ((NEW.G_PROCESS_CODES_PK IS NULL) OR (NEW.G_PROCESS_CODES_PK &lt; 1)) BEGIN
+        :NEW.G_PROCESS_CODES_PK := G_PROCESS_CODES_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GPROCESSCODES002" ON "G_PROCESS_CODES" ("BUSINESS_UNIT", "APPLIES_TO_NC_IDENT", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GPROCESSCODES003" ON "G_PROCESS_CODES" ("BUSINESS_UNIT", "APPLIES_TO_NC_CREATE", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GPROCESSCODES004" ON "G_PROCESS_CODES" ("BUSINESS_UNIT", "APPLIES_TO_CA", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GPROCESSCODES005" ON "G_PROCESS_CODES" ("BUSINESS_UNIT", "APPLIES_TO_IP", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GPROCESSCODES006" ON "G_PROCESS_CODES" ("BUSINESS_UNIT", "APPLIES_TO_SR", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "GPROCESSCODES007" ON "G_PROCESS_CODES" ("BUSINESS_UNIT", "APPLIES_TO_AM", "PROCESS_CODE")
+    </create>
+    <drop></drop>
+  </database-object>
+
+</hibernate-mapping>

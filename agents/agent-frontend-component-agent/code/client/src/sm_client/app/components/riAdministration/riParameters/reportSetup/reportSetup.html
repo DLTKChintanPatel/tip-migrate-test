@@ -1,0 +1,46 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border">{{vari[0].PROCESS_REPORT_HEADER}}</legend>
+        <div class="row">
+            <div class="col-md-2">
+                <label>
+                    <input id='reportSetup1' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.addPageHeader"
+                        (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', '59718ef7d2d87c0d2b5765da0db97b41f1c6b77a74f72fcedd0b36781c841924:0')" />
+                    {{vari[0].SHOW_HEADER}}</label>
+            </div>
+            <div class="col-md-10">
+                <div id="riSetupPageHeaderContainer" dx-html-editor="getEditorConfigHeader()"
+                (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', '59718ef7d2d87c0d2b5765da0db97b41f1c6b77a74f72fcedd0b36781c841924:1')">
+                <dx-html-editor id='reportSetupHTMLEditor1' #headerHtmlEditor
+                    [(value)]="unusedHeaderModel2"
+                    [readOnly]="isFieldDisabled()"
+                ></dx-html-editor>
+            </div>
+            </div>
+        </div>
+    </fieldset>
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border">{{vari[0].PROCESS_REPORT_FOOTER}}</legend>
+        <div class="row">
+            <div class="col-md-2">
+                <label>
+                    <input id='reportSetup2' type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
+                        tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.addPageFooter"
+                        (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', '59718ef7d2d87c0d2b5765da0db97b41f1c6b77a74f72fcedd0b36781c841924:2')" />
+                    {{vari[0].SHOW_FOOTER}}</label>
+            </div>
+            <div class="col-md-10">
+                <div id="riSetupPageFooterContainer" dx-html-editor="getEditorConfigFooter()"
+                (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', '59718ef7d2d87c0d2b5765da0db97b41f1c6b77a74f72fcedd0b36781c841924:3')">
+                <dx-html-editor id='reportSetupHTMLEditor2' #footerHtmlEditor
+                    [(value)]="unusedHeaderModel3"
+                    [readOnly]="isFieldDisabled()"
+                ></dx-html-editor>
+            </div>
+            </div>
+        </div>
+    </fieldset>
+</div>
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>

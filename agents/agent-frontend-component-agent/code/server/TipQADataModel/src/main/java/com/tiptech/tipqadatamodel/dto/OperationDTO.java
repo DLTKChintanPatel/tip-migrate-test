@@ -1,0 +1,126 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+/**
+ *
+ * @author Paul
+ */
+public class OperationDTO {
+
+    private String operationCode;
+    private String operationDesc;
+    private String launchExternalType;
+    private String reworkStep;
+    private String opControlInspection;
+    private String opControlManufacturing;
+    private String opControlOsp;
+    private String appliesToIp;
+    private String appliesToRouting;
+    private String appliesToSpc;
+    private String appliesToNc;
+    private String useAsDevhistRec;
+
+    public OperationDTO () {
+    }
+
+    public String getOperationCode () {
+        return operationCode;
+    }
+
+    public void setOperationCode ( String operationCode ) {
+        this.operationCode = operationCode;
+    }
+
+    public String getOperationDesc () {
+        return operationDesc;
+    }
+
+    public void setOperationDesc ( String operationDesc ) {
+        this.operationDesc = operationDesc;
+    }
+
+    public String getLaunchExternalType () {
+        return launchExternalType;
+    }
+
+    public void setLaunchExternalType ( String launchExternalType ) {
+        this.launchExternalType = launchExternalType;
+    }
+
+    public String getReworkStep () {
+        return reworkStep;
+    }
+
+    public void setReworkStep ( String reworkStep ) {
+        this.reworkStep = reworkStep;
+    }
+
+    public String getOpControlInspection () {
+        return opControlInspection;
+    }
+
+    public void setOpControlInspection ( String opControlInspection ) {
+        this.opControlInspection = opControlInspection;
+    }
+
+    public String getOpControlManufacturing () {
+        return opControlManufacturing;
+    }
+
+    public void setOpControlManufacturing ( String opControlManufacturing ) {
+        this.opControlManufacturing = opControlManufacturing;
+    }
+
+    public String getOpControlOsp () {
+        return opControlOsp;
+    }
+
+    public void setOpControlOsp ( String opControlOsp ) {
+        this.opControlOsp = opControlOsp;
+    }
+
+    public String getAppliesToIp () {
+        return appliesToIp;
+    }
+
+    public void setAppliesToIp ( String appliesToIp ) {
+        this.appliesToIp = appliesToIp;
+    }
+
+    public String getAppliesToRouting () {
+        return appliesToRouting;
+    }
+
+    public void setAppliesToRouting ( String appliesToRouting ) {
+        this.appliesToRouting = appliesToRouting;
+    }
+
+    public String getAppliesToSpc () {
+        return appliesToSpc;
+    }
+
+    public void setAppliesToSpc ( String appliesToSpc ) {
+        this.appliesToSpc = appliesToSpc;
+    }
+
+    public String getAppliesToNc () {
+        return appliesToNc;
+    }
+
+    public void setAppliesToNc ( String appliesToNc ) {
+        this.appliesToNc = appliesToNc;
+    }
+
+    public String getUseAsDevhistRec () {
+        return useAsDevhistRec;
+    }
+
+    public void setUseAsDevhistRec ( String useAsDevhistRec ) {
+        this.useAsDevhistRec = useAsDevhistRec;
+    }
+
+}

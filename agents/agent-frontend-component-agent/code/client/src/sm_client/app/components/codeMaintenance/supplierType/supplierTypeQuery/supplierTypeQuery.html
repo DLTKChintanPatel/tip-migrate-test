@@ -1,0 +1,28 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row" (keyup.enter)="queryData()">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].SUPPLIER_TYPE}}</label>
+                    <input id='supplierTypeQuery1' type="text" maxlength="25" class="form-control" [(ngModel)]="domain.queryData.vendorType" name="none" capitalize="true" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].SUPPLIER_TYPE, 'Supplier_Type', 'b62f82c28e1db712509f9930551eb54e9790bcf6150e874da5534729b3014538:1')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <input id='supplierTypeQuery2' type="text" maxlength="50" class="form-control" [(ngModel)]="domain.queryData.vendorTypeDesc"  autocomplete="off" name="none"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b62f82c28e1db712509f9930551eb54e9790bcf6150e874da5534729b3014538:2')" />
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

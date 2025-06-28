@@ -1,0 +1,37 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="COMMODITY_TO_COMMON_RELATION" [lang]="vari[0]" [domain]="domain" >
+
+    <div class="row" headerFields>
+    <div class="col-md-6 col-sm-5">
+            <div class="row">
+                <div class="col-md-4">
+                    <label>{{vari[0].COMMODITY_CODE}}</label>
+                </div>    
+                <div class="col-md-5">
+                    <input id='commodityToCommonRelation1' type="text"  class="form-control" [value]="domain.currentSelectedRecord.commRefNum ? domain.currentSelectedRecord.commRefNum : ''" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', 'f1f4a336a850dffffc71db720384eb977bcd666c83b0160758475ca9aa03d5c4:0')" >
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-sm-5">
+            <div class="row">
+                <div class="col-md-5">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                </div>    
+                <div class="col-md-7"><!--[(ngModel)]=""-->
+                    <input id='commodityToCommonRelation2' type="text" class="form-control" [value]="domain.currentSelectedRecord.commDesc ? domain.currentSelectedRecord.commDesc : ''" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f1f4a336a850dffffc71db720384eb977bcd666c83b0160758475ca9aa03d5c4:1')" >
+                </div >
+            </div>
+    </div>
+    </div>
+
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+    [showNewButton]="false" [showSaveCancelButton]="false" [showDeleteButton]="false" [showReactivateButton]="false">
+    
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

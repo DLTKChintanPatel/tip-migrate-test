@@ -1,0 +1,66 @@
+import { GMotd } from '../domain/gMotd.model';
+import { GSetup } from '../domain/gSetup.model';
+import { AcSecurityGroupDTO } from './acSecurityGroupDTO.model';
+import { BaseDTO } from './baseDTO.model';
+import { BusinessUnitDTO } from './businessUnitDTO.model';
+import { GridConfigAccessDTO } from './gridConfigAccessDTO.model';
+import { GSetupModule } from './gSetupModule.model';
+import { InterfaceProfileToBuDTO } from './interfaceProfileToBuDTO.model';
+import { LicenseResponseDTO } from './licenseResponseDTO.model';
+import { MenuItemDTO } from './menuItemDTO.model';
+import { SQMDashboardQueryDTO } from './sQMDashboardQueryDTO.model';
+
+export interface UserLoginResponseDTO extends BaseDTO {
+    isAuthenticated?: boolean;
+    businessUnit?: string;
+    masterBusinessUnit?: string;
+    restrictCustomer?: string;
+    restrictSupplier?: string;
+    suppliers?: string[];
+    restrictSupplierSite?: string;
+    vendorName?: string;
+    activateSupplierBySiteCode?: boolean;
+    loginId?: string;
+    isWebAdmin?: boolean;
+    dmViewerOnly?: boolean;
+    canEnableLanguages?: boolean;
+    isSupplier?: boolean;
+    lastName?: string;
+    firstName?: string;
+    forcePasswordChange?: string;
+    menuAccessMap?: { [key: string]: MenuItemDTO };
+    allowDenyMap?: { [key: string]: string[] };
+    securityGroups?: string[];
+    consolidatedSecurityGroup?: AcSecurityGroupDTO;
+    businessUnitObj?: BusinessUnitDTO;
+    setupObj?: GSetup;
+    overageDelayInSeconds?: number;
+    defaultBU?: string;
+    projectAccess?: string;
+    loginSessionID?: number;
+    deptResp?: string;
+    secGrpToGridConfig?: GridConfigAccessDTO[];     
+    supplierSiteCodeMap?: { [key: string]: string[] };
+    SQMDashboardQueries?: SQMDashboardQueryDTO[];   
+    approvalGroups?: { [key: string]: string[] };
+    showDashboard?: boolean;
+    moduleId?: string;
+    empSkillLevel?: string[];
+    licenseInfo?: LicenseResponseDTO;   
+    clientModuleList?: GSetupModule[];  
+    supervisor?: string;
+    showPartCost?: string;
+    motdList?: GMotd[]; 
+    personnelId?: string;
+    interfaceProfileListForCurrentBU?: InterfaceProfileToBuDTO[];
+    primarySecurityGroup?: string;
+    samlUser?: boolean;
+    userParameters?: { [key: string]: string };
+    //Extra field added used in UserService
+    subStepOrder?: number;
+    serials?: string[];
+    workOrderSerials?: string[];
+    selectedSerialNums?: string[];
+    hasLangObj?: boolean;
+
+}

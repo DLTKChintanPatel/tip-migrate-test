@@ -1,0 +1,32 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-8">
+            <div class="row" style="margin-bottom: 10px !important;">
+                <div class="col-sm-3">
+                    <label>{{vari[0].INSPECTION_LEVEL}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input id='inspectionLevelToLotQty1' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.inspectionLevel" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '5bf1cf3b036747a68836e8b4fbd731dd0f4199d7778ce4fed8e11816b9b6f9b0:0')" >
+                </div>
+                <div class="col-sm-4">
+                    <input id='inspectionLevelToLotQty2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.inspLevelName" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '5bf1cf3b036747a68836e8b4fbd731dd0f4199d7778ce4fed8e11816b9b6f9b0:1')" >
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="pull-right">
+                <button id='inspectionLevelToLotQtyButton1' class="btn" title="Beginning" [disabled]="!domain.allowPrev()" (click)="domain.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='inspectionLevelToLotQtyButton2' class="btn" title="Back" [disabled]="!domain.allowPrev()" (click)="domain.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='inspectionLevelToLotQtyButton3' class="btn" title="Forward" [disabled]="!domain.allowNext()" (click)="domain.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='inspectionLevelToLotQtyButton4' class="btn" title="End" [disabled]="!domain.allowNext()" (click)="domain.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="white-bk">
+    <tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+</div>

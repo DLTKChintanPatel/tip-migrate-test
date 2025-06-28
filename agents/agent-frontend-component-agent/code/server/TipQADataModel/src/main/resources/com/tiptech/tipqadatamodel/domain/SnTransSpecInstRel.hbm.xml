@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel" optimistic-lock="version" table="SN_TRANS_SPEC_INST_REL">
+    <id name="snTransSpecInstRelPk" type="long">
+      <column name="SN_TRANS_SPEC_INST_REL_PK" precision="10" scale="0"/>
+      <generator class="native">
+            <param name="sequence">SN_TRANS_SPEC_INST_REL_SEQ</param>
+      </generator>
+    </id>
+    <property name="snsn" type="long">
+      <column name="SNSN" not-null="true" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="snrev" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+      </column>
+    </property>
+    <property name="specInstSn" type="java.lang.Long">
+      <column name="SPEC_INST_SN" not-null="true" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="specInstRev" type="java.lang.Long">
+      <column name="SPEC_INST_REV" not-null="true" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="orgGusinessUnit" type="string">
+      <column length="3" name="ORG_BUSINESS_UNIT">
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_TRANS_SPEC_INST_REL_PK" ON "SN_TRANS_SPEC_INST_REL" ("SN_TRANS_SPEC_INST_REL_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSSPECINSTREL001" ON "SN_TRANS_SPEC_INST_REL" ("SNSN", "REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSSPECINSTREL002" ON "SN_TRANS_SPEC_INST_REL" ("BUSINESS_UNIT", "SNSN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SN_TRANS_SPEC_INST_REL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "SN_TRANS_SPEC_INST_REL_TRG" 
+      BEFORE INSERT ON SN_TRANS_SPEC_INST_REL
+      FOR EACH ROW 
+       WHEN ((NEW.SN_TRANS_SPEC_INST_REL_PK IS NULL) OR (NEW.SN_TRANS_SPEC_INST_REL_PK &lt; 1)) BEGIN
+        :NEW.SN_TRANS_SPEC_INST_REL_PK := SN_TRANS_SPEC_INST_REL_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

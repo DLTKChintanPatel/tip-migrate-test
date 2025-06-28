@@ -1,0 +1,35 @@
+import { DomainBase } from '../domain/domainBase.model';
+export interface TmSetup extends DomainBase {
+    tmSetupPk?: number;
+    tmsetupSn?: number;
+    businessUnit?: string;
+    requireTestScore?: string;
+    requireDateTested?: string;
+    requireTestResult?: string;
+    escNotify?: number;
+    escOverdue?: number;
+    escSentTo?: string;
+    revisionDate?: string;
+    revisedBy?: string;
+    commentsMtsn?: number;
+    attachmentGrp?: number;
+    deptValidate?: string;
+    workCenterValidate?: string;
+    jobCodeValidate?: string;
+    locationValidate?: string;
+    supervisorValidate?: string;
+    personnelTypeValidate?: string;
+    personnelClassValidate?: string;
+    trainingTypeValidate?: string;
+    workShiftValidate?: string;
+    trainingMethodValidate?: string;
+    roomSetupValidate?: string;
+    surveyFreqValidate?: string;
+    trainingCoordinatorId?: string;
+    absenceNotificationTo?: string;
+    daysToSkillExpire?: number;
+    skillClassValidate?: string;
+    isActive?: string;
+    commentsText?: string;
+    isCommentRevised?: string;
+}

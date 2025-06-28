@@ -1,0 +1,20 @@
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk">
+    <fieldset class="scheduler-border">
+        <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+        <div class="row">
+            <div class="col-md-12">
+                <dx-html-editor id='tmSetupCommentsHTMLEditor1' #setupMemoContainer
+                    [(value)]="tmComments"
+                    [readOnly]="!domain.setScreenAccess()"
+                    [disabled]="false">
+                </dx-html-editor>
+                <tip-attachment-bar #attachmentGrpForTmParams
+                    [vari]="vari"
+                    [(settings)]="setupAttachSettings"
+                    (saveAttachmentGrp)="saveSetupAttachments($event)">
+                </tip-attachment-bar>
+            </div>
+        </div>
+    </fieldset>
+</div>

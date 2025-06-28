@@ -1,0 +1,49 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+  <div class="row margin-btn-rows">
+      <div class="col-md-4 col-sm-4">
+          <h4>{{ vari[0].PLANNING_TYPE}}</h4>
+      </div>
+      <div class="col-md-8 col-sm-8">
+          <div class="pull-right">
+              <button id='planningTypeButton1' class="btn" title="Beginning" [disabled]="disablePrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+              <button id='planningTypeButton2' class="btn" title="Back" [disabled]="disablePrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+              <button id='planningTypeButton3' class="btn" title="Forward" [disabled]="disableNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+              <button id='planningTypeButton4' class="btn" title="End" [disabled]="disableNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+              <button id='planningTypeButton5' class="btn" title="New" [disabled]="domain.recordEdited || !(userData.menuAccessMap.MDfrmPlanningType953 && userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E')" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="createNewPlanningType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+              <button id='planningTypeButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.isScreenReadOnly || isDeleteDisable()" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+
+              <button id='planningTypeButton7' class="btn" title="Save" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+              <button id='planningTypeButton8' class="btn" title="Cancel" [disabled]="!domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+              
+              <button id='planningTypeButton9' *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.RStatus == 'I'" [disabled]="domain.isScreenReadOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" class="btn btn-primary btn-md" type="button" (click)="reactivatePlanningType()">{{vari[0].REACTIVATE}}</button>             
+          </div>
+      </div>
+  </div>
+</div>
+<div id="print-view-container">
+  <div class="Header-drawable-wrapper">
+      <ul class="nav nav-tabs" role="tablist">
+          <li role="presentation" uiSrefActive="active">
+              <a id="tab_7_query" attr.title={{vari[0].QUERY} class="inner_tab wrap-lablel" uiSref="app.masterdata.planningtype.planningtypequery" aria-controls="tab_disposition"
+                  role="tab">
+                  {{vari[0].QUERY}}
+              </a>
+          </li>
+          <li role="presentation" uiSrefActive="active">
+              <a id="tab_7_list" attr.title={{vari[0].LIST} class="inner_tab wrap-lablel" uiSref="app.masterdata.planningtype.planningtypelist" aria-controls="tab_disposition"
+                  role="tab">
+                  {{vari[0].LIST}}
+              </a>
+          </li>
+          <li role="presentation" uiSrefActive="active">
+              <a id="tab_7_form_view" attr.title={{vari[0].PLANNING_TYPE} class="inner_tab wrap-lablel" uiSref="app.masterdata.planningtype.planningtypeformview" aria-controls="tab_disposition"
+                  role="tab">
+                  {{vari[0].PLANNING_TYPE}}
+              </a>
+          </li>
+      </ul>
+      <ui-view></ui-view>
+  </div>
+</div>

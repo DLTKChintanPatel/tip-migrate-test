@@ -1,0 +1,29 @@
+<!-- --ignore-html-conversion -->
+<div #fileFormElement class="modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center"><i class="fa fa-cloud-upload"></i>&nbsp;&nbsp;{{lang.DROP_FILE_TO_ATTACH}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <ngx-dropzone (change)="onSelect($event)" [multiple]="fileParams.multi">
+                        <ngx-dropzone-image-preview
+                          ngProjectAs="ngx-dropzone-preview"
+                          *ngFor="let file of files"
+                          [file] = "file"
+                          [removable]="true"
+                          (removed)="onRemove(file)"
+                        >
+                        <ngx-dropzone-label class="custom-dropzone-label">{{ file.name }} <br> {{file.size / 1000}} KB</ngx-dropzone-label>
+                        </ngx-dropzone-image-preview>
+                      </ngx-dropzone>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='fileFormButton1' type="button" class="btn btn-default" (click)="submitFiles()">{{lang.SUBMIT}}</button>
+                <button id='fileFormButton2' type="button" class="btn btn-default" (click)="cancelFiles()">{{lang.CLOSE}}</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,5 @@
+DBUpdaterApplication/.idea/
+DBUpdaterApplication/target/
+DBUpdaterApplication/domainXmlFiles/
+DBUpdaterApplication/dbupdater/
+DBUpdaterApplication/sqlLog.text

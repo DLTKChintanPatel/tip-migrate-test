@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.FmeTypeHist" optimistic-lock="version" table="FME_TYPE_HIST">
+        <comment>Adv. Product Quality Type History Table.</comment>
+        <id name="fmeTypeHistPk" type="long">
+            <column name="FME_TYPE_HIST_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">FME_TYPE_HIST_SEQ</param>
+            </generator>
+        </id>
+        <property name="type" type="string">
+            <column name="TYPE" length="2" not-null="true">
+                <comment>FME Type: A user-defined two position alpha character field defined by the using site to distinguish between different types of actions documented within
+                    the FME Module.</comment>
+            </column>
+        </property>
+        <property name="typeRev" type="long">
+            <column name="TYPE_REV" precision="10" scale="0" not-null="true">
+                <comment>Revision: An alpha character denoting the number of times the type has been revised from one or more statuses and reprocessed in the system.</comment>
+            </column>
+        </property>
+        <property name="typeDesc" type="string">
+            <column name="TYPE_DESC" length="30">
+                <comment>Adv. Product Quality Type Code Description.</comment>
+            </column>
+        </property>
+        <property name="alwVdFromNew" type="string">
+            <column name="ALW_VD_FROM_NEW" length="1" not-null="true">
+                <comment>Allow Void Action From NEW: Sets up the system to allow a CA or NCdocument to be voided by authorized users even after a status of:NEW (New)</comment>
+            </column>
+        </property>
+        <property name="alwVdFromWp" type="string">
+            <column name="ALW_VD_FROM_WP" length="1" not-null="true">
+                <comment>Allow Void Action From WP: Sets up the system to allow this type of CA document to be voided by authorized users even after it has been:WP (Waiting
+                    Processing)</comment>
+            </column>
+        </property>
+        <property name="alwVdFromWa" type="string">
+            <column name="ALW_VD_FROM_WA" length="1" not-null="true">
+                <comment>Allow Void Action From WA: Sets up the system to allow this type of CA document to be voided by authorized users even after it has been:WA (Waiting
+                    Approval)</comment>
+            </column>
+        </property>
+        <property name="alwVdFromWcl" type="string">
+            <column name="ALW_VD_FROM_WCL" length="1" not-null="true">
+                <comment>Allow Void Action From WCL: Sets up the system to allow this type of CA document to be voided by authorized users even after it has been:WCL (Waiting
+                    Close)</comment>
+            </column>
+        </property>
+        <property name="alwVdFromCls" type="string">
+            <column name="ALW_VD_FROM_CLS" length="1" not-null="true">
+                <comment>Allow Void Action From CLS: Sets up the system to allow a CA or NCdocument to be voided by authorized users even after a status of:CLS (Closed)</comment>
+            </column>
+        </property>
+        <property name="restrictTaskCompletion" type="string">
+            <column name="RESTRICT_TASK_COMPLETION" length="1" not-null="true">
+                <comment>Restrict Task completion to the Assigned To Login ID or Approval Group if (T)rue</comment>
+            </column>
+        </property>
+        <property name="editTaskPlanDateComplete" type="string">
+            <column name="EDIT_TASK_PLAN_DATE_COMPLETE" length="1" not-null="true">
+                <comment>Allow Editing of Detail Task Planning Date Completed if (T)rue</comment>
+            </column>
+        </property>
+        <property name="activateParallelEmails" type="string">
+            <column name="ACTIVATE_PARALLEL_EMAILS" length="1" not-null="true">
+                <comment>Activate Parallel Email Approval Notification if (T)rue</comment>
+            </column>
+        </property>
+        <property name="restrictCls" type="string">
+            <column name="RESTRICT_CLS" length="1" not-null="true">
+                <comment>Restrict Closure Editing to "Assigned To" Group / User if (T)rue</comment>
+            </column>
+        </property>
+        <property name="alwRvrsFromCls" type="string">
+            <column name="ALW_RVRS_FROM_CLS" length="1" not-null="true">
+                <comment>Will Allow Reverse from Close if (T)rue</comment>
+            </column>
+        </property>
+        <property name="rvrsCmntPrmpt" type="string">
+            <column name="RVRS_CMNT_PRMPT" length="1" not-null="true">
+                <comment>When Reversing This Document Type, Prompt User for Comment Input if (T)rue</comment>
+            </column>
+        </property>
+        <property name="forceReverseComment" type="string">
+            <column name="FORCE_REVERSE_COMMENT" length="1" not-null="true">
+                <comment>Will force Reversal Comment if (T)rue</comment>
+            </column>
+        </property>
+        <property name="reasCmntPrmpt" type="string">
+            <column name="REAS_CMNT_PRMPT" length="1">
+                <comment>Prompt for Comments: When checked (true), the system will require something be input into the comments field every time the document is reversed or
+                    reassigned.NOTE: The system cannot determine if what has been input as a comment is valid information. It will know, however, who input the data and when the input
+                    was made.</comment>
+            </column>
+        </property>
+        <property name="forceReassignComment" type="string">
+            <column name="FORCE_REASSIGN_COMMENT" length="1" not-null="true">
+                <comment>Force Reassignment Comment. When checked (T) True, the user is required to enter text into the comment box when reassigning.</comment>
+            </column>
+        </property>
+        <property name="resetEscIfReassign" type="string">
+            <column name="RESET_ESC_IF_REASSIGN" length="1" not-null="true">
+                <comment>When reassigning a document (or an audit), reset escalation information: When checked (true), the system will reset escalation information.</comment>
+            </column>
+        </property>
+        <property name="limitReassignToAuthor" type="string">
+            <column name="LIMIT_REASSIGN_TO_AUTHOR" length="1" not-null="true">
+                <comment>Will limit ability to Reassign to the "Author" only if (T)rue</comment>
+            </column>
+        </property>
+        <property name="sendEmailReassigned" type="string">
+            <column name="SEND_EMAIL_REASSIGNED" length="1" not-null="true">
+                <comment>Send Emails with FME Assignments</comment>
+            </column>
+        </property>
+        <property name="notifiTempltReassigned" type="string">
+            <column name="NOTIFI_TEMPLT_REASSIGNED" length="100">
+                <comment>Notification template to be used when reassign document</comment>
+            </column>
+        </property>
+        <property name="escNotifyNew" type="java.lang.Long">
+            <column name="ESC_NOTIFY_NEW" precision="5" scale="0">
+                <comment>Warn User: For the status of NEW, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
+                    then it goes straight to Escalation.Example: FME Type AA: Status Warn User NEW = 3; Status NEW = 5, FME Type AA0000001 is assigned to RJW. Immediately
+                    the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
+                    5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="escOverdueNew" type="java.lang.Long">
+            <column name="ESC_OVERDUE_NEW" precision="5" scale="0">
+                <comment>Escalation: For the status of NEW, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: FME Type AA: Status Warn
+                    User NEW = 3; Status NEW = 5, FME Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
+                    This continues until it is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="escNotifyWp" type="java.lang.Long">
+            <column name="ESC_NOTIFY_WP" precision="5" scale="0">
+                <comment>Warn User: For the status of WP, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
+                    then it goes straight to Escalation.Example: FME Type AA: Status Warn User WP = 3; Status WP = 5, FME Type AA0000001 is assigned to RJW. Immediately
+                    the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
+                    5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="escOverdueWp" type="java.lang.Long">
+            <column name="ESC_OVERDUE_WP" precision="5" scale="0">
+                <comment>Escalation: For the status of WP, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: FME Type AA: Status Warn
+                    User WP = 3; Status WP = 5, FME Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
+                    This continues until it is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="escNotifyWa" type="java.lang.Long">
+            <column name="ESC_NOTIFY_WA" precision="5" scale="0">
+                <comment>Warn User: For the status of WA, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
+                    then it goes straight to Escalation.Example: FME Type AA: Status Warn User WA = 3; Status WA = 5, FME Type AA0000001 is assigned to RJW. Immediately
+                    the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
+                    5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="escOverdueWa" type="java.lang.Long">
+            <column name="ESC_OVERDUE_WA" precision="5" scale="0">
+                <comment>Escalation: For the status of WA, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: FME Type AA: Status Warn
+                    User WA = 3; Status WA = 5, FME Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
+                    This continues until it is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="escNotifyWcl" type="java.lang.Long">
+            <column name="ESC_NOTIFY_WCL" precision="5" scale="0">
+                <comment>Warn User: For the status of WCL, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
+                    then it goes straight to Escalation.Example: FME Type AA: Status Warn User WCL = 3; Status WCL = 5, FME Type AA0000001 is assigned to RJW. Immediately
+                    the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
+                    5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="escOverdueWcl" type="java.lang.Long">
+            <column name="ESC_OVERDUE_WCL" precision="5" scale="0">
+                <comment>Escalation: For the status of WCL, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: FME Type AA: Status Warn
+                    User WCL = 3; Status WCL = 5, FME Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
+                    This continues until it is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="notifiTempltWarnUser" type="string">
+            <column name="NOTIFI_TEMPLT_WARN_USER" length="100">
+                <comment>Notification template to be used when warn user for overdue</comment>
+            </column>
+        </property>
+        <property name="notifiTempltEscalation" type="string">
+            <column name="NOTIFI_TEMPLT_ESCALATION" length="100">
+                <comment>Notification template to be used for escalation</comment>
+            </column>
+        </property>
+        <property name="reqTaskActionDueDate" type="string">
+            <column name="REQ_TASK_ACTION_DUE_DATE" length="1" not-null="true" default="'T'">
+                <comment>When true, an action due date is required for any task assigned to a login ID. (Default = 'T')</comment>
+            </column>
+        </property>
+        <property name="sendTaskEmailAssigned" type="string">
+            <column name="SEND_TASK_EMAIL_ASSIGNED" length="1" not-null="true" default="'T'">
+                <comment>When checked (true) an email is sent when the task is assigned to a login ID. (Default = 'T')</comment>
+            </column>
+        </property>
+        <property name="sendTaskEmailPrior" type="string">
+            <column name="SEND_TASK_EMAIL_PRIOR" length="1" not-null="true" default="'F'">
+                <comment>When checked (true) an email is sent when the prior task in the sequence is completed. (Default = 'F')</comment>
+            </column>
+        </property>
+        <property name="notifiTempltTaskCompleted" type="string">
+            <column name="NOTIFI_TEMPLT_TASK_COMPLETED" length="100">
+                <comment>Notification template to be used when sending task completed</comment>
+            </column>
+        </property>
+        <property name="commentsMtsn" type="java.lang.Long">
+            <column name="COMMENTS_MTSN" precision="10" scale="0">
+                <comment>Comments MTSN : numerical field which is used to point to the Comments memo.</comment>
+            </column>
+        </property>
+        <property name="attachmentGrp" type="long">
+            <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true">
+                <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+            </column>
+        </property>
+        <property name="forceFmeSummary" type="string">
+            <column name="FORCE_FME_SUMMARY" length="1" not-null="true">
+                <comment>Force FME Summary: When checked (T) True, the user is required to enter text into the FME Summary.</comment>
+            </column>
+        </property>
+        <property name="lockSupplierFld" type="string">
+            <column name="LOCK_SUPPLIER_FLD" length="1" not-null="true">
+                <comment>Lock Supplier Field: When checked (true), this parameter prevents changes to the Supplier field within TIPQA(TM). Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockPnFld" type="string">
+            <column name="LOCK_PN_FLD" length="1" not-null="true">
+                <comment>Lock Part Number Field: When checked (true), this parameter prevents changes to the Part Number field within TIPQA(TM). Generally, this data field is
+                    passed over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockContractFld" type="string">
+            <column name="LOCK_CONTRACT_FLD" length="1" not-null="true">
+                <comment>Lock Contract Field: When checked (true), this parameter prevents changes to the Contract field within TIPQA(TM). Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockProjectFld" type="string">
+            <column name="LOCK_PROJECT_FLD" length="1" not-null="true">
+                <comment>Lock Project Field: When checked (true), this parameter prevents changes to the Project field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockPoFld" type="string">
+            <column name="LOCK_PO_FLD" length="1" not-null="true">
+                <comment>Lock PO Number Field: When checked (true), this parameter prevents changes to the PO Number field within TIPQA(TM). Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockPlannerFld" type="string">
+            <column name="LOCK_PLANNER_FLD" length="1" not-null="true">
+                <comment>Lock Planner Field: When checked (true), this parameter prevents changes to the Planner field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockProgramFld" type="string">
+            <column name="LOCK_PROGRAM_FLD" length="1" not-null="true">
+                <comment>Lock Program Field: When checked (true), this parameter prevents changes to the Program field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockCustomerNumber" type="string">
+            <column name="LOCK_CUSTOMER_NUMBER" length="1" not-null="true">
+                <comment>Lock Corrective Action Customer Number Field: When checked (true), this parameter prevents changes to theCustomer Number field within TIPQA(TM).
+                    Generally, this data field is passed over from the Host system or other module and is owned by that system. Preventing changes within TIPQA(TM) keeps the two
+                    systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockPoLineFld" type="string">
+            <column name="LOCK_PO_LINE_FLD" length="1" not-null="true">
+                <comment>Lock PO Line Field: When checked (true), this parameter prevents changes to the PO Line field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockSiteCode" type="string">
+            <column name="LOCK_SITE_CODE" length="1" not-null="true">
+                <comment>Lock Site Code: When checked (true), this parameter prevents changes to the Supplier's Site Code field within TIPQA(TM). Generally, this data field is
+                    passed over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockBuyerFld" type="string">
+            <column name="LOCK_BUYER_FLD" length="1" not-null="true">
+                <comment>Lock Buyer Field: When checked (true), this parameter prevents changes to the associated field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="poNumberValidate" type="string">
+            <column name="PO_NUMBER_VALIDATE" length="1" not-null="true">
+                <comment>PO Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="snValidate" type="string">
+            <column name="SN_VALIDATE" length="1" not-null="true">
+                <comment>Supplier Number Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="pnValidate" type="string">
+            <column name="PN_VALIDATE" length="1" not-null="true">
+                <comment>Part Number Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the Part
+                    Number field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
+                    the user 'The Part Number you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Part Number
+                    input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the Part Number
+                    field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="contractValidate" type="string">
+            <column name="CONTRACT_VALIDATE" length="1" not-null="true">
+                <comment>Contract Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                field will be accepted)L = Look up (any Contract, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
+                system will query the user 'The Contract you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
+                data.V = Validate (there must be a Contract and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in
+                the Contract field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="projectValidate" type="string">
+            <column name="PROJECT_VALIDATE" length="1" not-null="true">
+                <comment>Project Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the project
+                field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the user
+                'The project you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Project and it must be
+                accurate when validated against the table or the user cannot continue)N = Null (if a project is in the field it must be correct as validated against the table,
+                however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="customerNumberValidate" type="string">
+            <column name="CUSTOMER_NUMBER_VALIDATE" length="1" not-null="true">
+                <comment>Customer Number Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                    input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
+                    including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
+                    validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V = Validate (there must be an input in the data
+                    field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct as
+                    validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="programValidate" type="string">
+            <column name="PROGRAM_VALIDATE" length="1" not-null="true">
+                <comment>Program code Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                    input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
+                    including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
+                    validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V = Validate (there must be an input in the data
+                    field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct as
+                    validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="ownerValidate" type="string">
+            <column name="OWNER_VALIDATE" length="1" not-null="true">
+                <comment>Owner Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                    input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
+                    including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
+                    validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V = Validate (there must be an input in the data
+                    field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct as
+                    validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business
+                    Units defined will be marked to all transactions within the
+                    system.
+                </comment>
+            </column>
+        </property>
+        <property name="fmeTypePk" type="long">
+            <column name="FME_TYPE_PK" precision="10" scale="0" not-null="true">
+                <comment>The primary key of the master FME Type</comment>
+            </column>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column length="7" name="DATE_MODIFIED">
+                <comment>Date Revised: The date the revision was posted to the system.</comment>
+            </column>
+        </property>
+        <property name="whoModified" type="string">
+            <column length="8" name="WHO_MODIFIED">
+                <comment>Revised By: The Login ID of the person who made the revision.</comment>
+            </column>
+        </property>
+        <property name="autoAssignAuthorWa" type="string">
+            <column length="1" name="AUTO_ASSIGN_AUTHOR_WA" not-null="true" default="'F'">
+                <comment>The parameter indicates if the document will be automatically assigned to the Author at a status of WA.</comment>
+            </column>
+        </property>
+        <property name="autoAssignAuthorWcl" type="string">
+            <column length="1" name="AUTO_ASSIGN_AUTHOR_WCL" not-null="true" default="'F'">
+                <comment>The parameter indicates if the document will be automatically assigned to the Author at a status of WCL.</comment>
+            </column>
+        </property>
+        <property name="typeOrder" type="java.lang.Long">
+            <column name="TYPE_ORDER" precision="10" scale="0">
+                <comment>Display Order (Global): The display order field is used to indicate the sequencial listing of the data element that will be presented to the
+                    user</comment>
+            </column>
+        </property>
+        <property name="useEmailForFme" type="string">
+            <column name="USE_EMAIL_FOR_FME" length="1" not-null="true" default="'T'"/>
+        </property>
+        <property name="riskPriorityMedThres" type="java.lang.Long">
+            <column name="RISK_PRIORITY_MED_THRES" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Priority Medium threshold.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityHighThres" type="java.lang.Long">
+            <column name="RISK_PRIORITY_HIGH_THRES" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Priority High threshold.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityExtrThres" type="java.lang.Long">
+            <column name="RISK_PRIORITY_EXTR_THRES" precision="10" scale="0">
+                <comment>This parameter indicates the Risk Priority Extreme threshold.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityLowColor" type="string">
+            <column length="7" name="RISK_PRIORITY_LOW_COLOR">
+                <comment>The parameter indicates the Risk Priority Low color.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityMedColor" type="string">
+            <column length="7" name="RISK_PRIORITY_MED_COLOR">
+                <comment>The parameter indicates the Risk Priority Medium color.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityHighColor" type="string">
+            <column length="7" name="RISK_PRIORITY_HIGH_COLOR">
+                <comment>The parameter indicates the Risk Priority High color.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityExtrColor" type="string">
+            <column length="7" name="RISK_PRIORITY_EXTR_COLOR">
+                <comment>The parameter indicates the Risk Priority Extreme color.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityLowCaReq" type="string">
+            <column length="1" name="RISK_PRIORITY_LOW_CA_REQ" not-null="true" default="'F'">
+                <comment>The parameter indicates whether a CA is required for Risk Priority Low.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityMedCaReq" type="string">
+            <column length="1" name="RISK_PRIORITY_MED_CA_REQ" not-null="true" default="'F'">
+                <comment>The parameter indicates whether a CA is required for Risk Priority Medium.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityHighCaReq" type="string">
+            <column length="1" name="RISK_PRIORITY_HIGH_CA_REQ" not-null="true" default="'T'">
+                <comment>The parameter indicates whether a CA is required for Risk Priority High.</comment>
+            </column>
+        </property>
+        <property name="riskPriorityExtrCaReq" type="string">
+            <column length="1" name="RISK_PRIORITY_EXTR_CA_REQ" not-null="true" default="'T'">
+                <comment>The parameter indicates whether a CA is required for Risk Priority Extreme.</comment>
+            </column>
+        </property>
+        <property name="limitTaskPlanComplete" type="string">
+            <column length="1" name="LIMIT_TASK_PLAN_COMPLETE" not-null="true" default="'N'">
+                <comment>The parameter indicates an NMP value for whether to prevent Task Plan Row Completion when the Re-Evaluation RPN value is Greater Than Specified.</comment>
+            </column>
+        </property>
+        <property name="specifiedRpn" type="long">
+            <column name="SPECIFIED_RPN" precision="10" scale="0" not-null="true" default="0">
+                <comment>This parameter indicates the Specified RPN for preventing Task Plan Row Completion.</comment>
+            </column>
+        </property>
+        <property name="reqAllLinkedCaCls" type="string">
+            <column length="1" name="REQ_ALL_LINKED_CA_CLS" not-null="true" default="'F'">
+                <comment>The parameter indicates whether all linked CA's are required to be Closed before completing an FME Record.</comment>
+            </column>
+        </property>
+        <property name="alwTaskPlanCompleteWoCa" type="string">
+            <column length="1" name="ALW_TASK_PLAN_COMPLETE_WO_CA" not-null="true" default="'N'">
+                <comment>The parameter indicates an NMP value for whether to allow individual FME Task Plan Records to be Completed when a Record Requires a CA and no CA has been Created.</comment>
+            </column>
+        </property>
+        <property name="reqClsCaForTaskPlanComp" type="string">
+            <column length="1" name="REQ_CLS_CA_FOR_TASK_PLAN_COMP" not-null="true" default="'N'">
+                <comment>The parameter indicates an NMP value for whether to require a linked CA to be Closed when Completing an Individual Task Plan Record.</comment>
+            </column>
+        </property>
+        <property name="transferTextForCa" type="string">
+            <column length="1" name="TRANSFER_TEXT_FOR_CA" not-null="true" default="'T'">
+                <comment>The parameter indicates whether to Transfer Text when Generating a Corrective Action.</comment>
+            </column>
+        </property>
+        <property name="useFmeTypeToCaTypeRel" type="string">
+            <column length="1" name="USE_FME_TYPE_TO_CA_TYPE_REL" not-null="true" default="'F'">
+                <comment>The parameter indicates whether to use the FME Type to CA Type Relation.</comment>
+            </column>
+        </property>
+        <property name="detectionControlVal" type="string">
+            <column length="1" name="DETECTION_CONTROL_VAL" not-null="true" default="'O'">
+                <comment>The parameter indicates an OLVN value for whether to validate Detection Control records.</comment>
+            </column>
+        </property>
+        <property name="preventionControlVal" type="string">
+            <column length="1" name="PREVENTION_CONTROL_VAL" not-null="true" default="'O'">
+                <comment>The parameter indicates an OLVN value for whether to validate Prevention Control records.</comment>
+            </column>
+        </property>
+        <property name="failureModeVal" type="string">
+            <column length="1" name="FAILURE_MODE_VAL" not-null="true" default="'O'">
+                <comment>The parameter indicates an OLVN value for whether to validate Failure Mode records.</comment>
+            </column>
+        </property>
+        <property name="usingCaTrace" type="string">
+            <column length="1" name="USING_CA_TRACE" not-null="true" default="'F'">
+                <comment>Allow generation of CA documents from within FME Task Plan.</comment>
+            </column>
+        </property>
+        <property name="requireCommentOnDateExtended" type="string">
+            <column length="1" name="REQUIRE_COMMENT_ON_DATE_EXTENDED" default="'F'" not-null="true">
+                <comment>
+                    When "Require comment on Date Extended" is set True(T), the Application shall provide a prompt modal
+                    when the user enters a date extended or modifies an existing date and saves the row.
+                </comment>
+            </column>
+        </property>
+        <property name="customerNameValidate" type="string">
+            <column length="1" name="CUSTOMER_NAME_VALIDATE">
+                <comment>Customer Name Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                    input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
+                    including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
+                    validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V = Validate (there must be an input in the data
+                    field, and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct as
+                    validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="lockCustomerName" type="string">
+            <column length="1" name="LOCK_CUSTOMER_NAME" not-null="true">
+                <comment>Lock Corrective Action Customer Name Field: When checked (true), this parameter prevents changes to the Customer Name field within TIPQA(TM).
+                    Generally, this data field is passed over from the Host system or other module and is owned by that system. Preventing changes within TIPQA(TM) keeps the two
+                    systems in sync.</comment>
+            </column>
+        </property>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "FME_TYPE_HIST_PK" ON "FME_TYPE_HIST" ("FME_TYPE_HIST_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "FME_TYPE_HIST001" ON "FME_TYPE_HIST" ( "TYPE" , "TYPE_REV" , "BUSINESS_UNIT" )
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE "FME_TYPE_HIST_SEQ" MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1
+            CACHE 20 NOORDER NOCYCLE NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "FME_TYPE_HIST_TRG"
+            BEFORE INSERT ON FME_TYPE_HIST
+            FOR EACH ROW
+            WHEN ((NEW.FME_TYPE_HIST_PK IS NULL) OR (NEW.FME_TYPE_HIST_PK &lt; 1)) BEGIN
+            :NEW.FME_TYPE_HIST_PK := FME_TYPE_HIST_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+</hibernate-mapping>
+

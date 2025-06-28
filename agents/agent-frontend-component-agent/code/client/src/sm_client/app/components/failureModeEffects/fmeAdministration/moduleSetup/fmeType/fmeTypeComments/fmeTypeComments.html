@@ -1,0 +1,18 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-12">
+            <dx-html-editor id='fmeTypeCommentsHTMLEditor1' 
+                #commentsHtmlEditor
+                [(value)]="domain.comments"
+                [readOnly]="domain.isScreenReadOnly">
+            </dx-html-editor>
+            <tip-attachment-bar
+                #commentsAttachment
+                [vari]="vari"
+                [(settings)]="fmeTypeAttachmentSettings" 
+                (saveAttachmentGrp)="saveFmeTypeAttachment($event)">
+            </tip-attachment-bar>    
+        </div>
+    </div>
+</div>

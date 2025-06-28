@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SrVendorLetter" optimistic-lock="version" table="SR_VENDOR_LETTER">
+    <comment>Supplier Rating Monthly Letter Setup Table.</comment>
+    <id name="srVendorLetterPk" type="long">
+      <column name="SR_VENDOR_LETTER_PK" precision="10" scale="0"/>
+        <generator class="native">
+            <param name="sequence">SR_VENDOR_LETTER_SEQ</param>
+        </generator>
+    </id>
+    <property name="configName" type="string">
+      <column length="10" name="CONFIG_NAME" not-null="true">
+        <comment>Letter Setup Type: Choice of which letter type to print from the original setup parameters</comment>
+      </column>
+    </property>
+    <property name="dfltLinesHeader" type="java.lang.Long">
+      <column name="DFLT_LINES_HEADER" precision="10" scale="0">
+        <comment>In Header: Identifies the number of blank lines that should appear in the Header of the report/letter being developed.</comment>
+      </column>
+    </property>
+    <property name="showAddressMtsn" type="string">
+      <column length="1" name="SHOW_ADDRESS_MTSN" not-null="true">
+        <comment>Show Address Line(s): If Show Address Lines box is checked (true), the address lines will display on the report.</comment>
+      </column>
+    </property>
+    <property name="addressMtsn" type="java.lang.Long">
+      <column name="ADDRESS_MTSN" precision="10" scale="0">
+        <comment>A numerical value used to reference the address memo field.</comment>
+      </column>
+    </property>
+    <property name="showTodaysDate" type="string">
+      <column length="1" name="SHOW_TODAYS_DATE" not-null="true">
+        <comment>Show Today's Date: If box is checked (true), today's date line will display on the report</comment>
+      </column>
+    </property>
+    <property name="showAttention" type="string">
+      <column length="1" name="SHOW_ATTENTION" not-null="true">
+        <comment>Show Attention: If box is checked (true), indicates to the system if the Attention Line is to be printed on a report style. If Internal is selected, the
+                Attention Line will be at the top left of page 1. If External is selected, the Attention line will be directly below the Address lines.</comment>
+      </column>
+    </property>
+    <property name="attention" type="string">
+      <column length="30" name="ATTENTION">
+        <comment>Attention Line: input the introduction line for the letter, such as,</comment>
+      </column>
+    </property>
+    <property name="showSubjectLine" type="string">
+      <column length="1" name="SHOW_SUBJECT_LINE" not-null="true">
+        <comment>Show Subject Line: If box is checked (true), the subject line will display on the report.</comment>
+      </column>
+    </property>
+    <property name="subjectLine" type="string">
+      <column length="76" name="SUBJECT_LINE">
+        <comment>Subject Line: A Standard Subject Line may be added if desired such as: SUBJECT: Monthly Supplier Rating Letter; this line will appear just as entered.
+                NOTE: Don't include the quotes or any special characters.</comment>
+      </column>
+    </property>
+    <property name="showSalutation" type="string">
+      <column length="1" name="SHOW_SALUTATION" not-null="true">
+        <comment>Show Salutation: If box is checked (true), the salutation line will display on the report.</comment>
+      </column>
+    </property>
+    <property name="salutation" type="string">
+      <column length="30" name="SALUTATION">
+        <comment>Salutation: A Quality Contact's First Name will appear after the Salutation.</comment>
+      </column>
+    </property>
+    <property name="showReportTitle" type="string">
+      <column length="1" name="SHOW_REPORT_TITLE" not-null="true">
+        <comment>Show Report Title: If box is checked (true), the Report Title will display each time this report style is printed.</comment>
+      </column>
+    </property>
+    <property name="reportTitle" type="string">
+      <column length="60" name="REPORT_TITLE">
+        <comment>Title: Indicates the report Title to be printed for the report type format</comment>
+      </column>
+    </property>
+    <property name="showRangeLbl" type="string">
+      <column length="1" name="SHOW_RANGE_LBL" not-null="true">
+        <comment>Show Date Range Label: If box is checked (true), the date range label will display on the report.</comment>
+      </column>
+    </property>
+    <property name="rangeLbl" type="string">
+      <column length="20" name="RANGE_LBL">
+        <comment>Date Range Label</comment>
+      </column>
+    </property>
+    <property name="showMonthlyRange" type="string">
+      <column length="1" name="SHOW_MONTHLY_RANGE" not-null="true" default="'F'">
+        <comment>Show Monthly Range: If box is checked (true), the monthly range from the report filter screen will display on the report.</comment>
+      </column>
+    </property>
+    <property name="showSupplierLbl" type="string">
+      <column length="1" name="SHOW_SUPPLIER_LBL" not-null="true">
+        <comment>Display label</comment>
+      </column>
+    </property>
+    <property name="showAddressLbl" type="string">
+      <column length="1" name="SHOW_ADDRESS_LBL" not-null="true">
+        <comment>Display label</comment>
+      </column>
+    </property>
+    <property name="showIntroMtsn" type="string">
+      <column length="1" name="SHOW_INTRO_MTSN" not-null="true">
+        <comment>Show Introduction: If box is checked (true), the Introduction paragraph will display each time the report style is printed.</comment>
+      </column>
+    </property>
+    <property name="introMtsn" type="java.lang.Long">
+      <column name="INTRO_MTSN" precision="10" scale="0">
+        <comment>a numerical value used to reference the Introduction memo.</comment>
+      </column>
+    </property>
+    <property name="showTrendsMtsn" type="string">
+      <column length="1" name="SHOW_TRENDS_MTSN" not-null="true">
+        <comment>Show Trends: If box is checked (true), the trends section will display on the report.</comment>
+      </column>
+    </property>
+    <property name="trendsMtsn" type="java.lang.Long">
+      <column name="TRENDS_MTSN" precision="10" scale="0">
+        <comment>a numerical value used to reference the Trends memo field.</comment>
+      </column>
+    </property>
+    <property name="showMonthDetail" type="string">
+      <column length="1" name="SHOW_MONTH_DETAIL" not-null="true">
+        <comment>Show Current Month Details: If box is checked (true), the Current Month Detail section from the original Monthly Supplier Letter report will display on
+                the report.</comment>
+      </column>
+    </property>
+    <property name="show6MonthTrend" type="string">
+      <column length="1" name="SHOW_6_MONTH_TREND" not-null="true">
+        <comment>Show Six Month Trend: If box is checked (true), the 6 Month Trend section from the original Monthly Supplier Letter report will display on the
+                report.</comment>
+      </column>
+    </property>
+    <property name="showDelvryChart" type="string">
+      <column length="1" name="SHOW_DELVRY_CHART" not-null="true">
+        <comment>Show Delivery Performance Chart: If box is checked (true), a delivery performance chart (percent good deliveries) showing up to 12 months will display on
+                the report.</comment>
+      </column>
+    </property>
+    <property name="showQualityChart" type="string">
+      <column length="1" name="SHOW_QUALITY_CHART" not-null="true">
+        <comment>Show Quality Performance Chart: If box is checked (true), a Quality Performance Chart (percent good deliveries) showing up to 12 months will display on
+                the report.</comment>
+      </column>
+    </property>
+    <property name="showCaSummary" type="string">
+      <column length="1" name="SHOW_CA_SUMMARY" not-null="true">
+        <comment>Show Corrective Action Summary: If box is checked (true), the Corrective Action Summary will display on the report.</comment>
+      </column>
+    </property>
+    <property name="showDeliveryDtl" type="string">
+      <column length="1" name="SHOW_DELIVERY_DTL" not-null="true">
+        <comment>Show Delivery Details: If box is checked (true), the Delivery Detail section will display on the report.</comment>
+      </column>
+    </property>
+    <property name="showNewCa" type="string">
+      <column length="1" name="SHOW_NEW_CA" not-null="true" default="'F'">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="showLateResponse" type="string">
+      <column length="1" name="SHOW_LATE_RESPONSE" not-null="true" default="'F'">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="showGoalsMtsn" type="string">
+      <column length="1" name="SHOW_GOALS_MTSN" not-null="true">
+        <comment>Show Goals: If box is checked (true), the goal section will display on the report.</comment>
+      </column>
+    </property>
+    <property name="goalsMtsn" type="java.lang.Long">
+      <column name="GOALS_MTSN" precision="10" scale="0">
+        <comment>A numerical value used to reference the Goal Memo.</comment>
+      </column>
+    </property>
+    <property name="showGoalSummary" type="string">
+      <column length="1" name="SHOW_GOAL_SUMMARY" not-null="true" default="'F'">
+        <comment>Show Twelve Month Average Goal: If box is checked (true), the 12 Month Goal section from the original Monthly Supplier Letter report will display on the
+                report.</comment>
+      </column>
+    </property>
+    <property name="showCloseMtsn" type="string">
+      <column length="1" name="SHOW_CLOSE_MTSN" not-null="true">
+        <comment>Show Closing: If box is checked (true), the Closing paragraph will display each time the report style is printed.</comment>
+      </column>
+    </property>
+    <property name="closeMtsn" type="java.lang.Long">
+      <column name="CLOSE_MTSN" precision="10" scale="0">
+        <comment>A numerical value used to reference the Close memo.</comment>
+      </column>
+    </property>
+    <property name="showCompClose" type="string">
+      <column length="1" name="SHOW_COMP_CLOSE" not-null="true">
+        <comment>Show Complimentary Close: If box is checked (true), the complimentary close line will display on the report.</comment>
+      </column>
+    </property>
+    <property name="compClose" type="string">
+      <column length="30" name="COMP_CLOSE">
+        <comment>Complimentary Close to the letter</comment>
+      </column>
+    </property>
+    <property name="showAuthor" type="string">
+      <column length="1" name="SHOW_AUTHOR" not-null="true">
+        <comment>Show Author: If box is checked (true), the default Author for the document will display each time the report style is printed. This may or may not be the
+                person who created the document.</comment>
+      </column>
+    </property>
+    <property name="author" type="string">
+      <column length="40" name="AUTHOR">
+        <comment>Author: The default name of the person that wrote the document. This may or may not be the person who created the document.</comment>
+      </column>
+    </property>
+    <property name="showAuthTitle" type="string">
+      <column length="1" name="SHOW_AUTH_TITLE" not-null="true">
+        <comment>Show Author's Title: If box is checked (true), the title of the person shown as the Default Author for the document that will display each time the report
+                style is printed.</comment>
+      </column>
+    </property>
+    <property name="authTitle" type="string">
+      <column length="60" name="AUTH_TITLE">
+        <comment>Author's Title: This setup prints the job title for the person shown as the Author.</comment>
+      </column>
+    </property>
+    <property name="dfltLinesFooter" type="java.lang.Long">
+      <column name="DFLT_LINES_FOOTER" precision="10" scale="0">
+        <comment>In Footer: Indicates the number of blank lines to be printed at the end of the report. This setting provides space for others to write in comments that
+                may be input at a later time or for preprinted forms that may have the company information across the bottom of the stationary.</comment>
+      </column>
+    </property>
+    <property name="allowSign" type="string">
+      <column length="1" name="ALLOW_SIGN">
+        <comment>No Longer Used</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="revisionDate" type="timestamp">
+      <column length="7" name="REVISION_DATE">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="prfmChartAvgLbl" type="string">
+      <column length="25" name="PRFM_CHART_AVG_LBL">
+        <comment>Performance Chart Label: The Title that will be printed if a Performance Chart is desired within a Supplier Letter format.</comment>
+      </column>
+    </property>
+    <property name="showDelvryWindow" type="string">
+      <column length="1" name="SHOW_DELVRY_WINDOW" not-null="true">
+        <comment>Show Delivery Window: If box is checked (true), the Delivery Window parameter setting will display within the body of a Supplier Letter format.</comment>
+      </column>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
+        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                system.</comment>
+      </column>
+    </property>
+    <property name="showNcSummary" type="string">
+      <column length="1" name="SHOW_NC_SUMMARY" not-null="true"/>
+    </property>
+    <property name="showBlendedRating" type="string">
+      <column length="1" name="SHOW_BLENDED_RATING" not-null="true"/>
+    </property>
+    <property name="showYearMonth" type="string">
+      <column length="1" name="SHOW_YEAR_MONTH" not-null="true"/>
+    </property>
+    <property name="showEarly" type="string">
+      <column length="1" name="SHOW_EARLY" not-null="true"/>
+    </property>
+    <property name="showLate" type="string">
+      <column length="1" name="SHOW_LATE" not-null="true"/>
+    </property>
+    <property name="showOntime" type="string">
+      <column length="1" name="SHOW_ONTIME" not-null="true"/>
+    </property>
+    <property name="showRFinalnc" type="string">
+      <column length="1" name="SHOW_R_FINALNC" not-null="true" default="'F'"/>
+    </property>
+    <property name="showPFinalnc" type="string">
+      <column length="1" name="SHOW_P_FINALNC" not-null="true" default="'F'"/>
+    </property>
+    <property name="showDelivery" type="string">
+      <column length="1" name="SHOW_DELIVERY" not-null="true" default="'F'"/>
+    </property>
+    <property name="showQuality" type="string">
+      <column length="1" name="SHOW_QUALITY" not-null="true" default="'F'"/>
+    </property>
+    <property name="showQ1month" type="string">
+      <column length="1" name="SHOW_Q_1MONTH" not-null="true" default="'F'"/>
+    </property>
+    <property name="showO1month" type="string">
+      <column length="1" name="SHOW_O_1MONTH" not-null="true" default="'F'"/>
+    </property>
+    <property name="monthCaHist" type="string">
+      <column length="1" name="MONTH_CA_HIST" not-null="true" default="'F'"/>
+    </property>
+    <property name="monthsNcHist" type="string">
+      <column length="1" name="MONTHS_NC_HIST" not-null="true" default="'F'"/>
+    </property>
+    <property name="monthsDeliveryHist" type="string">
+      <column length="1" name="MONTHS_DELIVERY_HIST" not-null="true" default="'F'"/>
+    </property>
+    <property name="monthsChartHist" type="string">
+      <column length="1" name="MONTHS_CHART_HIST" not-null="true" default="'F'"/>
+    </property>
+    <property name="monthsBlendedHist" type="string">
+      <column length="1" name="MONTHS_BLENDED_HIST" not-null="true" default="'F'"/>
+    </property>
+    <property name="periodsMonthDetail" type="byte">
+      <column name="PERIODS_MONTH_DETAIL" not-null="true" precision="2" scale="0" default="12"/>
+    </property>
+    <property name="periodsYearMonth" type="byte">
+      <column name="PERIODS_YEAR_MONTH" not-null="true" precision="2" scale="0"/>
+    </property>
+    <property name="periodsCaSummary" type="byte">
+      <column name="PERIODS_CA_SUMMARY" not-null="true" precision="2" scale="0"/>
+    </property>
+    <property name="periodsNcSummary" type="byte">
+      <column name="PERIODS_NC_SUMMARY" not-null="true" precision="2" scale="0"/>
+    </property>
+    <property name="periodsDelvryWindow" type="byte">
+      <column name="PERIODS_DELVRY_WINDOW" not-null="true" precision="2" scale="0" default="12"/>
+    </property>
+    <property name="periodsBlendedRating" type="byte">
+      <column name="PERIODS_BLENDED_RATING" not-null="true" precision="2" scale="0"/>
+    </property>
+    <property name="periods6MonthTrend" type="byte">
+      <column name="PERIODS_6_MONTH_TREND" not-null="true" precision="2" scale="0"/>
+    </property>
+    <property name="periodsDeliveryDtl" type="byte">
+      <column name="PERIODS_DELIVERY_DTL" not-null="true" precision="2" scale="0"/>
+    </property>
+    <property name="periodsDelvryChart" type="byte">
+      <column name="PERIODS_DELVRY_CHART" not-null="true" precision="2" scale="0"/>
+    </property>
+    <property name="periodsQualityChart" type="byte">
+      <column name="PERIODS_QUALITY_CHART" not-null="true" precision="2" scale="0"/>
+    </property>
+    <property name="useAsPortalDefault" type="string">
+      <column length="1" name="USE_AS_PORTAL_DEFAULT" not-null="true"/>
+    </property>
+    <property name="showPrimaryInternalContract" type="string">
+      <column length="1" name="SHOW_PRIMARY_INTERNAL_CONTRACT" default="'F'" not-null="true">
+        <comment>Show Primary Internal Contract: If box is checked (true), Primary Contract Information will display in the report.</comment>
+      </column>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SR_VENDOR_LETTER_PK" ON "SR_VENDOR_LETTER" ("SR_VENDOR_LETTER_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SRVENDORLETTER001" ON "SR_VENDOR_LETTER" ("CONFIG_NAME", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SR_VENDOR_LETTER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "SR_VENDOR_LETTER_TRG" 
+      BEFORE INSERT ON SR_VENDOR_LETTER
+      FOR EACH ROW 
+       WHEN ((NEW.SR_VENDOR_LETTER_PK IS NULL) OR (NEW.SR_VENDOR_LETTER_PK &lt; 1)) BEGIN
+        :NEW.SR_VENDOR_LETTER_PK := SR_VENDOR_LETTER_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

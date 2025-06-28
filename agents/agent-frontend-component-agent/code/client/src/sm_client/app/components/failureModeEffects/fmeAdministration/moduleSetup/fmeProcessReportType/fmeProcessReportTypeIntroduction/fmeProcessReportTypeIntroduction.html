@@ -1,0 +1,104 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk">
+    <fieldset [disabled]="isFieldReadOnly()">
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].REPORT_HEADER}}</legend>
+                    <div class="row">
+                        <div class="col-sm-2 text-right">
+                            <label>{{vari[0].SHOW_HEADER}}</label>
+                            <input id='fmeProcessReportTypeIntroduction1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.addPageHeader"
+                                   (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:0')" />
+                        </div>
+                        <div class="col-sm-9">
+                            <dx-html-editor id='fmeProcessReportTypeIntroductionHTMLEditor1' #headerHtmlEditor
+                                            [(value)]="domain.record.pageHeaderText"
+                                            [readOnly]="isFieldReadOnly()"
+                            ></dx-html-editor>
+                        </div>
+                        <div class="col-sm-1">
+                            <label (click)="openZoomMemoPageHeader()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].TITLE}}</legend>
+                    <div class="row equal-margin">
+                        <div class="col-sm-2 text-right">
+                            <label>{{vari[0].SHOW_REPORT_TITLE_APP}}</label>
+                        </div>
+                        <div class="col-sm-9 text-left">
+                            <input id='fmeProcessReportTypeIntroduction2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showReportTitle"
+                                   (focus)="helpModalListener(vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:1')" />
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-2 text-right">
+                            <label>{{vari[0].TITLE}}</label>
+                        </div>
+                        <div class="col-sm-9 text-left">
+                            <input id='fmeProcessReportTypeIntroduction3' type="text" maxlength="60" class="form-control"  [(ngModel)]="domain.record.reportTitle"
+                                   (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].TITLE, 'Title', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:2')" >
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].ATTENTION}}</legend>
+                    <div class="row equal-margin">
+                        <div class="col-sm-2 text-right">
+                            <label>{{vari[0].SHOW_ATTENTION_LINE}}</label>
+                        </div>
+                        <div class="col-sm-9 text-left">
+                            <input id='fmeProcessReportTypeIntroduction4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showAttention"
+                                   (focus)="helpModalListener(vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:3')" />
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-2 text-right">
+                            <label>{{vari[0].ATTENTION_LINE}}</label>
+                        </div>
+                        <div class="col-sm-9 text-left">
+                            <input id='fmeProcessReportTypeIntroduction5' type="text" maxlength="30" class="form-control" [(ngModel)]="domain.record.attention"
+                                   (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].ATTENTION_LINE, 'Attention_Line', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:4')" >
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border">{{vari[0].INTRODUCTION}}</legend>
+                    <div class="row">
+                        <div class="col-sm-2 text-right">
+                            <label>{{vari[0].SHOW_INTRODUCTION_APP}}</label>
+                            <input id='fmeProcessReportTypeIntroduction6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.record.showIntroMtsn"
+                                   (focus)="helpModalListener(vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro', 'c61501cd7804f70e754645531c00b1bf0d96c004281e5fa349404df0e142bed6:5')" />
+                        </div>
+                        <div class="col-sm-9">
+                            <dx-html-editor id='fmeProcessReportTypeIntroductionHTMLEditor2' #introHtmlEditor
+                                            [(value)]="domain.record.introText"
+                                            [readOnly]="isFieldReadOnly()"
+                            ></dx-html-editor>
+                        </div>
+                        <div class="col-sm-1">
+                            <label (click)="openZoomMemoIntroduction()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </fieldset>
+</div>
+<tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>

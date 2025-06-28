@@ -1,0 +1,308 @@
+// LINT_TAG 8527794155C3923BB35CC03ABDF03B8886FED293FC6EA4276C94ECE70AB5AFFE
+package com.tiptech.tipqadatamodel.domain;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import java.math.BigDecimal;
+import java.sql.Clob;
+import java.sql.SQLException;
+import java.util.Date;
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Lob;
+
+public class StgPoLineItem extends StgMasterBase{
+    private long poLineItemId;
+    private String poNumber;
+    private long releaseNum;
+    private long poLine;
+    private long shipmentNum;
+    private BigDecimal shipmentQty;
+    private Date scheduleDate;
+    private Date dateMrpNeeded;
+    private Date dateOrgPromised;
+    private String partNumber;
+    private String partRevision;
+    private String supplier;
+    private String siteCode;
+    private String supplierPartNumber;
+    private String poLineStatus;
+    private String inspRequired;
+    private String purchaseType;
+    private Long purchHeaderNotesMtsn;
+    private String mfgPartNumber;
+    private String contractHeader;
+    private Long contractLineItem;
+    private String priorityRating;
+    
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "PURCHASE_HEADER_TEXT", columnDefinition = "CLOB", nullable = true)
+    private Clob purchaseHeaderTextClob;
+    //NON-DB Field
+    private String purchaseHeaderText;
+    
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "PURCHASE_TEXT", columnDefinition = "CLOB", nullable = true)
+    private Clob purchaseTextClob;
+    //NON-DB Field
+    private String purchaseText;
+    
+    private Date processDate;
+    
+    public Date getProcessDate() {
+        return processDate;
+    }
+
+    public void setProcessDate(Date processDate) {
+        this.processDate = processDate;
+    }
+
+    public long getPoLineItemId() {
+        return poLineItemId;
+    }
+
+    public void setPoLineItemId(long poLineItemId) {
+        this.poLineItemId = poLineItemId;
+    }
+
+    public String getPoNumber() {
+        return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
+    }
+
+    public long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+
+    public long getPoLine() {
+        return poLine;
+    }
+
+    public void setPoLine(long poLine) {
+        this.poLine = poLine;
+    }
+
+    public long getShipmentNum() {
+        return shipmentNum;
+    }
+
+    public void setShipmentNum(long shipmentNum) {
+        this.shipmentNum = shipmentNum;
+    }
+
+    public BigDecimal getShipmentQty() {
+        return shipmentQty;
+    }
+
+    public void setShipmentQty(BigDecimal shipmentQty) {
+        this.shipmentQty = shipmentQty;
+    }
+
+    public Date getScheduleDate() {
+        return scheduleDate;
+    }
+
+    public void setScheduleDate(Date scheduleDate) {
+        this.scheduleDate = scheduleDate;
+    }
+
+    public Date getDateMrpNeeded() {
+        return dateMrpNeeded;
+    }
+
+    public void setDateMrpNeeded(Date dateMrpNeeded) {
+        this.dateMrpNeeded = dateMrpNeeded;
+    }
+
+    public Date getDateOrgPromised() {
+        return dateOrgPromised;
+    }
+
+    public void setDateOrgPromised(Date dateOrgPromised) {
+        this.dateOrgPromised = dateOrgPromised;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getSupplierPartNumber() {
+        return supplierPartNumber;
+    }
+
+    public void setSupplierPartNumber(String supplierPartNumber) {
+        this.supplierPartNumber = supplierPartNumber;
+    }
+
+    public String getPoLineStatus() {
+        return poLineStatus;
+    }
+
+    public void setPoLineStatus(String poLineStatus) {
+        this.poLineStatus = poLineStatus;
+    }
+
+    public String getInspRequired() {
+        return inspRequired;
+    }
+
+    public void setInspRequired(String inspRequired) {
+        this.inspRequired = inspRequired;
+    }
+
+    public String getPurchaseType() {
+        return purchaseType;
+    }
+
+    public void setPurchaseType(String purchaseType) {
+        this.purchaseType = purchaseType;
+    }
+
+    public Long getPurchHeaderNotesMtsn() {
+        return purchHeaderNotesMtsn;
+    }
+
+    public void setPurchHeaderNotesMtsn(Long purchHeaderNotesMtsn) {
+        this.purchHeaderNotesMtsn = purchHeaderNotesMtsn;
+    }
+
+    public String getMfgPartNumber() {
+        return mfgPartNumber;
+    }
+
+    public void setMfgPartNumber(String mfgPartNumber) {
+        this.mfgPartNumber = mfgPartNumber;
+    }
+
+    public String getContractHeader() {
+        return contractHeader;
+    }
+
+    public void setContractHeader(String contractHeader) {
+        this.contractHeader = contractHeader;
+    }
+
+    public Long getContractLineItem() {
+        return contractLineItem;
+    }
+
+    public void setContractLineItem(Long contractLineItem) {
+        this.contractLineItem = contractLineItem;
+    }
+
+    public String getPriorityRating() {
+        return priorityRating;
+    }
+
+    public void setPriorityRating(String priorityRating) {
+        this.priorityRating = priorityRating;
+    }
+
+    public Clob getPurchaseHeaderTextClob() {
+        return purchaseHeaderTextClob;
+    }
+
+    public void setPurchaseHeaderTextClob(Clob purchaseHeaderTextClob)  throws SQLException {
+        this.purchaseHeaderTextClob = purchaseHeaderTextClob;
+        this.purchaseHeaderText = clobToString(purchaseHeaderTextClob);
+    }
+
+    public String getPurchaseHeaderText() {
+        return purchaseHeaderText;
+    }
+
+    public void setPurchaseHeaderText(String purchaseHeaderText) throws SQLException {
+        this.purchaseHeaderText = purchaseHeaderText;
+        this.purchaseHeaderTextClob = stringToClob(purchaseHeaderText);
+    }
+
+    public Clob getPurchaseTextClob() {
+        return purchaseTextClob;
+    }
+
+    public void setPurchaseTextClob(Clob purchaseTextClob)  throws SQLException {
+        this.purchaseTextClob = purchaseTextClob;
+         this.purchaseText = clobToString(purchaseTextClob);
+    }
+
+    public String getPurchaseText() {
+        return purchaseText;
+    }
+
+    public void setPurchaseText(String purchaseText)  throws SQLException {
+        this.purchaseText = purchaseText;
+         this.purchaseTextClob = stringToClob(purchaseText);
+    }
+
+    @Override
+    public String toString() {
+        return "StgPoLineItem{" +
+                "poLineItemId=" + poLineItemId +
+                ", poNumber='" + poNumber + '\'' +
+                ", releaseNum=" + releaseNum +
+                ", poLine=" + poLine +
+                ", shipmentNum=" + shipmentNum +
+                ", shipmentQty=" + shipmentQty +
+                ", scheduleDate=" + scheduleDate +
+                ", dateMrpNeeded=" + dateMrpNeeded +
+                ", dateOrgPromised=" + dateOrgPromised +
+                ", partNumber='" + partNumber + '\'' +
+                ", partRevision='" + partRevision + '\'' +
+                ", supplier='" + supplier + '\'' +
+                ", siteCode='" + siteCode + '\'' +
+                ", supplierPartNumber='" + supplierPartNumber + '\'' +
+                ", poLineStatus='" + poLineStatus + '\'' +
+                ", inspRequired='" + inspRequired + '\'' +
+                ", purchaseType='" + purchaseType + '\'' +
+                ", purchHeaderNotesMtsn=" + purchHeaderNotesMtsn +
+                ", mfgPartNumber='" + mfgPartNumber + '\'' +
+                ", contractHeader='" + contractHeader + '\'' +
+                ", contractLineItem=" + contractLineItem +
+                ", priorityRating='" + priorityRating + '\'' +
+                ", purchaseHeaderTextClob=" + purchaseHeaderTextClob +
+                ", purchaseHeaderText='" + purchaseHeaderText + '\'' +
+                ", purchaseTextClob=" + purchaseTextClob +
+                ", purchaseText='" + purchaseText + '\'' +
+                ", processDate=" + processDate +
+                '}';
+    }
+}

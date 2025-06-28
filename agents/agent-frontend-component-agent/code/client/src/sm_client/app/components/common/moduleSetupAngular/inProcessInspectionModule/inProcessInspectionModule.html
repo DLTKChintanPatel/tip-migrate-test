@@ -1,0 +1,205 @@
+<!-- --ignore-html-conversion -->
+<style>
+    .module-setup fieldset {
+        padding: 16px;
+    }
+
+    .module-setup fieldset legend {
+        margin-bottom: 4px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+<div class="modal" id="inProcessInspectionModule" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-center">{{ vari[0].IN_PROCESS_INSPECTION_SETUP }}</h3>
+            </div>
+            <div class="modal-body module-setup" *ngIf='inProcessInspection'>
+                <fieldset>
+                    <legend>{{ vari[0].GENERAL_IP_SETUP }}</legend>
+                    <div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox1' (value)='true' [(ngModel)]='inProcessInspection.modSpecificMotd'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox2' (value)='true' [(ngModel)]='inProcessInspection.allowIpCriteriaImport'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USERS_TO_IMPORT_SPECIFIC_CRITERIA}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].IN_PROCESS_INSPECTION_SCREEN }}</legend>
+                    <div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox3'
+                                    [(value)]='inProcessInspection.editClosedInsp'
+                                    (onValueChanged)='lotResultTabOptionChanged()'
+                                    [disabled]="viewOnlyUser"
+                                ></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_CLOSED_INSPECTIONS_WITH_THE_EXCEPTION_OF_QUANTITIES_ON_THE_LOT_RESULTS_TAB}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox4'
+                                    [(value)]='inProcessInspection.allowEditClsInspCrit'
+                                    [disabled]="viewOnlyUser || !inProcessInspection.editClosedInsp"
+                                ></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_INSPECTION_CRITERIA_CODE_LINES_FOR_CLOSED_INSPECTIONS_WHERE_CRITERIA_STATUS_IS_COMPLETE}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox5'
+                                    [(value)]='inProcessInspection.editClosedQty'
+                                    [disabled]="viewOnlyUser || !inProcessInspection.editClosedInsp"
+                                ></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_QUANTITIES_FOR_CLOSED_INSPECTIONS_ON_THE_LOT_RESULTS_TAB}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox6'
+                                    [(value)]='inProcessInspection.editClosedSerial'
+                                    [disabled]="viewOnlyUser || !inProcessInspection.editClosedInsp"
+                                ></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_SERIAL_NUMBERS_FOR_CLOSED_INSPECTIONS_ON_THE_LOT_RESULTS_TAB}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox7' (value)='true' [(ngModel)]='inProcessInspection.useTemplates'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USE_OF_TEMPLATES_ON_THE_NEW_IN_PROCESS_SETTINGS_SCREEN}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox8' (value)='true' [(ngModel)]='inProcessInspection.insertCriteria'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_INSERT_EDIT_DELETE_OF_CRITERIA_STEPS_FROM_EXISTING_STARTED_OR_COMPLETED_INSPECTIONS}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                               <dx-check-box id='inProcessInspectionModuleCheckbox9' (value)='true' [(ngModel)]='inProcessInspection.allowEditKeyData'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_EDITING_OF_KEY_DATA}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox10' (value)='true' [(ngModel)]='inProcessInspection.allowOffline'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USERS_TO_CHECK_OUT_INSPECTIONS_OF_OFFLINE}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox11' (value)='true' [(ngModel)]='inProcessInspection.allowUnlockOffline'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_OFFLINE_LOCKED_RECORDS_TO_BE_UNLOCKED}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox12' (value)='true' [(ngModel)]='inProcessInspection.allowConfigCreate'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_CREATE_A_TRACEABLE_CONFIGURATION_FROM_AN_INSPECTION_TRANSACTION}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox13' (value)='true' [(ngModel)]='inProcessInspection.allowConfigUpdate'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_UPDATE_A_TRACEABLE_CONFIGURATION_FROM_AN_INSPECTION_TRANSACTION}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox14' (value)='true' [(ngModel)]='inProcessInspection.allowViewEditInspections'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_VIEW_EDIT_OF_STARTED_COMPLETED_INSPECTIONS_PERFORMED_BY_OTHER_THAN_THE_CURRENTLY_LOGGED_IN_USER}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox15' (value)='true' [(ngModel)]='inProcessInspection.allowEditInspectBy'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_EDITING_OF_THE_INSPECTED_BY_FIELD_ON_THE_LOT_RESULTS_TAB}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox16' (value)='true' [(ngModel)]='inProcessInspection.allowCompleteInspection'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_INSPECTIONS_TO_BE_COMPLETED}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox17' (value)='true' [(ngModel)]='inProcessInspection.allowUncheckFaiComplete'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USERS_TO_UNCHECK_FAI_COMPLETE_FLAG_ON_A_PREVIOUSLY_SATISFIED_PARTIAL_CRITERIA}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox18' (value)='true' [(ngModel)]='inProcessInspection.allowInspectReverse'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USERS_TO_REVERSE_AN_IN_PROCESS_INSPECTION}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox19' (value)='true' [(ngModel)]='inProcessInspection.allowIpResultsImport'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USERS_TO_IMPORT_CRITERIA_RESULTS}}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox20' (value)='true' [(ngModel)]='inProcessInspection.allowInspDelete'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USERS_TO_DELETE_INSPECTION}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>{{ vari[0].FAI_DETAIL_ADMINISTRATION }}</legend>
+                    <div>
+                        <div class="row">
+                            <label>
+                                <dx-check-box id='inProcessInspectionModuleCheckbox21' (value)='true' [(ngModel)]='inProcessInspection.allowCheckFaiRecComplete'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_CHECK_FIRST_ARTICLE_INSPECTION_COMPLETE}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="row">
+                    <div class="col-sm-6 text-right">
+                        <button id="okButton" type="button" [disabled]="viewOnlyUser" class="btn btn-primary"
+                            (click)="performUpdate()" attr.title="{{vari[0].OK}}"> {{vari[0].OK }} </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button id='inProcessInspectionModuleButton1' type="button" class="btn btn-default" data-dismiss="modal"
+                            attr.title="{{vari[0].CANCEL}}"> {{vari[0].CANCEL}} </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,264 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="CmTaskPlan" class="white-bk">
+        <div class="tipitem margin-betn-divs">
+            <tip-grid
+                #cmTaskPlanGrid
+                [gridContainer]="cmTaskPlanGridContainer"
+                [gridConfig]="cmTaskPlanGridConfig"
+                [stateGenericName]="cmTaskPlanGridGenericName"
+                [results]="cmTaskPlanGridData"
+                [lang]="vari[0]"
+                [gridHelper]="cmTaskPlanGridHelper"
+                [templates]="[
+                    {templateName: 'taskCodeViewTemplate', template: taskCodeViewTemplate},
+                    {templateName: 'taskCodeEditTemplate', template: taskCodeEditTemplate},
+                    {templateName: 'taskSequenceEditTemplate', template: taskSequenceEditTemplate},
+                    {templateName: 'assignToViewTemplate', template: assignToViewTemplate},
+                    {templateName: 'assignToEditTemplate', template: assignToEditTemplate},
+                ]">
+            </tip-grid>
+        </div>
+
+        <div class="tipitem margin-betn-divs">
+            <div class="row">
+                <div class="slimAttachmentBar col-md-6 col-sm-12">
+                    <div attr.title="{{vari[0].TASK_INSTRUCTIONS}}">
+                        <span>
+                            <label class="wrap-lablel" style="width:95px">{{vari[0].TASK_INSTRUCTIONS}}</label>
+                            <label (click)="openZoomMemoForm(null, taskDescriptionComment)"
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
+                                class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </span>
+                        <dx-html-editor id='cmTaskPlanHTMLEditor1' #taskDescriptionComponent
+                            [(value)]="taskDescText"
+                            [readOnly]="isSelectedTaskViewOnly()"
+                        ></dx-html-editor>
+                        <tip-attachment-bar
+                            #taskDescriptionAttachmentComponent
+                            [vari]="vari"
+                            [(settings)]="taskDescriptionAttachSettings"
+                            (saveAttachmentGrp)="saveTaskDescriptionAttachments($event)"
+                        ></tip-attachment-bar>
+                    </div>
+                </div>
+                
+                <div class="slimAttachmentBar col-md-6 col-sm-12">
+                    <div attr.title="{{vari[0].RESULTS_ACTION_TAKEN}}">
+                        <span>
+                            <label class="wrap-lablel" style="width:95px">{{vari[0].RESULTS_ACTION_TAKEN}}</label>
+                            <label (click)="openZoomMemoForm(null, taskResultsComment)"
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
+                                class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                        </span>
+                        
+                        <dx-html-editor id='cmTaskPlanHTMLEditor2' #taskResultComponent
+                            [(value)]="taskResultsText"
+                            [readOnly]="isSelectedTaskViewOnly()"
+                        ></dx-html-editor>
+                        <tip-attachment-bar
+                            #taskResultAttachmentComponent
+                            [vari]="vari"
+                            [(settings)]="taskResultsAttachSettings"
+                            (saveAttachmentGrp)="saveTaskResultsAttachments($event)"
+                        ></tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fixed-footer-button page-content-full-width cm-task-plan-footer text-right">
+            <div class="div-display-inline">
+                <button id='cmTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                    (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='cmTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button"
+                    (mousedown)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='cmTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button"
+                    (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='cmTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                    (click)="openCmTaskCodeGrid()">{{vari[0].INSERT_TASK}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='cmTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
+                    (click)="openTaskPlanTemplateGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='cmTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisabled()"
+                    (click)="clickDelete()">{{vari[0].DELETE_TASKS}}</button>
+            </div>
+            <div class="div-display-inline">
+                <button id='cmTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()"
+                   [disabled]="completeDisabled()">{{vari[0].COMPLETE_REOPEN}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #taskCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="isTaskEditable(options.data)" 
+            class="fa fa-ellipsis-v pull-right cell-findform" 
+            (click)="openDmTaskCodeFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #taskCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.value" 
+            [maxLength]="10"  
+            [inputAttr]="{'style': 'text-transform: uppercase'}" 
+            (onValueChanged)="validateAndSetTaskCode($event, options)">
+        </dx-text-box>
+        <i *ngIf="isTaskEditable(options.data)"
+            class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openDmTaskCodeFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #taskSequenceEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-number-box [step]="0"
+            [value]="options.value"min="-9999999999" max="9999999999"
+            (onValueChanged)="taskSequenceChanged($event, options)">
+        </dx-number-box>
+    </div>
+</ng-template>
+
+<ng-template #assignToViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.assignTo}}
+        <i *ngIf="options.data.assignTo" 
+            class="glyphicon glyphicon-info-sign show-pointer" 
+            (click)="drillDownInfoForAssignTo(options.data.assignTo)">
+        </i>
+        <i *ngIf="isTaskEditable(options.data)" 
+            class="fa fa-ellipsis-v pull-right cell-findform" 
+            (click)="openPersonApprovalGroupModal(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #assignToEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.data.assignTo" 
+            [maxLength]="8" 
+            (onValueChanged)="options.setValue($event.value)">
+        </dx-text-box>
+        <i *ngIf="isTaskEditable(options.data)"
+            class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openPersonApprovalGroupModal(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<!-- Insert Task Modal -->
+<div class="modal" id="CmTaskCodeModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_TASK_CODES}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tip-grid
+                                    #cmTaskCodeGrid
+                                    [gridContainer]="cmTaskCodeGridContainer"
+                                    [gridConfig]="cmTaskCodeGridConfig"
+                                    [results]="cmTaskCodeGridData"
+                                    [lang]="vari[0]"
+                                ></tip-grid>
+                            </div>
+                            <div class="col-sm-12">
+                                <dx-html-editor id='cmTaskPlanHTMLEditor3'
+                                    #cmTaskCodeTextComponent
+                                    [(value)]="cmTaskCodeText"
+                                    [disabled]="true"
+                                ></dx-html-editor>
+                                <tip-attachment-bar
+                                    [vari]="vari"
+                                    [(settings)]="cmTaskCodeAttachSettings"
+                                ></tip-attachment-bar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='cmTaskPlanButton8' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='cmTaskPlanButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                    (click)="insertTaskByCmTaskCode()">{{vari[0].INSERT}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Task plan templates Modal -->
+<div class="modal" id="CmTaskPlanTemplateModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important ; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <tip-grid
+                                #taskPlanTemplateUpperGrid
+                                [gridContainer]="taskPlanTemplateUpperGridContainer"
+                                [gridConfig]="taskPlanTemplateUpperGridConfig"
+                                [results]="taskPlanTemplateUpper"
+                                [lang]="vari[0]"
+                            ></tip-grid>
+                        </div>
+                        <div class="col-sm-12">
+                            <tip-grid
+                                #taskPlanTemplateLowerGrid
+                                [gridContainer]="taskPlanTemplateLowerGridContainer"
+                                [gridConfig]="taskPlanTemplateLowerGridConfig"
+                                [results]="taskPlanTemplateLower"
+                                [lang]="vari[0]"
+                            ></tip-grid>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-control input-md"
+                                style="overflow:auto;height:100px" id="cmTaskTemplateText" readonly
+                                [innerHtml]="cmTaskTemplateText" rows="4" cols="55"></div>
+                            <tip-attachment-bar
+                                [vari]="vari"
+                                [(settings)]="cmTaskTemplateAttachSettings"
+                            ></tip-attachment-bar>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='cmTaskPlanButton10' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='cmTaskPlanButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                    (click)="insertTaskUsingTemplate()">{{vari[0].INSERT}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
+<tip-dm-task-code-find-form [lang]="vari[0]" *ngIf="dmTaskCodeFindForm.componentLoaded" (onOkClicked)="dmTaskCodeFindFormGridClickOK($event)"></tip-dm-task-code-find-form>
+<tip-task-plan-common *ngIf="taskPlanCommonComponent.componentLoaded" (onReasonDateExtendedModalClosed)="updateDateExtendedReasonFunc($event)"></tip-task-plan-common>

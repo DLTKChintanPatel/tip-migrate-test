@@ -1,0 +1,172 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2023
+    mods by: Enosis
+       date: 12/14/2023
+   versions: 10.18
+      issue: 2026445
+       desc: Create CA_5WHY_POPUP and CA_5WHY_POPUP_AUDIT table.
+*/
+
+DECLARE 
+	filename varchar(10);
+	res NUMBER;
+	object_exists EXCEPTION;
+	column_exists EXCEPTION;
+	editionable_error EXCEPTION;
+	trigger_does_not_exist EXCEPTION;
+	PRAGMA EXCEPTION_INIT(object_exists, -955);
+	PRAGMA EXCEPTION_INIT(column_exists, -1430);
+	PRAGMA EXCEPTION_INIT(editionable_error, -38824);
+	PRAGMA EXCEPTION_INIT(trigger_does_not_exist, -4080);
+	
+BEGIN
+	filename := 'o231214a';
+	res := update_begin_step(filename, '10.18');
+	
+	IF res = 1 THEN
+	BEGIN
+		dbms_output.put_line(CONCAT('skipped ', filename));
+		RETURN;
+	END;
+	
+	ELSE
+	BEGIN
+		dbms_output.put_line(CONCAT('execute ', filename));
+		-- ----------------------------------------------------------------------
+		--			Put all SQL statements here
+		-- ----------------------------------------------------------------------
+		
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE TABLE CA_5WHY_POPUP (
+				CA_5WHY_POPUP_PK NUMBER(10, 0)  NOT NULL,
+				CA_LETTER VARCHAR2(2 CHAR) NOT NULL,
+				CA_LETTER_ORD NUMBER(10, 0),
+				BUSINESS_UNIT VARCHAR2(3 CHAR) NOT NULL,
+				CASN NUMBER(10, 0) NOT NULL,
+				WHO_MODIFIED VARCHAR2(8 CHAR),
+				DATE_MODIFIED DATE,
+				R_STATUS VARCHAR2(1 CHAR) NOT NULL,
+				REVISION NUMBER(10, 0) NOT NULL,
+				ROOT_CAUSE_MTSN NUMBER(10, 0),
+				WHY_1_MTSN NUMBER(10, 0),
+				WHY_2_MTSN NUMBER(10, 0),
+				WHY_3_MTSN NUMBER(10, 0),
+				WHY_4_MTSN NUMBER(10, 0),
+				WHY_5_MTSN NUMBER(10, 0),
+				CONSTRAINT CA_5WHY_POPUP_PK PRIMARY KEY (CA_5WHY_POPUP_PK)
+			)';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE  INDEX CA_5WHY_POPUP001 
+				ON CA_5WHY_POPUP (CASN, CA_LETTER, BUSINESS_UNIT)';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		 BEGIN
+			EXECUTE IMMEDIATE 'CREATE SEQUENCE CA_5WHY_POPUP_SEQ MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		BEGIN
+			EXECUTE IMMEDIATE 'DROP TRIGGER CA_5WHY_POPUP_TRG';
+			EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+		END;
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER CA_5WHY_POPUP_TRG 
+				BEFORE INSERT ON CA_5WHY_POPUP 
+				FOR EACH ROW 
+				WHEN ((NEW.CA_5WHY_POPUP_PK IS NULL) OR (NEW.CA_5WHY_POPUP_PK < 1)) 
+				BEGIN 
+					:NEW.CA_5WHY_POPUP_PK := CA_5WHY_POPUP_SEQ.NEXTVAL; 
+				END;';
+			EXCEPTION
+				WHEN editionable_error THEN NULL;
+				WHEN object_exists THEN NULL;
+		END;
+	  	  
+
+       
+		
+		
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE TABLE CA_5WHY_POPUP_AUDIT (
+				CA_5WHY_POPUP_AUDIT_PK  NUMBER(10, 0)  NOT NULL,
+				CA_5WHY_POPUP_PK NUMBER(10, 0),
+				CA_LETTER VARCHAR2(2 CHAR) NOT NULL,
+				CA_LETTER_ORD NUMBER(10, 0),
+				BUSINESS_UNIT VARCHAR2(3 CHAR) NOT NULL,
+				CASN NUMBER(10, 0) NOT NULL,
+				WHO_MODIFIED VARCHAR2(8 CHAR),
+				DATE_MODIFIED DATE,
+				R_STATUS VARCHAR2(1 CHAR) NOT NULL,
+				REVISION NUMBER(10, 0) NOT NULL,
+				ROOT_CAUSE_MTSN NUMBER(10, 0),
+				WHY_1_MTSN NUMBER(10, 0),
+				WHY_2_MTSN NUMBER(10, 0),
+				WHY_3_MTSN NUMBER(10, 0),
+				WHY_4_MTSN NUMBER(10, 0),
+				WHY_5_MTSN NUMBER(10, 0),
+				CONSTRAINT CA_5WHY_POPUP_AUDIT_PK PRIMARY KEY (CA_5WHY_POPUP_AUDIT_PK)
+			)';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE  INDEX CA_5WHY_AUDIT_POPUP001 
+				ON CA_5WHY_POPUP_AUDIT (CASN, CA_LETTER, BUSINESS_UNIT)';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+	  	  
+
+        BEGIN
+			EXECUTE IMMEDIATE 'CREATE SEQUENCE CA_5WHY_POPUP_AUDIT_SEQ MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20';
+			EXCEPTION
+				WHEN object_exists THEN NULL;
+		END;
+		
+		BEGIN
+		EXECUTE IMMEDIATE 'DROP TRIGGER CA_5WHY_POPUP_AUDIT_TRG';
+		EXCEPTION WHEN trigger_does_not_exist THEN NULL;
+		END;
+		BEGIN
+			EXECUTE IMMEDIATE 'CREATE OR REPLACE TRIGGER CA_5WHY_POPUP_AUDIT_TRG 
+				BEFORE INSERT ON CA_5WHY_POPUP_AUDIT 
+				FOR EACH ROW 
+				WHEN ((NEW.CA_5WHY_POPUP_AUDIT_PK IS NULL) OR (NEW.CA_5WHY_POPUP_AUDIT_PK < 1)) 
+				BEGIN 
+					:NEW.CA_5WHY_POPUP_AUDIT_PK := CA_5WHY_POPUP_AUDIT_SEQ.NEXTVAL; 
+				END;';
+			EXCEPTION
+			    WHEN editionable_error THEN NULL;
+				WHEN object_exists THEN NULL;
+		END;
+	  	  
+		
+		
+		
+		
+		
+		
+		
+
+
+		-- ----------------------------------------------------------------------
+		-- This EXECUTE MUST be here to prevent this batch from running again
+		-- ----------------------------------------------------------------------
+		update_end_step(filename);
+		COMMIT;
+	END;
+	
+	END IF;
+END;
+
+/
+EXIT;

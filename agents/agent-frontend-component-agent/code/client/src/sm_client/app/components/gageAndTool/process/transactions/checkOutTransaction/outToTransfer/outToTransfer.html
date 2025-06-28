@@ -1,0 +1,96 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+
+    <div class="row" style="margin-bottom: 5px">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
+            <div class="col-md-4">
+                <div>
+                    <button id='outToTransferButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
+                        <i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button id='outToTransferButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
+                        <i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button id='outToTransferButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
+                        <i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button id='outToTransferButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
+                        <i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button id='outToTransferButton5' class="btn" title="Delete" [disabled]="!canDeleteTransaction()"
+                        (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border"> {{vari[0].TRANSFER_FROM}} </legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-2">
+                            <label>{{vari[0].ASSET_TYPE}}</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input id='outToTransfer1' type="text" class="form-control" [ngModel]="userData.gtData.gtype" readonly
+                                (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:0')" >
+                        </div>
+                        <div class="col-md-3">
+                            <label>{{vari[0].STOCK_ROOM}}</label>
+                        </div>
+                        <div class="col-md-2">
+                            <input id='outToTransfer2' type="text" [ngModel]="userData.gtData.stockRoom" class="form-control" readonly
+                                (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:1')" >
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </fieldset>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 gt-transaction-in">
+            <tip-tree-list
+                [treeListContainer]="domain.treeListContainer"
+                [treeListConfig]="treeListConfig"
+                [treeHelper]="domain.treeHelper"
+                [stateGenericName]="domain.treeListGenericName"
+                [results]="domain.originalTreeListData"
+                [lang]="vari[0]">
+            </tip-tree-list>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
+            <dx-html-editor id='outToTransferHTMLEditor1' #checkOutTransferCommentsContainer
+                [(value)]="domain.outToTransferInfo.commentsText"
+                [readOnly]='!domain.byTransCommentEditable'>
+            </dx-html-editor>
+        </fieldset>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border"> {{vari[0].TRANSFERRED_TO}} </legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <label>{{vari[0].NEW_ASSET_TYPE_AND_STOCK_ROOM}}</label>
+                    </div>
+                    <div class="col-md-4">
+                        <select id='outToTransferDropdown1' [(ngModel)]="selectedAssetTypeAndStockRoom" (ngModelChange)="updateSockRoomList()" class="form-control"
+                            (focus)="helpModalListener(vari[0].NEW_ASSET_TYPE_AND_STOCK_ROOM, 'NEW_ASSET_TYPE_AND_STOCK_ROOM', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:2')" >
+                            <option *ngFor="let temp of gtTypeStockRoomList" [ngValue]="temp">{{(temp.gtype + ', ' + temp.stockRoom + ' - ' + (temp.gtTypeDesc ? temp.gtTypeDesc : '') + ', ' + (temp.stockRoomDesc ? temp.stockRoomDesc : ''))}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>{{vari[0].DATE_TRANSFERRED_OUT}}</label>
+                </div>
+                <div class="col-md-4">
+                    <tip-date-field
+                        type="datetime"
+                        inputId="outToTransfer3"
+                        className="form-control"
+                        [(value)]="domain.outToTransferInfo.dateTransferOut"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_TRANSFERRED_OUT, 'Date_Transferred', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:3')" 
+                        readOnly="true">
+                    </tip-date-field>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

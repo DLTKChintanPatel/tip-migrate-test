@@ -1,0 +1,83 @@
+<!-- --ignore-html-conversion -->
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a uiSref="app.fai.faiquery">{{vari[0].FAI_INSPECT}}</a>
+        </li>
+    </ul>
+</div>
+
+<div class="row">
+    <h4 class="header-contents col-md-12" style="margin: 0px;">
+        <div class="hidden-xs" style="display: inline-block;">
+            <span><i class="glyphicon glyphicon-remove-circle"></i></span>
+        </div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].FAI_INSPECT}}">{{vari[0].FAI_INSPECT}}</div>
+
+        <div class="pull-right">
+            <button id='faiButton1' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevFai()" (click)="firstFai()">
+                <i class="glyphicon glyphicon-step-backward noMargin"></i>
+            </button>
+            <button id='faiButton2' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevFai()" (click)="prevFai()">
+                <i class="glyphicon glyphicon-backward noMargin"></i>
+            </button>
+            <button id='faiButton3' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextFai()" (click)="nextFai()">
+                <i class="glyphicon glyphicon-forward noMargin"></i>
+            </button>
+            <button id='faiButton4' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextFai()" (click)="lastFai()">
+                <i class="glyphicon glyphicon-step-forward noMargin"></i>
+            </button>
+            <button id='faiButton5' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!canCreateFai() || this.domain.userViewOnly" (click)="createFaiButton()">
+                <i class="glyphicon glyphicon-plus noMargin"></i>
+            </button>
+            <button id='faiButton6' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="!canDeleteFai() || this.domain.userViewOnly" (click)="deleteFaiButton()">
+                <i class="glyphicon glyphicon-minus noMargin"></i>
+            </button>
+            <button id='faiButton7' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!canSaveFai() || this.domain.userViewOnly" (click)="saveFaiChanges()">
+                <i class="glyphicon glyphicon-ok noMargin"></i>
+            </button>
+            <button id='faiButton8' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!canCancelFai() || this.domain.userViewOnly" (mousedown)="cancelFaiChanges()">
+                <i class="glyphicon glyphicon-remove noMargin"></i>
+            </button>
+            <button id='faiButton9' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!canViewAudits()" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
+                <i class="fa fa-history"></i>
+            </button>
+            <button id='faiButton10' class="btn" attr.title="{{vari[0].DOWNLOAD}}" (click)="runReport()" [hidden]="!isFaiIdentPopulated()">
+                <i class="glyphicon glyphicon-download-alt noMargin"></i>
+            </button>
+        </div>
+    </h4>
+</div>
+
+<div>
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="faiQueryTab" role="presentation" uiSrefActive="active">
+                <a id="faiquery" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.fai.faiquery"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].QUERY}}
+                    </a>
+            </li>
+            <li id="faiListing" role="presentation" uiSrefActive="active">
+                <a id="failist" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.fai.failist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].LIST}}
+                    </a>
+            </li>
+            <li id="faiInspection" role="presentation" uiSrefActive="active">
+                <a id="faiinspect" attr.title="{{vari[0].FAI_INSPECT}}" class="inner_tab wrap-lablel" uiSref="app.fai.faiinspect"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].FAI_INSPECT}}
+                    </a>
+            </li>
+        </ul>
+    </div>
+    <ui-view></ui-view>
+</div>
+
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+<tip-download-file [vari]="vari[0]"></tip-download-file>

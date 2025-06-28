@@ -1,0 +1,61 @@
+<!-- --ignore-html-conversion -->
+<div class="modal" #ncTypeModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="col-sm-6">
+                    <h4 class="modal-title">{{lang.SEL_NC_TYPE}}</h4>
+                </div>
+                <div class="col-sm-6">
+                    <div class="pull-right">
+                        <button id='linkedNcCreationPromptButton1' class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{lang.CANCEL}}</button>
+                        <button id='linkedNcCreationPromptButton2' class="btn btn-md btn-primary" data-dismiss="modal" (click)="selectedNcType()" [disabled]="isOkDisable(ncTypeListGridData)">{{lang.OK}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class='col-sm-12'>
+                    <tip-grid
+                            #ncTypeListGrid
+                            [gridContainer]="ncTypeGridContainerLinkedNc"
+                            [gridConfig]="ncTypeListGridConfig"
+                            [results]="ncTypeListGridData"
+                            [lang]="lang">
+                    </tip-grid>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Select NC Letter Modal -->
+<div class="modal" #letterSelectForNc tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{lang.CREATE_NC}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <tip-grid
+                                        #letterDataGrid
+                                        [gridContainer]="letterDataGridContainer"
+                                        [gridConfig]="letterDataGridConfig"
+                                        [results]="lettersForCreateNCListData"
+                                        [lang]="lang">
+                                </tip-grid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='linkedNcCreationPromptButton3' class="btn btn-md btn-primary" data-dismiss="modal" (click)="cancelBeforeCreate()">{{lang.CANCEL}}</button>
+                <button id='linkedNcCreationPromptButton4' class="btn btn-md btn-primary" data-dismiss="modal" (click)="insertLetterForNC()" [disabled]="isOkDisable(lettersForCreateNCListData)">{{lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

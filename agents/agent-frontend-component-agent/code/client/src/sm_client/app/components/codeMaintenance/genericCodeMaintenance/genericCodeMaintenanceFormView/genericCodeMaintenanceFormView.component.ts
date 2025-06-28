@@ -1,0 +1,112 @@
+// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
+
+import { Component, Inject, Input, Output, OnInit, EventEmitter } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { UIRouter } from '@uirouter/angular';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
+import lodash from 'lodash';
+import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
+import $log from 'hlog';
+import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+
+@Component({
+    selector: 'tip-code-maintenance-form-view',
+    templateUrl: './genericCodeMaintenanceFormView.html'
+})
+export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintenanceCommonController implements OnInit {
+    @Input() domain: CodeMaintenanceDomainInterface<any, any>;
+	@Input() lang: Map<string, string>;
+	@Input() record: any;
+	@Input() subscribeEvents: boolean = true;
+
+    @Output() onSave = new EventEmitter();
+    @Output() recordChange:EventEmitter<any> = new EventEmitter<any>();
+    
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    newRecord: any;
+    readOnly: boolean;
+
+    constructor(angularDataService: AngularDataService,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("genericCodeMaintenanceFormView", angularDataService, uiRouter, tipSharedService);
+
+        this.angularDataService = angularDataService;
+
+        this.uiRouter = uiRouter;
+        this.messageDialogBoxService = messageDialogBoxService;
+
+    }
+
+    ngOnInit(): void {
+        super.onInit(this.domain);
+
+        if (this.domain.isNewRecord()) {
+            this.changeRecordTo(this.domain.getNewRecord(this.userData));
+        } else {
+            this.changeRecordTo(this.domain.getCurrentSelectedRecord());
+        }
+
+        if(this.subscribeEvents) {
+            
+            this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+                this.changeRecordTo(this.domain.getCurrentSelectedRecord());
+            });
+
+            this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
+                this.changeRecordTo(this.domain.getNewRecord(this.userData));
+            });
+
+            this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
+                this.changeRecordTo(this.domain.getCurrentSelectedRecord());
+            });
+
+            this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
+                this.saveData();
+            });
+        }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    changeRecordTo(record) {
+        this.record = record ? lodash.cloneDeep(record) : {};
+        this.recordChange.emit(this.record);
+    }
+
+    valueChanged() {
+        this.recordIsEdited();
+    }
+
+    saveData() {
+        this.onSave.emit();
+    }
+
+    updateRecordInGrid(record: any, filterBy: Function) {
+        this.domain.setCurrentSelectedRecord(record);
+        
+        let originalGridData = this.domain.getOriginalGridData();
+        let index = originalGridData.findIndex((item) => filterBy(record, item));
+        if (index != -1) {
+            originalGridData[index] = record;
+        } else {
+            originalGridData.push(record);
+        }
+        this.domain.setOriginalGridData(originalGridData);
+
+        let currentGridResults = this.domain.getCurrentGridResults();
+        index = currentGridResults.findIndex((item) => filterBy(record, item));
+        if (index != -1) {
+            currentGridResults[index] = record;
+        } else {
+            currentGridResults.push(record);
+            this.domain.setCurrentRecordIndex(currentGridResults.length-1);
+        }
+        this.domain.setCurrentGridResults(currentGridResults);
+    }
+}

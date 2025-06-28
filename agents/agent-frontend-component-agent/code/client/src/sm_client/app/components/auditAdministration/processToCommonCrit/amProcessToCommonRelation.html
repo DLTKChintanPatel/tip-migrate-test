@@ -1,0 +1,36 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="PROCESS_TO_COMMON_RELATION" [lang]="vari[0]" [domain]="domain">
+
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain"
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <div class="row margin-btn-rows" headerFields>
+        <div class="col-md-5 col-sm-5">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>{{ vari[0].PROCESS}}</label>
+                </div>
+                <div class="col-md-5">
+                    <input id='amProcessToCommonRelation1' type="text"  class="form-control" [value]="domain.currentSelectedRecord?.processCode" readonly name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].PROCESS, 'Process_Code', '4f916d308cc0fa94d992e7037f662c6840b7cb9e8c6614aa29ed651322ac9c28:0')" >
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 col-sm-5">
+            <div class="row">
+                <div class="col-md-3">
+                    <label >{{ vari[0].DESCRIPTION}}</label>
+                </div>
+                <div class="col-md-7">
+                    <input id='amProcessToCommonRelation2' type="text" class="form-control" [value]="domain.currentSelectedRecord?.processDesc" readonly name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '4f916d308cc0fa94d992e7037f662c6840b7cb9e8c6614aa29ed651322ac9c28:1')" >
+                </div >
+            </div>
+        </div>
+    </div>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

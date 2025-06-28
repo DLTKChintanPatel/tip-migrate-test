@@ -1,0 +1,63 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row" style="margin-bottom: 5px">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
+            <div class="col-md-4">
+                <div>
+                    <button id='inTransactionButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord(inTransactionDataGrid)"><i
+                            class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button id='inTransactionButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord(inTransactionDataGrid)"><i
+                            class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button id='inTransactionButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord(inTransactionDataGrid)"><i
+                            class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button id='inTransactionButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord(inTransactionDataGrid)"><i
+                            class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button id='inTransactionButton5' class="btn" title="Delete" [disabled]="!canDeleteTransaction(inTransactionDataGrid)"
+                        (click)="deleteTransaction(inTransactionDataGrid)"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button id='inTransactionButton6' class="btn" title="Save" [disabled]="!domain.recordEdited"
+                        (click)="saveChanges(inTransactionDataGrid)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='inTransactionButton7' class="btn" title="Cancel" [disabled]="!domain.recordEdited"
+                        (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="col-sm-6 has-feedback">
+                    <label>{{vari[0].QUANTITY}}</label>
+                    <input id="transQty" type="text" validate-number class="form-control" 
+                    [ngClass]="{'required-field': true}" (ngModelChange)="valueChanged()" [disabled]="disableTransQty(inTransactionDataGrid)" [(ngModel)]="domain.currentSelectedRecord.transQty"/>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="row margin-btn-rows">
+        <tip-grid
+            [gridContainer]="inTransactionGridContainer"
+            [gridConfig]="inTransactionGridConfig"
+            [results]="domain.originalGridData"
+            [stateGenericName]="inTransactionGridGenericName"
+            [gridHelper]="inTransactionGridHelper"
+            [lang]="vari[0]">
+        </tip-grid >
+    </div>
+    <div class="row margin-btn-rows">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border">{{vari[0].COMMENTS_CHECK_IN}}</legend>
+            <dx-html-editor id='inTransactionHTMLEditor1' #inCommentsHtmlEditor
+                [(value)]="domain.info.comments"
+                [readOnly]="!getEditAccess()"
+            ></dx-html-editor>
+        </fieldset>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4">
+            <label>{{vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN}}</label>
+        </div>
+        <div class="col-md-4">
+            <button id='inTransactionButton8' type="button" class="btn btn-md btn-primary" (click)="checkInTransactionData()" [disabled]="!allowCheck(inTransactionDataGrid)">
+                <i class="glyphicon glyphicon-ok noMargin"></i>{{vari[0].CHECK_IN}}</button>
+            <button id='inTransactionButton9' type="button" class="btn btn-md btn-primary" (click)="cancelTransaction()" [disabled]="!allowCheck(inTransactionDataGrid)">
+                <i class="glyphicon glyphicon-remove noMargin"></i>{{vari[0].CANCEL_CHECK_IN}}</button>
+        </div>
+    </div>
+</div>

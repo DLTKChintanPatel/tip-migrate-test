@@ -1,0 +1,38 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-7 col-sm-6">
+            <h4>{{ vari[0].SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION}}<span *ngIf="domain.currentSelectedRecord">&nbsp;&mdash; {{domain.currentSelectedRecord.planCode}}</span></h4>
+        </div>
+        <div class="col-md-5 col-sm-6">
+            <div class="pull-right">
+                <button id='sampleMethodToSampleSizeButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='sampleMethodToSampleSizeButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='sampleMethodToSampleSizeButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='sampleMethodToSampleSizeButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_samplemethod_query" [attr.title]="vari[0].QUERY" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizequery" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].QUERY}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_samplemethod_list" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizelist" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].LIST}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="nav_tab_samplemethod_form" [attr.title]="vari[0].AQL_RELATION" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizeformview" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].AQL_RELATION}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

@@ -1,0 +1,228 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-12 text-center">
+            <label [attr.title]="vari[0].ESCALATION_FOR_OVERDUE_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION">{{vari[0].ESCALATION_FOR_OVERDUE_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION}}</label>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" [attr.title]="vari[0].WARN_USER">{{vari[0].WARN_USER}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label [attr.title]="vari[0].NEW_ONLY">{{vari[0].NEW_ONLY}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input id='fmeEscalation1' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyNew" max="999"
+                                (focus)="helpModalListener(vari[0].NEW_ONLY, 'Warn_User')" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label [attr.title]="vari[0].WP_STAR">{{vari[0].WP_STAR}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input id='fmeEscalation2' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWp" max="999"
+                                (focus)="helpModalListener(vari[0].WP_STAR, 'Warn_User')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label [attr.title]="vari[0].WA_ONLY">{{vari[0].WA_ONLY}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input id='fmeEscalation3' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWa" max="999"
+                                (focus)="helpModalListener(vari[0].WA_ONLY, 'Warn_User')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label [attr.title]="vari[0].WCL_ONLY">{{vari[0].WCL_ONLY}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input id='fmeEscalation4' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWcl" max="999"
+                                (focus)="helpModalListener(vari[0].WCL_ONLY, 'Warn_User')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label [attr.title]="vari[0].NOTIFICATION_TEMPLATE">{{vari[0].NOTIFICATION_TEMPLATE}}</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <input id="notifiTempltWarnUser" type="text" maxlength="100" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltWarnUser"
+                            (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltWarnUser')" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
+                        <span (click)="openNotificationTemplateFindForm('notifiTempltWarnUser')"
+                            [hidden]="domain.isScreenReadOnly"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div> 
+            </fieldset>
+        </div>
+        <div class="col-sm-6">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" [attr.title]="vari[0].ESCALATION">{{vari[0].ESCALATION}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label [attr.title]="vari[0].NEW_ONLY">{{vari[0].NEW_ONLY}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input id='fmeEscalation5' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueNew" max="999"
+                                (focus)="helpModalListener(vari[0].NEW_ONLY, 'Escalation')" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label [attr.title]="vari[0].WP_STAR">{{vari[0].WP_STAR}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input id='fmeEscalation6' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWp" max="999"
+                                (focus)="helpModalListener(vari[0].WP_STAR, 'Escalation')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label [attr.title]="vari[0].WA_ONLY">{{vari[0].WA_ONLY}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input id='fmeEscalation7' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWa" max="999"
+                                (focus)="helpModalListener(vari[0].WA_ONLY,'Escalation')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-4 col-sm-6">
+                                <label [attr.title]="vari[0].WCL_ONLY">{{vari[0].WCL_ONLY}}</label>
+                            </div>
+                            <div class="col-md-6 col-sm-6">
+                                <input id='fmeEscalation8' type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWcl" max="999"
+                                (focus)="helpModalListener(vari[0].WCL_ONLY, 'Escalation')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label [attr.title]="vari[0].ESCALATATION_TEMPLATE">{{vari[0].ESCALATATION_TEMPLATE}}</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <input id="notifiTempltEscalation" type="text" maxlength="100" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltEscalation"
+                            (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltEscalation')" (focus)="helpModalListener(vari[0].ESCALATION_TEMPLATE, 'Escalation_Template')" />
+                        <span (click)="openNotificationTemplateFindForm('notifiTempltEscalation')"
+                            [hidden]="domain.isScreenReadOnly"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div> 
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 text-center">
+            <label [attr.title]="vari[0].ESCALATION_FOR_OVERDUE_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION">{{vari[0].ESCALATION_FOR_OVERDUE_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION}}</label>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-9 col-xs-12 col-sm-9">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" [attr.title]="vari[0].TASK_PLANNING">{{vari[0].TASK_PLANNING}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12 col-xs-12 col-sm-12">
+                        <fieldset class="scheduler-border">
+                            <div class="row">
+                                <div class="col-md-12 col-xs-12 col-sm-12">
+                                    <div>
+                                        <input id='fmeEscalation9' type="checkbox" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedRecord.reqTaskActionDueDate" (ngModelChange)="dataModified()" 
+                                        (focus)="helpModalListener(vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID, 'Require_Action_Due_Date_For')" />
+                                        <label [attr.title]="vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID">{{vari[0].REQUIRE_AN_ACTION_DUE_DATE_FOR_ANY_TASK_THAT_IS_ASSIGNED_TO_A_LOGINID}}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 col-xs-12 col-sm-12">
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border" [attr.title]="vari[0].ASSIGNEE_EMAIL_NOTIFICATION">{{vari[0].ASSIGNEE_EMAIL_NOTIFICATION}}</legend>
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12 col-sm-12">
+                                                <div class="row margin-btn-rows">
+                                                    <div class="col-md-6 col-sm-6">
+                                                        <input id='fmeEscalation10' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.sendTaskEmailAssigned" (ngModelChange)="dataModified()"
+                                                        (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_ASSIGNED, 'Send_Email_When_Assigned')" />
+                                                        <label [attr.title]="vari[0].SEND_EMAIL_WHEN_ASSIGNED">{{vari[0].SEND_EMAIL_WHEN_ASSIGNED}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="row margin-btn-rows">
+                                                    <div class="col-md-6 col-sm-6">
+                                                        <input id='fmeEscalation11' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.isScreenReadOnly || domain.newRecord || (domain.currentSelectedRecord.statusForTaskEmail == 'P')"  [(ngModel)]="domain.currentSelectedRecord.sendTaskEmailPrior" (ngModelChange)="dataModified()"
+                                                        (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED, 'Send_Email_When_Prev_Task_In_Sequence_Is_Completed')" />
+                                                        <label [attr.title]="vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED">{{vari[0].SEND_EMAIL_WHEN_PREV_TASK_IN_SEQUENCE_IS_COMPLETED}}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-2">
+                        <label [attr.title]="vari[0].TASK_PLAN_TEMPLATE">{{vari[0].TASK_PLAN_TEMPLATE}}</label>
+                    </div>
+                    <div class="col-md-4">
+                        <input id="notifiTempltTaskCompleted" type="text" class="form-control" maxlength="100" [(ngModel)]="domain.currentSelectedRecord.notifiTempltTaskCompleted"
+                            (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltTaskCompleted')" (focus)="helpModalListener(vari[0].TASK_PLAN_TEMPLATE, 'Task_Plan_Template')" />
+                        <span (click)="openNotificationTemplateFindForm('notifiTempltTaskCompleted')"
+                            [hidden]="domain.isScreenReadOnly"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 text-right">
+            <label [attr.title]="vari[0].FIELD_ALSO_APPLIES_TO_FME_TASK_PLANNING_ESCALATION">{{vari[0].FIELD_ALSO_APPLIES_TO_FME_TASK_PLANNING_ESCALATION}}</label>
+        </div>
+    </div>
+</div>
+
+<tip-notification-template-find-form [lang]="vari[0]" 
+    *ngIf="notificationTemplateFindForm.componentLoaded" 
+    [moduleType]="moduleType" 
+    (onOkClicked)="notificationTemplateGridClickOK($event)">
+</tip-notification-template-find-form>

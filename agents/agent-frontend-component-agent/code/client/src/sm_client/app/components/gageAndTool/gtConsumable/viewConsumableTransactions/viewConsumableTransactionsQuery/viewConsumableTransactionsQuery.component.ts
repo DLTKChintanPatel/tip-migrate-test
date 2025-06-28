@@ -1,0 +1,92 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import {UIRouter} from '@uirouter/angular';
+import { ViewConsumableTransactionsQueryService } from './viewConsumableTransactionsQuery.service';
+import {ViewConsumableTransactionsDomain} from '../viewConsumableTransactions.domain';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
+import BaseComponentController from '../../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GtInventoryTransListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInventoryTransListRequestDTO.model';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { ConsumableInventoryFindFormComponent } from '../../../../common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
+
+@Component({
+	selector: 'view-consumable-transactions-query',
+	templateUrl: './viewConsumableTransactionsQuery.html'
+  })
+export class ViewConsumableTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
+    viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ViewConsumableTransactionsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    uiRouter: UIRouter;
+    
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(WorkOrderFindFormComponent) workOrderFindForm : WorkOrderFindFormComponent;
+    @ViewChild(ConsumableInventoryFindFormComponent) consumableInventoryFindForm : ConsumableInventoryFindFormComponent;
+
+    workOrderMRUValues: string[];
+    constructor(viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService, angularDataService: AngularDataService, 
+        viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("viewConsumableTransactionsQuery", angularDataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+        
+        this.viewConsumableTransactionsQueryService = viewConsumableTransactionsQueryService;
+        this.angularDataService = angularDataService;
+        this.domain = viewConsumableTransactionsDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.uiRouter = uiRouter;
+        this.vari = this.angularDataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    openWorkOrderFindForm() {
+        this.workOrderFindForm.showFindForm()
+    }
+
+    workOrderFindFormClickOk(data: WorkOrderFindFormEvent) {
+        this.domain.queryData.workOrder = data.workOrder;
+    }
+
+    openConsumableInventoryFindForm() {
+        this.consumableInventoryFindForm.showFindForm();
+    }
+
+    consumableInventoryFindFormClickOk(data) {
+        this.domain.queryData.itemNumber = data[0].itemNumber;
+    }
+
+    queryData(){
+        if (this.domain.queryData.workOrder) {
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+        }
+        let params : GtInventoryTransListRequestDTO= {
+            ...this.domain.queryData,
+            businessUnit: this.userData.businessUnit,
+        };
+        this.viewConsumableTransactionsQueryService.getViewConsumableTransactionsList(params).subscribe(data =>{
+            if (data?.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = data.viewConsumableTransactionsList ? data.viewConsumableTransactionsList : [];
+                this.domain.currentSelectedRecord = {};
+                this.domain.gridSettings = {};
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+            }
+        });
+    }
+
+}

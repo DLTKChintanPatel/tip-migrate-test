@@ -1,0 +1,77 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_locationToFactory">
+    <div class="row ">
+        <div class="col-md-8 col-xs-12">
+            <button id='locationToFactoryRelationResultButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()" 
+                (click)="insertMultipleRelation()">
+                {{vari[0].INSERT_MULTIPLE}}
+            </button>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='locationToFactoryRelationResultButton2' class="btn" [attr.title]="vari[0].NEW" [disabled]="disabledCreateRelation()"
+                    (click)="addRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='locationToFactoryRelationResultButton3' class="btn" [attr.title]="vari[0].DELETE" [disabled]="disabledDeleteRelation()"
+                    (click)="openDeleteRelationConfirmation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='locationToFactoryRelationResultButton4' class="btn" [attr.title]="vari[0].SAVE" [disabled]="disableSaveRelation()"
+                    (click)="saveButtonClicked()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='locationToFactoryRelationResultButton5' class="btn" [attr.title]="vari[0].CANCEL" [disabled]="disableSaveRelation()"
+                    (click)="cancelRelationChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid #relationGrid
+                [gridContainer]="relationGridContainer"
+                [gridConfig]="relationGridConfig"
+                [results]="relationGridData" 
+                [stateGenericName]="relationGridGenericName"
+                [gridHelper]="relationGridHelper"
+                [templates]="[
+                    {templateName: 'factoryCodeViewTemplate', template: factoryCodeViewTemplate},
+                    {templateName: 'factoryCodeEditTemplate', template: factoryCodeEditTemplate},
+                ]"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #factoryCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="showFindFormEllipsis(options.data)" 
+            class="fa fa-ellipsis-v pull-right cell-findform" 
+            (click)="openGridFactoryFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<ng-template #factoryCodeEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.data.factoryCode" 
+            [maxLength]="10" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}" 
+            (onValueChanged)="onFactoryValueChanged($event, options)">
+        </dx-text-box>
+        <i *ngIf="showFindFormEllipsis(options.data)" 
+            class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" 
+            (click)="openGridFactoryFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-factory-find-form *ngIf="factoryFindForm.componentLoaded"
+    [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)">
+</tip-factory-find-form>

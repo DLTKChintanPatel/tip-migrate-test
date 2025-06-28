@@ -1,0 +1,38 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="col-md-8 col-sm-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-12 has-feedback">
+                            <label class="wrap-lablel" attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].PROGRAM_CODE}}</label>
+                            <input id='programToNcrApprovalRelationQuery1' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.programCode" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '7cf0d7a538709d22ac2dc11742c808b866fb8f10665089ff1a8d017f0c24209a:0')">
+                            <span (click)="openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="wrap-lablel" attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].DESCRIPTION}}</label>
+                            <input id='programToNcrApprovalRelationQuery2' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.programDesc" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '7cf0d7a538709d22ac2dc11742c808b866fb8f10665089ff1a8d017f0c24209a:1')" >
+                        </div>
+                        <div class="col-md-12">
+                            <label>{{vari[0].NCR_REL_APPROVING_PROGRAM}}</label>
+                            <dx-check-box id='programToNcrApprovalRelationQueryCheckbox1' 
+                                [(ngModel)]="domain.queryData.useProgramMrbAppr" (onValueChanged)="checkBoxToggled($event)"
+                                (focus)="helpModalListener(vari[0].NCR_REL_APPROVING_PROGRAM, 'Use_Program_to_NCR', '7cf0d7a538709d22ac2dc11742c808b866fb8f10665089ff1a8d017f0c24209a:2')" >
+                            </dx-check-box>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-program-find-form [lang]="vari[0]" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>

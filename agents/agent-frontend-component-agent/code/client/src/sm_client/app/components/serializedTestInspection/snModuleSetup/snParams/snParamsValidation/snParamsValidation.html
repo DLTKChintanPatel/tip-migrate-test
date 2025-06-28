@@ -1,0 +1,477 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">   
+        <div class="col-md-6 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].VALIDATION_CODES}}">{{vari[0].VALIDATION_CODES}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5 col-sm-12 col-xs-12 ">
+                        <label attr.title="{{vari[0].O_TO_TURN_VALIDATIONS_OFF}}" (focus)="helpModalListener(vari[0].O_TO_TURN_VALIDATIONS_OFF, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:0')" >{{vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
+                        <label attr.title="{{vari[0].L_TO_TURN_LOOKUPS_ON}}" (focus)="helpModalListener(vari[0].L_TO_TURN_LOOKUPS_ON, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:1')" >{{vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                        <label attr.title="{{vari[0].V_TO_TURN_VALIDATIONS_ON}}" (focus)="helpModalListener(vari[0].V_TO_TURN_VALIDATIONS_ON, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:2')" >{{vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
+                        <label attr.title="{{vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}" (focus)="helpModalListener(vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:3')" >{{vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
+                        <label attr.title="{{vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}" (focus)="helpModalListener(vari[0].D_TO_DISABLE_USE_OF_THE_FIELD, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:4')" >{{vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}</label>
+                    </div>
+                    <div class="col-md-7 col-sm-12 col-xs-12">
+                       <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <label >{{ vari[0].PART_NUMBER }}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select id='snParamsValidationDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.pnValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                (focus)="helpModalListener(vari[0].PART_NUMBER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:5')">
+                                    <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                </select>
+                            </div>
+                       </div>
+                       <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <label >{{ vari[0].WORK_ORDER }}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select id='snParamsValidationDropdown2' class="form-control" [(ngModel)]="domain.selectedListRow.woValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                (focus)="helpModalListener(vari[0].WORK_ORDER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:6')">
+                                    <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                </select>
+                            </div>
+                       </div>
+                       <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <label >{{ vari[0].DEFECT_CODE }}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select id='snParamsValidationDropdown3' class="form-control" [(ngModel)]="domain.selectedListRow.defectValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                (focus)="helpModalListener(vari[0].DEFECT_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:7')">
+                                    <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <label >{{ vari[0].OPERATOR }}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select id='snParamsValidationDropdown4' class="form-control" [(ngModel)]="domain.selectedListRow.employeeValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                (focus)="helpModalListener(vari[0].OPERATOR, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:8')">
+                                    <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <label >{{ vari[0].OPERATION_CODE }}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select id='snParamsValidationDropdown5' class="form-control" [(ngModel)]="domain.selectedListRow.operationValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:9')">
+                                    <option *ngFor="let x of ['O','L','V']" [value]="x">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <label >{{ vari[0].WORK_CENTER }}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select id='snParamsValidationDropdown6' class="form-control" [(ngModel)]="domain.selectedListRow.workCenterValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                (focus)="helpModalListener(vari[0].WORK_CENTER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:10')">
+                                    <option *ngFor="let x of ['O','L','V','N','D']" [value]="x">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <label >{{ vari[0].PHANTOM_NEXT_ASSEMBLY }}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select id='snParamsValidationDropdown7' class="form-control" [(ngModel)]="domain.selectedListRow.validatePhantomNextAssembly" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                (focus)="helpModalListener(vari[0].PHANTOM_NEXT_ASSEMBLY, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:11')">
+                                    <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <label >{{ vari[0].CONTRACT }}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select id='snParamsValidationDropdown8' class="form-control" [(ngModel)]="domain.selectedListRow.contractValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].CONTRACT, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:12')">
+                                    <option *ngFor="let x of ['O','L','V','N','D']" [value]="x">{{x}}</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                               <label >{{vari[0].LOCK}}</label> 
+                               <input id='snParamsValidation1' type="checkbox" [(ngModel)]="domain.selectedListRow.lockContractFld" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].LOCK, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:13')">
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <label >{{ vari[0].PROJECT }}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select id='snParamsValidationDropdown9' class="form-control" [(ngModel)]="domain.selectedListRow.projectValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PROJECT, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:14')">
+                                    <option *ngFor="let x of ['O','L','V','N','D']" [value]="x">{{x}}</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label >{{vari[0].LOCK}}</label><input id='snParamsValidation2' type="checkbox" [(ngModel)]="domain.selectedListRow.lockProjectFld" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].LOCK, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:15')">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].COMPONENT_DETAILS_TEST_INSPECTION_SCREEN}}">{{vari[0].COMPONENT_DETAILS_TEST_INSPECTION_SCREEN}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].HEAT_CODE }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown10' class="form-control" [(ngModel)]="domain.selectedListRow.componentHeatValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:16')">
+                                        <option *ngFor="let x of ['O','D']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].PART_NUMBER }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown11' class="form-control" [(ngModel)]="domain.selectedListRow.componentValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:17')">
+                                        <option *ngFor="let x of ['O','L','V','N','D']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].TRACE_CODE }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown12' class="form-control" [(ngModel)]="domain.selectedListRow.componentTraceValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:18')">
+                                        <option *ngFor="let x of ['O','D']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].SERIAL_NUMBER }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown13' class="form-control" [(ngModel)]="domain.selectedListRow.componentSnValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:19')">
+                                        <option *ngFor="let x of ['O','D']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].DATE_CODE }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown14' class="form-control" [(ngModel)]="domain.selectedListRow.componentDateValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].DATE_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:20')">
+                                        <option *ngFor="let x of ['O','D']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].SUPPLIER }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown15' class="form-control" [(ngModel)]="domain.selectedListRow.supplierValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SUPPLIER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:21')">
+                                        <option *ngFor="let x of ['O','L','V','N','D']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].LOT_CODE }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown16' class="form-control" [(ngModel)]="domain.selectedListRow.componentLotValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].LOT_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:22')">
+                                        <option *ngFor="let x of ['O','D']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].REFERENCE_DESIGNATOR }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown17' class="form-control" [(ngModel)]="domain.selectedListRow.componentRefDesigValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].REFERENCE_DESIGNATOR, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:23')">
+                                        <option *ngFor="let x of ['O','D']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].TRACEABLE_CONFIGURATION_MANAGMENT}}">{{vari[0].TRACEABLE_CONFIGURATION_MANAGMENT}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].HEAT_CODE }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown18' class="form-control" [(ngModel)]="domain.selectedListRow.heatCodeValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:24')">
+                                        <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].RECEIVER_NUMBER }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown19' class="form-control" [(ngModel)]="domain.selectedListRow.receiverValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:25')">
+                                        <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].TRACE_CODE }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown20' class="form-control" [(ngModel)]="domain.selectedListRow.traceCodeValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:26')">
+                                        <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].DATE_CODE }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown21' class="form-control" [(ngModel)]="domain.selectedListRow.dateCodeValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].DATE_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:27')">
+                                        <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].WORK_ORDER }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown22' class="form-control" [(ngModel)]="domain.selectedListRow.lowerWorkOrderValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:28')">
+                                        <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].LOT_CODE }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown23' class="form-control" [(ngModel)]="domain.selectedListRow.lotCodeValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].LOT_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:29')">
+                                        <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].SHELF_LIFE_WIP_EXPIRATION }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown24' class="form-control" [(ngModel)]="domain.selectedListRow.shelfLifeWipExpireValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SHELF_LIFE_WIP_EXPIRATION, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:30')">
+                                        <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].SHELF_LIFE_EXPIRATION }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown25' class="form-control" [(ngModel)]="domain.selectedListRow.shelfLifeExpireValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SHELF_LIFE_EXPIRATION, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:31')">
+                                        <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3">
+                                    <label >{{ vari[0].INVENTORY_ITEM_NUMBER }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown26' class="form-control" [(ngModel)]="domain.selectedListRow.inventoryItemNumberValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].INVENTORY_ITEM_NUMBER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:32')">
+                                        <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                                
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].TOOL_USAGE_CONTROL}}">{{vari[0].TOOL_USAGE_CONTROL}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-9">
+                                    <label >{{ vari[0].TOOL_NUMBER }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown27' class="form-control" [(ngModel)]="domain.selectedListRow.gageValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].TOOL_NUMBER, 'Requirement_Verification', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:33')">
+                                        <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-9">
+                                    <label >{{ vari[0].VALIDATE_NUMBERS_OF_TOOLS_ENTERED }}</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select id='snParamsValidationDropdown28' class="form-control" [(ngModel)]="domain.selectedListRow.toolNumbersEntered" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                    (focus)="helpModalListener(vari[0].VALIDATE_NUMBERS_OF_TOOLS_ENTERED, 'Requirement_Verification', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:34')">
+                                        <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-6 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].INTERNAL_ASSEMBLY}}">{{vari[0].INTERNAL_ASSEMBLY}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12 col-sm-12 col-xs-12 ">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-8 col-sm-8 col-xs-9">
+                                <label style="float:right" >{{vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_COMBO}}</label>
+                            </div>
+                            <div class="col-md-4 col-sm-4 col-xs-3 ">
+                                <select id='snParamsValidationDropdown29' class="form-control" [(ngModel)]="domain.selectedListRow.snUniqueOrSnPn" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                (focus)="helpModalListener(vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_COMBO, 'Internal_Assembly_Unq_SN', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:35')">
+                                    <option *ngFor="let x of serialPartNumberOptions" [value]="x.id">{{x.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].ALL_SCREEN_EXCEPT_CM}}">{{vari[0].ALL_SCREEN_EXCEPT_CM}}</legend>
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-9 col-sm-8 col-xs-10">
+                                            <label style="float:right" >{{vari[0].SERIALIZED_ASSEMBLY_VALIDATION}}</label>
+                                        </div>
+                                        <div class="col-md-3 col-sm-4 col-xs-2 ">
+                                            <select id='snParamsValidationDropdown30' class="form-control" [(ngModel)]="domain.selectedListRow.snValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SERIALIZED_ASSEMBLY_VALIDATION, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:36')">
+                                                <option *ngFor="let x of ['O','L','V']" [value]="x">{{x}}</option>
+                                            </select>       
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].TRACEABLE_CONFIGURATION_MANAGMENT}}">{{vari[0].TRACEABLE_CONFIGURATION_MANAGMENT}}</legend>
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-9 col-sm-8 col-xs-10">
+                                            <label style="float:right" >{{vari[0].UPPER_LEVEL_SERIALIZED_ASSEMBLY}}</label>
+                                        </div>
+                                        <div class="col-md-3 col-sm-4 col-xs-2 ">
+                                            <select id='snParamsValidationDropdown31' class="form-control" [(ngModel)]="domain.selectedListRow.cnfgUSnValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].UPPER_LEVEL_SERIALIZED_ASSEMBLY, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:37')">
+                                                <option *ngFor="let x of ['O','L','V']" [value]="x">{{x}}</option>
+                                            </select>       
+                                        </div>
+                                    </div>
+                                    <fieldset class="scheduler-border">
+                                        <div class="row margin-btn-rows">
+                                            <div class="col-md-9 col-sm-8 col-xs-10">
+                                                <label style="float:right" >{{vari[0].LOWER_LEVEL_SERIALIZED_ASSEMBLY}}</label>
+                                            </div>
+                                            <div class="col-md-3 col-sm-4 col-xs-2 ">
+                                                <select id='snParamsValidationDropdown32' class="form-control" [(ngModel)]="domain.selectedListRow.cnfgLSnValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].LOWER_LEVEL_SERIALIZED_ASSEMBLY, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:38')">
+                                                    <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                                </select>       
+                                            </div>
+                                        </div>
+                                        <div class="row margin-btn-rows">
+                                            <div class="col-md-9 col-sm-8 col-xs-10">
+                                                <label style="float:right" >{{vari[0].ALSO_VALIDATE_USING_SERIAL_NUMBERS_ENTERED_IN_RECEIVING_INSPECTION}}</label>
+                                            </div>
+                                            <div class="col-md-3 col-sm-4 col-xs-2 ">
+                                                <input id='snParamsValidation3' type="checkbox" [(ngModel)]="domain.selectedListRow.useSnFromRi" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALSO_VALIDATE_USING_SERIAL_NUMBERS_ENTERED_IN_RECEIVING_INSPECTION, 'Also_Validate_Using_Serial_Numbers_Entered', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:39')">  
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset class="scheduler-border">
+                                        <div class="row margin-btn-rows">
+                                            <div class="col-md-9 col-sm-8 col-xs-10">
+                                                <label style="float:right" >{{vari[0].ALLOW_A_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_MULTIPLE_LOWER_LEVEL_CONFIGS}}</label>
+                                            </div>
+                                            <div class="col-md-3 col-sm-4 col-xs-2 ">
+                                                    <input id='snParamsValidation4' type="checkbox" [(ngModel)]="domain.selectedListRow.allowDupLl" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALLOW_A_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_MULTIPLE_LOWER_LEVEL_CONFIGS, 'Allow_Unique_serial_config_Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:40')">    
+                                            </div>
+                                        </div>
+                                        <div class="row margin-btn-rows">
+                                            <div class="col-md-9 col-sm-8 col-xs-10">
+                                                <label style="float:right" >{{vari[0].PERFORM_NON_NULL_VALIDATION_WHEN_POSTING_OR_APPLYING_CHANGES_TO_A_CONFIGURATION__INSTEAD_OF_WAITING_UNITL_PRESSING_COMPLETE_BUTTON}}</label>
+                                            </div>
+                                            <div class="col-md-3 col-sm-4 col-xs-2 ">
+                                                <input id='snParamsValidation5' type="checkbox" [(ngModel)]="domain.selectedListRow.validateConfigAfterChange" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PERFORM_NON_NULL_VALIDATION_WHEN_POSTING_OR_APPLYING_CHANGES_TO_A_CONFIGURATION__INSTEAD_OF_WAITING_UNITL_PRESSING_COMPLETE_BUTTON, 'Perform_Validation_when_Applying', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:41')">  
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].CUSTOMER_ASSEMBLY}}">{{vari[0].CUSTOMER_ASSEMBLY}}</legend>
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-8 col-sm-8 col-xs-9">
+                                            <label style="float:right" >{{vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_NUMBER_COMB}}</label>
+                                        </div>
+                                        <div class="col-md-4 col-sm-4 col-xs-3 ">
+                                            <select id='snParamsValidationDropdown33' class="form-control" [(ngModel)]="domain.selectedListRow.csnUniqOrSnPn" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_NUMBER_COMB, 'Customer_Assembly_Unique_Serial_Number', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:42')">
+                                                <option *ngFor="let x of serialPartNumberOptions" [value]="x.id">{{x.name}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-9 col-sm-8 col-xs-10">
+                                            <label style="float:right" >{{vari[0].SERIALIZED_ASSEMBLY_DUPLICATION}}</label>
+                                        </div>
+                                        <div class="col-md-3 col-sm-4 col-xs-2 ">
+                                            <select id='snParamsValidationDropdown34' class="form-control" [(ngModel)]="domain.selectedListRow.custSnValidate" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SERIALIZED_ASSEMBLY_DUPLICATION, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:43')">
+                                                <option *ngFor="let x of ['O','L','V','N']" [value]="x">{{x}}</option>
+                                            </select>       
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12">
+                                <fieldset class="scheduler-border">
+                                    <legend class="scheduler-border" attr.title="{{vari[0].GENERAL_PROCESSING}}">{{vari[0].GENERAL_PROCESSING}}</legend>
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-9 col-sm-8 col-xs-10">
+                                            <label style="float:right" >{{vari[0].ALLOW_PHANTOM_PART_SERIAL_NUMBER_ASSIGNMENT}}</label>
+                                        </div>
+                                        <div class="col-md-3 col-sm-4 col-xs-2 ">
+                                            <input id='snParamsValidation6' type="checkbox" [(ngModel)]="domain.selectedListRow.allowPhantomSnAssign" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" 
+                                            (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALLOW_PHANTOM_PART_SERIAL_NUMBER_ASSIGNMENT, 'Allow_Phantom_Part_SN_Assignment', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:44')">     
+                                        </div>
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-9 col-sm-8 col-xs-10">
+                                            <label style="float:right" >{{vari[0].ALLOW_SUPPRESSION_OF_EXTERNALLY_MANAGED_PART_NUMBERS}}</label>
+                                        </div>
+                                        <div class="col-md-3 col-sm-4 col-xs-2 ">
+                                            <input id='snParamsValidation7' type="checkbox" [(ngModel)]="domain.selectedListRow.allowSuppressExtParts" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="!domain.setScreenAccess()" 
+                                            (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALLOW_SUPPRESSION_OF_EXTERNALLY_MANAGED_PART_NUMBERS, 'Allow_Suppression_Externally_Managed', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:45')">     
+                                        </div>
+                                    </div>
+                                    <div class="row margin-btn-rows">
+                                        <div class="col-md-9 col-sm-8 col-xs-10">
+                                            <label style="float:right" >{{vari[0].ALLOW_MORE_SERIAL_NUMBER_ASSIGNMENTS_THAN_WO_QTY}}</label>
+                                        </div>
+                                        <div class="col-md-3 col-sm-4 col-xs-2 ">
+                                            <select id='snParamsValidationDropdown35' class="form-control" [(ngModel)]="domain.selectedListRow.snGtrThanWoQty" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" 
+                                            (focus)="helpModalListener(vari[0].ALLOW_MORE_SERIAL_NUMBER_ASSIGNMENTS_THAN_WO_QTY, 'Allow_More_Serial_Number_Entries', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:46')">                            
+                                                <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                                            </select>      
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>

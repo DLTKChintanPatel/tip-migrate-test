@@ -1,0 +1,198 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2023
+    mods by: Enosis
+       date: 11/03/2023
+   versions: 10.18
+      issue: 1939820
+       desc: - Add menu item access record for "MD -> Data Relations -> Location to Factory Code, and Location to Work Center".
+			 - Create G_LOCATION_FACTORY_REL, and G_LOCATION_WORK_CENTER_REL tables.
+			 - Add USE_LOCATION_FACTORY_REL column in the AM_TYPE, CA_TYPE, CA_TYPE_HIST, DM_TYPE, DM_TYPE_HIST, IP_TYPE, NC_TYPE, NC_TYPE_HIST, and RI_SETUP tables.
+			 - Add USE_LOCATION_WORK_CENTER_REL column in the CA_TYPE, CA_TYPE_HIST, NC_TYPE, and NC_TYPE_HIST tables.
+*/
+
+DECLARE @filename varchar(10);
+DECLARE @res int;
+DECLARE @cnt int;
+DECLARE @ex int;
+DECLARE @dupKey int;
+
+SELECT @filename = 'm231103b';
+EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.18';
+IF @res = 1
+BEGIN
+	PRINT 'skipped ' + @filename;
+	RETURN;
+END;
+
+ELSE
+BEGIN
+	PRINT 'execute ' + @filename;
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	
+	SELECT @cnt = COUNT(*) FROM AC_MENU_WEB WHERE MENU_ID = 1162;
+	IF @cnt < 1
+    BEGIN
+        INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
+       	VALUES (1162, 'MD', 72, 953, 'F', 'frmLocationToFactoryCode', 'LOCATION_TO_FACTORY_CODE');
+    END;
+	
+	SELECT @cnt = COUNT(*) FROM AC_MENU_WEB WHERE MENU_ID = 1163;
+	IF @cnt < 1
+    BEGIN
+        INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
+       	VALUES (1163, 'MD', 73, 953, 'F', 'frmLocationToWorkCenter', 'LOCATION_TO_WORK_CENTER');
+    END;
+	
+	SET @ex = dbo.tableExists('G_LOCATION_FACTORY_REL');
+	IF @ex < 1
+	BEGIN
+		CREATE TABLE G_LOCATION_FACTORY_REL (
+			G_LOCATION_FACTORY_REL_PK NUMERIC(10, 0) IDENTITY(1, 1) NOT NULL,
+			LOCATE_CODE NVARCHAR(60) NOT NULL,
+			FACTORY_CODE NVARCHAR(10) NOT NULL,
+			BUSINESS_UNIT NVARCHAR(3) NOT NULL,
+			ORIG_BUSINESS_UNIT NVARCHAR(3) NOT NULL,
+			WHO_MODIFIED NVARCHAR(8),
+			DATE_MODIFIED DATETIME,
+			CONSTRAINT G_LOCATION_FACTORY_REL_PK PRIMARY KEY (G_LOCATION_FACTORY_REL_PK)
+		);
+	END;
+
+	SET @ex = dbo.indexExists('G_LOCATION_FACTORY_REL', 'G_LOCATION_FACTORY_REL001');
+	IF @ex < 1
+	BEGIN
+		SELECT @dupKey = COUNT(*)
+		FROM (
+		SELECT COUNT(*) as counts FROM G_LOCATION_FACTORY_REL  GROUP BY LOCATE_CODE, FACTORY_CODE, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+
+		IF @dupKey > 0
+			BEGIN
+				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_LOCATION_FACTORY_REL table has multiple records for LOCATE_CODE, FACTORY_CODE, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+			END;
+
+	    CREATE UNIQUE INDEX G_LOCATION_FACTORY_REL001 ON G_LOCATION_FACTORY_REL (LOCATE_CODE, FACTORY_CODE, BUSINESS_UNIT);
+	END;
+	
+	SET @ex = dbo.tableExists('G_LOCATION_WORK_CENTER_REL');
+	
+	IF @ex < 1
+	BEGIN
+		CREATE TABLE G_LOCATION_WORK_CENTER_REL (
+			G_LOCATION_WORK_CENTER_REL_PK NUMERIC(10, 0) IDENTITY(1, 1) NOT NULL,
+			LOCATE_CODE NVARCHAR(60) NOT NULL,
+			WORK_CENTER NVARCHAR(30) NOT NULL,
+			BUSINESS_UNIT NVARCHAR(3) NOT NULL,
+			ORIG_BUSINESS_UNIT NVARCHAR(3) NOT NULL,
+			WHO_MODIFIED NVARCHAR(8),
+			DATE_MODIFIED DATETIME,
+			CONSTRAINT G_LOCATION_WORK_CENTER_REL_PK PRIMARY KEY (G_LOCATION_WORK_CENTER_REL_PK)
+		);
+	END;
+
+	SET @ex = dbo.indexExists('G_LOCATION_WORK_CENTER_REL', 'G_LOCATION_WORK_CENTER_REL001');
+	IF @ex < 1
+	BEGIN
+		SELECT @dupKey = COUNT(*)
+		FROM (
+		SELECT COUNT(*) as counts FROM G_LOCATION_WORK_CENTER_REL  GROUP BY LOCATE_CODE, WORK_CENTER, BUSINESS_UNIT
+		) AS record_counts
+		WHERE record_counts.counts > 1;
+
+		IF @dupKey > 0
+			BEGIN
+				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_LOCATION_WORK_CENTER_REL table has multiple records for LOCATE_CODE, WORK_CENTER, BUSINESS_UNIT combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+			END;
+
+	    CREATE UNIQUE INDEX G_LOCATION_WORK_CENTER_REL001 ON G_LOCATION_WORK_CENTER_REL (LOCATE_CODE, WORK_CENTER, BUSINESS_UNIT);
+	END;
+	
+	SET @ex = dbo.columnExists('AM_TYPE', 'USE_LOCATION_FACTORY_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE AM_TYPE ADD USE_LOCATION_FACTORY_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	SET @ex = dbo.columnExists('CA_TYPE', 'USE_LOCATION_FACTORY_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE CA_TYPE ADD USE_LOCATION_FACTORY_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	SET @ex = dbo.columnExists('CA_TYPE', 'USE_LOCATION_WORK_CENTER_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE CA_TYPE ADD USE_LOCATION_WORK_CENTER_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	SET @ex = dbo.columnExists('CA_TYPE_HIST', 'USE_LOCATION_FACTORY_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE CA_TYPE_HIST ADD USE_LOCATION_FACTORY_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	SET @ex = dbo.columnExists('CA_TYPE_HIST', 'USE_LOCATION_WORK_CENTER_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE CA_TYPE_HIST ADD USE_LOCATION_WORK_CENTER_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	SET @ex = dbo.columnExists('DM_TYPE', 'USE_LOCATION_FACTORY_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE DM_TYPE ADD USE_LOCATION_FACTORY_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	SET @ex = dbo.columnExists('DM_TYPE_HIST', 'USE_LOCATION_FACTORY_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE DM_TYPE_HIST ADD USE_LOCATION_FACTORY_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	SET @ex = dbo.columnExists('IP_TYPE', 'USE_LOCATION_FACTORY_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE IP_TYPE ADD USE_LOCATION_FACTORY_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	SET @ex = dbo.columnExists('NC_TYPE', 'USE_LOCATION_FACTORY_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE NC_TYPE ADD USE_LOCATION_FACTORY_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	SET @ex = dbo.columnExists('NC_TYPE', 'USE_LOCATION_WORK_CENTER_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE NC_TYPE ADD USE_LOCATION_WORK_CENTER_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	SET @ex = dbo.columnExists('NC_TYPE_HIST', 'USE_LOCATION_FACTORY_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE NC_TYPE_HIST ADD USE_LOCATION_FACTORY_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	SET @ex = dbo.columnExists('NC_TYPE_HIST', 'USE_LOCATION_WORK_CENTER_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE NC_TYPE_HIST ADD USE_LOCATION_WORK_CENTER_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	SET @ex = dbo.columnExists('RI_SETUP', 'USE_LOCATION_FACTORY_REL');
+	IF @ex < 1
+	BEGIN
+		ALTER TABLE RI_SETUP ADD USE_LOCATION_FACTORY_REL NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+	END;
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+	EXECUTE update_end_step @p_update_filename = @filename;
+END;
+
+GO

@@ -1,0 +1,153 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" title="{{vari[0].APPROVAL_TYPE}}">{{vari[0].APPROVAL_TYPE}}</label>
+            <input type="text" id="planningApprovalType" maxlength="50" class="form-control" [(ngModel)]="record.planningApprovalType" [disabled]="disabledState.approvalType" (change)="valueChanged()" capitalize="true"
+            (focus)="helpModalListener(vari[0].APPROVAL_TYPE,'Planning_Approval_Type', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:0')" >
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+            <input id='planningApprovalTypeFormView1' type="text" class="form-control" maxlength="240" [(ngModel)]="record.planningApprovalDesc" [disabled]="disabledState.approvalDesc" (change)="valueChanged()"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:1')" >
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" title="{{vari[0].BUSINESS_UNIT}}">{{vari[0].BUSINESS_UNIT}}</label>
+            <input id='planningApprovalTypeFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" [disabled]="true"
+            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:2')" >
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+            <input id='planningApprovalTypeFormView3' type="text" class="form-control" [(ngModel)]="record.whoModified" [disabled]="true"
+            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:3')" >
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+            <input id='planningApprovalTypeFormView4' type="text" class="form-control" value="{{record.dateModified | date:'MM/dd/yyyy hh:mm a'}}" [disabled]="true"
+            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ad2abbc8ce3d8140ee418c1ecfde57fb6b008b254c59fde7cdc9c59684bd2adf:4')" >
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 equal-margin">
+            <input id='planningApprovalTypeFormView1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                   [disabled]="isDisable()"
+                   [(ngModel)]="record.requireCompleteCm" (ngModelChange)="valueChanged()"/>
+            <label>{{vari[0].REQUIRE_COMPLETE_CM_RECORD_FOR_MFG_PLAN_REVISION_APPROVAL}}</label>
+        </div>
+    </div>
+    <!-- Planning approval type notification template integration -->
+    <div class="row">
+        <div class="col-md-12 equal-margin">
+            <input id='planningApprovalTypeFormView5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                   [disabled]="isDisable()"
+                   [(ngModel)]="record.sendEmailAtStatusWaiting" (ngModelChange)="valueChanged()"/>
+            <label>{{vari[0].SEND_EMAIL_WHEN_APPROVAL_INITIATED_AT_STATUS_WAITING}}</label>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 equal-margin">
+            <input id='planningApprovalTypeFormView6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                   [disabled]="isDisable()"
+                   [(ngModel)]="record.activateParallelEmail" (ngModelChange)="valueChanged()"/>
+            <label>{{vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}</label>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="col-md-12 col-sm-12">
+                <label>{{vari[0].MFG_PLAN_NOTIFICATION_TEMPLATE}}</label>
+            </div>
+            <div class="col-md-12 col-sm-12">
+                <input id="notifiTemplt1" type="text" class="form-control" [(ngModel)]="record.mfgPlanNotiTemplt"
+                    (ngModelChange)="valueChanged()" [disabled]="isDisable()" (focus)="helpModalListener(vari[0].MFG_PLAN_NOTIFICATION_TEMPLATE, 'MFG_Plan_Notification_Template')" />
+                <span (click)="openNotificationTemplateFindForm('mfgPlanNotiTemplt', 'PLAN_APPR_TYPE_MFG')"
+                    *ngIf="!isDisable()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="col-md-12 col-sm-12">
+                <label>{{vari[0].WORK_ORDER_NOTIFICATION_TEMPLATE}}</label>
+            </div>
+            <div class="col-md-12 col-sm-12">
+                <input id="notifiTemplt2" type="text" class="form-control" [(ngModel)]="record.workOrderNotiTemplt"
+                    (ngModelChange)="valueChanged()" [disabled]="isDisable()" (focus)="helpModalListener(vari[0].WORK_ORDER_NOTIFICATION_TEMPLATE, 'Work_Order_Notification_Template')" />
+                <span (click)="openNotificationTemplateFindForm('workOrderNotiTemplt', 'PLAN_APPR_TYPE_WO')"
+                    *ngIf="!isDisable()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+    </div>
+
+</div>
+<hr>
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_projectToProgram">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4"></div>
+        <div class="col-md-4"></div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='planningApprovalTypeFormViewButton1' class="btn" title="{{vari[0].NEW}}" [disabled]="disableBtn.New"
+                    (click)="newRecord()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='planningApprovalTypeFormViewButton2' class="btn" title="{{vari[0].DELETE}}" [disabled]="disableBtn.Delete || isReadOnlyAppr(currentSelectedRecord)"
+                    (click)="deleteRecord()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='planningApprovalTypeFormViewButton3' class="btn" title="{{vari[0].SAVE}}" [disabled]="disableBtn.Accept"
+                    (click)="acceptChange()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='planningApprovalTypeFormViewButton4' class="btn" title="{{vari[0].CANCEL}}" [disabled]="disableBtn.Cancel"
+                    (click)="cancelChange()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="approval-group-relation">
+        <tip-grid 
+            [gridContainer]="gridListContainer"
+            [gridConfig]="gridConfig"
+            [results]="gridData"
+            [templates]="[
+                {templateName: 'approvalGroupViewTemplate', template: approvalGroupViewTemplate},
+                {templateName: 'approvalGroupEditTemplate', template: approvalGroupEditTemplate},
+            ]"
+            [lang]="vari[0]">
+        </tip-grid>
+    </div>
+</div>
+
+<ng-template #approvalGroupViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="record.rStatus != 'I' && !readOnly && (!options.data || options.data.businessUnit == userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, currentSelectedRecord.gPlanApprTypeApprGrpPk)"></i>
+    </div>
+</ng-template>
+
+<ng-template #approvalGroupEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="customEditField.approvalGroup" [maxLength]="8" (onValueChanged)="onApprovalValueChanged($event)" [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="record.rStatus != 'I' && !readOnly && (!options.data || !options.data.businessUnit || options.data.businessUnit == userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, currentSelectedRecord.gPlanApprTypeApprGrpPk)"></i>
+    </div>
+</ng-template>
+<tip-reassignee-find-form [lang]="vari[0]" fromModuleScreen="PLANNING_APPROVAL_TYPE" [approvalOnly]="true"
+    [parentScope]="this" (onOkClicked)="approvalGroupClickOk($event)">
+</tip-reassignee-find-form>
+
+<tip-notification-template-find-form 
+    [lang]="vari[0]"
+    [moduleType]="notificationTemplateType"
+    [templateDescriptionFromParent]="alreadySelectedTemplateDescription"
+    (onOkClicked)="notificationTemplateGridClickOK($event)"
+    *ngIf="notificationTemplateFindForm.componentLoaded">
+</tip-notification-template-find-form>

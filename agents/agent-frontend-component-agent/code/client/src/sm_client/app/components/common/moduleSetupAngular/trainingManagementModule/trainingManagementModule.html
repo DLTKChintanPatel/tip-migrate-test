@@ -1,0 +1,91 @@
+<!-- --ignore-html-conversion -->
+<div #trainingManagementModule class="modal" id="trainingManagementModule" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center"><b> {{ vari[0].TRAININGMANAGEMENT_SETUP }} </b></h5>
+            </div>
+            <div class="modal-body">
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border"><b> {{vari[0].GENERAL_TM_SETUP}} </b></legend>
+                    <div class="row equal-margin">
+                        <div class="col-md-12">
+                            <label>
+                                <dx-check-box id="modSpecificMotd" [(value)]="checkboxFields.modSpecificMotd" [disabled]="viewOnlyUser" (onValueChanged)="checkBoxToggled('modSpecificMotd')"></dx-check-box>
+                                {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border"><b> {{vari[0].PERSONNEL_MASTER_AND_CLASS_SCHEDULING_VIEW_EDIT_ALLOWANCES}} </b></legend>
+                    <div class="row equal-margin">
+                        <div class="col-sm-4">
+                            <label><input id='trainingManagementModule1' type="radio" [disabled]="viewOnlyUser" [(ngModel)]="trainingManagement.personnelAccess" [value]="0" />{{
+                                vari[0].ALLOW_ONLY_LOGIN_PERSONNEL_ID }}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <label><input id='trainingManagementModule2' type="radio" [disabled]="viewOnlyUser" [(ngModel)]="trainingManagement.personnelAccess" [value]="1" />{{
+                                vari[0].ALLOW_ONLY_DEPARTMENT }}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <label><input id='trainingManagementModule3' type="radio" [disabled]="viewOnlyUser" [(ngModel)]="trainingManagement.personnelAccess" [value]="2" />{{
+                                vari[0].NO_RESTRICTION }}</label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border"><b> {{vari[0].CLASS_SCHEDULING}} </b></legend>
+                    <div class="row equal-margin">
+                        <div class="col-md-12">
+                            <div>
+                                <label>
+                                    <dx-check-box id="editInstructorInfo" [(value)]="checkboxFields.editInstructorInfo" [disabled]="viewOnlyUser" (onValueChanged)="checkBoxToggled('editInstructorInfo')"></dx-check-box>
+                                    {{vari[0].ALLOW_VIEW_EDIT_OF_CLASS_INSTRUCTOR_INFORMATION_TO_A_LOGIN_ID_OTHER_THAN_THE_CURRENT_CLASS_INSTRUCTOR}}
+                                </label>
+                            </div>
+                            <div>
+                                <label>
+                                    <dx-check-box id="removePersonnelFromSchedule" [(value)]="checkboxFields.removePersonnelFromSchedule" [disabled]="viewOnlyUser" (onValueChanged)="checkBoxToggled('removePersonnelFromSchedule')"></dx-check-box>
+                                    {{vari[0].ALLOW_REMOVING_PERSONNEL_FROM_CLASS_SCHEDULING}}
+                                </label>
+                            </div>
+                            <div>
+                                <label>
+                                    <dx-check-box id="editScaFields" [(value)]="checkboxFields.editScaFields" [disabled]="viewOnlyUser" (onValueChanged)="checkBoxToggled('editScaFields')"></dx-check-box>
+                                    {{vari[0].ALLOW_EDITING_OF_SCHEDULED_CONFIRM_AND_ATTENDANCE_FIELDS}}
+                                </label>
+                            </div>
+                            <div>
+                                <label>
+                                    <dx-check-box id="editReasonForAbsence" [(value)]="checkboxFields.editReasonForAbsence" [disabled]="viewOnlyUser" (onValueChanged)="checkBoxToggled('editReasonForAbsence')"></dx-check-box>
+                                    {{vari[0].ALLOW_EDITING_OF_REASON_FOR_ABSENCE_FIELD}}
+                                </label>
+                            </div>
+                            <div>
+                                <label>
+                                    <dx-check-box id="alwSkillValidationOverride" [(value)]="checkboxFields.alwSkillValidationOverride" [disabled]="viewOnlyUser" (onValueChanged)="checkBoxToggled('alwSkillValidationOverride')"></dx-check-box>
+                                    {{vari[0].ALLOW_USER_TO_OVERRIDE_SKILL_LEVEL_VALIDATION_SO_THEY_CAN_EDIT_THE_DATE_OBTAINED_AND_DATE_EXPIRES_FIELDS_IF_NOT_ALL_TRAINING_CLASSES_HAVE_BEEN_SATISFIED}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="row">
+                    <div class="col-sm-6 text-right">
+                        <button id="okButton" type="button" class="btn btn-primary" [disabled]="viewOnlyUser" (click)="performUpdate()" [attr.title]="vari[0].OK">
+                            {{ vari[0].OK }}
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button id='trainingManagementModuleButton1' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">
+                            {{ vari[0].CANCEL }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

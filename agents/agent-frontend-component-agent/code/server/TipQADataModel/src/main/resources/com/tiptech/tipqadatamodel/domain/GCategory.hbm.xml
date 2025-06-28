@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GCategory" optimistic-lock="version" table="G_CATEGORY">
+        <comment></comment>
+        <id name="GCategoryPk" type="long">
+            <column name="G_CATEGORY_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_CATEGORY_SEQ</param>
+            </generator>
+        </id>
+        <property name="category" type="string">
+            <column name="CATEGORY" length="5" not-null="true"></column>
+        </property>
+        <property name="categoryDesc" type="string">
+            <column name="CATEGORY_DESC" length="40"></column>
+        </property>
+        <property name="RStatus" type="string">
+            <column name="R_STATUS" length="1" not-null="true"></column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"></column>
+        </property>
+        <property name="revisedBy" type="string">
+            <column name="REVISED_BY" length="8"></column>
+        </property>
+        <property name="dateRevised" type="timestamp">
+            <column name="DATE_REVISED" length="7"></column>
+        </property>
+        <property name="appliesToCa" type="string">
+            <column name="APPLIES_TO_CA" length="1" not-null="true"></column>
+        </property>
+        <property name="appliesToApq" type="string">
+            <column name="APPLIES_TO_APQ" length="1" not-null="true"></column>
+        </property>
+        <property name="appliesToRsk" type="string">
+            <column name="APPLIES_TO_RSK" length="1" not-null="true" default="'F'"></column>
+        </property>
+        <property name="appliesToFme" type="string">
+            <column name="APPLIES_TO_FME" length="1" not-null="true" default="'F'"></column>
+        </property>
+        <property name="appliesToCm" type="string">
+            <column length="1" name="APPLIES_TO_CM" not-null="true" default="'F'">
+                <comment>Applies To CM : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the CM module. When false it is not used in
+                    CM module.</comment>
+            </column>
+        </property>
+        <property name="appliesToSfe" type="string">
+            <column length="1" name="APPLIES_TO_SFE" not-null="true" default="'F'">
+                <comment>Applies To SFE : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the SFE module. When false it is not used in
+                    SFE module.</comment>
+            </column>
+        </property>
+
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "G_CATEGORY_PK" ON "G_CATEGORY" ("G_CATEGORY_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX G_CATEGORY01 ON G_CATEGORY ( CATEGORY, BUSINESS_UNIT)
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE "G_CATEGORY_SEQ" MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH
+            1 CACHE 20 NOORDER NOCYCLE NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "G_CATEGORY_TRG"
+            BEFORE INSERT ON G_CATEGORY
+            FOR EACH ROW
+            WHEN ((NEW.G_CATEGORY_PK IS NULL) OR (NEW.G_CATEGORY_PK &lt; 1)) BEGIN
+            :NEW.G_CATEGORY_PK := G_CATEGORY_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+</hibernate-mapping>

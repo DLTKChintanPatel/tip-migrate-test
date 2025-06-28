@@ -1,0 +1,25 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vari[0].MOTD}}</h4>
+        </div>
+        <div class="col-md-8 col-sm-8">
+            <div class="pull-right">
+                <button id='motdButton1' class="btn" title="Beginning" [disabled]="!domain.saveDataDisable" (click)="first()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='motdButton2' class="btn" title="Back" [disabled]="!domain.saveDataDisable" (click)="previous()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='motdButton3' class="btn" title="Forward" [disabled]="!domain.saveDataDisable" (click)="next()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='motdButton4' class="btn" title="End" [disabled]="!domain.saveDataDisable" (click)="last()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                
+                <button id='motdButton5' class="btn" title="New" [disabled]="!domain.saveDataDisable || domain.readOnly" (click)="addMotd()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='motdButton6' class="btn" title="Delete" [disabled]="!domain.saveDataDisable || domain.readOnly || ( domain.selectedRow && domain.selectedRow.businessUnit != userData.businessUnit)" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                
+                <button id='motdButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.readOnly" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='motdButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.readOnly" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+</tip-code-maintenance-tabs>

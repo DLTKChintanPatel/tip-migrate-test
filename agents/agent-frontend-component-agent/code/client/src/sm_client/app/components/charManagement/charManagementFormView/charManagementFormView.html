@@ -1,0 +1,919 @@
+<!-- --ignore-html-conversion -->
+
+    <div class="white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-sm-12 pull-right">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-4" style="margin-left: 0px;margin-right: 0px">
+                            <button id='charManagementFormViewButton1' class="btn btn-sm btn-primary" [disabled]="isScreenReadOnly || manualMode || selectionMode" type="button" name="button" (click)="autoScan()">
+                                {{autoScanLabel}}</button>
+                            <button id="manualScan" class="btn btn-sm btn-primary" [disabled]="isScreenReadOnly || autoScanOngoing || selectionMode" type="button" name="button" (click)="manualScanToggle()">
+                                {{manualScanLabel}}</button>
+                            <button id='charManagementFormViewButton2' class="btn btn-sm btn-primary" [disabled]="domain.recordEdited || isScreenReadOnly || selectionMode" type="button" name="button" (click)="showResetRevertModal()">
+                                {{vari[0].RESET}}</button>
+                            <label class="wrap-lablel" attr.title="{{vari[0].STATUS}}">{{vari[0].STATUS}}:</label>
+                            <input id='charManagementFormView1' type="text" class="text-center uppercase" [value]="charManagementStatus" name="none" autocomplete="off" style="width: 45px;background-color: #e2e2e2;" readonly/>
+                            <button id="selectionButton" class="btn btn-sm"style="background-color: #f2f2f2;margin-left:10px" title="{{vari[0].SELECTION_TOOL}}" 
+                                [disabled]="isScreenReadOnly || manualMode" (click)="selectionModeClicked()"><img src="images/icons/selection_icon.png" /></button>
+                    </div>
+                    <div class="col-sm-2">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].INSPECTION_TYPE}}">
+                                {{vari[0].INSPECTION_TYPE}}</legend>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>{{vari[0].RECEIVING}}</label>
+                                    <input id='charManagementFormView2' type="checkbox"
+                                    [(ngModel)]="inspectionTypeRi"
+                                    (change)="inspectionTypeChanged('RI')"
+                                    [disabled]="isScreenReadOnly"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-md-6">
+                                        <label>{{vari[0].IN_PROCESS}}</label>
+                                        <input id='charManagementFormView3' type="checkbox"
+                                        [(ngModel)]="inspectionTypeIp"
+                                        (change)="inspectionTypeChanged('IP')"
+                                        [disabled]="isScreenReadOnly"/>
+                                    </div> 
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-6" style="margin-left: 0px;margin-right: 0px">
+                        <button id='charManagementFormViewButton3' class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" (click)="globalTolerances()">
+                            {{vari[0].GLOBAL_TOLERANCES}}</button>
+                        <button id='charManagementFormViewButton4' class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" (click)="default()">
+                            {{vari[0].SESSION_DEFAULTS}}</button>
+                        <button id='charManagementFormViewButton5' class="btn btn-sm btn-primary" style="margin-top: 5px;" [disabled]="completeDisabled()" type="button" name="button" (click)="complete()">
+                            {{vari[0].COMPLETE}}</button>
+                        <button id='charManagementFormViewButton6' class="btn btn-sm btn-primary" style="margin-top: 5px;" [disabled]="toggleDisabled()" type="button" name="button" (click)="toggleOverlay()">
+                            {{vari[0].TOGGLE_OVERLAY}}</button>
+                        <button id='charManagementFormViewButton7' class="btn btn-sm btn-primary" style="margin-top: 5px;" type="button" name="button" (click)="openDrawingSegments()">
+                            {{vari[0].DRAWING_SEGMENTS}}</button>
+                    </div>
+                </div>
+            </div>   
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-2">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].SENSITIVITY_LEVEL}}"> {{vari[0].SENSITIVITY_LEVEL}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <select id='charManagementFormViewDropdown1' class="form-control" name="charManagementRecord.sensitivityLevel" [(ngModel)]="charManagementRecord.sensitivityLevel" [disabled]="isScreenReadOnly" (ngModelChange)="sensitivityLevelModified()">
+                                        <option *ngFor="let sensitivityLevel of sensitivityLevelList" [value]="sensitivityLevel.id">{{sensitivityLevel.name}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="row text-center" style="margin-top: 10px;">
+                <label> {{pageLabel}} </label>
+            </div>
+            <div id="tab_identification" class="col-md-12" style="margin-top: 10px;"> 
+                <div id="charMngmntParentId">
+                    <div style="overflow: hidden;">
+                        <ul id="rightClickMenu" class="bubbleRightClickOptions">
+                            <li (click)="mapToHeaderField()" *ngIf="showAllListItem && !selectionMode">{{mapHeaderLabel}}</li>
+                            <li (click)="changeCombineMode()" *ngIf="showAllListItem">{{mergeLabel}}</li>
+                            <li (click)="removeBubbles()" *ngIf="showAllListItem">{{vari[0].DELETE}}</li>
+                            <li (click)="resetCanvasSize()">{{vari[0].RESET_CANVAS_SIZE}}</li>
+                        </ul>
+                    </div>
+                    <div id="canvasDiv" class="row" style="overflow: hidden; border: 2px solid black; margin-right: 5px; height: 900px;">
+                        
+                        <div style="position: absolute;">
+                            <div id="miniMap" class="fixed-footer-button" [hidden]="charDimensionPaneVisible">
+                                <canvas id="cornerPan"></canvas>
+                            </div>
+                        </div>
+        
+                        <div style="position: absolute; z-index:100; top:200px; right: 5px" [hidden]="charDimensionPaneVisible">
+                            <button id='charManagementFormViewButton8' class="btn btn-default" *ngIf="allowNextPage()" (click)="nextPage()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+                        </div>
+                        <div style="position: absolute; z-index:100; top:200px; left: 3px" [hidden]="charDimensionPaneVisible">
+                            <button id='charManagementFormViewButton9' class="btn btn-default" *ngIf="allowPrevPage()" (click)="prevPage()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+                        </div>
+                        <canvas class="pan" id="demoCanvas" style="overflow: hidden;"></canvas>
+                    </div>
+                    <br>
+                    <div>
+                        <canvas id="original" style="visibility: hidden;display:none;"></canvas>
+                    </div>
+                    
+                    <div>
+                        <canvas id="cropped" style="visibility: hidden;display:none;"></canvas>
+                    </div>
+                    <div>
+                        <canvas id="namePlate" style="visibility: hidden;display:none;"></canvas>
+                    </div>
+                    <!-- <tipadminuidrawer class="characteristic_admin_panel" [hidden]="charDimensionPaneVisible" elements-array="charManageDrawerView" on-handle-clicked="headerPanelClicked(showPanel)"
+                        sortable-obptions="" lang="vari[0]" is-visible="true"></tipadminuidrawer> -->
+                    
+                    <tip-admin-ui-drawer 
+                        connectWith="#charMngmntParentId .tipitem"
+                        [elementsArray]="charManageDrawerView"
+                        [hidden]="charDimensionPaneVisible"
+                        [lang]="vari[0]"
+                        (onHandleClicked)="headerPanelClicked($event)">
+                    </tip-admin-ui-drawer>
+                </div>
+            </div>
+            <div id="charDimensionPane" class="char-dimension-pane">
+                <button id='charManagementFormViewButton10' type="button" class="close pull-right" style="opacity: .6;" (click)="closeCharDimensionPane()">&times;</button>
+                <div class="row">
+                    <label> {{ vari[0].CHARACTERISTIC_VIEWER }}</label>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <div id="charBody" style="background-color: white; border:1px solid black; overflow-y: auto;height: 200px;">
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label class="pull-right"> {{ vari[0].CRITERIA_CODE}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='charManagementFormView4' type="text" (ngModelChange)="charDimModified()" name="currentBubbleRow.critCode" [(ngModel)]="currentBubbleRow.critCode" 
+                        ng-class="{'required-field': true}" [disabled]="!charDimEnabled" class="form-control"  capitalize="true"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label class="pull-right"> {{ vari[0].CHARECTERISTICS}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <select id='charManagementFormViewDropdown2' (ngModelChange)="charDimModified()" name="currentBubbleRow.characteristic" [(ngModel)]="currentBubbleRow.characteristic" class="form-control" 
+                         [disabled]="!charDimEnabled">
+                        <option *ngFor="let temp of charDropDownList" [value]="temp.fontSymbol">{{temp.name}}</option>
+                    </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <label class="gdtSymbolSpan" [hidden]="currentBubbleRow.characteristic == 'Other'" style="background-color: white; font-size:20px;margin-top:2.5px; border:1px solid black;"> {{currentBubbleRow.characteristic}}</label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="currentBubbleRow.characteristic == ''">
+                    <div class="col-sm-5">
+                        
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='charManagementFormView5' type="text" (ngModelChange)="charDimModified()" name="currentBubbleRow.charOthers" [(ngModel)]="currentBubbleRow.charOthers" 
+                        [disabled]="!charDimEnabled" class="form-control"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label class="pull-right"> {{ vari[0].TOLERANCE_CONTROL}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <select id='charManagementFormViewDropdown3' (ngModelChange)="charDimModified()" name="currentBubbleRow.toleranceType" [(ngModel)]="currentBubbleRow.toleranceType" class="form-control" 
+                         [disabled]="!charDimEnabled">
+                        <option *ngFor="let temp of toleranceTypeList" [value]="temp.id">{{temp.name}}</option>
+                    </select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label class="pull-right"> {{ vari[0].MULTI}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='charManagementFormView6' type="text" validate-number max="9999999999" min="1" (ngModelChange)="charDimModified()" name="currentBubbleRow.multi" [(ngModel)]="currentBubbleRow.multi" [disabled]="!charDimEnabled" class="form-control"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5">
+                    </div>
+                    <div class="col-sm-7">
+                            <label attr.title="{{vari[0].ATTRIBUTE }}">
+                            <input id='charManagementFormView7' type="radio" (ngModelChange)="charDimModified()" [disabled]="!charDimEnabled" [(ngModel)]="currentBubbleRow.valueType" value="A">
+                                {{ vari[0].ATTRIBUTE }}
+                            </label> 
+                            <label attr.title="{{vari[0].VARIABLE }}">
+                            <input id='charManagementFormView8' type="radio" (ngModelChange)="charDimModified()"  [disabled]="!charDimEnabled" [(ngModel)]="currentBubbleRow.valueType" value="V">
+                                {{ vari[0].VARIABLE }}
+                            </label>  
+                    </div>
+                    
+                </div>
+                <div class="row margin-btn-rows" *ngIf="currentBubbleRow.valueType == 'V' && currentBubbleRow.toleranceType != ''">
+                    <div class="tipitem margin-betn-divs">
+                        <label class="section-font-size-header">{{ vari[0].TOLERANCE }}</label>
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'B' || currentBubbleRow.toleranceType == 'U' || currentBubbleRow.toleranceType == 'T'">
+                            <div class="col-sm-5">
+                                <label class="pull-right"> {{ vari[0].TARGET}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input id='charManagementFormView9' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.target" [(ngModel)]="currentBubbleRow.target" [disabled]="!charDimEnabled" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'B' || currentBubbleRow.toleranceType == 'U'">
+                            <div class="col-sm-5">
+                                <label class="pull-right"> {{ vari[0].BILETERAL_TOLERANCE}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input id='charManagementFormView10' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.bilateralTolerance"  name="urrentBubbleRow.bilateralTolerance" [(ngModel)]="currentBubbleRow.bilateralTolerance" [disabled]="!charDimEnabled" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'M' || currentBubbleRow.toleranceType == 'N'">
+                            <div class="col-sm-5">
+                                <label class="pull-right"> {{ vari[0].MINIMUM}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input id='charManagementFormView11' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.minimum" [(ngModel)]="currentBubbleRow.minimum" [disabled]="!charDimEnabled" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'M' || currentBubbleRow.toleranceType == 'N'">
+                            <div class="col-sm-5">
+                                <label class="pull-right"> {{ vari[0].NEGATIVE_TOLERANCE}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input id='charManagementFormView12' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.negativeTolerance" [(ngModel)]="currentBubbleRow.negativeTolerance" [disabled]="!charDimEnabled" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'M' || currentBubbleRow.toleranceType == 'X'">
+                            <div class="col-sm-5">
+                                <label class="pull-right">{{vari[0].MAXIMUM}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input id='charManagementFormView13' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.maximum" [(ngModel)]="currentBubbleRow.maximum" [disabled]="!charDimEnabled" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'M' || currentBubbleRow.toleranceType == 'X'">
+                            <div class="col-sm-5">
+                                <label class="pull-right">{{vari[0].POSITIVE_TOLERANCE}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input id='charManagementFormView14' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.positiveTolerance" [(ngModel)]="currentBubbleRow.positiveTolerance" [disabled]="!charDimEnabled" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
+                            <div class="col-sm-5">
+                                <label class="pull-right">{{vari[0].HOLE_DIA_MAX}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input id='charManagementFormView15' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.holeDiaMa" [(ngModel)]="currentBubbleRow.holeDiaMax" [disabled]="!charDimEnabled" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
+                            <div class="col-sm-5">
+                                <label class="pull-right">{{vari[0].HOLE_DIA_MIN}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input id='charManagementFormView16' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.holeDiaMin" [(ngModel)]="currentBubbleRow.holeDiaMin" [disabled]="!charDimEnabled" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
+                            <div class="col-sm-5">
+                                <label class="pull-right">{{vari[0].DIM_Y_MAX}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input id='charManagementFormView17' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.dimYMax" [(ngModel)]="currentBubbleRow.dimYMax" [disabled]="!charDimEnabled" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
+                            <div class="col-sm-5">
+                                <label class="pull-right">{{vari[0].DIM_Y_MIN}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input id='charManagementFormView18' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.dimYMin" [(ngModel)]="currentBubbleRow.dimYMin" [disabled]="!charDimEnabled" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
+                            <div class="col-sm-5">
+                                <label class="pull-right">{{vari[0].DIM_X_MAX}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input id='charManagementFormView19' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.dimXMax" [(ngModel)]="currentBubbleRow.dimXMax" [disabled]="!charDimEnabled" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
+                            <div class="col-sm-5">
+                                <label class="pull-right">{{vari[0].DIM_X_MIN}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input id='charManagementFormView20' type="text" validate-number max="9999999.999999" min="0" (ngModelChange)="charDimModified()" name="currentBubbleRow.dimXMin" [(ngModel)]="currentBubbleRow.dimXMin" [disabled]="!charDimEnabled" class="form-control"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
+                    <div class="col-sm-5">
+                        <label > {{ vari[0].DATUM}}</label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
+                    <div class="col-sm-5">
+                        <label class="pull-right">{{vari[0].PRIMARY}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='charManagementFormView21' type="text" maxlength="1" capitalize="true" [(ngModel)]="currentBubbleRow.primary" (ngModelChange)="datumModified('primary')"
+                               alphabetOnly name="currentBubbleRow.primary" [disabled]="!charDimEnabled" class="form-control"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
+                    <div class="col-sm-5">
+                        <label class="pull-right">{{vari[0].SECONDARY}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='charManagementFormView22' type="text" maxlength="1" capitalize="true" alphabetOnly [(ngModel)]="currentBubbleRow.secondary" (ngModelChange)="datumModified('secondary')" name="currentBubbleRow.secondary" [disabled]="!charDimEnabled" class="form-control"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" *ngIf="currentBubbleRow.toleranceType == 'P'">
+                    <div class="col-sm-5">
+                        <label class="pull-right">{{vari[0].TERTIARY}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='charManagementFormView23' type="text" maxlength="1" capitalize="true" alphabetOnly [(ngModel)]="currentBubbleRow.tertiary" (ngModelChange)="datumModified('tertiary')" name="currentBubbleRow.tertiary" [disabled]="!charDimEnabled" class="form-control"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label class="pull-right">{{vari[0].ACCOUNTABILITY_TYPE}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <select id='charManagementFormViewDropdown4' class="form-control" name="urrentBubbleRow.accountability" [(ngModel)]="currentBubbleRow.accountability" [disabled]="!charDimEnabled" (ngModelChange)="charDimModified()">
+                        <option *ngFor="let temp of accountabilityValues" [value]="temp.value">{{temp.label}}</option>
+                    </select> 
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5">
+                        <label class="pull-right">{{vari[0].REFERENCE_LOCATION}}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input id='charManagementFormView24' type="text" maxlength="1" (ngModelChange)="charDimModified()" name="currentBubbleRow.referenceLocation" [(ngModel)]="currentBubbleRow.referenceLocation" [disabled]="!charDimEnabled" class="form-control"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="tipitem margin-betn-divs">
+                        <label class="section-font-size-header">{{vari[0].CRITERIA_INSTRUCTION}}</label>
+                        <div attr.title="{{vari[0].CRITERIA_INSTRUCTION}}">
+                            <div class="col-sm-12">
+                                <span>
+                                <label (click)="openZoomMemoForm(null,critInstructionElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                                </span>
+                                <textarea class="form-control form-control-static" [disabled]="!charDimEnabled" style="background-color: white;" (ngModelChange)="charDimModified()" resize="none" rows="4" name="currentBubbleRow.critInstruction" [(ngModel)]="currentBubbleRow.critInstruction"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <button id='charManagementFormViewButton11' class="btn btn-sm btn-primary" [disabled]="" type="button" name="button" (click)="openCriteria()">
+                            {{vari[0].OPEN_CRITERIA}}</button>
+                    </div>
+                    <div class="col-sm-5">
+                        <button id='charManagementFormViewButton12' class="btn btn-sm btn-primary float-left" attr.title="{{vari[0].PART_NUMBERS}}"
+                                (click)="openPartNumPartRevGrid()">
+                                {{ vari[0].PART_NUMBERS }}
+                        </button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button id='charManagementFormViewButton13' class="btn btn-sm btn-primary pull-right" [disabled]="isScreenReadOnly" type="button" name="button" (click)="deleteBubble()">
+                            {{vari[0].DELETE}}</button>
+                    </div>
+                    <div class="col-sm-2">
+                        <button id='charManagementFormViewButton14' class="btn btn-sm btn-primary pull-right" [disabled]="isScreenReadOnly" type="button" name="button" (click)="bubbleAcceptEdit()">
+                            {{acceptEditLabel}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal modal-auto-scroll" id="defaultPopUpModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; width: 80%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <label> {{ vari[0].SESSION_DEFAULTS }}</label>
+                </div>
+                <div class="modal-body">
+                    <div class='row margin-btn-rows'>
+                        <div class="pull-right">
+                            <button id='charManagementFormViewButton15' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="defaultModalOkClicked()" data-dismiss="modal" >{{vari[0].OK}}</button>
+                        </div>
+                    </div>
+                    <div class='row'>
+                        <div class="col-md-6">
+                            <div class="tipitem margin-betn-divs">
+                                <label class="section-font-size-header">{{ vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE }}</label>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6 col-sm-6 col-xs-12">
+                                        <div>
+                                            <label>
+                                                <input id='charManagementFormView25' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()"  >
+                                                {{vari[0].FIRST_ARTICLE}}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-xs-12">
+                                        <div>
+                                            <label>
+                                                <input id='charManagementFormView26' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()">
+                                                {{vari[0].STANDARD_LOT}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6 col-sm-6 col-xs-12">
+                                        <div>
+                                            <label>
+                                                <input id='charManagementFormView27' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodicInsp" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()">
+                                                {{vari[0].PERIODIC_INSPECTION}}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-xs-12">
+                                        <div>
+                                            <label>
+                                                <input id='charManagementFormView28' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.engineering" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()">
+                                                {{vari[0].ENGINEERING}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6 col-sm-6 col-xs-12">
+                                        <div>
+                                            <label>
+                                                <input id='charManagementFormView29' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.sourceInsp" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()">{{vari[0].SOURCE_INSPECTION}}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-xs-12">
+                                        <div>
+                                            <label>
+                                                <input id='charManagementFormView30' type="checkbox" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.appliesToCertify" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (ngModelChange)="dataModified()">{{vari[0].CERTIFIED}}</label>
+                                        </div>
+                                    </div>
+                                </div>              
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="tipitem margin-betn-divs">
+                                <label class="section-font-size-header">{{ vari[0].SAMPLING }}</label>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6 col-sm-6 col-xs-12">
+                                        <label>{{ vari[0].METHOD }}</label>
+                                        <div class="row no-gutters">
+                                            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                                <select id='charManagementFormViewDropdown5' (ngModelChange)="methodChanged()" currentBubbleRow.referenceLocation name="charManagementRecord.planCode" [(ngModel)]="charManagementRecord.planCode" class="form-control" 
+                                                 [disabled]="isScreenReadOnly">
+                                                <option *ngFor="let temp of methodElementArrayList" [value]="temp.id">{{temp.name}}</option>
+                                            </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-xs-12">
+                                        <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].QUANTITY_OR_PERCENTAGE}}">{{vari[0].QUANTITY_OR_PERCENTAGE }}</label>
+                                        <input id='charManagementFormView31' type="text" validate-number name="charManagementRecord.percentQty" [(ngModel)]="charManagementRecord.percentQty" 
+                                            [disabled]="isScreenReadOnly ||  !charManagementRecord.planCode || (charManagementRecord.planCode != '%' && charManagementRecord.planCode != 'F')" 
+                                            (ngModelChange)="dataModified()" class="form-control"/>                
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6 col-sm-6 col-xs-12">
+                                        <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
+                                        <select id='charManagementFormViewDropdown6'  [(ngModel)]="charManagementRecord.classification" [disabled]="isScreenReadOnly" class="form-control">
+                                        <option *ngFor="let temp of classCodeElementArrayList" [value]="temp.value">{{temp.label}}</option>
+                                    </select>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-xs-12">
+                                        <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].AQL}}">{{vari[0].AQL }}</label>
+                                        <select id='charManagementFormViewDropdown7' class="form-control" name="charManagementRecord.aql" [(ngModel)]="charManagementRecord.aql" (ngModelChange)="dataModified()" 
+                                        [disabled]="isScreenReadOnly || !charManagementRecord.planCode || (charManagementRecord.planCode != 'AUTO' && charManagementRecord.planCode != 'Z14')"
+                                        ng-options=" as temp.aql for temp in aqlArrayList | orderBy: 'order'">
+                                        <option *ngFor="let temp of classCodeElementArrayList" [value]="temp.aql">{{temp.aql}}</option>
+                                    </select>
+                                    </div>
+                                </div> 
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6 col-sm-6 col-xs-12">
+                                        <label>{{ vari[0].INSPECTION_LEVEL }}</label>
+                                        <div class="row no-gutters">
+                                            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                                <select id='charManagementFormViewDropdown8' name="charManagementRecord.inspectionLevel" [(ngModel)]="charManagementRecord.inspectionLevel" class="form-control" 
+                                                
+                                                [disabled]="isScreenReadOnly ||  !charManagementRecord.planCode || charManagementRecord.planCode == '%' || charManagementRecord.planCode == 'F'" >
+                                                <option *ngFor="let temp of levelElementArrayList" [value]="temp.value">{{temp.label}}</option>
+                                            </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>          
+                            </div>
+                        </div>
+                    </div>
+                    <div class='row'>
+                        <div class="col-md-12 col-sm-12 col-xs-12"> 
+                            <div class="tipitem margin-betn-divs">
+                                <label class="section-font-size-header">{{ vari[0].SCHEDULING }}</label>
+                                <div class="row margin-btn-rows">
+                                    <div class="col-md-6">
+                                        <div class="tipitem margin-betn-divs">
+                                            <label class="section-font-size-header">{{ vari[0].SCHEDULE_TYPE }}</label>
+                                            <div class="row margin-btn-rows">
+                                                <div class="col-sm-6">
+                                                    <label attr.title="{{vari[0].NONE }}">
+                                                        <input id='charManagementFormView32' type="radio" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="N">
+                                                        {{ vari[0].NONE }}
+                                                    </label> 
+                                                </div>
+                                                <div class="col-sm-6">   
+                                                    <label attr.title="{{vari[0].TIME }}">
+                                                        <input id='charManagementFormView33' type="radio"  [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="S">
+                                                        {{ vari[0].TIME }}
+                                                    </label>  
+                                                </div>
+                                                <div class="col-sm-6"> 
+                                                    <label attr.title="{{vari[0].QUANTITY }}">
+                                                        <input id='charManagementFormView34' type="radio" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="Q">
+                                                        {{ vari[0].QUANTITY }}
+                                                    </label>                     
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <label attr.title="{{vari[0].EXPIRES }}">
+                                                        <input id='charManagementFormView35' type="radio" [disabled]="isScreenReadOnly" [(ngModel)]="charManagementRecord.periodType" value="E"
+                                                        (focus)="helpModalListener(vari[0].EXPIRES, 'Schedule_Type', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:66')" >
+                                                        {{ vari[0].EXPIRES }}
+                                                    </label> 
+                                                </div>  
+                                            </div>       
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row margin-btn-rows">
+                                            <div class="col-sm-6">
+                                                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].FREQUENCY_TYPE}}">{{vari[0].FREQUENCY_TYPE }}</label>
+                                                <select id='charManagementFormViewDropdown9' class="form-control" name="charManagementRecord.frequencyType" [(ngModel)]="charManagementRecord.frequencyType" (ngModelChange)="dataModified()" [disabled]="isScreenReadOnly || charManagementRecord.periodType != 'S'">
+                                                    <option *ngFor="let select of frequencyTypeList" [value]="select">{{select}}</option>
+                                                </select>               
+                                            </div> 
+                                            <div class="col-sm-6">
+                                                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].FREQUENCY}}">{{vari[0].FREQUENCY }}</label>
+                                                <input type="text" validate-number id="frequency" name="charManagementRecord.frequency" [(ngModel)]="charManagementRecord.frequency" min="0" max="9999"
+                                                [disabled]="isScreenReadOnly || charManagementRecord.periodType != 'S'" class="form-control" ng-class="{'required-field': drawRedBorder}"/>                
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].PEICES_AND_LOTS}}">{{vari[0].PEICES_AND_LOTS }}</label>
+                                                <select id='charManagementFormViewDropdown10' class="form-control" name="charManagementRecord.quantityType" [(ngModel)]="charManagementRecord.quantityType" (ngModelChange)="dataModified()" 
+                                                    [disabled]="isScreenReadOnly || (charManagementRecord.periodType != 'Q' && charManagementRecord.periodType != 'E')">
+                                                    <option *ngFor="let select of qtyTypeList" [value]="select">{{select}}</option>
+                                                </select>               
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].QUANTITY}}">{{vari[0].QUANTITY }}</label>
+                                                <input type="text" validate-number id="quantity" step='0.0001' name="charManagementRecord.quantity" name="charManagementRecord.quantity" [(ngModel)]="charManagementRecord.quantity"
+                                                    [disabled]="isScreenReadOnly || (charManagementRecord.periodType != 'Q' && charManagementRecord.periodType != 'E')"
+                                                    class="form-control" ng-class="{'required-field': drawRedBorder}"/>                
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DATE_EXPIRES}}">{{vari[0].DATE_EXPIRES }}</label>
+                                                <tip-date-field
+                                                    inputId="charManagementFormView36"
+                                                    className="form-control"
+                                                    [(value)]="charManagementRecord.dateExpires"
+                                                    (onValueChanged)="dataModified()"
+                                                    [readOnly]="isScreenReadOnly || charManagementRecord.periodType != 'E'">
+                                                </tip-date-field>
+                                            </div>
+                                        </div>       
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    
+    <!-- Mapping bubble to header modal -->
+    <div class="modal" id="mapHeaderModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button id='charManagementFormViewButton16' type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h5 class="modal-title text-center">{{vari[0].CHOOSE_HEADER_FIELD}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <label class="pull-right">{{vari[0].CHOOSE_HEADER_FIELD}}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <select id='charManagementFormViewDropdown11' name="headerToMap" [(ngModel)]="headerToMap" class="form-control" >
+                                <option *ngFor="let temp of headerFields" [value]="temp.id">{{temp.name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id='charManagementFormViewButton17' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='charManagementFormViewButton18' type="button" class="btn btn-default" (click)="mapToHeaderOkClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div> 
+    
+    <!-- Created Criteria List modal -->
+    <div class="modal" id="criteriaListModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="width: 70%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button id='charManagementFormViewButton19' type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h5 class="modal-title text-center">{{vari[0].CREATED_CRITERIA_RECORDS}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row col-md-12">
+                        <tip-grid #charMangementCritListGrid
+                            [gridContainer]="charMangementCritListContainer"
+                            [gridConfig]="charMangementCritListConfig"
+                            [results]="criteriaList"
+                            [stateGenericName]="charMangementCritListGenericName"
+                            [gridHelper]="charMangementCritListGridHelper"
+                            [lang]="vari[0]"
+                            [templates]="[
+                                {templateName: 'gdtPrimaryTemplate', template: gdtPrimaryTemplate},
+                            ]">
+                        </tip-grid>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="col-sm-12 text-center">
+                        <button id='charManagementFormViewButton20' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>   
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+     
+    <!-- Global Tolerances modal -->
+    <div class="modal" id="globalTolerancesModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="width: 40%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button id='charManagementFormViewButton21' type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h5 class="modal-title text-center">{{vari[0].GLOBAL_TOLERANCES}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="col-sm-6">
+                        <div class="row" style="padding-bottom:10px;">
+                            <div class="col-sm-7">
+                                <label class="text-center">{{vari[0].DECIMAL_TOL}}</label>
+                            </div>
+                            <div class="col-sm-5">
+                                <input id='charManagementFormView37' type="text" name="charManagementRecord.decimalTol" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.decimalTol" 
+                                    [disabled]="isScreenReadOnly" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row" style="padding-bottom:10px;">
+                            <div class="col-sm-7">
+                                <label class="text-center">{{vari[0].DECIMAL_TOL_X}}</label>
+                            </div>
+                            <div class="col-sm-5">
+                                <input id='charManagementFormView38' type="text" name="charManagementRecord.decimalTolX" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.decimalTolX" 
+                                    [disabled]="isScreenReadOnly" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row" style="padding-bottom:10px;">
+                            <div class="col-sm-7">
+                                <label class="text-center">{{vari[0].DECIMAL_TOL_XX}}</label>
+                            </div>
+                            <div class="col-sm-5">
+                                <input id='charManagementFormView39' type="text" name="charManagementRecord.decimalTolXX" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.decimalTolXX" 
+                                    [disabled]="isScreenReadOnly" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-7">
+                                <label class="text-center">{{vari[0].DECIMAL_TOL_XXX}}</label>
+                            </div>
+                            <div class="col-sm-5">
+                                <input id='charManagementFormView40' type="text" name="charManagementRecord.decimalTolXXX" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.decimalTolXXX" 
+                                    [disabled]="isScreenReadOnly" class="form-control"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="row" style="padding-bottom:10px;">
+                            <div class="col-sm-7">
+                                <label class="text-center">{{vari[0].ANGLE_TOL}}</label>
+                            </div>
+                            <div class="col-sm-5">
+                                <input id='charManagementFormView41' type="text" name="charManagementRecord.angleTol" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.angleTol" 
+                                    [disabled]="isScreenReadOnly" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-7">
+                                <label class="text-center">{{vari[0].ANGLE_TOL_X}}</label>
+                            </div>
+                            <div class="col-sm-5">
+                                <input id='charManagementFormView42' type="text" name="charManagementRecord.angleTolX" validate-number max="9999999.999999" min="0" (ngModelChange)="dataModified()" [(ngModel)]="charManagementRecord.angleTolX" 
+                                    [disabled]="isScreenReadOnly" class="form-control"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id='charManagementFormViewButton22' type="button" class="btn btn-primary" (click)="applyGlobalTolerances()" data-dismiss="modal">{{vari[0].APPLY}}</button>
+                    <button id='charManagementFormViewButton23' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div> 
+    
+    <!-- Drawing Segment modal -->
+    <div class="modal" id="drawingSegmentsModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button id='charManagementFormViewButton24' type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h5 class="modal-title text-center">{{vari[0].DRAWING_SEGMENTS}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row" style="padding-bottom:10px;">
+                        <div class="col-sm-3 col-md-3">
+                            <label class="text-center">{{vari[0].X_AXIS}} {{vari[0].SEGMENTS}}: </label>
+                        </div>
+                        <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
+                            <input id='charManagementFormView43' type="text" [(ngModel)]="charManagementRecord.xAxisSegmentStart" [disabled]="isScreenReadOnly" 
+                                maxlength="2" name="charManagementRecord.xAxisSegmentStart" class="form-control" (ngModelChange)="drawingSegmentChanged()"/>
+                        </div>
+                        <div class="col-sm-1 col-md-1">
+                            <label class="text-center">{{vari[0].TO}}</label>
+                        </div>
+                        <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
+                            <input id='charManagementFormView44' type="text" [(ngModel)]="charManagementRecord.xAxisSegmentEnd" [disabled]="isScreenReadOnly"
+                                maxlength="2" name="charManagementRecord.xAxisSegmentEnd" class="form-control" (ngModelChange)="drawingSegmentChanged()"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-3 col-md-3">
+                            <label class="text-center">{{vari[0].Y_AXIS}} {{vari[0].SEGMENTS}}: </label>
+                        </div>
+                        <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
+                            <input id='charManagementFormView45' type="text" [(ngModel)]="charManagementRecord.yAxisSegmentStart" [disabled]="isScreenReadOnly"
+                                maxlength="2"  name="charManagementRecord.yAxisSegmentStart" class="form-control" (ngModelChange)="drawingSegmentChanged()"/>
+                        </div>
+                        <div class="col-sm-1 col-md-1">
+                            <label class="text-center">{{vari[0].TO}}</label>
+                        </div>
+                        <div class="col-sm-1 col-md-1" style="padding-left: 0px;padding-right: 0px;">
+                            <input id='charManagementFormView46' type="text" [(ngModel)]="charManagementRecord.yAxisSegmentEnd" [disabled]="isScreenReadOnly" 
+                                maxlength="2" name="charManagementRecord.yAxisSegmentEnd" class="form-control" (ngModelChange)="drawingSegmentChanged()"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id='charManagementFormViewButton25' type="button" class="btn btn-primary" data-dismiss="modal" (click)="drawingSegmentAccept()">{{vari[0].ACCEPT}}</button>
+                </div>
+            </div>
+        </div>
+    </div> 
+    
+    <!-- Open Criteria modal -->
+    <div class="modal2" id="openCriteriaModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow-y: auto; z-index: 1050">
+        <div class="modal-dialog" role="document" style="margin-top: 60px; width: 80%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vari[0].SPECIFIC_CRITERIA}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class='row margin-btn-rows'>
+                        <div class="pull-right">
+                            <button id='charManagementFormViewButton26' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" 
+                                [disabled]="!critRecordEdited" (click)="criteriaClickOk()">{{vari[0].OK}}</button>
+                            <button id='charManagementFormViewButton27' type="button" class="btn btn-primary" attr.title="{{vari[0].CANCEL}}" 
+                                (click)="criteriaClickCancel()" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+                        </div>
+                    </div>
+                     <ri-specific-criteria-form-view *ngIf="riSpecificCriteria.componentLoaded" [hidden]="!criteriaModalOpened || charManagementRecord.inspectionType !== 'RI'" 
+                        (onContentReady)="getRiCriteriaScope($event)">
+                    </ri-specific-criteria-form-view>
+                    <specific-criteria-form-view *ngIf="specificCriteria.componentLoaded" [hidden]="!criteriaModalOpened || charManagementRecord.inspectionType !== 'IP'" 
+                        (onContentReady)="getIpCriteriaScope($event)">
+                    </specific-criteria-form-view> 
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="partNumberListForMappingModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow-y: auto">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vari[0].SELECT_A_PART_NUMBER}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row col-md-12">
+                        <tip-grid 
+                            [gridContainer]="partNumberHeaderToMapGridContainer"
+                            [gridConfig]="partNumberHeaderToMapGridConfig"
+                            [results]="partNumberHeaderInfo.partNumberList"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id='charManagementFormViewButton28' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='charManagementFormViewButton29' type="button" class="btn btn-primary" (click)="mapToSelectedHeaderPartNumber()">{{vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="autoScanLoadPanel" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="width: 20%;">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row text-center">
+                        <label style="font-size: 16px;">{{vari[0].SCAN_IN_PROGRESS}}</label>
+                    </div>
+                    <div class="row text-center" style="margin: 15px;">
+                        <div id="small-indicator">
+                            <dx-load-indicator
+                                [height]="30"
+                                [width]="30">
+                            </dx-load-indicator>
+                        </div>
+                    </div>
+                    <div class="row text-center">
+                        <button id='charManagementFormViewButton30' type="button" class="btn btn-sm btn-primary" (click)="stopAutoScan(true)" data-dismiss="modal">{{vari[0].STOP_SCAN}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal3" id="resetRevertModal" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <span>{{vari[0].PLEASE_SELECT_EITHER_REVERT_BUBBLE_TO_UNACCAPTED_STATUS_OR_RESTART_COMPLETELY_START_OVER}}</span>
+                </div>
+                <div class="modal-footer">
+                    <button id='charManagementFormViewButton31' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="revertBubbles()">{{vari[0].REVERT}}</button>
+                    <button id='charManagementFormViewButton32' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="resetBubbles()">{{vari[0].RESTART}}</button>
+                    <button id='charManagementFormViewButton33' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Part number / Part Revision Grid-->
+     <div class="modal" id="partNumPartRevGridModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document" style="width: 20%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vari[0].ASSOCATED_PART_NUMBERS}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="col-md-12">
+                        <tip-grid 
+                            [gridContainer]="partNumPartRevGridContainer"
+                            [gridConfig]="partNumPartRevGridConfig" 
+                            [results]="partNumPartRevGridData"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="display: none;">
+        <div id="pdfDiv">   </div>
+    </div>
+
+    <ng-template #gdtPrimaryTemplate let-options="options">
+        <div class="cell-findform-editbox" style="font-family: verisurfgdt">
+            {{options.value}}
+        </div>
+    </ng-template>
+ 
+
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<!-- <tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-process-find-form [lang]="vari[0]" *ngIf="processFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
+<tip-supplier-find-form *ngIf="supplierFindFormComponent.componentLoaded"
+[lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)">
+</tip-supplier-find-form>
+
+<tip-po-number-find-form [lang]="vari[0]" *ngIf="poNumberFindFormComponent.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+
+<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+
+<tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" [lookupParams]="operationFindFormParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+
+<tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form> -->

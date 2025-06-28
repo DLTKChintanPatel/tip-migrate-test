@@ -1,0 +1,129 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class=" white-bk" style="padding:20px">
+            <div class="row margin-btn-rows">
+                <div class="col-sm-6 col-sm-offset-2">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" [attr.title]="vari[0].SEARCH_ON">{{vari[0].SEARCH_ON}}</legend>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <input id='chPersonOrApprovalGroupQuery1' type="radio"name="searchOn" [(ngModel)]="domain.queryScreen" value="P"
+                                (focus)="helpModalListener(vari[0].PERSON, 'Search_On_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:0')" />
+                                <label>{{vari[0].PERSON}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <input id='chPersonOrApprovalGroupQuery2' type="radio" name="searchOn" [(ngModel)]="domain.queryScreen" value="A"
+                                (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Search_On_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:1')" />
+                                <label>{{vari[0].APPROVAL_GROUP}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-sm-6 col-sm-offset-2" *ngIf="domain.queryScreen === 'P'">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" [attr.title]="vari[0].ORDER_BY">{{vari[0].ORDER_BY}}</legend>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <input id='chPersonOrApprovalGroupQuery3' type="radio" name="orderBy" [(ngModel)]="domain.queryData.person.orderBy" value="department" 
+                                (focus)="helpModalListener(vari[0].DEPARTMENT, 'Order_By_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:2')" />
+                                <label>{{vari[0].DEPARTMENT}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <input id='chPersonOrApprovalGroupQuery4' type="radio" name="orderBy" [(ngModel)]="domain.queryData.person.orderBy" value="loginId" 
+                                (focus)="helpModalListener(vari[0].LOGIN_ID, 'Order_By_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:3')" />
+                                <label>{{vari[0].LOGIN_ID}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <input id='chPersonOrApprovalGroupQuery5' type="radio" name="orderBy" [(ngModel)]="domain.queryData.person.orderBy" value="firstName"
+                                (focus)="helpModalListener(vari[0].FIRST_NAME, 'Order_By_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:4')" />
+                                <label>{{vari[0].FIRST_NAME}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <input id='chPersonOrApprovalGroupQuery6' type="radio" name="orderBy" [(ngModel)]="domain.queryData.person.orderBy" value="lastName"
+                                (focus)="helpModalListener(vari[0].LAST_NAME, 'Order_By_GB', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:5')"/>
+                                <label>{{vari[0].LAST_NAME}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        
+            <div class="row" *ngIf="domain.queryScreen === 'P'">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" [attr.title]="vari[0].LOGIN_ID">{{vari[0].LOGIN_ID}}</label>
+                        <input id='chPersonOrApprovalGroupQuery7' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.queryData.person.loginId" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:6')" >
+                        <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row" *ngIf="domain.queryScreen === 'P'">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" [attr.title]="vari[0].DEPARTMENT_NUMBER">{{vari[0].DEPARTMENT_NUMBER}}</label>
+                        <input id='chPersonOrApprovalGroupQuery8' type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.person.deptNum" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:7')" >
+                        <span (click)="openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row" *ngIf="domain.queryScreen === 'P'">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" [attr.title]="vari[0].FIRST_NAME">{{vari[0].FIRST_NAME}}</label>
+                        <input id='chPersonOrApprovalGroupQuery9' type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.person.firstName" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:8')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row" *ngIf="domain.queryScreen === 'P'">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" [attr.title]="vari[0].LAST_NAME">{{vari[0].LAST_NAME}}</label>
+                        <input id='chPersonOrApprovalGroupQuery10' type="text" maxlength="80" class="form-control" [(ngModel)]="domain.queryData.person.lastName" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:9')" >
+                    </div>
+                </div>
+            </div>
+        
+            
+            <div class="row" *ngIf="domain.queryScreen === 'A'">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" [attr.title]="vari[0].APPROVAL_GROUP">{{vari[0].APPROVAL_GROUP}}</label>
+                        <input id='chPersonOrApprovalGroupQuery11' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.approvalGroup.approvalGroup" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Approval_Group', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:10')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row" *ngIf="domain.queryScreen === 'A'">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel" [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
+                        <input id='chPersonOrApprovalGroupQuery12' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.approvalGroup.description" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9822cdb949d4f28ce35cd4e4d4d619934c0258cf058928d01b8107733f129c08:11')" >
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-login-id-find-form  [lang]="vari[0]" *ngIf="findFormLoaded.loginId" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-department-find-form [lang]="vari[0]" *ngIf="findFormLoaded.department"  (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>

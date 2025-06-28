@@ -1,0 +1,387 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Enosis
+       date: 08/02/2021
+   versions: WEB
+      issue: TWJ-3411
+       desc: G_CHAR_MANAGEMENT_DRAWING table's File name Drawing file's Nullability Changes.
+ New Fields: 	
+*/
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm210802d'
+DECLARE @ex int
+DECLARE @cname  NVARCHAR(128);
+DECLARE @iname  NVARCHAR(128);
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.16';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------	
+	
+	set @ex = dbo.columnExists('AC_ID_ASSOCIATION', 'ASSOCIATION');
+	if @ex > 0
+	begin
+		set @ex = dbo.indexExists('AC_ID_ASSOCIATION', 'AC_ID_ASSOCIATION001');
+		if @ex > 0
+		begin
+			DROP INDEX AC_ID_ASSOCIATION001 ON AC_ID_ASSOCIATION;
+		end;
+		UPDATE AC_ID_ASSOCIATION SET ASSOCIATION = 'N/A' WHERE ASSOCIATION IS NULL;
+		ALTER TABLE AC_ID_ASSOCIATION ALTER COLUMN ASSOCIATION NVARCHAR(12) NOT NULL;
+		CREATE UNIQUE INDEX AC_ID_ASSOCIATION001 ON AC_ID_ASSOCIATION (ASSOCIATION, ASSOCIATION_TYPE);
+	end;
+	
+	set @ex = dbo.columnExists('AC_ID_ASSOCIATION_AUDIT', 'ASSOCIATION');
+	if @ex > 0
+	begin
+		UPDATE AC_ID_ASSOCIATION_AUDIT SET ASSOCIATION = 'N/A' WHERE ASSOCIATION IS NULL;
+		ALTER TABLE AC_ID_ASSOCIATION_AUDIT ALTER COLUMN ASSOCIATION NVARCHAR(12) NOT NULL;
+	end;
+	
+	set @ex = dbo.columnExists('DATA_SEGMENT_SUP_OVERRIDE', 'DATE_APPROVED');
+	if @ex > 0
+	begin
+		UPDATE DATA_SEGMENT_SUP_OVERRIDE SET DATE_APPROVED = GETDATE()  WHERE DATE_APPROVED IS NULL;
+		ALTER TABLE DATA_SEGMENT_SUP_OVERRIDE ALTER COLUMN DATE_APPROVED DATETIME NOT NULL;
+	end;
+	
+	set @ex = dbo.columnExists('FME_SUBSCRIPTION_RELATION', 'SUBSCRIPTION_IDENT');
+	if @ex > 0
+	begin
+		ALTER TABLE FME_SUBSCRIPTION_RELATION ALTER COLUMN SUBSCRIPTION_IDENT NVARCHAR(20) NULL;
+	end;
+	
+	set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_DRAWING', 'REVISION');
+	if @ex > 0
+	begin
+		-- DELETE THE CONSTRAINT FIRST  -BEGINS
+		DECLARE constraint_cur CURSOR
+		FOR SELECT NAME constraint_name
+		FROM SYS.DEFAULT_CONSTRAINTS 
+		WHERE PARENT_OBJECT_ID = OBJECT_ID(N'G_CHAR_MANAGEMENT_DRAWING')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+		WHERE NAME = N'REVISION'
+		AND object_id = OBJECT_ID(N'G_CHAR_MANAGEMENT_DRAWING'));
+			
+		OPEN constraint_cur;
+
+		FETCH NEXT FROM constraint_cur INTO @cname;
+
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+		EXEC('ALTER TABLE G_CHAR_MANAGEMENT_DRAWING DROP CONSTRAINT ' + @cname);
+
+		FETCH NEXT FROM constraint_cur INTO @cname;
+		END;
+
+		CLOSE constraint_cur;
+		DEALLOCATE constraint_cur;
+		SET @cname = NULL
+		-- DELETE THE CONSTRAINT FIRST  -ENDS
+
+		-- DELETE THE INDEXES FIRST  -BEGINS
+		
+		DECLARE index_cur CURSOR
+		FOR SELECT IND.NAME index_name
+		FROM SYS.INDEXES AS IND 
+			INNER JOIN SYS.INDEX_COLUMNS AS IC
+				ON IND.OBJECT_ID = IC.OBJECT_ID AND IND.INDEX_ID = IC.INDEX_ID  
+			WHERE COL_NAME(IC.OBJECT_ID,IC.COLUMN_ID) = 'REVISION'  
+			AND IND.OBJECT_ID = OBJECT_ID(N'G_CHAR_MANAGEMENT_DRAWING');
+			
+		OPEN index_cur;
+
+		FETCH NEXT FROM index_cur INTO @iname;
+
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+		EXEC('DROP INDEX ' + @iname + ' ON G_CHAR_MANAGEMENT_DRAWING');
+
+		FETCH NEXT FROM index_cur INTO @iname;
+		END;
+
+		CLOSE index_cur;
+		DEALLOCATE index_cur;
+		SET @iname = NULL
+		-- DELETE THE INDEXES FIRST  -ENDS
+
+		ALTER TABLE G_CHAR_MANAGEMENT_DRAWING DROP COLUMN REVISION;
+	end;
+	
+	set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_DRAWING', 'R_STATUS');
+	if @ex > 0
+	begin
+		-- DELETE THE CONSTRAINT FIRST  -BEGINS
+		DECLARE constraint_cur CURSOR
+		FOR SELECT NAME constraint_name
+		FROM SYS.DEFAULT_CONSTRAINTS 
+		WHERE PARENT_OBJECT_ID = OBJECT_ID(N'G_CHAR_MANAGEMENT_DRAWING')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+		WHERE NAME = N'R_STATUS'
+		AND object_id = OBJECT_ID(N'G_CHAR_MANAGEMENT_DRAWING'));
+			
+		OPEN constraint_cur;
+
+		FETCH NEXT FROM constraint_cur INTO @cname;
+
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+		EXEC('ALTER TABLE G_CHAR_MANAGEMENT_DRAWING DROP CONSTRAINT ' + @cname);
+
+		FETCH NEXT FROM constraint_cur INTO @cname;
+		END;
+
+		CLOSE constraint_cur;
+		DEALLOCATE constraint_cur;
+		SET @cname = NULL
+		-- DELETE THE CONSTRAINT FIRST  -ENDS
+
+		-- DELETE THE INDEXES FIRST  -BEGINS
+		
+		DECLARE index_cur CURSOR
+		FOR SELECT IND.NAME index_name
+		FROM SYS.INDEXES AS IND 
+			INNER JOIN SYS.INDEX_COLUMNS AS IC
+				ON IND.OBJECT_ID = IC.OBJECT_ID AND IND.INDEX_ID = IC.INDEX_ID  
+			WHERE COL_NAME(IC.OBJECT_ID,IC.COLUMN_ID) = 'R_STATUS'  
+			AND IND.OBJECT_ID = OBJECT_ID(N'G_CHAR_MANAGEMENT_DRAWING');
+			
+		OPEN index_cur;
+
+		FETCH NEXT FROM index_cur INTO @iname;
+
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+		EXEC('DROP INDEX ' + @iname + ' ON G_CHAR_MANAGEMENT_DRAWING');
+
+		FETCH NEXT FROM index_cur INTO @iname;
+		END;
+
+		CLOSE index_cur;
+		DEALLOCATE index_cur;
+		SET @iname = NULL
+		-- DELETE THE INDEXES FIRST  -ENDS
+
+		ALTER TABLE G_CHAR_MANAGEMENT_DRAWING DROP COLUMN R_STATUS;
+	end;
+	
+	
+	set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_DRAWING', 'DRAWING_FILE');
+	if @ex > 0
+	begin
+		ALTER TABLE G_CHAR_MANAGEMENT_DRAWING ALTER COLUMN DRAWING_FILE varbinary(MAX) NOT NULL;
+	end;
+	
+	set @ex = dbo.columnExists('G_CHAR_MANAGEMENT_DRAWING', 'FILE_NAME');
+	if @ex > 0
+	begin
+		ALTER TABLE G_CHAR_MANAGEMENT_DRAWING ALTER COLUMN FILE_NAME NVARCHAR(255) NULL;
+	end;
+	
+	set @ex = dbo.columnExists('G_INSP_SKILL_LEVEL', 'SKILL_LEVEL');
+	if @ex > 0
+	begin
+		set @ex = dbo.indexExists('G_INSP_SKILL_LEVEL', 'GINSPSKILLLEVEL001');
+		if @ex > 0
+		begin
+			DROP INDEX GINSPSKILLLEVEL001 ON G_INSP_SKILL_LEVEL;
+		end;
+		UPDATE G_INSP_SKILL_LEVEL SET SKILL_LEVEL = 'N/A' WHERE SKILL_LEVEL IS NULL;
+		ALTER TABLE G_INSP_SKILL_LEVEL ALTER COLUMN SKILL_LEVEL NVARCHAR(10) NOT NULL;
+		CREATE UNIQUE INDEX GINSPSKILLLEVEL001 ON G_INSP_SKILL_LEVEL (SKILL_LEVEL, BUSINESS_UNIT, REVISION);
+	end;
+
+	set @ex = dbo.columnExists('IP_PWADMIN', 'ALLOW_EDIT_APPROVAL_GROUP');
+	if @ex > 0
+	begin
+		-- DELETE THE CONSTRAINT FIRST  -BEGINS
+		DECLARE constraint_cur CURSOR
+		FOR SELECT NAME constraint_name
+		FROM SYS.DEFAULT_CONSTRAINTS 
+		WHERE PARENT_OBJECT_ID = OBJECT_ID(N'IP_PWADMIN')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+		WHERE NAME = N'ALLOW_EDIT_APPROVAL_GROUP'
+		AND object_id = OBJECT_ID(N'IP_PWADMIN'));
+			
+		OPEN constraint_cur;
+
+		FETCH NEXT FROM constraint_cur INTO @cname;
+
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+		EXEC('ALTER TABLE IP_PWADMIN DROP CONSTRAINT ' + @cname);
+
+		FETCH NEXT FROM constraint_cur INTO @cname;
+		END;
+
+		CLOSE constraint_cur;
+		DEALLOCATE constraint_cur;
+		SET @cname = NULL
+		-- DELETE THE CONSTRAINT FIRST  -ENDS
+
+		-- DELETE THE INDEXES FIRST  -BEGINS
+		
+		DECLARE index_cur CURSOR
+		FOR SELECT IND.NAME index_name
+		FROM SYS.INDEXES AS IND 
+			INNER JOIN SYS.INDEX_COLUMNS AS IC
+				ON IND.OBJECT_ID = IC.OBJECT_ID AND IND.INDEX_ID = IC.INDEX_ID  
+			WHERE COL_NAME(IC.OBJECT_ID,IC.COLUMN_ID) = 'ALLOW_EDIT_APPROVAL_GROUP'  
+			AND IND.OBJECT_ID = OBJECT_ID(N'IP_PWADMIN');
+			
+		OPEN index_cur;
+
+		FETCH NEXT FROM index_cur INTO @iname;
+
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+		EXEC('DROP INDEX ' + @iname + ' ON IP_PWADMIN');
+
+		FETCH NEXT FROM index_cur INTO @iname;
+		END;
+
+		CLOSE index_cur;
+		DEALLOCATE index_cur;
+		SET @iname = NULL
+		-- DELETE THE INDEXES FIRST  -ENDS
+
+		ALTER TABLE IP_PWADMIN DROP COLUMN ALLOW_EDIT_APPROVAL_GROUP;
+	end;
+	
+	set @ex = dbo.columnExists('SN_SETUP', 'OVERWRITE_LL_DESIGN_REVISION');
+	if @ex > 0
+	begin
+		-- DELETE THE CONSTRAINT FIRST  -BEGINS
+		DECLARE constraint_cur CURSOR
+		FOR SELECT NAME constraint_name
+		FROM SYS.DEFAULT_CONSTRAINTS 
+		WHERE PARENT_OBJECT_ID = OBJECT_ID(N'SN_SETUP')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+		WHERE NAME = N'OVERWRITE_LL_DESIGN_REVISION'
+		AND object_id = OBJECT_ID(N'SN_SETUP'));
+			
+		OPEN constraint_cur;
+
+		FETCH NEXT FROM constraint_cur INTO @cname;
+
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+		EXEC('ALTER TABLE SN_SETUP DROP CONSTRAINT ' + @cname);
+
+		FETCH NEXT FROM constraint_cur INTO @cname;
+		END;
+
+		CLOSE constraint_cur;
+		DEALLOCATE constraint_cur;
+		SET @cname = NULL
+		-- DELETE THE CONSTRAINT FIRST  -ENDS
+
+		-- DELETE THE INDEXES FIRST  -BEGINS
+		
+		DECLARE index_cur CURSOR
+		FOR SELECT IND.NAME index_name
+		FROM SYS.INDEXES AS IND 
+			INNER JOIN SYS.INDEX_COLUMNS AS IC
+				ON IND.OBJECT_ID = IC.OBJECT_ID AND IND.INDEX_ID = IC.INDEX_ID  
+			WHERE COL_NAME(IC.OBJECT_ID,IC.COLUMN_ID) = 'OVERWRITE_LL_DESIGN_REVISION'  
+			AND IND.OBJECT_ID = OBJECT_ID(N'SN_SETUP');
+			
+		OPEN index_cur;
+
+		FETCH NEXT FROM index_cur INTO @iname;
+
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+		EXEC('DROP INDEX ' + @iname + ' ON SN_SETUP');
+
+		FETCH NEXT FROM index_cur INTO @iname;
+		END;
+
+		CLOSE index_cur;
+		DEALLOCATE index_cur;
+		SET @iname = NULL
+		-- DELETE THE INDEXES FIRST  -ENDS
+
+		ALTER TABLE SN_SETUP DROP COLUMN OVERWRITE_LL_DESIGN_REVISION;
+	end;
+	
+	set @ex = dbo.columnExists('SN_SETUP', 'ACTIVATE_REV_DIFF_VALIDATION');
+	if @ex > 0
+	begin
+		-- DELETE THE CONSTRAINT FIRST  -BEGINS
+		DECLARE constraint_cur CURSOR
+		FOR SELECT NAME constraint_name
+		FROM SYS.DEFAULT_CONSTRAINTS 
+		WHERE PARENT_OBJECT_ID = OBJECT_ID(N'SN_SETUP')
+		AND PARENT_COLUMN_ID = (SELECT column_id FROM sys.columns
+		WHERE NAME = N'ACTIVATE_REV_DIFF_VALIDATION'
+		AND object_id = OBJECT_ID(N'SN_SETUP'));
+			
+		OPEN constraint_cur;
+
+		FETCH NEXT FROM constraint_cur INTO @cname;
+
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+		EXEC('ALTER TABLE SN_SETUP DROP CONSTRAINT ' + @cname);
+
+		FETCH NEXT FROM constraint_cur INTO @cname;
+		END;
+
+		CLOSE constraint_cur;
+		DEALLOCATE constraint_cur;
+		SET @cname = NULL
+		-- DELETE THE CONSTRAINT FIRST  -ENDS
+
+		-- DELETE THE INDEXES FIRST  -BEGINS
+		
+		DECLARE index_cur CURSOR
+		FOR SELECT IND.NAME index_name
+		FROM SYS.INDEXES AS IND 
+			INNER JOIN SYS.INDEX_COLUMNS AS IC
+				ON IND.OBJECT_ID = IC.OBJECT_ID AND IND.INDEX_ID = IC.INDEX_ID  
+			WHERE COL_NAME(IC.OBJECT_ID,IC.COLUMN_ID) = 'ACTIVATE_REV_DIFF_VALIDATION'  
+			AND IND.OBJECT_ID = OBJECT_ID(N'SN_SETUP');
+			
+		OPEN index_cur;
+
+		FETCH NEXT FROM index_cur INTO @iname;
+
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+		EXEC('DROP INDEX ' + @iname + ' ON SN_SETUP');
+
+		FETCH NEXT FROM index_cur INTO @iname;
+		END;
+
+		CLOSE index_cur;
+		DEALLOCATE index_cur;
+		SET @iname = NULL
+		-- DELETE THE INDEXES FIRST  -ENDS
+
+		ALTER TABLE SN_SETUP DROP COLUMN ACTIVATE_REV_DIFF_VALIDATION;
+	end;
+	
+	set @ex = dbo.columnExists('STG_INV_TRANSACTIONS', 'UNIT_OF_MEASURE');
+	if @ex > 0
+	begin
+		ALTER TABLE STG_INV_TRANSACTIONS ALTER COLUMN UNIT_OF_MEASURE NVARCHAR(10);
+	end;
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

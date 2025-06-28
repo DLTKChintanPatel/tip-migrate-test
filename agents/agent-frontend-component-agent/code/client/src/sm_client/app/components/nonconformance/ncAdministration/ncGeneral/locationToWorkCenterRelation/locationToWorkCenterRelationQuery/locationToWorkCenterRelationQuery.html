@@ -1,0 +1,22 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()" [showActiveCheckBox]="false">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="col-md-8 col-sm-12 has-feedback">
+            <label class="wrap-lablel" attr.title={{vari[0].LOCATION_CODE}}>{{vari[0].LOCATION_CODE}}</label>
+            <input id='locationToWorkCenterRelationQuery1' type="text" maxlength="60" class="form-control" capitalize="true" name="none" autocomplete="off" 
+                [(ngModel)]="domain.queryData.locateCode">
+            <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor: pointer;left: calc(100% - 46px);top: 20px;" class="form-control-feedback">
+                <i class="fa fa-ellipsis-v"></i>
+            </span>
+        </div>
+    </div>
+
+</tip-code-maintenance-query>
+
+<tip-location-find-form *ngIf="locationFindForm.componentLoaded" 
+    [lang]="vari[0]" (onOkClicked)="locationFindFormOkClicked($event)">
+</tip-location-find-form>

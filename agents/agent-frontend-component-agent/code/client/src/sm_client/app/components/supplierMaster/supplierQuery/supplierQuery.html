@@ -1,0 +1,35 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div class="col-md-12 white-bk">
+        <div id="QueryParentId" class="white-bk">
+            <tip-query-builder 
+                [queryBuilderConfig]="queryArg" 
+                [lang]='vari[0]'
+                [quickFindQuery]="domain.qfQuery"
+                (query)="queryData($event)">
+            </tip-query-builder>
+        </div>
+    </div>     
+    <div>
+        <div class="col-md-12 white-bk">
+            <tip-grid #smListGrid
+                [gridContainer]="smListGridContainer" 
+                [gridConfig]="smListGridConfig"
+                [results]="smListGridCustomStore" 
+                [stateGenericName]="smListGenericName" 
+                [gridHelper]="smListGridHelper"
+				[currentGridState]="domain.gridStateInfo"
+                [lang]="vari[0]">
+            </tip-grid>  
+        </div>
+    </div>
+</div>
+
+<tip-pivot-grid
+    [pivotGridContainer]="pivotGridContainer"
+    [stateGenericName]="pivotGridGenericName"
+    [pivotGridConfig]="pivotGridConfig"
+    [results]="pivotDataSource"
+    [pivotGridHelper]="pivotGridHelper"
+    [lang]="vari[0]">
+</tip-pivot-grid>

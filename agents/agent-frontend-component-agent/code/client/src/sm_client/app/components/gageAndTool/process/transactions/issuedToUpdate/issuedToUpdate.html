@@ -1,0 +1,222 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vari[0].ISSUED_TO_UPDATE}}</h4>
+        </div>
+    </div>    
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-lg-12">
+            <div class="">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="wrap-lablel">{{vari[0].REQUESTING_EMPLOYEE}}</label>
+                            <span [hidden]="!(domain.gtSetup.employeeValidateTrans == 'T' || domain.gtSetup.employeeValidate == 'V')" class="required">*</span>
+                            <input id="loginId" type="text" min="0" class="form-control"
+                                   [(ngModel)]="domain.header.loginId"
+                                   (blur)="getRequestEmployee()"
+                                   (ngModelChange)="requestEmployeeChanged()" [disabled]="viewOnly" name="loginId" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:0')" >
+                            <span (mousedown)="openLoginIdFindForm()" [hidden]="viewOnly"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label>{{vari[0].FIRST_NAME}}</label>
+                            <input id='issuedToUpdate1' type="text" class="form-control" [(ngModel)]="domain.header.firstName"
+                                   disabled="disabled" name="none" autocomplete="off">
+                        </div>
+                        <div class="col-md-3">
+                            <label>{{vari[0].LAST_NAME}}</label>
+                            <input id='issuedToUpdate2' type="text" class="form-control" [(ngModel)]="domain.header.lastName"
+                                   disabled="disabled" name="none" autocomplete="off">
+                        </div>
+                        <div class="col-md-3">
+                            <label>{{vari[0].DEPARTMENT_NUMBER}}</label>
+                            <input id='issuedToUpdate3' type="text" class="form-control" [(ngModel)]="domain.header.deptNum"
+                                   disabled="disabled" name="none" autocomplete="off">
+                        </div>
+                        <div class="col-md-3">
+                            <label>{{vari[0].WORK_SHIFT}}</label>
+                            <input id='issuedToUpdate4' type="text" class="form-control" [(ngModel)]="domain.header.workShift"
+                                   disabled="disabled" name="none" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
+                            <div class="input-group">
+                                <div class="has-feedback">
+                                    <input id='issuedToUpdate5' type="text" class="form-control" capitalize="true" [disabled]="viewOnly" [(ngModel)]="domain.queryData.toolNum" name="none" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:1')">
+                                    <span 
+                                    (click)="openAssetNumberFindForm()" [hidden]="viewOnly"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                    </span> 
+                                </div>
+                                 <span class="input-group-btn">
+                                <button id='issuedToUpdateButton1' class="btn btn-default" type="button" [disabled]="!allowCreate() || viewOnly" (click)="checkAssetNumberValidity()">
+                                    <strong>+</strong>
+                                </button>
+                              </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border">
+                                    {{vari[0].ISSUED_TO}}
+                                </legend>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel">{{vari[0].LOCATION_CODE}}</label>
+                                    <span [hidden]="!(domain.gtSetup.issuedToValidate == 'V')" class="required">*</span>
+                                    <input id="locationCodeIssuedToUpdateId" type="text" class="form-control" capitalize="true"
+                                           [(ngModel)]="domain.queryData.locationCode" [disabled]="viewOnly"
+                                            name="locationCodeIssuedToUpdateId" autocomplete="off"
+                                            (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:2')" >
+                                    <span (click)="openLocationFindForm()" [hidden]="viewOnly"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel">{{vari[0].FACTORY_CODE}}</label>
+                                    <input id='issuedToUpdate6' type="text" class="form-control" capitalize="true"
+                                           [(ngModel)]="domain.queryData.factoryCode" [disabled]="viewOnly" name="none" autocomplete="off"
+                                           (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:3')" >
+                                    <span (click)="openFactoryFindForm()" [hidden]="viewOnly"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel">{{vari[0].WORK_CENTER}}</label>
+                                    <input id="workCenterIssuedToUpdateId" type="text" list="workCenterMRUList" class="form-control" capitalize="true"
+                                           [(ngModel)]="domain.queryData.workCenter" [disabled]="viewOnly" name="workCenterIssuedToUpdateId" autocomplete="off"
+                                           (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:4')" >
+                                    <datalist id="workCenterMRUList">
+                                        <option *ngFor="workCenterMRUData in workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                                    </datalist>
+                                    <span (click)="openWorkCenterFindForm()" [hidden]="viewOnly"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel">{{vari[0].WORK_ORDER}}</label>
+                                    <span [hidden]="!(domain.gtSetup.woValidate == 'V')" class="required">*</span>
+                                    <input id="workOrderIssuedToUpdateId" list="workOrderMRUList" type="text" class="form-control" capitalize="true"
+                                           [(ngModel)]="domain.queryData.workOrder" [disabled]="viewOnly" name="workOrderIssuedToUpdateId" autocomplete="off"
+                                           (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:5')" >
+                                           <datalist id="workOrderMRUList">
+                                            <option *ngFor="mruData in workOrderMRUValues" value="{{mruData}}"></option>
+                                        </datalist>
+                                        <span
+                                    (click)="openWorkOrderFindForm()" [hidden]="viewOnly"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="wrap-lablel">{{vari[0].PROGRAM_CODE}}</label>
+                                    <input id='issuedToUpdate7' type="text" class="form-control" capitalize="true"
+                                           [(ngModel)]="domain.queryData.programCode" [disabled]="viewOnly" name="none" autocomplete="off"
+                                           (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:6')" >
+                                    <span (click)="openProgramCodeFindForm()" [hidden]="viewOnly"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="wrap-lablel">{{vari[0].CUSTODIAN}}</label>
+                            <input id='issuedToUpdate8' type="text" class="form-control" capitalize="true"
+                                   [(ngModel)]="domain.queryData.custodian" readonly name="none" autocomplete="off"
+                                   (focus)="helpModalListener(vari[0].CUSTODIAN, 'Custodian', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:7')" >
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label class="wrap-lablel">{{vari[0].COMMENTS}}</label>
+                            <dx-html-editor id='issuedToUpdateHTMLEditor1' #commentsHtmlEditor
+                            [(value)]="domain.queryData.commentsOutText"
+                            [readOnly]="viewOnly"
+                            (onFocusIn)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:8')"
+                            ></dx-html-editor>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <div class="col-md-6">
+                                <button id='issuedToUpdateButton2' class="btn" [disabled]="!selectTool || viewOnly" (click)="saveData()">
+                                    <i class="glyphicon glyphicon-ok noMargin"></i> Update Issued To
+                                </button>
+                                <button id='issuedToUpdateButton3' class="btn" [disabled]="!selectTool || viewOnly" (click)="clearQuery()">
+                                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                                    Cancel Issued To
+                                    Update
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Authentication Modal -->
+<div class="modal" id="authenticationModal" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 165px;">
+        <div class="modal-content" style="height:220px;width:500px;">
+            <div class="modal-header">
+                <h5 class="modal-title ">
+                    <div class="fixed-length" style="width: 270px;">{{vari[0].CHANGE_APPROVAL}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div id="repo" class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-5" align="right">
+                                <label for="userId">{{vari[0].USER_ID}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="text" id="userId" [(ngModel)]="domain.requestingEmployee.loginId" readonly  name="userId" name="userId" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].USER_ID, 'USER_ID', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:9')" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-5" align="right">
+                                <label for="password">{{vari[0].PASSWORD}}</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <input type="password" id="password" [(ngModel)]="domain.requestingEmployee.password"
+                                (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:10')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div style="margin-top:10px" align="center">
+                    <button id='issuedToUpdateButton4' class="btn btn-primary" type="button" (click)="validatePassword()">
+                        <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
+                    </button>
+                    <button id='issuedToUpdateButton5' class="btn btn-default" type="button" (click)="closePasswordValidationModal()">
+                        <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Find Form -->
+<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)" (onCancelClicked)="loginIdFindFormGridClickCancel()"></tip-login-id-find-form>
+<tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-work-center-find-form [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-location-find-form [lang]="vari[0]" [moduleType]="'GT'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-factory-find-form [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>

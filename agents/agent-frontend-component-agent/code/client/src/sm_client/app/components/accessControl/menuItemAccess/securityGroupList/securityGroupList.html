@@ -1,0 +1,75 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <span>&nbsp;</span>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <button id='securityGroupListButton1' class="btn btn-primary" [disabled]="domain.viewOnlyUser" title=" {{vari[0].COPY_WIZARD}}" (click)="openCopyWizard()">
+                {{vari[0].COPY_WIZARD}}
+            </button>
+        </div>
+    </div>
+    <br/>
+    <div class="row">
+        <div class="col-md-12 col-sm-12">
+            <tip-grid
+                [gridContainer]="securityGroupListGridContainer"
+                [gridConfig]="securityGroupListGridConfig"
+                [results]="domain.securityGroupGridData"
+                [stateGenericName]="securityGroupListGenericName"
+                [templates]="[{templateName: 'downloadModuleTypeSettingsTemplate', template: downloadModuleTypeSettingsTemplate}]"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<!-- copy popup-->
+<div class="modal" #copyWizard id="copyWizard" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].COPY_WIZARD}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="col-sm-12">
+                    <label>{{vari[0].COPY_FROM}}</label>
+                    <select id='securityGroupListDropdown1' class="form-control" [(ngModel)]="copySource"
+                    (focus)="helpModalListener(vari[0].COPY_FROM, 'Copy_Wizard_Button', '9db376a832a07f83bc062a9287c7b6746eb649822ce5e84733275cde7732a275:0')" >
+                        <option *ngFor="let secGroup of securityGroupGridData" [ngValue]="secGroup">{{secGroup.securityGroup}}</option>
+                    </select>
+                </div>
+                <div class="col-sm-12">
+                    <label>{{vari[0].COPY_TO}}</label>
+                    <select id='securityGroupListDropdown2' class="form-control" [(ngModel)]="copyTarget" 
+                    (ngModelChange)="copyWizardCheck()" (focus)="helpModalListener(vari[0].COPY_TO, 'Copy_Wizard_Button', '9db376a832a07f83bc062a9287c7b6746eb649822ce5e84733275cde7732a275:1')" >
+                        <option *ngFor="let secGroup of securityGroupGridData" [ngValue]="secGroup">{{secGroup.securityGroup}}</option>
+                    </select>
+                </div>
+                <div class="col-sm-12">
+                    <label (focus)="helpModalListener(vari[0].COPY_WIZARD_DIALOG_TEXT, 'Copy_Wizard_Button', '9db376a832a07f83bc062a9287c7b6746eb649822ce5e84733275cde7732a275:2')" >{{vari[0].COPY_WIZARD_DIALOG_TEXT}}</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='securityGroupListButton2' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
+                <button id='securityGroupListButton3' type="button" class="btn btn-primary" [disabled]="!copySource || !copyTarget" attr.title="{{vari[0].OK}}" (click)="confirmCopyWizard()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #downloadModuleTypeSettingsTemplate let-options="options">
+    <div style="display: flex; align-items: center;">
+        <div style="flex-grow: 1;">{{options.value}}</div>
+        <div >
+            <span title="Export" (click)="!disableDownloadModuleTypeSettings() && openDownloadModuleTypeSettingsModal(options.data.securityGroup, options.data.businessUnit)" 
+                style="pointer-events: auto; cursor: pointer; margin-right: 5%;"
+                [ngClass]="{'iconButtonDisabled': disableDownloadModuleTypeSettings()}">
+                <i class="glyphicon glyphicon-download-alt noMargin"></i>
+            </span>
+        </div>
+    </div>
+</ng-template>
+
+<download-module-type-settings [lang]="vari[0]"></download-module-type-settings>

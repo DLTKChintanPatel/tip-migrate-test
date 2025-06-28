@@ -1,0 +1,241 @@
+'use strict';
+import { Injectable } from '@angular/core';
+import $log from 'hlog';
+import lodash from 'lodash';
+import { DmPwadmin } from '../../common/dataservice/domain/dmPwadmin.model';
+import { GVendorSites } from '../../common/dataservice/domain/gVendorSites.model';
+import { SrPwadmin } from '../../common/dataservice/domain/srPwadmin.model';
+import { SrSetup } from '../../common/dataservice/domain/srSetup.model';
+import { SupplierListResultDTO } from '../../common/dataservice/dto/supplierListResultDTO.model';
+import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
+import { UserData } from '../../common/user/user';
+export type SmDomainEvents = "SET_WARNING_MESS" | "SR_RECORD_CANCEL" | "SR_RECORD_CREATE" | "CREATE_SM" | "SR_RECORD_SAVE"
+    | "SUPPLIER_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | 'SITE_CODE_CHANGED';
+
+export interface SupplierListResultDTOExt extends SupplierListResultDTO {
+    smTypes?: string;
+    smResults?: any;
+    comments?: string;
+}
+export interface GVendorSitesExt extends GVendorSites {
+    supplier?: string;
+}
+@Injectable({
+    providedIn: 'root',
+})
+export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListResultDTO, SmDomainEvents> implements DomainInterface {
+    smResults: any;
+    smRecords: SupplierListResultDTOExt;
+    smPwadmin: SrPwadmin;
+    dmPwadmin: DmPwadmin;
+    query: QueryBuilderQueryType;
+    currentSiteCode: string;
+    supplierSelected: boolean;
+    supplierReadOnly: boolean;
+    rwChange: boolean;
+    dataEdited: boolean;
+    isCreating: boolean;
+    srSetup: SrSetup;
+    originalSrSetup: SrSetup;
+    selectedSrCategoryForNewSmRecord: SrSetup;
+    currentSupplier: SupplierListResultDTOExt;
+    currentSupplierNumber: string;
+    supplierBusinessUnit: string;
+    accessMap: {[key: string]: string};
+    userData: UserData;
+    userHasEditAccess: boolean;
+    fromSn: string;
+    doneReturn: string;
+    viewOnly: boolean;
+    qfQuery: QueryBuilderQueryType;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    private readonly KEY_NAME = 'compositeKey';
+
+    constructor() {
+        super();
+        this.clear();
+        this.accessMap = {};
+    }
+
+    clear(): void {
+		this.initGridStateInfo();
+        this.smResults = {};
+        this.smRecords = {};
+        this.smPwadmin = {};
+        this.dmPwadmin = {};
+        this.query = {};
+        this.currentSiteCode = null;
+        this.supplierSelected = true;
+        this.supplierReadOnly = false;
+        this.rwChange = false;
+        this.dataEdited = false;
+        this.isCreating = false;
+        this.srSetup = {};
+        this.allAttachmentBarComponents = [];
+        this.originalSrSetup = {};
+        this.selectedSrCategoryForNewSmRecord = null;
+        this.currentSupplier = {};
+    }
+
+	initGridStateInfo() {
+		this.resetGridStateInfo(this.getKeyName());
+    }
+
+    getKeyName(): string {
+        return this.KEY_NAME;
+    }
+
+    onBusinessUnitUpdated(userData: UserData) {
+        this.setUserData(userData)
+    }
+    
+    setUserData(userData: UserData) {
+        this.userData = userData;
+    }    
+    
+    shouldClear(userData: UserData): boolean {
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+    }
+
+    setSupplierSelected(value: boolean): void {
+        this.supplierSelected = value;
+    }
+
+    getSupplierSelected(): boolean {
+        return this.supplierSelected;
+    }
+
+    setSupplierReadOnly(val: boolean): void {
+        if ( this.supplierReadOnly != val ) {
+            this.rwChange = true;
+        } else {
+            this.rwChange = false;
+        }
+        this.supplierReadOnly = val;
+    }
+
+    getSupplierReadOnly(): boolean {
+        return this.supplierReadOnly;
+    }
+
+    setSmPwadmin(smPwadmin: SrPwadmin): void {
+        this.smPwadmin = smPwadmin;
+    }
+
+    getSmPwadmin(): SrPwadmin {
+        return this.smPwadmin;
+    }
+
+    setSMList(smList): void {
+        this.smResults = smList;
+    }
+
+    setDomainData(result: SupplierListResultDTOExt): void {
+        this.smRecords = result;
+    }
+
+    getDomainData(): SupplierListResultDTOExt {
+        return this.smRecords;
+    }
+
+    setSmRecord(smRecord: SupplierListResultDTOExt): void {
+        if (!this.smRecords) {
+            this.smRecords = {};
+        }
+        this.currentSiteCode = null;
+        let smRecordWithoutCircularSmResults = lodash.cloneDeep(smRecord);
+        smRecordWithoutCircularSmResults.smResults = {};
+        this.smRecords.smResults = smRecordWithoutCircularSmResults;
+    }
+
+    getSmRecord(): any {
+        if (!this.smRecords) {
+            this.smRecords = {};
+        }
+        return this.smRecords.smResults;
+    }
+
+    setQuery(query: QueryBuilderQueryType): void {
+        this.query = query;
+    }
+
+    getQuery(): QueryBuilderQueryType {
+        return this.query;
+    }
+
+    getCurrentSiteCode(): string {
+        return this.currentSiteCode;
+    }
+
+    setCurrentSiteCode(currentSiteCode: string): void {
+        this.currentSiteCode = currentSiteCode;
+    }
+
+    getCurrentSupplier(): SupplierListResultDTOExt {
+        return this.currentSupplier;
+    }
+
+    setCurrentSupplier(currentSupplier: SupplierListResultDTOExt) {
+        this.currentSupplier = currentSupplier;
+        if (this.currentSupplier) {
+            this.setCurrentSupplierNumber(this.currentSupplier.supplier);
+            this.setSupplierBusinessUnit(this.currentSupplier.businessUnit);
+            this.setCurrentSiteCode(this.currentSupplier.siteCode);
+        }
+    }
+
+    setCurrentSupplierNumber(supplierNumber: string): void {
+        this.currentSupplierNumber = supplierNumber;
+        $log.info("currentSupplierNumber: " + this.currentSupplierNumber);
+    }
+
+    getCurrentSupplierNumber(): string {
+        return this.currentSupplierNumber;
+    }
+
+    setSupplierBusinessUnit(bu: string): void {
+        this.supplierBusinessUnit = bu;
+        $log.info("supplierBusinessUnit: " + this.supplierBusinessUnit);
+    }
+
+    getSupplierBusinessUnit(): string {
+        return this.supplierBusinessUnit;
+    }
+
+    setDmPwadmin ( dmPwadmin: DmPwadmin ) {
+        this.dmPwadmin = dmPwadmin;
+    }
+
+    getDmPwadmin (): DmPwadmin {
+        return this.dmPwadmin;
+    }
+
+    saveCancel (): void {
+        this.dataEdited = false;
+        this.isCreating = false;
+    }
+
+    setSrSetup(srSetup) {
+        this.srSetup = srSetup;
+        if (!this.isCreating) {
+            this.setOriginalSrSetup(srSetup);
+        }
+    }
+
+    getSrSetup(): SrSetup {
+        return this.srSetup;
+    }
+
+    setOriginalSrSetup(srSetup: SrSetup): void {
+        this.originalSrSetup = lodash.cloneDeep(srSetup);
+    }
+
+    getOriginalSrSetup(): SrSetup {
+        return this.originalSrSetup;
+    }
+
+}
+
+

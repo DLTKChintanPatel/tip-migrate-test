@@ -1,0 +1,141 @@
+<div id="traceableBOMLowerRel" class="white-bk" style="padding:20px">
+    <div class="row ">
+        <div class="col-md-4">
+            <label class="wrap-lablel text-right" attr.title={{vari[0].TRACEABLE_ITEMS_ONLY}} >
+                {{vari[0].TRACEABLE_ITEMS_ONLY}}
+                <input id='traceableBOMLowerRel1' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
+                    [disabled]="domain.isScreenReadOnly"
+                    [(ngModel)]="traceableOnly"
+                    (click)="filterTraceable()" (focus)="helpModalListener(vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '772551cbd3855e988b8d1f437e0d61239019c0c9b8eb8a3b2de0e72ef7e141d3:0')"
+                />  
+            </label>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='traceableBOMLowerRelButton1' class="btn btn-primary" attr.title={{vari[0].CANCEL}} 
+                    [disabled]="(!domain.lowerRelDataEdited || !domain.lowerRelSaveDeleteEnabled || domain.isScreenReadOnly  || traceableOnly)"
+                    (mousedown)="cancelModification()">
+                    {{ vari[0].CANCEL }}
+                </button>
+                <button id='traceableBOMLowerRelButton2' class="btn btn-primary" attr.title={{vari[0].APPLY}} 
+                    [disabled]="(!domain.lowerRelDataEdited || !domain.lowerRelSaveDeleteEnabled || domain.isScreenReadOnly  || traceableOnly)"
+                    (click)="completeModification()">
+                    {{ vari[0].APPLY }}
+                </button>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button id='traceableBOMLowerRelButton3' class="btn" title="Beginning" 
+                    [disabled]="domain.currentRecordLowerIndex <= 0  || !domain.lowerRelSaveDeleteEnabled" 
+                    (click)="firstRecord()">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button id='traceableBOMLowerRelButton4' class="btn" title="Back" 
+                    [disabled]="domain.currentRecordLowerIndex <= 0 || !domain.lowerRelSaveDeleteEnabled" 
+                    (click)="prevRecord()">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button id='traceableBOMLowerRelButton5' class="btn" title="Forward" 
+                    [disabled]="domain.currentRecordLowerIndex === domain.traceableBOMLowerRelGridData.length - 1 || !domain.lowerRelSaveDeleteEnabled" 
+                    (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button id='traceableBOMLowerRelButton6' class="btn" title="End" 
+                    [disabled]="domain.currentRecordLowerIndex === domain.traceableBOMLowerRelGridData.length - 1 || !domain.lowerRelSaveDeleteEnabled" 
+                    (click)="lastRecord()">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+
+                <button id='traceableBOMLowerRelButton7' class="btn" attr.title={{vari[0].NEW}} 
+                    [disabled]="(!domain.currentSelectedRecord || domain.isScreenReadOnly || !domain.lowerRelSaveDeleteEnabled || traceableOnly) || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
+                    (click)="newRecord()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='traceableBOMLowerRelButton8' class="btn" attr.title={{vari[0].DELETE}} 
+                    [disabled]="(domain.currentRecordLowerIndex === -1 || domain.isScreenReadOnly || !domain.lowerRelSaveDeleteEnabled || traceableOnly) || domain.currentSelectedRecord.businessUnit != userData.businessUnit"
+                    (click)="deleteRecord()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='traceableBOMLowerRelButton9' class="btn" attr.title={{vari[0].SAVE}} 
+                    [disabled]="domain.isScreenReadOnly || traceableOnly || domain.lowerRelSaveDeleteEnabled"
+                    (click)="saveCurrentChange(true)">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='traceableBOMLowerRelButton10' class="btn" attr.title={{vari[0].CANCEL}} 
+                    [disabled]="domain.isScreenReadOnly || traceableOnly || domain.lowerRelSaveDeleteEnabled"
+                    (mousedown)="cancelCurrentChange()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row eqaul-margin">
+        <div class='col-sm-12'>
+
+            <tip-grid
+            [gridContainer]="gridContainer"
+            [gridConfig]="gridConfig"
+            [results]="domain.traceableBOMLowerRelGridData"
+            [stateGenericName]="gridGenericName"
+            [gridHelper]="gridHelper"
+            [templates]="[
+            {templateName: 'partNumberEditTemplate', template: partNumberEditTemplate},
+            {templateName: 'partNumberViewTemplate', template: partNumberViewTemplate},
+            ]"
+            [lang]="vari[0]"
+            >
+
+            </tip-grid>
+        </div>
+    </div>
+    <div class="margin-btn-rows">
+        <div class="row">
+            <div class="col-sm-12">
+                <label >{{ vari[0].COMMENTS }}</label>
+                    <dx-html-editor id='traceableBOMLowerRelHTMLEditor1' #llCommentsMemoContainer
+                    [(value)]="domain.currentSelectedLowerRecord.memoText"
+                    [readOnly]="lowerCommentsDisabled()"
+                  ></dx-html-editor>
+                </div>
+            </div>
+    </div>
+        <div class="row">
+            <div class="col-sm-12" style="height:24px;">
+
+                <tip-attachment-bar #lltemplateAttachment
+                [vari]="vari"
+                [(settings)]="commentsAttachSettings"
+                (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
+                (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '772551cbd3855e988b8d1f437e0d61239019c0c9b8eb8a3b2de0e72ef7e141d3:1')" 
+                ></tip-attachment-bar>
+            </div>
+        </div>
+</div>
+
+
+
+<ng-template #partNumberEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.value"   (onValueChanged)="onPartNumValueChanged($event, options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i 
+        class="fa fa-ellipsis-v absolute-icon-middle-right" 
+        (click)="lookupMethod(options.rowIndex, options.column.name)">
+    </i>
+    </div>
+</ng-template>
+
+<ng-template #partNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i 
+        class="fa fa-ellipsis-v absolute-icon-middle-right" 
+        (click)="lookupMethod(options.rowIndex, options.column.name)">
+      </i>
+    </div>
+    
+</ng-template>
+
+
+<tip-part-number-find-form [lang]="vari[0]"  (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>

@@ -1,0 +1,47 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [showActiveCheckBox]="false" [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="white-bk" (keyup.enter)="queryData()">
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-12">
+                    <label>{{vari[0].PO_NUMBER}}</label>
+                    <div class="input-group add-on" style="width: 100px;">
+                        <input id='riPriorityByPoLineNumberQuery1' type="text" class="form-control" [(ngModel)]="domain.queryData.poNumber" maxlength="16" capitalize="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '77f091f55b835bfcb7efbb701d20765374121a8fd5020457c7480d4a7face542:0')" />
+                        <span (click)="openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                        <datalist id="poNumberMRUList">
+                            <option *ngFor="let mruData of poNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                        </datalist>
+                    </div>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-ms-6 col-sm-6">
+                    <label>{{vari[0].PO_LINE_NUMBER}}</label>
+                    <input id='riPriorityByPoLineNumberQuery2' type="text" validate-number class="form-control" [(ngModel)]="domain.queryData.lineNumber" max="9999999999" onkeypress="if(this.value.length == 10) return false;"
+                    (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '77f091f55b835bfcb7efbb701d20765374121a8fd5020457c7480d4a7face542:1')"/>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-ms-2 col-sm-4">
+                    <label>{{vari[0].PRIORITY}}</label>
+                    <select id='riPriorityByPoLineNumberQueryDropdown1' [(ngModel)]="domain.queryData.inspPriority" class="form-control" style="width: 100px;"
+                        (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', '77f091f55b835bfcb7efbb701d20765374121a8fd5020457c7480d4a7face542:2')" >
+                        <option *ngFor="let item of priorityComboList" value="{{item}}">{{item}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>
+
+<tip-po-number-find-form
+    [lang]="vari[0]" (onOkClicked)="poNumberFindFormClickOk($event)">
+</tip-po-number-find-form>

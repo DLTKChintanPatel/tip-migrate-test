@@ -1,0 +1,106 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-9 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right" >{{ vari[0].REVISION}}</label>
+                </div>
+                <div class="col-md-2 col-sm-6" style="display: flex;">
+                    <input id='snParams1' type="text" [ngModel]="domain.selectedListRow.snsetupSn" class="form-control" readonly name="none" autocomplete="off" 
+                    (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:0')">
+                    <span *ngIf="domain.selectedListRow.snsetupSn == domain.latestSnSetupSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 8%; top: 10%;">
+                        <i class="glyphicon glyphicon-download-alt noMargin"></i>
+                    </span>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right" >{{ vari[0].DATE_REVISED}}</label>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <input id='snParams2' type="text" [ngModel]="domain.selectedListRow.revisionDate" class="form-control" readonly name="none" autocomplete="off" 
+                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:1')" >
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right" >{{ vari[0].REVISED_BY}}</label>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <input id='snParams3' type="text" [ngModel]="domain.selectedListRow.revisedBy" class="form-control" readonly name="none" autocomplete="off" 
+                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:2')">
+                </div>
+            </div>
+        </div>
+        <div class=" col-md-3 col-sm-12">
+            <div id="navBar">
+                <button id='snParamsButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='snParamsButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='snParamsButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='snParamsButton4' class="btn" title="End"  [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='snParamsButton5' class="btn" title="New" (click)="createNewRevision()" [disabled]="!checkSaveDataFlag()  || domain.accessType != 'E' || !domain.selectedListRow " ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='snParamsButton6' class="btn" title="Save" (click)="saveAllChanges()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='snParamsButton7' class="btn" title="Cancel" (click)="cancelEdit()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="snParamsList" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <a id="tab_1" [attr.title]="vari[0].REVISION_HISTORY" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamshistlist" aria-controls="tab_disposition"
+                role="tab">
+                {{vari[0].REVISION_HISTORY}}
+            </a>
+        </li>
+         <li id="snParamsValidation" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <a id="tab_2" [attr.title]="vari[0].VALIDATION" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamsvalidation" aria-controls="tab_disposition"
+                role="tab">
+                {{vari[0].VALIDATION}}
+            </a>
+        </li>
+       <li id="snParamsCodeUsage" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_3" [attr.title]="vari[0].CODE_USAGE" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamscodeusage" aria-controls="tab_disposition"
+                role="tab">
+                {{vari[0].CODE_USAGE}}
+            </a>
+        </li>
+       <li id="snParamsCodeUsage" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <span uiSref="app.snparams.snparamstraceableconfig" style="display: none"></span>
+            <a id="tab_4" [attr.title]="vari[0].TRACEABLE_CONFIGURATION" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamstraceableconfig.details" aria-controls="tab_disposition"
+                role="tab">
+                {{vari[0].TRACEABLE_CONFIGURATION}}
+            </a>
+        </li>
+        <li id="snParamsDevAppr" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_5" [attr.title]="vari[0].DEVICE_APPROVAL" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamsdeviceappr" aria-controls="tab_disposition"
+                role="tab">
+                {{vari[0].DEVICE_APPROVAL}}
+            </a>
+        </li>
+        <li id="snParamsTestInsp" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_6" [attr.title]="vari[0].TEST_INSPECTION" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamstestinspection" aria-controls="tab_disposition"
+                role="tab">
+                {{vari[0].TEST_INSPECTION}}
+            </a>
+        </li>
+         <li id="snParamsOpeartionsRoutes" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_61" [attr.title]="vari[0].OPERATIONS_ROUTINGS" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamsoperationroutes" aria-controls="tab_disposition"
+                role="tab">
+                {{vari[0].OPERATIONS_ROUTINGS}}
+            </a>
+        </li>
+        <li id="snParamsUiConfig" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_10" [attr.title]="vari[0].UI_CONFIG" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamsuiconfig.tcdetail" aria-controls="tab_disposition" role="tab">
+                {{vari[0].UI_CONFIG}}
+            </a>
+        </li>
+        <li id="snParamsComments" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_8" [attr.title]="vari[0].COMMENTS" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamscomments" aria-controls="tab_disposition"
+                role="tab">
+                {{vari[0].COMMENTS}}
+            </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
+</div>
+
+<download-module-type-settings [lang]="vari[0]"></download-module-type-settings>

@@ -1,0 +1,168 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-12">
+            <div style="padding-bottom: 10px" class="pull-right">
+                <button id='mdRoutingOpStepButton1' class="btn btn-md btn-primary" [disabled]=" !opStepListGridData || domain.active == false || !domain.applyOrCancelShow" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
+                <button id='mdRoutingOpStepButton2' class="btn btn-md btn-primary" [disabled]="!domain.applyOrCancelShow || !opStepListGridData || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="applyRequest()">{{vari[0].APPLY}}</button>
+                <button id='mdRoutingOpStepButton3' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.routingData || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly) || opRecordedEdited || !domain.selectedRouting" (click)="addStepRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='mdRoutingOpStepButton4' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!selectedStep || (!domain.routingData) || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly || !canEditOpStep(selectedStep))" (click)="deleteStepRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='mdRoutingOpStepButton5' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!selectedStep || opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="saveStepRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='mdRoutingOpStepButton6' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!selectedStep || opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <tip-grid #opStepGridListComponent
+            [gridContainer]="gridListContainer" 
+            [gridConfig]="gridListConfig" 
+            [gridHelper]="opStepGridHelper"
+            [results]="opStepListGridData"
+            [stateGenericName]= "opStepListGenericName"
+            [lang]= "vari[0]"
+            [templates]="[
+                    {templateName: 'operationCodeViewTemplate', template: operationCodeViewTemplate},
+                    {templateName: 'operationCodeEditTemplate', template: operationCodeEditTemplate},
+                    {templateName: 'deptCodeViewTemplate', template: deptCodeViewTemplate},
+                    {templateName: 'deptCodeEditTemplate', template: deptCodeEditTemplate},
+                    {templateName: 'workCenterViewTemplate', template: workCenterViewTemplate},
+                    {templateName: 'workCenterEditTemplate', template: workCenterEditTemplate},
+                    {templateName: 'stepOrderDescEditCellTemplate', template: stepOrderDescEditCellTemplate},
+                    {templateName: 'reworkTypeEditCellTemplate', template: reworkTypeEditCellTemplate},
+                    {templateName: 'priorityOverrideTypeEditTemplate', template: priorityOverrideTypeEditTemplate}
+                ]"
+            ></tip-grid>     
+        </div>
+    </div>
+</div>
+
+<!-- General routing Warning -->
+<div class="modal" id="generalRoutingOpWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='mdRoutingOpStepButton7' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Delete warning yes/no model -->
+<div class="modal" id="yesNoDeleteWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='mdRoutingOpStepButton8' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='mdRoutingOpStepButton9' type="button" class="btn-sm btn-primary" (click)="deleteStepRelation(true)" data-dismiss="modal">{{vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- General routing yes model -->
+<div class="modal" id="yesRoutingOpWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='mdRoutingOpStepButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='mdRoutingOpStepButton11' type="button" class="btn-sm btn-primary" (click)="modelClickYes()" data-dismiss="modal">{{vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #operationCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openOperationFindForm(options.rowIndex)"></i>  
+    </div>
+</ng-template>
+
+<ng-template #operationCodeEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.operationCode" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedOperationCode($event, options)">
+        </dx-text-box>
+        <i  *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openOperationFindForm(options.rowIndex)"></i> 
+    </div>
+</ng-template>
+
+<ng-template #deptCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openDepartmentFind(options.rowIndex)"></i> 
+    </div>
+</ng-template>
+
+<ng-template #deptCodeEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.deptCode" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedDeptCode($event, options)">
+        </dx-text-box>
+        <i  *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openDepartmentFind(options.rowIndex)"></i> 
+    </div>
+</ng-template>
+
+<ng-template #workCenterViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v pull-right cell-findform" (click)="workCenterFind(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #workCenterEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.workCenter" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedWorkCenter($event,options)">
+        </dx-text-box>
+        <i *ngIf="!this.domain.screenIsViewOnly"  class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="workCenterFind(options.rowIndex)"></i> 
+    </div>
+</ng-template>
+
+<ng-template #stepOrderDescEditCellTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.stepOrderDesc"
+             (onValueChanged)="onTemplateNameValueChangedStepOrder($event, options)">
+        </dx-text-box>
+    </div>
+</ng-template>
+
+<ng-template #reworkTypeEditCellTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedStep?.reworkType" [maxLength]="1"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedReworkType($event)">
+        </dx-text-box>
+    </div>
+</ng-template>
+
+<ng-template #priorityOverrideTypeEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="selectedStep?.priorityOverrideType" [maxLength]="1"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedPriorityOverrideType($event)">
+        </dx-text-box>
+    </div>
+</ng-template>
+
+
+<sfe-routing-mass-update-work-order [lang]="vari[0]"></sfe-routing-mass-update-work-order>
+<tip-operation-find-form *ngIf="operationFindFormComponent.componentLoaded" [lang]="vari[0]" [lookupParams]="opFindFormParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-work-center-find-form *ngIf="workCenterFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-department-find-form *ngIf="departmentFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>

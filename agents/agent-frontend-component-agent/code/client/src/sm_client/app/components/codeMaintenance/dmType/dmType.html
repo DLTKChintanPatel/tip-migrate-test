@@ -1,0 +1,110 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+        <div class="row margin-btn-rows" style="padding-bottom:10px">
+            <div>
+                <h4 class="col-xs-3">{{vari[0].DM_TYPE_SETUP}}</h4>
+                <div class="col-xs-9">
+                    <div class="pull-right">
+                        <button id='dmTypeButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button id='dmTypeButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button id='dmTypeButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button id='dmTypeButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button id='dmTypeButton5' class="btn" title="New" [disabled]="isCreateNewDisabled()" (click)="createNewDMType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='dmTypeButton6' class="btn" title="Delete" [disabled]="isDeleteDisabled()" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button id='dmTypeButton7' class="btn" title="Save" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button id='dmTypeButton8' class="btn" title="Cancel" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.screenIsViewOnly" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <div class="col-xs-2">
+                        <label>{{vari[0].DM_TYPE}}</label>
+                    </div>
+                    <div class="col-xs-2">
+                        <input id='dmType1' type="text" class="col-xs-3 form-control" [disabled]="true" [(ngModel)]="domain.dmType.dmTypeCode" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DM_TYPE, 'DM_Type', 'bbae491f08377fc3ae74250db93d2e9c04086feb7a94ca0d1428b0b5ab218f6e:0')"/>
+                    </div>
+                    <div class="col-xs-8">
+                        <input id='dmType2' type="text" class="col-xs-6 form-control" [(ngModel)]="domain.dmType.typeDesc" [disabled]="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DM_TYPE, 'DM_Type', 'bbae491f08377fc3ae74250db93d2e9c04086feb7a94ca0d1428b0b5ab218f6e:1')"/>
+                    </div>
+                </div>
+            </div>
+        </div>            
+    <div class="Header-drawable-wrapper" style="padding-bottom:10px">
+        <ul class="nav nav-tabs" role="tablist">            
+            <li id="dmtypelist" role="presentation" uiSrefActive="active" >
+                <a id="tab_0" attr.title="DM Type List" class="inner_tab wrap-lablel" uiSref="app.dmtype.dmtypelist"
+                    aria-controls="" role="tab">
+                    {{vari[0].DM_TYPE_LIST}}
+                </a>
+            </li>
+            <li id="activation" role="presentation" uiSrefActive="active">
+                <a id="tab_1" attr.title="Activation" class="inner_tab wrap-lablel" uiSref="app.dmtype.dmtypeactivation"
+                    aria-controls="" role="tab">
+                    {{vari[0].ACTIVATION}}
+                </a>
+            </li>
+            <li id="integration" role="presentation" uiSrefActive="active">
+                <a id="tab_2" attr.title="Integration" class="inner_tab wrap-lablel" uiSref="app.dmtype.dmtypeintegration"
+                    aria-controls="" role="tab">
+                    {{vari[0].INTEGRATION}}
+                </a>
+            </li>
+            <li id="codeusage" role="presentation" uiSrefActive="active">
+                <a id="tab_3" attr.title="Code Usage" class="inner_tab wrap-lablel" uiSref="app.dmtype.dmtypecodeusage"
+                    aria-controls="" role="tab">
+                    {{vari[0].CODE_USAGE}}
+                </a>
+            </li>
+            <li id="validation" role="presentation" uiSrefActive="active">
+                <a id="tab_4" [attr.title]="vari[0].VALIDATION" class="inner_tab wrap-lablel" uiSref="app.dmtype.dmtypevalidation"
+                    aria-controls="" role="tab">
+                    {{vari[0].VALIDATION}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_0" [attr.title]="vari[0].UI_CONFIG" class="inner_tab wrap-lablel" uiSref="app.dmtype.dmtypeuiconfig.parentdocument"
+                    aria-controls="" role="tab">
+                    {{vari[0].UI_CONFIG}}
+                </a>
+            </li>
+            <li id="voidrevision" role="presentation" uiSrefActive="active">
+                <a id="tab_5" [attr.title]="vari[0].VOID_REV_REASSIGN" class="inner_tab wrap-lablel" uiSref="app.dmtype.dmtypevoidrevreassign"
+                    aria-controls="" role="tab">
+                    {{vari[0].VOID_REV_REASSIGN}}
+                </a>
+            </li>
+            <li id="approvalgroup" role="presentation" uiSrefActive="active">
+                <a id="tab_6" [attr.title]="vari[0].APPROVAL_GROUP" class="inner_tab wrap-lablel" uiSref="app.dmtype.dmtypeapprovalgroup"
+                    aria-controls="" role="tab">
+                    {{vari[0].APPROVAL_GROUP}}
+                </a>
+            </li>
+            <li id="catyperelation" role="presentation" uiSrefActive="active">
+                <a id="tab_7" [attr.title]="vari[0].CATEGORY_RELATION" class="inner_tab wrap-lablel" uiSref="app.dmtype.dmtypecategoryrelation"
+                    aria-controls="" role="tab">
+                    {{vari[0].CATEGORY_RELATION}}
+                </a>
+            </li>
+            <li id="escalation" role="presentation" uiSrefActive="active">
+                <a id="tab_8" [attr.title]="vari[0].ESCALATION" class="inner_tab wrap-lablel" uiSref="app.dmtype.dmtypeescalation"
+                    aria-controls="" role="tab">
+                    {{vari[0].ESCALATION}}
+                </a>
+            </li>
+            <li id="comments" role="presentation" uiSrefActive="active">
+                <a id="tab_9" [attr.title]="vari[0].COMMENTS" class="inner_tab wrap-lablel" uiSref="app.dmtype.dmtypecomments"
+                    aria-controls="" role="tab">
+                    {{vari[0].COMMENTS}}
+                </a>
+            </li>
+            <li id="history" role="presentation" uiSrefActive="active">
+                <a id="tab_10" [attr.title]="vari[0].HISTORY" class="inner_tab wrap-lablel" uiSref="app.dmtype.dmtypehistory"
+                    aria-controls="" role="tab">
+                    {{vari[0].HISTORY}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

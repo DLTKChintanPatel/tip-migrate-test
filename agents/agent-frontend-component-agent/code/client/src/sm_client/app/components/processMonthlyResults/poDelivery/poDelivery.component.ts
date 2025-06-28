@@ -1,0 +1,79 @@
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
+import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
+import {PoDeliveryService} from "./poDelivery.service";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "../../common/enums-angular";
+import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
+import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import {SupplierPODelivery} from "../../../common/dataservice/domain/supplierPODelivery.model";
+import {SrBaseScale} from "../../../common/dataservice/domain/srBaseScale.model";
+
+
+@Component({
+    selector: 'pmr-po-delivery',
+    templateUrl: './poDelivery.html'
+})
+export class PoDelivery extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
+    domain: ProcessMonthlyResultsDomain;
+    poDeliveryService: PoDeliveryService;
+
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridHelper: GridHelper;
+    gridListConfig: TipGridConfig<SupplierPODelivery>;
+
+    gridContainerEarlyLate: string;
+    gridGenericNameEarlyLate: string;
+    gridConfigEarlyLate: TipGridConfig<SrBaseScale>;
+
+    @ViewChild("poDeliveryGridData") poDeliveryGridData: GridComponent;
+    constructor(poDeliveryService: PoDeliveryService, processMonthlyResultsDomain: ProcessMonthlyResultsDomain,
+                tipSharedService: TipSharedService) {
+        super("PODelivery", processMonthlyResultsDomain, tipSharedService);
+        this.poDeliveryService = poDeliveryService;
+        this.domain = processMonthlyResultsDomain;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PMR_PODELIVERY_GRID_CONTAINER;
+        this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PMR_PODELIVERY_GENERIC_NAME;
+        this.gridContainerEarlyLate = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PMR_PODELIVERY_EARLY_LATE_GRID_CONTAINER;
+        this.gridGenericNameEarlyLate = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PMR_PO_DELIVERY_EARLY_LATE_GENERIC_NAME;
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit() {
+        this.setupGrid();
+    }
+
+    setupGrid() {
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.poDeliveryGridData.getGridInstance());
+        this.gridListConfig = this.getListGridConfigs();
+        this.gridConfigEarlyLate = this.listGridConfigEarlyLate();
+    }
+
+    getListGridConfigs() {
+        let gridConfig = GridComponent.getGridDefaultConfig<SupplierPODelivery>(this.gridListContainer);
+        gridConfig.columns = this.poDeliveryService.getPODeliveryGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
+
+    listGridConfigEarlyLate(){
+        let gridConfig = GridComponent.getGridDefaultConfig<SrBaseScale>(this.gridContainerEarlyLate);
+        gridConfig.columns = this.poDeliveryService.getEarlyLateGridColumns(this.vari[0]);
+        gridConfig.wordWrapEnabled = true;
+        delete gridConfig['export'];
+        delete gridConfig['columnChooser'];
+        return gridConfig;
+    }
+}

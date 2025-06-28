@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority" optimistic-lock="version" table="SFE_WORK_ORDER_PRIORITY">
+    <id name="sfeWorkOrderPriorityPk" type="long">
+      <column name="SFE_WORK_ORDER_PRIORITY_PK" precision="10" scale="0"/>
+      <generator class="native">
+            <param name="sequence">SFE_WORK_ORDER_PRIORITY_SEQ</param>
+      </generator>
+    </id>
+    <property name="priority" type="string">
+      <column length="20" name="PRIORITY" not-null="true"/>
+    </property>
+    <property name="prioritySequence" type="long">
+      <column name="PRIORITY_SEQUENCE" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="RStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SFE_WORK_ORDER_PRIORITY_PK" ON "SFE_WORK_ORDER_PRIORITY" ("SFE_WORK_ORDER_PRIORITY_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SFE_WORK_ORDER_PRIORITY001" ON "SFE_WORK_ORDER_PRIORITY" ("PRIORITY", "BUSINESS_UNIT")
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SFE_WORK_ORDER_PRIORITY_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "SFE_WORK_ORDER_PRIORITY_TRG" 
+      BEFORE INSERT ON SFE_WORK_ORDER_PRIORITY
+      FOR EACH ROW 
+       WHEN ((NEW.SFE_WORK_ORDER_PRIORITY_PK IS NULL) OR (NEW.SFE_WORK_ORDER_PRIORITY_PK &lt; 1)) BEGIN
+        :NEW.SFE_WORK_ORDER_PRIORITY_PK := SFE_WORK_ORDER_PRIORITY_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

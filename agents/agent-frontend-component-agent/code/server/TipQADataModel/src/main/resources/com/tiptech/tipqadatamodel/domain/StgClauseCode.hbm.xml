@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgClauseCode" optimistic-lock="version" table="STG_CLAUSE_CODE">
+    <comment></comment>
+    <id name="clauseCodeId" type="long">
+        <column name="CLAUSE_CODE_ID" precision="10" scale="0" not-null="true"/>
+        <generator class="native">
+            <param name="sequence">STG_CLAUSE_CODE_SEQ</param>
+        </generator>
+    </id>
+    <property name="businessUnit" type="string">
+      <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+    </property>
+    <property name="clauseCode" type="string">
+      <column name="CLAUSE_CODE" length="20" not-null="true"/>
+    </property>
+    <property name="clauseDesc" type="string">
+      <column name="CLAUSE_DESC" length="100"/>
+    </property>
+    <property name="clauseTextClob" type="clob">
+      <column name="CLAUSE_TEXT"/>
+    </property>
+    <property name="rStatus" type="string">
+      <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
+    </property>
+    <property name="transType" type="string">
+      <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
+    </property>
+    <property name="attachmentFileName" type="string">
+      <column name="ATTACHMENT_FILE_NAME" length="100"/>
+    </property>
+    <property name="fileAttachmentBlob" type="blob">
+      <column name="FILE_ATTACHMENT"/>
+    </property>
+    <property name="hostMrpType" type="string">
+      <column name="HOST_MRP_TYPE" length="20" default="'TIPQA'" not-null="true"/>
+    </property>
+    <property name="hostOrganization" type="string">
+      <column name="HOST_ORGANIZATION" length="10"/>
+    </property>
+    <property name="hostLastImportDate" type="timestamp">
+      <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" />
+    </property>
+    <property name="hostLastModifiedDate" type="timestamp">
+      <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
+    </property>
+    <property name="errorCode" type="java.lang.Integer">
+      <column name="ERROR_CODE" precision="1" scale="0"/>
+    </property>
+    <property name="errorMsgClob" type="clob">
+      <column name="ERROR_MSG"/>
+    </property>
+
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_CLAUSE_CODE_PK" ON "STG_CLAUSE_CODE" ("CLAUSE_CODE_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE INDEX "STG_CLAUSE_CODE001" ON "STG_CLAUSE_CODE" ("BUSINESS_UNIT", "R_STATUS", "TRANS_TYPE")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    
+    <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_CLAUSE_CODE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "STG_CLAUSE_CODE_TRG" 
+      BEFORE INSERT ON STG_CLAUSE_CODE
+      FOR EACH ROW 
+       WHEN ((NEW.CLAUSE_CODE_ID IS NULL) OR (NEW.CLAUSE_CODE_ID &lt; 1)) BEGIN
+       :NEW.CLAUSE_CODE_ID := STG_CLAUSE_CODE_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

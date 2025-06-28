@@ -1,0 +1,94 @@
+<!-- ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
+            <button id='gtMasterPreventiveMaintenanceButton1' class="btn btn-md btn-primary" (click)="showMaintenanceDetails() || tabViewOnly" *ngIf="currentSelectedRecord?.pmType == 'Interval'"
+                [disabled]="domain.recordEdited || tabViewOnly || domain.isGtMasterRecReadOnly || preventiveMaintenanceDataEdited == true">{{vari[0].MAINTENANCE_DETAILS}}</button>
+        </div>
+        <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
+            <button id='gtMasterPreventiveMaintenanceButton2' class="btn" title="New" [disabled]="domain.recordEdited || tabViewOnly || domain.isGtMasterRecReadOnly || preventiveMaintenanceDataEdited == true" 
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+                (click)="addPreventiveMaintenance()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button id='gtMasterPreventiveMaintenanceButton3' class="btn" title="Delete" [disabled]="domain.recordEdited || tabViewOnly || domain.isGtMasterRecReadOnly || preventiveMaintenanceDataEdited == true"
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="deleteTestStationData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button id='gtMasterPreventiveMaintenanceButton4' class="btn" title="Save" [disabled]="!domain.saveDataDisable || tabViewOnly || preventiveMaintenanceDataEdited == false" 
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="savePreventiveMaintenance()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='gtMasterPreventiveMaintenanceButton5' class="btn" title="Cancel" [disabled]="!domain.saveDataDisable || tabViewOnly || preventiveMaintenanceDataEdited == false"
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+        </div>
+    </div>
+</div>
+
+<div class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid 
+                [gridContainer]="preventiveMaintenanceGridContainer" 
+                [gridConfig]="gridPreventiveMaintenanceConfig"
+                [stateGenericName]="preventiveMaintenanceGridGenericName"
+                [results]="preventiveMaintenanceListGridData"
+                [gridHelper]="preventiveMaintenanceListGridHelp"
+                [lang]="vari[0]"
+                [templates]="[
+                    {templateName: 'supplierViewTemplate', template: supplierViewTemplate},
+                    {templateName: 'supplierEditTemplate', template: supplierEditTemplate},
+                    {templateName: 'procedureCodeViewTemplate', template: procedureCodeViewTemplate},
+                    {templateName: 'procedureCodeEditTemplate', template: procedureCodeEditTemplate},
+                ]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+
+<ng-template #supplierViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !domain.isGtMasterRecReadOnly" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openSupplierFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #supplierEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.value" [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onValueChanged($event, options)"></dx-text-box>
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !domain.isGtMasterRecReadOnly" class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openSupplierFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #procedureCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !domain.isGtMasterRecReadOnly" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openProcedureCodeFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #procedureCodeEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.value" [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onValueChanged($event, options)"></dx-text-box>
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !domain.isGtMasterRecReadOnly" class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openProcedureCodeFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+
+<!-- General Warning -->
+<div class="modal" id="gtMasterPreventiveMaintenanceWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='gtMasterPreventiveMaintenanceButton6' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- <maintenancedetails lang="vari[0]" *ngIf="findFormLoaded.maintenanceDetails" pagescope="vm"></maintenancedetails> -->
+<tip-maintenance-details (onSaveClicked)="maintenanceDetailCallback($event)"></tip-maintenance-details>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)" ></tip-supplier-find-form>
+<tip-procedure-code-find-form [lang]="vari[0]" *ngIf="procedureCodeFindForm.componentLoaded" (onOkClicked)="procedureCodeFindFormGridClickOK($event)"></tip-procedure-code-find-form>

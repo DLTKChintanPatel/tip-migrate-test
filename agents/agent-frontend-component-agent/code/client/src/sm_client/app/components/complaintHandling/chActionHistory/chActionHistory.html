@@ -1,0 +1,17 @@
+<!-- --ignore-html-conversion -->
+<generic-history
+    [gridContainer]="chActionHistoryGridContainer"
+    [results]="chActionHistoryData" 
+    [stateGenericName]="chActionHistoryGenericName" 
+    [gridConfig]="chActionHistoryGridConfig"
+    [gridScrollingMode]=""
+    [vari]="vari"
+    [moduleType]="'CH'"
+    [commentMtsnFieldName]="'agingMtsn'"
+    (onContentReady)="activate()"
+    (setupAttachBars)="setupAttachBars($event)"
+    [canEdit]=false
+    (recordUpdated)="dataModified()"
+    (saveAttachmentGrp)="saveCommentAttachments($event)"
+    >
+</generic-history>

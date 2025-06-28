@@ -1,0 +1,78 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div *ngIf="noListExpanded || commodityCodeListExpanded">
+        <div class="row">
+            <div class="col-md-10">
+                {{vari[0].COMMON_TO_COMMODITY_RELATION_DETAILS}}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <tip-grid #riCommonCommodityGrid
+                    [gridContainer]="riCommonCommodityRelListGridContainer"
+                    [stateGenericName]="riCommonCommodityRelListGenericName"
+                    [gridConfig]="riCommonCommodityUsageListGridConfig"
+                    [gridHelper]="riCommonCommodityUsageGridHelper"
+                    [lang]="vari[0]"
+                    [results]="riCommonCommodityRelList"
+                ></tip-grid>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: center;">
+            <div>
+                <button id='riCommonCriteriaUsageButton1' class="btn" title="{{vari[0].EXPAND}}" (click)="commodityRelExpandList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                <button id='riCommonCriteriaUsageButton2' class="btn" title="{{vari[0].SHOW_ALL}}" (click)="showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="noListExpanded || partGroupListExpanded">
+        <div class="row">
+            <div class="col-md-10">
+                {{vari[0].COMMON_TO_PART_GROUP_RELATION_DETAILS}}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <tip-grid #riCommonPartGroupGrid
+                    [gridContainer]="riCommonPartGroupRelListGridContainer"
+                    [stateGenericName]="riCommonPartGroupRelListGenericName"
+                    [gridConfig]="riCommonPartGroupUsageListGridConfig"
+                    [gridHelper]="riCommonPartGroupUsageGridHelper"
+                    [lang]="vari[0]"
+                    [results]="riCommonPartGroupRelList"
+                ></tip-grid>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: center;">
+            <div>
+                <button id='riCommonCriteriaUsageButton3' class="btn" title="{{vari[0].EXPAND}}" (click)="partGroupRelExpandList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                <button id='riCommonCriteriaUsageButton4' class="btn" title="{{vari[0].SHOW_ALL}}" (click)="showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="noListExpanded || clauseCodeListExpanded">
+        <div class="row">
+            <div class="col-md-10">
+                {{vari[0].COMMON_TO_CLAUSE_CODE_RELATION_DETAILS}}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <tip-grid #riCommonClauseGrid
+                    [gridContainer]="riCommonClauseRelListGridContainer"
+                    [stateGenericName]="riCommonClauseRelListGenericName"
+                    [gridConfig]="riCommonClauseUsageListGridConfig"
+                    [gridHelper]="riCommonClauseUsageGridHelper"
+                    [lang]="vari[0]"
+                    [results]="riCommonClauseRelList"
+                ></tip-grid>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: center;">
+            <div>
+                <button id='riCommonCriteriaUsageButton5' class="btn" title="{{vari[0].EXPAND}}" (click)="cluaseCodeRelExpandList()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                <button id='riCommonCriteriaUsageButton6' class="btn" title="{{vari[0].SHOW_ALL}}" (click)="showAllLists()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+            </div>
+        </div>
+    </div>
+</div>

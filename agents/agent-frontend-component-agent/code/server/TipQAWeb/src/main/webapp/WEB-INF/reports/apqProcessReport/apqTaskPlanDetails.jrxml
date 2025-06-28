@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="apqTaskPlanDetails" pageWidth="555" pageHeight="752" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="07cedfbd-6ff7-415a-b991-1baad712f7b4">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.4641000000000006"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="apqSummaryList" class="java.util.ArrayList"/>
+	<field name="apqTreeList" class="java.util.ArrayList"/>
+	<detail>
+		<band height="39" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{apqSummaryList} != null && !$F{apqSummaryList}.isEmpty()]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="18" width="555" height="18" uuid="187af96e-8fb9-4274-9376-8f5edd968c7e"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{apqSummaryList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["taskPlanSubReport.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="555" height="15" backcolor="#A1A1A1" uuid="38d73699-6c59-403d-8d72-a9069d7244fe">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Task Plan Summary"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="44">
+			<printWhenExpression><![CDATA[$F{apqTreeList}!=null  && !$F{apqTreeList}.isEmpty()]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="18" width="555" height="22" uuid="91171f1a-9958-4fa1-b85c-8a3cd03f8804"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{apqTreeList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["taskPlanDetailsL1.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="a1eb30cc-9006-4a51-af41-3a15136ed093">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="11" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Task Plan Details"]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

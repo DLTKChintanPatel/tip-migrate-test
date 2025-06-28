@@ -1,0 +1,58 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" (recordChange)="recordChanged($event)">
+    <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
+        <div class="row">
+            <div class="col-md-9 text-center">
+                <button id='tmJobToSkillRelationButton1' class="btn btn-primary" type="button" (click)="openInsertMultiple()" [disabled]="!canInsert()">{{vari[0].INSERT_MULTIPLE}}</button>
+            </div>
+            <div class="col-md-3 text-right">
+                <button id='tmJobToSkillRelationButton2' class="btn" title="New" [disabled]="!canInsert()" (click)="createNewTmJobToSkillRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='tmJobToSkillRelationButton3' class="btn" title="Delete" [disabled]="!canDelete()" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='tmJobToSkillRelationButton4' class="btn" title="Save" [disabled]="!canSaveOrCancel()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='tmJobToSkillRelationButton5' class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <tip-grid 
+                    [gridContainer]="tmJobToSkillRelationGridContainer"
+                    [gridConfig]="tmJobToSkillRelationGridConfig"
+                    [results]="tmJobToSkillRelationListData"
+                    [stateGenericName]="tmJobToSkillRelationGenericName"
+                    [gridHelper]="tmJobToSkillRelationGridHelper"
+                    [templates]="[
+                        {templateName: 'skillLevelViewTemplate', template: skillLevelViewTemplate},
+                        {templateName: 'skillLevelEditTemplate', template: skillLevelEditTemplate},
+                    ]"
+                    [lang]="vari[0]">
+                </tip-grid>
+            </div>
+        </div>
+    </div>
+    
+    <ng-template #skillLevelViewTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            {{options.value}}
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openSkillLevelFindForm(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <ng-template #skillLevelEditTemplate let-options="options">
+        <div class="cell-findform-editbox">
+            <dx-text-box [value]="options.data.skillLevel" [maxLength]="60" (onValueChanged)="onSkillLevelValueChanged($event,options)" 
+                [inputAttr]="{'style': 'text-transform: uppercase'}">
+            </dx-text-box>
+            <i *ngIf="!domain.isViewOnly() && (options.data.businessUnit == userData.businessUnit)" 
+                class="fa fa-ellipsis-v absolute-icon-middle-right" 
+                (click)="openSkillLevelFindForm(options.rowIndex)">
+            </i>
+        </div>
+    </ng-template>
+    
+    <tip-skill-level-find-form 
+    [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="skillLevelFindFormGridClickOK($event)"> 
+    </tip-skill-level-find-form>
+</tip-code-maintenance-form-view>

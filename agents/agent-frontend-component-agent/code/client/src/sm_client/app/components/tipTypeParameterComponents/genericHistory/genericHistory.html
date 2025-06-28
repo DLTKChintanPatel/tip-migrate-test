@@ -1,0 +1,75 @@
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk">
+    <div class="row margin-btn-rows">   
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <tip-grid 
+                [gridContainer]="gridContainer" 
+                [gridConfig]="gridConfig"
+                [gridHelper]="gridHelper"
+                [results]="results" 
+                [stateGenericName]="stateGenericName" 
+                [lang]="vari[0]"
+                [templates]="[
+                    {
+                        templateName: 'actionByDrillDown',
+                        template: actionByDrillDown
+                    },
+                    {
+                        templateName: 'afterRespDrillDown',
+                        template: afterRespDrillDown
+                    },
+                    {
+                        templateName: 'afterDeptDrillDown',
+                        template: afterDeptDrillDown
+                    }]">
+            </tip-grid> 
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12 col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                    <div>
+                        <dx-html-editor id='genericHistoryHTMLEditor1' 
+                            [(value)]="commentString"
+                            [readOnly]="!canEdit"
+                            height="250"
+                        ></dx-html-editor>
+                    </div>
+                    <tip-attachment-bar 
+                        [vari]="vari"
+                        [(settings)]="commentAttachmentSetting"
+                        (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
+                    </tip-attachment-bar>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+
+<ng-template #actionByDrillDown let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.actionBy}}
+        <i *ngIf="options.data.actionBy" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="drillDownActionBy(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+
+<ng-template #afterRespDrillDown let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.afterResp}}
+        <i *ngIf="options.data.afterResp" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="drillDownAfterResp(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #afterDeptDrillDown let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.afterDept}}
+        <i *ngIf="options.data.afterDept" 
+            class="glyphicon glyphicon-info-sign show-pointert" (click)="drillDownAfterDept(options.rowIndex)"></i>
+    </div>
+</ng-template>
+

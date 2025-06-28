@@ -1,0 +1,25 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="getQueryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="col-md-6">
+            <label class="wrap-lablel">{{vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
+            <input id='dmTaskPlanTemplateQuery1' type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.templateName" name="none" autocomplete="off" maxlength="30"
+            (focus)="helpModalListener(vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', '1e42095c5eac13c79fd56e83ca932db5353b99903180d4e4efde5ecda4a88775:0')" >
+            <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+            <input id='dmTaskPlanTemplateQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.templateDesc" name="none" autocomplete="off" maxlength="80"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '1e42095c5eac13c79fd56e83ca932db5353b99903180d4e4efde5ecda4a88775:1')" >
+
+            <dx-check-box *ngIf="domain.fromModule == 'DM'" (onValueChanged)="checkBoxToggled($event)" id="appliesToDmViewer" name="appliesToDmViewer" [text]="vari[0].APPLIES_TO_DM"
+                class="dx-check-box-font-fix" [(value)]="domain.queryData.appliesToDM" (focus)="helpModalListener(vari[0].APPLIES_TO_DM, 'Applies_To', '1e42095c5eac13c79fd56e83ca932db5353b99903180d4e4efde5ecda4a88775:2')" ></dx-check-box>
+            <dx-check-box *ngIf="domain.fromModule == 'APQ'" (onValueChanged)="checkBoxToggled($event)" id="appliesToAPQViewer" name="appliesToAPQViewer" [text]="vari[0].APPLIES_TO_APQ"
+                class="dx-check-box-font-fix" [(value)]="domain.queryData.appliesToAPQ" (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_To', '1e42095c5eac13c79fd56e83ca932db5353b99903180d4e4efde5ecda4a88775:3')" ></dx-check-box>
+            <dx-check-box *ngIf="domain.fromModule == 'CM'" (onValueChanged)="checkBoxToggled($event)" id="appliesToCmViewer" name="appliesToAPQViewer" [text]="vari[0].APPLIES_TO_CM"
+                class="dx-check-box-font-fix" [(value)]="domain.queryData.appliesToCM"></dx-check-box>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

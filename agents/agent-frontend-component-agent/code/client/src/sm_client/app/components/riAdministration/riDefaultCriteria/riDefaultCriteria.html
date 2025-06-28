@@ -1,0 +1,589 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vari[0].DEFAULT_CRITERIA}}</h4>
+        </div>
+        <div class="col-md-4"></div>
+        <div class="col-md-4 col-sm-4">
+            <div id="navBar" class="pull-right">
+                <button id='riDefaultCriteriaButton1' class="btn" title="Save" (click)="saveRecord()" [disabled]="!recordEdited" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='riDefaultCriteriaButton2' class="btn" title="Cancel" (mousedown)="cancelEdit()" [disabled]="!recordEdited" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="Header-drawable-wrapper">
+    <div class="white-bk">
+        <div class="row margin-btn-rows">   
+            <div class="col-md-3">
+                <label class="wrap-lablel" style="width:160px;"  attr.title="{{vari[0].DEFAULT_CRITERIA_CODE}}">{{vari[0].DEFAULT_CRITERIA_CODE }}</label>
+                <input type="text" id="critCode" [disabled]="true" [(ngModel)]="critRecord.critCode" class="form-control" (ngModelChange)="dataChanged()"
+                 name="critCode" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DEFAULT_CRITERIA_CODE, 'Default_Criteria_Code', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:0')" />
+            </div>
+            <div class="col-md-3">
+                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION }}</label>
+                <input id='riDefaultCriteria1' type="text" [(ngModel)]="critRecord.critDesc" [disabled]="domain.isViewOnly()" class="form-control" (ngModelChange)="dataChanged()"
+                 name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:1')" />
+            </div>
+            <div class="col-md-3">
+                <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
+                <div class="row no-gutters">
+                    <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                        <select id='riDefaultCriteriaDropdown1'  [(ngModel)]="critRecord.classification" [disabled]="domain.isViewOnly()" (ngModelChange)="classCodeChanged()" class="form-control"
+                        
+                        (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:2')" >
+                        <option *ngFor="let temp of classCodeElementArrayList"
+                            [value]="temp.value">
+                            {{temp.label}}
+                        </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>{{ vari[0].SKILL_LEVEL }}</label>
+                <div class="row no-gutters">
+                    <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                        <select id='riDefaultCriteriaDropdown2' (ngModelChange)="skillLevelChanged()" [(ngModel)]="critRecord.skillLevel" class="form-control" 
+                        [disabled]="domain.isViewOnly()" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:3')" >
+                        <option *ngFor="let temp of skillLevelElementArrayList"
+                            [value]="temp.value">
+                            {{temp.label}}
+                        </option>
+                    </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows"> 
+            <div class="col-md-3">
+                <label class="fixed-length" style="width:160px;" attr.title="{{vari[0].ACCOUNTABILITY_TYPE}}">{{vari[0].ACCOUNTABILITY_TYPE}}</label>
+                <select id='riDefaultCriteriaDropdown3' class="form-control" [(ngModel)]="critRecord.accountability" [disabled]="domain.isViewOnly()" (ngModelChange)="dataChanged()"
+                    (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:4')" >
+                    <option *ngFor="let temp of accountabilityValues"
+                        [value]="temp.value">
+                        {{temp.label}}
+                    </option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DISPLAY_ORDER}}">{{vari[0].DISPLAY_ORDER }}</label>
+                <input id='riDefaultCriteria2' type="text" [(ngModel)]="critRecord.displayOrder" [disabled]="domain.isViewOnly()" class="form-control" (ngModelChange)="dataChanged()"
+                [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:5')" />
+            </div>
+        </div>
+        <div class="row margin-btn-rows">   
+            <div class="col-md-6">
+                <div class="tipitem margin-betn-divs">
+                    <label class="section-font-size-header">{{ vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE }}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <div>
+                               
+                                <label>
+                                    <input id='riDefaultCriteria3' type="checkbox" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].FIRST_ARTICLE, 'First_Article', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:6')">
+                                    {{vari[0].FIRST_ARTICLE}}</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <div>
+                               
+                                <label>
+                                    <input id='riDefaultCriteria4' type="checkbox" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].STANDARD_LOT, 'Standard_Lot', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:7')">
+                                    {{vari[0].STANDARD_LOT}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <div>
+                                
+                                <label>
+                                    <input id='riDefaultCriteria5' type="checkbox" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.sourceInsp" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SOURCE_INSPECTION, 'Source_Inspection', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:8')" >
+                                    {{vari[0].SOURCE_INSPECTION}}</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <div>
+
+                                <label>
+                                    <input id='riDefaultCriteria6' type="checkbox" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.engineering" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ENGINEERING, 'Engineering', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:9')" >
+                                    {{vari[0].ENGINEERING}}</label>
+                            </div>
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <div>
+                                <label>
+                                    <input id='riDefaultCriteria7' type="checkbox" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.periodicInsp" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PERIODIC_INSPECTION, 'Periodic', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:10')">
+                                    {{vari[0].PERIODIC_INSPECTION}}</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <div>
+                                <label>
+                                    <input id='riDefaultCriteria8' type="checkbox" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.appliesToCertify" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].CERTIFIED, 'Certified', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:11')" >
+                                    {{vari[0].CERTIFIED}}</label>
+                            </div>
+                        </div>
+                    </div>         
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6" style="height:58px;">
+                        <label>{{ vari[0].DM_TEMPLATE_TOOLBAR }}</label>
+                       
+                        <tip-attachment-bar 
+                            #dmTemplateToolbar
+                            [vari]="vari"
+                            [(settings)]="dmTemplateAttachmentSettings" 
+                            (saveAttachmentGrp)="dmTemplateAttachmentSaveEvent($event)"
+                            
+                    ></tip-attachment-bar>
+                    </div>
+                    <div class="col-sm-6" style="height:58px;">
+                        <label>{{ vari[0].VISIBLE_ATTACHMENT }}</label>
+                       
+                        <tip-attachment-bar 
+                            #visibleAttachment
+                            [vari]="vari"
+                            [(settings)]="visibleAttachmentSettings" 
+                            (saveAttachmentGrp)="visibleAttachmentSaveEvent($event)"
+                            
+                    ></tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-6">
+                <div class="tipitem margin-betn-divs">
+                    <label class="section-font-size-header">{{ vari[0].SAMPLING }}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label>{{ vari[0].METHOD }}</label>
+                            <div class="row no-gutters">
+                                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                    <select id='riDefaultCriteriaDropdown4' [(ngModel)]="critRecord.planCode" (ngModelChange)="methodChanged()" class="form-control" 
+                                    [disabled]="domain.isViewOnly()" (focus)="helpModalListener(vari[0].METHOD, 'Sample_Method', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:14')">
+                                    <option *ngFor="let temp of methodElementArrayList"
+                                        [value]="temp.value">
+                                        {{temp.label}}
+                                    </option>
+                                </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].QUANTITY_OR_PERCENTAGE}}">{{vari[0].QUANTITY_OR_PERCENTAGE }}</label>
+                            <input id='riDefaultCriteria9' type="text" validate-number [(ngModel)]="critRecord.percentQty" [disabled]="domain.isViewOnly() || percentageQtyDisable" (ngModelChange)="dataChanged()"
+                            class="form-control" [ngClass]="{'required-field': drawRedBorder}" (focus)="helpModalListener(vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:15')"/>                
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].AQL}}">{{vari[0].AQL }}</label>
+                            <select id='riDefaultCriteriaDropdown5' class="form-control" [(ngModel)]="critRecord.aql" (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly() || aqlDisable"
+                             (focus)="helpModalListener(vari[0].AQL, 'AQL', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:16')">
+                            <option *ngFor="let temp of aqlArrayList" 
+                                [value]="temp.aql">
+                                {{temp.aql}}
+                            </option>
+                        </select>
+                            
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label>{{ vari[0].INSPECTION_LEVEL }}</label>
+                            <div class="row no-gutters">
+                                <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                                    <select id='riDefaultCriteriaDropdown6' [(ngModel)]="critRecord.inspectionLevel" class="form-control"
+                                    [disabled]="domain.isViewOnly() || inspectionLevelDisable"
+                                    (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:17')">
+                                    <option *ngFor="let temp of inspectionLevelList" 
+                                        [value]="temp.value">
+                                        {{temp.label}}
+                                    </option>
+                                </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>          
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="tipitem margin-betn-divs">
+                    <label class="section-font-size-header" (focus)="helpModalListener(vari[0].SPECIFICATION, 'Specification', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:18')" >{{vari[0].SPECIFICATION}}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-6">
+                            <label attr.title="{{vari[0].ATTRIBUTE }}" class="fixed-length">
+                                <input id='riDefaultCriteria10' type="radio"  (ngModelChange)="enableDisableMeasurmentReq()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.measurementType" value="A" name="measurementType"
+                                (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:19')" >
+                                {{ vari[0].ATTRIBUTE }}
+                            </label>              
+                        </div>
+                        <div class="col-sm-6" >
+                            <div>
+                                
+                                <label>
+                                    <input id='riDefaultCriteria11' type="checkbox" [(ngModel)]="critRecord.measurementReq" [disabled]="domain.isViewOnly() || measurementReqDisable" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="changeMeasurementReq()" (focus)="helpModalListener(vari[0].MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:20')">
+                                    {{vari[0].MEASUREMENT_REQUIRED_FIELD}}</label>
+                            </div>                 
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-6" >
+                            <label attr.title="{{vari[0].VARIABLE }}" class="fixed-length">
+                                <input id='riDefaultCriteria12' type="radio"  (ngModelChange)="enableDisableMeasurmentReq()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.measurementType" value="V" name="measurementType"
+                                (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:21')" >
+                                {{ vari[0].VARIABLE }}
+                            </label>                
+                        </div>
+                        <div class="col-sm-6" >
+                            <div>
+                                
+                                <label>
+                                    <input id='riDefaultCriteria13' type="checkbox" [disabled]="domain.isViewOnly()"
+                                    [(ngModel)]="critRecord.allowAttributeSpecs" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="changeMeasurementReq()"
+                                    (focus)="helpModalListener(vari[0].SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:22')">
+                                    {{vari[0].SHOW_MEASUREMENT_LIMITS}}</label>
+                            </div>                 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-6">
+                <div class="tipitem margin-betn-divs">
+                    <label class="section-font-size-header" (focus)="helpModalListener(vari[0].PRELOAD_DATA_CAPTURE_GRID, 'Preload_Data_Capture_Grid', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:23')" >{{ vari[0].PRELOAD_DATA_CAPTURE_GRID }}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label attr.title="{{vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
+                                <input id='riDefaultCriteria14' type="radio"  (ngModelChange)="dataChanged()"  [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="1" name="preloadQtyType"
+                                (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:24')">
+                                {{ vari[0].ONE_ROW_PER_CRITERIA }}
+                            </label>  
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12"> 
+                            <label attr.title="{{vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
+                                <input id='riDefaultCriteria15' type="radio"  (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="M" name="preloadQtyType"
+                                (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:25')" >
+                                {{ vari[0].MINIMUM_SMAPLE_QUANTITY }}
+                            </label>                     
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label attr.title="{{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
+                                <input id='riDefaultCriteria16' type="radio"  (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="S" name="preloadQtyType"
+                                (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:26')" >
+                                {{ vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
+                            </label> 
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <input type="text" validate-number id="numberRowsPerPiece" max="9999999999" min="1" step="1" (ngModelChange)="dataChanged()"
+                            [disabled]="domain.isViewOnly() || critRecord.preloadQtyType != 'S'" [(ngModel)]="critRecord.numberRowsPerPiece" class="form-control"
+                            [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"/>
+                        </div>
+                    </div>          
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="tipitem margin-betn-divs">
+                    <label class="section-font-size-header" (focus)="helpModalListener(vari[0].TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:27')" >{{vari[0].TOOL_USAGE_CONTROL}}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-6">
+                            <div>
+                                
+                                <label>
+                                    <input id='riDefaultCriteria17' type="checkbox" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.toolNumbersRequired" tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="requiredToolChanged()" (focus)="helpModalListener(vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:28')">
+                                    {{vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                            </div>                
+                        </div>
+                        <div class="col-sm-6" >
+                            <label class="fixed-length" style="width:160px;" attr.title="{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
+                            <input id='riDefaultCriteria18' type="text" validate-number [(ngModel)]="critRecord.minimumNumberToolsRequired" [disabled]="domain.isViewOnly() || critRecord.toolNumbersRequired == 'F' "
+                            class="form-control" (ngModelChange)="dataChanged()" [ngClass]="{'required-field': drawRedBorder}"
+                            (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:29')" />                     
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-12">
+                <div class="tipitem margin-betn-divs">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-3 col-sm-3 col-xs-6">
+                            <label class="section-font-size-header" (focus)="helpModalListener(vari[0].TOLERANCE_CONTROL, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:30')" >{{vari[0].TOLERANCE_CONTROL}}</label>
+                        </div>
+                        <div class="col-md-3 col-sm-3 col-xs-6">
+                            <label attr.title="{{vari[0].BI_LATETERAL }}">
+                                <input id='riDefaultCriteria19' type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
+                                [(ngModel)]="critRecord.toleranceType" value="B" (focus)="helpModalListener(vari[0].BI_LATETERAL, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:31')" >
+                                {{ vari[0].BI_LATETERAL }}
+                            </label>                      
+                        </div>
+                        <div class="col-md-3 col-sm-3 col-xs-6">
+                            <label attr.title="{{vari[0].UNILATERAL }}">
+                                <input id='riDefaultCriteria20' type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
+                                [(ngModel)]="critRecord.toleranceType" value="U" (focus)="helpModalListener(vari[0].UNILATERAL, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:32')" >
+                                {{ vari[0].UNILATERAL }}
+                            </label> 
+    
+                        </div>
+                        <div class="col-md-3 col-sm-3 col-xs-6">  
+                            <label attr.title="{{vari[0].UNILATERAL_MAX_ONLY }}">
+                                <input id='riDefaultCriteria21' type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
+                                [(ngModel)]="critRecord.toleranceType" value="X" (focus)="helpModalListener(vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:33')">
+                                {{ vari[0].UNILATERAL_MAX_ONLY }}
+                            </label>                   
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-3 col-sm-3 col-xs-6">
+                            <label attr.title="{{vari[0].UNILATERAL_MIN_ONLY }}">
+                                <input id='riDefaultCriteria22' type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
+                                [(ngModel)]="critRecord.toleranceType" value="N" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:34')" >
+                                {{ vari[0].UNILATERAL_MIN_ONLY }}
+                            </label> 
+                        </div>
+                        <div class="col-md-3 col-sm-3 col-xs-6">  
+                            <label attr.title="{{vari[0].UNILATERAL_MIN_MAX }}">
+                                <input id='riDefaultCriteria23' type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
+                                [(ngModel)]="critRecord.toleranceType" value="M" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:35')" >
+                                {{ vari[0].UNILATERAL_MIN_MAX }}
+                            </label>                   
+                        </div>
+                        <div class="col-md-3 col-sm-3 col-xs-6">
+                            <label attr.title="{{vari[0].TARGET_ONLY }}">
+                                <input id='riDefaultCriteria24' type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
+                                [(ngModel)]="critRecord.toleranceType" value="T" (focus)="helpModalListener(vari[0].TARGET_ONLY, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:36')" >
+                                {{ vari[0].TARGET_ONLY }}
+                            </label> 
+                        </div>
+                        <div class="col-md-3 col-sm-3 col-xs-6">  
+                            <label attr.title="{{vari[0].DATA_COLLECTION }}">
+                                <input id='riDefaultCriteria25' type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
+                                [(ngModel)]="critRecord.toleranceType" value="D" (focus)="helpModalListener(vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:37')" >
+                                {{ vari[0].DATA_COLLECTION }}
+                            </label>                   
+                        </div>
+                    </div>        
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-6">
+                <div class="tipitem margin-betn-divs">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label class="section-font-size-header" (focus)="helpModalListener(vari[0].CHARECTERISTIC, 'Characteristic', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:38')" >{{ vari[0].CHARECTERISTIC }}</label>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
+                            <input type="text" validate-number (ngModelChange)="dataChanged()" id="minDecimalPrecision" [disabled]="domain.isViewOnly() || toleranceControlDisable"
+                            [(ngModel)]="critRecord.minimumDecimalPrecision" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                            (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:39')"/>                      
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM}}">{{vari[0].MINIMUM }}</label>
+                            <input id='riDefaultCriteria26' type="text" (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly() ||specMinDisable || toleranceControlDisable"
+                            [(ngModel)]="critRecord.specMin" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:40')" />                      
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].NEGATIVE_TOLERANCE}}">{{vari[0].NEGATIVE_TOLERANCE }}</label>
+                            <input id='riDefaultCriteria27' type="text" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"
+                            [disabled]="domain.isViewOnly() || negativeToleranceDisable || toleranceControlDisable" [(ngModel)]="critRecord.negativeTolerance"
+                            class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:41')" />                      
+                        </div>
+                    </div>    
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].TARGET}}">{{vari[0].TARGET }}</label>
+                            <input id='riDefaultCriteria28' type="text" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"
+                            [disabled]="domain.isViewOnly() ||targetDisable || toleranceControlDisable"  [(ngModel)]="critRecord.target" class="form-control"
+                            [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].TARGET, 'Target', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:42')"/>                      
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].BILETERAL_TOLERANCE}}">{{vari[0].BILETERAL_TOLERANCE }}</label>
+                            <input id='riDefaultCriteria29' type="text" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"
+                            [disabled]="domain.isViewOnly() ||bilateralToleranceDisable || toleranceControlDisable" [(ngModel)]="critRecord.bilateralTolerance"
+                            class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:43')" />                      
+                        </div>
+                    </div>      
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MAXIMUM}}">{{vari[0].MAXIMUM }}</label>
+                            <input id='riDefaultCriteria30' type="text" (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly() ||specMaxDisable || toleranceControlDisable"
+                            [(ngModel)]="critRecord.specMax" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:44')"/>                      
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].POSITIVE_TOLERANCE}}">{{vari[0].POSITIVE_TOLERANCE }}</label>
+                            <input id='riDefaultCriteria31' type="text" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"
+                            [disabled]="domain.isViewOnly() ||positiveToleranceDisable || toleranceControlDisable" [(ngModel)]="critRecord.positiveTolerance"
+                            class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:45')" />                      
+                        </div>
+                    </div>  
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="tipitem margin-betn-divs">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6">
+                                    <label class="section-font-size-header" (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:46')" >{{ vari[0].GD_AND_T }}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].POS_TOLERANCE}}" >{{vari[0].UNIT_OF_MEASURE }}</label>
+                                    <input id='riDefaultCriteria32' type="text" (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly() || toleranceControlDisable" [(ngModel)]="critRecord.units2"
+                                    class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:47')"/> 
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6">
+                                    <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].GD_AND_T}}">{{vari[0].GD_AND_T }}</label>
+                                    <select id='riDefaultCriteriaDropdown7' class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary" (ngModelChange)="dataChanged()"
+                                    [disabled]="domain.isViewOnly() || toleranceControlDisable" 
+                                    (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:48')">
+                                    <option *ngFor="let temp of gdtPrimaryList"
+                                        [value]="temp">
+                                        {{temp}}
+                                    </option>
+                                </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION }}</label>
+                                    <input id='riDefaultCriteria33' type="text" [(ngModel)]="critRecord.gdtDescription" (ngModelChange)="dataChanged()" style="font-family: verisurfgdt;"
+                                    [disabled]="domain.isViewOnly() || toleranceControlDisable" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:49')" /> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="margin-btn-rows">
+            <div class="row">
+                <div class="col-sm-12">
+                    <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
+                    <span class="pull-right">
+                        <button id='riDefaultCriteriaButton3' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                            <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
+                            <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
+                        </button>
+                    </span>
+                    <div id="instructionsMemoContainer">
+                        <dx-html-editor id='riDefaultCriteriaHTMLEditor1' #commentsHtmlEditor
+                            [(value)]="critRecord.instText"
+                            [readOnly]="false"
+                            (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:50')"
+                    ></dx-html-editor>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12" style="height:24px;">
+                   
+                    <tip-attachment-bar 
+                        #instAttachment
+                        [vari]="vari"
+                        [(settings)]="instructionAttachSettings" 
+                        (saveAttachmentGrp)="instAttachmentSaveEvent($event)"
+                ></tip-attachment-bar>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
+                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED }}</label>
+                <tip-date-field
+                    inputId="riDefaultCriteria34"
+                    className="form-control"
+                    [(value)]="critDate"
+                    (onFocusIn)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:52')" 
+                    readOnly="true">
+                </tip-date-field>                
+            </div>
+            <div class="col-sm-3">
+                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY }}</label>
+                <input id='riDefaultCriteria35' type="text" [(ngModel)]="critRecord.whoModified" [disabled]="domain.isViewOnly()" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:53')" />                
+            </div>
+            <div class="col-sm-3">
+                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION }}</label>
+                <input id='riDefaultCriteria36' type="text" [(ngModel)]="critRecord.critRev" [disabled]="domain.isViewOnly()"  class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:54')" />                
+            </div>
+            <div class="col-sm-3">
+                <button id='riDefaultCriteriaButton4' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openRiCriteriaHistory()">{{ vari[0].AUDIT_TRAIL }}</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="modal" #criteriaAuditTrailModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].DEFAULT_CRITERIA_HISTORY}}</h5>
+            </div>
+            <div class="modal-body" >
+                    <div class="row">   
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <tip-grid 
+                                [gridContainer]="riDefaultCriteriaHistoryListGridContainer"
+                                [gridConfig]="riDefaultCriteriaHistoryListGridConfig"
+                                [results]="riDefaultCriteriaHistoryList"
+                                [stateGenericName]="riDefaultCriteriaHistoryListGenericName"
+                                [gridHelper]="riDefaultCriteriaHistoryGridHelper"
+                                [templates]="[
+                                    {templateName: 'gdtPrimaryViewTemplate', template: gdtPrimaryViewTemplate},
+                                ]"
+                                [lang]="vari[0]">
+                            </tip-grid>
+                        </div>
+                    </div>
+            </div>
+            <div class="modal-footer">
+                <button id='riDefaultCriteriaButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #gdtPrimaryViewTemplate let-options="options">
+    <div style="font-family: verisurfgdt;">
+        {{options.value}}
+    </div>
+</ng-template>
+
+

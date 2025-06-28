@@ -1,0 +1,43 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">
+      <div class="col-md-9" style="text-align:right; padding-top:8px">
+          <!-- <label class="wrap-lablel" attr.title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label> -->
+      </div>
+      <div class="col-md-2">
+          <input id="riroutingsLogAgentStatus" class="form-control" [disabled]="true" [(ngModel)]="domain.agentData.agentStatus"/>    
+      </div>
+      <div class="col-md-1">
+          <button id='agentLogButton1' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="refreshLogs()"><i class="fa fa-refresh"></i></button>
+      </div>
+    </div>
+    <div class="row">
+     
+        <tip-grid
+        [gridContainer]="gridAgentLogContainer"
+        [gridConfig]="gridAgentLogConfig"
+        [stateGenericName]="gridAgentLogGenericName"
+        [gridHelper]="agentLogGridHelper"
+        [lang]="vari[0]"
+        [results]="customStore"
+        >
+        </tip-grid>
+      </div>
+
+    <div class="row">
+      <div class="col-md-12 text-left">
+        <button id='agentLogButton2' class="btn btn-default"
+                (click)="changeStatus()"
+                attr.title="{{domain.agentData.agentStatus == 'Stopped' ? vari[0].ENABLE : vari[0].DISABLE}}"
+                [disabled]="screenIsViewOnly || domain.agentData.agentStatus == 'RunOnce'"
+        >{{domain.agentData.agentStatus == 'Stopped' || domain.agentData.agentStatus == 'RunOnce' ? vari[0].ENABLE : vari[0].DISABLE}}</button>
+        <button id='agentLogButton3' class="btn btn-default"
+                [disabled]="screenIsViewOnly || domain.agentData.agentStatus != 'Stopped'"
+                attr.title="{{vari[0].RUN_ONCE}}"
+                (click)="triggerRunOnce()"
+        >{{vari[0].RUN_ONCE}}</button>
+      </div>
+    </div>
+    </div>
+
+  

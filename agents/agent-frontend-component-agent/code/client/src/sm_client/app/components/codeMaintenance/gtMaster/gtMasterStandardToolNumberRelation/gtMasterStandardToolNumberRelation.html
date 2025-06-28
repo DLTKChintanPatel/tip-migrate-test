@@ -1,0 +1,68 @@
+<!-- ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row">
+        <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
+            <input id='gtMasterStandardToolNumberRelation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtMaster.calStandard" [disabled]="tabViewOnly || domain.isGtMasterRecReadOnly "
+            (ngModelChange)="updateStdAssetToolNum()" (focus)="helpModalListener(vari[0].STANDARD_TOOL_NUMBER, 'Standard_Tool_Number', 'aa57c109b6664d13d0f9d4841f532b095acf1ddf8022025cc8b3f2fa7e2f6c87:0')" >
+            <label>{{vari[0].STANDARD_TOOL_NUMBER}}</label>
+        </div>
+        <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
+            <button id='gtMasterStandardToolNumberRelationButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]=" relationDataEdited || tabViewOnly || domain.isGtMasterRecReadOnly " (click)="openAssetNumberFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+        </div>
+        <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
+            <button id='gtMasterStandardToolNumberRelationButton2' class="btn" title="New" [disabled]="isSaveAndCancelButtonDisabled()" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+                (click)="addStandardToolNum()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button id='gtMasterStandardToolNumberRelationButton3' class="btn" title="Delete" [disabled]="isSaveAndCancelButtonDisabled()"
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="deleteStandardToolNumData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button id='gtMasterStandardToolNumberRelationButton4' class="btn" title="Save" [disabled]="isAddAndDeleteButtonDisabled()" 
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="saveStandardToolNum()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='gtMasterStandardToolNumberRelationButton5' class="btn" title="Cancel" [disabled]="isAddAndDeleteButtonDisabled()"
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+        </div>
+    </div>
+</div>
+
+<div class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid
+                [gridContainer]="gridStandardListContainer" 
+                [gridConfig]="gridStandardListConfig" 
+                [results]="standardToolNumListGridData"
+                [stateGenericName]="gridListGenericName"
+                [gridHelper]="gridStandardListGridHelper"
+                [lang]="vari[0]"
+                [templates]="[
+                    {templateName: 'stdToolNumViewTemplate', template: stdToolNumViewTemplate},
+                    {templateName: 'stdToolNumEditTemplate', template: stdToolNumEditTemplate},
+                ]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<ng-template #stdToolNumViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.stdToolNum}}
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !domain.isGtMasterRecReadOnly"
+            class="fa fa-ellipsis-v pull-right"
+            (click)="openGridAssetNumberFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #stdToolNumEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.value" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="onStdToolNumValueChanged($event, options)">
+        </dx-text-box>
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !domain.isGtMasterRecReadOnly" 
+            class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openGridAssetNumberFindForm(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>
+
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>

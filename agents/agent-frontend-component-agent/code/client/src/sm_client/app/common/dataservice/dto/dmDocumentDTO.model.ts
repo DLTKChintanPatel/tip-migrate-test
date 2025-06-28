@@ -1,0 +1,33 @@
+export interface DMDocumentDTO {
+    dmsn: number;
+    revision: number;
+    docTitle: string;
+    docRev: string;
+    filename: string;
+    dmCategory: string;
+    dmTypeCode: string;
+    dmReferenceDoc: string;
+    factoryCode: string;
+    location: string;
+    dmrsn: number;
+    businessUnit: string;
+    dmStatus: string;
+    documentIdentifier: string;
+    parentDocument: string;
+    documentRevision: string;
+    whoResp: string;
+    docAuthor: string;
+    owner: string;
+    deptNumber: string;
+    docSuperseded: string;
+    docReviewDate: string;
+    dateCreate: string;
+    contract: string;
+    project: string;
+    priorityRating: string;
+    dateReleased: string;
+    documentStoredAs: string;
+    programCode: string;
+    receiverNum: string;
+    releasedFileName: string;
+}

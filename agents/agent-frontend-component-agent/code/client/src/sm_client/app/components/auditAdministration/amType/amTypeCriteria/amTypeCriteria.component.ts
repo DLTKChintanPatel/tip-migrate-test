@@ -1,0 +1,40 @@
+'use strict';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AmTypeService } from './../amType.service';
+import { AmTypeDomain } from './../amType.domain';
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { AmTypeCommonController } from './../amTypeCommon.controller';
+import { AmTypeCriteriaService } from './amTypeCriteria.service';
+
+@Component({
+    selector: 'am-type-criteria',
+    templateUrl: './amTypeCriteria.html' 
+})
+export class AmTypeCriteriaComponent extends AmTypeCommonController implements OnInit, OnDestroy {
+    auditScoreList: { id: string; name: string; }[];
+    displayOrderRange: number[];
+
+    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
+        super("amTypeCriteria", domain, tipSharedService, amTypeService);
+    }
+    
+    ngOnInit(): void {
+        super.onInit();
+
+        this.displayOrderRange = Array.from(Array(5), (_, i) => i + 1);
+        this.auditScoreList = [
+            {
+                "id":   'O',
+                "name": 'On'
+            }, 
+            {
+                "id":   'D',
+                "name": 'Disable'
+            } 
+        ];
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+}

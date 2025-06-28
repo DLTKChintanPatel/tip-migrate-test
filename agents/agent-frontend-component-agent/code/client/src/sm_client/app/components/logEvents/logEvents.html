@@ -1,0 +1,115 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-md-4 col-sm-4">
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                            <input id='logEvents1' type="text" class="form-control" [value]="domain.currentSelectedRecord?.partNumber" readonly name="none">
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.partDesc">
+                        <div class="col-md-12 col-sm-12">
+                            <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                            <input id='logEvents2' type="text" class="form-control" [value]="domain.currentSelectedRecord?.partDesc" readonly name="none">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
+                            <label class="wrap-lablel" attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}</label>
+                            <input id='logEvents3' type="text" class="form-control" [value]="domain.currentSelectedRecord?.serialNumber" readonly name="none">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 col-sm-5" [hidden]="domain.currentSelectedRecord == null">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <input id='logEvents4' type="checkbox" [value]="domain.currentSelectedRecord?.intervalControlledItem" [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F" attr.title="{{vari[0].INTERVAL_CONTROLLED_ITEM}}">
+    						<label>{{vari[0].INTERVAL_CONTROLLED_ITEM}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <tip-grid #intervalControlDataGrid
+                                    [gridContainer]="intervalControlListGridContainer"
+                                    [gridConfig]="intervalControlListGridConfig"
+                                    [results]="intervalControlListGridData"
+                                    [stateGenericName]="intervalControlListGridGenericName"
+                                    [gridHelper]="intervalControlGridHelper"
+                                    [lang]="vari[0]">
+                            </tip-grid>
+					    </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-3" *ngIf="domain.currentSelectedRecord">
+                    <div class="row">
+                        <div class="col-sm-12">
+    						<label>{{vari[0].CURRENT_INTERVAL_HOURS}}</label>
+                            <input id='logEvents5' type="text" class="form-control" [value]="domain.currentSelectedRecord?.currentIntervalHours" readonly attr.title="{{vari[0].CURRENT_INTERVAL_HOURS}}">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+    						<label>{{vari[0].TOTAL_INTERVAL_HOURS}}</label>
+                            <input id='logEvents6' type="text" class="form-control" [value]="domain.currentSelectedRecord?.totalIntervalHours" readonly attr.title="{{vari[0].TOTAL_INTERVAL_HOURS}}">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+    						<label>{{vari[0].CURRENT_INTERVAL_USE}}</label>
+                            <input id='logEvents7' type="text" class="form-control" [value]="domain.currentSelectedRecord?.currentIntervalUse" readonly attr.title="{{vari[0].CURRENT_INTERVAL_USE}}">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+    						<label>{{vari[0].TOTAL_INTERVAL_USE}}</label>
+                            <input id='logEvents8' type="text" class="form-control" [value]="domain.currentSelectedRecord?.totalIntervalUse" readonly attr.title="{{vari[0].TOTAL_INTERVAL_USE}}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="pull-right">
+                        <button id='logEventsButton1' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="!allowAddLogEvent()" (click)="addLogEvent()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button id='logEventsButton2' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button id='logEventsButton3' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button id='logEventsButton4' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button id='logEventsButton5' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+<!-- Event Type prompt modal-->
+<div class="modal" #eventTypeModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h4 class="modal-title">{{vari[0].EVENT_TYPE}}</h4>
+            </div>
+            <div class="modal-body">
+                <tip-grid #eventTypeDataGrid
+                                  [gridContainer]="eventTypeListGridContainer"
+                                  [gridConfig]="eventTypeListGridConfig"
+                                  [results]="eventTypeListGridData"
+                                  [stateGenericName]="eventTypeListGridGenericName"
+                                  [gridHelper]="eventTypeGridHelper"
+                                  [lang]="vari[0]">
+                </tip-grid>
+            </div>
+            <div class="modal-footer">
+                <button id='logEventsButton6' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='logEventsButton7' type="button" class="btn btn-primary" [disabled]="eventTypeOkDisabled" attr.title="{{vari[0].OK}}" (click)="selectEventType()" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<log-events-view-event></log-events-view-event>
+

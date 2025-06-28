@@ -1,0 +1,168 @@
+<!-- --ignore-html-conversion --> 
+<div id="reporting" class="white-bk">
+    <div class="row" (keyup)="$event.keyCode == 13 && handleQuery()">
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].LOGIN_ID}}">{{vari[0].LOGIN_ID}}</label>
+                <input id="lidQueryLoginID" type="text" maxlength="8" class="form-control"  [(ngModel)]="domain.loginIdQuery.loginid" toLowerCase="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:0')" >
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PERSONNEL_ID}}">{{vari[0].PERSONNEL_ID}}</label>
+                <input id="lidQueryPersonnelID" type="text" maxlength="50" class="form-control" [(ngModel)]="domain.loginIdQuery.personnelId" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_ID', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:1')">
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].LOGIN_ALIAS}}">{{vari[0].LOGIN_ALIAS}}</label>
+                <input id="lidQueryLoginAlias" type="text" maxlength="50" class="form-control" [(ngModel)]="domain.loginIdQuery.loginidAlias" name="none" autocomplete="off" toLowerCase="true"
+                (focus)="helpModalListener(vari[0].LOGIN_ALIAS, 'Login_Alias', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:2')">
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].FIRST_NAME}}">{{vari[0].FIRST_NAME}}</label>
+                <input id="lidQueryFirstName" type="text" maxlength="80" class="form-control" [(ngModel)]="domain.loginIdQuery.firstname" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].FIRST_NAME, 'First_Name', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:3')" >
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].LAST_NAME}}">{{vari[0].LAST_NAME}}</label>
+                <input id="lidQueryLastName" type="text" maxlength="80" class="form-control" [(ngModel)]="domain.loginIdQuery.lastname" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].LAST_NAME, 'Last_Name', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:4')" >
+            </div>
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DEPARTMENT_NUMBER}}">{{vari[0].DEPARTMENT_NUMBER}}</label>
+                <input id="lidQueryDepNum" type="text" maxlength="20" class="form-control" [(ngModel)]="domain.loginIdQuery.departmentNumber" maxlength="20" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:5')" >
+                <span (click)="openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SUPERVISOR_LOGIN_ID}}">{{vari[0].SUPERVISOR_LOGIN_ID}}</label>
+                <input id="lidQuerySupervisorID" type="text" maxlength="8" class="form-control" [(ngModel)]="domain.loginIdQuery.supervisorId" toLowerCase="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].SUPERVISOR_LOGIN_ID, 'Supervisor', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:6')" >
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].INSPECTION_STAMP}}">{{vari[0].INSPECTION_STAMP}}</label>
+                <input id="lidQueryInspStamp" type="text" maxlength="20" class="form-control" [(ngModel)]="domain.loginIdQuery.inspStampId" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].INSPECTION_STAMP, 'Inspection_Stamp', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:7')" >
+            </div>
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SECURITY_GROUP}}">{{vari[0].SECURITY_GROUP}}</label>
+                <input id="lidQuerySecurityGroup" type="text" maxlength="10" class="form-control" [(ngModel)]="domain.loginIdQuery.securityGroupId" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].SECURITY_GROUP, 'Security_Group', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:8')">
+                <span (click)="openSecurityGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].COUNTRY_CODE}}">{{vari[0].COUNTRY_CODE}}</label>
+                <input id="lidQueryCountryCode" type="text" class="form-control" [(ngModel)]="domain.loginIdQuery.countryCodeId" maxlength="3" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].COUNTRY_CODE, 'Country', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:9')" >
+                <span (click)="openCountryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="col-md-5 col-sm-5">
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].EMAIL}}">{{vari[0].EMAIL}}</label>
+                <input id="lidQueryEmail" type="text" maxlength="100" class="form-control" [(ngModel)]="domain.loginIdQuery.email" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].EMAIL, 'Email_Local_AC_TM', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:10')" >
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ACCESS_TO_BUSINESS_UNIT}}">{{vari[0].ACCESS_TO_BUSINESS_UNIT}}</label>
+                <input id="lidQueryAccessBU" type="text" class="form-control" [(ngModel)]="domain.loginIdQuery.accesToBusinessUnit" maxlength="3" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].ACCESS_TO_BUSINESS_UNIT, 'Access_to_BU', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:11')">
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DEFAULT_BUSINESS_UNIT}}">{{vari[0].DEFAULT_BUSINESS_UNIT}}</label>
+                <input id="lidQueryDefaultBU" type="text" class="form-control" [(ngModel)]="domain.loginIdQuery.dfltBusinessUnit" maxlength="3" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DEFAULT_BUSINESS_UNIT, 'Default_Business_Unit', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:12')">
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" attr.title="{{vari[0].DATE_LAST_LOGGED_IN}}">{{vari[0].DATE_LAST_LOGGED_IN}}</label>
+                <div class="row">
+                    <div class="col-sm-1">
+                        <label class="wrap-lablel">{{vari[0].DATE_FROM}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <tip-date-field
+                            inputId="lidQueryDateFrom"
+                            className="form-control"
+                            [(value)]="domain.loginIdQuery.lastLoggedInDateFrom"
+                            (onValueChanged)="dateChanged('lastLoggedInDateFrom')"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_FROM, 'Date_Last_Logged_In', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:13')">
+                        </tip-date-field>
+                    </div>
+                    <div class="col-sm-1">
+                        <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
+                    </div>
+                    <div class="col-sm-5" style="padding-left: 0 !important;">
+                        <tip-date-field
+                            inputId="lidQueryDateTo"
+                            className="form-control"
+                            [(value)]="domain.loginIdQuery.lastLoggedInDateTo"
+                            (onValueChanged)="dateChanged('lastLoggedInDateTo')" 
+                            (onFocusIn)="helpModalListener(vari[0].DATE_TO, 'Date_Last_Logged_In', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:14')">
+                        </tip-date-field>
+                    </div>
+                </div>
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].FAILED_LOGIN_COUNT}}">{{vari[0].FAILED_LOGIN_COUNT}}</label>
+                <input id="lidQueryFailedLoginCount" type="number" onkeypress="if(event.charCode == 46 || this.value.length >= 10){return false;}" max="9999999999" min="0" class="form-control" [(ngModel)]="domain.loginIdQuery.failedLogins"
+                (focus)="helpModalListener(vari[0].FAILED_LOGIN_COUNT, 'User_Access_Control_GB', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:15')" >
+            </div>
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" attr.title="{{vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}">{{vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}</label>
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
+                    <input id="lidQuerySupplier" type="text" maxlength="30" class="form-control" list="supplierMRUList" [(ngModel)]="domain.loginIdQuery.supplier" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:16')" >
+                    <datalist id="supplierMRUList">
+                        <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    </datalist>
+                    <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SITE}}">{{vari[0].SITE}}</label>
+                    <input id="lidQuerySite" type="text" maxlength="15" class="form-control" [(ngModel)]="domain.loginIdQuery.siteCode" capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].SITE, 'Site_Code', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:17')">
+                </div>
+            </div>
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
+                <input id="lidQueryRestrictCustomerAccess" type="text" maxlength="30" class="form-control" list="customerNumberMRUList" [(ngModel)]="domain.loginIdQuery.restrictAccessToCustomer" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].RESTRICT_ACCESS_TO_CUSTOMER, 'Restrict_Access_to_Supplier_Customer', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:18')" >
+                <datalist id="customerNumberMRUList">
+                    <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                </datalist>
+                <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
+                <input id="lidQueryProject" type="text" maxlength="50" class="form-control" [(ngModel)]="domain.loginIdQuery.project" capitalize="true" name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:19')" >
+                <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-3">
+            <div class="pull-right">
+                <!-- <div dx-check-box='{value: true}' [(ngModel)]="domain.loginIdQuery.activeRecords"
+                (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:20')" ></div> -->
+                
+                <dx-check-box
+                id="activeRecords" 
+                name="activeRecords"
+                [(value)]="domain.loginIdQuery.activeRecords" 
+                class="dx-check-box-font-fix"
+                (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:20')"></dx-check-box>
+                <label>{{vari[0].ACTIVE}}</label>
+                <button id='loginIdQueryButton1' class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
+                <button id='loginIdQueryButton2' class="btn btn-md  btn-primary" (click)="handleQuery()">{{ vari[0].OK }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<tip-security-group-find-form [lang]="vari[0]" *ngIf="securityGroupsFindForm.componentLoaded" (onOkClicked)="securityGroupFindFormGridClickOK($event)"></tip-security-group-find-form>
+<tip-department-find-form [lang]="vari[0]" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+<tip-country-code-find-form [lang]="vari[0]" *ngIf="countryCodeFindForm.componentLoaded" (onOkClicked)="countryCodeFindFormGridClickOK($event)"></tip-country-code-find-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>

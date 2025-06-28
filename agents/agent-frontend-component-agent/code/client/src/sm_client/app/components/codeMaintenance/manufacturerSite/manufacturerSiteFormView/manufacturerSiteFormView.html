@@ -1,0 +1,54 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class=" white-bk" style="padding:20px">
+        
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].MANUFACTURER_SITE}}</label>
+                    <input id="manufactureSite" type="text" class="form-control" [(ngModel)]="record.manufactureSite"
+                           capitalize="true" [disabled]='isMfgSiteFieldDisabled()' (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='30'  name="manufactureSite" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].MANUFACTURER_SITE, 'Manufacturing_Site', 'a7a0676e3467cf2618d8b97d1512b968919fa9ab837c342526c7c1718cb28630:0')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input id="manufactureSiteDesc" type="text" class="form-control" [(ngModel)]="record.manufactureSiteDesc" [disabled]='isDescFieldDisabled()'
+                           (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='60'  name="manufactureSiteDesc" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a7a0676e3467cf2618d8b97d1512b968919fa9ab837c342526c7c1718cb28630:1')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].BUSINESS_UNIT}}</label>
+                    <input id='manufacturerSiteFormView1' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                           maxlength='3' name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'a7a0676e3467cf2618d8b97d1512b968919fa9ab837c342526c7c1718cb28630:2')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                    <input id='manufacturerSiteFormView2' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'a7a0676e3467cf2618d8b97d1512b968919fa9ab837c342526c7c1718cb28630:3')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                    <input id='manufacturerSiteFormView3' type="text" class="form-control" [value]="dateToFrmtDateDetailedWithoutAmPm(record.dateRevised)" readonly name="none"
+                           autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'a7a0676e3467cf2618d8b97d1512b968919fa9ab837c342526c7c1718cb28630:4')">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</tip-code-maintenance-form-view>

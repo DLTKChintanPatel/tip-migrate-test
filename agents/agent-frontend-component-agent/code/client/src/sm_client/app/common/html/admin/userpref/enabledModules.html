@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<!--Enabled Modules Modal-->
+<div class="modal" id="enabledModulesModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top:165px;">
+        <div class="modal-content" style="width:500px;">
+            <div class="modal-header text-center">
+                <h5 class="modal-title " attr.title="{{scope.vari[0].ENABLED_MODULES}}">
+                    <div class="fixed-length" style="width: 450px;">{{scope.vari[0].ENABLED_MODULES}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <tip-grid #enabledModulesGrid
+                    [gridContainer]="gridContainer"
+                    [gridConfig]="gridConfig"
+                    [results]="scope.userEnabledModulesCopy"
+                    [lang]="scope.vari[0]"
+                    [stateGenericName]="gridGenericName"
+                ></tip-grid>
+            </div>
+            <div class="modal-footer">
+                <button id='enabledModulesModalSaveButton' type="button" class="btn btn-primary" data-dismiss="modal" (click)="scope.saveEnabledModulesModalData()">{{scope.vari[0].SAVE}}</button>
+                <button id='enabledModulesModalCancelButton' type="button" class="btn" data-dismiss="modal">{{scope.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>

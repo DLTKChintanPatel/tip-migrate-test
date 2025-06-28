@@ -1,0 +1,41 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-query-builder 
+                [queryBuilderConfig]="domain.queryArg" 
+                [lang]="vari[0]"
+                (query)="queryData($event)">
+            </tip-query-builder>
+        </div>
+    </div>
+    <div class="row" style="margin-top: 10px; margin-bottom: 2px">
+        <div class="col-md-8 col-sm-6">
+            <!-- Just to add spacing -->
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="pull-right">
+                <button id='dataSegmentExportListButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
+                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='dataSegmentExportListButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
+                        class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='dataSegmentExportListButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
+                        class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='dataSegmentExportListButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
+                        class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid 
+                [gridContainer]="dataSegmentExportGridListContainer"
+                [gridConfig]="gridListConfig"
+                [stateGenericName]="dataSegmentExportListGridGenericName"
+                [results]="domain.dataSegmentExportListGridData"
+                [gridHelper]="dataSegmentExportListGridHelper"
+                [lang]="vari[0]">
+            </tip-grid >
+        </div>
+    </div>
+</div>

@@ -1,0 +1,128 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div class="white-bk">
+        <div class="row margin-btn-rows">
+            <div class="col-md-2 col-sm-2">
+                <h4>{{vari[0].SPECIFIC_CALIBRATION}}</h4>
+            </div>
+            <div class="col-md-4 col-sm-4 has-feedback">
+                <label attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
+                <input id='specificCalibration1' type="text" [disabled]="!domain.recordCreationInProcess" [(ngModel)]="domain.toolNum" class="form-control" capitalize="true"   name="none"
+                autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'a6b1f3d4a5b6653bd0876ec451f124a76844ad8b0371827a4a066be9c73bb9dd:0')"/>
+                <span (click)="openAssetFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+            <div class="col-md-3">
+                <div class="pull-right">
+                    <button class="btn btn-default" id="copyGtCriteriaHeader" title="{{vari[0].COPY_HEADER}}" (click)="copyHeader()" [disabled]="domain.createNewDisable || !domain.allowCopyHeader || domain.accessType != 'E' ">
+                        {{vari[0].COPY_HEADER}}
+                    </button>
+                    <button class="btn btn-default" id="copyGtCriteriaHeader" title="{{vari[0].COPY_WIZARD}}" (click)="openCopyWizard()" [disabled]="!canOpenCopyWizard()">
+                        {{vari[0].COPY_WIZARD}}
+                    </button>
+                </div>
+            </div>
+            <div id="buttonbar" class="col-md-3 col-sm-3">
+                <button id='specificCalibrationButton1' class="btn" title="Beginning" (click)="firstRecord()" [disabled]="!domain.saveDataDisable || (domain.currentGridResults ? domain.currentCritRecordIndex === 0 : true)">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button id='specificCalibrationButton2' class="btn" title="Back" (click)="prevRecord()" [disabled]="!domain.saveDataDisable || (domain.currentGridResults ? domain.currentCritRecordIndex === 0 : true)">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button id='specificCalibrationButton3' class="btn" title="Forward" (click)="nextRecord()" [disabled]="!domain.saveDataDisable || (domain.currentGridResults ? domain.currentCritRecordIndex >= domain.currentGridResults.length - 1 : true)">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button id='specificCalibrationButton4' class="btn" title="End" (click)="lastRecord()" [disabled]="!domain.saveDataDisable || (domain.currentGridResults ? domain.currentCritRecordIndex >= domain.currentGridResults.length - 1 : true)">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+                <button class="btn" id="createNewCritButton" *ngIf="domain.queryActiveRecords" title="New" (click)="createNewCrit()" [disabled]="domain.createNewDisable">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" id="deleteRecordButton" *ngIf="domain.queryActiveRecords" title="Delete" (click)="deleteRecord()" [disabled]="domain.deleteDisable">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" id="saveRecordButton" *ngIf="domain.queryActiveRecords" title="Save" (click)="saveRecord()" [disabled]="domain.saveDataDisable">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" id="cancelRecordChangesButton" *ngIf="domain.queryActiveRecords" title="Cancel" (mousedown)="cancelRecordChanges()" [disabled]="domain.saveDataDisable">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+                <button id='reactivateRecordButton' class="btn btn-primary" title="Reactivate" [disabled]="isReactiveDisable()" 
+                    *ngIf="!domain.queryActiveRecords" (click)="reactivateSelectedRecord()">
+                    {{ vari[0].REACTIVATE }}
+                </button>
+            </div>
+        </div>
+        
+    </div>
+</div>
+<div>
+<div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="ipTypes" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <a id="iptype" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.specificcalibration.specificcalibrationquery"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].QUERY}}
+                    </a>
+            </li>
+            <li id="ipListing" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" uiSref="app.specificcalibration.specificcalibrationlist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].LIST}}
+                    </a>
+            </li>
+            <li id="ipIdentification" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <a id="ipIdent" attr.title="{{vari[0].SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.specificcalibration.specificcalibrationdetail"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].SPECIFIC_CRITERIA}}
+                    </a>
+            </li>
+        </ul>
+    </div>
+</div>
+<ui-view></ui-view>
+
+<div class="modal" id="specificCalibrationParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='specificCalibrationButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="preventWarningMessageClickOk()">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{vari[0].OK}}
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal" id="specificCalibrationYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='specificCalibrationButton6' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].NO}}" (click)="softWarningMessageClickNo()">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{vari[0].NO}}
+                    </div>
+                </button>
+                <button id='specificCalibrationButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES}}" (click)="softWarningMessageClickYes()">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{vari[0].YES}}
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-asset-number-find-form [lang]='vari[0]' *ngIf="domain.assetNumberFindFormComponent.componentLoaded" (onOkClicked)="domain.assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+
+<specific-calibration-copy-wizard-modal></specific-calibration-copy-wizard-modal>

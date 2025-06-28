@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GtCritRequiredTools" optimistic-lock="version" table="GT_CRIT_REQ_TOOLS">
+        <id name="gtCritReqToolsPk" type="long">
+            <column name="GT_CRIT_REQ_TOOLS_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">GT_CRIT_REQ_TOOLS_SEQ</param>
+            </generator>
+        </id>
+        <property name="critSn" type="long">
+            <column name="CRIT_SN" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="critCode" type="string">
+            <column length="20" name="CRIT_CODE" not-null="true"/>
+        </property>
+        <property name="critRev" type="long">
+            <column name="CRIT_REV" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="assetName" type="string">
+            <column length="80" name="ASSET_NAME" not-null="true"/>
+        </property>
+        <property name="assetType" type="string">
+            <column length="1" name="ASSET_TYPE" not-null="true"/>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_CRIT_REQ_TOOLS_PK" ON "GT_CRIT_REQ_TOOLS" ("GT_CRIT_REQ_TOOLS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+        CREATE INDEX "GT_CRIT_REQ_TOOLS001" ON "GT_CRIT_REQ_TOOLS" ("BUSINESS_UNIT", "CRIT_SN", "CRIT_CODE", "CRIT_REV")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "GT_CRIT_REQ_TOOLS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE TRIGGER "GT_CRIT_REQ_TOOLS_TRG" BEFORE INSERT ON GT_CRIT_REQ_TOOLS FOR EACH ROW  WHEN ((NEW.GT_CRIT_REQ_TOOLS_PK IS NULL) OR (NEW.GT_CRIT_REQ_TOOLS_PK = 0)) BEGIN :NEW.GT_CRIT_REQ_TOOLS_PK := GT_CRIT_REQ_TOOLS_SEQ.NEXTVAL; END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

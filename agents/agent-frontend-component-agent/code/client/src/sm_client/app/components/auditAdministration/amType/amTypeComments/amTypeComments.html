@@ -1,0 +1,30 @@
+<!-- --ignore-html-conversion -->
+<div id="amTypeComments" class=" white-bk" style="padding:20px">
+    <div class="margin-btn-rows">
+        <div class="row">
+            <div class="col-sm-12">
+                <label>{{ vari[0].COMMENTS }}</label>
+                <div id="commentsTextContainer">
+                    <dx-html-editor id='amTypeCommentsHTMLEditor1' 
+                        #commentsHtmlEditor
+                        [(value)]="domain.memoText"
+                        [readOnly]="isScreenReadOnly">
+                    </dx-html-editor>
+                </div>
+                <div id="commentsMemo" dx-html-editor="getEditorConfig()"
+                (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '46e99288f91eccaf3e03611abe382a17fec7101dfc4d2c5ca81d2fd873c7fc8a:0')"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12" style="height:24px;">
+                <tip-attachment-bar
+                    #commentsAttachment
+                    [vari]="vari"
+                    [(settings)]="commentsAttachSettings" 
+                    (saveAttachmentGrp)="commentAttachmentSaveEvent($event)" 
+                    (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '46e99288f91eccaf3e03611abe382a17fec7101dfc4d2c5ca81d2fd873c7fc8a:1')">
+                </tip-attachment-bar>
+            </div>
+        </div>
+    </div>
+</div>

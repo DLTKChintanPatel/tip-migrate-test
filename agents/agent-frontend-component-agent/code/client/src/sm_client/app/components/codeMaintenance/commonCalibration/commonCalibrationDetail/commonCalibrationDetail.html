@@ -1,0 +1,668 @@
+<!-- --ignore-html-conversion -->
+<div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].SPECIFIC_CRIT_CODE}}">{{vari[0].COMMON_CALIBRATION_CODE
+                }}</label>
+            <input type="text" id="critCode" [disabled]="!isCritCodeEditable()"
+                [(ngModel)]="critRecord.critCode" class="form-control" (ngModelChange)="dataChanged()" (blur)="onCritCodeEdited()" maxlength="20" capitalize="true"
+                (focus)="helpModalListener(vari[0].COMMON_CALIBRATION_CODE, 'Common_Calibration_Code')" name="critCode" autocomplete="off"/>
+        </div>
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+            <input id='commonCalibrationDetail1' type="text" maxlength="30" [(ngModel)]="critRecord.critDesc" [disabled]="isScreenReadOnly" class="form-control"
+                (ngModelChange)="dataChanged()" autocomplete="off" name="none"
+                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:0')" />
+        </div>
+        <div class="col-md-3">
+            <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
+            <div class="row no-gutters">
+                <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
+                    <select id='commonCalibrationDetailDropdown1' [(ngModel)]="critRecord.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()"
+                        class="form-control"
+                        (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:1')" >
+                        <option *ngFor="let option of domain.classCodeList" [value]="option.classification">{{option.classification}}</option>
+                    </select>
+                </div>
+                <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
+                    <input id='commonCalibrationDetail2' type="text" class="form-control" [(ngModel)]="classificationCodeDesc" [disabled]="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:2')" />
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <label>{{ vari[0].SKILL_LEVEL }}</label>
+            <div class="row no-gutters">
+                <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
+                    <select id='commonCalibrationDetailDropdown2' [(ngModel)]="critRecord.skillLevel" (ngModelChange)="skillLevelChanged()" class="form-control"
+                        [disabled]="isScreenReadOnly" (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:3')" >
+                        <option *ngFor="let option of domain.skillLevelList" [value]="option.skillLevel">{{option.skillLevel}}</option>
+                    </select>
+                </div>
+                <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
+                    <input id='commonCalibrationDetail3' type="text" class="form-control" [(ngModel)]="skillLevelDesc" [disabled]="true" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:4')"/>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row margin-btn-rows">
+        <div class="col-md-3">
+            <div style="margin-top:14px">
+                <label>
+                    <input id='commonCalibrationDetail4' type="checkbox" [(ngModel)]="critRecord.passFailRequired" tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="isScreenReadOnly"
+                        (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].PASS_OR_FAIL_REQUIRED, 'Pass_Fail_CB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:5')" >
+                    {{vari[0].PASS_OR_FAIL_REQUIRED}}
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-6">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header" (focus)="helpModalListener(vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE, 'Criteria_Applies_to_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:6')" >{{ vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='commonCalibrationDetail5' type="checkbox" [(ngModel)]="critRecord.newArticle" tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="isScreenReadOnly"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].NEW_ARTICLE, 'Criteria_Applies_to_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:7')">
+                                {{vari[0].NEW_ARTICLE}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='commonCalibrationDetail6' type="checkbox" [(ngModel)]="critRecord.calArticle" tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="isScreenReadOnly"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].INSPECTION_CALIBRATION, 'Criteria_Applies_to_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:8')">
+                                {{vari[0].INSPECTION_CALIBRATION}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header" (focus)="helpModalListener(vari[0].CRITERIA_APPLIES_TO_PREVENTIVE_MAINTAINTENANCE, 'Criteria_Applies_to_Preventive_Maintenance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:9')" >{{ vari[0].CRITERIA_APPLIES_TO_PREVENTIVE_MAINTAINTENANCE }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='commonCalibrationDetail7' type="checkbox" [(ngModel)]="critRecord.appliesToPmNewArticle" tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="isScreenReadOnly"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].NEW_ARTICLE, 'Criteria_Applies_to_Preventive_Maintenance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:10')">
+                                {{vari[0].NEW_ARTICLE}}
+                            </label>
+                        </div>
+                        <div>
+                            <label>
+                                <input id='commonCalibrationDetail8' type="checkbox" [(ngModel)]="critRecord.appliesToPmWeekly" tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="isScreenReadOnly"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].WEEKLY, 'Criteria_Applies_to_Preventive_Maintenance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:11')">
+                                {{vari[0].WEEKLY}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='commonCalibrationDetail9' type="checkbox" [(ngModel)]="critRecord.appliesToPmSemiAnnual" tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="isScreenReadOnly"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SEMI_ANNUAL, 'Criteria_Applies_to_Preventive_Maintenance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:12')">
+                                {{vari[0].SEMI_ANNUAL}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='commonCalibrationDetail10' type="checkbox" [(ngModel)]="critRecord.appliesToPmUses" tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="isScreenReadOnly"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].USES, 'Criteria_Applies_to_Preventive_Maintenance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:59')">
+                                {{vari[0].USES}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='commonCalibrationDetail11' type="checkbox" [(ngModel)]="critRecord.appliesToPmMonthly" tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="isScreenReadOnly"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].MONTHLY, 'Criteria_Applies_to_Preventive_Maintenance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:13')">
+                                {{vari[0].MONTHLY}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='commonCalibrationDetail12' type="checkbox" [(ngModel)]="critRecord.appliesToPmAnnual" tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="isScreenReadOnly"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ANNUAL, 'Criteria_Applies_to_Preventive_Maintenance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:14')">
+                                {{vari[0].ANNUAL}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
+                            <label>
+                                <input id='commonCalibrationDetail13' type="checkbox" [(ngModel)]="critRecord.appliesToPmIntervals" tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="isScreenReadOnly"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].INTERVAL, 'Criteria_Applies_to_Preventive_Maintenance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:15')">
+                                {{vari[0].INTERVAL}}
+                            </label>
+                        </div>
+                        <div>
+                            <label>
+                                <input id='commonCalibrationDetail14' type="checkbox" [(ngModel)]="critRecord.appliesToPmQuarterly" tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="isScreenReadOnly"
+                                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].QUARTERLY, 'Criteria_Applies_to_Preventive_Maintenance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:16')" >
+                                {{vari[0].QUARTERLY}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row margin-btn-rows">
+        <div class="col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-sm-12">
+                    <label class="section-font-size-header">{{ vari[0].REVISED }}</label>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-6">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-8">
+                            <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
+                            <input id='commonCalibrationDetail15' type="text" [disabled]="true"
+                                [(ngModel)]="critRecord.critRev" class="form-control"  name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:17')" />
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="wrap-lablel" style="width:160px;display: block;">&nbsp;</label>
+                            <button id='commonCalibrationDetailButton1' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openGTCommonCriteriaHistory()">{{vari[0].AUDIT_TRAIL }}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+                    <tip-date-field
+                            [elementId]="'commonCalibrationDateRevisedId'"
+                            [inputId]="'commonCalibrationDateRevisedInputId'"
+                            [readOnly]="true"
+                            [(value)]="critDate"
+                            type="date"
+                            [cssClassMap]="{'form-control': true}"
+                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:18')">
+                        </tip-date-field>
+                </div>
+                <div class="col-sm-3">
+                    <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                    <input id='commonCalibrationDetail16' type="text" [(ngModel)]="critRecord.whoModified" readonly class="form-control" readonly  name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:19')" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <label class="section-font-size-header">{{vari[0].DATA_CAPTURE}}</label>
+        <div class="col-md-6">
+            <div class="row margin-btn-rows">
+                <div class="col-sm-6" style="height:58px;">
+                    <label>{{ vari[0].VISIBLE_ATTACHMENT }}</label>
+                    <tip-attachment-bar 
+                        #visibleAttachment
+                        [vari]="vari"
+                        [(settings)]="visibleAttachmentSettings"
+                        (saveAttachmentGrp)="visibleAttachmentSaveEvent($event)"
+                        (focus)="helpModalListener(vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:20')">
+                    </tip-attachment-bar>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label style="display: block;">&nbsp;</label>
+            <div class="row margin-btn-rows">
+                <div class="col-sm-6">
+                    <label attr.title="{{vari[0].ATTRIBUTE }}" class="fixed-length">
+                        <input id='commonCalibrationDetail17' type="radio" [(ngModel)]="critRecord.measurementType" value="A" (ngModelChange)="measurementTypeChanged()" [disabled]="isScreenReadOnly" name="measurementType"
+                            (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:21')" >
+                        {{vari[0].ATTRIBUTE}}
+                    </label>
+                </div>
+                <div class="col-sm-6">
+                    <label attr.title="{{vari[0].VARIABLE }}" class="fixed-length">
+                        <input id='commonCalibrationDetail18' type="radio" [(ngModel)]="critRecord.measurementType" value="V" (ngModelChange)="measurementTypeChanged()" [disabled]="isScreenReadOnly" name="measurementType"
+                            (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:22')" >
+                        {{vari[0].VARIABLE}}
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header" (focus)="helpModalListener(vari[0].PRELOAD_DATA_CAPTURE_GRID, 'Preload_Data_Capture_Grid', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:23')" >{{ vari[0].PRELOAD_DATA_CAPTURE_GRID }}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label attr.title="{{vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
+                                    <input id='commonCalibrationDetail19' type="radio" [(ngModel)]="critRecord.preloadQtyType" value="1" (ngModelChange)="preloadChanged()" [disabled]="isScreenReadOnly" name="preloadQtyType"
+                                        (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:24')">
+                                    {{vari[0].ONE_ROW_PER_CRITERIA}}
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label attr.title="{{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
+                                    <input id='commonCalibrationDetail20' type="radio" [(ngModel)]="critRecord.preloadQtyType" value="S" (ngModelChange)="preloadChanged()" [disabled]="isScreenReadOnly" name="preloadQtyType"
+                                        (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:26')" >
+                                    {{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>  
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>&nbsp;</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                <input id='commonCalibrationDetail21' type="number" validate-number [(ngModel)]="critRecord.numberRowsPerPiece" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || numberRowsPerPieceDisable"
+                                    class="form-control"  name="" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:27')"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <label class="section-font-size-header" (focus)="helpModalListener(vari[0].SPECIFICATIONS, 'Specification', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:28')" >{{vari[0].SPECIFICATIONS}}</label>
+            <div class="tipitem margin-betn-divs">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label class="section-font-size-header" (focus)="helpModalListener(vari[0].TOLERANCE_CONTROL, 'Tolerance_Control_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:29')" >{{vari[0].TOLERANCE_CONTROL}}</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label attr.title="{{vari[0].BI_LATETERAL }}">
+                            <input id='commonCalibrationDetail22' type="radio" [(ngModel)]="critRecord.toleranceType" value="B" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable" name="toleranceType"
+                                (focus)="helpModalListener(vari[0].BI_LATETERAL, 'Tolerance_Control_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:30')" >
+                            {{vari[0].BI_LATETERAL}}
+                        </label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label attr.title="{{vari[0].UNILATERAL }}">
+                            <input id='commonCalibrationDetail23' type="radio" [(ngModel)]="critRecord.toleranceType" value="U" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable" name="toleranceType"
+                                (focus)="helpModalListener(vari[0].UNILATERAL, 'Tolerance_Control_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:31')">
+                            {{vari[0].UNILATERAL}}
+                        </label>
+
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label attr.title="{{vari[0].UNILATERAL_MAX_ONLY }}">
+                            <input id='commonCalibrationDetail24' type="radio" [(ngModel)]="critRecord.toleranceType" value="X" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable" name="toleranceType"
+                                (focus)="helpModalListener(vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:32')">
+                            {{vari[0].UNILATERAL_MAX_ONLY}}
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label attr.title="{{vari[0].UNILATERAL_MIN_ONLY }}">
+                            <input id='commonCalibrationDetail25' type="radio" [(ngModel)]="critRecord.toleranceType" value="N" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable" name="toleranceType"
+                                (focus)="helpModalListener(vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:33')">
+                            {{vari[0].UNILATERAL_MIN_ONLY}}
+                        </label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label attr.title="{{vari[0].UNILATERAL_MIN_MAX }}">
+                            <input id='commonCalibrationDetail26' type="radio" [(ngModel)]="critRecord.toleranceType" value="M" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable" name="toleranceType"
+                                (focus)="helpModalListener(vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:34')" >
+                            {{vari[0].UNILATERAL_MIN_MAX}}
+                        </label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label attr.title="{{vari[0].TARGET_ONLY }}">
+                            <input id='commonCalibrationDetail27' type="radio" [(ngModel)]="critRecord.toleranceType" value="T" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable" name="toleranceType"
+                                (focus)="helpModalListener(vari[0].TARGET_ONLY, 'Tolerance_Control_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:35')" >
+                            {{vari[0].TARGET_ONLY}}
+                        </label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label attr.title="{{vari[0].DATA_COLLECTION }}">
+                            <input id='commonCalibrationDetail28' type="radio" [(ngModel)]="critRecord.toleranceType" value="D" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable" name="toleranceType"
+                                (focus)="helpModalListener(vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:36')" >
+                            {{vari[0].DATA_COLLECTION}}
+                        </label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <label attr.title="{{vari[0].DERIVED_TARGET }}">
+                            <input id='commonCalibrationDetail28' type="radio" [(ngModel)]="critRecord.toleranceType" value="R" (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="isScreenReadOnly || toleranceControlDisable" name="toleranceType">
+                            {{vari[0].DERIVED_TARGET}}
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-6">
+            <div class="tipitem margin-betn-divs">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label>
+                            <input id='commonCalibrationDetail29' type="checkbox" [(ngModel)]="critRecord.measurementReq" [disabled]="isScreenReadOnly || measurementReqDisable" tipTrueFalseValue trueValue ="T" falseValue ="F"
+                                (ngModelChange)="measurementReqToggled()" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                (focus)="helpModalListener(vari[0].MEASUREMENT_REQURED, 'Measurements_Required', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:37')" >
+                            Measurement Required
+                        </label>
+                    </div>
+                    <div class="col-sm-6">
+
+                        <label>
+                            <input id='commonCalibrationDetail30' type="checkbox" [(ngModel)]="critRecord.allowAttributeSpecs" [disabled]="isScreenReadOnly" tipTrueFalseValue trueValue ="T" falseValue ="F"
+                                (ngModelChange)="measurementReqToggled()" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                (focus)="helpModalListener(vari[0].SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:38')" >
+                            Show Measurement Limit
+                        </label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="section-font-size-header" (focus)="helpModalListener(vari[0].CHARECTERISTIC, 'Characteristic', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:39')" >{{ vari[0].CHARECTERISTIC }}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM_DECIMAL_PRECISION}}">{{vari[0].MINIMUM_DECIMAL_PRECISION}}</label>
+                        <input type="number" validate-number [(ngModel)]="critRecord.minimumDecimalPrecision" (ngModelChange)="dataChanged()" id="minimumDecimalPrecision"
+                            [disabled]="isScreenReadOnly || minimumDecimalDisable" (blur)="calculateToleranceFieldValues()" class="form-control" 
+                            (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:40')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM}}">{{vari[0].MINIMUM}}</label>
+                        <input id='commonCalibrationDetail31' type="number" validate-number [(ngModel)]="critRecord.specMin" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
+                            [disabled]="isScreenReadOnly || specMinDisable || toleranceControlDisable" class="form-control"   name="none" autocomplete="off" 
+                            (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:41')" />
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].NEGATIVE_TOLERANCE}}" >{{vari[0].NEGATIVE_TOLERANCE}}</label>
+                        <input id='commonCalibrationDetail32' type="number" validate-number [(ngModel)]="critRecord.negativeTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
+                            [disabled]="isScreenReadOnly || negativeToleranceDisable || toleranceControlDisable" class="form-control"  
+                            (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:42')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].TARGET}}">{{vari[0].TARGET}}</label>
+                        <input id='commonCalibrationDetail33' type="number" validate-number [(ngModel)]="critRecord.target" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
+                            [disabled]="isScreenReadOnly || targetDisable || toleranceControlDisable" class="form-control"  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].TARGET, 'Target', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:43')"/>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].BILETERAL_TOLERANCE}}">{{vari[0].BILETERAL_TOLERANCE}}</label>
+                        <input id='commonCalibrationDetail34' type="number" validate-number [(ngModel)]="critRecord.bilateralTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
+                            [disabled]="isScreenReadOnly || bilateralToleranceDisable || toleranceControlDisable" class="form-control"  name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:44')" />
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MAXIMUM}}">{{vari[0].MAXIMUM}}</label>
+                        <input id='commonCalibrationDetail35' type="number" validate-number [(ngModel)]="critRecord.specMax" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
+                            [disabled]="isScreenReadOnly || specMaxDisable || toleranceControlDisable" class="form-control" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:45')" />
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].POSITIVE_TOLERANCE}}">{{vari[0].POSITIVE_TOLERANCE}}</label>
+                        <input id='commonCalibrationDetail36' type="number" validate-number [(ngModel)]="critRecord.positiveTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
+                            [disabled]="isScreenReadOnly || positiveToleranceDisable || toleranceControlDisable" class="form-control" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:46')" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="tipitem margin-betn-divs">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-6">
+                                <label class="section-font-size-header" (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:47')" >{{vari[0].GD_AND_T}}</label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].POS_TOLERANCE}}">{{vari[0].UNIT_OF_MEASURE}}</label>
+                                <input id='commonCalibrationDetail37' type="text" [(ngModel)]="critRecord.units2" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || gdtDisable"
+                                    class="form-control"  name="none" autocomplete="off"
+                                    (focus)="helpModalListener(vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:48')" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-6">
+                                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].GD_AND_T}}">{{vari[0].GD_AND_T}}</label>
+                                <select id='commonCalibrationDetailDropdown3' class="form-control" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtPrimary" (ngModelChange)="dataChanged()"
+                                    [disabled]="isScreenReadOnly || gdtDisable" (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_T', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:49')">
+                                    <option *ngFor="let option of gdtPrimaryList" [value]="option">{{option}}</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                                <input id='commonCalibrationDetail38' type="text" [(ngModel)]="critRecord.gdtDescription" (ngModelChange)="dataChanged()" style="font-family: verisurfgdt;" 
+                                    [disabled]="isScreenReadOnly || gdtDisable" class="form-control" autocomplete="off" name="none"
+                                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:50')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="tipitem margin-betn-divs">
+                        <label class="section-font-size-header" (focus)="helpModalListener(vari[0].TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:51')" >{{vari[0].TOOL_USAGE_CONTROL}}</label>
+                        <div class="row margin-btn-rows">
+                            <div class="col-sm-6">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input id='commonCalibrationDetail39' type="checkbox" [(ngModel)]="critRecord.toolNumbersRequired" [disabled]="isScreenReadOnly" tipTrueFalseValue trueValue ="T" falseValue ="F"
+                                            (ngModelChange)="handleRequiredToolChanged()" (focus)="helpModalListener(vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:52')">
+                                        {{vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}
+                                    </label>
+                                </div>
+                                <div class="col-sm-12">
+                                    <label class="fixed-length" attr.title="{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}</label>
+                                    <input id='commonCalibrationDetail40' type="number" validate-number [(ngModel)]="critRecord.minimumNumberToolsRequired" [disabled]="isScreenReadOnly"
+                                        class="form-control" (ngModelChange)="dataChanged()"
+                                        (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:53')" />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <fieldset class="scheduler-border">
+                                <legend> {{vari[0].REQUIRED_TOOLS}}</legend>
+                                    <div class="row">
+                                        <div id="navBar"class="col-sm-12">
+                                            <button id='commonCalibrationDetailButton2' class="btn" title="New" (click)="addNewRequiredTool()"
+                                                [disabled]="isScreenReadOnly || toolNumberBtnDisable.add"><i class=" glyphicon glyphicon-plus
+                                                noMargin"></i></button>
+                                            <button id='commonCalibrationDetailButton3' class="btn" title="Delete" (click)="deleteRequiredTool()"
+                                                [disabled]="isScreenReadOnly || toolNumberBtnDisable.delete"><i
+                                                    class="glyphicon glyphicon-minus noMargin"></i></button>
+                                            <button id='commonCalibrationDetailButton4' class="btn" title="Save" (click)="saveRequiredToolRecord()"
+                                                [disabled]="isScreenReadOnly || toolNumberBtnDisable.save" ><i class=" glyphicon glyphicon-ok
+                                                noMargin"></i></button>
+                                            <button id='commonCalibrationDetailButton5' class="btn" title="Cancel" (mousedown)="cancelEdit()"
+                                                [disabled]="isScreenReadOnly || toolNumberBtnDisable.cancel" ><i class=" glyphicon glyphicon-remove
+                                                noMargin"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 col-sm-12 col-xs-12">
+                                            <tip-grid 
+                                                #requiredToolsGrid
+                                                [gridContainer]="requiredToolsGridContainer"
+                                                [gridConfig]="requiredToolsGridConfig"
+                                                [results]="requiredToolsList"
+                                                [stateGenericName]="requiredToolsGenericName"
+                                                [gridHelper]="requiredToolsGridHelper"
+                                                [lang]="vari[0]"
+                                                [templates]="[
+                                                    {templateName: 'assetNameEditTemplate', template: assetNameEditTemplate}
+                                                ]">
+                                            </tip-grid>
+                                            
+                                        </div>
+                                    </div>
+                                    
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tipitem margin-betn-divs">
+                <label class="section-font-size-header">{{vari[0].DM_TEMPLATE_TOOLBAR}}</label>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-6" style="height:58px;">
+                        <tip-attachment-bar 
+                            #dmTemplateAttachment
+                            [vari]="vari"
+                            [(settings)]="dmTemplateAttachmentSettings"
+                            (saveAttachmentGrp)="dmTemplateAttachmentSaveEvent($event)"
+                            (focus)="helpModalListener(vari[0].DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:54')">
+                        </tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="margin-btn-rows">
+        <div class="row">
+            <div class="col-sm-12">
+                <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
+                <span class="pull-right">
+                    <button id='commonCalibrationDetailButton6' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
+                        <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
+                        <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
+                    </button>
+                </span>
+                <dx-html-editor id='commonCalibrationDetailHTMLEditor1' #instructionHtmlEditor
+                    [(value)]="critRecord.instText" 
+                    [readOnly]="isScreenReadOnly"
+                    (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:55')">
+                </dx-html-editor>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12" style="height:24px;">
+                <tip-attachment-bar 
+                    #instructionAttachment
+                    [vari]="vari"
+                    [(settings)]="instructionAttachSettings"
+                    (saveAttachmentGrp)="instAttachmentSaveEvent($event)"
+                    (focus)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:56')">
+                </tip-attachment-bar>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search Asset Type Modal -->
+<div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header" style="white-space:pre-line;">
+                {{vari[0].SELECT_FIND_FORM}}
+            </div>
+            <div class="modal-body">
+                <div class="col-md-6">
+                    {{vari[0].SEARCH_ON}}:
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-6">
+                    <label attr.title="{{vari[0].ASSET_NUMBER }}">
+                        <input id='commonCalibrationDetail41' type="radio" [(ngModel)]="searchOnAssetType" value="assetNumber" name="searchOnAssetType"
+                        (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:57')" >
+                    {{vari[0].ASSET_NUMBER}}
+                    </label>                      
+                </div>
+                <div class="col-md-6">
+                    <label attr.title="{{vari[0].ASSET_FAMILY }}" >
+                        <input id='commonCalibrationDetail42' type="radio" [(ngModel)]="searchOnAssetType" value="assetFamily" name="searchOnAssetType"
+                        (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'ASSET_FAMILY', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:58')" >
+                    {{vari[0].ASSET_FAMILY}}
+                    </label>                      
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='commonCalibrationDetailButton7' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
+                <button id='commonCalibrationDetailButton8' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hide')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Audit Trail Modal -->
+<div class="modal" id="commonCalibrationAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].COMMON_CRITERIA_HISTORY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                    <tip-grid 
+                        #commonCalibrationHistoryListGrid
+                        [gridContainer]="commonCalibrationHistoryListGridContainer"
+                        [gridConfig]="commonCalibrationHistoryListGridConfig"
+                        [results]="commonCalibrationHistoryList"
+                        [stateGenericName]="commonCalibrationHistoryListGenericName"
+                        [gridHelper]="commonCalibrationHistoryListGridHelper"
+                        [lang]="vari[0]">
+                    </tip-grid>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <dx-html-editor id='commonCalibrationDetailHTMLEditor2' #auditTextHtmlEditor 
+                            [(value)]="auditMemoText" 
+                            [readOnly]="true">
+                        </dx-html-editor>
+                    </div>
+                    <div class="col-sm-12">
+                        <tip-attachment-bar 
+                            #auditTextAttachment
+                            [vari]="vari"
+                            [(settings)]="auditTextAttachSettings">
+                        </tip-attachment-bar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='commonCalibrationDetailButton9' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #assetNameEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="assetName" disabled="true"></dx-text-box>
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openSearchOnTypeFindForm('show')"></i>
+    </div>
+</ng-template>
+
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-family-find-form [lang]="vari[0]" *ngIf="assetFamilyFindForm.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>

@@ -1,0 +1,2058 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.NcType" optimistic-lock="version" table="NC_TYPE">
+        <comment>Nonconformance Type Master Table. Nonconformance Types determine how the NCR's process and flow.</comment>
+        <id name="ncTypePk" type="long">
+            <column name="NC_TYPE_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <!--      <generator class="native">-->
+                <param name="sequence">NC_TYPE_SEQ</param>
+            </generator>
+        </id>
+        <property name="typeCode" type="string">
+            <column length="2" name="TYPE_CODE" not-null="true">
+                <comment>Type Code: The user-defined record types. A two position alpha character field.</comment>
+            </column>
+        </property>
+        <property name="typeRev" type="java.lang.Long">
+            <column name="TYPE_REV" precision="10" scale="0">
+                <comment>Revision: An alpha character denoting the number of times the type has been revised from one or more statuses and reprocessed in the system.</comment>
+            </column>
+        </property>
+        <property name="typeDesc" type="string">
+            <column length="60" name="TYPE_DESC">
+                <comment>Nonconformance Type Code Description.</comment>
+            </column>
+        </property>
+        <property name="typeOrder" type="java.lang.Long">
+            <column name="TYPE_ORDER" precision="10" scale="0">
+                <comment>Display Order (Global): The display order field is used to indicate the sequencial listing of the data element that will be presented to the
+                    user</comment>
+            </column>
+        </property>
+        <property name="typeAdmin" type="string">
+            <column length="8" name="TYPE_ADMIN">
+                <comment>Administrator: The Login ID of the person responsible for the addition and/or modification of parameters for this field.</comment>
+            </column>
+        </property>
+        <property name="typePrePopup" type="java.lang.Long">
+            <column name="TYPE_PRE_POPUP" precision="10" scale="0">
+                <comment>Pop Up for Create/Disposition: Displays the Pop up selected for the specific CA or NC Type established.</comment>
+            </column>
+        </property>
+        <property name="typeDisPopup" type="java.lang.Long">
+            <column name="TYPE_DIS_POPUP" precision="10" scale="0">
+                <comment>Pop Up for Disposition: Displays the Pop up selected for the specific CA or NC Type established.</comment>
+            </column>
+        </property>
+        <property name="typePurchPopup" type="java.lang.Long">
+            <column name="TYPE_PURCH_POPUP" precision="10" scale="0">
+                <comment>Pop Up for Purchasing Closure: Displays the Pop up selected for the specific CA or NC Type established.</comment>
+            </column>
+        </property>
+        <property name="purchPopupScreen" type="string">
+            <column length="1" name="PURCH_POPUP_SCREEN">
+                <comment>View Purchasing Pop Up In Disposition Form; Closure Form; or Both: When checked, this parameter allows a unique Purchasing Pop Up to only be accessed from
+                    the Disposition Tab, Closure Tab, or Both within TIPQA(TM).</comment>
+            </column>
+        </property>
+        <property name="typeClsPopup" type="java.lang.Long">
+            <column name="TYPE_CLS_POPUP" precision="10" scale="0">
+                <comment>Pop Up for Closure: Displays the Pop up selected for the specific CA or NC Type established.</comment>
+            </column>
+        </property>
+        <property name="typeCaPopup" type="java.lang.Long">
+            <column name="TYPE_CA_POPUP" precision="10" scale="0">
+                <comment>Pop Up for Identification, Create/Disposition, Corrective Action, Disposition, Discrepancy; Closure , Purchasing Closure or Follow Up: Displays the Pop up
+                    selected for the specific CA or NC Type established.</comment>
+            </column>
+        </property>
+        <property name="typeQePre" type="string">
+            <column length="8" name="TYPE_QE_PRE">
+                <comment>No Longer Used</comment>
+            </column>
+        </property>
+        <property name="typeQeDis" type="string">
+            <column length="8" name="TYPE_QE_DIS">
+                <comment>No Longer Used</comment>
+            </column>
+        </property>
+        <property name="typeQeAppr" type="string">
+            <column length="8" name="TYPE_QE_APPR">
+                <comment>No Longer Used</comment>
+            </column>
+        </property>
+        <property name="typeSrClass" type="string">
+            <column length="1" name="TYPE_SR_CLASS">
+                <comment>Production or Receiving: Specifies whether the NonConformance Type is Production (P) or Receiving (R).P = Type will look for Work Order data.R = Type will
+                    look for Receiver data</comment>
+            </column>
+        </property>
+        <property name="dfltApprGrpWpd" type="string">
+            <column length="8" name="DFLT_APPR_GRP_WPD">
+                <comment>ID / Approval Group Auto Assign: The input of a Login ID or an Approval Group will allow automatic assignment of a document that is setup to flow to the
+                    status of WPD to the person or group designated as soon as the document is processed from the status of NEW. If left blank, generally, the system will leave the
+                    record assigned to the last assignee of the document. However, for a status of SPR only, if the following conditions are met, the system will automatically assign
+                    the document generated by that person to the supervisor shown in their setup. 1.This field is left blank 2.The Security Group requires Supervisory review 3.The NC
+                    Type requires the status of SPR 4.The person's Login ID includes a Supervisor's Login ID.</comment>
+            </column>
+        </property>
+        <property name="activatePre" type="string">
+            <column length="1" name="ACTIVATE_PRE" not-null="true">
+                <comment>Status Activation: When checked (true), this parameter will require the document type to process through the status of: WPD (Waiting
+                    Pre-Disposition)</comment>
+            </column>
+        </property>
+        <property name="activateNca" type="string">
+            <column length="1" name="ACTIVATE_NCA" not-null="true">
+                <comment>Status Activation: When checked (true), this parameter will require the document type to process through the status of:WCA (Waiting Cause/Corrective
+                    Action)</comment>
+            </column>
+        </property>
+        <property name="activateDis" type="string">
+            <column length="1" name="ACTIVATE_DIS" not-null="true">
+                <comment>Status Activation: When checked (true), this parameter will require the document type to process through the status of:WD (Waiting Disposition)</comment>
+            </column>
+        </property>
+        <property name="activateApp" type="string">
+            <column length="1" name="ACTIVATE_APP" not-null="true">
+                <comment>Status Activation: When checked (true), this parameter will require the document type to process through the status of:WA (Waiting Approval)</comment>
+            </column>
+        </property>
+        <property name="activateCls" type="string">
+            <column length="1" name="ACTIVATE_CLS" not-null="true">
+                <comment>Status Activation: When checked (true), this parameter will require the document type to process through the status of:WCL (Waiting Closure)</comment>
+            </column>
+        </property>
+        <property name="activateSpr" type="string">
+            <column length="1" name="ACTIVATE_SPR" not-null="true">
+                <comment>Status Activation: When checked (true), this parameter will require the document type to process through the status of:SPR (Supervisor Pre-Review) - The
+                    input of a Login ID or an Approval Group will allow automatic assignment of a document that is setup to flow to the status of SPR to the person or group designated
+                    as soon as the document is processed from the status of NEW. If this field is left blank, the Security Group requires Supervisory review, the NC Type requires the
+                    status of SPR, the person's Login ID setup includes the Supervisor's Login ID, the system will automatically assign a document generated by that person to their
+                    supervisor as shown in their setup.WPD (Waiting Pre Disposition)WCA (Waiting Cause/Corrective Action)WD (Waiting Disposition)WA (Waiting Approval)WCL (Waiting
+                    Closure)WARNING: For any NC type that does not require any other status and the following boxes are unchecked (i.e. The NC type will automatically Close upon
+                    processing from New), the system will work per the following: For NON-SERIALIZED: if there are multiple parts and/or multiple defect lines the system would
+                    allocate the physical quantity beginning with defect letter A to the required lines until the total nonconforming quantity is satisified. Example, if an NC of this
+                    type has 3 defect lines A with 2 parts, B with 2 parts and C with 2 parts and an NC quantity of 5, the auto assignment will be 2 parts on A, 2 parts on B and 1
+                    part on line C. If however, line A had 5 parts, B with 2 parts and C with 2 with the total nonconforming quantity of 5, the system will assign all 5 parts to line
+                    defect A and close the NC.For SERIALIZED: if there are multiple parts and/or multiple defect lines the system would allocate the physical quantity to the serial
+                    numbers. Example, if an NC of this type has 3 defect lines A with allocated serial numbers SN1 and SN2, B with allocated serial number SN1 and C with allocated
+                    serial number SN1, SN2, and SN3 and an NC quantity of 6, the auto assignment will be 2 parts on A, 0 parts on B and 1 part on line C. Each serial number can only
+                    be loaded to the Close Table once.SERIALIZED NEW:A SN1, SN2 (qty 2)B SN1 (qty 1)C SN1, SN2, SN3 (qty 3)Processes directly to CLS:A SN1, SN2 (physical qty 2)B
+                    (physical qty 0)C SN3 (physical qty 1)</comment>
+            </column>
+        </property>
+        <property name="dfltApprGrpWcl" type="string">
+            <column length="8" name="DFLT_APPR_GRP_WCL">
+                <comment>ID / Approval Group Auto Assign: The input of a Login ID or an Approval Group will allow automatic assignment of a document that is setup to flow to the
+                    status of WCL to the person or group designated as soon as the document is processed from the status of NEW. If left blank, generally, the system will leave the
+                    record assigned to the last assignee of the document. However, for a status of SPR only, if the following conditions are met, the system will automatically assign
+                    the document generated by that person to the supervisor shown in their setup. 1.This field is left blank 2.The Security Group requires Supervisory review 3.The NC
+                    Type requires the status of SPR 4.The person's Login ID includes a Supervisor's Login ID.</comment>
+            </column>
+        </property>
+        <property name="typeSrRate" type="string">
+            <column length="1" name="TYPE_SR_RATE" not-null="true">
+                <comment>Applies To (Module Settings): When a box is checked, denotes whether or not this setup parameter, code, type, etc., can be used in that specific module. '
+                    SR (Suppier Rating)</comment>
+            </column>
+        </property>
+        <property name="typeSpecTitle" type="string">
+            <column length="70" name="TYPE_SPEC_TITLE">
+                <comment>Report Title: The title on a CA or NC document. The Title in this field will only appear on a CA or NC print if the Process Report Setup is left blank for
+                    the Report format being printed.When checked (true), the Process Report Setup parameter for Title takes precedence over this title</comment>
+            </column>
+        </property>
+        <property name="revDate" type="timestamp">
+            <column length="7" name="REV_DATE">
+                <comment>Date Revised: The date the revision was posted to the system.</comment>
+            </column>
+        </property>
+        <property name="whoModified" type="string">
+            <column length="8" name="WHO_MODIFIED">
+                <comment>Revised By: The Login ID of the person who made the revision.</comment>
+            </column>
+        </property>
+        <property name="pnValidate" type="string">
+            <column length="1" name="PN_VALIDATE" not-null="true">
+                <comment>Part Number Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the Part
+                    Number field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
+                    the user 'The Part Number you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Part Number
+                    input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the Part Number
+                    field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="rNmbrValidate" type="string">
+            <column length="1" name="R_NMBR_VALIDATE" not-null="true">
+                <comment>Require Operation code to exist on the routing. Parameter to set the system for some level of Data validation. The options are:N = No validation. If this
+                    value is selected, the user can complete individual inspection criteria with no text entered in the free form text results field. Text results are entered during
+                    on In process inspection using the Inspection Criteria tab.M = Message. If this value is selected, the user will see a warning message window if no text is entered
+                    in the free form text results field. The user will have a choice of overriding the warning message and accepting the data as is or entering text in the text
+                    results field.P = Prevent. If this value is selected, the user will see an error message window if no text is entered in the free form text results field. The user
+                    will have to enter text in the text results field.</comment>
+            </column>
+        </property>
+        <property name="contractValidate" type="string">
+            <column length="1" name="CONTRACT_VALIDATE" not-null="true">
+                <comment>Contract Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                    field will be accepted)L = Look up (any Contract, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
+                    system will query the user 'The Contract you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
+                    data.V = Validate (there must be a Contract and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in
+                    the Contract field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="projectValidate" type="string">
+            <column length="1" name="PROJECT_VALIDATE" not-null="true">
+                <comment>Project Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the project
+                    field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the user
+                    'The project you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a Project and it must be
+                    accurate when validated against the table or the user cannot continue)N = Null (if a project is in the field it must be correct as validated against the table,
+                    however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="priorityValidate" type="string">
+            <column length="1" name="PRIORITY_VALIDATE" not-null="true">
+                <comment>No Longer Used</comment>
+            </column>
+        </property>
+        <property name="snValidate" type="string">
+            <column length="1" name="SN_VALIDATE" not-null="true">
+                <comment>Lookup Validation of Supplier (in SN: Serialized Assembly Validation): Parameter to set the system for some level of Data validation. The options are:O =
+                    Turn off validation (anything input in the Supplier field will be accepted)L = Look up (any Supplier, including blank, will be checked against the appropriate
+                    Master table within TIPQA(TM) and if not found the system will query the user 'TheSupplier you are trying to validate is not on file OK to continue?'. The user can
+                    say OK and continue or respond NO and correct the data.V = Validate (there must be a Supplier in the data field and it must be accurate when validated against the
+                    table or the user cannot continue)N = Null (if anything is input in the Supplier field it must be correct as validated against the table, however, a blank entry
+                    will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="wcValidate" type="string">
+            <column length="1" name="WC_VALIDATE" not-null="true">
+                <comment>Lookup Validation Work Center: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                    the Work Center field will be accepted)L = Look up (any Work Center, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if
+                    not found the system will query the user 'The Work Center you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond
+                    NO and correct the data.V = Validate (there must be a Work Center and it must be accurate when validated against the table or the user cannot continue)N = Null (if
+                    anything is input in the Work Center field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="woValidate" type="string">
+            <column length="1" name="WO_VALIDATE" not-null="true">
+                <comment>Lookup Validation Work Order: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                    the Work Order field will be accepted)L = Look up (any Work Order, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if
+                    not found the system will query the user 'The Work Order you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO
+                    and correct the data.V = Validate (there must be a Work Order and it must be accurate when validated against the table or the user cannot continue)N = Null (if
+                    anything is input in the Work Order field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="lockProjectFld" type="string">
+            <column length="1" name="LOCK_PROJECT_FLD" not-null="true">
+                <comment>Lock Project Field: When checked (true), this parameter prevents changes to the Project field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockContractFld" type="string">
+            <column length="1" name="LOCK_CONTRACT_FLD" not-null="true">
+                <comment>Lock Contract Field: When checked (true), this parameter prevents changes to the Contract field within TIPQA(TM). Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockPriorityFld" type="string">
+            <column length="1" name="LOCK_PRIORITY_FLD" not-null="true">
+                <comment>Lock Priority Field: When checked (true), this parameter prevents changes to the Priority field within TIPQA(TM). Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockDateCreFld" type="string">
+            <column length="1" name="LOCK_DATE_CRE_FLD" not-null="true">
+                <comment>Lock Associated Field: When checked (true), this parameter prevents changes to the associated field within TIPQA'. Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA' keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockBuyerFld" type="string">
+            <column length="1" name="LOCK_BUYER_FLD" not-null="true">
+                <comment>Lock Buyer Field: When checked (true), this parameter prevents changes to the associated field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockProgramFld" type="string">
+            <column length="1" name="LOCK_PROGRAM_FLD" not-null="true">
+                <comment>Lock Program Field: When checked (true), this parameter prevents changes to the Program field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockPnFldSpr" type="string">
+            <column length="1" name="LOCK_PN_FLD_SPR" not-null="true">
+                <comment>Lock Part Number Field in SPR Status: When checked (true), this parameter prevents changes to the associated field within TIPQA(TM). Generally, this data
+                    field is passed over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockPnFldGen" type="string">
+            <column length="1" name="LOCK_PN_FLD_GEN" not-null="true">
+                <comment>Lock Part Number Field in all status except SPR: When checked (true), this parameter prevents changes to the associated field within TIPQA(TM). Generally,
+                    this data field is passed over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockPoFld" type="string">
+            <column length="1" name="LOCK_PO_FLD" not-null="true">
+                <comment>Lock PO Number Field: When checked (true), this parameter prevents changes to the PO Number field within TIPQA(TM). Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockSupplierFld" type="string">
+            <column length="1" name="LOCK_SUPPLIER_FLD" not-null="true">
+                <comment>Lock Supplier Field: When checked (true), this parameter prevents changes to the Supplier field within TIPQA(TM). Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="lockWorkCntrFld" type="string">
+            <column length="1" name="LOCK_WORK_CNTR_FLD" not-null="true">
+                <comment>Lock Work Center Field: When checked (true), this parameter prevents changes to the associated field within TIPQA(TM). Generally, this data field is
+                    passed over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="alwVdFromPre" type="string">
+            <column length="1" name="ALW_VD_FROM_PRE" not-null="true">
+                <comment>Allow Void Action From CLS: Sets up the system to allow a CA or NCdocument to be voided by authorized users even after a status of:WPD (Waiting
+                    Pre-disposition)</comment>
+            </column>
+        </property>
+        <property name="alwVdFromSpr" type="string">
+            <column length="1" name="ALW_VD_FROM_SPR" not-null="true">
+                <comment>Allow Void Action From SPR: Sets up the system to allow a CA or NCdocument to be voided by authorized users even after a status of:SPR (Supervisor
+                    Review)</comment>
+            </column>
+        </property>
+        <property name="alwVdFromCca" type="string">
+            <column length="1" name="ALW_VD_FROM_CCA" not-null="true">
+                <comment>Allow Void Action From: Sets up the system to allow this type of CA or NC document to be voided by authorized users even after a status of WCA</comment>
+            </column>
+        </property>
+        <property name="alwVdFromDis" type="string">
+            <column length="1" name="ALW_VD_FROM_DIS" not-null="true">
+                <comment>Allow Void Action From: Sets up the system to allow this type of CA or NC document to be voided by authorized users even after a status of WD.</comment>
+            </column>
+        </property>
+        <property name="alwVdFromApp" type="string">
+            <column length="1" name="ALW_VD_FROM_APP" not-null="true">
+                <comment>Allow Void Action From: Sets up the system to allow this type of CA, NC, or DM document to be voided by authorized users even after a status of
+                    WA.</comment>
+            </column>
+        </property>
+        <property name="alwVdFromWcl" type="string">
+            <column length="1" name="ALW_VD_FROM_WCL">
+                <comment>Allow Void Action From WCL: Sets up the system to allow this type of CA document to be voided by authorized users even after it has been:WCL (Waiting
+                    Close)</comment>
+            </column>
+        </property>
+        <property name="alwVdFromCls" type="string">
+            <column length="1" name="ALW_VD_FROM_CLS">
+                <comment>Allow Void Action From CLS: Sets up the system to allow a CA or NCdocument to be voided by authorized users even after a status of:CLS (Closed)</comment>
+            </column>
+        </property>
+        <property name="fillCcSpr" type="string">
+            <column length="1" name="FILL_CC_SPR">
+                <comment>Status SPR Cause: When this box is checked (true), it means the Cause Code must be present before processing can proceed beyond the status of SPR.
+                    However, unless the corresponding Status Activation step of SPR is also checked this parameter cannot be enforced.</comment>
+            </column>
+        </property>
+        <property name="fillDisSpr" type="string">
+            <column length="1" name="FILL_DIS_SPR">
+                <comment>Status SPR Predisposition: When this box is checked (true), it means the Pre Disposition Code must be present before processing can proceed beyond the
+                    status of SPR. However, unless the corresponding Status Activation step of SPR is also checked this parameter cannot be enforced.</comment>
+            </column>
+        </property>
+        <property name="fillCcWpd" type="string">
+            <column length="1" name="FILL_CC_WPD">
+                <comment>Status WPD Cause: When this box is checked (true), it means the Cause Code must be present before processing can proceed beyond the status of WPD.
+                    However, unless the corresponding Status Activation step of WPD is also checked this parameter cannot be enforced.</comment>
+            </column>
+        </property>
+        <property name="fillDisWpd" type="string">
+            <column length="1" name="FILL_DIS_WPD">
+                <comment>Status WPD Predisposition: When this box is checked (true), it means the Pre Disposition Code must be present before processing can proceed beyond the
+                    status of WPD. However, unless the corresponding Status Activation step of WPD is also checked this parameter cannot be enforced.</comment>
+            </column>
+        </property>
+        <property name="historyDuration" type="java.lang.Long">
+            <column name="HISTORY_DURATION" precision="10" scale="0">
+                <comment>Number of Months used in History Search on Popup: This parameter applies to the History data field on the Pop Up screens 'NC Pre Disposition Pop Up (1)
+                    and (2)' only. It defines the number of months the system should search for NCs written against the part number specified in the NC being generated. The number of
+                    NCs found during the specified number of months is presented to the user.</comment>
+            </column>
+        </property>
+        <property name="dfltSupvr" type="string">
+            <column length="8" name="DFLT_SUPVR">
+                <comment>ID / Approval Group Auto Assign: The input of a Login ID or an Approval Group will allow automatic assignment of a document that is setup to flow to the
+                    status of SPR to the person or group designated as soon as the document is processed from the status of NEW. If left blank, generally, the system will leave the
+                    record assigned to the last assignee of the document. However, for a status of SPR only, if the following conditions are met, the system will automatically assign
+                    the document generated by that person to the supervisor shown in their setup. 1.This field is left blank 2.The Security Group requires Supervisory review 3.The NC
+                    Type requires the status of SPR 4.The person's Login ID includes a Supervisor's Login ID.</comment>
+            </column>
+        </property>
+        <property name="forceCcPre" type="string">
+            <column length="3" name="FORCE_CC_PRE">
+                <comment>Force Cause Code: If the Cause Code Field will not be used on the Predisposition Screen, it can be Filled in Automatically with whatever Code is entered
+                    here: this Applies to all NonConformances</comment>
+            </column>
+        </property>
+        <property name="forceDisPre" type="string">
+            <column length="3" name="FORCE_DIS_PRE">
+                <comment>Force the Disposition Code to a Value: If the Disposition Field will not be used on the Predisposition Screen, it can be Filled in Automatically with
+                    whatever Code is Entered here, this Applies to all NonConformances.</comment>
+            </column>
+        </property>
+        <property name="verifyLIC" type="string">
+            <column length="1" name="VERIFY_L_I_C">
+                <comment>No Longer Used</comment>
+            </column>
+        </property>
+        <property name="dfltApprGrpWca" type="string">
+            <column length="8" name="DFLT_APPR_GRP_WCA">
+                <comment>ID / Approval Group Auto Assign: The input of a Login ID or an Approval Group will allow automatic assignment of a document that is setup to flow to the
+                    status of WCA, to the person or group designated as soon as the document is processed from the status of NEW. If left blank, generally, the system will leave the
+                    record assigned to the last assignee of the document. However, for a status of SPR only, if the following conditions are met, the system will automatically assign
+                    the document generated by that person to the supervisor shown in their setup. 1.This field is left blank 2.The Security Group requires Supervisory review 3.The NC
+                    Type requires the status of SPR 4.The person's Login ID includes a Supervisor's Login ID.</comment>
+            </column>
+        </property>
+        <property name="ncrGenrateDflt" type="string">
+            <column length="1" name="NCR_GENRATE_DFLT">
+                <comment>No Longer Used</comment>
+            </column>
+        </property>
+        <property name="pventClsWOpnCa" type="string">
+            <column length="1" name="PVENT_CLS_W_OPN_CA">
+                <comment>Require Linked CA to be Closed Before NC or Audit can be Closed or Completed: When true, system will prevent the closure of this NC Type or Audit Type if
+                    a Corrective Action document was generated from within the NC (until the CA document has been processed to a status of Closed). Generally, this parameter is left
+                    blank (False) because Corrective Actions usually take far more time to complete than does dispositioning of discrepant hardware. The linkage functionality within
+                    the system eliminates the need to keep an NC or Audit open until the CA has been completed just to maintain linkage visibility of the two documents.</comment>
+            </column>
+        </property>
+        <property name="moveCcaToCls" type="string">
+            <column length="1" name="MOVE_CCA_TO_CLS">
+                <comment>Move Cause/Corrective Action Status between Approvals and Closure: When checked (true), this parameter moves the activiation of the WCA Tab until after
+                    all approvals for the Nonconformace have been given.</comment>
+            </column>
+        </property>
+        <property name="whoAssignBy" type="string">
+            <column length="1" name="WHO_ASSIGN_BY">
+                <comment>No Longer Used</comment>
+            </column>
+        </property>
+        <property name="pcAsPlanCode" type="string">
+            <column length="1" name="PC_AS_PLAN_CODE">
+                <comment>No Longer Used</comment>
+            </column>
+        </property>
+        <property name="ncShowCcDesc" type="string">
+            <column length="1" name="NC_SHOW_CC_DESC">
+                <comment>Auto Fill Cause: When checked (true), this parameter will automatically fill in as the first line of text in the appropriate area the text description of
+                    the Cause Code.</comment>
+            </column>
+        </property>
+        <property name="ncShowCaDesc" type="string">
+            <column length="1" name="NC_SHOW_CA_DESC">
+                <comment>Auto Fill Corrective Action: When checked (true), this parameter will automatically fill in as the first line of text in the appropriate area the text
+                    description of the Corrective Action Code.</comment>
+            </column>
+        </property>
+        <property name="ncShowDisDesc" type="string">
+            <column length="1" name="NC_SHOW_DIS_DESC">
+                <comment>Auto Fill Disposition: When checked (true), this parameter will automatically fill in as the first line of text in the appropriate area the text
+                    description of the Disposition Code.</comment>
+            </column>
+        </property>
+        <property name="usingCaTrace" type="string">
+            <column length="1" name="USING_CA_TRACE">
+                <comment>Allow Auto Generation of Linked CA Documents: When checked (true), this parameter allows generation of an Corrective Action document from within the NC
+                    processing option. This parameter darkens the CA button in the upper center of the NC Process screen. CAs generated in this way are linked and reference a defect
+                    line item on the NC.NOTE: Multiple line items cannot be linked to the same CA document using this approach.</comment>
+            </column>
+        </property>
+        <property name="alwRvrsFromCls" type="string">
+            <column length="1" name="ALW_RVRS_FROM_CLS">
+                <comment>Allow Reverse from Close: When checked (true) this type of document can be reversed once it has been completely closed out. This is helpful if the user
+                    community wishes to reopen a closed Corrective Action in order to document the same problem and keep a full history of the causes and actions which addressed the
+                    problem.</comment>
+            </column>
+        </property>
+        <property name="factryCdValidate" type="string">
+            <column length="1" name="FACTRY_CD_VALIDATE" not-null="true">
+                <comment>Factory Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the field
+                    will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the user 'The
+                    Factory Code you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a factory and it must be
+                    accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the factory field it must be correct as validated against
+                    the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="alwVdFromNew" type="string">
+            <column length="1" name="ALW_VD_FROM_NEW" not-null="true">
+                <comment>Allow Void Action From NEW: Sets up the system to allow a CA or NCdocument to be voided by authorized users even after a status of:NEW (New)</comment>
+            </column>
+        </property>
+        <property name="childDocType" type="string">
+            <column length="2" name="CHILD_DOC_TYPE">
+                <comment>Child Document Type: If this parameter is left blank for any failure chain child document, the user must select the document type to be generated. If a
+                    document type is assigned here, then only that type of child document can be generated. The user will not be given the opportunity to select a document
+                    type.</comment>
+            </column>
+        </property>
+        <property name="fillDefNew" type="string">
+            <column length="1" name="FILL_DEF_NEW" not-null="true">
+                <comment>Status New Defect: When this box is checked (true), it means the Defect Code must be present before processing can proceed beyond the status of
+                    NEW.</comment>
+            </column>
+        </property>
+        <property name="fillDisNew" type="string">
+            <column length="1" name="FILL_DIS_NEW" not-null="true">
+                <comment>Status NEW Predisposition: When this box is checked (true), it means the Pre Disposition Code must be present before processing can proceed beyond the
+                    status of NEW.</comment>
+            </column>
+        </property>
+        <property name="fillCcNew" type="string">
+            <column length="1" name="FILL_CC_NEW" not-null="true">
+                <comment>Status NEW Cause: When this box is checked (true), it means the Cause Code must be present before processing can proceed beyond the status of
+                    NEW.</comment>
+            </column>
+        </property>
+        <property name="fillDefWpd" type="string">
+            <column length="1" name="FILL_DEF_WPD" not-null="true">
+                <comment>Status WPD Defect: When this box is checked (true), it means the Defect Code must be present before processing can proceed beyond the status of WPD.
+                    However, unless the corresponding Status Activation step of WPD is also checked this parameter cannot be enforced.</comment>
+            </column>
+        </property>
+        <property name="fillDefSpr" type="string">
+            <column length="1" name="FILL_DEF_SPR" not-null="true">
+                <comment>Status SPR Defect: When this box is checked (true), it means the Defect Code must be present before processing can proceed beyond the status of SPR.
+                    However, unless the corresponding Status Activation step of SPR is also checked this parameter cannot be enforced.</comment>
+            </column>
+        </property>
+        <property name="fillCcWca" type="string">
+            <column length="1" name="FILL_CC_WCA" not-null="true">
+                <comment>Status WCA Cause: When this box is checked (true), it means the Cause Code must be present before processing can proceed beyond the status of WCA.
+                    However, unless the corresponding Status Activation step of WCA is also checked this parameter cannot be enforced.</comment>
+            </column>
+        </property>
+        <property name="fillCaWca" type="string">
+            <column length="1" name="FILL_CA_WCA" not-null="true">
+                <comment>Status WCA CA: When this box is checked (true), it means the Corrective Action Code must be present before processing can proceed beyond the status of
+                    WCA. However, unless the corresponding Status Activation step of WCA is also checked this parameter cannot be enforced.</comment>
+            </column>
+        </property>
+        <property name="fillCcWd" type="string">
+            <column length="1" name="FILL_CC_WD" not-null="true">
+                <comment>Status WD Cause: When this box is checked (true), it means the Cause Code must be present before processing can proceed beyond the status of WD. However,
+                    unless the corresponding Status Activation step of WD is also checked this parameter cannot be enforced.</comment>
+            </column>
+        </property>
+        <property name="fillDisWd" type="string">
+            <column length="1" name="FILL_DIS_WD" not-null="true">
+                <comment>Status WD Disposition: When this box is checked (true), it means the Disposition Code must be present before processing can proceed beyond the status of
+                    WD. However, unless the corresponding Status Activation step of WD is also checked this parameter cannot be enforced.</comment>
+            </column>
+        </property>
+        <property name="lockNcLotQty" type="string">
+            <column length="1" name="LOCK_NC_LOT_QTY" not-null="true">
+                <comment>Lock Lot Quantity Field: When checked (true), this parameter prevents changes to the associated field within TIPQA'. Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA' keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="multiSnCls" type="string">
+            <column length="1" name="MULTI_SN_CLS" not-null="true">
+                <comment>Internal flag to denote whether a serial number can be allocated on multiple closure lines of the Nonconformance. This is only set to true using Closure
+                    Popup ID #18</comment>
+            </column>
+        </property>
+        <property name="autoProcessCls" type="string">
+            <column length="1" name="AUTO_PROCESS_CLS" not-null="true">
+                <comment>Auto Process Document to CLS When All SN's are Complete: This parameter is only applicable if the 'Litton Custom Closure' pop up is used which allows
+                    buyoff of defects by serial number. If that pop up is used, this parameter, when checked (true), will automatically process a document to the closed status as soon
+                    as the last serial number is processed.</comment>
+            </column>
+        </property>
+        <property name="restrictCls" type="string">
+            <column length="1" name="RESTRICT_CLS" not-null="true">
+                <comment>Restrict Closure Editing to this parameter will force that once the NC Type gets to the status of WCL (Waiting Closure), the only persons authorized to
+                    close out the record or reassign the record in this status must be a member of the approval group shown.WARNING: If the WCL assignment is to a specific person,
+                    only that person or someone using his login ID and password could process the record or even reassign the record. If this is done and the person is no longer
+                    available, the record would be stuck and 'not pretty' measures would have to be taken to clear the item.</comment>
+            </column>
+        </property>
+        <property name="dfltApprGrpWd" type="string">
+            <column length="8" name="DFLT_APPR_GRP_WD">
+                <comment>ID / Approval Group Auto Assign: The input of a Login ID or an Approval Group will allow automatic assignment of a document that is setup to flow to the
+                    status of WD to the person or group designated as soon as the document is processed from the status of NEW. If left blank, generally, the system will leave the
+                    record assigned to the last assignee of the document. However, for a status of SPR only, if the following conditions are met, the system will automatically assign
+                    the document generated by that person to the supervisor shown in their setup. 1.This field is left blank 2.The Security Group requires Supervisory review 3.The NC
+                    Type requires the status of SPR 4.The person's Login ID includes a Supervisor's Login ID.</comment>
+            </column>
+        </property>
+        <property name="rvrsCmntPrmpt" type="string">
+            <column length="1" name="RVRS_CMNT_PRMPT" not-null="true">
+                <comment>Prompt for Comments: When checked (true), the system will require something be input into the comments field every time the document is reversed or
+                    reassigned.NOTE: The system cannot determine if what has been input as a comment is valid information. It will know, however, who input the data and when the input
+                    was made.</comment>
+            </column>
+        </property>
+        <property name="useCcToTypeRel" type="string">
+            <column length="1" name="USE_CC_TO_TYPE_REL" not-null="true">
+                <comment>Use NC Type to Cause Code: When checked (true), this parameter requires the NC type to only present those cause codes that have been assigned a
+                    relationship with the NC Type. If no relationship is established, then no cause codes will be presented to the user when needed.</comment>
+            </column>
+        </property>
+        <property name="useFactoryToDef" type="string">
+            <column length="1" name="USE_FACTORY_TO_DEF" not-null="true">
+                <comment>Use Factory to Defect Relationship: When checked (true), this parameter requires the NC type to only present those defect codes that have been assigned a
+                    relationship with a Factory Code. If no relationship is established, then no defect codes will be presented to the user when needed.</comment>
+            </column>
+        </property>
+        <property name="frcCmpltPrePop" type="string">
+            <column length="1" name="FRC_CMPLT_PRE_POP" not-null="true">
+                <comment>Complete Create / Predisposition Popup Before Processing Can Continue to Next Status: When checked (true) it will force the user to complete at least the
+                    design specified required data fields before processing to the next status.</comment>
+            </column>
+        </property>
+        <property name="frcCmpltCaPop" type="string">
+            <column length="1" name="FRC_CMPLT_CA_POP" not-null="true">
+                <comment>Complete Corrective Action Popup Before Processing Can Continue to Next Status: When checked (true) it will force the user to complete at least the design
+                    specified required data fields before processing to the next status.</comment>
+            </column>
+        </property>
+        <property name="frcCmpltDisPop" type="string">
+            <column length="1" name="FRC_CMPLT_DIS_POP" not-null="true">
+                <comment>Complete Discrepancy Popup Before Processing Can Continue to Next Status: When checked (true) it will force the user to complete at least the design
+                    specified required data fields before processing to the next status.</comment>
+            </column>
+        </property>
+        <property name="frcCmpltClsPop" type="string">
+            <column length="1" name="FRC_CMPLT_CLS_POP" not-null="true">
+                <comment>Complete Popup Before Processing Can Continue to Next Status: When checked (true) it will force the user to complete at least the design specified
+                    required data fields before processing to the next status.</comment>
+            </column>
+        </property>
+        <property name="forceDefectQty" type="string">
+            <column length="1" name="FORCE_DEFECT_QTY" not-null="true">
+                <comment>Is Defect Quantity Required: When checked (true), this parameter will require the quantity of Defect be completed on each line item of the nonconformance.
+                    The standard default built within the system is 1 defect per defective part on each discrepancy line. Therefore, if checked true, the user would only have to enter
+                    data into this field if there were more defects on the parts within a line than the default of 1 per.</comment>
+            </column>
+        </property>
+        <property name="frcCmpltNewPop" type="string">
+            <column length="1" name="FRC_CMPLT_NEW_POP" not-null="true">
+                <comment>Complete Popup Before Processing Can Continue to Next Status: When checked (true) it will force the user to complete at least the design specified
+                    required data fields before processing to the next status.</comment>
+            </column>
+        </property>
+        <property name="typeIdnPopup" type="java.lang.Long">
+            <column name="TYPE_IDN_POPUP" not-null="true" precision="10" scale="0">
+                <comment>Pop Up for Identification: Displays the Pop up selected for the specific CA or NC Type established.</comment>
+            </column>
+        </property>
+        <property name="frcCmpltIdnPop" type="string">
+            <column length="1" name="FRC_CMPLT_IDN_POP" not-null="true">
+                <comment>Complete Identification Popup Before Processing Can Continue to Next Status: When checked (true) it will force the user to complete at least the design
+                    specified required data fields before processing to the next status.</comment>
+            </column>
+        </property>
+        <property name="frcDsplyIdnPop" type="string">
+            <column length="1" name="FRC_DSPLY_IDN_POP" not-null="true">
+                <comment>Automatically Display Identification Popup Form After Posting Line Item: When checked (true), the system automatically displays the selected popup at the
+                    selected status to the user as soon as the Post Edit button is pressed.</comment>
+            </column>
+        </property>
+        <property name="frcDsplyPrePop" type="string">
+            <column length="1" name="FRC_DSPLY_PRE_POP" not-null="true">
+                <comment>Automatically Display Predisposition Popup Form After Posting Line Item: When checked (true), the system automatically displays the selected popup at the
+                    selected status to the user as soon as the Post Edit button is pressed.</comment>
+            </column>
+        </property>
+        <property name="frcDsplyCaPop" type="string">
+            <column length="1" name="FRC_DSPLY_CA_POP" not-null="true">
+                <comment>Automatically Display Corrective Action Popup Form After Posting Line Item: When checked (true), the system automatically displays the selected popup at
+                    the selected status to the user as soon as the Post Edit button is pressed.</comment>
+            </column>
+        </property>
+        <property name="frcDsplyDisPop" type="string">
+            <column length="1" name="FRC_DSPLY_DIS_POP" not-null="true">
+                <comment>Automatically Display Discrepency or Disposition Popup Form After Posting Line Item: When checked (true), the system automatically displays the selected
+                    popup at the selected status to the user as soon as the Post Edit button is pressed.</comment>
+            </column>
+        </property>
+        <property name="frcDsplyClsPop" type="string">
+            <column length="1" name="FRC_DSPLY_CLS_POP" not-null="true">
+                <comment>Automatically Display Closure Popup Form After Posting Line Item: When checked (true), the system automatically displays the selected popup at the
+                    selected status to the user as soon as the Post Edit button is pressed.</comment>
+            </column>
+        </property>
+        <property name="useFctryStdDsp" type="string">
+            <column length="1" name="USE_FCTRY_STD_DSP" not-null="true">
+                <comment>Use Factory to Disposition Comments Relationship for this type: When checked (true), this parameter required the NC type to only present those Standard
+                    Disposition Comments that have been assigned a relationship with a Factory Code.</comment>
+            </column>
+        </property>
+        <property name="mfgValidate" type="string">
+            <column length="1" name="MFG_VALIDATE" not-null="true">
+                <comment>Manufacturer Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                    the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system
+                    will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="lockMfgFld" type="string">
+            <column length="1" name="LOCK_MFG_FLD" not-null="true">
+                <comment>Lock Manufacturer Field: When checked (true), this parameter prevents changes to the associated field within TIPQA. Generally, this data field is passed
+                    over from the Host system and is owned by that system. Preventing changes within TIPQA keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="escNotifyNew" type="java.lang.Integer">
+            <column name="ESC_NOTIFY_NEW" precision="5" scale="0">
+                <comment>Warn User: For the status of NEW, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
+                    then it goes straight to Escalation.Example: NC (or CA) Type AA: Status Warn User NEW = 3; Status NEW = 5NC (or CA) Type AA0000001 is assigned to RJW. Immediately
+                    the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
+                    5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="escOverdueNew" type="java.lang.Integer">
+            <column name="ESC_OVERDUE_NEW" precision="5" scale="0">
+                <comment>Escalation: For the status of NEW, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: NC (or CA) Type AA: Status Warn
+                    User NEW = 3; Status NEW = 5NC (or CA) Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
+                    This continues until it is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="escNotifySpr" type="java.lang.Integer">
+            <column name="ESC_NOTIFY_SPR" precision="5" scale="0">
+                <comment>Warn User: For each desired status below, input the desired number of days (either number of work days or calendar days, depending on how your
+                    administrator set up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue. Within the CA
+                    module at the status of WCA and WFL, negative numbers can be used in the Warn / Escalation parameters to provide an early notification before work becomes
+                    overdue.SPR (supervisor review)</comment>
+            </column>
+        </property>
+        <property name="escOverdueSpr" type="java.lang.Integer">
+            <column name="ESC_OVERDUE_SPR" precision="5" scale="0">
+                <comment>Escalation: For each desired status below, input the desired number of days (either number of work days or calendar days, depending on how your
+                    administrator set up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is
+                    sent to the assigned user's supervisor that work is overdue. Within the CA module at the status of WCA and WFL, negative numbers can be used in the Warn /
+                    Escalation parameters to provide an early notification before work becomes overdue.SPR (supervisor review)</comment>
+            </column>
+        </property>
+        <property name="escNotifyWca" type="java.lang.Integer">
+            <column name="ESC_NOTIFY_WCA" precision="5" scale="0">
+                <comment>Warn User: For the status of WCA, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue. At the status of WCA, negative
+                    numbers can be used in the Warn / Escalation parameters to provide an early notification before work becomes overdue.If there is no 'Warn User' defined, then it
+                    goes straight to Escalation.Example: NC (or CA) Type AA: Status Warn User WCA = 3; Status WCA = 5NC (or CA) Type AA0000001 is assigned to RJW. Immediately the warn
+                    user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within 5 days
+                    fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="escOverdueWca" type="java.lang.Integer">
+            <column name="ESC_OVERDUE_WCA" precision="5" scale="0">
+                <comment>Escalation: For the status of WCA, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue. At the status of WCA, negative numbers can be used in the Warn / Escalation parameters to provide an early
+                    notification before work becomes overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: NC (or CA) Type AA: Status Warn User WCA
+                    = 3; Status WCA = 5NC (or CA) Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the record within
+                    3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email. This
+                    continues until it is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="escNotifyWpd" type="java.lang.Integer">
+            <column name="ESC_NOTIFY_WPD" precision="5" scale="0">
+                <comment>Warn User: For each desired status below, input the desired number of days (either number of work days or calendar days, depending on how your
+                    administrator set up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue. Within the CA
+                    module at the status of WCA and WFL, negative numbers can be used in the Warn / Escalation parameters to provide an early notification before work becomes
+                    overdue.WPD (Waiting Predisposition)</comment>
+            </column>
+        </property>
+        <property name="escOverdueWpd" type="java.lang.Integer">
+            <column name="ESC_OVERDUE_WPD" precision="5" scale="0">
+                <comment>Escalation: For each desired status below, input the desired number of days (either number of work days or calendar days, depending on how your
+                    administrator set up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is
+                    sent to the assigned user's supervisor that work is overdue. Within the CA module at the status of WCA and WFL, negative numbers can be used in the Warn /
+                    Escalation parameters to provide an early notification before work becomes overdue.WPD (Waiting Predisposition)</comment>
+            </column>
+        </property>
+        <property name="escNotifyWd" type="java.lang.Integer">
+            <column name="ESC_NOTIFY_WD" precision="5" scale="0">
+                <comment>Warn User: For each desired status below, input the desired number of days (either number of work days or calendar days, depending on how your
+                    administrator set up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue. Within the CA
+                    module at the status of WCA and WFL, negative numbers can be used in the Warn / Escalation parameters to provide an early notification before work becomes
+                    overdue.WD (Waiting Disposition)</comment>
+            </column>
+        </property>
+        <property name="escOverdueWd" type="java.lang.Integer">
+            <column name="ESC_OVERDUE_WD" precision="5" scale="0">
+                <comment>Escalation: For each desired status below, input the desired number of days (either number of work days or calendar days, depending on how your
+                    administrator set up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is
+                    sent to the assigned user's supervisor that work is overdue. Within the CA module at the status of WCA and WFL, negative numbers can be used in the Warn /
+                    Escalation parameters to provide an early notification before work becomes overdue. WD (Waiting Disposition)</comment>
+            </column>
+        </property>
+        <property name="escNotifyWa" type="java.lang.Integer">
+            <column name="ESC_NOTIFY_WA" precision="5" scale="0">
+                <comment>Warn User: For the status ofWA, input the desired number of days (either number of work days or calendar days, depending on how your administrator set up
+                    Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue. If there is no 'Warn User' defined,
+                    then it goes straight to Escalation.Example: NC (or CA) Type AA: Status Warn User WA = 3; Status WA = 5NC (or CA) Type AA0000001 is assigned to RJW. Immediately
+                    the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
+                    5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="escOverdueWa" type="java.lang.Integer">
+            <column name="ESC_OVERDUE_WA" precision="5" scale="0">
+                <comment>Escalation: For the status of WA, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: NC (or CA) Type AA: Status Warn
+                    User WA = 3; Status WA = 5NC (or CA) Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the record
+                    within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email. This
+                    continues until it is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="escNotifyWcl" type="java.lang.Integer">
+            <column name="ESC_NOTIFY_WCL" precision="5" scale="0">
+                <comment>Warn User: For the status of WCL, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue.If there is no 'Warn User' defined,
+                    then it goes straight to Escalation.Example: NC (or CA) Type AA: Status Warn User WCL = 3; Status WCL = 5NC (or CA) Type AA0000001 is assigned to RJW. Immediately
+                    the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within
+                    5 days fom the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="escOverdueWcl" type="java.lang.Integer">
+            <column name="ESC_OVERDUE_WCL" precision="5" scale="0">
+                <comment>Escalation: For the status of WCL, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: NC (or CA) Type AA: Status Warn
+                    User WCL = 3; Status WCL = 5NC (or CA) Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the
+                    record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email.
+                    This continues until it is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="reasCmntPrmpt" type="string">
+            <column length="1" name="REAS_CMNT_PRMPT">
+                <comment>Prompt for Comments: When checked (true), the system will require something be input into the comments field every time the document is reversed or
+                    reassigned.NOTE: The system cannot determine if what has been input as a comment is valid information. It will know, however, who input the data and when the input
+                    was made.</comment>
+            </column>
+        </property>
+        <property name="operValidate" type="string">
+            <column length="1" name="OPER_VALIDATE" not-null="true">
+                <comment>Operation Code Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input
+                    in the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the
+                    system will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
+                    data.V = Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if
+                    anything is input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="lockOperFld" type="string">
+            <column length="1" name="LOCK_OPER_FLD" not-null="true">
+                <comment>Lock Operation Code Field: When checked (true), this parameter prevents changes to the associated field within TIPQA(TM). Generally, this data field is
+                    passed over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="ncShowDefDesc" type="string">
+            <column length="1" name="NC_SHOW_DEF_DESC" not-null="true">
+                <comment>Auto Fill Defect Description: When checked (true), this parameter will automatically fill in as the first line of text in the appropriate area the text
+                    description of the Defect.</comment>
+            </column>
+        </property>
+        <property name="lockPlannerFld" type="string">
+            <column length="1" name="LOCK_PLANNER_FLD" not-null="true">
+                <comment>Lock Planner Field: When checked (true), this parameter prevents changes to the Planner field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="appliesToAm" type="string">
+            <column length="1" name="APPLIES_TO_AM" not-null="true">
+                <comment>Applies To AM : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the AM module. When false it is not used in
+                    AM module.</comment>
+            </column>
+        </property>
+        <property name="appliesToCa" type="string">
+            <column length="1" name="APPLIES_TO_CA" not-null="true">
+                <comment>Applies To CA : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the CA module. When false it is not used in
+                    CA module.</comment>
+            </column>
+        </property>
+        <property name="appliesToGt" type="string">
+            <column length="1" name="APPLIES_TO_GT" not-null="true">
+                <comment>Applies To GT : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the GT module. When false it is not used in
+                    GT module.</comment>
+            </column>
+        </property>
+        <property name="appliesToIp" type="string">
+            <column length="1" name="APPLIES_TO_IP" not-null="true">
+                <comment>Applies To IP : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the IP module. When false it is not used in
+                    IP module.</comment>
+            </column>
+        </property>
+        <property name="appliesToNc" type="string">
+            <column length="1" name="APPLIES_TO_NC" not-null="true">
+                <comment>Applies To NC : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the NC module. When false it is not used in
+                    NC module.</comment>
+            </column>
+        </property>
+        <property name="appliesToRi" type="string">
+            <column length="1" name="APPLIES_TO_RI" not-null="true">
+                <comment>Applies To RI : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the RI module. When false it is not used in
+                    RI module.</comment>
+            </column>
+        </property>
+        <property name="appliesToSn" type="string">
+            <column length="1" name="APPLIES_TO_SN" not-null="true">
+                <comment>Applies To SN : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the SN module. When false it is not used in
+                    SN module.</comment>
+            </column>
+        </property>
+        <property name="appliesToSpc" type="string">
+            <column length="1" name="APPLIES_TO_SPC" not-null="true">
+                <comment>Applies To SPC : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the SPC module. When false it is not used
+                    in SPC module.</comment>
+            </column>
+        </property>
+        <property name="programValidate" type="string">
+            <column length="1" name="PROGRAM_VALIDATE" not-null="true">
+                <comment>Program Code Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                    the field will be accepted)L = Look up (any Program, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
+                    system will query the user 'The Program you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
+                    data.V = Validate (there must be an input Program and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                    input in the program field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="printIdnPop" type="string">
+            <column length="1" name="PRINT_IDN_POP" not-null="true">
+                <comment>Print Pop Up: When checked (true), sets the system to print the Identification pop up</comment>
+            </column>
+        </property>
+        <property name="printPrePop" type="string">
+            <column length="1" name="PRINT_PRE_POP" not-null="true">
+                <comment>Print Pop Up: When checked (true), sets the system to print selected pop up</comment>
+            </column>
+        </property>
+        <property name="printCaPop" type="string">
+            <column length="1" name="PRINT_CA_POP" not-null="true">
+                <comment>Print Pop Up: When checked, sets the system to print the Corrective Action pop up</comment>
+            </column>
+        </property>
+        <property name="printDisPop" type="string">
+            <column length="1" name="PRINT_DIS_POP" not-null="true">
+                <comment>Print Pop Up: When checked, sets the system to print the Discrepancy pop up</comment>
+            </column>
+        </property>
+        <property name="printClsPop" type="string">
+            <column length="1" name="PRINT_CLS_POP" not-null="true">
+                <comment>Print Pop Up: When checked (true), sets the system to print selected pop up</comment>
+            </column>
+        </property>
+        <property name="printPurPop" type="string">
+            <column length="1" name="PRINT_PUR_POP" not-null="true">
+                <comment>Print Pop Up: When checked (true), sets the system to print selected pop up</comment>
+            </column>
+        </property>
+        <property name="printLabels" type="string">
+            <column length="1" name="PRINT_LABELS" not-null="true">
+                <comment>Print Labels: When checked, this parameter will determine whether the Print Label button is highlighted on the NC Process Screen. However, unless your
+                    system is configured for a specific type of label printer, there will be no print outs if the button is activated.</comment>
+            </column>
+        </property>
+        <property name="processValidate" type="string">
+            <column length="1" name="PROCESS_VALIDATE" not-null="true">
+                <comment>Process Code Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                    the field will be accepted)L = Look up (any Process Code, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found
+                    the system will query the user 'The Process Code you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and
+                    correct the data.V = Validate (there must be an input Process Code and it must be accurate when validated against the table or the user cannot continue)N = Null
+                    (if anything is input in the Process Code Field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="lockProcessFld" type="string">
+            <column length="1" name="LOCK_PROCESS_FLD">
+                <comment>Lock Process Field: When checked (true), this parameter prevents changes to the Process field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="useDefToTypRel" type="string">
+            <column length="1" name="USE_DEF_TO_TYP_REL" not-null="true">
+                <comment>Use NC Type to Defect Code: When checked (true), this parameter requires the NC type to only present those defect codes that have been assigned a
+                    relationship with the NC Type. If no relationship is established, then no defect codes will be presented to the user when needed.</comment>
+            </column>
+        </property>
+        <property name="useDisToTypRel" type="string">
+            <column length="1" name="USE_DIS_TO_TYP_REL" not-null="true">
+                <comment>Use NC Type to Disposition Code: When checked (true), this parameter requires the NC type to only present those disposition codes that have been assigned
+                    a relationship with the NC Type. If no relationship is established, then no disposition codes will be presented to the user when needed.</comment>
+            </column>
+        </property>
+        <property name="useSerialFromSn" type="string">
+            <column length="1" name="USE_SERIAL_FROM_SN" not-null="true">
+                <comment>Use Serial Numbers from SN Serial Number Assignments: When checked, this parameter will determine whether serial numbers will be pulled from the serial
+                    assignment tables generated via the Serial Number Assignment transaction.</comment>
+            </column>
+        </property>
+        <property name="locationValidate" type="string">
+            <column length="1" name="LOCATION_VALIDATE" not-null="true">
+                <comment>Location Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                    location field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
+                    the user 'The location you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (a location must be an input and
+                    it must be accurate when validated against the table or the user cannot continue)N = Null (if a location is input in the field it must be correct as validated
+                    against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="lockLocationFld" type="string">
+            <column length="1" name="LOCK_LOCATION_FLD" not-null="true">
+                <comment>Lock Location Field: When checked (true), this parameter prevents changes to the associated field within TIPQA. Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system.</comment>
+            </column>
+        </property>
+        <property name="allowZeroSplit" type="string">
+            <column length="1" name="ALLOW_ZERO_SPLIT" not-null="true"/>
+        </property>
+        <property name="useDefectLocRel" type="string">
+            <column length="1" name="USE_DEFECT_LOC_REL" not-null="true">
+                <comment>Use Defect Location to Defect Code Relation: When checked (true), only defect codes related to the defect location are allowed to be entered by the
+                    user.</comment>
+            </column>
+        </property>
+        <property name="fillDefLocNew" type="string">
+            <column length="1" name="FILL_DEF_LOC_NEW" not-null="true"/>
+        </property>
+        <property name="fillDefLocWpd" type="string">
+            <column length="1" name="FILL_DEF_LOC_WPD" not-null="true"/>
+        </property>
+        <property name="fillDefLocSpr" type="string">
+            <column length="1" name="FILL_DEF_LOC_SPR" not-null="true"/>
+        </property>
+        <property name="defLocValidate" type="string">
+            <column length="1" name="DEF_LOC_VALIDATE" not-null="true"/>
+        </property>
+        <property name="lockDefLocFld" type="string">
+            <column length="1" name="LOCK_DEF_LOC_FLD" not-null="true"/>
+        </property>
+        <property name="dispPnValidate" type="string">
+            <column length="1" name="DISP_PN_VALIDATE" not-null="true"/>
+        </property>
+        <property name="lockDispPnFld" type="string">
+            <column length="1" name="LOCK_DISP_PN_FLD" not-null="true"/>
+        </property>
+        <property name="dispSnValidate" type="string">
+            <column length="1" name="DISP_SN_VALIDATE" not-null="true"/>
+        </property>
+        <property name="lockDispSnFld" type="string">
+            <column length="1" name="LOCK_DISP_SN_FLD" not-null="true"/>
+        </property>
+        <property name="dispRefDesigValidate" type="string">
+            <column length="1" name="DISP_REF_DESIG_VALIDATE" not-null="true"/>
+        </property>
+        <property name="subtierSupplierValidate" type="string">
+            <column length="1" name="SUBTIER_SUPPLIER_VALIDATE" not-null="true"/>
+        </property>
+        <property name="forceNcSummary" type="string">
+            <column length="1" name="FORCE_NC_SUMMARY" not-null="true">
+                <comment>Force Nonconformance Summary: When checked (T) True, the user is required to enter text into the NC Summary.</comment>
+            </column>
+        </property>
+        <property name="appliesToCh" type="string">
+            <column length="1" name="APPLIES_TO_CH" not-null="true">
+                <comment>Applies To CH : When the field is true it denotes that this setup parameter, code, type, etc., can be used in the CHmodule. When false it is not used in
+                    CH module.</comment>
+            </column>
+        </property>
+        <property name="srUseNcTypeStatus" type="string">
+            <column length="3" name="SR_USE_NC_TYPE_STATUS"/>
+        </property>
+        <property name="srCauseCodeUsedFromTab" type="string">
+            <column length="1" name="SR_CAUSE_CODE_USED_FROM_TAB"/>
+        </property>
+        <property name="customerNumberValidate" type="string">
+            <column length="1" name="CUSTOMER_NUMBER_VALIDATE" not-null="true">
+                <comment>Customer Number Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                    input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
+                    including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
+                    validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V = Validate (there must be an input in the data
+                    field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the field it must be correct as
+                    validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="lockCustomerNumber" type="string">
+            <column length="1" name="LOCK_CUSTOMER_NUMBER" not-null="true">
+                <comment>Lock Corrective Action Customer Number Field: When checked (true), this parameter prevents changes to theCustomer Number field within TIPQA(TM).
+                    Generally, this data field is passed over from the Host system or other module and is owned by that system. Preventing changes within TIPQA(TM) keeps the two
+                    systems in sync.</comment>
+            </column>
+        </property>
+        <property name="resetEscIfReassign" type="string">
+            <column length="1" name="RESET_ESC_IF_REASSIGN" not-null="true">
+                <comment>When reassigning a document (or an audit), reset escalation information: When checked (true), the system will reset escalation information.</comment>
+            </column>
+        </property>
+        <property name="appliesToMultipleNc" type="string">
+            <column length="1" name="APPLIES_TO_MULTIPLE_NC" not-null="true"/>
+        </property>
+        <property name="useContractToLocation" type="string">
+            <column length="1" name="USE_CONTRACT_TO_LOCATION" not-null="true"/>
+        </property>
+        <property name="useContractToProgram" type="string">
+            <column length="1" name="USE_CONTRACT_TO_PROGRAM" not-null="true"/>
+        </property>
+        <property name="appliesToMassProcess" type="string">
+            <column length="1" name="APPLIES_TO_MASS_PROCESS" not-null="true"/>
+        </property>
+        <property name="appliesToMassReverse" type="string">
+            <column length="1" name="APPLIES_TO_MASS_REVERSE" not-null="true"/>
+        </property>
+        <property name="appliesToExternal" type="string">
+            <column length="1" name="APPLIES_TO_EXTERNAL" not-null="true"/>
+        </property>
+        <property name="autoAssignAuthorSpr" type="string">
+            <column length="1" name="AUTO_ASSIGN_AUTHOR_SPR" not-null="true">
+                <comment>The parameter indicates if the document will be automatically assigned to the Author at a status of SPR.</comment>
+            </column>
+        </property>
+        <property name="autoAssignAuthorWca" type="string">
+            <column length="1" name="AUTO_ASSIGN_AUTHOR_WCA" not-null="true">
+                <comment>The parameter indicates if the document will be automatically assigned to the Author at a status of WCA.</comment>
+            </column>
+        </property>
+        <property name="autoAssignAuthorWpd" type="string">
+            <column length="1" name="AUTO_ASSIGN_AUTHOR_WPD" not-null="true">
+                <comment>The parameter indicates if the document will be automatically assigned to the Author at a status of WPD.</comment>
+            </column>
+        </property>
+        <property name="autoAssignAuthorWd" type="string">
+            <column length="1" name="AUTO_ASSIGN_AUTHOR_WD" not-null="true">
+                <comment>The parameter indicates if the document will be automatically assigned to the Author at a status of WD.</comment>
+            </column>
+        </property>
+        <property name="autoAssignAuthorWa" type="string">
+            <column length="1" name="AUTO_ASSIGN_AUTHOR_WA" not-null="true">
+                <comment>The parameter indicates if the document will be automatically assigned to the Author at a status of WA.</comment>
+            </column>
+        </property>
+        <property name="autoAssignAuthorWcl" type="string">
+            <column length="1" name="AUTO_ASSIGN_AUTHOR_WCL" not-null="true">
+                <comment>The parameter indicates if the document will be automatically assigned to the Author at a status of WCL.</comment>
+            </column>
+        </property>
+        <property name="alwChargeSupplierCauseCode" type="string">
+            <column length="1" name="ALW_CHARGE_SUPPLIER_CAUSE_CODE" not-null="true"/>
+        </property>
+        <property name="buyerValidate" type="string">
+            <column length="1" name="BUYER_VALIDATE" not-null="true"/>
+        </property>
+        <property name="plannerValidate" type="string">
+            <column length="1" name="PLANNER_VALIDATE" not-null="true"/>
+        </property>
+        <property name="drawingNumValidate" type="string">
+            <column length="1" name="DRAWING_NUM_VALIDATE" not-null="true"/>
+        </property>
+        <property name="drawingRevValidate" type="string">
+            <column length="1" name="DRAWING_REV_VALIDATE" not-null="true"/>
+        </property>
+        <property name="lotNumValidate" type="string">
+            <column length="1" name="LOT_NUM_VALIDATE" not-null="true">
+                <comment>Lot Number Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                    supplier field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query
+                    the user 'The supplier you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a supplier and it
+                    must be accurate when validated against the table or the user cannot continue)N = Null (if a supplier is input in the field it must be correct as validated against
+                    the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="enditemSnValidate" type="string">
+            <column length="1" name="ENDITEM_SN_VALIDATE" not-null="true"/>
+        </property>
+        <property name="supplierPartValidate" type="string">
+            <column length="1" name="SUPPLIER_PART_VALIDATE" not-null="true"/>
+        </property>
+        <property name="forceSerialUse" type="string">
+            <column length="1" name="FORCE_SERIAL_USE" not-null="true"/>
+        </property>
+        <property name="unlockWoFromSn" type="string">
+            <column length="1" name="UNLOCK_WO_FROM_SN" not-null="true"/>
+        </property>
+        <property name="editDefectOnCreateTab" type="string">
+            <column length="1" name="EDIT_DEFECT_ON_CREATE_TAB" not-null="true"/>
+        </property>
+        <property name="editCauseOnCreateTab" type="string">
+            <column length="1" name="EDIT_CAUSE_ON_CREATE_TAB" not-null="true"/>
+        </property>
+        <property name="editDispOnCreateTab" type="string">
+            <column length="1" name="EDIT_DISP_ON_CREATE_TAB" not-null="true"/>
+        </property>
+        <property name="editCauseOnCauseTab" type="string">
+            <column length="1" name="EDIT_CAUSE_ON_CAUSE_TAB" not-null="true"/>
+        </property>
+        <property name="editCauseDescOnCauseTab" type="string">
+            <column length="1" name="EDIT_CAUSE_DESC_ON_CAUSE_TAB" not-null="true"/>
+        </property>
+        <property name="editCauseOnDispTab" type="string">
+            <column length="1" name="EDIT_CAUSE_ON_DISP_TAB" not-null="true"/>
+        </property>
+        <property name="editDispOnDispTab" type="string">
+            <column length="1" name="EDIT_DISP_ON_DISP_TAB" not-null="true"/>
+        </property>
+        <property name="editDispInstOnDispTab" type="string">
+            <column length="1" name="EDIT_DISP_INST_ON_DISP_TAB" not-null="true"/>
+        </property>
+        <property name="commentsMtsn" type="java.lang.Long">
+            <column name="COMMENTS_MTSN" precision="10" scale="0">
+                <comment>Comments MTSN : numerical field which is used to point to the Comments memo.</comment>
+            </column>
+        </property>
+        <property name="attachmentGrp" type="java.lang.Long">
+            <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
+                <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
+            </column>
+        </property>
+        <property name="forceCompletedRouteSteps" type="string">
+            <column length="1" name="FORCE_COMPLETED_ROUTE_STEPS" not-null="true"/>
+        </property>
+        <property name="lockDueDate" type="string">
+            <column length="1" name="LOCK_DUE_DATE" not-null="true"/>
+        </property>
+        <property name="useFactoryToOperation" type="string">
+            <column length="1" name="USE_FACTORY_TO_OPERATION" not-null="true"/>
+        </property>
+        <property name="editSupplierWoReverse" type="string">
+            <column length="1" name="EDIT_SUPPLIER_WO_REVERSE" not-null="true">
+                <comment>When checked (true), this allows editing of the Supplier without reversing.</comment>
+            </column>
+        </property>
+        <property name="useTypeToCaTypeRel" type="string">
+            <column length="1" name="USE_TYPE_TO_CA_TYPE_REL" not-null="true">
+                <comment>Use Type To Corrective Action Type Relation. When set True (T) this parameter will force the record to use the appropriate%_TYPE_CA_TYPE_REL
+                    Table.</comment>
+            </column>
+        </property>
+        <property name="editNcDescOnCreateTab" type="string">
+            <column length="1" name="EDIT_NC_DESC_ON_CREATE_TAB" not-null="true">
+                <comment>Edit Nonconformance Description on the create tab without reversing. When checked (true) this parameter will allow the user to edit the NC description
+                    without having to reverse the document.</comment>
+            </column>
+        </property>
+        <property name="forceProcessPre" type="string">
+            <column length="20" name="FORCE_PROCESS_PRE">
+                <comment>Force Process Code: If the Process Code Field will not be used on the Predisposition Screen, it can be Filled in Automatically with whatever Code is
+                    entered here: this Applies to all NonConformances</comment>
+            </column>
+        </property>
+        <property name="fillPcNew" type="string">
+            <column length="1" name="FILL_PC_NEW" not-null="true">
+                <comment>Status NEW Process Code: When this box is checked (true), it means the Process Code must be present before processing can proceed beyond the status of
+                    NEW.</comment>
+            </column>
+        </property>
+        <property name="fillPcWpd" type="string">
+            <column length="1" name="FILL_PC_WPD" not-null="true">
+                <comment>Status WPD Process Code: When this box is checked (true), it means the Process Code must be present before processing can proceed beyond the status of
+                    WPD.</comment>
+            </column>
+        </property>
+        <property name="fillPcSpr" type="string">
+            <column length="1" name="FILL_PC_SPR" not-null="true">
+                <comment>Status SPR Process Code: When this box is checked (true), it means the Process Code must be present before processing can proceed beyond the status of
+                    SPR.</comment>
+            </column>
+        </property>
+        <property name="editProcessOnCreateTab" type="string">
+            <column length="1" name="EDIT_PROCESS_ON_CREATE_TAB" not-null="true">
+                <comment>Edit Process Code on Create Tab: When checked (true), this allows editing of the Corrective Action Process Code without reversing.</comment>
+            </column>
+        </property>
+        <property name="forceCostOfQuality" type="string">
+            <column length="1" name="FORCE_COST_OF_QUALITY" not-null="true">
+                <comment>Force Cost of Quality: When checked (T) True, the user is required to enter a Cost of Quality upon recording a nonconformance.</comment>
+            </column>
+        </property>
+        <property name="poNumberValidate" type="string">
+            <column length="1" name="PO_NUMBER_VALIDATE" not-null="true">
+                <comment>PO Number Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in the
+                    field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will
+                    query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data.V =
+                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="lockPoLineFld" type="string">
+            <column length="1" name="LOCK_PO_LINE_FLD" not-null="true">
+                <comment>Lock PO Line Field: When checked (true), this parameter prevents changes to the PO Line field within TIPQA(TM). Generally, this data field is passed over
+                    from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="notifyPriorSnPnUsage" type="string">
+            <column length="1" name="NOTIFY_PRIOR_SN_PN_USAGE" not-null="true">
+                <comment>Notify User Prior to Serial Number Part Number Combination Usage. If Checked (True), when a NC is being generated, after the serial numbers are generated
+                    and prior to switching to the create/predisposition. screen, a query would run similar to the Nonconformance history window and display a list of Nonconformance's
+                    with a matching Serial Number / Part Number Combination.</comment>
+            </column>
+        </property>
+        <property name="dfltSupvrCc" type="string">
+            <column length="8" name="DFLT_SUPVR_CC">
+                <comment>Default Supervisor CC email. Indicates the loginid of the supervisor to emailed upon reassignement of a document.</comment>
+            </column>
+        </property>
+        <property name="dfltApprGrpWcaCc" type="string">
+            <column length="8" name="DFLT_APPR_GRP_WCA_CC">
+                <comment>ID / Approval Group Auto Assign CC Email: The input of a Login ID or an Approval Group will allow automatic CC email notification of assignment of a
+                    document that is setup to flow to the status of WCA to the person or group designated as soon as the document is processed from the status of NEW.</comment>
+            </column>
+        </property>
+        <property name="dfltApprGrpWpdCc" type="string">
+            <column length="8" name="DFLT_APPR_GRP_WPD_CC">
+                <comment>ID / Approval Group Auto Assign CC Email: The input of a Login ID or an Approval Group will allow automatic CC email notification of assignment of a
+                    document that is setup to flow to the status of WPD to the person or group designated as soon as the document is processed from the status of NEW.</comment>
+            </column>
+        </property>
+        <property name="dfltApprGrpWdCc" type="string">
+            <column length="8" name="DFLT_APPR_GRP_WD_CC">
+                <comment>ID / Approval Group Auto Assign CC Email: The input of a Login ID or an Approval Group will allow automatic CC email notification of assignment of a
+                    document that is setup to flow to the status of WD to the person or group designated as soon as the document is processed from the status of NEW.</comment>
+            </column>
+        </property>
+        <property name="dfltApprGrpWclCc" type="string">
+            <column length="8" name="DFLT_APPR_GRP_WCL_CC">
+                <comment>ID / Approval Group Auto Assign CC Email: The input of a Login ID or an Approval Group will allow automatic CC email notification of assignment of a
+                    document that is setup to flow to the status of WCL to the person or group designated as soon as the document is processed from the status of NEW.</comment>
+            </column>
+        </property>
+        <property name="enablePartCostEvaluation" type="string">
+            <column length="1" name="ENABLE_PART_COST_EVALUATION" not-null="true">
+                <comment>Enable Part Cost Evaluation. When Checked (True) the Nonconformance module will evaluate part costs to determine if a Corrective action document is
+                    required.</comment>
+            </column>
+        </property>
+        <property name="requireScrapCaAtStatus" type="string">
+            <column length="3" name="REQUIRE_SCRAP_CA_AT_STATUS" not-null="true">
+                <comment>Require Scrap Corrective Action at Status Of. Require a Corrective Action Document for Scrap at the indicated status by this field.</comment>
+            </column>
+        </property>
+        <property name="pieceCostUsed" type="string">
+            <column length="2" name="PIECE_COST_USED" not-null="true">
+                <comment>Peice Cost Used. This field indicates what kind of Part Cost(s) is used to compare with the NC_TYPE.Part_Cost field.Values are:PP = Use Per Peice Cost
+                    from the Item Master.TP = Use Total Peice Cost from the Item Master multiplied by the Line Item quantitiy.</comment>
+            </column>
+        </property>
+        <property name="partCost" type="big_decimal">
+            <column name="PART_COST" precision="15" scale="4"/>
+        </property>
+        <property name="appliesToSampling" type="string">
+            <column length="1" name="APPLIES_TO_SAMPLING" not-null="true">
+                <comment>Applies to Auto and Z1.4 Sampling - When checked (true), this parameter allows the NC with this Cause Code to be used in either Automatic or Z1.4
+                    Sampling</comment>
+            </column>
+        </property>
+        <property name="appliesToPs" type="string">
+            <column length="1" name="APPLIES_TO_PS" not-null="true"/>
+        </property>
+        <property name="validateFracasIdentifier" type="string">
+            <column length="1" name="VALIDATE_FRACAS_IDENTIFIER" not-null="true">
+                <comment>FRACAS Identifier Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                    the field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the system will query the
+                    user 'The identifier you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (there must be a FRACAS Identifier
+                    input in the data field and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in the FRACAS
+                    Identifier field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="useProjectToProgram" type="string">
+            <column length="1" name="USE_PROJECT_TO_PROGRAM" not-null="true">
+                <comment>Use Project to Program Relationship. When checked (T)rue, the system will use the project to program relationship in nonconformance documents.</comment>
+            </column>
+        </property>
+        <property name="mustEnterNonconformDesc" type="string">
+            <column length="1" name="MUST_ENTER_NONCONFORM_DESC" not-null="true">
+                <comment>MUST_ENTER_NONCONFORM_DESC: User Must Enter a Discrepancy Description. This parameter controls whether the system forces the user to enter in a
+                    Discrepancy Description on the NC Create Create/Predisposition Tab. Choices are:N = No action if the user didn't enter a description. M = Message the user. P =
+                    Prevent the user from continuing until a description has been entered.</comment>
+            </column>
+        </property>
+        <property name="editPopupWoReverseId" type="string">
+            <column length="1" name="EDIT_POPUP_WO_REVERSE_ID" not-null="true">
+                <comment>Edit Identification Popup With Out Reversing: If a user is able to edit without reversing per the AC Module Setup parameter for their security group, then
+                    if the user is in edit mode, and has processed beyond the Pop Up's status, the popup shall be editable without reversing if the</comment>
+            </column>
+        </property>
+        <property name="editPopupWoReverseWpd" type="string">
+            <column length="1" name="EDIT_POPUP_WO_REVERSE_WPD" not-null="true">
+                <comment>Edit Waiting Predisposition Popup With Out Reversing: If a user is able to edit without reversing per the AC Module Setup parameter for their security
+                    group, then if the user is in edit mode, and has processed beyond the Pop Up's status, the popup shall be editable without reversing if the</comment>
+            </column>
+        </property>
+        <property name="editPopupWoReverseWca" type="string">
+            <column length="1" name="EDIT_POPUP_WO_REVERSE_WCA" not-null="true">
+                <comment>Edit Waiting Closure Popup With Out Reversing: If a user is able to edit without reversing per the AC Module Setup parameter for their security group,
+                    then if the user is in edit mode, and has processed beyond the Pop Up's status, the popup shall be editable without reversing if the</comment>
+            </column>
+        </property>
+        <property name="editPopupWoReverseWd" type="string">
+            <column length="1" name="EDIT_POPUP_WO_REVERSE_WD" not-null="true">
+                <comment>Edit Waiting Disposition Popup With Out Reversing: If a user is able to edit without reversing per the AC Module Setup parameter for their security group,
+                    then if the user is in edit mode, and has processed beyond the Pop Up's status, the popup shall be editable without reversing if the</comment>
+            </column>
+        </property>
+        <property name="editNcPriorityWoReverse" type="string">
+            <column length="1" name="EDIT_NC_PRIORITY_WO_REVERSE" not-null="true">
+                <comment>Edit Nonconformance Priority With Out Reversing: If a user is able to edit without reversing per the AC Module Setup parameter for their security group,
+                    then the document priority shall be editable without reversing. Default value is</comment>
+            </column>
+        </property>
+        <property name="editCaOnCauseTab" type="string">
+            <column length="1" name="EDIT_CA_ON_CAUSE_TAB" not-null="true">
+                <comment>Edit Corrective Action on Cause Tab: When checked (true), this allows editing of the Corrective Action Code without reversing. Default is False.</comment>
+            </column>
+        </property>
+        <property name="editCaDescOnCauseTab" type="string">
+            <column length="1" name="EDIT_CA_DESC_ON_CAUSE_TAB" not-null="true">
+                <comment>Edit Corrective Action Description on Cause Tab: When checked (true), this allows editing of the Corrective Action Description without reversing. Default
+                    is False.</comment>
+            </column>
+        </property>
+        <property name="autoAssignBuyerSpr" type="string">
+            <column length="1" name="AUTO_ASSIGN_BUYER_SPR" not-null="true">
+                <comment>Auto Assign Buyer at SPR. The parameter indicates if the document will be automatically assigned to the Buyer at a status of SPR.</comment>
+            </column>
+        </property>
+        <property name="autoAssignBuyerWca" type="string">
+            <column length="1" name="AUTO_ASSIGN_BUYER_WCA" not-null="true">
+                <comment>Auto Assign Buyer at WCA. The parameter indicates if the document will be automatically assigned to the Buyer at a status of WCA.</comment>
+            </column>
+        </property>
+        <property name="autoAssignBuyerWpd" type="string">
+            <column length="1" name="AUTO_ASSIGN_BUYER_WPD" not-null="true">
+                <comment>Auto Assign Buyer at WPD. The parameter indicates if the document will be automatically assigned to the Buyer at a status of WPD.</comment>
+            </column>
+        </property>
+        <property name="autoAssignBuyerWd" type="string">
+            <column length="1" name="AUTO_ASSIGN_BUYER_WD" not-null="true">
+                <comment>Auto Assign Buyer at WD. The parameter indicates if the document will be automatically assigned to the Buyer at a status of WD.</comment>
+            </column>
+        </property>
+        <property name="autoAssignBuyerWa" type="string">
+            <column length="1" name="AUTO_ASSIGN_BUYER_WA" not-null="true">
+                <comment>Auto Assign Buyer at WA. The parameter indicates if the document will be automatically assigned to the Buyer at a status of WA.</comment>
+            </column>
+        </property>
+        <property name="autoAssignBuyerWcl" type="string">
+            <column length="1" name="AUTO_ASSIGN_BUYER_WCL" not-null="true">
+                <comment>Auto Assign Buyer at WCL. The parameter indicates if the document will be automatically assigned to the Buyer at a status of WCL.</comment>
+            </column>
+        </property>
+        <property name="autoAssignPlannerSpr" type="string">
+            <column length="1" name="AUTO_ASSIGN_PLANNER_SPR" not-null="true">
+                <comment>Auto Assign Planner at SPR. The parameter indicates if the document will be automatically assigned to the Planner at a status of SPR.</comment>
+            </column>
+        </property>
+        <property name="autoAssignPlannerWca" type="string">
+            <column length="1" name="AUTO_ASSIGN_PLANNER_WCA" not-null="true">
+                <comment>Auto Assign Planner at WCA. The parameter indicates if the document will be automatically assigned to the Planner at a status of WCA.</comment>
+            </column>
+        </property>
+        <property name="autoAssignPlannerWpd" type="string">
+            <column length="1" name="AUTO_ASSIGN_PLANNER_WPD" not-null="true">
+                <comment>Auto Assign Planner at WPD. The parameter indicates if the document will be automatically assigned to the Planner at a status of WPD.</comment>
+            </column>
+        </property>
+        <property name="autoAssignPlannerWd" type="string">
+            <column length="1" name="AUTO_ASSIGN_PLANNER_WD" not-null="true">
+                <comment>Auto Assign Planner at WD. The parameter indicates if the document will be automatically assigned to the Planner at a status of WD.</comment>
+            </column>
+        </property>
+        <property name="autoAssignPlannerWa" type="string">
+            <column length="1" name="AUTO_ASSIGN_PLANNER_WA" not-null="true">
+                <comment>Auto Assign Planner at WA. The parameter indicates if the document will be automatically assigned to the Planner at a status of WA.</comment>
+            </column>
+        </property>
+        <property name="autoAssignPlannerWcl" type="string">
+            <column length="1" name="AUTO_ASSIGN_PLANNER_WCL" not-null="true">
+                <comment>Auto Assign Planner at WCL. The parameter indicates if the document will be automatically assigned to the Planner at a status of WCL.</comment>
+            </column>
+        </property>
+        <property name="allowCaAssociation" type="string">
+            <column length="1" name="ALLOW_CA_ASSOCIATION" not-null="true">
+                <comment>Allow Corrective Action Association: When set (T)rue, this parameter will allow the user to associate an existing CA to a Nonconformance Defect
+                    Line.</comment>
+            </column>
+        </property>
+        <property name="editFactoryWoReverse" type="string">
+            <column length="1" name="EDIT_FACTORY_WO_REVERSE" not-null="true">
+                <comment>Edit Factory Code without Reversing: If a user is able to edit without reversing per the AC Module Setup parameter for their security group, then the
+                    FACTORY CODE shall be editable without reversing.</comment>
+            </column>
+        </property>
+        <property name="allowConfigUpdateRr" type="string">
+            <column length="1" name="ALLOW_CONFIG_UPDATE_RR" not-null="true">
+                <comment>Removed partsuses a Remove and Replace Disposition, we allow the user to updat the serialized configuration with the new serial number.</comment>
+            </column>
+        </property>
+        <property name="allowConfigUpdateNew" type="string">
+            <column length="1" name="ALLOW_CONFIG_UPDATE_NEW" not-null="true">
+                <comment>A flag used to indicate if the update to the Serialized Configuration can occur at the create/Predisposition status. Default is false.</comment>
+            </column>
+        </property>
+        <property name="allowConfigUpdateWd" type="string">
+            <column length="1" name="ALLOW_CONFIG_UPDATE_WD" not-null="true">
+                <comment>A flag used to indicate if the update to the Serialized Configuration can occur at the Disposition status. Default is false.</comment>
+            </column>
+        </property>
+        <property name="allowConfigUpdateWcl" type="string">
+            <column length="1" name="ALLOW_CONFIG_UPDATE_WCL" not-null="true">
+                <comment>A flag used to indicate if the update to the Serialized Configuration can occur at the Waiting Closure status. Default is false.</comment>
+            </column>
+        </property>
+        <property name="allowPopupPrinting" type="string">
+            <column length="1" name="ALLOW_POPUP_PRINTING" not-null="true">
+                <comment>Allow Popup Printing: (T)rue/(F)alse field that Indicates if a particular NC, CA or CH Type Allows Popups to be printed on the Process Report. This field
+                    overrides the checkbox on the report filter screens.</comment>
+            </column>
+        </property>
+        <property name="lockSiteCode" type="string">
+            <column length="1" name="LOCK_SITE_CODE" not-null="true">
+                <comment>Lock Site Code: When checked (true), this parameter prevents changes to the Supplier's Site Code field within TIPQA(TM). Generally, this data field is
+                    passed over from the Host system and is owned by that system. Preventing changes within TIPQA(TM) keeps the two systems in sync.</comment>
+            </column>
+        </property>
+        <property name="editProcessCodeWoReverse" type="string">
+            <column length="1" name="EDIT_PROCESS_CODE_WO_REVERSE" not-null="true">
+                <comment>Edit Process Code With Out Reversing: If a user is able to edit without reversing per the AC Module Setup parameter for their security group, then the
+                    Process Code shall be editable without reversing. Default value is (F)alse.</comment>
+            </column>
+        </property>
+        <property name="activateTaskPlanningDis" type="string">
+            <column length="1" name="ACTIVATE_TASK_PLANNING_DIS" not-null="true">
+                <comment>Activate Task Planning by Discrepancy: When checked (true), this parameter will activate the monitoring of assignee action plans by discrepancy line
+                    item.</comment>
+            </column>
+        </property>
+        <property name="siteCodeValidate" type="string">
+            <column length="1" name="SITE_CODE_VALIDATE" not-null="true">
+                <comment>SITE_CODE_VALIDATE - Lookup Validation Site Code: Parameter to set the system for some level of Data validation. The options are: O = Turn off validation
+                    (anything input in the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if
+                    not found the system will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and
+                    correct the data.V = Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue)N =
+                    Null (if anything is input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).D = Disable Field.</comment>
+            </column>
+        </property>
+        <property name="heatCodeValidate" type="string">
+            <column length="1" name="HEAT_CODE_VALIDATE" not-null="true">
+                <comment>Lookup Validation of Serialized Configuration Heat Codes: Parameter to set the system for some level of Data validation. The options are:O = Turn off
+                    validation (anything input in the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within
+                    TIPQA' and if not found the system will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or
+                    respond NO and correct the data.V = Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot
+                    continue)N = Null (if anything is input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).D = Disable
+                    Field.</comment>
+            </column>
+        </property>
+        <property name="traceCodeValidate" type="string">
+            <column length="1" name="TRACE_CODE_VALIDATE" not-null="true">
+                <comment>Lookup Validation of Serialized Configuration Trace Codes: Parameter to set the system for some level of Data validation. The options are:O = Turn off
+                    validation (anything input in the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within
+                    TIPQA' and if not found the system will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or
+                    respond NO and correct the data.V = Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot
+                    continue)N = Null (if anything is input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).D = Disable
+                    Field.</comment>
+            </column>
+        </property>
+        <property name="custNcNumberValidate" type="string">
+            <column length="1" name="CUST_NC_NUMBER_VALIDATE" not-null="true">
+                <comment>CUST_NC_NUMBER_VALIDATE - Lookup Validation Customer NC Number: Parameter to set the system for some level of Data validation. The options are:O = Turn
+                    off validation (anything input in the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within
+                    TIPQA' and if not found the system will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or
+                    respond NO and correct the data.V = Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot
+                    continue)N = Null (if anything is input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).D = Disable
+                    Field.</comment>
+            </column>
+        </property>
+        <property name="failureChainValidate" type="string">
+            <column length="1" name="FAILURE_CHAIN_VALIDATE" not-null="true">
+                <comment>FAILURE_CHAIN_VALIDATE - Lookup Validation Failure Chain:Parameter to set the system for some level of Data validation. The options are:O = Turn off
+                    validation (anything input in the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within
+                    TIPQA' and if not found the system will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or
+                    respond NO and correct the data.V = Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot
+                    continue)N = Null (if anything is input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).D = Disable
+                    Field.</comment>
+            </column>
+        </property>
+        <property name="refDocValidate" type="string">
+            <column length="1" name="REF_DOC_VALIDATE" not-null="true">
+                <comment>REF_DOC_VALIDATE - Lookup Validation Reference Document:Parameter to set the system for some level of Data validation. The options are:O = Turn off
+                    validation (anything input in the field will be accepted)L = Look up (any entry, including blank, will be checked against the appropriate Master table within
+                    TIPQA' and if not found the system will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or
+                    respond NO and correct the data.V = Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot
+                    continue)N = Null (if anything is input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).D = Disable
+                    Field.</comment>
+            </column>
+        </property>
+        <property name="appliesToDm" type="string">
+            <column length="1" name="APPLIES_TO_DM" not-null="true">
+                <comment>Applies To DM: When the field is (T)rue it denotes that this setup parameter, code, type, etc., can be used in the DM module. When (F)alse it is not used
+                    in DM module.</comment>
+            </column>
+        </property>
+        <property name="forceReassignComment" type="string">
+            <column length="1" name="FORCE_REASSIGN_COMMENT" not-null="true">
+                <comment>Force Reassignment Comment. When checked (T) True, the user is required to enter text into the comment box when reassigning.</comment>
+            </column>
+        </property>
+        <property name="forceReverseComment" type="string">
+            <column length="1" name="FORCE_REVERSE_COMMENT" not-null="true">
+                <comment>Force Reversal Comment. When checked (T) True, the user is required to enter text into the comment box when reversing.</comment>
+            </column>
+        </property>
+        <property name="forceLotCode" type="string">
+            <column length="1" name="FORCE_LOT_CODE" not-null="true">
+                <comment>Force Lot Code: When checked (T) True, the user is required to enter text into the Lot Code field.</comment>
+            </column>
+        </property>
+        <property name="forcePartRevision" type="string">
+            <column length="1" name="FORCE_PART_REVISION" not-null="true">
+                <comment>Force Part Revision: When checked (T) True, the user is required to enter text into the Part Revision field.</comment>
+            </column>
+        </property>
+        <property name="allowPortalViewWoCause" type="string">
+            <column length="1" name="ALLOW_PORTAL_VIEW_WO_CAUSE" not-null="true">
+                <comment>When (T)rue, Allows record to be viewed from the Portal without an assigned Cause Code(Default: For NC and CA: If the Generate from Portal is SR is on the
+                    portal but it is slated for the near future, set the parameter to a default.)</comment>
+            </column>
+        </property>
+        <property name="useDefaultIdent" type="string">
+            <column length="1" name="USE_DEFAULT_IDENT" not-null="true">
+                <comment>Used to determine of this NC type should be viewed using default NC type identification frame or custom view.</comment>
+            </column>
+        </property>
+        <property name="partCriticalityValidate" type="string">
+            <column length="1" name="PART_CRITICALITY_VALIDATE" not-null="true">
+                <comment>Part Number Criticality Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input
+                    in the Part Criticality field will be accepted)L = Look up (any entry, including blank, will be checked against the Master within TIPQA(TM) and if not found the
+                    system will query the user 'The Part Criticality you are trying to validate is not on file OK to continue?'. The user can say OK and continue)V = Validate (a Part
+                    Criticality must be an input and it must be accurate when validated against the table or the user cannot continue)N = Null (if a Part Criticality is input in the
+                    field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="lockPartCriticality" type="string">
+            <column length="1" name="LOCK_PART_CRITICALITY" not-null="true">
+                <comment>Lock Part Number Criticality Field: When checked (true), this parameter prevents changes to the Part Criticality field within TIPQA(TM).</comment>
+            </column>
+        </property>
+        <property name="useProcessToDefect" type="string">
+            <column length="1" name="USE_PROCESS_TO_DEFECT" not-null="true">
+                <comment>Use Process Code to Defect Code Relation: When checked (true), only defect codes related to the Process Code are allowed to be entered by the
+                    user.</comment>
+            </column>
+        </property>
+        <property name="reqTaskActionDueDate" type="string">
+            <column length="1" name="REQ_TASK_ACTION_DUE_DATE" not-null="true">
+                <comment>When true, an action due date is required for any task assigned to a login ID. (Default = 'T')</comment>
+            </column>
+        </property>
+        <property name="statusForTaskEmail" type="string">
+            <column length="1" name="STATUS_FOR_TASK_EMAIL" not-null="true">
+                <comment>Determines at which status an email is sent. Values (P)rior to Waiting Closure and (W)aiting Closure. (Default = 'P')</comment>
+            </column>
+        </property>
+        <property name="sendTaskEmailAssigned" type="string">
+            <column length="1" name="SEND_TASK_EMAIL_ASSIGNED" not-null="true">
+                <comment>When checked (true) an email is sent when the task is assigned to a login ID. (Default = 'T')</comment>
+            </column>
+        </property>
+        <property name="sendTaskEmailApproved" type="string">
+            <column length="1" name="SEND_TASK_EMAIL_APPROVED" not-null="true">
+                <comment>When checked (true) an email is sent when the task is Approved. (Default = 'F')</comment>
+            </column>
+        </property>
+        <property name="sendTaskEmailPrior" type="string">
+            <column length="1" name="SEND_TASK_EMAIL_PRIOR" not-null="true">
+                <comment>When checked (true) an email is sent when the prior task in the sequence is completed. (Default = 'F')</comment>
+            </column>
+        </property>
+        <property name="taskEscNotify" type="java.lang.Integer">
+            <column name="TASK_ESC_NOTIFY" precision="5" scale="0">
+                <comment>Warn User: For the Task Plan line, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed before a system generated email notification is sent to the assigned user that work is overdue. If there is no 'Warn User'
+                    defined, then it goes straight to Escalation.Example: NC Type AA: Warn User = 3; Escalation = 5 NC Type AA0000001 is assigned to RJW. Immediately the warn user
+                    flag is set to 3 days from now. If he does not act on the record within 3 days, he receives a warning email. If he does not work on the record within 5 days fom
+                    the original date, his supervisor, SAK, will received email. This continues until it is escalated to a log-in id that has no supervisor.</comment>
+            </column>
+        </property>
+        <property name="taskEscOverdue" type="java.lang.Integer">
+            <column name="TASK_ESC_OVERDUE" precision="5" scale="0">
+                <comment>Escalation: For the Task Plan line, input the desired number of days (either number of work days or calendar days, depending on how your administrator set
+                    up Work Days parameters) allowed after the assigned user has been sent an email notification of overdue work before a system generated email is sent to the
+                    assigned user's supervisor that work is overdue.If there is no 'Warn User' defined, then it goes straight to Escalation.Example: NC Type AA: Warn User = 3;
+                    Escalation = 5 NC Type AA0000001 is assigned to RJW. Immediately the warn user flag is set to 3 days from now. If he does not act on the record within 3 days, he
+                    receives a warning email. If he does not work on the record within 5 days fom the original date, his supervisor, SAK, will received email. This continues until it
+                    is escalated to a log-in id that has no supervisor</comment>
+            </column>
+        </property>
+        <property name="mustEnterClosureComment" type="string">
+            <column length="1" name="MUST_ENTER_CLOSURE_COMMENT" not-null="true">
+                <comment>User Must Enter a Closure Comment. This parameter controls whether the system forces the user to enter in a Closure Comment on the NC Closure Tab. Choices
+                    are:N = No action if the user didn't enter a Comment. M = Message the user. P = Prevent the user from continuing until a comment has been entered.</comment>
+            </column>
+        </property>
+        <property name="classKNcType" type="string">
+            <column length="1" name="CLASS_K_NC_TYPE" not-null="true">
+                <comment>Class</comment>
+            </column>
+        </property>
+        <property name="mustEnterTaskResults" type="string">
+            <column length="1" name="MUST_ENTER_TASK_RESULTS" not-null="true">
+                <comment>User Must Enter a NC Task Planning Results comment before completing the NC Task at status WCL. This parameter controls whether the system forces the user
+                    to enter in a NC Task Planning Results comment before completing the task.Choices are:N = No action if the user didn't enter a description. M = Message the user. P
+                    = Prevent the user from continuing until a description has been entered.</comment>
+            </column>
+        </property>
+        <property name="partFamilyValidate" type="string">
+            <column length="1" name="PART_FAMILY_VALIDATE" not-null="true">
+                <comment>Part Family Lookup Validation: Parameter to set the system for some level of Data validation. The options are: O = Turn off validation (anything input in
+                    the field will be accepted); L = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA and if not found the system
+                    will query the user 'The field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data; V =
+                    Validate (there must be an input in the data field and it must be accurate when validated against the table or the user cannot continue); N = Null (if anything is
+                    input in the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="useRefdesigCompFromBom" type="string">
+            <column length="1" name="USE_REFDESIG_COMP_FROM_BOM" not-null="true">
+                <comment>When the value is 'T' (True):In SN test Inspection, if a user enters a Reference Designator, get the Component Part from the SN BOM.In SN test Inspection,
+                    if a user enters a Component Part, get the Reference Designator from the SN BOM.</comment>
+            </column>
+        </property>
+        <property name="lockWorkSupervisorFld" type="string">
+            <column length="1" name="LOCK_WORK_SUPERVISOR_FLD" not-null="true">
+                <comment>T or F field indicating whether to make the on screen Work Supervisor field uneditable.</comment>
+            </column>
+        </property>
+        <property name="workSupervisorValidate" type="string">
+            <column length="1" name="WORK_SUPERVISOR_VALIDATE" not-null="true">
+                <comment>Parameter to set the system for some level of Data validation. The options are: O = Turn off validation (anything input in the field will be accepted); L
+                    = Look up (any entry, including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The
+                    field you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the data; V = Validate (there must be
+                    an input in the data field and it must be accurate when validated against the table or the user cannot continue); N = Null (if anything is input in the field it
+                    must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="promptForTraceability" type="string">
+            <column length="1" name="PROMPT_FOR_TRACEABILITY" not-null="true"/>
+        </property>
+        <property name="excessiveReworkNcType" type="string">
+            <column length="1" name="EXCESSIVE_REWORK_NC_TYPE" not-null="true"/>
+        </property>
+        <property name="excessiveDeliddingNcType" type="string">
+            <column length="1" name="EXCESSIVE_DELIDDING_NC_TYPE" not-null="true"/>
+        </property>
+        <property name="forceInspectQty" type="string">
+            <column length="1" name="FORCE_INSPECT_QTY" not-null="true"/>
+        </property>
+        <property name="preventDispUseIfRework" type="string">
+            <column length="1" name="PREVENT_DISP_USE_IF_REWORK" not-null="true"/>
+        </property>
+        <property name="physicalAccountability" type="string">
+            <column length="1" name="PHYSICAL_ACCOUNTABILITY" not-null="true"/>
+        </property>
+        <property name="prevCloseNotCheckedIn" type="string">
+            <column length="1" name="PREV_CLOSE_NOT_CHECKED_IN" not-null="true"/>
+        </property>
+        <property name="allowConfigUpdateWo" type="string">
+            <column length="1" name="ALLOW_CONFIG_UPDATE_WO" not-null="true"/>
+        </property>
+        <property name="manPartNumValidate" type="string">
+            <column length="1" name="MAN_PART_NUM_VALIDATE" not-null="true"/>
+        </property>
+        <property name="productGroupValidate" type="string">
+            <column length="1" name="PRODUCT_GROUP_VALIDATE" not-null="true">
+                <comment>Product Group Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                    the field will be accepted)L = Look up (any Program, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
+                    system will query the user 'The Program you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
+                    data.V = Validate (there must be an input Program and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is
+                    input in the program field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="productSubGroupValidate" type="string">
+            <column length="1" name="PRODUCT_SUB_GROUP_VALIDATE" not-null="true">
+                <comment>Product Sub Group Lookup Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
+                    input in the field will be accepted)L = Look up (any Program, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not
+                    found the system will query the user 'The Program you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and
+                    correct the data.V = Validate (there must be an input Program and it must be accurate when validated against the table or the user cannot continue)N = Null (if
+                    anything is input in the program field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="autofillNcdescWithSummary" type="string">
+            <column length="1" name="AUTOFILL_NCDESC_WITH_SUMMARY" not-null="true"/>
+        </property>
+        <property name="autoAssignTaskplanWcl" type="string">
+            <column length="1" name="AUTO_ASSIGN_TASKPLAN_WCL" not-null="true"/>
+        </property>
+        <property name="allowMultipleWorkOrders" type="string">
+            <column length="1" name="ALLOW_MULTIPLE_WORK_ORDERS" not-null="true"/>
+        </property>
+        <property name="allowMultipleReceivers" type="string">
+            <column length="1" name="ALLOW_MULTIPLE_RECEIVERS" not-null="true"/>
+        </property>
+        <property name="useProgramToProject" type="string">
+            <column length="1" name="USE_PROGRAM_TO_PROJECT" not-null="true"/>
+        </property>
+        <property name="assignAuthorAfterTaskplan" type="string">
+            <column length="1" name="ASSIGN_AUTHOR_AFTER_TASKPLAN" not-null="true"/>
+        </property>
+        <property name="mslLevelValidate" type="string">
+            <column length="1" name="MSL_LEVEL_VALIDATE" not-null="true"/>
+        </property>
+        <property name="unitOfMeasureValidate" type="string">
+            <column length="1" name="UNIT_OF_MEASURE_VALIDATE" not-null="true"/>
+        </property>
+        <property name="salesOrdNumValidate" type="string">
+            <column length="1" name="SALES_ORD_NUM_VALIDATE" not-null="true"/>
+        </property>
+        <property name="salesOrdLineNumValidate" type="string">
+            <column length="1" name="SALES_ORD_LINE_NUM_VALIDATE" not-null="true"/>
+        </property>
+        <property name="notifyAuthorWhenCls" type="string">
+            <column length="1" name="NOTIFY_AUTHOR_WHEN_CLS" not-null="true"/>
+        </property>
+        <property name="forceReferenceDoc" type="string">
+            <column length="1" name="FORCE_REFERENCE_DOC" not-null="true"/>
+        </property>
+        <property name="forceDrawingNum" type="string">
+            <column length="1" name="FORCE_DRAWING_NUM" not-null="true"/>
+        </property>
+        <property name="forceDrawingRev" type="string">
+            <column length="1" name="FORCE_DRAWING_REV" not-null="true"/>
+        </property>
+        <property name="forceMatchingPart" type="string">
+            <column length="1" name="FORCE_MATCHING_PART" not-null="true"/>
+        </property>
+        <property name="autoCloseAfterTaskPlan" type="string">
+            <column length="1" name="AUTO_CLOSE_AFTER_TASK_PLAN" not-null="true"/>
+        </property>
+        <property name="activateGtFieldSection" type="string">
+            <column length="1" name="ACTIVATE_GT_FIELD_SECTION" not-null="true"/>
+        </property>
+        <property name="gageValidate" type="string">
+            <column length="1" name="GAGE_VALIDATE" not-null="true">
+                <comment>Lookup Validation Tool Number: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything input in
+                    the field will be accepted)L = Look up (any tool, including blank, will be checked against the appropriate Master table within TIPQA(TM) and if not found the
+                    system will query the user 'The tool you are trying to validate is not on file OK to continue?'. The user can say OK and continue or respond NO and correct the
+                    data.V = Validate (there must be a tool and it must be accurate when validated against the table or the user cannot continue)N = Null (if anything is input in tool
+                    the field it must be correct as validated against the table, however, a blank entry will be acceptable).</comment>
+            </column>
+        </property>
+        <property name="lockGageCode" type="string">
+            <column length="1" name="LOCK_GAGE_CODE" not-null="true"/>
+        </property>
+        <property name="forceReferenceDesig" type="string">
+            <column length="1" name="FORCE_REFERENCE_DESIG" not-null="true"/>
+        </property>
+        <property name="editProgramCodeWoReverse" type="string">
+            <column length="1" name="EDIT_PROGRAM_CODE_WO_REVERSE" not-null="true"/>
+        </property>
+        <property name="restrictTaskComplete" type="string">
+            <column length="1" name="RESTRICT_TASK_COMPLETE" not-null="true"/>
+        </property>
+        <property name="reqAssignBeforeComplete" type="string">
+            <column length="1" name="REQ_ASSIGN_BEFORE_COMPLETE" not-null="true"/>
+        </property>
+        <property name="applyTaskPlanToEntireNc" type="string">
+            <column length="1" name="APPLY_TASK_PLAN_TO_ENTIRE_NC" not-null="true"/>
+        </property>
+        <property name="applyWclComntToEntireNc" type="string">
+            <column length="1" name="APPLY_WCL_COMNT_TO_ENTIRE_NC" not-null="true"/>
+        </property>
+        <property name="invokeTraceControl" type="string">
+            <column length="1" name="INVOKE_TRACE_CONTROL" not-null="true">
+                <comment>Invoke Item Master Trace control.N = No Verification - If N is selected no verification against the data field will occur and therefore no message will be
+                    provided.M = Message - If M is selected and the user has not entered a value/data in the appropriate field, the user will see a warning message to properly confirm
+                    the value/entry in the specific field. The user will have the option to enter the required data OR override the warning, accept the data and continue with the
+                    process.P = Prevent - If P is selected the user will be prevented from further processing without entering the value/data in this field and will have to meet the
+                    value/data requirement in order to continue.</comment>
+            </column>
+        </property>
+        <property name="activateMultiWoSnInt" type="string">
+            <column length="1" name="ACTIVATE_MULTI_WO_SN_INT" not-null="true"/>
+        </property>
+        <property name="adjustNcQtyToWoQty" type="string">
+            <column length="1" name="ADJUST_NC_QTY_TO_WO_QTY" not-null="true"/>
+        </property>
+        <property name="autoAllocateWoSn" type="string">
+            <column length="1" name="AUTO_ALLOCATE_WO_SN" not-null="true"/>
+        </property>
+        <property name="activateMultiRecTraceInt" type="string">
+            <column length="1" name="ACTIVATE_MULTI_REC_TRACE_INT" not-null="true"/>
+        </property>
+        <property name="adjustNcQtyToRiQty" type="string">
+            <column length="1" name="ADJUST_NC_QTY_TO_RI_QTY" not-null="true"/>
+        </property>
+        <property name="autoAllocateRiSnTrace" type="string">
+            <column length="1" name="AUTO_ALLOCATE_RI_SN_TRACE" not-null="true"/>
+        </property>
+        <property name="activateParallelEmails" type="string">
+            <column length="1" name="ACTIVATE_PARALLEL_EMAILS" not-null="true"/>
+        </property>
+        <property name="bypassStatusWa" type="string">
+            <column length="1" name="BYPASS_STATUS_WA" not-null="true"/>
+        </property>
+        <property name="consolidateTaskPlan" type="string">
+            <column length="1" name="CONSOLIDATE_TASK_PLAN" not-null="true"/>
+        </property>
+        <property name="allowMultiIpPopulate" type="string">
+            <column length="1" name="ALLOW_MULTI_IP_POPULATE" not-null="true"/>
+        </property>
+        <property name="manageNcApprovedDevice" type="string">
+            <column length="1" name="MANAGE_NC_APPROVED_DEVICE" not-null="true"/>
+        </property>
+        <property name="editDefectLocOnCreateTab" type="string">
+            <column length="1" name="EDIT_DEFECT_LOC_ON_CREATE_TAB" not-null="true"/>
+        </property>
+        <property name="autoAllocateSnAtWcl" type="string">
+            <column length="1" name="AUTO_ALLOCATE_SN_AT_WCL" not-null="true"/>
+        </property>
+        <property name="stepOrderValidate" type="string">
+            <column length="1" name="STEP_ORDER_VALIDATE" not-null="true"/>
+        </property>
+        <property name="stepOrderSubValidate" type="string">
+            <column length="1" name="STEP_ORDER_SUB_VALIDATE" not-null="true"/>
+        </property>
+        <property name="mustEnterInvestigation" type="string">
+            <column length="1" name="MUST_ENTER_INVESTIGATION" not-null="true"/>
+        </property>
+        <property name="editInvestOnCreateTab" type="string">
+            <column length="1" name="EDIT_INVEST_ON_CREATE_TAB" not-null="true"/>
+        </property>
+        <property name="editInvestOnDispTab" type="string">
+            <column length="1" name="EDIT_INVEST_ON_DISP_TAB" not-null="true"/>
+        </property>
+        <property name="editLocationCodeWoReverse" type="string">
+            <column length="1" name="EDIT_LOCATION_CODE_WO_REVERSE" not-null="true"/>
+        </property>
+        <property name="enableApprovalRelation" type="string">
+            <column length="1" name="ENABLE_APPROVAL_RELATION" not-null="true"/>
+        </property>
+        <property name="enableNcHold" type="string">
+            <column length="1" name="ENABLE_NC_HOLD" not-null="true"/>
+        </property>
+        <property name="activateOutboundWorkflow" type="string">
+            <column length="1" name="ACTIVATE_OUTBOUND_WORKFLOW" not-null="true"/>
+        </property>
+        <property name="activateDispositionManager" type="string">
+            <column length="1" name="ACTIVATE_DISPOSITION_MANAGER" not-null="true"/>
+        </property>
+        <property name="dfltDispMngDispCode" type="string">
+            <column length="3" name="DFLT_DISP_MNG_DISP_CODE"/>
+        </property>
+        <property name="validateRouting" type="string">
+            <column length="1" name="VALIDATE_ROUTING" not-null="true"/>
+        </property>
+        <property name="requireStepOrder" type="string">
+            <column length="1" name="REQUIRE_STEP_ORDER" not-null="true"/>
+        </property>
+        <property name="requireStepOrderSub" type="string">
+            <column length="1" name="REQUIRE_STEP_ORDER_SUB" not-null="true"/>
+        </property>
+        <property name="filterOpcodeFindForm" type="string">
+            <column length="1" name="FILTER_OPCODE_FIND_FORM" not-null="true"/>
+        </property>
+        <property name="splitNcWithTaskPlan" type="string">
+            <column length="1" name="SPLIT_NC_WITH_TASK_PLAN" not-null="true"/>
+        </property>
+        <property name="binLocationValidate" type="string">
+            <column length="1" name="BIN_LOCATION_VALIDATE" not-null="true"/>
+        </property>
+        <property name="suppressMrpDispUpdates" type="string">
+            <column length="1" name="SUPPRESS_MRP_DISP_UPDATES" not-null="true"/>
+        </property>
+        <property name="validateOnSubassyAppliesTo" type="string">
+            <column length="1" name="VALIDATE_ON_SUBASSY_APPLIES_TO" not-null="true"/>
+        </property>
+        <property name="limitSpecificOperationSteps" type="string">
+            <column length="50" name="LIMIT_SPECIFIC_OPERATION_STEPS"/>
+        </property>
+        <property name="editReportableOnDispTab" type="string">
+            <column length="1" name="EDIT_REPORTABLE_ON_DISP_TAB"  default="'F'" />
+        </property>
+        <property name="useLocationFactoryRel" type="string">
+            <column name="USE_LOCATION_FACTORY_REL" length="1" default="'F'">
+                <comment>Use Location Code To Factory Code Relation. When set True (T) this parameter will force NC Process records to use the G_LOCATION_FACTORY_REL Table.</comment>
+            </column>
+        </property>
+        <property name="useLocationWorkCenterRel" type="string">
+            <column name="USE_LOCATION_WORK_CENTER_REL" length="1" default="'F'">
+                <comment>Use Location Code To Work Center Relation. When set True (T) this parameter will force NC Process records to use the G_LOCATION_WORK_CENTER_REL Table.</comment>
+            </column>
+        </property>
+        <one-to-one name="ncTypeExt" cascade="all" />
+        <property name="validateAssignedToDueDateWd" type="string">
+            <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WD"  default="'F'" not-null="true"/>
+        </property>
+        <property name="validateAssignedToDueDateWcl" type="string">
+            <column length="1" name="VALIDATE_ASSIGNED_TO_DUE_DATE_WCL"  default="'F'" not-null="true"/>
+        </property>
+        <property name="dfltCustomerReportableVal" type="string">
+            <column length="1" name="DFLT_CUSTOMER_REPORTABLE_VAL"  default="'T'" not-null="true"/>
+        </property>
+        <property name="requireCommentOnDateExtended" type="string">
+            <column length="1" name="REQUIRE_COMMENT_ON_DATE_EXTENDED" default="'F'" not-null="true">
+                <comment>
+                    When "Require comment on Date Extended" is set True(T), the Application shall provide a prompt modal
+                    when the user enters a date extended or modifies an existing date and saves the row.
+                </comment>
+            </column>
+        </property>
+        <property name="lockCustomerName" type="string">
+            <column length="1" name="LOCK_CUSTOMER_NAME" default="'F'" not-null="true">
+                <comment>If checked, customer name field will be readonly.</comment>
+            </column>
+        </property>
+        <property name="customerNameValidate" type="string">
+            <column length="1" name="CUSTOMER_NAME_VALIDATE" default="'O'" not-null="true">
+                <comment>Parameter to set the system for some level of Data validation.</comment>
+            </column>
+        </property>
+    </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NC_TYPE_PK" ON "NC_TYPE" ("NC_TYPE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NC_TYPE001" ON "NC_TYPE" ("TYPE_CODE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "NC_TYPE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE TRIGGER "NC_TYPE_TRG" 
+      BEFORE INSERT ON NC_TYPE
+      FOR EACH ROW 
+       WHEN ((NEW.NC_TYPE_PK IS NULL) OR (NEW.NC_TYPE_PK &lt; 1)) BEGIN
+        :NEW.NC_TYPE_PK := NC_TYPE_SEQ.NEXTVAL; 
+      END;
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

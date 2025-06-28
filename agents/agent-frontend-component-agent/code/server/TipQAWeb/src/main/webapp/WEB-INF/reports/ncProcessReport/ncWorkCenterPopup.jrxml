@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDispPopup3" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d7469b69-e2b5-44e3-9eb0-6c4347c0449c">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="ncLetter" class="java.lang.String"/>
+	<field name="workCenterResp" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="65" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement mode="Opaque" x="10" y="1" width="490" height="20" backcolor="#CCCCCC" uuid="63e1dc16-224e-4c79-ad2f-05fb351d59c8"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NC Work Center Popup]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="30" width="50" height="30" uuid="d60cc8f3-9a12-42e9-a0dd-bf722ddc7630"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Line]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="70" y="30" width="30" height="30" uuid="1186d02a-3363-4ec0-ae29-ec676eec13c5">
+					<printWhenExpression><![CDATA[$F{ncLetter} != null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{ncLetter}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="110" y="30" width="150" height="30" uuid="36ecbe73-dfb3-4578-bfdd-a38e1327dd2c"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Responsible Work Center ]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="270" y="30" width="280" height="30" uuid="79b38a81-c048-4424-a44b-d56dcd071e2b">
+					<printWhenExpression><![CDATA[$F{workCenterResp} != null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{workCenterResp}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

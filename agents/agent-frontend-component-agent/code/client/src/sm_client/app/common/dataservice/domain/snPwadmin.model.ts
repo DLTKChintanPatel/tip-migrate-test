@@ -1,0 +1,34 @@
+import { DomainBase } from '../domain/domainBase.model';
+export interface SnPwadmin extends DomainBase {
+    snPwadminPk?: number;
+    securityGroup?: string;
+    modSpecificHlp?: string;
+    modSpecificMotd?: string;
+    businessUnit?: string;
+    upperConfigDel?: string;
+    lowerConfigDel?: string;
+    promptUserForBom?: string;
+    allowChangeTraceMethod?: string;
+    allowSnUnassign?: string;
+    allowConfigUpdate?: string;
+    allowEditConfigEffDate?: string;
+    allowEditRevDiffInConfig?: string;
+    allowEditDesignRev?: string;
+    allowConfigComplete?: string;
+    allowDeviceApprConfig?: string;
+    allowModifyKeyDataConfig?: string;
+    allowModifyKeyDataBom?: string;
+    allowCopyBom?: string;
+    allowChangeNontraceFields?: string;
+    allowCreateNewConfig?: string;
+    allowRefreshPartRevision?: string;
+    forcePwOnDeviceAppr?: string;
+    allowLowerQaConfirm?: string;
+    allowLowerConfigInsert?: string;
+    allowDevhistPriorConfig?: string;
+    allowSecControlData?: string;
+    allowLimitOpcodeConfigs?: string;
+    allowManualSnAssign?: string;
+    allowConfigCreate?: string;
+    allowAutoCustSnAssign?: string;
+}

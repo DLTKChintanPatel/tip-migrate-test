@@ -1,0 +1,384 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vari[0].INVENTORY_OUT_TRANSACTION}}</h4>
+        </div>
+        <div class="col-md-8 col-sm-8 text-right">
+            <button id='tcmTransactionOutButton1' type="button" class="btn btn-primary" [disabled]="!canSubmit() || screenReadOnly === true"
+                (click)="submitTransactions()">{{vari[0].SUBMIT}}</button>
+            <button id='tcmTransactionOutButton2' type="button" class="btn btn-primary" [disabled]="screenReadOnly" (mousedown)="cancelTransactions()">{{vari[0].CANCEL}}</button>
+        </div>
+    </div>
+</div>
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-10"></div>
+        <div class="col-md-2">
+            <!-- 
+            <--- Button has been hidden in response to Task 1973037.
+            <div *ngIf="currentRecord.transactionType != 'WorkOrder'" class="col-md-1">
+                <button id='tcmTransactionOutButton3' [disabled]="!currentRecord || !currentRecord.workOrder || currentRecord.workOrder == ''" type="button" class="btn btn-primary" (click)="showLocateMaterialModal()">{{vari[0].LOCATE_MATERIAL}}</button>
+            </div>  
+            -->
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4">
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" title="{{vari[0].TRANSACTION_TYPE}}">
+                            {{vari[0].TRANSACTION_TYPE}}</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label><input id='tcmTransactionOut1' type="radio" [(ngModel)]="currentRecord.transactionType" value="Inventory"
+                                    [disabled]="transactionGridData.length || domain.supplierRestricted"
+                                    (ngModelChange)="valueChanged('transactionType')" (focus)="helpModalListener(vari[0].INVENTORY, 'Transaction_Type_TCM', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:0')"/>
+                                {{vari[0].INVENTORY}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label><input id='tcmTransactionOut2' type="radio" [(ngModel)]="currentRecord.transactionType" value="WorkOrder"
+                                    [disabled]="transactionGridData.length || domain.supplierRestricted"
+                                    (ngModelChange)="valueChanged('transactionType')" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:1')"/>
+                                {{vari[0].WORK_ORDER}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="row no-gutters has-feedback">
+                <!-- TODO: ng-binding class -->
+                <label class="ng-binding">{{vari[0].INVENTORY_ITEM_NUMBER}}</label> 
+                <div class="input-group">
+                    <input id='tcmTransactionOut1' [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '') || domain.supplierRestricted || currentRecord.transactionType == 'WorkOrder'" 
+                        type="text" id="tcm-itemnumber" [(ngModel)]="currentRecord.inventoryItemNumber"
+                        class="form-control"
+                        capitalize="true"
+                        maxlength="160"
+                        (keydown)="keydown($event, 'inventoryItemNumber')"
+						(blur)="loadPn()"
+                         name="tcm-itemnumber" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:2')"/>
+                    <span class="input-group-btn">
+                        <button id='tcmTransactionOutButton4' [disabled]="screenReadOnly || currentRecord.transactionType == 'WorkOrder' || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="openInventoryItemNumberFindForm()"
+                            class="btn btn-default" style="line-height: inherit" >
+                            <i class="fa fa-ellipsis-v">
+                            </i>
+                        </button>
+                        <button id='tcmTransactionOutButton5' [disabled]="screenReadOnly || currentRecord.transactionType == 'WorkOrder' || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="clearInventoryItemNumber()"
+                            class="btn btn-default" style="line-height: inherit" >
+                            <i class="fa fa-eraser">
+                            </i>
+                        </button>
+                        <button id='tcmTransactionOutButton6' [disabled]="screenReadOnly || currentRecord.transactionType == 'WorkOrder' || !currentRecord.inventoryItemNumber || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="reloadForInventoryItemNumber()"
+                            class="btn btn-default" style="line-height: inherit" >
+                            <i class="fa fa-refresh">
+                            </i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+        </div>
+       <div class="col-md-4">
+            <label class="ng-binding">{{vari[0].INVENTORY_STATUS}}</label><span>
+                <font color="red">*</font>
+            </span>
+            <select id='tcmTransactionOutDropdown1' class="form-control required-field"
+                [(ngModel)]="currentRecord.inventoryStatus"
+                (ngModelChange)="inventoryStatusChanged()"
+                [disabled]="screenReadOnly === true"
+                (focus)="helpModalListener(vari[0].INVENTORY_STATUS, 'Inventory_Status', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
+                <option *ngFor="let x of inventoryStatusList" value="{{x}}">{{x}}</option>
+            </select>
+        </div>
+	</div>
+	<div class="row margin-btn-rows">
+        <div class="col-md-offset-4 col-md-4">
+            <label class="ng-binding" >{{vari[0].PART_NUMBER}}</label><span>
+            </span>
+            <select class="form-control" id="partNumberFld"
+                [(ngModel)]="currentRecord.partNumber"
+                [disabled]="currentRecord.transactionType == 'WorkOrder' || screenReadOnly" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:4')">
+                <option *ngFor="let x of pnList" value="{{x}}">{{x}}</option>
+            </select>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-6">
+            <div class="equal-margin">
+                <label >{{vari[0].LOCATION_CODE}}</label>
+                <select id="locationCodeld" type="text" class="form-control" [(ngModel)]="currentRecord.locationCode"
+                    [disabled]="screenReadOnly"
+                    (ngModelChange)="locationCodeChanged()"
+                    [ngClass]="{'required-field': isValidationRequired()}" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')">
+                    <option *ngFor="let location of locationCodeDropDownList" value="{{location}}">{{location}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="row no-gutters has-feedback">
+                <label class="ng-binding" >{{vari[0].WORK_ORDER}}</label>
+                <div class="input-group">
+                    <input type="text" id="tcm-workorder" [(ngModel)]="currentRecord.workOrder"
+                        class="form-control"
+                        capitalize="true"
+                        (keydown)="keydown($event, 'workOrder')"
+                        [disabled]="screenReadOnly" list="workOrderMRUList" name="tcm-workorder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')">
+                        <datalist id="workOrderMRUList">
+                            <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workOrderMRUData}}">{{workOrderMRUData}}</option>
+                        </datalist>   
+                    <span class="input-group-btn">
+                        <button id='tcmTransactionOutButton7' type="button" (click)="openWorkOrderFindForm()" class="btn btn-default"
+                            style="line-height: inherit" [disabled]="screenReadOnly">
+                            <i class="fa fa-ellipsis-v">
+                            </i>
+                        </button>
+                        <button id='tcmTransactionOutButton8' type="button" (click)="clearWorkOrder()" class="btn btn-default"
+                            style="line-height: inherit" [disabled]="screenReadOnly">
+                            <i class="fa fa-eraser">
+                            </i>
+                        </button>
+                        <button id='tcmTransactionOutButton9' [hidden]="hideWorkOrderRefresh" type="button" (click)="reloadForWorkOrder()" class="btn btn-default"
+                            style="line-height: inherit" [disabled]="!currentRecord.workOrder">
+                            <i class="fa fa-refresh">
+                            </i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <div class="row" style="margin-top: 20px">
+        <div class="col-md-4 col-sm--4">
+            <label class="checkbox-inline">
+                <input id='tcmTransactionOut3' type="checkbox" [(ngModel)]="openContainerTransaction" [disabled]="screenReadOnly" (focus)="helpModalListener(vari[0].OPEN_CONTAINER_TRANSACTION, 'Open_Container_Transaction', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
+                {{ vari[0].OPEN_CONTAINER_TRANSACTION}}
+            </label>
+        </div>
+        <div class="col-md-8 col-sm-8">
+            <div class="pull-right">
+                <button id='tcmTransactionOutButton10' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
+                        class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='tcmTransactionOutButton11' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
+                        class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='tcmTransactionOutButton12' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
+                        class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='tcmTransactionOutButton13' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
+                        class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='tcmTransactionOutButton14' class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteRecord()"><i
+                        class="glyphicon glyphicon-minus noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class='col-xs-12'>
+            <tip-grid 
+                [gridContainer]="tcmTransactionOutGridContainer" 
+                [gridConfig]="tcmTransactionOutGridConfig"
+                [results]="transactionGridData" 
+                [stateGenericName]="tcmTransactionOutGridGenericName"
+                [gridHelper]="tcmTransactionOutGridHelper"
+                [lang]="vari[0]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+
+<!-- TCM Filtered Work Order BOM Modal -->
+<div class="modal" id="tcmFilteredWorkOrderBomModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:1140px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].TCM_FILTERED_WORK_ORDER_BOM}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-4 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel"
+                                    title="{{vari[0].WORK_ORDER}}" >{{vari[0].WORK_ORDER}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut4' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.workOrder" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel"
+                                    title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut5' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.partNumber" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel"
+                                    title="{{vari[0].PART_DESCRIPTION}}">{{vari[0].PART_DESCRIPTION}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut6' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.partDesc" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" title="{{vari[0].PROJECT}}" >{{vari[0].PROJECT}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut7' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.project" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:7')"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" title="{{vari[0].TASK}}">{{vari[0].TASK}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut8' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.task" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" title="{{vari[0].REQUIRED_QUANTITY}}">{{vari[0].REQUIRED_QUANTITY}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut9' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.requiredQty" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" title="{{vari[0].AVAILABLE_QUANTITY}}">{{vari[0].AVAILABLE_QUANTITY}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut10' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.availableQuantity" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <tip-grid
+                            [gridContainer]="tcmFilteredWorkOrderBomGridContainer"
+                            [gridConfig]="tcmFilteredWorkOrderBomGridConfig"
+                            [results]="tcmFilteredWorkOrderBomList"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='tcmTransactionOutButton17' type="button" class="btn btn-sm btn-primary"
+                    (click)="hideLocateMaterialModal()">{{vari[0].UPPER_OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Available Material Modal -->
+<div class="modal" id="availableMaterialModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:1140px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].AVAILABLE_MATERIAL}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-4 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel"
+                                    title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut11' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.partNumber" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel"
+                                    title="{{vari[0].PART_DESCRIPTION}}">{{vari[0].PART_DESCRIPTION}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut12' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.partDesc" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" title="{{vari[0].PROJECT}}" >{{vari[0].PROJECT}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut13' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.project" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:9')"/>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" title="{{vari[0].TASK}}">{{vari[0].TASK}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut14' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.task" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" title="{{vari[0].REQUIRED_QUANTITY}}">{{vari[0].REQUIRED_QUANTITY}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut15' class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.transactionQty" />
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-5" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" title="{{vari[0].AVAILABLE_QUANTITY}}">{{vari[0].AVAILABLE_QUANTITY}}</label>
+                            </div>
+                            <div class="col-md-7">
+                                <input id='tcmTransactionOut16' class="form-control" [disabled]="true" [(ngModel)]="availableMaterialAvailableQty" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <tip-grid
+                            [gridContainer]="availableMaterialGridContainer"
+                            [gridConfig]="availableMaterialGridConfig"
+                            [results]="availableMaterialList"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='tcmTransactionOutButton18' type="button" class="btn btn-sm btn-primary"
+                    (click)="hideAvailableMaterialModal()">{{vari[0].UPPER_OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClickedMultiple)="selectWorkOrderFindClickOK($event)"></tip-work-order-find-form>
+<tip-inventory-item-number-find-form *ngIf="inventoryItemNumberFindForm.componentLoaded"
+    [lang]="vari[0]"
+    statusType="IN"
+    (onOkClicked)="selectInventoryItemNumberFindClickOK($event)">
+</tip-inventory-item-number-find-form>
+<tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-transaction-in-and-out-warning *ngIf="transactionInAndOutWarningModal.componentLoaded"
+    [lang]="vari[0]" 
+    (onOkClicked)="transactionInAndOutWarningModalClickOk($event)"
+    (onCancelClicked)="setFocusToMainField()">
+</tip-transaction-in-and-out-warning>

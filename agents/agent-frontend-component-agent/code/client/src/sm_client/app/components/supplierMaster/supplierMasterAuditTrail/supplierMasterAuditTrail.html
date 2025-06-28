@@ -1,0 +1,88 @@
+<!-- --ignore-html-conversion -->
+<div class="modal" #supplierAuditTrailModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">
+                    <span>{{vari[0].SUPPLIER_MASTER_HISTORY}}</span>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <form class="form-inline">
+                            <div class="form-group">
+                                <label >{{vari[0].SUPPLIER}}</label>
+                                <input id='supplierMasterAuditTrail1' type="text" class="form-control" name="none" autocomplete="off" ngDefaultControl [ngModel]="currentSelectedUpperRow?.vname" readonly/>
+                            </div>
+                            <div class="form-group" style="margin-left:5px;">
+                                <label >{{vari[0].REVISION}}  </label>
+                                <input id='supplierMasterAuditTrail2' type="text" class="form-control" name="none" autocomplete="off" ngDefaultControl [ngModel]="currentSelectedUpperRow?.supplierRevision" readonly/>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-4">
+                        <button id='supplierMasterAuditTrailButton1' class="btn btn-primary pull-right" data-dismiss="modal">{{vari[0].UPPER_OK}}</button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <tip-grid #upperListGrid
+                            [gridContainer]="upperListGridContainer"
+                            [gridConfig]="upperListGridConfig"
+                            [stateGenericName]="upperListGenericName"
+                            [gridHelper]="upperListGridHelper"
+                            [results]="upperListGridData"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                    </div>
+                </div>
+                <ul class="nav nav-tabs margin-btn-rows" role="tablist">
+                    <li *ngFor="let tab of tabs"
+                        id="{{'smAuditTrail_' + tab.name}}"
+                        role="presentation" class="tablinks" 
+                        [ngClass]="{'active': currentActiveTab.name == tab.name}"
+                        (click)="loadTab(tab)">
+                        <a attr.title="{{getVariMessage(tab.labelKey)}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <span>{{getVariMessage(tab.labelKey)}}</span>
+                        </a>
+                    </li>
+                </ul>
+                <div id="smAuditTrailCommonTabContent">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tip-grid #lowerListGrid
+                                [gridContainer]="lowerListGridContainer"
+                                [gridConfig]="lowerListGridConfig"
+                                [stateGenericName]="lowerListGenericName"
+                                [gridHelper]="lowerListGridHelper"
+                                [results]="lowerListGridData"
+                                [lang]="vari[0]"
+                                [templates]="[
+                                    {templateName: 'filenameViewTemplate', template: filenameViewTemplate},
+                                ]">
+                            </tip-grid>
+                        </div>
+                        <div *ngIf="currentActiveTab.hasMemoAndAttachment" class="col-sm-12 margin-btn-rows">
+                            <label>{{vari[0].COMMENTS}}</label>
+                            <div contenteditable="false" style="height:83px;overflow-y: auto" readonly class="form-control" [innerHTML]="memoText"></div>
+                            <tip-attachment-bar
+                                [vari]="vari"
+                                [(settings)]="attachmentSettings">
+                            </tip-attachment-bar>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #filenameViewTemplate let-options="options">
+    <div *ngIf="options.data.filename && options.data.dmStatus == 'REL'">
+        {{options.data.filename}}
+        <i class="glyphicon glyphicon-download-alt show-pointer" (click)="showDocumentByRowIndex(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<tip-download-file [vari]="vari"></tip-download-file>

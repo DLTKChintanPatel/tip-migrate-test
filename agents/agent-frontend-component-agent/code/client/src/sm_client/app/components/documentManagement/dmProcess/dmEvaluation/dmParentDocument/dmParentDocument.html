@@ -1,0 +1,404 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="parentDocumentId" class="white-bk">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                    <button id='dmParentDocumentButton1' class="btn btn-sm btn-primary" type="button" name="button" (click)="checkOutPrepare()"
+                        [disabled]="isFromUIConfiguration || !allowCheckOut()" >{{vari[0].CHECK_OUT}}</button>
+                    <button id='dmParentDocumentButton2' class="btn btn-sm btn-primary" type="button" name="button" (click)="checkInPrepare()"
+                        [disabled]="isFromUIConfiguration || !allowCheckIn()">{{vari[0].CHECK_IN}}</button>
+                    <button id='dmParentDocumentButton3' class="btn btn-sm btn-primary" type="button" name="button" (click)="undoCheckOut()"
+                        [disabled]="!allowUndoCheckout()">{{vari[0].UNDO_CHECK_OUT}}</button>
+                    <span *ngIf="useSecuredFileSystemAccess()" [attr.title]="vari[0].IT_IS_PREFERRED_THAT_ALL_DOCUMENTS_CHECKED_OUT_FOR_THIS_DM_TYPE_USE_THIS_DIRECTORY"><label>{{vari[0].PREFERRED_CHECK_OUT_DIRECTORY}}:</label> {{domain.dmData.dmType.defaultDocPath ? domain.dmData.dmType.defaultDocPath : vari[0].NOT_SPECIFIED}}</span>
+                </div>
+                <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
+                    <button id='dmParentDocumentButton4' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isFromUIConfiguration" (click)="viewDocFamily()">{{vari[0].VIEW_DOCUMENT_FAMILY}}</button>
+                    <button id='dmParentDocumentButton5' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].GENERATE_NC}}"
+                        [disabled]="!allowNc()" (click)="generateNc()">{{vari[0].GENERATE_NC}}</button>
+                    <button id='dmParentDocumentButton6' class="btn btn-sm btn-primary" type="button" name="button" title="{{vari[0].TASK_PLANNING}}"
+                        [disabled]="isFromUIConfiguration || !allowTaskPlanning()" (click)="showTaskPlanning()">{{vari[0].TASK_PLANNING}}</button>
+                    <button id='dmParentDocumentButton7' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromUIConfiguration || userData.menuAccessMap.DMfrmDmType651.accessType != 'E' || (domain.dmData && domain.dmData.dmType && (domain.dmData.dmType.businessUnit != userData.businessUnit)) || !userData.isWebAdmin"
+                    (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                    <button id='dmParentDocumentButton8' class="btn btn-sm btn-primary" type="button" name="button" 
+                        [disabled]="isFromUIConfiguration || !allowPrintReportHeader()" (click)="clickDownload(true)">{{vari[0].PRINT}}</button>
+                </div>
+            </div>
+        </div>
+        <tip-admin-ui-drawer 
+            connectWith="#parentDocumentId .tipitem"
+            [elementsArray]="adminDrawerView"
+            [isVisible]="true"
+            [lang]="vari[0]"
+            *ngIf="isFromUIConfiguration && userData.isWebAdmin"
+            [sortableOptions]="sortableOptionsAdminDrawer">
+        </tip-admin-ui-drawer>
+        <div class="row">
+            <div class="col-md-12">
+                <tip-ui-sortable
+                    connectWith="#parentDocumentId .tipitem" 
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="criticalView"
+                    [options]="sortableOptionsCriticalView"
+                    *ngIf="isFromUIConfiguration || (criticalView && criticalView.length > 0)">
+                    <legend class="scheduler-border" [attr.title]="vari[0].DM_PROPERTIES">{{vari[0].DM_PROPERTIES}}</legend>
+                    <div *ngFor="let element of criticalView"
+                        class="tip-ui-sortable-item {{element.width}}"
+                        [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+                <tip-ui-sortable
+                    connectWith="#parentDocumentId .tipitem" 
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="projectView"
+                    [options]="sortableOptionsProjectView"
+                    *ngIf="isFromUIConfiguration || (projectView && projectView.length > 0)">
+                    <legend class="scheduler-border" [attr.title]="vari[0].PROJECT">{{vari[0].PROJECT}}</legend>
+                    <div *ngFor="let element of projectView"
+                        class="tip-ui-sortable-item {{element.width}}"
+                        [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-xs-12 col-sm-6 col-md-8" [hidden]="!(isFromUIConfiguration || (classificationView && classificationView.length > 0))" >
+                <tip-ui-sortable
+                    connectWith="#parentDocumentId .tipitem" 
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="classificationView"
+                    [options]="sortableOptionsClassificationView"
+                    *ngIf="isFromUIConfiguration || (classificationView && classificationView.length > 0)">
+                    <legend class="scheduler-border" [attr.title]="vari[0].DOCUMENT_CLASSIFICATION">{{vari[0].DOCUMENT_CLASSIFICATION}}</legend>
+                    <div *ngFor="let element of classificationView"
+                        class="tip-ui-sortable-item {{element.width}}"
+                        [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            </div>
+            <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                <fieldset class="scheduler-border" [disabled]="keywordDisable()">
+                    <legend class="scheduler-border" [attr.title]="vari[0].ASSOCIATED_KEYS">{{vari[0].ASSOCIATED_KEYS}}</legend>
+                    <div>
+                        <button id='dmParentDocumentButton9' class="btn" [attr.title]="vari[0].NEW" (click)="addKeywordRelation()" [disabled]="keywordGridEdited">
+                            <i class="glyphicon glyphicon-plus noMargin"></i>
+                        </button>
+                        <button id='dmParentDocumentButton10' class="btn" [attr.title]="vari[0].DELETE" (click)="deleteKeywordRelation()" [disabled]="keywordGridEdited && dmDocumentToKeywordList.length > 0">
+                            <i class="glyphicon glyphicon-minus noMargin"></i>
+                        </button>
+                        <button id='dmParentDocumentButton11' class="btn" [attr.title]="vari[0].SAVE" (click)="saveKeywordRelation()" [disabled]="!keywordGridEdited">
+                            <i class="glyphicon glyphicon-ok noMargin"></i>
+                        </button>
+                        <button id='dmParentDocumentButton12' class="btn" [attr.title]="vari[0].CANCEL" (click)="cancelKeywordChanges()" [disabled]="!keywordGridEdited">
+                            <i class="glyphicon glyphicon-remove noMargin"></i>
+                        </button>
+                    </div>
+                    <tip-grid 
+                        #keyWordDmGrid
+                        [gridContainer]="keywordDmGridContainer"
+                        [gridConfig]="keywordDmGridConfig"
+                        [lang]="vari[0]"
+                        [results]="dmDocumentToKeywordList"
+                        [templates]="[
+                            {templateName: 'keyWordViewTemplate', template: keyWordViewTemplate},
+                            {templateName: 'keyWordEditTemplate', template: keyWordEditTemplate},
+                        ]">
+                    </tip-grid>                    
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <tip-ui-sortable
+                    connectWith="#parentDocumentId .tipitem" 
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="linkView"
+                    [options]="sortableOptionsLinkView"
+                    *ngIf="isFromUIConfiguration || (linkView && linkView.length > 0)">
+                    <legend class="scheduler-border" [attr.title]="vari[0].AUTO_LINK">{{vari[0].AUTO_LINK}}</legend>
+                    <div *ngFor="let element of linkView"
+                        class="tip-ui-sortable-item {{element.width}}"
+                        [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <tip-ui-sortable
+                    connectWith="#parentDocumentId .tipitem" 
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="confManagementView"
+                    [options]="sortableOptionsConfManagementView"
+                    *ngIf="isFromUIConfiguration || (confManagementView && confManagementView.length > 0)">
+                    <legend class="scheduler-border" [attr.title]="vari[0].CONFIGURATION_MANAGEMENT">{{vari[0].CONFIGURATION_MANAGEMENT}}</legend>
+                    <div *ngFor="let element of confManagementView"
+                        class="tip-ui-sortable-item {{element.width}}"
+                        [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            </div>
+            <div class="col-md-6">
+                <tip-ui-sortable
+                    connectWith="#parentDocumentId .tipitem" 
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="nonconfomView"
+                    [options]="sortableOptionsNonconformView"
+                    *ngIf="isFromUIConfiguration || (nonconfomView && nonconfomView.length > 0)">
+                    <legend class="scheduler-border" [attr.title]="vari[0].NONCONFORMANCE">{{vari[0].NONCONFORMANCE}}</legend>
+                    <div *ngFor="let element of nonconfomView"
+                        class="tip-ui-sortable-item {{element.width}}"
+                        [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            </div>
+        </div>
+        <div class="margin-betn-divs" *ngIf="isFromUIConfiguration && userData.isWebAdmin">
+            <i class="fa fa-lock"></i>&nbsp;<label>{{vari[0].V_TYPE_LOCKED}}</label><br/>
+            <i class="fa fa-eye"></i>&nbsp;<label>{{vari[0].V_TYPE_LOOKUP}}</label><br/>
+            <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{vari[0].V_TYPE_ALLOW_NULL}}</label><br/>
+            <i class="fa fa-registered"></i>&nbsp;<label>{{vari[0].V_TYPE_REQUIRED}}</label><br/>
+            <i class="fa fa-shield"></i>&nbsp;<label>{{vari[0].V_TYPE_VALIDATE}}</label><br/>
+            &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_OFF}}</label><br/>
+            &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_DISABLED}}</label><br/>
+        </div>
+    </div>
+</div>
+
+<!-- Check out modal -->
+<div class="modal" id="checkOutModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
+        </div>
+        <div class="modal-content" *ngIf="!isFromUIConfiguration">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vari[0].NOTE_DIRECTORY_PATH}}</div>
+                <div class="row">{{vari[0].DO_YOU_WISH_TO_CONTINUE}}</div>
+                <div class="row" style="margin-left: 15px; margin-right: 15px;" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">
+                    <div class="row">{{vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
+                    <div class="row">
+                        <dx-html-editor id='dmParentDocumentHTMLEditor1' #checkOutCommentsContainer
+                            [(value)]="agingCommentModel"
+                            [readOnly]="false"
+                            [height]="250"
+                        ></dx-html-editor>
+                    </div>
+                </div>
+                <div class="row">{{vari[0].NOTE_THE_PREFERRED_DIRECTORY_LOCATION_FOR_THIS_DM_TYPE}}:</div>
+                <div class="row"><input id='dmParentDocument1' type="text" class="form-control" [(ngModel)]="domain.dmData.dmType.defaultDocPath" [disabled]="true"></div>
+            </div>
+            <div class="modal-footer">
+                <button id='dmParentDocumentButton13' type="button" class="btn btn-primary" (click)="agingCommentModel = ''" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">{{vari[0].RESTORE}}</button>
+                <button id='dmParentDocumentButton14' type="button" class="btn btn-default" (click)="checkOutModalOk()">{{vari[0].OK}}</button>
+                <button id='dmParentDocumentButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="checkOutModalCancel()">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Check in modal -->
+<div class="modal" id="checkInModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
+        </div>
+        <div class="modal-content" *ngIf="!isFromUIConfiguration">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vari[0].CHECK_IN_MESSAGE}}</div>
+                <div class="row">{{vari[0].DO_YOU_WISH_TO_CONTINUE}}</div>
+                <div class="row" style="margin-left: 15px; margin-right: 15px;" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">
+                    <div class="row">{{vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
+                    <div class="row">
+                        <dx-html-editor id='dmParentDocumentHTMLEditor2' #checkInCommentsContainer
+                            [(value)]="agingCommentModel"
+                            [readOnly]="false"
+                            [height]="250"
+                        ></dx-html-editor>
+                    </div>
+                </div>
+                <div class="row">{{vari[0].NOTE_THE_DM_DOCUMENT_IS_CHECKED_OUT_AT}}:</div>
+                <div class="row"><input id='dmParentDocument2' type="text" class="form-control" [(ngModel)]="domain.dmData.dmRecord.checkedoutDocPath" [disabled]="true"></div>
+            </div>
+            <div class="modal-footer">
+                <button id='dmParentDocumentButton16' type="button" class="btn btn-primary" (click)="agingCommentModel = ''" [hidden]="domain.dmData.dmType?.promptForCommentsStatus != 'T'">{{vari[0].RESTORE}}</button>
+                <button id='dmParentDocumentButton17' type="button" class="btn btn-default" (click)="checkInModalOk()">{{vari[0].OK}}</button>
+                <button id='dmParentDocumentButton18' type="button" class="btn btn-primary" data-dismiss="modal" (click)="checkInModalCancel()">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Undo check out modal -->
+<div class="modal" id="undoCheckOutModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
+        </div>
+        <div class="modal-content" *ngIf="!isFromUIConfiguration">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vari[0].CHECK_IN_MESSAGE}}</div>
+                <div class="row">{{vari[0].DO_YOU_WISH_TO_CONTINUE}}</div>
+                <div class="row">{{vari[0].NOTE_THE_DM_DOCUMENT_IS_CHECKED_OUT_AT}}:</div>
+                <div class="row"><input id='dmParentDocument3' type="text" class="form-control" [(ngModel)]="domain.dmData.dmRecord.checkedoutDocPath" [disabled]="true"></div>
+            </div>
+            <div class="modal-footer">
+                <button id='dmParentDocumentButton19' type="button" class="btn btn-default" (click)="undoCheckOutModalOk()">{{vari[0].OK}}</button>
+                <button id='dmParentDocumentButton20' type="button" class="btn btn-primary" data-dismiss="modal" (click)="undoCheckOutModalCancel()">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CDocument File Status Info -->
+<div class="modal" id="agingMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-header">
+            <h5 class="modal-title text-center">{{vari[0].DOCUMENT_FILE_STATUS_INFO}}</h5>
+        </div>
+        <div class="modal-content" *ngIf="!isFromUIConfiguration">
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-left: 15px; margin-right: 15px;">
+                    <div class="row">{{vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
+                    <div class="row">
+                        <dx-html-editor id='dmParentDocumentHTMLEditor3' #agingCommentsContainer
+                            [(value)]="agingCommentModel"
+                            [readOnly]="false"
+                            [height]="250"
+                        ></dx-html-editor>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='dmParentDocumentButton21' type="button" class="btn btn-primary" (click)="agingCommentModel = ''">{{vari[0].RESTORE}}</button>
+                <button id='dmParentDocumentButton22' type="button" class="btn btn-default" (click)="agingCommentClickOk()">{{vari[0].OK}}</button>
+                <button id='dmParentDocumentButton23' type="button" class="btn btn-primary" data-dismiss="modal" (click)="agingCommentModel = ''">{{vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning for Checkout -->
+<div class="modal" id="warningMessYesNoCheckout" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel" style="margin-top: 160px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <label><input id='dmParentDocument4' type="checkbox" [(ngModel)]="domain.doNotWarnOnCheckout"> {{vari[0].DO_NOT_SHOW_THIS_MESSAGE_AGAIN}}</label>
+                <button id='dmParentDocumentButton24' type="button" class="btn btn-default" [attr.title]="vari[0].YES" (click)="checkOutPrepareLegacy(true)">
+                    <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
+                </button>
+                <button id='dmParentDocumentButton25' type="button" class="btn btn-primary" [attr.title]="vari[0].NO" (click)="checkOutCancelLegacy()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Modal to View Document Family-->
+<div class="modal" id="dmViewDocumentFamily" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].VIEW_DOC_FAMILY}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;" *ngIf="!isFromUIConfiguration"   >
+                <div class="row">
+                    <div class="{{chartWidth}}">
+                        <div class="white-bk">
+                            <div class="row" style="margin-bottom: 5%">
+                                    <div class="col-lg-4 col-md-4 col-sm-4">
+                                    <label for="showTreeView">{{vari[0].PARENT_DM_NUMBER}}</label>
+                                        <input type="input" id="parentDmNumber" [(ngModel)]="parentDmNumber" style="width: 55px;"
+                                            readonly>
+                                </div>
+                                    <div class="col-lg-4 col-md-4 col-sm-4">
+                                        <input type="radio" id="showTreeView" name="switchView" [(ngModel)]="showChartView"
+                                            value="true" (ngModelChange)="showNodeView()" checked>
+                                    <label for="showTreeView">{{vari[0].SHOW_TREE_VIEW}}</label>
+                                    </div>
+                                    <div class="col-lg-4 col-md-4 col-sm-4">
+                                        <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView"
+                                            value="false" (ngModelChange)="showNodeView()">
+                                    <label for="showNodeView">{{vari[0].SHOW_NODE_VIEW}}</label>
+                                </div>
+                            </div>
+                            <hr/>
+                            <div id="showChart" [hidden]="showChartView == 'false'">
+                                <tip-tree-list
+                                    [treeListConfig]="treeListOptions"
+                                    [treeListContainer]="treeViewListGridContainer"
+                                    [results]="dmTreeGridList">
+                                </tip-tree-list>
+                            </div>
+                            <div id="showNode" [hidden]="showChartView == 'true'">
+                                <tip-node-view></tip-node-view>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <div class="row">
+                                <div class="pull-right">
+                                        <button id='dmParentDocumentButton26' type="button" class="btn btn-primary" style="margin-right: 15px;"
+                                            data-dismiss="modal" [attr.title]="vari[0].OK">
+                                        <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #keyWordViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!screenIsViewOnly || keywordEditable" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openKeyword()"></i>
+    </div>
+</ng-template>
+
+<ng-template #keyWordEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.keyword"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="keywordChanged($event)">
+        </dx-text-box>
+        <i *ngIf="!screenIsViewOnly || keywordEditable" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openKeyword()"></i>
+    </div>
+</ng-template>
+
+<!--Find Forms -->
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-program-find-form [lang]="vari[0]" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+<tip-department-find-form [lang]="vari[0]" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+<tip-dm-category-find-form [lang]="vari[0]" *ngIf="dmCategoryFindForm.componentLoaded" [type]="domain.dmData.dmType.dmTypeCode" (onOkClicked)="dmCategoryFindFormGridClickOK($event)"></tip-dm-category-find-form>
+<tip-product-group-find-form [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
+<tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
+<tip-keyword-find-form [lang]="vari[0]" *ngIf="keywordFindForm.componentLoaded" (onOkClicked)="keywordFindFormGridClickOK($event)"></tip-keyword-find-form>
+<tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-fracas-identifier-find-form [lang]="vari[0]" *ngIf="fracasIdentifierFindForm.componentLoaded" (onOkClicked)="fracasIdentifierFindFormGridClickOK($event)"></tip-fracas-identifier-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="linkedNcCreationPrompt.componentLoaded" (createLinkedNcCallback)="createLinkedNcCallback($event)"></tip-linked-nc-creation-prompt>
+<tip-download-file [vari]="vari"></tip-download-file>
+<tip-file-form *ngIf="fileForm.componentLoaded" [lang]="vari[0]" [fileParams]="fileParams" (onSubmitClicked)="submitFiles($event)"></tip-file-form>

@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields class="row">
+        <div class="col-sm-6">
+            <div class="row equal-margin">
+                <div class="col-sm-12">
+                    <label>{{vari[0].SOURCE_CODE}}</label>
+                    <input id='sourceCodeQuery1' type="text" maxlength="10" class="form-control" [(ngModel)]="domain.queryData.sourceCode" capitalize="true" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].SOURCE_CODE, 'Source_Code', '04f7c152cb8437dec462b83ef7bec00133c8c65959c7322c41fe8efd275d22e7:0')" />
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-sm-12">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input id='sourceCodeQuery2' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.sourceDesc" name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '04f7c152cb8437dec462b83ef7bec00133c8c65959c7322c41fe8efd275d22e7:1')" />
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</tip-code-maintenance-query>

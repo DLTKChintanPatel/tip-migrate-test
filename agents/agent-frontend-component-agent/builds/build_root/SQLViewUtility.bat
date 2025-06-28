@@ -1,0 +1,1 @@
+start javaw -jar SQLViewUtility.jar

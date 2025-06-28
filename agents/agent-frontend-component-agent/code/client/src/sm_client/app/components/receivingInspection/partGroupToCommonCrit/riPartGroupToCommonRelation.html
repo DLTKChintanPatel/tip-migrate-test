@@ -1,0 +1,61 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-4">
+            <h4>{{vari[0].PART_GROUP_TO_COMMON_RELATION}}</h4>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <button id='riPartGroupToCommonRelationButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='riPartGroupToCommonRelationButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='riPartGroupToCommonRelationButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='riPartGroupToCommonRelationButton4' class="btn" title="End" [disabled]="!allowNext()"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-5 col-sm-5">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>{{ vari[0].PART_GROUP}}</label>
+                </div>
+                <div class="col-md-5">
+                    <input id='riPartGroupToCommonRelation1' type="text"  class="form-control" [(ngModel)]="domain.getCurrentPartGroupData().partGroup" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener( vari[0].PART_GROUP, 'Part_Group', '35d18695614b2b3193de8aaf793d5531e6bd7742828788ac765b8319c8cecedb:0')" >
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 col-sm-5">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>{{ vari[0].DESCRIPTION}}</label>
+                </div>
+                <div class="col-md-7"><!--ng-model=""-->
+                    <input id='riPartGroupToCommonRelation2' type="text" class="form-control" [(ngModel)]="domain.getCurrentPartGroupData().partGroupDesc" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '35d18695614b2b3193de8aaf793d5531e6bd7742828788ac765b8319c8cecedb:1')" >
+                </div >
+            </div>
+        </div>
+    </div>
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="partGroupToCommonQuery" role="presentation" uiSrefActive="active" style="max-width:6em">
+                <a id="opCommonQuery" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.ripartgrouptocommonrelation.ripartgroupquery"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].QUERY}}
+                </a>
+            </li>
+            <li id="partGroupList" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="op_code_list" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" uiSref="app.ripartgrouptocommonrelation.ripartgrouplist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].LIST}}
+                </a>
+            </li>
+            <li id="commonCriteriaRelation" role="presentation" uiSrefActive="active" style="max-width:15em">
+                <a id="criteriaRelation" attr.title="{{vari[0].COMMON_CRITERIA_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.ripartgrouptocommonrelation.ripartgrouptocommoncrit"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vari[0].COMMON_CRITERIA_RELATION}}
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+<ui-view></ui-view>

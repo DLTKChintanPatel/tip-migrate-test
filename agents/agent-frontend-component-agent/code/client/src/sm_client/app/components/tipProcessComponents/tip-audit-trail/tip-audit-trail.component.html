@@ -1,0 +1,65 @@
+<!-- --ignore-html-conversion -->
+<div #auditTrailGrid class="modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button id='tip-audit-trail.componentButton1' type="button" class="close" data-dismiss="modal" (click)="closeAuditTrail()">&times;</button>
+                <h4 class="modal-title">{{vari[0].AUDIT_TRAIL}}</h4>
+            </div>
+            <div class="modal-body">
+                {{auditTrailWarningMessage}}
+                <div class="row">
+                    <div class="col-md-12" *ngFor="let item of allAuditTrails; let i = index">
+                        <div class="panel panel-default panel-border" id="panel1{{i}}">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" role="button" href="#auditTrailCollapse{{i}}" class="collapsed">{{vari[0][auditTrailGridHeaders[i]] ? vari[0][auditTrailGridHeaders[i]] : auditTrailGridHeaders[i]}}</a>
+                                </h4>
+                            </div>
+                            <div id="auditTrailCollapse{{i}}" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <tip-grid
+                                        #auditGrid
+                                        [gridContainer]="auditTrailGridContainers[i]"
+                                        [gridConfig]="auditTrailGridConfigs[i]"
+                                        [results]="auditTrailGridData[i]"
+                                        [lang]="vari[0]"
+                                        [gridHelper]="auditTrailGridHelpers[i]"
+                                    ></tip-grid>
+                                    <div class="row" [hidden]="auditTrailModule !== 'IP' || i != 0">
+                                        <div class="col-md-12">
+                                            <label class="wrap-lablel equal-margin" title="{{vari[0].REVERSAl_CLOSURE_EDIT_COMMENT}}">{{vari[0].REVERSAl_CLOSURE_EDIT_COMMENT}}</label>
+                                            <dx-html-editor id='tip-audit-trail.componentHTMLEditor1' #editReversalCommentMemoContainer
+                                                [(value)]="editReversalCommentMemoText"
+                                                [readOnly]="true"
+                                            ></dx-html-editor>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12" *ngFor="let memo of auditTrailMemoAttach[i]">
+                                        <div class="slimAttachmentBar">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <label>{{vari[0][memo.caption]}}</label>
+                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" [innerHTML]="memo.memoText" 
+                                                        class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
+                                                    <tip-attachment-bar [settings]="memo.attachmentSettings" [vari]="vari"></tip-attachment-bar>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-6 col-md-4" *ngIf="auditCustomElementListByAuditIndex && auditCustomElementListByAuditIndex.size > 0">
+                                        <div *ngFor="let element of getCustomElementList(i)">
+                                            <br>
+                                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

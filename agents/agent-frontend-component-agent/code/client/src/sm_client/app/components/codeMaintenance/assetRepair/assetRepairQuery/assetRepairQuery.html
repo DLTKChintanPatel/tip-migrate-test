@@ -1,0 +1,163 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-query [domain]="domain">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    </tip-code-maintenance-query-button-row>
+
+    <div queryFields>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
+                    <input type="text" id="repairAssetNumber" class="form-control" [(ngModel)]="domain.queryData.toolNum" (blur)="validateAssetNumber()" capitalize="true" name="assetNumber" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number')"><span (click)="openToolNumberFindForm('toolNum')"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].WORK_ORDER}}</label>
+                    <input id='assetRepairQuery1' type="text" list="workOrderMRUList" class="form-control" [(ngModel)]="domain.queryData.workOrder" capitalize="true" name="workOrder" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:2')">
+                    <datalist id="workOrderMRUList">
+                        <option *ngFor="mruData in workOrderMRUValues" value="{{mruData}}"></option>
+                    </datalist>
+                    <span (click)="openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].DATE_REPAIR_STARTED}}</label>
+                    <tip-date-field
+                        inputId="assetRepairQuery2"
+                        className="form-control"
+                        [(value)]="domain.queryData.repairStartDate"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_REPAIR_STARTED, 'Date_Repair_Started', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:3')">
+                    </tip-date-field>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" >{{vari[0].REPAIR_HOURS}}</label>
+                    <input type="text" validate-number  maxlength="4" class="form-control" [(ngModel)]="domain.queryData.repairHrs" name="repairHrs" id="repairHrs"
+                    (focus)="helpModalListener(vari[0].REPAIR_HOURS, 'Repair_Hours', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:4')">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].DATE_REPAIR_COMPLETED}}</label>
+                    <tip-date-field
+                        inputId="assetRepairQuery3"
+                        className="form-control"
+                        [(value)]="domain.queryData.repairEndDate"
+                        (onFocusIn)="helpModalListener(vari[0].DATE_REPAIR_COMPLETED, 'Date_Repair_Completed', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:5')">
+                    </tip-date-field>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].REPAIR_COST}}</label>
+                    <input type="text" validate-number min=-99999999999.9999 max=99999999999.9999 integerLen=11 floatLen=4 name="repairCost" oninput="makeValidFloatingPointData(this, this.getAttribute('integerLen'), this.getAttribute('floatLen'))" class="form-control" [(ngModel)]="domain.queryData.repairCost" id="repairCost"
+                    (focus)="helpModalListener(vari[0].REPAIR_COST, 'Repair_Cost', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:6')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].REPAIR_CODE}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.repairCode" name="repairCode" id="repairCode"
+                    (focus)="helpModalListener(vari[0].REPAIR_CODE, 'Repair_Code', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:7')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
+                    <input id='assetRepairQuery4' type="text" class="form-control" [(ngModel)]="domain.queryData.loginid" toLowerCase="true" name="loginId" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:8')" >
+                    <span (click)="openLoginIdFindForm()"style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].REPAIRED_BY}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.repairedBy" id="toolClassDesc" name="repairedBy" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].REPAIRED_BY, 'Repaired_By', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:9')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].NC_NUMBER}}</label>
+                    <input id='assetRepairQuery5' type="text" validate-number class="form-control" [(ngModel)]="domain.queryData.ncsn" name="ncNumber"
+                    (focus)="helpModalListener(vari[0].NC_NUMBER, 'NC_Number', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:10')" >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].CATEGORY_CODE}}</label>
+                    <input id='assetRepairQuery6' type="text" class="form-control" [(ngModel)]="domain.queryData.categoryCode" capitalize="true" name="categoryCode" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:11')" >
+                    <span (click)="openCategoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].PO_NUMBER}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.purchaseOrder" id="poNumber" name="poNumber" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:12')" >
+                    <span (click)="openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].REPLACED_BY_TOOL_NUMBER}}</label>
+                    <input id='assetRepairQuery7' type="text" class="form-control" [(ngModel)]="domain.queryData.replaceByToolNum" capitalize="true" name="replacedByToolNumber" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].REPLACED_BY_TOOL_NUMBER, 'Replaced_By_Tool_Number', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:13')" >
+                    <span (click)="openToolNumberFindForm('replaceByToolNum')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <fieldset class="scheduler-border">
+                    <div class="row equal-margin form-group-checkbox">
+                        <dx-check-box id="ncRequired" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.ncRequired" text="{{vari[0].NONCONFORMANCE_REQ}}"
+                    name="ncRequiredChkBox" (focus)="helpModalListener(vari[0].NONCONFORMANCE_REQ, 'Nonconformance_Required')"></dx-check-box>
+                    </div>
+                    <div class="row equal-margin form-group-checkbox">
+                        <dx-check-box id="replaceActionRequired" (onValueChanged)="checkBoxToggled($event)" [(value)]="domain.queryData.replaceAction" text="{{vari[0].REPLACEMENT_ACTION}}"
+                    name="replaceActionRequiredChkBox" (focus)="helpModalListener(vari[0].REPLACEMENT_ACTION, 'Replacement_Action', '905791ade220a10a6827f6851c19918dab82dc14e0c84c28fa35993536d63674:14')"></dx-check-box>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</tip-code-maintenance-query>
+
+<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="workOrderFindOkClicked($event)"></tip-work-order-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-po-number-find-form [lang]="vari[0]" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+<tip-category-code-find-form [lang]="vari[0]" (onOkClicked)="categoryCodeFindFormGridClickOK($event)"></tip-category-code-find-form>

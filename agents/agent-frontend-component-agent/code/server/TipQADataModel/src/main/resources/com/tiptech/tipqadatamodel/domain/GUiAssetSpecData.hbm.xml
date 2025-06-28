@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GUiAssetSpecData" table="G_UI_ASSET_SPEC_DATA" optimistic-lock="version">
+        <id name="GUiAssetSepecDataPk" type="long">
+            <column name="G_UI_ASSET_SPEC_DATA_PK" precision="10" scale="0" />
+            <generator class="native">
+                <param name="sequence">G_UI_ASSET_SPEC_DATA_SEQ</param>
+            </generator>
+        </id>
+        <property name="GUiCustomRecordsPk" type="long">
+            <column name="G_UI_CUSTOM_RECORDS_PK" precision="10" scale="0" not-null="true">
+                <comment>To relate with corresponding Custom Record row.</comment>
+            </column>
+        </property>
+        <property name="GUiElementsId" type="long">
+            <column name="G_UI_ELEMENTS_ID" precision="10" scale="0" not-null="true">
+                <comment>Associated Data Segment Element ID.</comment>
+            </column>
+        </property>
+        <property name="screenName" type="string">
+            <column name="SCREEN_NAME" length="80" not-null="true">
+                <comment>Applicable Screen.</comment>
+            </column>
+        </property>
+        <property name="rowId" type="long">
+            <column name="ROW_ID" precision="10" scale="0" not-null="true">
+                <comment>To uniquely identify each Asset Group row.</comment>
+            </column>
+        </property>
+        <property name="groupNo" type="long">
+            <column name="GROUP_NO" precision="10" scale="0" not-null="true">
+                <comment>Unique Identifier for each Group.</comment>
+            </column>
+        </property>
+        <property name="groupName" type="string">
+            <column name="GROUP_NAME" length="80" not-null="true">
+                <comment>Group Name of Asset Capture.</comment>
+            </column>
+        </property>
+        <property name="isRequired" type="string">
+            <column name="IS_REQUIRED" length="1" not-null="true" default="'F'">
+                <comment>Based on this, the input of Asset Capture will be required or not.</comment>
+            </column>
+        </property>
+        <property name="assetValue" type="string">
+            <column name="ASSET_VALUE" length="80">
+                <comment>Asset Family / Asset Number.</comment>
+            </column>
+        </property>
+        <property name="whoModified" type="string">
+            <column name="WHO_MODIFIED" length="8">
+                <comment>Login ID of who modified record.</comment>
+            </column>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column name="DATE_MODIFIED">
+                <comment>Date modified.</comment>
+            </column>
+        </property>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "G_UI_ASSET_SPEC_DATA_PK" ON "G_UI_ASSET_SPEC_DATA" ("G_UI_ASSET_SPEC_DATA_PK")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "G_UI_ASSET_SPEC_DATA001" ON "G_UI_ASSET_SPEC_DATA" ("G_UI_CUSTOM_RECORDS_PK", "G_UI_ELEMENTS_ID", "SCREEN_NAME", "ROW_ID")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "G_UI_ASSET_SPEC_DATA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER "G_UI_ASSET_SPEC_DATA_TRG" BEFORE INSERT ON G_UI_ASSET_SPEC_DATA FOR EACH ROW  WHEN ((NEW.G_UI_ASSET_SPEC_DATA_PK IS NULL) OR (NEW.G_UI_ASSET_SPEC_DATA_PK = 0)) BEGIN :NEW.G_UI_ASSET_SPEC_DATA_PK := G_UI_ASSET_SPEC_DATA_SEQ.NEXTVAL; END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+</hibernate-mapping>

@@ -1,0 +1,492 @@
+<!-- --ignore-html-conversion --> 
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
+                <input id='operationCodeDetails1' type="text" class="form-control" [(ngModel)]="dateModified" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:0')" >    
+            </div>
+            <div>
+                <div class="equal-margin">
+                    <hr class="sqm-hr">
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" attr.title="{{vari[0].GENERAL}}">{{vari[0].GENERAL}}</label>
+                </div>
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].OPERATION_CODE}}">{{vari[0].OPERATION_CODE}}</label>
+                    <input type="text" id="operationCodeField" class="form-control uppercase" [(ngModel)]="operationRecord.operationCode" maxlength="15" (ngModelChange)="dataModified()"
+                    [readonly]="screenIsViewOnly || isPlanApproved || operationRecord.revision > 0"  name="operationCodeField" autocomplete="off" capitalize="true"
+                    (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:1')" >
+                </div>
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                    <input id='operationCodeDetails2' type="text" maxlength="60" class="form-control" [(ngModel)]="operationRecord.operationDesc" (ngModelChange)="dataModified()"
+                    [readonly]="screenIsViewOnly || isPlanApproved" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:2')">
+                </div>
+                <div class=" equal-margin has-feedback">
+                    <label>{{vari[0].ROUTE_CODE }}</label>
+                    <input id='operationCodeDetails3' type="text" maxlength="50" [(ngModel)]="operationRecord.routeCode" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
+                    [readonly]="screenIsViewOnly || isPlanApproved" (ngModelChange)="dataModified()"  capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:3')" />
+                    <span (click)="!screenIsViewOnly && openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="equal-margin">
+                    <label>{{vari[0].OPERATION_METHOD }}</label>
+                    <select id='operationCodeDetailsDropdown1' [(ngModel)]="operationRecord.launchExternalType" class="form-control" [disabled]="screenIsViewOnly || isPlanApproved"
+                     [disabled]="screenIsViewOnly" (ngModelChange)="dataModified(); operationMethodChanged();"
+                    (focus)="helpModalListener(vari[0].OPERATION_METHOD, 'Operation_Method', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:4')">
+                        <option *ngFor="let item of operationMethodList | keyvalue" [value]="item.key">{{item.value}}</option>
+                    </select>
+                </div>
+                <div >
+                    <input id='operationCodeDetails4' type="checkbox" [(ngModel)]="operationRecord.reworkStep" [disabled]="screenIsViewOnly || isPlanApproved" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                    (focus)="helpModalListener(vari[0].REWORK_STEP, 'Rework', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:5')"/>
+                    <label>{{vari[0].REWORK_STEP}}</label>
+                </div>
+                <div>
+                    <input id='operationCodeDetails5' type="checkbox" [(ngModel)]="operationRecord.useForFaiProcessing"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="screenIsViewOnly || isPlanApproved" (ngModelChange)="dataModified()"
+                    (focus)="helpModalListener(vari[0].USE_FOR_FAI_PROCESSING, 'Use_for_FAI_Processing', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:6')" />
+                    <label>{{vari[0].USE_FOR_FAI_PROCESSING}}</label>
+                </div>          
+            </div>
+            <div>
+                <div class="equal-margin">
+                    <hr class="sqm-hr">
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" attr.title="{{vari[0].OPERATION_TYPE}}">{{vari[0].OPERATION_TYPE }}</label>
+                </div>
+    
+                <div>
+                    <input id='operationCodeDetails6' type="checkbox" [(ngModel)]="operationRecord.opControlFromHost"  [disabled]="screenIsViewOnly || isPlanApproved || operationRecord.launchExternalType == 'P'"
+                    tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].FROM_HOST, 'Operation_Control_GB', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:7')"/>
+                    <label> {{vari[0].FROM_HOST}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails7' type="checkbox" [(ngModel)]="operationRecord.opControlManufacturing" [disabled]="screenIsViewOnly || isPlanApproved || operationRecord.launchExternalType == 'P'"
+                    tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].MANUFACTURING, 'Operation_Control_GB', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:8')" />
+                    <label> {{vari[0].MANUFACTURING}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails8' type="checkbox" [(ngModel)]="operationRecord.opControlInspection"  [disabled]="screenIsViewOnly || isPlanApproved || operationRecord.launchExternalType == 'P'"
+                    tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].INSPECTION, 'Operation_Control_GB', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:9')" />
+                    <label> {{vari[0].INSPECTION}}</label>
+                </div>
+                <div>
+                    <input id='operationCodeDetails9' type="checkbox" [(ngModel)]="operationRecord.opControlOsp" [disabled]="screenIsViewOnly || isPlanApproved || operationRecord.launchExternalType == 'P'"
+                    tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].OSP, 'Operation_Control_GB', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:10')" />
+                    <label> {{vari[0].OSP}}</label>
+                </div>
+                <div>
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].OPERATION_WITNESS}}">{{vari[0].OPERATION_WITNESS}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div>
+                                        <label>{{vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
+                                    </div>
+                                    <div>
+                                        <select id='operationCodeDetailsDropdown2' class="form-control"[(ngModel)]="operationRecord.reqSfeWitness" [disabled]="disableSfeOpWitnessRequired() || isFieldReadOnlyOnViewOnlyScreen()" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:11')">
+                                            <option *ngFor="let witnessReqSelect of reqSfeWitnessList" [value]="witnessReqSelect.id">{{witnessReqSelect.name}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>{{vari[0].APPROVAL_GROUP }}</label>
+                                    <input type="text" id="approvalGroupField" maxlength="8" [(ngModel)]="operationRecord.approvalGroup" class="form-control" name="approvalGroupField"
+                                    [disabled]="disableSfeOpWitnessRequired() || operationRecord.reqSfeWitness === 'N' || isFieldReadOnlyOnViewOnlyScreen(true)" capitalize="true" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Approval_Group', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:12')" />
+                                    <span (click)="openApprovalGroupFindForm('approvalGroup')" class="form-control-feedback"
+                                        style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" >
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>{{vari[0].WITNESS_EMAIL_TEMPLATE }}</label>
+                                    <input type="text" id="witnessEmailTemplt" maxlength="100" [(ngModel)]="operationRecord.witnessEmailTemplt" 
+                                    [disabled]="disableSfeOpWitnessRequired() || operationRecord.reqSfeWitness === 'N' || isFieldReadOnlyOnViewOnlyScreen()"
+                                    class="form-control" name="witnessEmailTemplt" (ngModelChange)="dataModified()" 
+                                     />
+                                    <span class="form-control-feedback" 
+                                        style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px"
+                                        (click)="openNotificationTemplateFind('witnessEmailTemplt')" >
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                    </fieldset>
+                </div>
+                <div>
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" attr.title="{{vari[0].ACTION_ITEM_ASSIGNMENT_NOTIFICATION}}">{{vari[0].ACTION_ITEM_ASSIGNMENT_NOTIFICATION}}</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div>
+                                        <label>{{vari[0].ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM}}</label>
+                                    </div>
+                                    <div>
+                                        <select id='operationCodeDetailsDropdown3' class="form-control" [(ngModel)]="operationRecord.alwProcOpenActionItem" [disabled]="disableAllowProcessActionItemField() || isFieldReadOnlyOnViewOnlyScreen()" (ngModelChange)="dataModified()">
+                                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>{{vari[0].APPROVAL_GROUP }}</label>
+                                    <input type="text" id="inspectApprovalGrp" maxlength="8" 
+                                    [(ngModel)]="operationRecord.inspectApprovalGrp" class="form-control" name="inspectApprovalGrp"
+                                    [disabled]="disableInspectAssignmentGrpBox() || isFieldReadOnlyOnViewOnlyScreen(true)" capitalize="true" (ngModelChange)="dataModified()" />
+                                    <span class="form-control-feedback" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px"
+                                        (click)="openApprovalGroupFindForm('inspectApprovalGrp')" >
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>{{vari[0].ACTION_ITEM_EMAIL_TEMPLATE }}</label>
+                                    <input type="text" id="actionItemEmailTemplt" maxlength="100" class="form-control"
+                                        [disabled]="disableInspectAssignmentGrpBox() || isFieldReadOnlyOnViewOnlyScreen()" 
+                                        [(ngModel)]="operationRecord.actionItemEmailTemplt" 
+                                        name="actionItemEmailTemplt" (ngModelChange)="dataModified()" />
+                                    <span class="form-control-feedback" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px"
+                                        (click)="openNotificationTemplateFind('actionItemEmailTemplt')" >
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
+                                </div>
+                            </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">  
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                <input id='operationCodeDetails10' type="text" maxlength="8" class="form-control" [(ngModel)]="operationRecord.whoModified" readonly name="none" autocomplete="off"
+                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:13')">    
+            </div>
+            <div>
+                <div class="equal-margin">
+                    <hr class="sqm-hr ">
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" attr.title="{{vari[0].OPERATION_CONTROL}}">{{vari[0].OPERATION_CONTROL}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails11' type="checkbox" [(ngModel)]="operationRecord.warnOfOpenNc" [disabled]="screenIsViewOnly || isPlanApproved" tipTrueFalseValue trueValue="T" falseValue="F"
+                    (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS, 'WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:14')" />
+                    <label>{{vari[0].WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails12' type="checkbox" [(ngModel)]="operationRecord.allowProWOpennc" [disabled]="screenIsViewOnly || isPlanApproved" tipTrueFalseValue trueValue="T" falseValue="F"
+                    (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER, 'Allow_Process_with_Open_NCs', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:15')" />
+                    <label>{{vari[0].ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails13' type="checkbox" [(ngModel)]="operationRecord.preventIfPriorIncomplete"  [disabled]="screenIsViewOnly || isPlanApproved" tipTrueFalseValue trueValue="T" falseValue="F"
+                    (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE, 'Prevent_Processing_if_Prior_Ops', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:17')" />
+                    <label>{{vari[0].PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails14' type="checkbox" [(ngModel)]="operationRecord.allowProcessPreReleaseTcm"  [disabled]="screenIsViewOnly || isPlanApproved" tipTrueFalseValue trueValue="T" falseValue="F"
+                    (ngModelChange)="dataModified()"
+                    (focus)="helpModalListener(vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION, 'ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:18')" />
+                    <label>{{vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION}}</label>
+                </div>
+            </div>
+            <!-- <div>
+                <div class="equal-margin">
+                    <hr class="sqm-hr ">
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" attr.title="{{vari[0].DM_TEMPLATE_TOOLBAR}}">{{vari[0].DM_TEMPLATE_TOOLBAR}}</label>
+                </div>
+                <div>
+                    <attachmentbar class="dropdown" settings="attachmentSettings" save-parent="attachmentSaveEvent(attachmentGrp)" [disabled]="attachmentSettings.isViewOnly"></attachmentbar>
+                </div>
+            </div> -->
+            <div class="equal-margin">
+                <hr class="sqm-hr ">
+                <label>{{ vari[0].DM_TEMPLATE_TOOLBAR }}</label>
+            </div>
+            <tip-attachment-bar #dmTemplateAttachments
+            id="dmTemplateToolbar"
+            [vari]="vari"
+            [(settings)]="dmTemplateAttachmentSettings"
+            (saveAttachmentGrp)="dmTemplateAttachmentSaveEvent($event)"
+            (focus)="helpModalListener(vari[0].DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:20')">
+            </tip-attachment-bar>
+            
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].APPROVAL_STATUS}}">{{vari[0].APPROVAL_STATUS}}</label>
+                <input id='operationCodeDetails15' type="text" class="form-control" [(ngModel)]="operationRecord.planApprovalStatus" readonly
+                (focus)="helpModalListener(vari[0].APPROVAL_STATUS, 'APPROVAL_STATUS', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:21')" >
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PLAN_NUMBER}}">{{vari[0].PLAN_NUMBER}}</label>
+                <input id='operationCodeDetails16' type="text" validate-number class="form-control" [(ngModel)]="operationRecord.planNumber" readonly
+                (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:22')" >
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PLAN_REVISION}}">{{vari[0].PLAN_REVISION}}</label>
+                <input id='operationCodeDetails17' type="text" validate-number class="form-control" [(ngModel)]="operationRecord.planRevision" readonly
+                (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:23')" >
+            </div>
+            <div>
+                <!-- <input id='operationCodeDetails18' type="checkbox" [(ngModel)]="operationRecord.commonOperation" [disabled]="disableCommonOperation()" trueValue="'T'" falseValue="'F'" (change)="dataModified()"/><label>{{vari[0].COMMON_OPERATION}}</label> -->
+
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].MANUFACTURING_PLAN}}">
+                        {{vari[0].MANUFACTURING_PLAN}}</legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div >
+                                <input id='operationCodeDetails19' type="checkbox" [(ngModel)]="operationRecord.commonOperation" [disabled]="disableCommonOperation()" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="commonOpCheckboxupdate(operationRecord.commonOperation)"
+                                (focus)="helpModalListener(vari[0].COMMON_OPERATION, 'COMMON_OPERATION', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:24')" />
+                                <label attr.title="{{vari[0].COMMON_OPERATION}}" >{{vari[0].COMMON_OPERATION}}</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div>
+                                <input id='operationCodeDetails20' type="checkbox" [(ngModel)]="operationRecord.allowGroupOpCompletion" [disabled]="disableGroupOpCompletion()" tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="dataModified(); allowGroupOpCompToggled()"(focus)="helpModalListener(vari[0].ALLOW_GROUP_OPERATION_COMPLETION, 'Completion', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:19')" />
+                                <label>{{vari[0].ALLOW_GROUP_OPERATION_COMPLETION}}</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div >
+                                <input id='operationCodeDetails21' type="checkbox" [(ngModel)]="operationRecord.cloneAssociatedSpecInst" [disabled]="disableCommonOperation() || !operationRecord.commonOperation" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                                (focus)="helpModalListener(vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS, 'Instructions', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:25')" />
+                                <label attr.title="{{vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS}}" >{{vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].revision}}">{{vari[0].REVISION}}</label>
+                        <input id='operationCodeDetails22' type="text" validate-number class="form-control" [(ngModel)]="operationRecord.revision" readonly
+                        (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:26')" >    
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BUSINESS_UNIT}}">{{vari[0].BUSINESS_UNIT}}</label>
+                        <input id='operationCodeDetails23' type="text" class="form-control" [(ngModel)]="operationRecord.businessUnit" readonly name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:27')">    
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="equal-margin">
+                    <hr class="sqm-hr ">
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" attr.title="{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}" (focus)="helpModalListener(vari[0].APPLIES_TO_MODULE_OR_SCREEN, 'Applies_to', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:25')" >{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails24' type="checkbox" [(ngModel)]="operationRecord.appliesToIp" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                    (focus)="helpModalListener(vari[0].IP_MODULE, 'Applies_to', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:28')" />
+                    <label attr.title="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_MODULE}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails25' type="checkbox" [(ngModel)]="operationRecord.appliesToRouting" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                    (focus)="helpModalListener(vari[0].SERIALIZED_TEST_INSPECTION, 'Applies_to', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:29')" />
+                    <label>{{vari[0].SERIALIZED_TEST_INSPECTION}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails26' type="checkbox" [(ngModel)]="operationRecord.appliesToTc" [disabled]="screenIsViewOnly || isPlanApproved" tipTrueFalseValue trueValue="T" falseValue="F"
+                    (ngModelChange)="appliesTcEdit(operationRecord.appliesToTc)" (focus)="helpModalListener(vari[0].TRACEABLE_CONFIGURATION, 'Applies_to', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:30')" />
+                    <label>{{vari[0].TRACEABLE_CONFIGURATION}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails27' type="checkbox" style="margin-left: 35px;" [(ngModel)]="operationRecord.limitConfigAccess" [disabled]="screenIsViewOnly || isPlanApproved || operationRecord.appliesToTc != 'T'" tipTrueFalseValue trueValue="T" falseValue="F"
+                    (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS, 'Limit_Access_to_Config_recs', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:16')" />
+                    <label>{{vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails28' type="checkbox" [(ngModel)]="operationRecord.appliesToNc" [disabled]="screenIsViewOnly || isPlanApproved" tipTrueFalseValue trueValue="T" falseValue="F"
+                    (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].NC_IDENTIFICATION_TAB, 'Applies_to', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:31')" />
+                    <label>{{vari[0].NC_IDENTIFICATION_TAB}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails29' type="checkbox" [(ngModel)]="operationRecord.useAsDevhistRec" [disabled]="screenIsViewOnly || isPlanApproved" tipTrueFalseValue trueValue="T"
+                    falseValue="F" (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN, 'Use_Device_History_For_IP___SN', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:32')" />
+                    <label>{{vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
+                </div>
+                <div >
+                    <input id='operationCodeDetails30' type="checkbox" [(ngModel)]="operationRecord.appliesToMfg" [disabled]="screenIsViewOnly || isPlanApproved" tipTrueFalseValue trueValue="T" falseValue="F"
+                    (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].MANUFACTURING, 'Applies_to', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:33')" />
+                    <label>{{vari[0].MANUFACTURING}}</label>
+                </div>
+            </div>
+            <div>   
+                <div class="equal-margin">
+                    <hr class="sqm-hr ">
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" attr.title="{{vari[0].SN_SPECIFIC}}">{{vari[0].SN_SPECIFIC}}</label>
+                </div>
+                <div>
+                    <label>{{vari[0].DISPLAY_ORDER}}</label>
+                    <input id='operationCodeDetails31' type="text" validate-number class="form-control" [(ngModel)]="operationRecord.operationOrder" [disabled]="screenIsViewOnly|| isPlanApproved"
+                    (ngModelChange)="dataModified()" min="-9999999999" max="9999999999" (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:34')" />
+                </div>
+                <div >
+                    <input id='operationCodeDetails32' type="checkbox" [(ngModel)]="operationRecord.passFail" [disabled]="screenIsViewOnly || isPlanApproved" tipTrueFalseValue trueValue="T" falseValue="F"
+                    (ngModelChange)="dataModified()" (focus)="helpModalListener(vari[0].PASS_OR_FAILED_STATUS_USED, 'Pass_Fail_Status', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:35')" />
+                    <label>{{vari[0].PASS_OR_FAILED_STATUS_USED}}</label>
+                </div>
+            </div>
+            <div>
+                <div class="equal-margin">
+                    <hr class="sqm-hr ">
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" attr.title="{{vari[0].OPERATION_CODE}}" (focus)="helpModalListener(vari[0].TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:36')" >{{vari[0].TOOL_USAGE_CONTROL}}</label>                
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div>
+                            <!-- <label><div dx-check-box="checkBoxState" (change)="dataChanged()" [(ngModel)]="toolNumbersRequired" ></div> {{vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
+                            <label>
+                                <input id='operationCodeDetails33' type="checkbox" [(ngModel)]="operationRecord.reqToolUsage" [disabled]="screenIsViewOnly || isPlanApproved" tipTrueFalseValue trueValue="T"
+                                falseValue="F" (ngModelChange)="requiredToolChanged()" (focus)="helpModalListener(vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:37')" >
+                                {{vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}
+                            </label>
+                        </div>
+                        <div class="col-sm-12" >
+                            <label class="fixed-length" attr.title="{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
+                            <input id='operationCodeDetails34' type="text" max = "9999999999" min = "0" validate-number [(ngModel)]="operationRecord.minToolsRequired" [disabled]="isPlanApproved || isToolNumberDisable"
+                            class="form-control" (ngModelChange)="dataModified()" [ngClass]="{'required-field': drawRedBorder}"
+                            (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:38')" />                     
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <fieldset class="scheduler-border">
+                        <legend> {{vari[0].REQUIRED_TOOLS}}</legend>
+                            <div class="row">
+                                <div id="navBar"class="col-sm-12">
+                                    <button id='operationCodeDetailsButton1' class="btn" title="New" (click)="addNewRequiredTool()"
+                                        [disabled]=" isToolNumberDisable || toolNumberBtnDisable.add || screenIsViewOnly"><i class=" glyphicon glyphicon-plus
+                                        noMargin"></i></button>
+                                    <button id='operationCodeDetailsButton2' class="btn" title="Delete" (click)="deleteRequiredTool()"
+                                        [disabled]=" isToolNumberDisable || toolNumberBtnDisable.delete || screenIsViewOnly"><i
+                                            class="glyphicon glyphicon-minus noMargin"></i></button>
+                                    <button id='operationCodeDetailsButton3' class="btn" title="Save" (click)="saveRequiredToolRecord()"
+                                        [disabled]=" isToolNumberDisable || toolNumberBtnDisable.save || screenIsViewOnly" ><i class=" glyphicon glyphicon-ok
+                                        noMargin"></i></button>
+                                    <button id='operationCodeDetailsButton4' class="btn" title="Cancel" (mousedown)="cancelEdit()"
+                                        [disabled]="isToolNumberDisable || toolNumberBtnDisable.cancel || screenIsViewOnly" ><i class=" glyphicon glyphicon-remove
+                                        noMargin"></i></button>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                    <tip-grid #operationCodeRequiredToolsGrid
+                                        [gridContainer]="requiredToolsGridContainer" 
+                                        [gridConfig]="requiredToolsGridConfig"
+                                        [results]="requiredToolsList" 
+                                        [stateGenericName]="requiredToolsGenericName"
+                                        [lang]="vari[0]"
+                                        [templates]="[
+                                                {templateName: 'assetNameViewTemplate', template: assetNameViewTemplate},
+                                                {templateName: 'assetNameEditTemplate', template: assetNameEditTemplate}
+                                        ]"
+                                        >
+                                    </tip-grid> 
+                                </div>
+                            </div>
+                            
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #assetNameViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="(!isToolNumberDisable && !screenIsViewOnly)" class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openSearchOnTypeFindForm('show', options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #assetNameEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="customEditField.assetName" disabled="true"  
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i *ngIf="(!isToolNumberDisable && !screenIsViewOnly)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openSearchOnTypeFindForm('show', options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+
+<!-- selectedgridlayoutconfig="selectedGridLayoutConfig[requiredToolsGridContainer]"
+securitygroups="securityGroups" -->
+ <!-- Search Asset Type Modal -->
+ <div class="modal" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header" style="white-space:pre-line;">
+                {{vari[0].SELECT_FIND_FORM}}
+            </div>
+            <div class="modal-body">
+                <div class="col-md-6">
+                    {{vari[0].SEARCH_ON}}:
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-6">
+                    <label attr.title="{{vari[0].ASSET_NUMBER }}">
+                        <input id='operationCodeDetails35' type="radio"  (ngModelChange)="handleAssetType()" [(ngModel)]="searchOnAssetType" [checked]="searchOnAssetType" value="assetNumber"
+                        (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:37')" >
+                        {{ vari[0].ASSET_NUMBER }}
+                    </label>                      
+                </div>
+                <div class="col-md-6">
+                    <label attr.title="{{vari[0].ASSET_FAMILY }}" >
+                        <input id='operationCodeDetails36' type="radio"  (ngModelChange)="handleAssetType()" [(ngModel)]="searchOnAssetType" [checked]="searchOnAssetType" value="assetFamily"
+                        (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'ASSET_FAMILY', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:38')" >
+                        {{ vari[0].ASSET_FAMILY }}
+                    </label>                      
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='operationCodeDetailsButton5' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" (click)="openSearchOnTypeFindForm('hide')">
+                    <div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
+                <button id='operationCodeDetailsButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="openSearchOnTypeFindForm('hideOkay')">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+    
+<!-- Warning Modal -->
+<div class="modal" id="operationCodeDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='operationCodeDetailsButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Operation update form -->
+<tip-operation-update-form [lang]='vari[0]'></tip-operation-update-form>
+
+<!-- Route Code Level model -->
+<tip-route-code-find-form [lang]='vari[0]' *ngIf="findFormLoaded.tipRouteCodeFindForm" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+<tip-asset-number-find-form [lang]='vari[0]' *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-family-find-form [lang]='vari[0]' *ngIf="assetFamilyFindFormComponent.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+
+<!-- Approval Group find form -->
+<tip-reassignee-find-form [lang]='vari[0]' [fromModuleScreen]="fromModule" [parentScope]="parentScope" *ngIf="findFormLoaded.tipReassigneeFindForm" [approvalOnly]="approvalOnly" (onOkClicked)="approvalGroupClickOk($event)"></tip-reassignee-find-form>
+
+<!-- Notification Template find form -->
+<tip-notification-template-find-form [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form>
+
+    

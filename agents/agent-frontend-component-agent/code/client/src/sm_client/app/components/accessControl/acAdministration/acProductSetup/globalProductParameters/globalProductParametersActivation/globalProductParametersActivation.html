@@ -1,0 +1,158 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-8">
+            <div>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].GENERAL}}">{{vari[0].GENERAL}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-7 col-md-7 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DATABASE_TYPE}}">{{vari[0].DATABASE_TYPE}}</label>
+                        </div>
+                        <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                            <input id="gppDatabaseType" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.dbType" [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATABASE_TYPE, 'Database_Type', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:0')">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-7 col-md-7 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].TIP_LICENSE_VERSION}}">{{vari[0].TIP_LICENSE_VERSION}}</label>
+                        </div>
+                        <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                            <input id="gppDatabaseUpdateRevision" type="text" class="form-control" (ngModelChange)="domain.recordIsEdited()" attr.title="{{domain.currentSelectedRecord.dbUpdateRev}}" [(ngModel)]="domain.currentSelectedRecord.dbUpdateRev" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATABASE_UPDATE_REVISION, 'Database_Update_Rev', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:1')">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-7 col-md-7 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DATABASE_VERSION}}">{{vari[0].DATABASE_VERSION}}</label>
+                        </div>
+                        <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                            <input id="gppDatabaseVersion" type="text" class="form-control" (ngModelChange)="domain.recordIsEdited()" attr.title="{{domain.currentSelectedRecord.dbVersionInfo}}"  [(ngModel)]="domain.currentSelectedRecord.dbVersionInfo" readonly name="none" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-7 col-md-7 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].MAX_RECORD_COUNT}}">{{vari[0].MAX_RECORD_COUNT}}</label>
+                        </div>
+                        <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                            <input type="text" validate-number id="maxRecordCount" class="form-control"  onKeyPress="if(this.value.length==5) return false;" min="-1" max="9999" [disabled]="domain.viewOnly " (ngModelChange)="domain.recordIsEdited()" (blur)="validateMaxRecordCount()" [(ngModel)]="domain.currentSelectedRecord.maxRecordCount" (focus)="helpModalListener(vari[0].MAX_RECORD_COUNT, 'Max_Record_Count', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:2')">
+                        </div>
+                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                            <label class="wrap-lablel" style="width:170px;">{{vari[0].SUGGESTED_5000_MAX}}</label>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-7 col-md-7 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].MAX_RECORD_COUNT}}">{{vari[0].MAX_ATTACHMENT_SIZE}}</label>
+                        </div>
+                        <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                            <input id="gppMaxAttachmentSize" type="text" validate-number class="form-control" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.maxAttachmentSize" (focus)="helpModalListener(vari[0].MAX_ATTACHMENT_SIZE, 'Max_Attachment_Size', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:3')" >
+                        </div>
+                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                            <label class="wrap-lablel" style="width:170px;">MB (2000 {{vari[0].W_MAX}})</label>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-7 col-md-7 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].RESTRICT_ACCESS_TO_LOGIN_ID}}">{{vari[0].RESTRICT_ACCESS_TO_LOGIN_ID}}</label>
+                        </div>
+                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                            <div class="row">
+                                <div class="col-md-2 col-sm-2">
+                                    <input id="gppRestrictAccessLoginID" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.restrictAccess" (focus)="helpModalListener(vari[0].RESTRICT_ACCESS_TO_LOGIN_ID, 'Restrict_Access_to_Entire_System', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:4')" >
+                                </div>
+                                <div class="col-md-10 col-sm-10" *ngIf="domain.currentSelectedRecord.restrictAccess == 'T'">
+                                    <input id='globalProductParametersActivation1' type="text" maxlength="8" class="form-control" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.restrictAccessId" name="none" autocomplete="off">
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                                        (click)="!domain.viewOnly && openLoginIdForm('restrictUser')"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-7 col-md-7 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ORGANIZATION_NAME}}">{{vari[0].ORGANIZATION_NAME}}</label>
+                        </div>
+                        <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                            <input id="gppOrgName" type="text" maxlength="50" class="form-control" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.organizationName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ORGANIZATION_NAME, 'Organization_Name', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:5')" >
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-7 col-md-7 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ENABLE_EXTERNAL_TRANSACTION_LOGGING}}">{{vari[0].ENABLE_EXTERNAL_TRANSACTION_LOGGING}}</label>
+                        </div>
+                        <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                            <input id="gppEnableExtTransactionLogging" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited(); transactionLogWarning();" [(ngModel)]="domain.currentSelectedRecord.enableExternalTransLogging" (focus)="helpModalListener(vari[0].ENABLE_EXTERNAL_TRANSACTION_LOGGING, 'ENABLE_EXTERNAL_TRANSACTION_LOGGING')">
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].INACTIVE_USERS}}">{{vari[0].INACTIVE_USERS}}</legend>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-9 col-md-9 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].LOGOUT_AFTER_SOME_TIME}}">{{vari[0].LOGOUT_AFTER_SOME_TIME}}</label>
+                        </div>
+                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                            <input id="gppLogoutInactiveUser" type="text" maxlength="3" class="form-control" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.inactiveUserTime" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGOUT_AFTER_SOME_TIME, 'Inactive_Users_GB', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:7')">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-9 col-md-9 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NOTIFY_ADMIN_ON_LOGOUT}}">{{vari[0].NOTIFY_ADMIN_ON_LOGOUT}}</label>
+                        </div>
+                        <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;" >
+                            <input id="gppSendAdminEmail" type="text" maxlength="8" class="form-control" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.inactiveUserNotify" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NOTIFY_ADMIN_ON_LOGOUT, 'Inactive_Users_GB', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:8')">
+                            <span (click)="!domain.viewOnly && openLoginIdForm('notifyUser')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].INACTIVE_USERS}}">{{vari[0].EXPORT_CONTROL}}</legend>
+                    <div class="row">
+                        <div class="col-sm-9 col-md-9 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ACTIVATE_EXPORT_LICENSE}}">{{vari[0].ACTIVATE_EXPORT_LICENSE}}</label>
+                        </div>
+                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                            <input id="gppActivateExportLicense" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.activateExportControl" (focus)="helpModalListener(vari[0].ACTIVATE_EXPORT_LICENSE, 'Activate_Export_License', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:9')" >
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].ATTACHMENT_FILE_STORAGE}}">{{vari[0].ATTACHMENT_FILE_STORAGE}}</legend>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STORE_ATTACHMENTS_TO_FILE_STORAGE}}">{{vari[0].STORE_ATTACHMENTS_TO_FILE_STORAGE}}</label>
+                        </div>
+                        <div class="col-sm-6 col-md-6" style="padding-left: 0;">
+                            <input id="gppStoreAttachmentsToFileStorage" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.storeAttachmentsToFile" (focus)="helpModalListener(vari[0].STORE_ATTACHMENTS_TO_FILE_STORAGE, 'Store_Attachments_To_File_Storage', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:10')">
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-6 col-md-6 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].FILE_STORAGE_PATH}}">{{vari[0].FILE_STORAGE_PATH}}</label>
+                        </div>
+                        <div class="col-sm-6 col-md-6" style="padding-left: 0;">
+                            <input id="gppFileStoragePath" type="text" maxlength="255" class="form-control" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.fileStoragePath" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FILE_STORAGE_PATH, 'File_Storage_Path', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:11')">
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" attr.title="{{vari[0].DASHBOARD}}">{{vari[0].DASHBOARD}}</legend>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 text-right">
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ALLOW_FREEFORM_DATASETS}}">{{vari[0].ALLOW_FREEFORM_DATASETS}}</label>
+                            <input id="gppAllowFreeformDatasets" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.viewOnly" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="domain.currentSelectedRecord.allowFreeFormDataset" (focus)="helpModalListener(vari[0].ALLOW_FREEFORM_DATASETS, 'Allow_Freeform_Data_Manager_Query_Builder_Datasets_On_The_Dashboard', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:12')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6 text-right">
+                            <label class="wrap-lablel" style="width:170px;color:red;" attr.title="{{vari[0].ALLOW_FREEFORM_DATASETS_WARNING}}">{{vari[0].ALLOW_FREEFORM_DATASETS_WARNING}}</label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

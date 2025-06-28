@@ -1,0 +1,386 @@
+  <!-- --ignore-html-conversion -->
+  <div id="reporting" class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-sm-6" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
+            <!-- <div id="xbarChart"></div> -->
+            <dx-chart #xbarChart
+            [dataSource]="xbarData" id="xbarChart"
+            [commonSeriesSettings]="commonSeriesSettingsXbarData" 
+            [legend]="legendXbarData" 
+            [series]="seriesXbarData"
+            [argumentAxis]="argumentAxisXbarData"
+            [valueAxis]="valueAxisXbarData"
+            (onPointClick)="onPointClickXbarData($event)"
+            [customizePoint]="customizePointXbarData"
+            [adaptiveLayout]="adaptiveLayoutXbarData"
+            [zoomAndPan]="zoomAndPanXbar">
+            <dxo-title
+            text="{{vari[0].XBAR_CHART}}">
+            </dxo-title>
+            </dx-chart>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="xbarSigmaZones" (click)="toggleXbarSigmaZones()">{{showingXbarSigmaZones ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-default" id="xbarChartExpand" (click)="toggleXbarChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
+            <!-- <div id="histogramChart"></div> -->
+            <dx-chart #histogramChart id="histogramChart"
+            [dataSource]="histogramBins" 
+            [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
+            [legend]="legendHistogramBins" 
+            [series]="seriesHistogramBins"
+            [argumentAxis]="argumentAxisHistogramBins"
+            [valueAxis]="valueAxisHistogramBins"
+            [adaptiveLayout]="adaptiveLayoutHistogramBins"
+            >
+            <dxo-title
+            text="{{vari[0].HISTOGRAM_CHART}}">
+            </dxo-title>
+            </dx-chart>
+            <div class="pull-right">
+                <div class="row">
+                    <label (focus)="helpModalListener(vari[0].CP, 'CP', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:0')" >{{vari[0].CP}}</label>: {{cp}} <label (focus)="helpModalListener(vari[0].CPK, 'CpK', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:1')" >{{vari[0].CPK}}</label>: {{cpk}} <button type="button" class="btn btn-default" id="histogramChartExpand" (click)="toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" [hidden]="!xbarChartIsExpanded">
+            <!-- <div id="xbarChartExpanded"></div> -->
+            <dx-chart #xbarChartExpanded [dataSource]="xbarData" id="xbarChartExpanded"
+            [commonSeriesSettings]="commonSeriesSettingsXbarData" 
+            [legend]="legendXbarData" 
+            [series]="seriesXbarData"
+            [argumentAxis]="argumentAxisXbarData"
+            [valueAxis]="valueAxisXbarData"
+            (onPointClick)="onPointClickXbarData($event)"
+            [customizePoint]="customizePointXbarData"
+            [adaptiveLayout]="adaptiveLayoutXbarDataExtended"
+            [zoomAndPan]="zoomAndPanXbar"></dx-chart>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="xbarSigmaZonesExpanded" (click)="toggleXbarSigmaZones()">{{showingXbarSigmaZones ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-primary" id="xbarChartShrink" (click)="toggleXbarChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" [hidden]="!histogramChartIsExpanded">
+            <!-- <div id="histogramChartExpanded"></div> -->
+            <dx-chart #histogramChartExpanded id="histogramChartExpanded"
+            [dataSource]="histogramBins" 
+            [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
+            [legend]="legendHistogramBins" 
+            [series]="seriesHistogramBins"
+            [argumentAxis]="argumentAxisHistogramBins"
+            [valueAxis]="valueAxisHistogramBins"
+            [adaptiveLayout]="adaptiveLayoutHistogramBinsExpanded">
+            <dxo-title
+            text="{{vari[0].HISTOGRAM_CHART}}">
+            </dxo-title>
+            </dx-chart>
+            
+            <div class="pull-right">
+                <div class="row">
+                    <label (focus)="helpModalListener(vari[0].CP, 'CP', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:2')" >{{vari[0].CP}}</label>: {{cp}} <label (focus)="helpModalListener(vari[0].CPK, 'CpK', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:3')" >{{vari[0].CPK}}</label>: {{cpk}} <button type="button" class="btn btn-primary" id="histogramChartShrink" (click)="toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" [hidden]="!rangeChartIsExpanded">
+            <!-- <div id="rangeChartExpanded"></div> -->
+            <dx-chart #rangeChartExpanded id="rangeChartExpanded"
+            [dataSource]="rangeData" 
+            [commonSeriesSettings]="commonSeriesSettingsRangeData" 
+            [legend]="legendRangeData" 
+            [series]="seriesRangeData"
+            [argumentAxis]="argumentAxisRangeData"
+            [valueAxis]="valueAxisRangeData"
+            (onPointClick)="onPointClickRangeData($event)"
+            [customizePoint]="customizePointRangeData" [adaptiveLayout]="adaptiveLayoutRangeDataExpanded"
+            [zoomAndPan]="zoomAndPanRangeChart">
+            <dxo-title
+            text="{{vari[0].RANGE_CHART}}">
+            </dxo-title>
+            </dx-chart>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="rangeSigmaZonesExpanded" (click)="toggleRangeSigmaZones()">{{showingRangeSigmaZones ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-primary" id="rangeChartShrink" (click)="toggleRangeChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12" [hidden]="!runChartIsExpanded">
+            <!-- <div id="runChartExpanded"></div> -->
+            <dx-chart #runChartExpanded id="runChartExpanded"
+                [dataSource]="runData" 
+                [commonSeriesSettings]="commonSeriesSettingsRunData" 
+                [legend]="legendRunData" 
+                [series]="seriesRunData"
+                [argumentAxis]="argumentAxisRunData"
+                [valueAxis]="valueAxisRunData"
+                (onPointClick)="onPointClickRunData($event)"
+                [customizePoint]="customizePointRunData" [adaptiveLayout]="adaptiveLayoutRunDataExpanded"
+                [zoomAndPan]="zoomAndPanRunChart">
+            <dxo-title
+            text="{{vari[0].RUN_CHART}}">
+            </dxo-title>
+            </dx-chart>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-primary" id="runChartShrink" (click)="toggleRunChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
+        <div class="col-sm-6">
+            <!-- <div id="rangeChart"></div> -->
+            <dx-chart #rangeChart id="rangeChart"
+            [dataSource]="rangeData" 
+            [commonSeriesSettings]="commonSeriesSettingsRangeData" 
+            [legend]="legendRangeData" 
+            [series]="seriesRangeData"
+            [argumentAxis]="argumentAxisRangeData"
+            [valueAxis]="valueAxisRangeData"
+            (onPointClick)="onPointClickRangeData($event)"
+            [customizePoint]="customizePointRangeData" [adaptiveLayout]="adaptiveLayoutRangeData"
+            [zoomAndPan]="zoomAndPanRangeChart">
+            <dxo-title
+            text="{{vari[0].RANGE_CHART}}">
+            </dxo-title>
+            </dx-chart>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="rangeSigmaZones" (click)="toggleRangeSigmaZones()">{{showingRangeSigmaZones ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                    <button type="button" class="btn btn-default" id="rangeChartExpand" (click)="toggleRangeChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <!-- <div id="runChart"></div> -->
+            <dx-chart #runChart id="runChart"
+                [dataSource]="runData" 
+                [commonSeriesSettings]="commonSeriesSettingsRunData" 
+                [legend]="legendRunData" 
+                [series]="seriesRunData"
+                [argumentAxis]="argumentAxisRunData"
+                [valueAxis]="valueAxisRunData"
+                (onPointClick)="onPointClickRunData($event)"
+                [customizePoint]="customizePointRunData" [adaptiveLayout]="adaptiveLayoutRunData"
+                [zoomAndPan]="zoomAndPanRunChart">
+            <dxo-title
+            text="{{vari[0].RUN_CHART}}">
+            </dxo-title>
+            </dx-chart>
+            <div class="pull-right">
+                <div class="row">
+                    <button type="button" class="btn btn-default" id="runChartExpand" (click)="toggleRunChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal3" id="pointInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-right">
+                            <button id='spcPastResultsDetailsButton1' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:4')" >{{vari[0].WORK_ORDER}}</label>: {{selectedPointData.workOrder ? selectedPointData.workOrder : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:5')" >{{vari[0].OPERATION_CODE}}</label>: {{selectedPointData.operationCode ? selectedPointData.operationCode : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:6')" >{{vari[0].PART_NUMBER}}</label>: {{selectedPointData.partNumber ? selectedPointData.partNumber : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].MACHINE, 'Machine_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:7')" >{{vari[0].MACHINE}}</label>: {{selectedPointData.machine ? selectedPointData.machine : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedPointData.sessionSn ? selectedPointData.sessionSn : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].INSPECTION_SN}}</label>: 
+                        <span *ngIf="selectedPointData.modLinkSn">
+                            {{selectedPointData.modLinkSn}}
+                            <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedPointData)"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:8')" >{{vari[0].REVISION}}</label>: {{selectedPointData.sessionDate ? selectedPointData.sessionDate : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedPointData.employee ? selectedPointData.employee : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].MEASURE}}</label>: {{selectedPointData.measure != null && selectedPointData.measure != undefined ? selectedPointData.measure : ''}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal3" id="xbarSubgroupInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-right">
+                            <button id='spcPastResultsDetailsButton2' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:9')" >{{vari[0].WORK_ORDER}}</label>: {{selectedSubgroupData.workOrder ? selectedSubgroupData.workOrder : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:10')" >{{vari[0].OPERATION_CODE}}</label>: {{selectedSubgroupData.operationCode ? selectedSubgroupData.operationCode : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:11')" >{{vari[0].PART_NUMBER}}</label>: {{selectedSubgroupData.partNumber ? selectedSubgroupData.partNumber : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].MACHINE, 'Machine_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:12')" >{{vari[0].MACHINE}}</label>: {{selectedSubgroupData.machine ? selectedSubgroupData.machine : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData.sessionSn ? selectedSubgroupData.sessionSn : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].INSPECTION_SN}}</label>: 
+                        <span *ngIf="selectedSubgroupData.modLinkSn">
+                            {{selectedSubgroupData.modLinkSn}}
+                            <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedSubgroupData)"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:13')" >{{vari[0].REVISION}}</label>: {{selectedSubgroupData.sessionDate ? selectedSubgroupData.sessionDate : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedSubgroupData.employee ? selectedSubgroupData.employee : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].XBAR, 'XBar', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:14')" >{{vari[0].XBAR}}</label>: {{selectedSubgroupData.xbar != null && selectedSubgroupData.xbar != undefined ? selectedSubgroupData.xbar : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].XBARBAR, 'XBar_Bar', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:15')" >{{vari[0].XBARBAR}}</label>: {{selectedSubgroupData.xbarBar != null && selectedSubgroupData.xbarBar != undefined ? selectedSubgroupData.xbarBar : ''}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal3" id="rangeSubgroupInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="pull-right">
+                            <button id='spcPastResultsDetailsButton3' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:16')" >{{vari[0].WORK_ORDER}}</label>: {{selectedSubgroupData.workOrder ? selectedSubgroupData.workOrder : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:17')" >{{vari[0].OPERATION_CODE}}</label>: {{selectedSubgroupData.operationCode ? selectedSubgroupData.operationCode : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:18')" >{{vari[0].PART_NUMBER}}</label>: {{selectedSubgroupData.partNumber ? selectedSubgroupData.partNumber : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].MACHINE, 'Machine_Code', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:19')" >{{vari[0].MACHINE}}</label>: {{selectedSubgroupData.machine ? selectedSubgroupData.machine : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData.sessionSn ? selectedSubgroupData.sessionSn : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].INSPECTION_SN}}</label>: 
+                        <span *ngIf="selectedSubgroupData.modLinkSn">
+                            {{selectedSubgroupData.modLinkSn}}
+                            <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedSubgroupData)"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].REVISION, 'Revision', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:20')" >{{vari[0].REVISION}}</label>: {{selectedSubgroupData.sessionDate ? selectedSubgroupData.sessionDate : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedSubgroupData.employee ? selectedSubgroupData.employee : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].RANGE, 'Range_local_SPC', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:21')" >{{vari[0].RANGE}}</label>: {{selectedSubgroupData.range != null && selectedSubgroupData.range != undefined ? selectedSubgroupData.range : ''}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label (focus)="helpModalListener(vari[0].label, 'RBar', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:22')" >{{vari[0].RBAR}}</label>: {{selectedSubgroupData.rbar != null && selectedSubgroupData.rbar != undefined ? selectedSubgroupData.rbar : ''}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

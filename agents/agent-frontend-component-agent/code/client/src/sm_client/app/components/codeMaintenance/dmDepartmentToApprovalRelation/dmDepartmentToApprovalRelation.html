@@ -1,0 +1,33 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance titleLabel="DM_DEPARTMENT_TO_APPROVAL_RELATION_HEADER_LABEL" [lang]="vari[0]" [domain]="domain">
+    <div headerFields class="white-bk">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="row">
+                    <div class="col-md-5">
+                        <label>{{vari[0].DEPARTMENT_NUMBER}}</label>
+                        <input id='dmDepartmentToApprovalRelation1' type="text" class="form-control" [value]="domain.currentSelectedRecord?.deptNumber" readonly name="deptNumber" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DEPARTMENT_NUMBER, 'Department_Number', '696e54f203227f7a645da0394598c6b7dc824fa9c3dabb46b29b0c957d058a1a:0')" >
+                    </div>
+                    <div class="col-md-5">
+                        <label>{{vari[0].DEPARTMENT_CODE}}</label>
+                        <input id='dmDepartmentToApprovalRelation2' type="text" class="form-control" [value]="domain.currentSelectedRecord?.deptCode" readonly name="deptCode" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DEPARTMENT_CODE, 'Department_Code', '696e54f203227f7a645da0394598c6b7dc824fa9c3dabb46b29b0c957d058a1a:1')" >
+                    </div>
+                    <div class="col-md-2">
+                        <label>{{vari[0].BUSINESS_UNIT}}</label>
+                        <input id='dmDepartmentToApprovalRelation3' type="text" class="form-control" [value]="domain.currentSelectedRecord?.businessUnit" readonly name="businessUnit" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '696e54f203227f7a645da0394598c6b7dc824fa9c3dabb46b29b0c957d058a1a:2')">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+        [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
+    </tip-code-maintenance-header-button-row>
+
+    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+
+</tip-code-maintenance>

@@ -1,0 +1,53 @@
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+    <div class="white-bk" style="padding:20px">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel">{{vari[0].ASSET_CLASSIFICATION}}</label>
+                    <span class="required" *ngIf="domain.newRecord">*</span>
+                    <input type="text" maxlength="10" id="toolClass" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true" class="form-control" 
+                        [ngClass]="{'required-field': domain.newRecord}" [(ngModel)]="record.toolClass" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" 
+                        name="toolClass" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_CLASSIFICATION, 'Asset_Classification')" >
+                </div>
+            </div>
+        </div>
+        <fieldset [disabled]="!domain.newRecord && (domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit)">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback form-group">
+                        <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                        <input id='assetClassificationFormView1' type="text" maxlength="40" class="form-control" [(ngModel)]="record.toolClassDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            id="toolClassDesc" autocomplete="off" name="toolClassDesc"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ceee2517ec877209b58030a9bf6f31b88972457f9dea08a1ec9ff6e4f0dad00f:0')" >
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                            <input id='assetClassificationFormView2' type="text" class="form-control" [ngModel]="record.businessUnit" readonly name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'ceee2517ec877209b58030a9bf6f31b88972457f9dea08a1ec9ff6e4f0dad00f:1')" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                            <input id='assetClassificationFormView3' type="text" class="form-control" [ngModel]="record.revisedBy" readonly name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ceee2517ec877209b58030a9bf6f31b88972457f9dea08a1ec9ff6e4f0dad00f:2')" >
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="equal-margin has-feedback form-group">
+                            <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                            <input id='assetClassificationFormView4' type="text" class="form-control" [ngModel]="record.revisedBy" readonly name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ceee2517ec877209b58030a9bf6f31b88972457f9dea08a1ec9ff6e4f0dad00f:3')" >
+                        </div>
+                    </div>
+                </div>
+        </fieldset>
+    </div>
+</tip-code-maintenance-form-view>

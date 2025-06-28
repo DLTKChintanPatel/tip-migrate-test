@@ -1,0 +1,24 @@
+<!-- --ignore-html-conversion -->
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-md-12 col-sm-12">
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;"
+                       attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</label>
+                <div id="htmlEditorContainer"
+                     (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', 'd61895f4909eef376fb06e8bcb18bd3f95733a9fa9a9c34e491866db0e22d839:0')">
+                    <dx-html-editor id='globalProductParametersCommentHTMLEditor1' #commentsTextEditor
+                                    [(value)]="domain.currentSelectedRecord.commentsText"
+                                    [readOnly]="domain.viewOnly">
+                    </dx-html-editor>
+                </div>
+                <tip-attachment-bar #commentsAttachment
+                                    [vari]="vari"
+                                    [(settings)]="globalParamsAttachmentSettings"
+                                    (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)"
+                                    (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', 'd61895f4909eef376fb06e8bcb18bd3f95733a9fa9a9c34e491866db0e22d839:1')">
+                </tip-attachment-bar>
+            </div>
+        </div>
+    </div>
+</div>

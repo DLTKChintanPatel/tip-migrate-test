@@ -1,0 +1,40 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vari[0].COURSE_TEMPLATE}}</h4>
+        </div>
+        <div class="col-md-8 col-sm-8">
+            <div class="pull-right">
+                <button id='tmCourseTemplateButton1' class="btn" title="Beginning" [disabled]="disablePrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='tmCourseTemplateButton2' class="btn" title="Back" [disabled]="disablePrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='tmCourseTemplateButton3' class="btn" title="Forward" [disabled]="disableNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='tmCourseTemplateButton4' class="btn" title="End" [disabled]="disableNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button id='tmCourseTemplateButton5' class="btn" title="New" [disabled]="domain.recordEdited || domain.isScreenReadOnly" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="createNew()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='tmCourseTemplateButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.isScreenReadOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="deleteData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='tmCourseTemplateButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.isScreenReadOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='tmCourseTemplateButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.isScreenReadOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
+                <button id='tmCourseTemplateButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord.RStatus !== 'I'" (click)="reactiveCourseTemplateRecord()"> {{ vari[0].REACTIVATE }}</button>                  
+            </div>
+        </div>
+    </div>
+</div>
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_0" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" uiSref="app.tmcoursetemplate.tmcoursetemplatelist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].LIST}}
+                </a>
+            </li>
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_1" [attr.title]="vari[0].COURSE" class="inner_tab wrap-lablel" uiSref="app.tmcoursetemplate.tmcoursetemplatecourse" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vari[0].COURSE}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

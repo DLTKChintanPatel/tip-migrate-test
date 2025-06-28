@@ -1,0 +1,138 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk" style="margin-bottom: 100px">
+    <div class="row">
+        <div class="col-sm-12 col-md-3 col-lg-3">
+            <label for="mdRoutingNum">{{vari[0].CURR_ROUTING_HEADER_REV}}</label>
+            <input id='woOpStepRel1' class="form-control   input-sm" [(ngModel)]="domain.selectedListRow.routeRev" readonly capitalize="true" (focus)="helpModalListener(vari[0].CURR_ROUTING_HEADER_REV, 'Route_Revision')"> 
+        </div>
+        <div class="col-sm-12 col-md-3 col-lg-3">
+            <label for="mdRoutingNum">{{vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
+            <input id='woOpStepRel2' type="text" validate-number class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="true" (ngModelChange)="getRouteCodeData(true)" min="1" max="{{maxRouteRev}}" (focus)="helpModalListener(vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV, 'Route_Revision')">
+        </div>  
+        <div class="col-sm-12 col-md-6 col-lg-6">
+            <div style="padding-bottom: 10px" class="pull-right">
+                <button id='woOpStepRelButton8' class="btn" title="{{vari[0].FIRST_REVISION}}" [disabled]="!allowFirstAndPrev()" (click)="getWoOpRelDataForSpecificRouteRevision('first')">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button id='woOpStepRelButton9' class="btn" title="{{vari[0].PREV_REVISION}}" [disabled]="!allowFirstAndPrev()" (click)="getWoOpRelDataForSpecificRouteRevision('prev')">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button id='woOpStepRelButton10' class="btn" title="{{vari[0].NEXT_REVISION}}" [disabled]="!allowNextAndLast()" (click)="getWoOpRelDataForSpecificRouteRevision('next')">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button id='woOpStepRelButton11' class="btn" title="{{vari[0].CURRENT_REVISION}}" [disabled]="!allowNextAndLast()" (click)="getWoOpRelDataForSpecificRouteRevision('last')">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+                <button id='woOpStepRelButton1' class="btn btn-md btn-primary" [disabled]="opRecordedEdited == true || isApplied == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
+                <button id='woOpStepRelButton2' class="btn btn-md btn-primary" [disabled]="opRecordedEdited == true || isApplied == true || domain.active == false || domain.screenIsViewOnly == true || viewOnly" (click)="applyRequest()">{{vari[0].APPLY}}</button>
+				<button id='woOpStepRelButton3' class="btn" attr.title="{{vari[0].NEW}}" 
+                    [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true
+                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly || auditTrailRouteRev != domain.selectedListRow.routeRev" 
+                    (click)="addStepRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button id='woOpStepRelButton4' class="btn" attr.title="{{vari[0].DELETE}}" 
+                    [disabled]="domain.selectedListRow.planNumber != 0 || opRecordedEdited == true || !selectedStep 
+                        || domain.active == false || domain.screenIsViewOnly == true || isScreenReadOnly || viewOnly || auditTrailRouteRev != domain.selectedListRow.routeRev"
+                    (click)="deleteStepRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button id='woOpStepRelButton5' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true || viewOnly"
+                    (click)="saveStepRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button id='woOpStepRelButton6' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true || viewOnly"
+                    (click)="rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+                <button id='woOpStepRelButton12' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showWoOpStepRelAuditTrailWarningModal()" [disabled]="opStepListGridData.length == 0">
+                    <i class="fa fa-history"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+          
+            <tip-grid #woOpStepGridComponent
+            [gridContainer]="workOrderStepGridContainer"
+            [gridConfig]="gridListConfig"
+            [results]="opStepListGridData"
+            [gridHelper]="workOrderStepGridHelper"
+            [stateGenericName]="workOrderStepGridGenericName"
+            [templates]="[
+             {templateName: 'findFormDataEditTemplate', template: findFormDataEditTemplate},
+             {templateName: 'findFormDataViewTemplate', template: findFormDataViewTemplate} ]"
+            [lang]="vari[0]"
+            >
+            </tip-grid>
+        </div>
+    </div>
+    <div class="row">
+            <div class="col-xs-12">
+                <label>{{vari[0].STEP_ORDER_NOTES}}</label>
+            </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12">
+            <textarea [disabled]="isStepOrderNotesDisable()" id="instructionsMemo" class="form-control textarea-smaller" rows="7" 
+                      [(ngModel)]="operationNotes" (ngModelChange)="updateText()" 
+                      (focus)="helpModalListener(vari[0].STEP_ORDER_NOTES, 'Step_Order_Notes')">
+            </textarea>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12">
+            <tip-attachment-bar #stepOrderAttachment
+            [vari]="vari"
+            [(settings)]="stepOrderAttachSettings"
+            (saveAttachmentGrp)="saveAttachments($event)"
+            
+           ></tip-attachment-bar>
+        </div>
+    </div>
+</div>
+
+<!-- General routing Warning -->
+<div class="modal" id="generalRoutingOpWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='woOpStepRelButton7' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<tip-department-find-form [lang]="vari[0]" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)" ></tip-department-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-process-find-form [lang]="vari[0]" *ngIf="processCodeFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"  ></tip-process-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"  ></tip-asset-number-find-form>
+<tip-skill-level-find-form [lang]="vari[0]"  *ngIf="skillLevelFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
+<tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParams
+"></tip-operation-find-form>
+
+<ng-template #findFormDataViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform"  *ngIf="showFindFormEllipses(options)" (click)="openFindFormFromGridRow(options)"></i>
+    </div>
+</ng-template>
+
+<ng-template #findFormDataEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data[options.column.name]" (onValueChanged)="onValueChanged($event, options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+        style="pointer-events: auto;cursor: pointer;margin-top: 5px; 
+        width: 20.57px; height: 25.74px; padding-right: 6px"
+        *ngIf="showFindFormEllipses(options)"
+        (click)="openFindFormFromGridRow(options)">`;
+        </i>
+    </div>
+</ng-template>

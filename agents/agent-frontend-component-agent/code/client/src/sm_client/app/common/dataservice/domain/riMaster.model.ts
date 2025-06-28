@@ -1,0 +1,37 @@
+import { DomainBase } from '../domain/domainBase.model';
+export interface RiMaster extends DomainBase {
+    riMasterPk?: number;
+    partNumber?: string;
+    partRevision?: string;
+    supplier?: string;
+    manufacturer?: string;
+    useAsSkipLot?: string;
+    lotsSkipped?: number;
+    skipFrequency?: number;
+    lastSkipDate?: string;
+    lastSkipSn?: number;
+    lastInspection?: string;
+    overrideDays?: number;
+    qualLotsReq?: number;
+    qualLotsCompl?: number;
+    qualDays?: number;
+    useAsFirstRcpt?: string;
+    firstDate?: string;
+    forceFOnNextR?: string;
+    changeDate?: string;
+    rstatus?: string;
+    businessUnit?: string;
+    skipWhoMod?: string;
+    skipDateMod?: string;
+    skipRev?: number;
+    frstRcptWhoMod?: string;
+    frstRcptDateMod?: string;
+    frstRcptRev?: number;
+    allowSkipLotTmpl?: string;
+    skipChngReason?: string;
+    partFamily?: string;
+    siteCode?: string;
+    isFirstReceiptModified?: boolean;
+    isSkipLotModified?: boolean;
+    isSamplingModified?: boolean;
+}

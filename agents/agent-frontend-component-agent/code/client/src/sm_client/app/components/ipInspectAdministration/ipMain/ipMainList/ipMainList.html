@@ -1,0 +1,44 @@
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk" >
+    <div id="QueryParentId" class="white-bk">
+        <div class="row">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <div class="row">
+                    <div class="col-md-4">
+                        <dx-check-box id='ipMainListCheckbox1'   [(value)]="domain.queryCheckBoxData.waitingInspection" 
+                        text={{vari[0].WAITING_INSPECTION}} class="dx-check-box-font-fix" ></dx-check-box>
+                    </div>
+                    <div class="col-md-4">
+                        <dx-check-box id='ipMainListCheckbox2'   [(value)]="domain.queryCheckBoxData.startedInspection" 
+                        text={{vari[0].STARTED_INSPECTION}} class="dx-check-box-font-fix" ></dx-check-box>
+                    </div>
+                    <div class="col-md-4">
+                        <dx-check-box id='ipMainListCheckbox3'   [(value)]="domain.queryCheckBoxData.completedInspection" 
+                        text={{vari[0].COMPLETED_INSPECTION}} class="dx-check-box-font-fix" ></dx-check-box>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <tipquery lang='vari[0]' pagescope='vm'></tipquery> -->
+
+        <tip-query-builder 
+        [queryBuilderConfig]="queryArg" [lang]='vari[0]' [quickFindQuery]="domain.qfQuery"
+        (query)="queryIp($event)"
+        (clearQuery)="clearIpQuery()">
+         </tip-query-builder>
+
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tip-grid
+                [gridContainer]= "gridContainer" 
+                [gridConfig]= "ipMaintenanceListGridConfig" 
+                [results]= "domain.ipMaintenanceListGridData" 
+                [stateGenericName]= "ipListGenericName"
+                [lang]= "vari[0]"
+                [gridHelper]="gridHelper"
+               >
+            </tip-grid>
+      </div>
+    </div>
+</div>

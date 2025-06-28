@@ -1,0 +1,59 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-9 col-sm-9">
+            <div class="row">
+                <div class="col-md-3">
+                    <h4>{{ vari[0].TCM_PARAMETERS}}</h4>
+                </div>
+                <div class="col-md-3">
+                    <label>{{vari[0].REVISION}}</label>
+                    <div style="display: flex;">
+                        <input id='imSetup1' class="form-control" type="text" value="{{domain?.currentSelectedRecord?.revision}}" readonly
+                           name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].REVISION, 'Revision', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:0')"/>
+                        <span *ngIf="domain?.currentSelectedRecord?.revision == domain?.latestRevisionSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 6%; top: 47%;">
+                            <i class="glyphicon glyphicon-download-alt noMargin"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>{{vari[0].DATE_REVISED}}</label>
+                    <input id='imSetup2' class="form-control" type="text"
+                           value="{{domain?.currentSelectedRecord?.revisionDate | date:'yyyy/MM/dd'}}" readonly
+                           name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:1')"/>
+                </div>
+                <div class="col-md-3">
+                    <label n>{{vari[0].REVISED_BY}}</label>
+                    <input id='imSetup3' class="form-control" type="text" value="{{domain?.currentSelectedRecord?.revisedBy}}" readonly
+                           name="none" autocomplete="off"
+                           (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:2')"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-3">
+            <div class="pull-right">
+                <button id='imSetupButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
+                    class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button id='imSetupButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
+                    class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button id='imSetupButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
+                    class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button id='imSetupButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
+                    class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+                <button id='imSetupButton5' class="btn" title="New" [disabled]="!canAdd()" (click)="createNewImSetup()"><i
+                    class="glyphicon glyphicon-plus noMargin"></i></button>
+
+                <button id='imSetupButton6' class="btn" title="Save" [disabled]="!canSaveOrCancel() || domain.isAddingNewLocateCode"
+                        (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='imSetupButton7' class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" (mousedown)="cancelChanges()"><i
+                    class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+<tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+</tip-code-maintenance-tabs>
+<download-module-type-settings [lang]="vari[0]"></download-module-type-settings>

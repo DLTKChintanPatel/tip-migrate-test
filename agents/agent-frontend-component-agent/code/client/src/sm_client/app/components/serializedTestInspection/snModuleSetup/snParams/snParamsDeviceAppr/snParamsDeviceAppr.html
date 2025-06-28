@@ -1,0 +1,173 @@
+<!-- --ignore-html-conversion -->
+<div id="devAppr" class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">   
+        <div class="col-md-9 col-sm-12 col-xs-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].DEVICE_APPROVAL}}">{{vari[0].DEVICE_APPROVAL}}</legend>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-10 col-sm-6 col-xs-6 ">
+                        <label style="float:right" >{{ vari[0].SKILL_LEVEL_NEEDED_TO_PERFORM_DEVICE_APPROVAL}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-6 col-xs-6 ">
+                        <input id='snParamsDeviceAppr1' type="text" class="form-control" capitalize="true" maxlength="10" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.deviceApprSkillLevel" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL_NEEDED_TO_PERFORM_DEVICE_APPROVAL, 'Skill_Level_needed_to_perform', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:0')"><span *ngIf="domain.setScreenAccess()" (click)="openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-10 col-sm-6 col-xs-6 ">
+                        <label style="float:right" >{{ vari[0].USE_LOWER_LEVEL_TRACEABILITY_CONTROL_IN_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
+                    </div>
+                    <div class="col-md-2 col-sm-6 col-xs-6 ">
+                        <input id='snParamsDeviceAppr2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.invokeTraceControlDevice" (focus)="helpModalListener(vari[0].USE_LOWER_LEVEL_TRACEABILITY_CONTROL_IN_DEVICE_HISTORY_EXCEPTION_CHECKING, 'Use_Lower_Level_Traceability_Control', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:1')"/>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].NONCONFORMANCE_INTEGRATION}}">{{vari[0].NONCONFORMANCE_INTEGRATION}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right" >{{ vari[0].SHOW_ALL_NON_UNIQUE_TRACE_BY_NONCONFROMANCES_EXCEPTIONS_IN_VIEW_CONFIGURATION}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input id='snParamsDeviceAppr3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.showAllNcViewConfig" (focus)="helpModalListener(vari[0].SHOW_ALL_NON_UNIQUE_TRACE_BY_NONCONFROMANCES_EXCEPTIONS_IN_VIEW_CONFIGURATION, 'Show_All_Non_Unq_NC_Excps', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:2')"/>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right" >{{ vari[0].ALLOW_DEVICE_APPROVAL_FOR_NON_UNIQUE_NCS}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <select id='snParamsDeviceApprDropdown1' class="form-control" [(ngModel)]="domain.selectedListRow.allowDevApprOpenNc" [disabled]="!domain.setScreenAccess()" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].ALLOW_DEVICE_APPROVAL_FOR_NON_UNIQUE_NCS, 'Allow_Configuration_Device_Approval', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:3')">
+                                        <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].RI_INTEGRATION}}">{{vari[0].RI_INTEGRATION}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 ">
+                                    <fieldset class="scheduler-border">
+                                        <div class="row margin-btn-rows">
+                                            <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                                <label style="float:right">{{ vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_RI_DISPOSITION}}</label>
+                                            </div>
+                                            <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                                <input id='snParamsDeviceAppr4' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess() " [(ngModel)]="domain.selectedListRow.pvtDvaprSerialNoAcptRidis" (focus)="helpModalListener(vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_RI_DISPOSITION, 'Prevent_Device_Approval_For_Serial_Number_Without_Accept_RI_Disposition', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:4')"/>
+                                            </div>
+                                        </div>
+                                        <div class="row margin-btn-rows" *ngIf="domain.selectedListRow.pvtDvaprSerialNoAcptRidis == 'T'">
+                                            <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                                <label style="float:right">{{ vari[0].ALLOW_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITH_RTV_DISPOSITION_AND_SUBSEQUENCE_ACCEPT_RECEIPT}}</label>
+                                            </div>
+                                            <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                                <input id='snParamsDeviceAppr5' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess() " [(ngModel)]="domain.selectedListRow.alwDvaprSerialAccept" (focus)="helpModalListener(vari[0].ALLOW_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITH_RTV_DISPOSITION_AND_SUBSEQUENCE_ACCEPT_RECEIPT, 'Allow_Device_Approval_For_Serial_Number_With_RTV_Disposition_And_Subsequence_Accept_Receipt', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:5')"/>
+                                            </div>
+                                        </div>
+                                    </fieldset>   
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vari[0].SHOW_ALL_NON_UNIQUE_RI_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input id='snParamsDeviceAppr6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess() " [(ngModel)]="domain.selectedListRow.showAllNonUniqTraceByRi" (focus)="helpModalListener(vari[0].SHOW_ALL_NON_UNIQUE_RI_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL, 'Show_All_Non_Unique_RI_Trace_By_Exceptions_In_Device_Approval', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:6')"/>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].IP_INSPECTION_INTEGRATION}}">{{vari[0].IP_INSPECTION_INTEGRATION}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_IP_DISPOSITION}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input id='snParamsDeviceAppr7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess() " [(ngModel)]="domain.selectedListRow.pvtDvaprSerialNoAcptIpdis" (focus)="helpModalListener(vari[0].PREVENT_DEVICE_APPROVAL_FOR_SERIAL_NUMBER_WITHOUT_ACCEPT_IP_DISPOSITION, 'Prevent_Device_Approval_For_Serial_Number_Without_Accept_IP_Disposition', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:7')"/>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vari[0].SHOW_ALL_NON_UNIQUE_IP_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input id='snParamsDeviceAppr8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess() " [(ngModel)]="domain.selectedListRow.showAllNonUniqTraceByIp" (focus)="helpModalListener(vari[0].SHOW_ALL_NON_UNIQUE_IP_TRACE_BY_EXCEPTIONS_IN_DEVICE_APPROVAL, 'Show_All_Non_Unique_IP_Trace_By_Exceptions_In_Device_Approval', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:8')"/>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].WORK_ORDER_WO_ROUTING_INTERATION}}">{{vari[0].WORK_ORDER_WO_ROUTING_INTERATION}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-12 ">
+                                    <fieldset class="scheduler-border">
+                                        <div class="row margin-btn-rows">
+                                            <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                                <label style="float:right">{{ vari[0].PREVENT_DEVICE_APPROVAL_FOR_INCOMPLETE_WO_ROUTING_INSPECTION_OPERATIONS}}</label>
+                                            </div>
+                                            <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                                <input id='snParamsDeviceAppr9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.prvntDevApprIncompWoRoute" (focus)="helpModalListener(vari[0].PREVENT_DEVICE_APPROVAL_FOR_INCOMPLETE_WO_ROUTING_INSPECTION_OPERATIONS, 'Prevent_Device_Approval_For_Incomplete_WO_Routing_Inspection_Operations', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:9')"/>
+                                            </div>
+                                        </div>
+                                        <div class="row margin-btn-rows" *ngIf="domain.selectedListRow.prvntDevApprIncompWoRoute == 'T'">
+                                            <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                                <label style="float:right" >{{ vari[0].USE_ROUTING_ALTERNATE_OPERATION_INDICATOR_DURING_DEVICE_APPROVAL}}</label>
+                                            </div>
+                                            <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                                <input id='snParamsDeviceAppr10' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.useAltOpDeviceApproval" (focus)="helpModalListener(vari[0].USE_ROUTING_ALTERNATE_OPERATION_INDICATOR_DURING_DEVICE_APPROVAL, 'Use_Routing_Alt_Op', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:10')"/>
+                                            </div>
+                                        </div>
+                                    </fieldset>   
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vari[0].EVALUATE_NON_ROUTING_SPECIFIC_INSPECTION_FAILURES_AS_EXCEPTION_IN_DEVICE_APPROVAL}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input id='snParamsDeviceAppr11' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess() " [(ngModel)]="domain.selectedListRow.evlNonroutSpcFailAsExcept" (focus)="helpModalListener(vari[0].EVALUATE_NON_ROUTING_SPECIFIC_INSPECTION_FAILURES_AS_EXCEPTION_IN_DEVICE_APPROVAL, 'Evaluate_Non_Routing_Specific_Inspection_Failures_As_Exception_In_Device_Approval', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:11')"/>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vari[0].EVALUATE_LOWER_LEVEL_LOT_CODE_AS_WORK_ORDER}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input id='snParamsDeviceAppr12' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.evalLlLotCodeAsWo" (focus)="helpModalListener(vari[0].EVALUATE_LOWER_LEVEL_LOT_CODE_AS_WORK_ORDER, 'Evaluate_Lower_Level_Lot_Code_As_Work_Order', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:12')"/>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" attr.title="{{vari[0].SERIALIZED_TEST_INSPECTION_INTEGRATION}}">{{vari[0].SERIALIZED_TEST_INSPECTION_INTEGRATION}}</legend>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10 col-sm-6 col-xs-6 ">
+                                    <label style="float:right">{{ vari[0].SHOW_ALL_SERIALIZED_SN_TEST_INSPECTION_FAILURES_AS_EXCEPTIONS_IN_DEVICE_APPROVAL}}</label>
+                                </div>
+                                <div class="col-md-2 col-sm-6 col-xs-6 ">
+                                    <input id='snParamsDeviceAppr13' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged() " [disabled]="!domain.setScreenAccess() " [(ngModel)]="domain.selectedListRow.showSerialSntestInspFail"  (focus)="helpModalListener(vari[0].SHOW_ALL_SERIALIZED_SN_TEST_INSPECTION_FAILURES_AS_EXCEPTIONS_IN_DEVICE_APPROVAL, 'Show_All_Serialized_SN_Test_Inspection_Failures_As_Exceptions_In_Device_Approval', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:13')"/>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+<tip-skill-level-find-form [lang]="vari[0]" *ngIf="skillLevelFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>

@@ -1,0 +1,794 @@
+<!-- --ignore-html-conversion -->
+<!--Anything you want to be on every page, place it in this file-->
+
+<script src="assets/global/scripts/app.min.js"></script>
+<script src="assets/layouts/layout/scripts/layout.min.js"></script>
+<!--<script src="./assets/layouts/layout/scripts/demo.min.js"></script> -->
+<!--<script src="./scripts/sortable.js"></script>-->
+<div>
+    <!-- BEGIN HEADER -->
+    <!--Anything you want to be on every page, place it in this file-->
+    <div class="app">
+        <dx-load-panel
+            #loadPanel
+            [(shadingColor)]="angularDataService.shadingColor"
+            [(visible)]="angularDataService.loadingVisible"
+            [(showIndicator)]="angularDataService.showIndicator"
+            [(showPane)]="angularDataService.showPane"
+            [(shading)]="angularDataService.shading"
+            [hideOnOutsideClick]="false"
+            [(message)]="angularDataService.messageOfLoad">
+        </dx-load-panel>
+    </div>
+    <div class="page-header navbar navbar-fixed-top page-content-white" style="z-index:100;">
+        <!-- BEGIN HEADER INNER -->
+        <div class="page-header-inner ng-scope" *ngIf="userData">
+            <!-- BEGIN LOGO -->
+            <div class="page-logo">
+                <a *ngIf="!userData.dmViewerOnly" class="sidebar-toggler header-icon" (click)="sideBarToggle()">
+                    <span class="glyphicon glyphicon-menu-hamburger" title="{{vari?.[0]?.MAIN_MENU}}" ></span>
+                </a>
+                <span >
+                    <img  src="images/workflow.png" title="Workflow"/>
+                </span>
+            
+                 <div class="dropdown module-dropdown">
+                    <div  data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
+                        id="dropdownAnchor">
+                        <a >{{tabWorkFlow == 'TIPQA' ? 'TIPQA' : 'TIPSFE' }}
+                            <span *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer"><i class="glyphicon glyphicon-chevron-down workflow-dropdown-arrow"></i></span>
+                        </a>
+                  </div>
+                <ul class="dropdown-menu" *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer">
+                    <li [hidden]="tabWorkFlow === 'TIPQA'">
+                        <a (click)="switchApplication()">TIPQA</a>
+                    </li>
+                    <li [hidden]="tabWorkFlow === 'SFE'">
+                        <a (click)="switchApplication()">TIPSFE</a>
+                    </li>
+                 </ul>
+                </div>
+                <a uiSref="app.documentviewer.documentviewerquery" class="header-icon">
+                    <span class="glyphicon glyphicon glyphicon-open-file" title="{{vari?.[0]?.DOCUMENT_VIEWER}}" ></span>
+                </a>
+                <a   data-toggle="modal" (click)="showBusinessUnitInfo()" class="header-icon">
+                    <span class="glyphicon glyphicon-info-sign" title="{{vari?.[0]?.BUSINESS_UNIT_INFO}}" style="color: white;" ></span>
+                </a>
+                <a (click)="updateDocumentTitleDefault()" *ngIf="!userData.dmViewerOnly" class="header-icon" >
+                    <span class="glyphicon glyphicon-dashboard" title="{{vari?.[0]?.DASHBOARD}}"> </span>
+                </a>
+                <!-- <a uiSref="app.transfer({'workFlow': tabWorkFlow})" target="_blank"> -->
+                <a (click)="launchNewTab()" class="header-icon">
+                    <span class="fa fa-external-link" title="{{vari?.[0]?.OPEN_APPLICATION_IN_TAB}}"></span>
+                </a>
+                <a   (click)="openClockOnOffModal()" *ngIf="userData?.businessUnitObj?.gBusinessUnitExt?.sendLaborChargingDataExt == 'T'" class="header-icon">
+                    <span class="glyphicon glyphicon-time" title="{{vari?.[0]?.CLOCK_ON_OFF}}"></span>
+                </a>
+            </div>
+            <!-- END LOGO -->
+            <!-- BEGIN HEADER SEARCH BOX -->
+            <!-- DOC: Apply "search-form-expanded" right after the "search-form" class to have half expanded search box -->
+            <!--form class="search-form hide" action="#" method="GET">
+        <div class="input-group">
+            <input id='app1' type="text" class="form-control" placeholder="Search..." name="query" autocomplete="off">
+            <span class="input-group-btn">
+                <a href="javascript:;" class="btn submit">
+                    <i class="icon-magnifier"></i>
+                </a>
+            </span>
+        </div>
+    </form-->
+            <!-- END HEADER SEARCH BOX -->
+            <!-- BEGIN RESPONSIVE MENU TOGGLER -->
+            <!-- END RESPONSIVE MENU TOGGLER -->
+            <!-- BEGIN TOP NAVIGATION MENU -->
+            <div class="top-menu" id="topNavMenu">
+                <ul class="nav navbar-nav pull-right">
+                    <!-- BEGIN NOTIFICATION DROPDOWN -->
+                    <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+                    <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
+                        <div class="header-user-info"><a (click)="initiateChangeBU()" style="color: white; text-decoration: underline;">{{userData.businessUnit}}</a> 
+                            <span *ngIf="(userData.firstName != null && userData.firstName != '') || (userData.lastName != null && userData.lastName != '')">
+                                | {{userData.firstName}} {{userData.lastName}}</span> 
+                            <span *ngIf="userData.restrictSupplier">| {{userData.vendorName}} - {{userData.restrictSupplier}}</span>
+                            </div>
+                    </li>
+                    <!-- END NOTIFICATION DROPDOWN -->
+                    <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+                    <li class="dropdown dropdown-user">
+                       
+                        <a  class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
+                            id="dropdownAnchor">
+                            <i class="glyphicon glyphicon-chevron-down arrow-down"></i>
+                            <!--img alt="" class="img-circle" src="../assets/layouts/layout/img/avatar3_small.jpg">
+                            <span class="username username-hide-on-mobile"> Nick </span>
+                            <i class="fa fa-angle-down"></i-->
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-default multi-level">
+
+                            <li>
+                                <a   (click)="openAboutModal()">{{vari?.[0]?.ABOUT}}</a>
+                            </li>
+                            <li>
+                                <a   (click)="openResourceCenter()">{{vari?.[0]?.LEARNING_HUB}}</a>
+                            </li>
+
+                            <li>
+                                <a   (click)="changeLANG()"> {{vari?.[0]?.CHANGE_LANGUAGE}} </a>
+                            </li>
+
+                            <li>
+                                <a   data-toggle="modal" (click)="cleanData()">{{vari?.[0]?.CHANGE_PASSWORD}}</a>
+                            </li>
+                            <li>
+                                <a   (click)="enableLanguage()">{{vari?.[0]?.ENABLE_LANGUAGE}} </a>
+                            </li>
+                            <li>
+                                <a   data-toggle="modal" (click)="userPreference()">{{vari?.[0]?.USER_PREFERENCE}}</a>
+                            </li>
+                            <li>
+                                <a   (click)="logout()">{{vari?.[0]?.LOGOUT}}</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <!-- END TOP NAVIGATION MENU -->
+        </div>
+        <div class="top-menu" id="loginButton" style="margin-top: 5px" [hidden]="!vari?.[0]?.LOGIN_AS_NEW_USER" *ngIf="!userData">
+            <button id='appButton1' class="btn btn-primary btn-md" type="button" name="button" (click)="loginButtonClick()">{{vari?.[0]?.LOGIN_AS_NEW_USER}}</button>
+        </div>
+        <div class="top-menu" id="loginButton" style="margin-top: 5px" [hidden]="vari?.[0]?.LOGIN_AS_NEW_USER" *ngIf="!userData">
+            <button id='appButton2' class="btn btn-primary btn-md" type="button" name="button" (click)="loginButtonClick()">Login As New User</button>
+        </div>
+        <!-- END HEADER INNER -->
+    </div>
+    <!-- END HEADER -->
+    <div class="clearfix"> </div>
+
+
+    <!-- BEGIN CONTAINER -->
+    <div class="page-container">
+        <!-- BEGIN SIDEBAR -->
+        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed;" id="stickySidebar" *ngIf="userData">
+            <div class="page-sidebar navbar-collapse ng-scope collapse" style="width: 235px;  background-color: var(--mega-color);" id="leftnavbar" >
+                <!-- BEGIN SIDEBAR MENU -->
+                <!-- DOC: Apply "page-sidebar-menu-light" class right after "page-sidebar-menu" to enable light sidebar menu style(without borders) -->
+                <!-- DOC: Apply "page-sidebar-menu-hover-submenu" class right after "page-sidebar-menu" to enable hoverable(hover vs accordion) sub menu mode -->
+                <!-- DOC: Apply "page-sidebar-menu-closed" class right after "page-sidebar-menu" to collapse("page-sidebar-closed" class must be applied to the body element) the sidebar sub menu mode -->
+                <!-- DOC: Set data-auto-scroll="false" to disable the sidebar from auto scrolling/focusing -->
+                <!-- DOC: Set data-keep-expand="true" to keep the submenues expanded -->
+                <!-- DOC: Set data-auto-speed="200" to adjust the sub menu slide up/down speed -->
+
+
+
+
+                <ul id="sideBarMenu" class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="true" data-slide-speed="200"
+                     [ngClass]="{'page-sidebar-menu-closed': sidebarClosed}">
+                    <!-- DOC: To remove the search box from the sidebar you just need to completely remove the below "sidebar-search-wrapper" LI element -->
+                    <li class="sidebar-search-wrapper">
+                        <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
+                        <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
+                        <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
+                        <!--form class="sidebar-search sidebar-search-bordered" action="#" method="POST">
+                            <a href="javascript:;" class="remove">
+                                <i class="icon-close"></i>
+                            </a>
+                            <div class="input-group">
+                                <input id='app2' type="text" class="form-control" placeholder="Search..." name="none" autocomplete="off">
+                                <span class="input-group-btn">
+                                    <a href="javascript:;" class="btn submit">
+                                        <i class="icon-magnifier"></i>
+                                    </a>
+                                </span>
+                            </div>
+                        </form-->
+                        <!-- <div class="menu-toggler sidebar-toggler">
+                            <span></span>
+                        </div> -->
+                        <!-- END RESPONSIVE QUICK SEARCH FORM -->
+                    </li>
+
+                     <!-- <li class="nav-item" *ngIf="userData.moduleId == enums.MODULE_NAME.SFE"> -->
+                    <!-- Master Data is Global -->
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('MD')">
+                        <a (click)="megaMenu('MASTER_DATA', 'images/icons/favorites.png')" id="masterDataMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/favorites.png" title="Master Data">
+                            </span>
+                            <span class="title">{{vari?.[0]?.MASTER_DATA}}</span>
+                        </a>
+                    </li>
+
+                    <div class="wrapper center-block">
+                        <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+
+                        <div class="panel panel-default">
+                          <div class="panel-heading" role="tab" id="headingTwo">
+                            <h4 class="panel-title">
+                                    <li class="nav-item side_Menu">
+                                            <h4 class="panel-title">
+                                              <a class="nav-link nav-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                                    <span class="left-menu-icon">
+                                                            <img src="images/icons/modules.png" title="Modules">
+                                                        </span>
+                                                        <span class="title">{{vari?.[0]?.MODULES}}&nbsp;</span>
+
+                                              </a>
+                                            </h4>
+                                            </li>
+                            </h4>
+                          </div>
+                          <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
+                            <div>
+
+
+
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('AC')">
+                        <a (click)="megaMenu('AC', 'images/icons/access_control.png')" id="acMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/access_control.png" title="Access Control">
+                            </span>
+                            <span class="title">{{vari?.[0]?.ACCESS_CONTROL}}</span>
+                        </a>
+                    </li>
+
+                    <!-- TODO: Need to remove true condition from ng-if after APQ module completion -->
+                    <li class="nav-item side_Menu" *ngIf="(moduleAccessMap?.get('APQ') && showModuleToUser('APQ'))">
+                        <a (click)="megaMenu('APQ', 'images/icons/adv_product_quality.png')" id="apqMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/adv_product_quality.png" title="Adv. Product Quality">
+                            </span>
+                            <span class="title">{{vari?.[0]?.ADV_PRODUCT_QUALITY}}</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('AM') && showModuleToUser('AM')">
+                        <!-- TODO Change Back when mega menu has more then 1 Item -->
+                        <a (click)="megaMenu('AM', 'images/icons/audit_management.png')" id="amMenuLink">
+                        <!-- <a uiSref="app.auditprocess.auditlist"> -->
+                            <span class="left-menu-icon">
+                                <img src="images/icons/audit_management.png" title="Audit Management">
+                            </span>
+                            <span class="title">{{vari?.[0]?.AM}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="(moduleAccessMap?.get('CM') && showModuleToUser('CM'))">
+                        <a (click)="megaMenu('CM', 'images/icons/change_management.png')" id="cmMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/change_management.png" title="Change Management">
+                            </span>
+                            <span class="title">{{vari?.[0]?.CHANGE_MANAGEMENT}}</span>
+                        </a>
+                    </li>
+                    <li class="start nav-item side_Menu" *ngIf="moduleAccessMap?.get('CA') && showModuleToUser('CA')">
+                        <!-- TODO Change Back when mega menu has more then 1 Item -->
+                        <a (click)="megaMenu('CA', 'images/icons/corrective_action.png')" id="caMenuLink">
+                        <!-- <a uiSref="app.correctiveaction.calist"> -->
+                            <span class="left-menu-icon">
+                                <img src="images/icons/corrective_action.png" title="Corrective Action">
+                            </span>
+                            <span class="title">{{vari?.[0]?.CA}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('CH') && showModuleToUser('CH')">
+                        <a (click)="megaMenu('CH', 'images/icons/complaint_handling.png')" id="chMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/complaint_handling.png" title="Complaint Handling">
+                            </span>
+                            <span class="title">{{vari?.[0]?.COMPLAINT_HANDLING}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('DM') && showModuleToUser('DM')">
+                        <a (click)="megaMenu('DM', 'images/icons/document_management.png')" id="dmMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/document_management.png" title="Document Management">
+                            </span>
+                            <span class="title">{{vari?.[0]?.DOCUMENT_MANAGEMENT}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('FME') && showModuleToUser('FME')">
+                        <a (click)="megaMenu('FME', 'images/icons/failure_mode_effects.png')" id="fmeMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/failure_mode_effects.png" title="Failure Mode & Effects">
+                            </span>
+                            <span class="title">{{vari?.[0]?.FAILURE_MODE_EFFECTS}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && 
+                        userData.licenseInfo.gt && isGTEnabled && !disableGT && !userData.restrictSupplier && showModuleToUser('GT')">
+                        <a (click)="megaMenu('GT', 'images/icons/gage_tool.png')" id="gtMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/gage_tool.png" title="Gage Tool">
+                            </span>
+                            <span class="title">{{vari?.[0]?.GAGE_AND_TOOL_MANAGEMENT}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('IP') && showModuleToUser('IP')">
+                        <a (click)="megaMenu('IP', 'images/icons/ip_inspection.png')" id="ipMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/ip_inspection.png" title="In-Process Inspection">
+                            </span>
+                            <span class="title">{{vari?.[0]?.IN_PROCESS_INSPECTION}}</span>
+                        </a>
+                    </li>
+                    <li class="start nav-item side_Menu" *ngIf="moduleAccessMap?.get('NC') && showModuleToUser('NC')" id="ncMenu">
+                        <!-- TODO Change Back when mega menu has more then 1 Item -->
+                        <a (click)="megaMenu('NC', 'images/icons/nonconformance.png')" id="ncMenuLink">
+                        <!-- <a uiSref="app.nonconformance.nclist"> -->
+                            <span class="left-menu-icon">
+                                <img src="images/icons/nonconformance.png" title="Nonconformance">
+                            </span>
+                            <span class="title">{{vari?.[0]?.NC}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="userData.restrictSupplier && moduleAccessMap?.get('RI') && showModuleToUser('RI')">
+                        <!-- TODO Change Back when mega menu has more then 1 Item -->
+                        <a (click)="megaMenu('RI', 'images/icons/receiving_inspection.png', 'siMenuLink')" id="siMenuLink">
+                        <!-- <a uiSref="app.sourceinspection.sourcelist"> -->
+                            <span class="left-menu-icon">
+                                <img src="images/icons/receiving_inspection.png" title="Source Inspection">
+                            </span>
+                            <span class="title">{{vari?.[0]?.SI}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="!userData.restrictSupplier && moduleAccessMap?.get('RI') && showModuleToUser('RI')">
+                        <a (click)="megaMenu('RI', 'images/icons/receiving_inspection.png','riMenuLink')" id="riMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/receiving_inspection.png" title="{{vari?.[0]?.RECEIVING_INSPECTION}}">
+                            </span>
+                            <span class="title">{{vari?.[0]?.RECEIVING_INSPECTION}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('RSK') && showModuleToUser('RSK')">
+                        <a (click)="megaMenu('RSK', 'images/icons/Risk_Management.png','rskMenuLink')" id="rskMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/Risk_Management.png" title="{{vari?.[0]?.RISK_MANAGEMENT}}">
+                            </span>
+                            <span class="title">{{vari?.[0]?.RISK_MANAGEMENT}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SN') && showModuleToUser('SN')">
+                        <a (click)="megaMenu('SN', 'images/icons/serialized_inspection.png')" id="snMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/serialized_inspection.png" title="Serialized Inspection">
+                            </span>
+                            <span class="title">{{vari?.[0]?.SERIALIZED_TEST_AND_INSPECTION}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SPC') && showModuleToUser('SPC')">
+                        <a (click)="megaMenu('SPC', 'images/icons/statistical_process_control.png')" id="spcMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/statistical_process_control.png" title="Statistical Process Control">
+                            </span>
+                            <span class="title">{{vari?.[0]?.STATISTICAL_PROCESS_CONTROL}}</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SM') && showModuleToUser('SM')">
+                        <a (click)="megaMenu('SM', 'images/icons/supplier_management.png')" id="smMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/supplier_management.png" title="Supplier Management">
+                            </span>
+                            <span class="title">{{vari?.[0]?.SUPPLIER_MANAGEMENT}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('TCM') && showModuleToUser('TCM')">
+                        <a (click)="megaMenu('TCM', 'images/icons/temperature_controlled_material.png')" id="tcmMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/temperature_controlled_material.png" title="Temperature Controlled Material">
+                            </span>
+                            <span class="title">{{vari?.[0]?.TEMPERATURE_CONTROLLED_MATERIAL}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('TM') && showModuleToUser('TM')">
+                        <a (click)="megaMenu('TM', 'images/icons/training_management.png')" id="tmMenuLink">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/training_management.png" title="Training Management">
+                            </span>
+                            <span class="title">{{vari?.[0]?.TRAINING_MANAGEMENT}}</span>
+                        </a>
+                    </li>
+
+                            </div>
+                          </div>
+                        </div>
+                        <div class="panel panel-default">
+                          <div class="panel-heading" role="tab" id="headingThree">
+                                <li class="nav-item side_Menu">
+                            <h4 class="panel-title">
+                              <a class="nav-link nav-toggle collapsed" id ="favMenuLink" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree"  (click)="linkMenuClicked('favMenuLink')">
+                                    <span class="left-menu-icon">
+                                            <img src="images/icons/favorites.png" title="Favorites">
+                                        </span>
+                                        <span class="title arrow">{{vari?.[0]?.FAVORITES}}</span>
+
+                              </a>
+                            </h4>
+                            </li>
+                          </div>
+
+
+                          <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+                            <div class="">
+                                <li class="nav-item side_Menu">
+                                    <a (click)="manageFavorites()" class="nav-link nav-toggle title"> &lt; {{vari?.[0]?.MANAGE_FAVORITES}} &gt; </a>
+                                </li>
+                                <ng-container *ngFor="let fm of selectedFavoriteMenu">
+                                    <li class="nav-item side_Menu" *ngIf="fm.isAMIAccess">
+                                        <a (click)="updateDocumentTitle(fm);isAccessForMenuItem(fm)">
+                                            <span class="title">{{fm.moduleName}}: {{fm.name}} </span>
+                                        </a>
+                                    </li>
+                                </ng-container>
+                            </div>
+                          </div>
+                        </div>
+                          <div class="panel panel-default" *ngIf="openItemsArray && openItemsArray.length > 0">
+                            <div class="panel-heading" role="tab" id="headingFour">
+
+                                    <li class="nav-item side_Menu">
+                                            <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour" id="mruMenuLink" (click)="linkMenuClicked('mruMenuLink')">
+                                                <span class="title">{{vari?.[0]?.MOST_RECENTLY_USED}}</span>
+                                            </a>
+                                        </li>
+                                </div>
+                          <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingFour">
+                            <div *ngIf="openItemsArray && openItemsArray.length > 0">
+                                <li *ngFor="let openItem of openItemsArray" class="side_Menu">
+                                    <a (click)="updateDocumentTitle(openItem);navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
+                                        <span class="left-menu-icon">
+                                            <img src="{{openItem.imageUri}}">
+                                        </span>
+                                        <span class="title">{{openItem.name}}</span>
+                                    </a>
+                                </li>
+                            </div>
+                          </div>
+
+
+                        </div>
+
+
+                      </div>
+                      </div>
+
+                    <li class="nav-item side_Menu " id="sfeMenu" *ngIf="userData && userData.moduleId == enums.MODULE_NAME.SFE && userData.licenseInfo.sfe && userData.businessUnitObj">
+                        <a (click)="megaMenu('SFE', 'images/icons/shop_floor_execution.png')">
+                            <span class="left-menu-icon">
+                                <img src="images/icons/shop_floor_execution.png" title="Shop Floor Execution">
+                            </span>
+                            <span class="title">{{vari?.[0]?.SHOP_FLOOR_EXECUTION}}</span>
+                        </a>
+                    </li>
+                    <!-- <li class="heading" *ngIf="openItemsArray.length > 0">
+                        <h3>{{vari?.[0]?.MOST_RECENTLY_USED}}</h3>
+                    </li>
+                    <li ng-repeat="openItem in openItemsArray">
+                        <a (click)="navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
+                            <span class="left-menu-icon">
+                                <img src="{{openItem.imageUri}}">
+                            </span>
+                            <span class="title">{{openItem.name}}</span>
+                        </a>
+                    </li> -->
+                </ul>
+                <!-- END SIDEBAR MENU -->
+            </div>
+        </div>
+        <!-- END SIDEBAR -->
+        <!-- BEGIN CONTENT -->
+        <div class="inner-scroll target-scroll">
+            <div class="page-break page-content-wrapper">
+                <div id="pageContent"  [ngClass]="{'page-content gray': userData}">
+                    <!-- Added in attempt to fix chrome autofill -->
+                    <input id='app3' type="password" autocomplete="new-password" style="visibility: hidden; position: absolute; top: -10000px" />
+                    <!-- BEGIN ACTUAL CONTENT -->
+                    <app-state></app-state>
+                    <!-- END ACTUAL CONTENT -->
+                </div>
+            </div>
+            <!-- END CONTENT -->
+        </div>
+    </div>
+
+</div>
+
+<!-- Manage Favorites model -->
+<div class="modal" id="favoritesMenu" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 31px;margin-left: 232px; margin-right: 160px; margin-bottom: 300px">>
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h2> Favorites </h2>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="min-height: 400px;">
+                            <a (click)="manageFavorites()" class="nav-link nav-toggle"> &lt; Manage Favorites &gt; </a>
+                            <ul>
+                                <ng-container *ngFor="let fm of selectedFavoriteMenu">
+                                    <li *ngIf="fm.isAMIAccess">
+                                        <a data-dismiss="modal" class="nav-link nav-toggle" (click)="isAccessForMenuItem(fm)"  >{{fm.moduleName}}: {{fm.name}} </a>
+                                    </li>
+                                  </ng-container>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Select Favorites Modal -->
+<div class="modal" id="selectFavoriteModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content" *ngIf="vari && vari[0]">
+            <div class="modal-header">
+                <h5 class="modal-title">Favorites</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12" style="min-height: 400px;">
+                        <label>Module Filter</label>
+                        <select id='appDropdown1' [(ngModel)]="selectedModule" (change)="getFavoriteTreeView(selectedModule)"
+                                class="form-control">
+                            <option *ngFor="let x of module" [ngValue]="x">{{x}}</option>
+                            </select>
+                        <tip-tree-list
+                            [treeListConfig]="treeListOptions"
+                            [treeListContainer]="treeViewListGridContainer"
+                            [results]="dmTreeGridList">
+                        </tip-tree-list>
+                        </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='appButton3' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="updateSelectedFavoriteMenu()"> Save</button>
+                <button id='appButton4' type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="cancelSelectedFavoriteMenu()">{{ vari && vari.length > 0 ? vari?.[0]?.CANCEL : ''}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Number validation warning model -->
+<!-- TO DO ANGULAR -->
+<!-- <div class="modal2" id="warningMessageNumberValidation" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='appButton5' type="button" class="btn btn-primary" data-dismiss="modal" (click)="handleNumberValidation()" attr.title="{{vari?.[0]?.OK}}" ><div class="fixed-length" style="width: 30px;">{{vari?.[0]?.OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!-- Permission warning model -->
+<div class="modal2" id="warningMessageAMIAccess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button id='appButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}" ><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mega Menu -->
+<div class="modal" id="megaMenu" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 31px;margin-left: 232px; margin-right: 160px; margin-bottom: 300px">>
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6" *ngIf="!isGtMenu">
+                            <h2> {{megaMenuItem?.megaMenu?.heading}} </h2>
+                        </div>
+                        <div class="col-md-4" *ngIf="isGtMenu">
+                            <h2> {{megaMenuItem?.megaMenu?.heading}} </h2>
+                        </div>
+                        <div class="col-md-2" *ngIf="isGtMenu">
+                            <div class="pull-right">
+                                <button id='appButton9' class="btn btn-primary" (click)="selectAssetTypeStockRoom()">{{vari?.[0]?.SELECT_TOOL_TYPE}}</button>
+                            </div>
+                        </div>
+                        <div class="col-sm-2" *ngIf="isGtMenu">
+                            <div class="pull-right">
+                                <label attr.title="{{vari?.[0]?.TOOL_TYPE}}">{{vari?.[0]?.TOOL_TYPE}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1" *ngIf="isGtMenu">
+                            <div class="pull-left">
+                                <input id='app4' type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.gtype" readonly>
+                            </div>
+                        </div>
+                        <div class="col-sm-2" *ngIf="isGtMenu">
+                            <div class="pull-right">
+                                <label attr.title="{{vari?.[0]?.STOCK_ROOM}}">{{vari?.[0]?.STOCK_ROOM}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-1" *ngIf="isGtMenu">
+                            <div class="pull-left">
+                                <input id='app5' type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.stockRoom" readonly>
+                            </div>
+                        </div>
+                            <!-- <label>{{vari?.[0]?.SELECTED_TOOL_TYPE}}</label>
+                            <select id='appDropdown2' [(ngModel)]="selectedStockRoom" class="form-control" ng-options="option as (vari?.[0]?.GT_TYPE + ' - '+ option.gtype + '; ' +vari?.[0]?.STOCK_ROOM + ' - '+ option.stockRoom) for option in gtStockRoomList track by option.gtsnGroup" ng-change="loadMenuItemAccessByStockRoom()"></select> -->
+                    </div>
+                    <div class="row" *ngIf="megaMenuItem && megaMenuItem.megaMenu">
+                        <div class="col-md-3" style="min-height: 450px;" *ngFor="let menu of megaMenuItem.megaMenu.menuItem">
+                                <label>{{menu.menuName}}</label>
+                                <ng-container *ngFor="let ul of menu.ul">
+                                <ul class="list-unstyled" *ngIf="menu.ul">
+                                    <label *ngIf="ul.name">{{ul.name}}</label>
+                                    <ng-container *ngFor="let li of ul.li">
+                                    <li *ngIf="li.isVisible">
+                                        <a [uiSref]="li.url" [uiParams]="{ accessType: li.accessType, module: li.module }" (click)="updateDocumentTitle(li);updateOpenItems(li, li.accessType);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
+                                    </li>
+                                    </ng-container>
+                                </ul>
+                                </ng-container>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Modals-->
+
+<!-- warning modal -->
+<div class="modal" id="warningBasicModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vari?.[0]?.NO_ACCESS_TO_DM}}
+            </div>
+            <div class="modal-footer">
+                <button id='appButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari?.[0]?.OK }}"><div class="fixed-length" style="width: 30px;">{{vari?.[0]?.OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Business Unit Info Modal-->
+<!-- Zoom Memo modal : from tipqaUI.html -->
+<div #businessUnitInfoModal class="modal" id="businessUnitInfo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" *ngIf="userData">
+            <div class="modal-header">
+                <span>
+                    <label class="wrap-lablel" style="width:80px;" attr.title="{{vari?.[0]?.BUSINESS_UNIT_INFO}}">{{vari?.[0]?.BUSINESS_UNIT_INFO}}</label>
+                    <img *ngIf="userData?.businessUnitObj?.reportHeaderImage != null || domain.currentBuRecord?.businessUnitObj" class="img-responsive center-block" [src]="getImageHeader()" id="bu-header-image" style="max-height:100px;"/>
+                </span>
+            </div>
+            <div class="modal-body" style="height: calc(100% - 220px);">
+                <div class="row margin-btn-rows" style="height: 95%;">
+                    <dx-html-editor id='appHTMLEditor1' #buHomeScreenEditor
+                        [(value)]="buHomeScreenComment"
+                        [readOnly]="true"
+                        [disabled]="false"
+                    ></dx-html-editor>
+                    <tip-attachment-bar #buHomeScreenAttach
+                        [vari]="vari"
+                        [(settings)]="buHomeScreenAttachSettings"
+                    ></tip-attachment-bar>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='appButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari?.[0]?.OK}}">
+                    <div class="fixed-length" style="width: 30px;">{{ vari?.[0]?.OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <!-- Session timeout Counter Modal -->
+<div #timeoutWarning *ngIf="userData && vari && vari[0]" class="modal" id="timeoutWarning" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+    <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;">
+                {{vari[0]?.YOUR_SESSION_WILL_TIMEOUT_IN}} {{sessionTimoutCounter}} {{vari[0]?.SECONDS}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button id='appButton12' type="button" class="btn btn-primary" data-dismiss="modal" (click)="extendSession()">
+                    <div class="fixed-length">{{vari[0]?.EXTEND_MY_SESSION}}</div>
+                </button>
+                <button id='appButton13' type="button" class="btn btn-primary" data-dismiss="modal" (click)="logout()">
+                    <div class="fixed-length">{{vari[0]?.LOGOUT_NOW}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Download File-->
+<tip-download-file [vari]="vari?.[0]"></tip-download-file>
+
+<!--Sfe multiple operation clock-->
+<tip-sfe-multi-op-clock *ngIf="tipSfeMultiOpClockComponent.componentLoaded" [parentScope]="this" [vari]="vari">  </tip-sfe-multi-op-clock>
+
+<!--Clock On/Off-->
+<tip-sfe-clock *ngIf="tipSfeClockComponent.componentLoaded" [lang]="vari"></tip-sfe-clock>
+
+<!-- Asset Type Stock Room selection -->
+<asset-type-stock-room-select *ngIf="assetTypeStockRoomSelect.componentLoaded"  [lang]="vari?.[0]" (onOkClicked)="assetTypeStockRoomSelectGridClickOK($event, $event)"></asset-type-stock-room-select>
+
+<!--Operation find form-->
+<tip-operation-find-form *ngIf="operationFindForm.componentLoaded" [lang]="vari?.[0]" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+
+
+ <!-- TO DO ANGULAR -->
+<!--Change language Modal-->
+<change-language *ngIf="userData && vari && vari[0]" [scope]="context"></change-language>
+<!--Enable language Modal-->
+<enable-language *ngIf="userData && vari && vari[0]" [scope]="context"></enable-language>
+<!--Change BU, New default BU Success, BU change faile Modal -->
+<business-unit *ngIf="userData && vari && vari[0]"[scope]="context"></business-unit>
+<!-- Change password, Password Change Success, pw change failed Modal -->
+<password-mgmt *ngIf="userData && vari && vari[0]" [scope]="context"></password-mgmt>
+<!-- Session timeout / logout message and redirect to home.html -->
+<!-- <session-timeout-and-logout *ngIf="userData && vari && vari[0]" [scope]="context"></session-timeout-and-logout> -->
+<!--About Modal-->
+<about *ngIf="userData && vari && vari[0]" [scope]="context"></about>
+<!--User Preference Modal-->
+<user-preference *ngIf="userData && vari && vari[0]" [scope]="context"></user-preference>
+<!-- New session with different login id is detected / relogin message and redirect to home.html -->
+<new-user-detect-and-logout *ngIf="userData && vari && vari[0]" [scope]="context"></new-user-detect-and-logout>
+<!-- General warning modal -->
+<warning-message *ngIf="userData && vari && vari[0]" [scope]="context"></warning-message>
+<!-- License verification message modal -->
+<license-verification *ngIf="userData && vari && vari[0]" [scope]="context"></license-verification>
+<!-- Clock warning modal -->
+<clock-on-off-handler *ngIf="userData && vari && vari[0]" [scope]="context"></clock-on-off-handler>
+<!-- Enabled Modules modal -->
+<enabled-modules *ngIf="userData && vari && vari[0]" [scope]="context"></enabled-modules>
+
+<!--commenting it out because popTheMotdPopUp is now migrated to angular.
+uncomment it when can use migrated popTheMotdPopUp. -->
+<!-- MOTD -->
+<!-- <themotdpopup lang='vari[0]' pagescope='vm' *ngIf="motdPopUpLoaded"></themotdpopup> -->
+
+<!--Modal Help-->
+<!-- <tiphelpform lang="vari[0]" pagescope="vm"></tiphelpform> -->
+<div #timeoutWarning *ngIf="userData && vari && vari[0]" class="modal" id="timeoutWarning" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+    <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;">
+                {{vari?.[0]?.YOUR_SESSION_WILL_TIMEOUT_IN}} {{sessionTimoutCounter}} {{vari?.[0]?.SECONDS}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button id='appButton14' type="button" class="btn btn-primary" data-dismiss="modal" (click)="extendSession()">
+                    <div class="fixed-length">{{vari?.[0]?.EXTEND_MY_SESSION}}</div>
+                </button>
+                <button id='appButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="logout()">
+                    <div class="fixed-length">{{vari?.[0]?.LOGOUT_NOW}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<motd-popup *ngIf="motdPopUpComponent.componentLoaded"></motd-popup>
+<script>
+ $('.panel-collapse').on('show.bs.collapse', function () {
+    $(this).siblings('.panel-heading').addClass('active');
+  });
+
+  $('.panel-collapse').on('hide.bs.collapse', function () {
+    $(this).siblings('.panel-heading').removeClass('active');
+  });
+  </script>

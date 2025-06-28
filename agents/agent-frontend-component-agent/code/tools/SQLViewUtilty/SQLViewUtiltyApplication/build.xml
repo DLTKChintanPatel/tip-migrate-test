@@ -1,0 +1,27 @@
+<project xmlns='antlib:org.apache.tools.ant'>
+
+<echo message="Reading SQLViewUtility build.xml!" />
+    <echo>Costpoint view version Value: ${CostpointViewCompatibleVersion}</echo>
+    <echo>Oracle view version Value: ${OracleViewCompatibleVersion}</echo>
+    <replace
+            dir="target"
+            token="[TIPQA_VIEW_CP_VERSION]"
+            value="'${CostpointViewCompatibleVersion}'"
+            includes="**/*.sql"/>
+
+    <replace
+            dir="target"
+            token="[TIPQA_VIEW_ORA_VERSION]"
+            value="'${OracleViewCompatibleVersion}'"
+            includes="**/*.sql"/>
+
+    <echo>Zip Extensibility package </echo>
+    <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV20/cpupdates/extpmfg/TIPQA/xt_tipqa_ms_V20.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV20/cpupdates/extpmfg/TIPQA/xt_tipqa_ms_V20" update="true"/>
+    <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV20/cpupdates/extpmfg/TIPQA/xt_tipqa_ora_V20.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV20/cpupdates/extpmfg/TIPQA/xt_tipqa_ora_V20" update="true"/>
+    <zip destfile="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV20/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V20.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV20/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V20" update="true"/>
+    <delete dir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV20/cpupdates/extpmfg/TIPQA/xt_tipqa_ms_V20"/>
+    <delete dir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV20/cpupdates/extpmfg/TIPQA/xt_tipqa_ora_V20"/>
+    <delete dir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV20/cpupdates/wspmfg/TIPQA/TIPCPGENINT_CP8_V20"/>
+    <zip destfile="target/TIPQAcpupdatesV20.zip" basedir="target/classes/interface_setup/Deltek/Cloud V8.X/TIPQAcpupdatesV20/" update="true"/>
+
+</project>

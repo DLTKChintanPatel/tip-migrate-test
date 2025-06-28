@@ -1,0 +1,32 @@
+import { DomainBase } from '../domain/domainBase.model';
+export interface AmResult extends DomainBase {
+    amResultPk?: number;
+    amsn?: number;
+    critSn?: number;
+    critCode?: string;
+    critRev?: number;
+    whoModified?: string;
+    critType?: string;
+    revisionDate?: string;
+    skillLevel?: string;
+    resultMtsn?: number;
+    pfCode?: string;
+    score?: number;
+    caRequired?: string;
+    caNumber?: string;
+    critCodeOrder?: number;
+    critGroupOrder?: number;
+    operationStatus?: string;
+    businessUnit?: string;
+    revision?: number;
+    isTextRevised?: string;
+    resultAttachmentGrp?: number;
+    blankCritDesc?: string;
+    blankInstMtsn?: number;
+    origBusinessUnit?: string;
+    instAttachmentGrp?: number;
+    attachmentGrpTemplate?: number;
+    processCode?: string;
+    partGroup?: string;
+    commCode?: string;
+}

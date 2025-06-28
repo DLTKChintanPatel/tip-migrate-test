@@ -1,0 +1,78 @@
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
+    
+    <div class="row" style="margin-bottom: 5px">
+        <fieldset class="scheduler-border">
+            <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
+            <div class="col-md-4">
+                <div>
+                    <button id='transferInButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button id='transferInButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button id='transferInButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button id='transferInButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button id='transferInButton5' class="btn" title="Delete" [disabled]="!canDeleteTransaction()" (click)="removeTransaction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>            
+                    <button id='transferInButton6' class="btn" title="Save" [disabled]="!allowSaveOrCancel()" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='transferInButton7' class="btn" title="Cancel" [disabled]="!allowSaveOrCancel()" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                </div>
+                <div style="margin-top: 5px">
+                    <button id='transferInButton8' class="btn btn-primary" title="{{vari[0].MAINTENANCE_DETAILS}}" [disabled]="!allowMaintenanceDetails()" (click)="maintenanceDetails()">{{vari[0].MAINTENANCE_DETAILS}}</button>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="tipitem">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                        <div class="row">
+                            <div class="col-sm-12 has-feedback">
+                                <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                                <tip-date-field
+                                    (onValueChanged)="valueChanged()"
+                                    className="form-control"
+                                    inputId="calDueDateTransferIn"
+                                    [(value)]="domain.currentSelectedRecord.calDueDate"
+                                    [readOnly]=true
+                                    max="2999-12-31"
+                                    min="1753-01-01"
+                                    (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '46cec41e874135f55144a91bf4f8f17957911489640accc32c37a36b040d7835:0')">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                        <div class="row">
+                            <div class="col-sm-12 has-feedback">
+                                <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <span [hidden]="domain.gtSetup.locValidate != 'V'" class="required">*</span>
+                                <select id="locationTransferIn" [(ngModel)]="domain.currentSelectedRecord.location"
+                                    class="form-control" [disabled]="fieldReadOnly()"  (ngModelChange)="valueChanged()"
+                                    [ngClass]="{'required-field': domain.gtSetup.locValidate == 'V'}"
+                                    (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '46cec41e874135f55144a91bf4f8f17957911489640accc32c37a36b040d7835:1')">
+                                    <option *ngFor="let temp of domain.currentSelectedRecord.gtLocationList" [value]="temp.location">
+                                        {{(temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : ''))}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-12 gt-transaction-in">
+            <tip-tree-list
+                [treeListContainer]="domain.treeListContainer"
+                [treeListConfig]="domain.treeListConfig"
+                [treeHelper]="domain.treeHelper"
+                [stateGenericName]="domain.treeListGenericName"
+                [results]="domain.originalTreeListData"
+                [lang]="vari[0]">
+            </tip-tree-list>
+        </div>
+    </div>
+</div>
+
+<tip-stock-room-find-form
+    [lang]="vari[0]" *ngIf="stockRoomFindFormComponent.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)">
+</tip-stock-room-find-form>

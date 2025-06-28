@@ -1,0 +1,175 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-sm-8">
+            <input id='itemMasterRelatedSegments1' type="checkbox" [(ngModel)]="active" [attr.title]="vari[0].ACTIVE"
+                   [disabled]="isScreenReadOnly || isRelSegmentActiveDisabled()"
+                   (ngModelChange)="activeUpdated()"><label [attr.title]="vari[0].ACTIVE">{{vari[0].ACTIVE}}</label>
+        </div>
+        <div class="col-sm-4">
+            <button id='itemMasterRelatedSegmentsButton1' class="btn btn-primary pull-right" [attr.title]="vari[0].REACTIVATE"
+                    [disabled]="isScreenReadOnly || !deleteReactivateEnabled" *ngIf="!active"
+                    (click)="reactivateClick()">{{vari[0].REACTIVATE}}</button>
+            <button id='itemMasterRelatedSegmentsButton2' class="btn pull-right" [attr.title]="vari[0].DELETE"
+                    [disabled]="isScreenReadOnly || !deleteReactivateEnabled" *ngIf="active" (click)="deleteClick()"><i
+                    class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button id='itemMasterRelatedSegmentsButton3' class="btn pull-right" [attr.title]="vari[0].NEW" [disabled]="isScreenReadOnly || !active"
+                    (click)="addClick()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <tip-grid
+                    [gridContainer]="relatedSegmentListGridContainer"
+                    [gridConfig]="relatedSegmentListGridConfig"
+                    [results]="relatedSegmentList"
+                    [lang]="vari[0]"
+                    [stateGenericName]="relatedSegmentListGenericName"
+                    [gridHelper]="gridHelper"
+                    [templates]="[
+                    {templateName: 'intervalHoursViewTemplate', template: intervalHoursViewTemplate},
+                    {templateName: 'intervalHoursEditTemplate', template: intervalHoursEditTemplate},
+                    {templateName: 'intervalHoursWarnViewTemplate', template: intervalHoursWarnViewTemplate},
+                    {templateName: 'intervalHoursWarnEditTemplate', template: intervalHoursWarnEditTemplate},
+                    {templateName: 'lifeLimitHoursViewTemplate', template: lifeLimitHoursViewTemplate},
+                    {templateName: 'lifeLimitHoursEditTemplate', template: lifeLimitHoursEditTemplate},
+                    {templateName: 'lifeHoursWarnViewTemplate', template: lifeHoursWarnViewTemplate},
+                    {templateName: 'lifeHoursWarnEditTemplate', template: lifeHoursWarnEditTemplate},
+                    {templateName: 'intervalUseViewTemplate', template: intervalUseViewTemplate},
+                    {templateName: 'intervalUseEditTemplate', template: intervalUseEditTemplate},
+                    {templateName: 'intervalUseWarnViewTemplate', template: intervalUseWarnViewTemplate},
+                    {templateName: 'intervalUseWarnEditTemplate', template: intervalUseWarnEditTemplate},
+                    {templateName: 'lifeLimitUseViewTemplate', template: lifeLimitUseViewTemplate},
+                    {templateName: 'lifeLimitUseEditTemplate', template: lifeLimitUseEditTemplate},
+                    {templateName: 'lifeUseWarnViewTemplate', template: lifeUseWarnViewTemplate},
+                    {templateName: 'lifeUseWarnEditTemplate', template: lifeUseWarnEditTemplate},
+
+                ]">
+            </tip-grid>
+        </div>
+    </div>
+</div>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded"
+                            (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+
+<ng-template #intervalHoursViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template>
+<ng-template #intervalHoursEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box
+                (onValueChanged)="onValueChanged($event, options)"
+                [value]="options.value"
+                [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
+        >
+        </dx-text-box>
+    </div>
+</ng-template>
+<ng-template #intervalHoursWarnViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template>
+<ng-template #intervalHoursWarnEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box
+                [value]="options.value"
+                (onValueChanged)="onValueChanged($event, options)"
+                [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
+        >
+        </dx-text-box>
+    </div>
+</ng-template>
+<ng-template #lifeLimitHoursViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template>
+<ng-template #lifeLimitHoursEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box
+                [value]="options.value"
+                (onValueChanged)="onValueChanged($event, options)"
+                [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
+        >
+        </dx-text-box>
+    </div>
+</ng-template>
+<ng-template #lifeHoursWarnViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template>
+<ng-template #lifeHoursWarnEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box
+                [value]="options.value"
+                (onValueChanged)="onValueChanged($event, options)"
+                [readOnly]="(!active || (options.data.segmentStyleHours != 'T' && options.data.segmentStyleHours != true))"
+        >
+        </dx-text-box>
+    </div>
+</ng-template>
+<ng-template #intervalUseViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template>
+<ng-template #intervalUseEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box
+                [value]="options.value"
+                (onValueChanged)="onValueChanged($event, options)"
+                [readOnly]="(!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true))"
+        >
+        </dx-text-box>
+    </div>
+</ng-template>
+<ng-template #intervalUseWarnViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template>
+<ng-template #intervalUseWarnEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box
+                [value]="options.value"
+                (onValueChanged)="onValueChanged($event, options)"
+                [readOnly]="(!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true))"
+        >
+        </dx-text-box>
+    </div>
+</ng-template>
+<ng-template #lifeLimitUseViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template>
+<ng-template #lifeLimitUseEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box
+                [value]="options.value"
+                (onValueChanged)="onValueChanged($event, options)"
+                [readOnly]="(!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true))"
+        >
+        </dx-text-box>
+    </div>
+</ng-template>
+<ng-template #lifeUseWarnViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+    </div>
+</ng-template>
+<ng-template #lifeUseWarnEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box
+                [value]="options.value"
+                (onValueChanged)="onValueChanged($event, options)"
+                [readOnly]="(!this.active || (options.data.segmentStyleUse != 'T' && options.data.segmentStyleUse != true))"
+        >
+        </dx-text-box>
+    </div>
+</ng-template>
+

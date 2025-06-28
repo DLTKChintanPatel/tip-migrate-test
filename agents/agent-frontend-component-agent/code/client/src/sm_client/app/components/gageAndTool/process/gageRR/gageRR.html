@@ -1,0 +1,207 @@
+<!-- --ignore-html-conversion -->
+
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vari[0].GAGE_R_R_ANALYSIS}}</h4>
+        </div>
+        <div class="col-md-7 col-sm-7" style="padding-right: 3px;">
+            <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+                (onDelete)="deleteSelectedRecord()" >
+            </tip-code-maintenance-header-button-row> 
+        </div>
+        <div class="col-md-1 col-sm-1" style="padding-left: 0px;">
+            <button id='gageRRButton1' class="btn" title="Report" ng-disabled="vm.disableDownloadReport()" data-toggle="modal" data-target="#GtRRReportModal"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vari[0].CUSTOMER}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback" >
+                    <input id='gageRR1' type="text" [disabled]='domain.viewOnly || isEditHeaderDisabled()' [(ngModel)]="domain.currentSelectedRecord.customerName"
+                    maxlength="80" class="form-control" capitalize="true" list="customerNumberMRUList" (change)="markChanged()" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:0')" >
+                    <datalist id="customerNumberMRUList">
+                        <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                    </datalist>
+                    <span (click)="openCustomerFindForm()" *ngIf="!domain.viewOnly && !isEditHeaderDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vari[0].ASSET_NUMBER}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback">
+                    <input id='gageRR2' type="text" [disabled]='domain.viewOnly || isEditHeaderDisabled()' [(ngModel)]="domain.currentSelectedRecord.toolNum" maxlength="32"
+                    class="form-control" capitalize="true" (change)="markChanged()" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Tool_Number', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:1')" >
+                    <span (click)="openAssetNumberFindForm()" *ngIf="!domain.viewOnly && !isEditHeaderDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vari[0].PART_NUMBER}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback">
+                    <input type="text" id="partNumberInput" list="partNumberMRUList" [disabled]='domain.viewOnly || isEditHeaderDisabled()' [(ngModel)]="domain.currentSelectedRecord.partNumber" maxlength="50"
+                    class="form-control" capitalize="true" (change)="markChanged()" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:2')" >
+                    <datalist id="partNumberMRUList" >
+                        <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    </datalist>
+                    <span (click)="openPartNumberFindForm()" *ngIf="!domain.viewOnly && !isEditHeaderDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vari[0].GAGE_NAME}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <input id='gageRR3' type="text" [disabled]='domain.viewOnly' [(ngModel)]="domain.currentSelectedRecord.toolDesc"
+                    class="form-control" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].GAGE_NAME, 'Gage_Name', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:3')" >
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vari[0].ASSET_FAMILY}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback">
+                    <input id='gageRR4' type="text" [disabled]='domain.viewOnly || isEditHeaderDisabled()' maxlength="80" [(ngModel)]="domain.currentSelectedRecord.toolFamily"
+                    class="form-control" capitalize="true" (change)="markChanged()" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'ASSET_FAMILY', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:4')" >
+                    <span (click)="openAssetFamilyFindForm()" *ngIf="!domain.viewOnly && !isEditHeaderDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vari[0].CHARECTERISTIC}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <input id='gageRR5' type="text" [disabled]='domain.viewOnly || isEditHeaderDisabled()' maxlength="20"
+                    [(ngModel)]="domain.currentSelectedRecord.characteristic" class="form-control" (change)="markChanged()" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].CHARECTERISTIC, 'Characteristic', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:5')" >
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vari[0].GAGE_TYPE}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback">
+                    <input id='gageRR6' type="text" [disabled]='domain.viewOnly' [(ngModel)]="domain.currentSelectedRecord.toolType"
+                    class="form-control" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].GAGE_TYPE, 'Gage_Tool_Type', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:6')" >
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vari[0].NOMINAL}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <input id='gageRR7' type="text" validate-number [disabled]='domain.viewOnly || isEditHeaderDisabled()' [(ngModel)]="domain.currentSelectedRecord.nominal"
+                    class="form-control" (change)="markChanged()"
+                    (focus)="helpModalListener(vari[0].NOMINAL, 'Nominal', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:7')" >
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vari[0].TOL_PLUS}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6 has-feedback">
+                    <input id='gageRR8' type="text" validate-number [disabled]='domain.viewOnly || isEditHeaderDisabled()'
+                    [(ngModel)]="domain.currentSelectedRecord.tolerancePlus" class="form-control" (change)="markChanged()"
+                    (focus)="helpModalListener(vari[0].TOL_PLUS, 'Tolerance', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:8')" >
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <label style="float:right">{{ vari[0].TOL_MINUS}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <input id='gageRR9' type="text" validate-number [disabled]='domain.viewOnly || isEditHeaderDisabled()'
+                    [(ngModel)]="domain.currentSelectedRecord.toleranceMinus" class="form-control" (change)="markChanged()"
+                    (focus)="helpModalListener(vari[0].TOL_MINUS, 'Tolerance', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:9')" >
+                </div>
+            </div>
+        </div>
+        <div class=" col-md-4 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-6">
+                    <label style="float:right">{{ vari[0].DATE}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input id='gageRR10' type="text" [(ngModel)]="domain.currentSelectedRecord.dateModified" class="form-control" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DATE, 'Date_Started', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:10')" >
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-6">
+                    <label style="float:right">{{ vari[0].PERFORMED_BY}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input id='gageRR11' type="text" [(ngModel)]="domain.currentSelectedRecord.whoModified" class="form-control" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].PERFORMED_BY, 'Performed_By', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:11')" >
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-6">
+                    <label style="float:right">{{ vari[0].GAGE_R_R_SESSION}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <input id='gageRR12' type="text" [(ngModel)]="domain.currentSelectedRecord.gtrrsn" class="form-control" readonly name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].GAGE_RR_SEQ , 'Gage_R_R_Sequence')" >
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    </tip-code-maintenance-tabs>
+</div>
+
+<div class="modal" id="GtRRReportModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button id='gageRRButton2' type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vari[0].GAGE_R_R_ANALYSIS_REPORT}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}
+                                        <input id='gageRR13' type="checkbox"
+                                            [(ngModel)]="processReport.showSqlQueryOnReport"
+                                            (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:12')" 
+                                            [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
+                                        </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='gageRRButton3' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='gageRRButton4' type="button" class="btn btn-primary" (click)="downloadReport()"><i
+                        class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tip-customer-find-form
+    [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)">
+</tip-customer-find-form>
+
+<tip-asset-number-find-form 
+    [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)">
+</tip-asset-number-find-form>
+
+<tip-asset-family-find-form 
+    [lang]="vari[0]" *ngIf="assetFamilyFindForm.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)">
+</tip-asset-family-find-form>
+
+<tip-part-number-find-form
+    [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">>
+</tip-part-number-find-form>
+
+<tip-download-file [vari]="vari"></tip-download-file>

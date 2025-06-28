@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+<div class="white-bk" style="padding:20px">
+     <div class="row">
+        <div class='col-xs-12'>
+            <div id="QueryParentId" class="white-bk">
+                <tip-query-builder 
+                    [queryBuilderConfig]="queryArg"
+                    (query)="queryData($event)"
+                    [lang]="vari[0]">
+                </tip-query-builder>
+            </div>      
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+                <tip-grid #tcmHostInvListGrid 
+                  [gridContainer]="gridListContainer" 
+                  [gridConfig]="gridListConfig"
+                  [results]="domain.tcmHostInventoryGridData" 
+                  [stateGenericName]="gridListGenericName"
+                  [gridHelper]="gridHelper"
+                  [lang]="vari[0]">
+              </tip-grid>
+        </div>
+    </div> 
+</div>
