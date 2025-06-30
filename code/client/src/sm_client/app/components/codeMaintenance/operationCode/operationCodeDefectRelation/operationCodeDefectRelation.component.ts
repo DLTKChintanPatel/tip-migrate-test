@@ -19,6 +19,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { OperationDefectRelationDTO } from '../../../../common/dataservice/dto/operationDefectRelationDTO.model';
 import { DefectCodeFindFormComponent } from '../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 
 @Component({
 	selector: 'operation-code-defect-relation',
@@ -42,7 +43,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     @ViewChild('defectRelationSetGrid') defectRelationSetGrid: GridComponent;
     messageDialogBoxService: MessageDialogBoxService;
     
-    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
+    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService ) {
         super("operationCodeDefectRelation", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
         super.activate();
         this.operationCodeDefectRelationService = operationCodeDefectRelationService;

@@ -22,7 +22,7 @@ import { RouteCodeFindFormComponent } from '../../common/findFormAngular/routeCo
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, MODULE_NAME } from '../../common/enums-angular';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { SpecificInstructionCommonController } from './specificInstructionCommon.controller';
 import { SpecificInstructionListService } from './specificInstructionList/specificInstructionList.service';
@@ -171,6 +171,8 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             } else {
                 this.getLatestManufacturingPlan();
             }
+        } else if (snTopic == MODULE_NAME.SN) {
+            this.onNotificationArrived(data, topic, domain);
         }
     }
 

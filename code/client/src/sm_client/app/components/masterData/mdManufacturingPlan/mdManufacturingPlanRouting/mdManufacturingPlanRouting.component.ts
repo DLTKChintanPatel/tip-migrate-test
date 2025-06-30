@@ -32,6 +32,7 @@ import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/m
 import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
 import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes';
+import { MODULE_NAME } from '../../../common/enums-angular';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing',
@@ -198,6 +199,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             } else {
                 this.getLatestManufacturingPlan();
             }
+        } else if (snTopic == MODULE_NAME.RO) {
+            this.onNotificationArrived(data, topic, domain);
         }
     }
 
