@@ -147,7 +147,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     ngOnInit(): void {
         super.onInit();
-        this.domain.isScreenReadOnly = this.mdManufacturingPlanComponent.checkScreenReadOnly() || this.domain.isMfgPlanUpdated();
+        this.domain.isScreenReadOnly = this.mdManufacturingPlanComponent.checkScreenReadOnly() || this.domain.getDisableUpdatedPlanStatus();
     }
 
     ngAfterViewInit(): void {
@@ -490,6 +490,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
                     this.unlockRecord(data.manufacturingPlan.planNumber, this.domain);
                 }
                 this.domain.latestManufacturingPlan = lodash.cloneDeep(data.manufacturingPlan);
+                this.domain.setDisableUpdatedPlanStatus(false);
                 if (isNullOrEmpty(this.domain.currentSelectedRecord.gManufacturingPlanPk)) {
                     this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
                 }

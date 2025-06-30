@@ -518,7 +518,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         || (objectIsEmpty(this.mdManufacturingPlanDomain))
         || (objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord))
         || (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW")
-        || (this.mdManufacturingPlanDomain.isMfgPlanUpdated()));
+        || (this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus()));
 
         if (!objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
             && !objectIsEmpty(this.mdManufacturingPlanDomain)
@@ -725,11 +725,11 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     // }
 
     isCreateButtonDisabled() {
-        return this.domain.accessType != 'E' || this.domain.createNewDisable || (this.isFromMfgPlan && this.isDisabledFromMfgPlan());
+        return this.domain.accessType != 'E' || this.domain.createNewDisable || (this.isFromMfgPlan && (this.isDisabledFromMfgPlan() || this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus()));
     }
 
     isDeleteButtonDisabled() {
-        return this.domain.accessType != 'E' || this.domain.deleteDisable || (this.isFromMfgPlan && this.isDisabledFromMfgPlan()) || !this.canCurrentSelectedRecordBeDeleted();
+        return this.domain.accessType != 'E' || this.domain.deleteDisable || (this.isFromMfgPlan && (this.isDisabledFromMfgPlan() || this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus())) || !this.canCurrentSelectedRecordBeDeleted();
     }
 
     isDisabledFromMfgPlan() {

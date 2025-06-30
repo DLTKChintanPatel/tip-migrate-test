@@ -100,7 +100,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         }
         if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
-            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.isMfgPlanUpdated();
+            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus();
         } else {
             this.domain.routeScreenReadOnly = true;
         }

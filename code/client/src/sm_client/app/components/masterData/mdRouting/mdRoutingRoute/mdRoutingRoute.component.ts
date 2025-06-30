@@ -79,9 +79,9 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             self.domain.routingData.routeCode.planNumber &&
             self.domain.routingData.routeCode.planNumber > 0;
             if (self.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
-            self.domain.screenIsViewOnly = true;
+                self.domain.screenIsViewOnly = true;
             } else {
-            self.domain.screenIsViewOnly = false;
+                self.domain.screenIsViewOnly = false;
             }
             self.routeCode = self.domain.routingData.routeCode;
             self.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
