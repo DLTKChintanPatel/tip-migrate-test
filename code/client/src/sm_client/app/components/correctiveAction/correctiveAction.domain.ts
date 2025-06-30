@@ -150,7 +150,7 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
     reverseComments: string;
     stateToReturnFromParent: string = null;
     lastQuery: QueryBuilderQueryType = {};
-   
+    private readonly KEY_NAME = 'compositeKey';
     
     constructor () {
         super();
@@ -413,11 +413,10 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
     }
 
     initGridStateInfo() {
-		this.resetGridStateInfo("casn");
+		this.resetGridStateInfo(this.getKeyName());
     }
 
-    getAllSelectedListRows(): any[] {
-        return super.getAllSelectedListRows();
+    getKeyName(): string {
+        return this.KEY_NAME;
     }
-
 }
