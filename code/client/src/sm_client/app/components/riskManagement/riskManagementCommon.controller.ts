@@ -641,7 +641,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb: RskCustomData[] ) {
+    assignCustomDataToElement ( dataFromDb: RskCustomData[], isFlowOver: boolean = false) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let value of this.lookUpUIElementById.values() ) {
@@ -656,10 +656,17 @@ export class RiskManagementCommonController extends BaseComponentController {
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
-                                    });
+                                    if(isFlowOver) {
+                                        this.getMemoTextByMtsnForItemMaster( dataFromDb[i].textMtsn ).then( data => {
+                                            this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                            value.memoTextOriginal = "";
+                                        });
+                                    } else {
+                                        this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                            this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                            value.memoTextOriginal = "";
+                                        });
+                                    }
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
@@ -692,6 +699,20 @@ export class RiskManagementCommonController extends BaseComponentController {
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'RSK',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return firstValueFrom(this.riskManagementService.getMemoText(params)).then(data => {
+            if (data) {
+                return data;
+            }
+        });
+    }
+
+    getMemoTextByMtsnForItemMaster(mtsn: number): Promise<any> {
+        let params: MemoRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'G',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
