@@ -120,7 +120,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 		this.domain.isPivotGridUpdated = false;
         
         this.domain.initGridStateInfo();
-        this.domain.gridStateInfo.rowKeyProperty = "casn";
         this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = false;
         
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_CONTAINER;
@@ -464,7 +463,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.domain.query = params;
 
         this.domain.initGridStateInfo();
-        this.domain.gridStateInfo.rowKeyProperty = "casn";
         this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = false;
         if (this.caListGrid && this.caListGrid.getGridInstance() && !listNullOrEmpty(this.caListGrid.getGridInstance().getCombinedFilter())) {
             let loadoption = {filter: this.caListGrid.getGridInstance().getCombinedFilter()};
@@ -478,7 +476,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-        this.caListGridCustomStore = this.caListGrid.setupCustomStoreForQuery("casn", params, (params) => this.performCaListQuery(params));
+        this.caListGridCustomStore = this.caListGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.performCaListQuery(params));
     }
 
     performCaListQuery(params: QueryBuilderQueryType, isPivotGridQuery: boolean = false){
