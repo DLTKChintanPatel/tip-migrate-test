@@ -1038,6 +1038,12 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         return disableFlag;
     }
 
+    isCurrentAgentOutbound(): boolean {
+        const interfaceType = this.domain.currentSelectedAgent?.interfaceType;
+        const outboundInterfaceTypes = ['QATOD365', 'QATODELTEK', 'QATOINFOR', 'QATOMSDAX', 'QATOORACLE', 'QATOSAP'];
+        return outboundInterfaceTypes.includes(interfaceType) || false;
+    }
+
     toggleShowPendingRecords(): void {
         this.showPendingRecords = !this.showPendingRecords;
         this.turnShowAllOff(this.showPendingRecords);
