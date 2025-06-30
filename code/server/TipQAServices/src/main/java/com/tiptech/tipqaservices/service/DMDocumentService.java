@@ -2072,14 +2072,15 @@ public class DMDocumentService {
                 
                 if ( "T".equals(dmType.getAutoReleaseDoc()) ) {
                     dmDocument.setDmStatus("REL");
+                    dmDocument.setDateReleased(dateUtils.getCurrentUTCDate());
                     DmAppr tempAppr = new DmAppr(0, dmDocument.getDmsn(), userInfo.getLoginId(), dmDocument.getDocRev(),
                             1L, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), "ACC",
                             dmDocument.getBusinessUnit());
                     dmApprDAO.saveOrUpdate(tempAppr); 
                     dmDocument.setWhoResp(userInfo.getLoginId());
-                    if(dmType.getFrequencyNumber() != null) {
-                        dmDocument.setDocReviewDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(),
-                                dmType.getFrequencyNumber(), dmDocument.getBusinessUnit()));
+                    if(shouldUpdateDocumentReviewDate(dmType, dmDocument)) {
+                        Date revDate = calculateDocumentReviewDate(dmType, dateUtils.getCurrentUTCDate());
+                        dmDocument.setDocReviewDate(revDate);
                     }
                     dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit(), dmDocument.getDocReviewDate()));
                     //updates current and saves current into hist
@@ -2222,40 +2223,11 @@ public class DMDocumentService {
                         dmType.getReqReviewScheduled()) && !isNullorEmpty(
                         dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && dmDocument.getDocReviewDate() != null && (dmType.getAlwEditPeriodicReview() != null && "M".equals(
                         dmType.getAlwEditPeriodicReview()))) {
-                    //Use the use entered date (leave the date as is)
-                } else if (("T".equals(dmType.getReqReviewScheduled()) && !isNullorEmpty(
-                        dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && !"N".equals(
-                        dmType.getAlwEditPeriodicReview())) || ("T".equals(
-                        dmType.getReqReviewScheduled()) && !isNullorEmpty(
-                        dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && "N".equals(
-                        dmType.getAlwEditPeriodicReview()) && dmDocument.getDocReviewDate() == null)) {
+                    //Use the user entered date (leave the date as is)
+                } else if (shouldUpdateDocumentReviewDate(dmType, dmDocument)) {
                     //Use the system calculated date
-                    Date revDate = null;
-                    Short sres = dmType.getFrequencyNumber();
-                    int cnt = sres != null ? sres : 0;
-                    Date now = dateUtils.getCurrentUTCDate();
-                    Date tnow = DateUtils.truncate( now );
-                    switch ( dmType.getFrequencyType() ) {
-                        case "D":
-                            revDate = dateUtils.addDay( tnow, cnt );
-                            break;
-                        case "W":
-                            revDate = dateUtils.addDay( tnow, cnt * 7 );
-                            break;
-                        case "M":
-                            revDate = DateUtils.addOrSubtractMonths( tnow, cnt );
-                            break;
-                        case "Y":
-                            revDate = DateUtils.addOrSubtractMonths( tnow, cnt * 12 );
-                            break;
-                        default:
-                            revDate = tnow;
-                            break;
-                    }
-                    if ( revDate.before( now ) ) {
-                        revDate = now;
-                    }
-                    dmDocument.setDocReviewDate( revDate );
+                    Date revDate = calculateDocumentReviewDate(dmType, dateUtils.getCurrentUTCDate());
+                    dmDocument.setDocReviewDate(revDate);
                 }
                 String taskPlanValidation = validateTaskPlanCompleted(dmDocument, "WR");
                 if(!isNullorEmpty(taskPlanValidation)){
@@ -2411,6 +2383,50 @@ public class DMDocumentService {
 
         return response;
 
+    }
+
+    private boolean shouldUpdateDocumentReviewDate(DmType dmType, DmDocument dmDocument) {
+        boolean reviewScheduleConfigured = "T".equals(dmType.getReqReviewScheduled())
+                && !isNullorEmpty(dmType.getFrequencyType())
+                && !isNull(dmType.getFrequencyNumber());
+
+        if (!reviewScheduleConfigured) {
+            return false;
+        }
+
+        return !"N".equals(dmType.getAlwEditPeriodicReview())
+                || ("N".equals(dmType.getAlwEditPeriodicReview()) && isNull(dmDocument.getDocReviewDate()));
+    }
+
+    private Date calculateDocumentReviewDate(DmType dmType, Date baseDate) {
+        Date revDate = null;
+        Short sres = dmType.getFrequencyNumber();
+        int cnt = sres != null ? sres : 0;
+        Date tnow = DateUtils.truncate(baseDate);
+        
+        switch (dmType.getFrequencyType()) {
+            case "D":
+                revDate = dateUtils.addDay(tnow, cnt);
+                break;
+            case "W":
+                revDate = dateUtils.addDay(tnow, cnt * 7);
+                break;
+            case "M":
+                revDate = DateUtils.addOrSubtractMonths(tnow, cnt);
+                break;
+            case "Y":
+                revDate = DateUtils.addOrSubtractMonths(tnow, cnt * 12);
+                break;
+            default:
+                revDate = tnow;
+                break;
+        }
+
+        if (revDate.before(baseDate)) {
+            revDate = baseDate;
+        }
+        
+        return revDate;
     }
 
     private boolean isLinkedNcClosedWhileProcessingToREL(DmDocument document){
