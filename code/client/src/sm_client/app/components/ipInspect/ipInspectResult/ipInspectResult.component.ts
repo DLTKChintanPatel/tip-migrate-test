@@ -4034,13 +4034,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let spcCritSn =  this.getCritSnForSpc();
 
         let params: StandaloneSpcPastResultDetailParams = {
-            "partNumber":    this.inspectionData.ipRec.partNumber,
-            "machine":       'FROMIP',
-            "businessUnit":  this.inspectionData.ipRec.businessUnit,
-            "workCenter":    this.inspectionData.ipRec.workCenter,
-            "operationCode": this.inspectionData.ipRec.operationCode,
-            "critSn":        spcCritSn,
-            "workOrder":    this.inspectionData.ipRec.workOrder
+            "partNumber":            this.inspectionData.ipRec.partNumber,
+            "machine":               'FROMIP',
+            "businessUnit":          this.inspectionData.ipRec.businessUnit,
+            "workCenter":            this.inspectionData.ipRec.workCenter,
+            "operationCode":         this.inspectionData.ipRec.operationCode,
+            "critSn":                spcCritSn,
+            "workOrder":             this.inspectionData.ipRec.workOrder,
+            "showSessionUptoDate":   this.inspectionData.ipRec.dateCompleted
         };
         this.spcResultDetailsComponent.loadComponent().then(element => {
             element.openStandaloneSpcPastResultsDetails(params);

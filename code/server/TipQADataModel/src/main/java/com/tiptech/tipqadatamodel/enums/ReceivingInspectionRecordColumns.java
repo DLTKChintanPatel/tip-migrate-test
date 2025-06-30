@@ -92,7 +92,6 @@ public enum ReceivingInspectionRecordColumns {
     contractHeader(Map.of("dbName", "RI_PO_LINE_ITEM", "columnName1", "CONTRACT_HEADER")),
     contractLineItem(Map.of("dbName", "RI_PO_LINE_ITEM", "columnName1", "CONTRACT_LINE_ITEM")),
     priorityRating(Map.of("dbName", "RI_PO_LINE_ITEM", "columnName1", "PRIORITY_RATING")),
-    vName(Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME")),
     shelfLifeExpire(Map.of("dbName", "RI_RECORD", "columnName1", "SHELF_LIFE_EXPIRE")),
     srCategory(Map.of("dbName", "G_VENDOR", "columnName1", "SR_CATEGORY")),
     riRecordPk(Map.of("dbName", "RI_RECORD", "columnName1", "RI_RECORD_PK")),
@@ -108,8 +107,8 @@ public enum ReceivingInspectionRecordColumns {
     purchasingUom(Map.of("dbName", "RI_RECORD", "columnName1", "PURCHASING_UOM")),
     businessUnit(Map.of("dbName", "RI_RECORD", "columnName1", "BUSINESS_UNIT")),
     receiptNum(Map.of("dbName", "RI_RECORD", "columnName1", "RECEIPT_NUM")),
-    customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME"));
-
+    customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME")),
+    vname(Map.of("dbName", "G_VENDOR", "columnName1", "V_NAME"));
     private final Map<String, String> columnMapping;
 
     ReceivingInspectionRecordColumns(Map<String, String> columnMapping) {
