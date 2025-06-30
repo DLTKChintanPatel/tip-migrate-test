@@ -18,6 +18,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 
 @Component({
 	selector: 'operation-code-approvals',
@@ -31,7 +32,7 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     stateParams: StateParams;
     moduleName: String;
 
-    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
+    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService ) {
         super("operationCodeApprovals", angularDataService, uiRouter, operationcodedomain, tipSharedService);  
         super.activate();
         //this.parentScope = $scope.$parent.$parent.vm;

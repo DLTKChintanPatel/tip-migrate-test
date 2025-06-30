@@ -188,6 +188,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
             } else {
                 this.getLatestManufacturingPlan();
             }
+        } else if (snTopic == MODULE_NAME.OP) {
+            this.onNotificationArrived(data, topic, domain);
         }
     }
 

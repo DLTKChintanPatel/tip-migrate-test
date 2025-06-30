@@ -24,6 +24,7 @@ import { FindFormComponent } from '../../../common/findFormAngular/genericFindFo
 //import SkillLevelFindFormController from '../../../common/skillLevelFindForm/skillLevelFindForm.controller'
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 
 @Component({
 	selector: 'operation-code-skill-level-relation',
@@ -52,7 +53,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     @ViewChild(InspectionSkillLevelFindFormComponent) findFormComponent : InspectionSkillLevelFindFormComponent;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
 
-    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
+    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService ) {
         super("operationCodeSkillLevelRelation", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
         super.activate();
         this.operationCodeSkillLevelRelationService = operationCodeSkillLevelRelationService;
