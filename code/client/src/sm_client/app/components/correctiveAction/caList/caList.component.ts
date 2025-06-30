@@ -586,6 +586,11 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                         "totalCount": data.body.totalCount ?? 0
                     });
                 
+
+                    // setTimeout(() => {
+                    //     this.setPivotGridConfig();
+                    // }, 100);
+                    // this.setGridOptions();
                 }
             }).catch(err => {
                 this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -612,6 +617,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
 
     onSelectionChangedProcess(e): void {
+        // Update all selected rows in domain for multi-selection support
         this.domain.allSelectedListRows = e.selectedRowsData;
     }
 
