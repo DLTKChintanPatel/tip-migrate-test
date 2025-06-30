@@ -328,4 +328,26 @@ public class StgCustomerDAO extends BaseDAO {
         ClassValidationDTO validationDto = new ClassValidationDTO(stgCustomerSiteContacts, logId, agentInfo, currentTime, logs);
         stgCustomerSiteContacts.validateAllStringColumns(validationDto);
     }
+
+    public List<StgCustomerSites> getStgCustomerSites(String businessUnit, String customerNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
+        String transType[] = {"A", "U", "D"};
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+        List<StgCustomerSites> response = queryList(StgCustomerSites.class, conditions, session);
+        return response;
+    }
+
+    public List<StgCustomerSiteContacts> getStgCustomerSiteContacts(String businessUnit, String customerNumber){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
+        String transType[] = {"A", "U", "D"};
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+        List<StgCustomerSiteContacts> response = queryList(StgCustomerSiteContacts.class, conditions, session);
+        return response;
+    }
 }

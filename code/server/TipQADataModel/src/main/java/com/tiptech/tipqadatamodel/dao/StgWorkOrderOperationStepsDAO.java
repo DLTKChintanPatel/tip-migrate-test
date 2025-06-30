@@ -154,10 +154,16 @@ public class StgWorkOrderOperationStepsDAO extends BaseDAO {
     }
 
     public List<StgWorkOrderOperationSteps> getStgWoOperationSteps(long routeHeaderId, String businessUnit) {
+        return getStgWoOperationSteps(routeHeaderId, businessUnit, Boolean.TRUE);
+    }
+
+    public List<StgWorkOrderOperationSteps> getStgWoOperationSteps(long routeHeaderId, String businessUnit, Boolean includeRStatus) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        if(Boolean.TRUE.equals(includeRStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        }
         String transType[] = {"A", "U", "D"};
         conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrderRouteHeaderId", routeHeaderId));

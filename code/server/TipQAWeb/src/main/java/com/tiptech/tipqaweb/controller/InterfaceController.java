@@ -868,4 +868,19 @@ public class InterfaceController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/interface/deleteAgentGridMaintenanceData", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO deleteAgentGridMaintenanceData(@RequestBody SaveAgentGridMaintenanceDataRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if(request != null && request.validate() && !interfaceService.deleteAgentGridMaintenanceData(request)) {
+                response.setMessage("DATA DELETION FAILED");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(),e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }
