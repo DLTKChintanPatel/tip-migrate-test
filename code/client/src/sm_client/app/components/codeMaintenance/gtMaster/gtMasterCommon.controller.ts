@@ -573,6 +573,20 @@ export class GtMasterCommonController extends BaseComponentController  {
         } );
     }
 
+    getMemoTextByMtsnForItemMaster( mtsn: number ) {
+        let params: MemoRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'G',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return firstValueFrom(this.gtMasterService.getMemoText( params )).then( data => {
+            if ( data.text ) {
+                return data.text;
+            }
+        } );
+    }
+
     updateCustomElementValidations() {
         if (this.lookUpUIElementById) {
             for (let key of this.lookUpUIElementById.keys()) {
@@ -784,7 +798,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb: GtCustomData[] ) {
+    assignCustomDataToElement ( dataFromDb: GtCustomData[], isFlowOver: boolean = false ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key of this.lookUpUIElementById.keys() ) {
@@ -799,10 +813,17 @@ export class GtMasterCommonController extends BaseComponentController  {
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
+                                   if(isFlowOver) {
+                                    this.getMemoTextByMtsnForItemMaster( dataFromDb[i].textMtsn ).then( data => {
+                                        this.customElementData[ dataFromDb[i].elementId ] = data;
+                                        this.lookUpUIElementById.get(key).memoTextOriginal = "";
+                                    });
+                                   } else {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data;
-                                        this.lookUpUIElementById.get(key).memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.lookUpUIElementById.get(key).memoTextOriginal = "";
                                     });
+                                   }
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
