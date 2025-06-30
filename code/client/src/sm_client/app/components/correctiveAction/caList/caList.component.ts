@@ -119,8 +119,14 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.domain.gridStateInfo.listQueryInitiated  = false;
 		this.domain.isPivotGridUpdated = false;
         
+        // Initialize grid state info with proper row key property like NC module
         this.domain.initGridStateInfo();
+        this.domain.gridStateInfo.rowKeyProperty = "casn";
+        
+        // CRITICAL: Ensure shouldUpdateSelectionOnNextLoad is properly initialized
+        // The base class resetGridStateInfo doesn't initialize this flag, causing undefined values
         this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = false;
+        $log.info('DEBUG: Initialized shouldUpdateSelectionOnNextLoad to false');
         
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_GENERIC_NAME;
@@ -160,20 +166,26 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             this.refreshData();
         }
 
+        // Add UI Router transition hook to handle state changes for selection restoration
         this.deregisterTransitionOnStart = this.uiRouter.transitionService.onStart({}, (transition) => {
             const fromState = transition.from().name;
             const toState = transition.to().name;
             
+            // When navigating FROM CA list TO any other CA tab, set restoration flag
             if (fromState === 'app.correctiveaction.calist' && 
                 toState.includes('app.correctiveaction') && 
                 toState !== fromState) {
                 
+                // Use domain-level restoration flag
                 if (this.domain.currentCaRecordIndex >= 0 && this.domain.getSelectedListRow()) {
                     this.domain.setNeedsSelectionRestoration('transition_hook');
                 }
                 
+                // Keep legacy logic for backward compatibility  
                 if (this.domain.gridStateInfo.selectedHeaderRowIndex != null && this.lastSelectedCasn) {
                     this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+                    console.log('DEBUG: Set legacy shouldUpdateSelectionOnNextLoad = true in transition hook for casn:', this.lastSelectedCasn);
+                    $log.info('DEBUG: Set legacy shouldUpdateSelectionOnNextLoad = true in transition hook for casn:', this.lastSelectedCasn);
                 }
             }
         });
@@ -185,9 +197,21 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     }
 
     ngOnDestroy(): void {
+        $log.info('DEBUG: CA List ngOnDestroy called');
+        $log.info('DEBUG: selectedHeaderRowIndex:', this.domain.gridStateInfo.selectedHeaderRowIndex);
+        $log.info('DEBUG: currentCaRecordIndex:', this.domain.currentCaRecordIndex);
+        $log.info('DEBUG: selectedListRow.casn:', this.domain.getSelectedListRow()?.casn);
+        
+        // Set restoration flag if we have a valid selected row to restore
+        // Check both selectedHeaderRowIndex and that we have a current selected row
         if (this.domain.gridStateInfo.selectedHeaderRowIndex != null && this.domain.getSelectedListRow()) {
 			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
-		}
+            $log.info('DEBUG: Set shouldUpdateSelectionOnNextLoad = true for casn:', this.domain.getSelectedListRow().casn);
+		} else {
+            $log.info('DEBUG: Not setting shouldUpdateSelectionOnNextLoad - selectedHeaderRowIndex:', 
+                     this.domain.gridStateInfo.selectedHeaderRowIndex, 'selectedRow:', this.domain.getSelectedListRow()?.casn);
+        }
+        // Deregister UI Router transition hook
         if (this.deregisterTransitionOnStart) {
             this.deregisterTransitionOnStart();
         }
@@ -200,23 +224,27 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
+                    // When navigating from list to any other CA tab (identification, etc.), set restoration flag
                     if (transitionInfo.leavingState.includes("app.correctiveaction.calist") && 
                         transitionInfo.goingToState.includes("app.correctiveaction") &&
                         transitionInfo.goingToState !== transitionInfo.leavingState) {
                         
+                        // Use domain-level restoration flag instead of component-level flags
                         if (this.domain.currentCaRecordIndex >= 0 && this.domain.getSelectedListRow()) {
                             this.domain.setNeedsSelectionRestoration('leaving_list_tab');
                         }
                         
+                        // Keep legacy flag for backward compatibility during transition
                         if (this.domain.gridStateInfo.selectedHeaderRowIndex != null && this.lastSelectedCasn) {
                             this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
                         }
                     }
                     
+                    // Handle cleanup when leaving CA module entirely (like NC module does)
                     if (!transitionInfo.goingToState.includes("app.correctiveaction")) {
                         super.cleanup();
                         if (this.domain.getCaData() && this.domain.getCaData().caResults && this.domain.getCaData().caResults.casn > 0) {
-                            // Unlock CA record when leaving CA module
+                            // Unlock CA record when leaving CA module (similar to NC module)
                         }
                     }
                 }
@@ -238,6 +266,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     ngAfterViewInit(): void {
         this.caListGridHelper = new GridHelper(this.angularDataService, this.caListGridContainer, this.caListConfigGenericName, this.caListGrid.getGridInstance());
         
+        // Follow NC module pattern for direct initialization
         this.domain.pwadminLoaded.then(() => {
             if (this.vari) {
                 this.caListGridConfig = this.getListGridConfig(this.vari);
@@ -250,11 +279,18 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         });
 
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        
         this.activate();
+        
         this.conditionFormatComponent.setupConditionFormat();
+        
+        // Initialize timing after grid setup to prevent interference with selection state
         this.domain.startMs = new Date().getTime();
+        
+        // Load grid data following NC module pattern - single call in ngAfterViewInit
         this.loadListGridBasedOnPreviousActions();
 
+        // Check for lock status on selected record like NC module
         if (!listNullOrEmpty(this.domain.getCurrentGridResults()) && this.domain.getCurrentGridResults().length > this.domain.currentCaRecordIndex) {
             this.checkRecordLockStatus(this.domain.getCurrentGridResults()[this.domain.currentCaRecordIndex].casn);
         }
@@ -341,13 +377,18 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     }
 
     listGridSelect(rowData: CAListResultDTO, navigateToPage: boolean): void {
+        // Prevent unwanted automatic first row selection during restoration
         if (this.isRestoringSelection && this.domain.gridStateInfo.selectedHeaderRowIndex === 0 && !navigateToPage) {
             return;
         }
         
         this.domain.currentCaRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
         this.domain.setSelectedListRow({ ...rowData });
+        
+        // Store the selected casn for restoration purposes
         this.lastSelectedCasn = rowData?.casn;
+        
+        // Ensure selectedHeaderRowIndex is set for future restoration
         this.domain.gridStateInfo.selectedHeaderRowIndex = this.domain.currentCaRecordIndex;
         
         this.caRowData = { ...rowData };
@@ -401,6 +442,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             e.component.beginUpdate();
             superOnContentReady(e);
             
+            // Handle selection restoration following NC module pattern
             if(!this.isGridContentReadyExecuted) {
                 this.caListGridContentReadyHandler(e);
             }
@@ -414,6 +456,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             if(this.isGridContentReadyExecuted){
                 superOnSelectionChanged(e);
                 this.onSelectionChangedProcess(e);
+                // Update CA type allowEdit like NC module updates readonly flag
                 this.setCaTypeAllowEdit();
             }
         };
@@ -439,6 +482,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     caListGridContentReadyHandler(e) {
         // Additional content ready handling for CA list grid
+        // Similar to NC module pattern for proper initialization
     }
 
     openConditionalFormattingModal() {
@@ -463,7 +507,12 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.domain.query = params;
 
         this.domain.initGridStateInfo();
+        // Initialize casn as the row key property for grid pagination state
+        this.domain.gridStateInfo.rowKeyProperty = "casn";
+        // CRITICAL: Ensure shouldUpdateSelectionOnNextLoad is properly initialized after reset
         this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = false;
+        
+        $log.info(`queryCAList start: ${new Date().getTime() - this.domain.startMs}`);
         if (this.caListGrid && this.caListGrid.getGridInstance() && !listNullOrEmpty(this.caListGrid.getGridInstance().getCombinedFilter())) {
             let loadoption = {filter: this.caListGrid.getGridInstance().getCombinedFilter()};
             params.loadOptions = this.caListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
