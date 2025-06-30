@@ -244,21 +244,6 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
         this.selectedListRow = selectedListRow;
         this.setSelectedHeaderRowIndex(this.currentCaRecordIndex);
     }
-    
-    // Domain-level restoration flag management for tab navigation
-    shouldRestoreSelectionOnListTabReturn: boolean = false;
-    
-    setNeedsSelectionRestoration(reason: string = 'record_changed') {
-        this.shouldRestoreSelectionOnListTabReturn = true;
-    }
-    
-    clearSelectionRestoration() {
-        this.shouldRestoreSelectionOnListTabReturn = false;
-    }
-    
-    needsSelectionRestoration(): boolean {
-        return this.shouldRestoreSelectionOnListTabReturn;
-    }
 
     // Object that holds the current list grid data
     setCurrentGridResults ( results ) {
