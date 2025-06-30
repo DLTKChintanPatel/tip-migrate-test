@@ -507,7 +507,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
-        || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I');
+        || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I')
+        || (!objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus());
     }
 
     openAuditTrailModal () {

@@ -603,7 +603,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             let condition = planApprovalStatus != 'NEW'
             || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A'
-            || this.mdManufacturingPlanDomain.isMfgPlanUpdated();
+            || this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus();
             this.domain.screenIsViewOnly = this.domain.screenIsViewOnly || condition;
         }
         this.visibleAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit);

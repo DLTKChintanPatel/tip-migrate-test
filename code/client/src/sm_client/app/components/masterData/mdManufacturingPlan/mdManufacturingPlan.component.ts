@@ -218,6 +218,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         this.getManufacturingPlanRouteCodeData();
         // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
         this.getLatestManufacturingPlan();
+        this.domain.setDisableUpdatedPlanStatus(false);
         this.domain.isScreenReadOnly = this.checkScreenReadOnly();
         this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
     }
@@ -448,6 +449,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                     this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                     this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
                     this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                    this.domain.setDisableUpdatedPlanStatus(false);
                     let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
                     if (previousPlanIndex != -1) {
                         this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
@@ -494,6 +496,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                         this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
                         this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.domain.setDisableUpdatedPlanStatus(false);
                         let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
                         if (previousPlanIndex != -1) {
                             this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);

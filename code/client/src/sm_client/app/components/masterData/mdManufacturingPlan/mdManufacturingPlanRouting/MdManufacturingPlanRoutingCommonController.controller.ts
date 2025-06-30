@@ -43,6 +43,7 @@ export class MdManufacturingPlanRoutingCommonController extends  BaseComponentCo
                 latestPlan.planRevision.toString(),
                 higherOreLower
             );
+            this.domain.setDisableUpdatedPlanStatus(true);
             return true;
         }
 
@@ -51,6 +52,7 @@ export class MdManufacturingPlanRoutingCommonController extends  BaseComponentCo
                 "MFG_PLAN_SAVED_PLAN_APPROVAL_STATUS_MISMATCH_MESSAGE",
                 latestPlan.planApprovalStatus
             );
+            this.domain.setDisableUpdatedPlanStatus(true);
             return true;
         }
 

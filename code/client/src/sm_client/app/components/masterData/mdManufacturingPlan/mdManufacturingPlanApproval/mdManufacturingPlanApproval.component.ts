@@ -121,7 +121,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         super.onInit();
         this.domain.routeScreenReadOnly = false;
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
-        this.domain.isScreenReadOnly = this.domain?.currentSelectedRecord?.rStatus == 'I' || this.planAccessType != 'E' || this.domain.isMfgPlanUpdated();
+        this.domain.isScreenReadOnly = this.domain?.currentSelectedRecord?.rStatus == 'I' || this.planAccessType != 'E' || this.domain.getDisableUpdatedPlanStatus();
         this.activate();
     }
 
@@ -150,6 +150,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                 lodash.merge(this.domain.currentSelectedRecordOriginalData, data.gManufacturingPlan);
                 lodash.merge(this.domain.currentSelectedRecord, data.gManufacturingPlan);
                 this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                this.domain.setDisableUpdatedPlanStatus(false);
                 this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
             }
         });

@@ -97,6 +97,7 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
     readonly recordLockModuleCode: string = MODULE_NAME.MFG;
     usingChildren: boolean;
     isPlanUpdated: boolean;
+    disableMfgPlanAndAssociatedScreens: boolean;
 
     constructor() {
         super();
@@ -144,6 +145,7 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
         this.usingChildren = false;
         this.latestManufacturingPlan = {};
         this.isPlanUpdated = false;
+        this.disableMfgPlanAndAssociatedScreens = false;
     }
 
     ifMfgPlanLatest() {
@@ -163,9 +165,19 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
         return isUpdated;
     }
 
+    getDisableUpdatedPlanStatus(): boolean {
+        return this.disableMfgPlanAndAssociatedScreens;
+    }
+
+    setDisableUpdatedPlanStatus(value: boolean): void {
+        this.disableMfgPlanAndAssociatedScreens = value;
+    }
+
     setLatestMfgPlan (latestMfgPlan: ManufacturingPlanDTO) {
         this.latestManufacturingPlan = lodash.cloneDeep(latestMfgPlan);
     }
+
+
 
     clearFlags() {
         this.recordEdited = false;

@@ -407,6 +407,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
                 latestPlan.planRevision.toString(),
                 higherOreLower
             );
+            this.mdManufacturingPlanDomain.setDisableUpdatedPlanStatus(true);
             return true;
         }
 
@@ -415,6 +416,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
                 "MFG_PLAN_SAVED_PLAN_APPROVAL_STATUS_MISMATCH_MESSAGE",
                 latestPlan.planApprovalStatus
             );
+            this.mdManufacturingPlanDomain.setDisableUpdatedPlanStatus(true);
             return true;
         }
 
@@ -431,6 +433,6 @@ export class SpecificInstructionCommonController extends BaseComponentController
     }
 
     viewOnlyCheckForMfgPlan() {
-        return this.isFromMfgPlan && !objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.isMfgPlanUpdated();
+        return this.isFromMfgPlan && !objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus();
     }
 }   

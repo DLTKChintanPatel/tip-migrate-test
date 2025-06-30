@@ -115,6 +115,7 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
                 higherOreLower
             );
             this.domain.isScreenReadOnly = true;
+            this.domain.setDisableUpdatedPlanStatus(true);
             return true;
         }
 
@@ -124,6 +125,7 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
                 latestPlan.planApprovalStatus
             );
             this.domain.isScreenReadOnly = true;
+            this.domain.setDisableUpdatedPlanStatus(true);
             return true;
         }
 

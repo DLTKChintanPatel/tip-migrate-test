@@ -45,7 +45,7 @@ export class OperationCodeCommonController extends  BaseComponentController  {
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
         || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))
-        || (!objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.isMfgPlanUpdated());
+        || (!objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus());
     }
    
     refreshOperationCodeRecord() {
@@ -108,6 +108,7 @@ export class OperationCodeCommonController extends  BaseComponentController  {
                 latestPlan.planRevision.toString(),
                 higherOreLower
             );
+            this.mdManufacturingPlanDomain.setDisableUpdatedPlanStatus(true);
             return true;
         }
 
@@ -116,6 +117,7 @@ export class OperationCodeCommonController extends  BaseComponentController  {
                 "MFG_PLAN_SAVED_PLAN_APPROVAL_STATUS_MISMATCH_MESSAGE",
                 latestPlan.planApprovalStatus
             );
+            this.mdManufacturingPlanDomain.setDisableUpdatedPlanStatus(true);
             return true;
         }
 
