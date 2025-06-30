@@ -1847,6 +1847,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         } else {
             params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
         }
+
+        if(params.risnList.length > 0){
+            params.risnList = [... new Set(params.risnList)];
+        }
         return params;
     }
 
