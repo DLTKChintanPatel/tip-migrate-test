@@ -727,7 +727,12 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         } else {
             params.casnList = this.domain.gridList.map(item => item.casn);
         }
-        params.casn = this.domain.selectedListRow.casn;
+        
+        // Remove duplicates from casnList 
+        if (params.casnList.length > 0) {
+            params.casnList = [...new Set(params.casnList)];
+        }
+        params.casn = this.domain?.selectedListRow?.casn;
         params.includePopUpInformation = this.processReport.includePopUpInformation;
         return params;
     }
