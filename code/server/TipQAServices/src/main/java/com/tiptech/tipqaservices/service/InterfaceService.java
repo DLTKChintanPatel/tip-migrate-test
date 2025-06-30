@@ -3681,6 +3681,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getPoLineItemClauseId() == stgPoLineItemClauseRecord.getPoLineItemClauseId());
 
                         if (!stgPoLineItemClauseRowExists) {
+                            stgPoLineItemClauseRecord.setrStatus(stgPoLineItemRecord.getrStatus());
                             objects.add(stgPoLineItemClauseRecord);
                         }
                     }
