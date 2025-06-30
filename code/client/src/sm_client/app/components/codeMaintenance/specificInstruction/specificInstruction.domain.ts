@@ -9,8 +9,9 @@ import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelpe
 import { SpecificInstructionComponent } from './specificInstruction.component';
 import { MODULE_NAME } from '../../common/enums-angular';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
+import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
 
-export type SpecificInstructionEventTypes = 'HIDE_HEADER' | 'MANUFACTURING_PLAN_RECORD_CHANGED' | 'SPECIFIC_INSTRUCTION_RECORD_CHANGED' | 'AUDIT_TRAIL' | 'COPY_HEADER' | 'CREATE_SPECIFIC_INSTRUCTION' | 'DELETE_SPECIFIC_INSTRUCTION' | 'REACTIVATE_SPECIFIC_INSTRUCTION' | 'SAVE_DATA' | 'CANCEL_CHANGES' | 'OPERATION_STEP_SELECTION_CHANGED' | 'CURRENT_OPERATION_SWITCH_TOGGLED' | 'SPECIFIC_INSTRUCTION_RECORD_UPDATED' | 'ESCAPE_PRESSED_MODAL_CLOSED' | 'APPROVAL_PARENT_RECORD_CHANGED' | 'SET_SCREEN_VIEW_ONLY' | 'REFRESH_RECORD' | 'RECORD_REFRESHED';
+export type SpecificInstructionEventTypes = 'HIDE_HEADER' | 'MANUFACTURING_PLAN_RECORD_CHANGED' | 'SPECIFIC_INSTRUCTION_RECORD_CHANGED' | 'AUDIT_TRAIL' | 'COPY_HEADER' | 'CREATE_SPECIFIC_INSTRUCTION' | 'DELETE_SPECIFIC_INSTRUCTION' | 'REACTIVATE_SPECIFIC_INSTRUCTION' | 'SAVE_DATA' | 'CANCEL_CHANGES' | 'OPERATION_STEP_SELECTION_CHANGED' | 'CURRENT_OPERATION_SWITCH_TOGGLED' | 'SPECIFIC_INSTRUCTION_RECORD_UPDATED' | 'ESCAPE_PRESSED_MODAL_CLOSED' | 'APPROVAL_PARENT_RECORD_CHANGED' | 'SET_SCREEN_VIEW_ONLY' | 'REFRESH_RECORD' | 'RECORD_REFRESHED' | 'RESUBSCRIBE_PLAN_UPDATE';;
 const OC = new WeakMap();
 
 export type PartitionedHtmlStringsAndSpanIds = {
@@ -107,7 +108,6 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
         this.allowedOpMethods = [ "I", "S" ];
         this.usingChildren = false;
         this.specificInstructionQuery = {};
-        //this.allAttachmentBarComponents = [];
         this.lockedSn = 0;
     }
 

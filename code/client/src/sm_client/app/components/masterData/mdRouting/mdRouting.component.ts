@@ -171,7 +171,8 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
               planRevision: data.planRevision || null,
               alternate: data.alternate || "",
               hostOrganization: data.hostOrganization || "",
-              businessUnit: data.businessUnit || this.userData.businessUnit
+              businessUnit: data.businessUnit || this.userData.businessUnit,
+              grouteCodePk: data.grouteCodePk || null
           };
       }
      

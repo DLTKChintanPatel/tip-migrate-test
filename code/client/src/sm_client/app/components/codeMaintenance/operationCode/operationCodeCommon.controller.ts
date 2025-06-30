@@ -15,6 +15,7 @@ import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/
 import { LoadLayoutRequestDTO } from '../../../common/dataservice/dto/loadLayoutRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
+import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export class OperationCodeCommonController extends  BaseComponentController  {
     isFromMfgPlan: boolean;
@@ -27,25 +28,27 @@ export class OperationCodeCommonController extends  BaseComponentController  {
         this.tipSharedService = tipSharedService;
         this.domain = operationcodedomain;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
+        this.isFromMfgPlan = this.uiRouter.globals.$current.name
+        .includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode');
         
 
         this.subscribeToEventQueueService(this.domain, "REFRESH_RECORD", () => {
             console.log('Record Refreshed');
-            this.refreshInstructionRecord();
+            this.refreshOperationCodeRecord();
         });
     }
 
   
     viewOnlyCheckForMfgPlan() {
-        return this.isFromMfgPlan
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        return (this.isFromMfgPlan
+        && !objectIsEmpty(this.mdManufacturingPlanDomain)
+        && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
-        || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I');
+        || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))
+        || (!objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.isMfgPlanUpdated());
     }
    
-    refreshInstructionRecord() {
+    refreshOperationCodeRecord() {
         let params = {
             "operationCode":             this.domain.currentSelectedOperationRecord.operationCode,
             "rStatus":                   'A',
@@ -85,6 +88,47 @@ export class OperationCodeCommonController extends  BaseComponentController  {
                 this.domain.currentOperationCodeGridResults[rowIndex] = operationRecord;
             }
         }
+    }
+
+    hasPlanRevisionOrApprovalStatusChanged(): boolean {
+        if (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.isMfgPlanUpdated()) {
+            return false;
+        }
+        const latestPlan = this.mdManufacturingPlanDomain.latestManufacturingPlan;
+        const currentRecord = this.mdManufacturingPlanDomain.currentSelectedRecord;
+
+        if (isObjectNullOrEmpty(latestPlan)) {
+            return false;
+        }
+        let higherOreLower = 'higher';
+        if (latestPlan.planRevision !== currentRecord.planRevision) {
+            higherOreLower = latestPlan.planRevision > currentRecord.planRevision? 'higher': 'lower';
+            this.showMismatchWarning(
+                "MFG_PLAN_SAVED_PLAN_REVISION_MISMATCH_MESSAGE",
+                latestPlan.planRevision.toString(),
+                higherOreLower
+            );
+            return true;
+        }
+
+        if (latestPlan.planApprovalStatus !== currentRecord.planApprovalStatus) {
+            this.showMismatchWarning(
+                "MFG_PLAN_SAVED_PLAN_APPROVAL_STATUS_MISMATCH_MESSAGE",
+                latestPlan.planApprovalStatus
+            );
+            return true;
+        }
+
+        return false;
+    }
+
+
+
+    private showMismatchWarning(messageKey: string, planRevisionOrStatus: string, higherOreLower: string = 'higher'): void {
+        const rawMessage = this.getVariMessage(messageKey);
+        this.warningMessage = rawMessage.replace("%1%", planRevisionOrStatus);
+        this.warningMessage = this.warningMessage.replace("%2%", higherOreLower);
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 
