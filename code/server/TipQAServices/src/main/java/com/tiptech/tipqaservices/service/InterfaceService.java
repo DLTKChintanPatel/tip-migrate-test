@@ -3546,15 +3546,21 @@ public class InterfaceService {
         List<Object> objects = new ArrayList();
         switch(req.getAgentType()) {
             case "ASL":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgAslData());
-                if(req.getSavedOrUpdatedObj().getStgAslStatusData() != null) {
+                if(req.getSavedOrUpdatedObj().getStgAslData() != null && !req.getSavedOrUpdatedObj().getStgAslData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgAslData());
+                }
+                if(req.getSavedOrUpdatedObj().getStgAslStatusData() != null && !req.getSavedOrUpdatedObj().getStgAslStatusData().isEmpty()) {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgAslStatusData());
                 }
                 break;
             case "BOM":
                 List<StgBomUpper> stgBomUpperList = req.getSavedOrUpdatedObj().getStgBomUpperData();
-                objects.addAll(stgBomUpperList);
-                objects.addAll(req.getSavedOrUpdatedObj().getStgBomLowerData());
+                if(stgBomUpperList != null && !stgBomUpperList.isEmpty()) {
+                    objects.addAll(stgBomUpperList);
+                }
+                if(req.getSavedOrUpdatedObj().getStgBomLowerData() != null && !req.getSavedOrUpdatedObj().getStgBomLowerData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgBomLowerData());
+                }
 
                 for(StgBomUpper stgBomUpperRecord : stgBomUpperList) {
                     // Find and Add child STG BOM Lower Records
@@ -3566,6 +3572,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getBomLowerId() == bomStgLowerRecord.getBomLowerId());
 
                         if(!bomLowerRowExists) {
+                            bomStgLowerRecord.setrStatus(stgBomUpperRecord.getrStatus());
                             objects.add(bomStgLowerRecord);
                         }
                     }
@@ -3573,16 +3580,24 @@ public class InterfaceService {
 
                 break;
             case "Commodity":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgCommCodeData());
+                if(req.getSavedOrUpdatedObj().getStgCommCodeData() != null && !req.getSavedOrUpdatedObj().getStgCommCodeData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgCommCodeData());
+                }
                 break;
             case "Contract":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgProjectData());
+                if(req.getSavedOrUpdatedObj().getStgProjectData() != null && !req.getSavedOrUpdatedObj().getStgProjectData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgProjectData());
+                }
                 break;
             case "Customer":
                 List<StgCustomer> stgCustomerList = req.getSavedOrUpdatedObj().getStgCustomerData();
-                objects.addAll(stgCustomerList);
-                objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerSitesData());
-                if(req.getSavedOrUpdatedObj().getStgCustomerSiteContactsData() != null) {
+                if(stgCustomerList != null && !stgCustomerList.isEmpty()) {
+                    objects.addAll(stgCustomerList);
+                }
+                if(req.getSavedOrUpdatedObj().getStgCustomerSitesData() != null && !req.getSavedOrUpdatedObj().getStgCustomerSitesData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerSitesData());
+                }
+                if(req.getSavedOrUpdatedObj().getStgCustomerSiteContactsData() != null && !req.getSavedOrUpdatedObj().getStgCustomerSiteContactsData().isEmpty()) {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerSiteContactsData());
                 }
 
@@ -3596,7 +3611,8 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getCustomerSitesId() == stgCustomerSitesRecord.getCustomerSitesId());
 
                         if (!stgCustomerSitesRowExists) {
-                            objects.add(childStgCustomerSitesRecords);
+                            stgCustomerSitesRecord.setrStatus(stgCustomerRecord.getrStatus());
+                            objects.add(stgCustomerSitesRecord);
                         }
                     }
 
@@ -3609,6 +3625,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getCustomerSiteContactsId() == stgCustomerSiteContactsRecord.getCustomerSiteContactsId());
 
                         if (!stgCustomerSitecontactsRowExists) {
+                            stgCustomerSiteContactsRecord.setrStatus(stgCustomerRecord.getrStatus());
                             objects.add(stgCustomerSiteContactsRecord);
                         }
                     }
@@ -3616,22 +3633,32 @@ public class InterfaceService {
 
                 break;
             case "Department":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgDepartmentsData());
+                if(req.getSavedOrUpdatedObj().getStgDepartmentsData() != null && !req.getSavedOrUpdatedObj().getStgDepartmentsData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgDepartmentsData());
+                }
                 break;
             case "ItemMaster":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgItemMasterData());
-                if(req.getSavedOrUpdatedObj().getStgAltItemData() != null) {
+                if(req.getSavedOrUpdatedObj().getStgItemMasterData() != null && !req.getSavedOrUpdatedObj().getStgItemMasterData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgItemMasterData());
+                }
+                if(req.getSavedOrUpdatedObj().getStgAltItemData() != null && !req.getSavedOrUpdatedObj().getStgAltItemData().isEmpty()) {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgAltItemData());
                 }
                 break;
             case "Inventory":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgInvTransactionData());
+                if(req.getSavedOrUpdatedObj().getStgInvTransactionData() != null && !req.getSavedOrUpdatedObj().getStgInvTransactionData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgInvTransactionData());
+                }
                 break;
             case "Personnel":
                 List<StgPersonnel> stgPersonnelList = req.getSavedOrUpdatedObj().getStgPersonnelData();
-                objects.addAll(stgPersonnelList);
-                objects.addAll(req.getSavedOrUpdatedObj().getStgPersonnelBumData());
-                if(req.getSavedOrUpdatedObj().getStgPersonnelBumJobData() != null) {
+                if(stgPersonnelList != null && !stgPersonnelList.isEmpty()) {
+                    objects.addAll(stgPersonnelList);
+                }
+                if(req.getSavedOrUpdatedObj().getStgPersonnelBumData() != null && !req.getSavedOrUpdatedObj().getStgPersonnelBumData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgPersonnelBumData());
+                }
+                if(req.getSavedOrUpdatedObj().getStgPersonnelBumJobData() != null && !req.getSavedOrUpdatedObj().getStgPersonnelBumJobData().isEmpty()) {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgPersonnelBumJobData());
                 }
 
@@ -3645,6 +3672,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getPersonnelBumId() == stgPersonnelBumRecord.getPersonnelBumId());
 
                         if (!stgPersonnelBumRowExists) {
+                            stgPersonnelBumRecord.setrStatus(stgPersonnelRecord.getrStatus());
                             objects.add(stgPersonnelBumRecord);
                         }
                     }
@@ -3658,6 +3686,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getPersonnelBumJobId() == stgPersonnelBumJobRecord.getPersonnelBumJobId());
 
                         if (!stgPersonnelBumJobRowExists) {
+                            stgPersonnelBumJobRecord.setrStatus(stgPersonnelRecord.getrStatus());
                             objects.add(stgPersonnelBumJobRecord);
                         }
                     }
@@ -3666,8 +3695,10 @@ public class InterfaceService {
                 break;
             case "POLine":
                 List<StgPoLineItem> stgPoLineItemList = req.getSavedOrUpdatedObj().getStgPoLineItemData();
-                objects.addAll(stgPoLineItemList);
-                if(req.getSavedOrUpdatedObj().getStgPoLineItemClauseData() != null) {
+                if(stgPoLineItemList != null && !stgPoLineItemList.isEmpty()) {
+                    objects.addAll(stgPoLineItemList);
+                }
+                if(req.getSavedOrUpdatedObj().getStgPoLineItemClauseData() != null && !req.getSavedOrUpdatedObj().getStgPoLineItemClauseData().isEmpty()) {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgPoLineItemClauseData());
                 }
 
@@ -3690,9 +3721,13 @@ public class InterfaceService {
                 break;
             case "Receiver":
                 List<StgReceiver> stgReceiverList = req.getSavedOrUpdatedObj().getStgReceiverData();
-                objects.addAll(stgReceiverList);
-                objects.addAll(req.getSavedOrUpdatedObj().getStgSerialNumData());
-                if(req.getSavedOrUpdatedObj().getStgReceiverDatesData() != null) {
+                if(stgReceiverList != null && !stgReceiverList.isEmpty()) {
+                    objects.addAll(stgReceiverList);
+                }
+                if(req.getSavedOrUpdatedObj().getStgSerialNumData() != null && !req.getSavedOrUpdatedObj().getStgSerialNumData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgSerialNumData());
+                }
+                if(req.getSavedOrUpdatedObj().getStgReceiverDatesData() != null && !req.getSavedOrUpdatedObj().getStgReceiverDatesData().isEmpty()) {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverDatesData());
                 }
 
@@ -3706,6 +3741,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getPoDistributionsId() == stgPoDistributionsRecord.getPoDistributionsId());
 
                         if(!stgPoDistributionsRowExists) {
+                            stgPoDistributionsRecord.setrStatus(stgReceiverRecord.getrStatus());
                             objects.add(stgPoDistributionsRecord);
                         }
                     }
@@ -3719,7 +3755,8 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getSerialNumId() == stgSerialNumRecord.getSerialNumId());
 
                         if(!stgSerialNumRowExists) {
-                            objects.add(childStgSerialNumRecords);
+                            stgSerialNumRecord.setrStatus(stgReceiverRecord.getrStatus());
+                            objects.add(stgSerialNumRecord);
                         }
                     }
 
@@ -3732,26 +3769,39 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getStgReceiverDatesId() == stgReceiverDatesRecord.getStgReceiverDatesId());
 
                         if(!stgReceiverDatesRowExists) {
-                            objects.add(childStgReceiverDatesRecords);
+                            stgReceiverDatesRecord.setrStatus(stgReceiverRecord.getrStatus());
+                            objects.add(stgReceiverDatesRecord);
                         }
                     }
                 }
 
                 break;
             case "ReceiverStock":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverStockData());
+                if(req.getSavedOrUpdatedObj().getStgReceiverStockData() != null && !req.getSavedOrUpdatedObj().getStgReceiverStockData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverStockData());
+                }
                 break;
             case "RepairOrder":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgRepairOrderData());
+                if(req.getSavedOrUpdatedObj().getStgRepairOrderData() != null && !req.getSavedOrUpdatedObj().getStgRepairOrderData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgRepairOrderData());
+                }
                 break;
             case "Routing":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgOperationData());
-                objects.addAll(req.getSavedOrUpdatedObj().getStgRouteCodeData());
+                if(req.getSavedOrUpdatedObj().getStgOperationData() != null && !req.getSavedOrUpdatedObj().getStgOperationData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgOperationData());
+                }
+                if(req.getSavedOrUpdatedObj().getStgRouteCodeData() != null && !req.getSavedOrUpdatedObj().getStgRouteCodeData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgRouteCodeData());
+                }
                 break;
             case "Vendor":
                 List<StgVendor> stgVendorList = req.getSavedOrUpdatedObj().getStgVendorData();
-                objects.addAll(stgVendorList);
-                objects.addAll(req.getSavedOrUpdatedObj().getStgVendorSitesData());
+                if(stgVendorList != null && !stgVendorList.isEmpty()) {
+                    objects.addAll(stgVendorList);
+                }
+                if(req.getSavedOrUpdatedObj().getStgVendorSitesData() != null && !req.getSavedOrUpdatedObj().getStgVendorSitesData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgVendorSitesData());
+                }
 
                 for (StgVendor stgVendorRecord : stgVendorList) {
                     // Find and Add child STG Vendor Sites Records
@@ -3763,6 +3813,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getVendorSitesId() == stgVendorSitesRecord.getVendorSitesId());
 
                         if (!stgVendorSitesRowExists) {
+                            stgVendorSitesRecord.setrStatus(stgVendorRecord.getrStatus());
                             objects.add(stgVendorSitesRecord);
                         }
                     }
@@ -3770,22 +3821,40 @@ public class InterfaceService {
 
                 break;
             case "SNAssign":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgSnTransStampData());
+                if(req.getSavedOrUpdatedObj().getStgSnTransStampData() != null && !req.getSavedOrUpdatedObj().getStgSnTransStampData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgSnTransStampData());
+                }
                 break;
             case "WorkCenter":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgWorkCenterData());
+                if(req.getSavedOrUpdatedObj().getStgWorkCenterData() != null && !req.getSavedOrUpdatedObj().getStgWorkCenterData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgWorkCenterData());
+                }
                 break;
             case "WorkOrder":
                 List<StgWorkOrder> stgWorkOrderList = req.getSavedOrUpdatedObj().getStgWorkOrderData();
                 List<StgBomUpper> stgWoBomUpperList = req.getSavedOrUpdatedObj().getStgBomUpperData();
                 List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderList = req.getSavedOrUpdatedObj().getStgWorkOrderRouteHeaderData();
-                objects.addAll(stgWorkOrderList);
-                objects.addAll(stgWorkOrderRouteHeaderList);
-                objects.addAll(req.getSavedOrUpdatedObj().getStgWorkOrderOperationSteps());
-                objects.addAll(req.getSavedOrUpdatedObj().getStgOperationData());
-                objects.addAll(req.getSavedOrUpdatedObj().getStgWoPickListData());
-                objects.addAll(stgWoBomUpperList);
-                objects.addAll(req.getSavedOrUpdatedObj().getStgBomLowerData());
+                if(stgWorkOrderList != null && !stgWorkOrderList.isEmpty()) {
+                    objects.addAll(stgWorkOrderList);
+                }
+                if(stgWorkOrderRouteHeaderList != null && !stgWorkOrderRouteHeaderList.isEmpty()) {
+                    objects.addAll(stgWorkOrderRouteHeaderList);
+                }
+                if(req.getSavedOrUpdatedObj().getStgWorkOrderOperationSteps() != null && !req.getSavedOrUpdatedObj().getStgWorkOrderOperationSteps().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgWorkOrderOperationSteps());
+                }
+                if(req.getSavedOrUpdatedObj().getStgOperationData() != null && !req.getSavedOrUpdatedObj().getStgOperationData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgOperationData());
+                }
+                if(req.getSavedOrUpdatedObj().getStgWoPickListData() != null && !req.getSavedOrUpdatedObj().getStgWoPickListData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgWoPickListData());
+                }
+                if(stgWoBomUpperList != null && !stgWoBomUpperList.isEmpty()) {
+                    objects.addAll(stgWoBomUpperList);
+                }
+                if(req.getSavedOrUpdatedObj().getStgBomLowerData() != null && !req.getSavedOrUpdatedObj().getStgBomLowerData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgBomLowerData());
+                }
 
                 for(StgWorkOrder stgWorkOrderRecord : stgWorkOrderList) {
                     // Find child STG SBOM Upper records
@@ -3796,6 +3865,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getBomUpperId() == stgBomUpperRecord.getBomUpperId());
 
                         if(!bomUpperRowExists) {
+                            stgBomUpperRecord.setrStatus(stgWorkOrderRecord.getrStatus());
                             stgWoBomUpperList.add(stgBomUpperRecord);
                         }
                     }
@@ -3810,6 +3880,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getWoPickListId() == stgWoPickListRecord.getWoPickListId());
 
                         if(!woPickListRowExists) {
+                            stgWoPickListRecord.setrStatus(stgWorkOrderRecord.getrStatus());
                             objects.add(stgWoPickListRecord);
                         }
                     }
@@ -3824,6 +3895,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getWorkOrderRouteHeaderId() == stgWorkOrderRouteHeaderRecord.getWorkOrderRouteHeaderId());
 
                         if(!workOrderRouteHeaderRowExists) {
+                            stgWorkOrderRouteHeaderRecord.setrStatus(stgWorkOrderRecord.getrStatus());
                             objects.add(stgWorkOrderRouteHeaderRecord);
                             stgWorkOrderRouteHeaderList.add(stgWorkOrderRouteHeaderRecord);
                         }
@@ -3839,6 +3911,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getWorkOrderCustomerId() == stgWoCustomerRecord.getWorkOrderCustomerId());
 
                         if(!woCustomerRowExists) {
+                            stgWoCustomerRecord.setrStatus(stgWorkOrderRecord.getrStatus());
                             objects.add(stgWoCustomerRecord);
                         }
                     }
@@ -3853,6 +3926,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getStgSerialAssignPk() == stgSerialAssignRecord.getStgSerialAssignPk());
 
                         if(!SerialAssignRowExists) {
+                            stgSerialAssignRecord.setrStatus(stgWorkOrderRecord.getrStatus());
                             objects.add(stgSerialAssignRecord);
                         }
                     }
@@ -3864,7 +3938,10 @@ public class InterfaceService {
                 GetAgentMaintenanceGridGenericDataDTO childBomUpperData = new GetAgentMaintenanceGridGenericDataDTO();
                 childBomUpperData.setStgBomUpperData(stgWoBomUpperList);
                 childBomUpperReq.setSavedOrUpdatedObj(childBomUpperData);
-                objects.addAll(populateObjectAccordingtoAgentType(childBomUpperReq));
+                List<Object> childBomObjects = populateObjectAccordingtoAgentType(childBomUpperReq);
+                if(childBomObjects != null && !childBomObjects.isEmpty()) {
+                    objects.addAll(childBomObjects);
+                }
 
                 // Find and Add child STG Work Order Operation step records
                 for(StgWorkOrderRouteHeader stgWorkOrderRouteHeaderRecord : stgWorkOrderRouteHeaderList) {
@@ -3877,6 +3954,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getWorkOrderRouteHeaderId() == stgWorkOrderOperationStepsRecord.getWorkOrderRouteHeaderId());
 
                         if(!workOrderOperationStepsRowExists) {
+                            stgWorkOrderOperationStepsRecord.setrStatus(stgWorkOrderRouteHeaderRecord.getrStatus());
                             objects.add(stgWorkOrderOperationStepsRecord);
                         }
                     }
@@ -3884,34 +3962,52 @@ public class InterfaceService {
 
                 break;
             case "ASLOut":
-                objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorPartStatusData());
+                if(req.getSavedOrUpdatedObj().getgHostVendorPartStatusData() != null && !req.getSavedOrUpdatedObj().getgHostVendorPartStatusData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorPartStatusData());
+                }
                 break;
             case "ReceiverOut":
-                objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
-                req.getSavedOrUpdatedObj().getgHostTransDispData().stream().forEach(
-                        item -> item.getgHostTrans().setGHostTransPk(item.getgHostTransPk()));
-                objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
-                break;
-            case "Operation":
-                if(req.getSavedOrUpdatedObj().getgHostTransData() != null) {
+                if(req.getSavedOrUpdatedObj().getgHostTransData() != null && !req.getSavedOrUpdatedObj().getgHostTransData().isEmpty()) {
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
                 }
-                if(req.getSavedOrUpdatedObj().getStgOperationData() != null) {
+                if(req.getSavedOrUpdatedObj().getgHostTransDispData() != null && !req.getSavedOrUpdatedObj().getgHostTransDispData().isEmpty()) {
+                    req.getSavedOrUpdatedObj().getgHostTransDispData().stream().forEach(
+                            item -> item.getgHostTrans().setGHostTransPk(item.getgHostTransPk()));
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
+                }
+                break;
+            case "Operation":
+                if(req.getSavedOrUpdatedObj().getgHostTransData() != null && !req.getSavedOrUpdatedObj().getgHostTransData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
+                }
+                if(req.getSavedOrUpdatedObj().getStgOperationData() != null && !req.getSavedOrUpdatedObj().getStgOperationData().isEmpty()) {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgOperationData());
                 }
                 break;
             case "MaterialTransactions":
-                objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
-                objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
+                if(req.getSavedOrUpdatedObj().getgHostTransData() != null && !req.getSavedOrUpdatedObj().getgHostTransData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
+                }
+                if(req.getSavedOrUpdatedObj().getgHostTransDispData() != null && !req.getSavedOrUpdatedObj().getgHostTransDispData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostTransDispData());
+                }
                 break;
             case "SpecificCriteria":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgSpecificCriteriaData());
+                if(req.getSavedOrUpdatedObj().getStgSpecificCriteriaData() != null && !req.getSavedOrUpdatedObj().getStgSpecificCriteriaData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgSpecificCriteriaData());
+                }
                 break;
             case "GtCalibration":
                 List<StgGtCalRecord> gtCalRecordList = req.getSavedOrUpdatedObj().getStgGtCalRecordData();
-                objects.addAll(req.getSavedOrUpdatedObj().getStgGtCalRecordData());
-                objects.addAll(req.getSavedOrUpdatedObj().getStgGtCalResultData());
-                objects.addAll(req.getSavedOrUpdatedObj().getStgGtCalStdUsedData());
+                if(gtCalRecordList != null && !gtCalRecordList.isEmpty()) {
+                    objects.addAll(gtCalRecordList);
+                }
+                if(req.getSavedOrUpdatedObj().getStgGtCalResultData() != null && !req.getSavedOrUpdatedObj().getStgGtCalResultData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgGtCalResultData());
+                }
+                if(req.getSavedOrUpdatedObj().getStgGtCalStdUsedData() != null && !req.getSavedOrUpdatedObj().getStgGtCalStdUsedData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgGtCalStdUsedData());
+                }
 
                 for (StgGtCalRecord stgGtCalRecord : gtCalRecordList) {
                     // Find and Add child STG GT Cal Result Records
@@ -3923,6 +4019,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getStgGtCalResultId() == stgCalResultRecord.getStgGtCalResultId());
 
                         if (!stgCalResultRowExists) {
+                            stgCalResultRecord.setrStatus(stgGtCalRecord.getrStatus());
                             objects.add(stgCalResultRecord);
                         }
                     }
@@ -3936,6 +4033,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getStgGtCalStdUsedId() == stgGtCalStdUsedRecord.getStgGtCalStdUsedId());
 
                         if (!stgCalStdUsedRowExists) {
+                            stgGtCalStdUsedRecord.setrStatus(stgGtCalRecord.getrStatus());
                             objects.add(stgGtCalStdUsedRecord);
                         }
                     }
@@ -3943,14 +4041,22 @@ public class InterfaceService {
 
                 break;
             case "SNConfig":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgSnConfigData());
+                if(req.getSavedOrUpdatedObj().getStgSnConfigData() != null && !req.getSavedOrUpdatedObj().getStgSnConfigData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgSnConfigData());
+                }
                 break;
             case "NC":
                 List<StgNcHeader> stgNcHeaderList = req.getSavedOrUpdatedObj().getStgNcHeaderData();
                 List<StgNcDetail> stgNcDetailList = req.getSavedOrUpdatedObj().getStgNcDetailData();
-                objects.addAll(stgNcHeaderList);
-                objects.addAll(stgNcDetailList);
-                objects.addAll(req.getSavedOrUpdatedObj().getStgNcSerialData());
+                if(stgNcHeaderList != null && !stgNcHeaderList.isEmpty()) {
+                    objects.addAll(stgNcHeaderList);
+                }
+                if(stgNcDetailList != null && !stgNcDetailList.isEmpty()) {
+                    objects.addAll(stgNcDetailList);
+                }
+                if(req.getSavedOrUpdatedObj().getStgNcSerialData() != null && !req.getSavedOrUpdatedObj().getStgNcSerialData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgNcSerialData());
+                }
 
                 for (StgNcHeader stgNcHeaderRecord : stgNcHeaderList) {
                     // Find and Add child STG NC Detail Records
@@ -3962,6 +4068,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getDetailId() == stgNcDetailRecord.getDetailId());
 
                         if (!stgNcDetailRowExists) {
+                            stgNcDetailRecord.setrStatus(stgNcHeaderRecord.getrStatus());
                             objects.add(stgNcDetailRecord);
                             stgNcDetailList.add(stgNcDetailRecord);
                         }
@@ -3978,6 +4085,7 @@ public class InterfaceService {
                                 .anyMatch(item -> item.getDetailSnId() == stgNcSerialRecord.getDetailSnId());
 
                         if (!stgNcSerialRowExists) {
+                            stgNcSerialRecord.setrStatus(stgNcDetailRecord.getrStatus());
                             objects.add(stgNcSerialRecord);
                         }
                     }
@@ -3985,25 +4093,37 @@ public class InterfaceService {
 
                 break;
             case "Gage":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgGageMasterData());
-                objects.addAll(req.getSavedOrUpdatedObj().getStgGtTstStationData());
+                if(req.getSavedOrUpdatedObj().getStgGageMasterData() != null && !req.getSavedOrUpdatedObj().getStgGageMasterData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgGageMasterData());
+                }
+                if(req.getSavedOrUpdatedObj().getStgGtTstStationData() != null && !req.getSavedOrUpdatedObj().getStgGtTstStationData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgGtTstStationData());
+                }
                 break;
             case "VendorApproval":
-                objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorStatusData());
+                if(req.getSavedOrUpdatedObj().getgHostVendorStatusData() != null && !req.getSavedOrUpdatedObj().getgHostVendorStatusData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostVendorStatusData());
+                }
                 break;
             case "Manufacturing":
-                if (req.getSavedOrUpdatedObj().getgHostTransData() != null) {
+                if (req.getSavedOrUpdatedObj().getgHostTransData() != null && !req.getSavedOrUpdatedObj().getgHostTransData().isEmpty()) {
                     objects.addAll(req.getSavedOrUpdatedObj().getgHostTransData());
                 }
                 break;
             case "SNAssignOut":
-                objects.addAll(req.getSavedOrUpdatedObj().getgHostSerialAssignments());
+                if(req.getSavedOrUpdatedObj().getgHostSerialAssignments() != null && !req.getSavedOrUpdatedObj().getgHostSerialAssignments().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getgHostSerialAssignments());
+                }
                 break;
             case "POClause":
-                objects.addAll(req.getSavedOrUpdatedObj().getStgClauseCodeData());
+                if(req.getSavedOrUpdatedObj().getStgClauseCodeData() != null && !req.getSavedOrUpdatedObj().getStgClauseCodeData().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgClauseCodeData());
+                }
                 break;
             case "LaborDataSync":
-                objects.addAll(req.getSavedOrUpdatedObj().getExternalClockDataList());
+                if(req.getSavedOrUpdatedObj().getExternalClockDataList() != null && !req.getSavedOrUpdatedObj().getExternalClockDataList().isEmpty()) {
+                    objects.addAll(req.getSavedOrUpdatedObj().getExternalClockDataList());
+                }
                 break;
             default:
                 break;
