@@ -942,7 +942,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: FmeCustomData[], validationOnly?: boolean, moduleName?: string, isfromOtherModule?: boolean): any {
-        let customElementData = validationOnly ? {} : this.customElementData;
+        let customElementData = this.customElementData;
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key of this.lookUpUIElementById.keys() ) {
