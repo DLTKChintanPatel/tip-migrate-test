@@ -101,6 +101,8 @@ public class CAListResultDTO extends Correct{
     private String caProjectDesc;
 
     private Long totalCount;
+    private String compositeKey;
+    
     public String getWorkCenterDesc() {
         return workCenterDesc;
     }
@@ -880,6 +882,14 @@ public class CAListResultDTO extends Correct{
 
     public void setTotalCount(Long totalCount) {
         this.totalCount = totalCount;
+    }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
     }
     
 }
