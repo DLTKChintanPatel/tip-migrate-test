@@ -951,8 +951,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                             rows[j].transtat = 'R';
                         }
                         updatedRows.push(rows[j]);
-                    } else if (fromPurge && ((rows[j].rStatus && rows[j].rStatus == 'E')
-                        || (rows[j].transtat && rows[j].transtat == 'E'))) {
+                    } else if (fromPurge) {
                         if (rows[j].rStatus) {
                             rows[j].rStatus = 'D';
                         } else if (rows[j].transtat) {
