@@ -27,6 +27,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 @Repository(value = "StgNonconformDAO")
 @Transactional
 public class StgNonconformDAO extends BaseDAO{
@@ -74,12 +76,19 @@ public class StgNonconformDAO extends BaseDAO{
     }
 
     public List<StgNcDetail> getStgDetails(long headerId) {
+        return getStgDetails(headerId, null);
+    }
+
+    public List<StgNcDetail> getStgDetails(long headerId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<StgNcDetail> criteria = builder.createQuery(StgNcDetail.class);
         Root<StgNcDetail> root = criteria.from(StgNcDetail.class);
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.equal(root.get("headerId"), headerId));
+        if(!isNullorEmpty(businessUnit)) {
+            predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        }
         List<Order> orders = new ArrayList<>();
         orders.add(builder.asc(root.get("detailType")));
         criteria.select(root).where(predicates.toArray(new Predicate[predicates.size()])).orderBy(orders);
@@ -181,6 +190,19 @@ public class StgNonconformDAO extends BaseDAO{
             query.setParameterList("headerIds", headerIds);
         }
         List<StgNcSerial> result = query.list();
+        return result;
+    }
+
+    public List<StgNcSerial> getStgSerials(long detailId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<StgNcSerial> criteria = builder.createQuery(StgNcSerial.class);
+        Root<StgNcSerial> root = criteria.from(StgNcSerial.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("detailId"), detailId));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.select(root).where(predicates.toArray(new Predicate[predicates.size()]));
+        List<StgNcSerial> result = session.createQuery(criteria).getResultList();
         return result;
     }
 }
