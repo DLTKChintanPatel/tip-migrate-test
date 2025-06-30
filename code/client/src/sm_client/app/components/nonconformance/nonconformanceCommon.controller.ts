@@ -18,7 +18,7 @@ import { NcCostPopup } from "../../common/dataservice/domain/ncCostPopup.model";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { Ncline } from '../../common/dataservice/domain/ncline.model';
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from "../../utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { NcCustomDataSaveRequestDTO } from "../../common/dataservice/dto/ncCustomDataSaveRequestDTO.model";
 import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomElementDataDTO.model";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -37,10 +37,7 @@ import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { NcSQMListDTO } from "../../common/dataservice/dto/ncSQMListDTO.model";
-import { TipGridColumn, TipGridConfig } from "../tipBasicComponents/grid/grid.types";
-import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
-import { DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { DataSegmentFindFormEvent, DataSegmentFindFormComponent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { NcTypeSetupDomain } from "./ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import { NcTypeTaskPlanTemplate } from "../../common/dataservice/domain/ncTypeTaskPlanTemplate.model";
 import { NCTypeTaskPLanTemplateRequestDTO } from "../../common/dataservice/dto/nCTypeTaskPLanTemplateRequestDTO.model";
@@ -53,7 +50,6 @@ import { NcTaskPlanDTO } from "../../common/dataservice/dto/ncTaskPlanDTO.model"
 import { NcTaskPlanTemplateResponseDTO } from "../../common/dataservice/dto/ncTaskPlanTemplateResponseDTO.model";
 import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 import { NcCreateAndUpdateRequestDTO } from "../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
-import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
 import { GDispCodes } from "../../common/dataservice/domain/gDispCodes.model";
 import { NclineD } from "../../common/dataservice/domain/nclineD.model";
@@ -75,7 +71,6 @@ import { ShopFloorWorkOrderItem } from "../shopFloorExecution/shopFloorExecution
 import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
-import { NcTypeRecResponseDTO } from "../../common/dataservice/dto/ncTypeRecResponseDTO.model";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -1453,41 +1448,6 @@ export class NonconformanceCommonController extends BaseComponentController {
                         }
                     }
                 }
-            }
-        }
-    }
-
-    ncTypeSelectOkClick(selectedRows: NcTypeRecResponseDTO[]): void {
-        let pass = true;
-
-        if (!listNullOrEmpty(selectedRows)) {
-            if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
-                this.unlockNc(this.domain.getNcData().ncsn);
-            }
-            let ncType: NcTypeExtDTO = selectedRows[0];
-            this.domain.setSelectedListRow(null);
-            this.domain.clearSelectedData();
-
-            this.domain.isNcCreating = true;
-            this.domain.isNcCreateInit = true;
-            if (this.domain.getPwAdmin().allowViewWdPriorToWcl == 'F') {
-                $('#ncDisposition').hide();
-            }
-
-            // WR-II-35481-0174.04, WR-II-35481-0174.05
-            if (this.domain.isShopFloorNc) {
-                if (ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
-                    pass = false;
-                    this.domain.isNcCreating = false;
-                    this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NC_REQUIRES_SERIAL_NUMBERS"), this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            }
-            if (pass) {
-                this.domain.setNcType(ncType);
-                this.domain.ncTypeObject = ncType;
-                this.clearSelectedLetterAndLine();
-                this.navigateToIdentification(null, true);
             }
         }
     }
