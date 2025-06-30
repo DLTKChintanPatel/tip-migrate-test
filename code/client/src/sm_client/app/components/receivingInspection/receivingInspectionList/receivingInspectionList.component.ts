@@ -34,6 +34,7 @@ import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservi
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { LoadResultObject } from 'devextreme/common/data';
+import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
@@ -371,17 +372,25 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 self.domain.currentReceivingInspectionGridResults = (self.mapSource.store() as any)._array.slice();
                 self.filter = null;
                 self.sortOptions = null;
+                
+                // Check if this is a pagination operation to avoid auto-selecting first record
+                const isPagination = params.loadOptions && 
+                                   (params.loadOptions.skip !== undefined || params.loadOptions.take !== undefined);
+                
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
-                    self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
-                    self.domain.currentRIIndex = 0;
-                    if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing && this.domain.queryBuilderUsed) {
-                        self.domain.modifiedRiIdentRec = {};
-                        self.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
-                    } else {
-                        self.changeSelectedRow();
+                    // Only auto-select first record for new queries, not pagination operations
+                    if (!isPagination) {
+                        self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
+                        self.domain.currentRIIndex = 0;
+                        if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing && this.domain.queryBuilderUsed) {
+                            self.domain.modifiedRiIdentRec = {};
+                            self.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
+                        } else {
+                            self.changeSelectedRow();
+                        }
+                        this.domain.isRecordRefreshing = false;
+                        self.initializeRiIdentificationFields();
                     }
-                    this.domain.isRecordRefreshing = false;
-                    self.initializeRiIdentificationFields();
                 }
 
                 if (!data.riRecords || data.riRecords.length === 0) {
@@ -538,6 +547,17 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }
         this.initializeRiIdentificationFields();
     }
+
+    scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
+            if (rowIndex >= 0) {
+                let pgSize = dataGrid.pageSize();
+                let pageIndex = Math.floor(rowIndex / pgSize);
+                let gridPageIndex = dataGrid.pageIndex();
+                if (pageIndex != gridPageIndex && pageIndex != (gridPageIndex + 1)) {
+                    dataGrid.pageIndex(pageIndex);
+                }
+            }
+        }
 
     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
         return {

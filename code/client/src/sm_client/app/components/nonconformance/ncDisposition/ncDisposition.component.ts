@@ -2518,6 +2518,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     openNcTypeModal() {
+        this.domain.ncTypeListModalOkClick = (selectedRows) => this.createChildNc(selectedRows);
         this.domain.ncTypeListModal.loadComponent().then((element) => {
             let ncTypeListModalParams: NcTypeListParams = {
                 "modLinkFrom": "NC",
