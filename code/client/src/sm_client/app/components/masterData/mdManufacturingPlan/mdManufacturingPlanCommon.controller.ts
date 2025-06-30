@@ -46,11 +46,12 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
         this.domain.dispatchEvent("CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES");
     }
 
-    async getPlanAssociatedLockedRecordsStatus(planNumber: number, planRevision: number, bussinessUnit: string): Promise<boolean> {
+    async getPlanAssociatedLockedRecordsStatus(planNumber: number, planRevision: number, bussinessUnit: string, actionItem: string): Promise<boolean> {
         const params: ManufacturingPlanRequestDTO = {
             planNumber: planNumber,
             planRevision: planRevision,
-            businessUnit: bussinessUnit
+            businessUnit: bussinessUnit,
+            actionItem: actionItem
         };
     
         const response = await firstValueFrom(this.angularDataService.getPlanAssociatedLockedRecordsStatus(params));
@@ -113,6 +114,7 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
                 latestPlan.planRevision.toString(),
                 higherOreLower
             );
+            this.domain.isScreenReadOnly = true;
             return true;
         }
 
@@ -121,6 +123,7 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
                 "MFG_PLAN_SAVED_PLAN_APPROVAL_STATUS_MISMATCH_MESSAGE",
                 latestPlan.planApprovalStatus
             );
+            this.domain.isScreenReadOnly = true;
             return true;
         }
 

@@ -93,6 +93,12 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             console.log('Record Refreshed');
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
+
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.domain.clearDomain();
+            this.domain.dispatchEvent('RESUBSCRIBE_PLAN_UPDATE');
+            this.uiRouter.stateService.go("app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist");
+        });
     }
 
     ngOnInit(): void {
@@ -391,6 +397,11 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
     dataModified () {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.cancelData();
+            this.screenIsViewOnly = true;
+            return;
+        }
         this.isDataModified = true;
         this.domain.saveDataDisable = false;
 

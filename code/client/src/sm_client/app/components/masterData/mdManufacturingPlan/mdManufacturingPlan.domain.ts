@@ -1,17 +1,15 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GManufacturingPlan } from '../../../common/dataservice/domain/gManufacturingPlan.model';
-import { GPlanningApprovalType } from '../../../common/dataservice/domain/gPlanningApprovalType.model';
-import { GPlanningType } from '../../../common/dataservice/domain/gPlanningType.model';
 import { GRouteCode } from '../../../common/dataservice/domain/gRouteCode.model';
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
 import { ManufacturingPlanDTO } from '../../../common/dataservice/dto/manufacturingPlanDTO.model';
-import { RoutingDataResponseDTO } from '../../../common/dataservice/dto/routingDataResponseDTO.model';
 import { RoutingStepRelationResponseDTO } from '../../../common/dataservice/dto/routingStepRelationResponseDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS, MODULE_NAME } from '../../common/enums-angular';
 import { TipAttachmentBarCoreComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar-core.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import lodash from 'lodash';
 
 export type MdManufacturingPlanEventTypes = 'LANGUAGE_READY' |
     'UPDATE_LANG' | 
@@ -98,6 +96,7 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
     topicSubscribers: any[] = [];
     readonly recordLockModuleCode: string = MODULE_NAME.MFG;
     usingChildren: boolean;
+    isPlanUpdated: boolean;
 
     constructor() {
         super();
@@ -144,6 +143,7 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
         this.lockedSn = 0;
         this.usingChildren = false;
         this.latestManufacturingPlan = {};
+        this.isPlanUpdated = false;
     }
 
     ifMfgPlanLatest() {
@@ -152,6 +152,19 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
             isLatest = this.currentSelectedRecord.planRevision == this.currentSelectedRecord.latestPlanRevision;
         }
         return isLatest;
+    }
+
+    isMfgPlanUpdated() {
+        let isUpdated = false;
+        if (!isObjectNullOrEmpty(this.currentSelectedRecord) && !isObjectNullOrEmpty(this.latestManufacturingPlan)) {
+            isUpdated = this.currentSelectedRecord.planRevision != this.latestManufacturingPlan.latestPlanRevision
+            || this.currentSelectedRecord.planApprovalStatus != this.latestManufacturingPlan.planApprovalStatus;
+        }
+        return isUpdated;
+    }
+
+    setLatestMfgPlan (latestMfgPlan: ManufacturingPlanDTO) {
+        this.latestManufacturingPlan = lodash.cloneDeep(latestMfgPlan);
     }
 
     clearFlags() {

@@ -28,6 +28,9 @@ import { MassUpdateWorkOrderComponent } from '../../mdRouting/mdRoutingOpStep/ma
 import { MdManufacturingPlanRoutingDomain } from './mdManufacturingPlanRouting.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPlanRoutingCommonController.controller';
+import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
+import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
+import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing',
@@ -64,6 +67,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     selectRouteStepsGridGenericName: string;
     selectRouteStepGridHelper: GridHelper;
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
+    topicSubscribers: any[] = [];
+    readonly customTopicCode: string = "PLAN-UPDATE";
 
     @ViewChild('selectRouteStepGrid') selectRouteStepGrid: GridComponent;
     historyOpStepGridHelper: GridHelper;
@@ -107,14 +112,14 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             this.domain.displayDetail = false;
         }
 
-        if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
+        if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
             if (this.name == "mdManufacturingPlanRouting") {
                 this.domain.routeCodeDataLoaded = false;
                 this.getManufacturingPlanRouteCodeData();
                 this.domain.findRoutingStart = false;
             }
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
-            || this.domain.currentSelectedRecord.rStatus == 'I';
+            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.isMfgPlanUpdated();
         } else {
             this.domain.routeScreenReadOnly = true;
         }
@@ -134,6 +139,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
             || this.domain.currentSelectedRecord.rStatus == 'I';
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.planAccessType != 'E' || !this.domain.ifMfgPlanLatest();
+            this.subscribeToParentMfgPlanForUpdate();
         });
 
         this.subscribeToEventQueueService(this.domain, 'MASS_UPDATE_WORK_ORDER', () => {
@@ -157,6 +163,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         });
         
         this.selectFirstRouteHistory = false;
+        this.subscribeToParentMfgPlanForUpdate();
     }
 
     ngOnInit(): void {
@@ -169,6 +176,44 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
     ngAfterViewInit(): void {
         this.selectRouteStepGridHelper = new GridHelper(this.angularDataService, this.selectRouteStepsGridContainer, this.selectRouteStepsGridGenericName, this.selectRouteStepGrid.getGridInstance());
+    }
+
+    subscribeToParentMfgPlanForUpdate (): void {
+        if (this.domain.currentSelectedRecord.planApprovalStatus == "NEW") {
+            this.domain.latestManufacturingPlan = {};
+            let sn: number = this.domain.currentSelectedRecord.planNumber;
+            let topic: string = this.customTopicCode + sn + this.userData.businessUnit;
+            this.subscribeRecordToCustomTopic(topic, this.notificationService, this);
+            this.getLatestManufacturingPlan();
+        }
+    }
+
+    onNotificationArrived(data, topic, domain) {
+        let sn: number = this.domain.currentSelectedRecord.planNumber;
+        let snTopic: string = this.customTopicCode + sn + this.userData.businessUnit;
+        if (snTopic == topic) {
+            if (!isNullOrUndefined(data.additionalData)) {
+                this.domain.setLatestMfgPlan(data.additionalData as ManufacturingPlanDTO);
+            } else {
+                this.getLatestManufacturingPlan();
+            }
+        }
+    }
+
+    getLatestManufacturingPlan() {
+        let params: ManufacturingPlanRequestDTO = {
+            planNumber: this.domain.currentSelectedRecord.planNumber,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
+        }
+        this.angularDataService.getLatestManufacturingPlan(params).pipe(map(response => response.body )).subscribe(data =>{
+            if (data.message) {
+                $log.info('Unable to fetch manufacturing latest plan');
+            } else {
+                if (data.manufacturingPlan) {
+                    this.domain.setLatestMfgPlan(data.manufacturingPlan);
+                }
+            }
+        });
     }
 
     getManufacturingPlanRouteCodeData(isRefreshingData: boolean = false) {
@@ -320,7 +365,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     canAudit() {
-        return !this.domain.routeRecordEdited && !this.objectIsEmpty(this.domain.routingData) && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
+        return !this.domain.routeRecordEdited && !this.objectIsEmpty(this.domain.routingData) && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW'  && !this.domain.isMfgPlanUpdated();
     }
     
     openAuditHistory() {
@@ -471,6 +516,10 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     findRouting() {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.domain.routeScreenReadOnly = true;
+            return;
+        }
         //angular.element("#routeCodeQuery").modal('show');
         showModal("#routeCodeQuery");
         this.fromCopyPlan = false;
@@ -479,6 +528,10 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     copyPlanClick() {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.domain.routeScreenReadOnly = true;
+            return;
+        }
         this.messageDialogBoxService.show("SELECT_COPY_OP_STEP_REL", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 //angular.element("#routeCodeQuery").modal('show');
@@ -528,10 +581,14 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     canAddToPlan() {
-        return this.domain.findRoutingStart == true && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
+        return this.domain.findRoutingStart == true && !objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW' && !this.domain.isMfgPlanUpdated();
     }
 
     addToPlanClick() {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.domain.routeScreenReadOnly = true;
+            return;
+        }
         this.warningMessage = this.vari[0].WOULD_YOU_LIKE_TO_APPLY_THIS_ROUTING_TO_THE_CURRENTLY_SELECTED_MANUFACTURING_PLAN;
        // this.continueModelGen = this.addToPlan;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -662,6 +719,10 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     removeRoutingClick() {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.domain.routeScreenReadOnly = true;
+            return;
+        }
         this.warningMessage = this.vari[0].WARNING_THE_ROUTING_RECORD_CURRENTLY_ASSOCIATED_WITH_THIS_MANUFACTURING_PLAN_WILL_NO_LONGER_BE_ASSOCIATED_AND_ALL_PLAN_NUMBER_SPECIFIC_OPERATION_CODE_AND_SPECIFIC_INSTRUCTIONS_WILL_BE_PERMANENTLY_DELETED;
         //this.continueModelGen = this.removeRouting;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -847,7 +908,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     disableSpecificInstructionFunc() {
-        return !this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep") || this.objectIsEmpty(this.domain.currentSelectedRoutingOperationStep);
+        return !this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep") || objectIsEmpty(this.domain.currentSelectedRoutingOperationStep);
     }
 
     clearSelectedStep() {
