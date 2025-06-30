@@ -483,7 +483,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             // Convert x to string for discrete bar alignment (removes bar gaps)
             this.histogramBins = this.histogramBins.map(bin => ({
                 ...bin,
-                "x": bin.x.toFixed(0)
+                "x": parseFloat(bin.x.toFixed(3)).toString()
             }));
         }
         this.configCharts();
@@ -1152,5 +1152,6 @@ export type StandaloneSpcPastResultDetailParams = {
     "workCenter"?:    string,
     "operationCode"?: string,
     "critSn"?:        any[],
-    "workOrder"?:  string
+    "workOrder"?:  string,
+    "showSessionUptoDate"?: string
 }
