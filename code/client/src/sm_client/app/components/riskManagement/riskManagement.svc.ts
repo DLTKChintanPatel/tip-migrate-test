@@ -133,10 +133,6 @@ export class RiskManagementService {
         return this.angularDataService.validateDocumentReassignmentUser(request);
     }
 
-    getItemMaster(params: ItemMasterRequestDTO): Observable<ItemMasterResponseDTO> {
-        return this.angularDataService.getItemMaster(params).pipe(map(result => result.body));
-    }
-
     unLockRecord( params, cleanup ) {
         return (this.angularDataService.unLockRecord( params, cleanup) as Observable<HttpResponse<RecordLockingResponseDTO>>).pipe(map(result => result.body));
     }

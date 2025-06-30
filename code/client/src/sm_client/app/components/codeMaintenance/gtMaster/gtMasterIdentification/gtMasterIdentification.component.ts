@@ -2681,7 +2681,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         }));
         
         // Call existing parent method to assign custom data
-        this.assignCustomDataToElement(gtCustomDataArray);
+        this.assignCustomDataToElement(gtCustomDataArray, true);
        
     }
 

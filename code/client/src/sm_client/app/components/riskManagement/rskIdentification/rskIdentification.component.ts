@@ -778,7 +778,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             attachmentGrp: customElement.attachmentGrp
         }));
         
-        this.assignCustomDataToElement(rskCustomDataArray);
+        this.assignCustomDataToElement(rskCustomDataArray, true);
     }
 
     
@@ -982,7 +982,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 .then(() => this.dataModified());
         } else {
             this.partInfoFromItemMaster({});
-            this.oldPartNumber = this.rskRecord.rskPn;
+            this.oldPartNumber = isNullOrEmptyZeroAsNotNull(this.rskRecord?.rskPn) ?  "" : this.rskRecord.rskPn;
         }
     }
 
