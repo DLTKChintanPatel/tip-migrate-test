@@ -115,15 +115,6 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
         });
     }
 
-    hasPlanRevisionOrApprovalStatusChanged () {
-        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
-            this.screenIsViewOnly = true;
-            this.mdManufacturingPlanDomain.isPlanUpdated = true;
-            return true;
-        }
-        return false;
-    }
-
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
