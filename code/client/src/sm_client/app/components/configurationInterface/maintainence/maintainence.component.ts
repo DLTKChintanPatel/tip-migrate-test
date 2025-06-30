@@ -1652,6 +1652,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             default:
                 return fieldName;
         }
+    }
 
     deleteSelectedRow(): void {
         hideModal("#purgeSelectedModal");
