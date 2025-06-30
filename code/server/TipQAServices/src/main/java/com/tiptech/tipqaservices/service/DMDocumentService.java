@@ -2078,7 +2078,7 @@ public class DMDocumentService {
                             dmDocument.getBusinessUnit());
                     dmApprDAO.saveOrUpdate(tempAppr); 
                     dmDocument.setWhoResp(userInfo.getLoginId());
-                    if(shouldSetDocumentReviewDate(dmType, dmDocument)) {
+                    if(shouldUpdateDocumentReviewDate(dmType, dmDocument)) {
                         Date revDate = calculateDocumentReviewDate(dmType, dateUtils.getCurrentUTCDate());
                         dmDocument.setDocReviewDate(revDate);
                     }
@@ -2224,7 +2224,7 @@ public class DMDocumentService {
                         dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && dmDocument.getDocReviewDate() != null && (dmType.getAlwEditPeriodicReview() != null && "M".equals(
                         dmType.getAlwEditPeriodicReview()))) {
                     //Use the user entered date (leave the date as is)
-                } else if (shouldSetDocumentReviewDate(dmType, dmDocument)) {
+                } else if (shouldUpdateDocumentReviewDate(dmType, dmDocument)) {
                     //Use the system calculated date
                     Date revDate = calculateDocumentReviewDate(dmType, dateUtils.getCurrentUTCDate());
                     dmDocument.setDocReviewDate(revDate);
@@ -2385,7 +2385,7 @@ public class DMDocumentService {
 
     }
 
-    private boolean shouldSetDocumentReviewDate(DmType dmType, DmDocument dmDocument) {
+    private boolean shouldUpdateDocumentReviewDate(DmType dmType, DmDocument dmDocument) {
         boolean reviewScheduleConfigured = "T".equals(dmType.getReqReviewScheduled())
                 && !isNullorEmpty(dmType.getFrequencyType())
                 && !isNull(dmType.getFrequencyNumber());
