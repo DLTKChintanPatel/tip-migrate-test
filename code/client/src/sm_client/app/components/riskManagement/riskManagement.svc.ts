@@ -21,8 +21,6 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { Observable } from "rxjs";
 import { HttpResponse } from "@angular/common/http";
 import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
-import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
-import { ItemMasterResponseDTO } from "../../common/dataservice/dto/itemMasterResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
