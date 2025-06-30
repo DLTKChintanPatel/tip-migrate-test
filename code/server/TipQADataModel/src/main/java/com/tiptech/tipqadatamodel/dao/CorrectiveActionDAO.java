@@ -103,6 +103,7 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
@@ -619,7 +620,8 @@ public class CorrectiveActionDAO extends BaseDAO {
                                                             List<String> caTypes, QueryOptionsDTO qOptions, int limit, Map<String,
             Set<String>> supplierSiteCodeMap, String loginId, boolean isSupplierRestricted, boolean siteCodeActivated, Map<String, String> loadOptions, Boolean exportingData, Boolean hasRestrictedSupplier){
 
-
+        // Generate composite key expression for pagination
+        String compositeKeyExpression = getCompositeKeyExpression();
         Session session = sessionFactory.getCurrentSession();
         Map<Long, List<CAListResultDTO>> resultDTOMap = new HashMap<>();
         List<CAListResultDTO> records = new ArrayList<>();
@@ -641,6 +643,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         if (loadOptions.containsKey("filter")) {
             Map<String, Map<String,String>> columnMapping = CARecordColumns.toMap();
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            filterString = filterString.replace("#compositeKey", compositeKeyExpression);
         }
         if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
@@ -666,8 +669,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             CteQueryResponseDTO securityGroupCte = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
 
             // Get Base CA list result
-            CteQueryResponseDTO initialCaListCte = getBaseSelectCAList("InitialCAListCte", lockString, qOptions, buList.get(0), customer, filterString, isSupplierRestricted,
-                       supplierSiteCodeMap, loginId, siteCodeActivated, filterString);
+            CteQueryResponseDTO initialCaListCte = getBaseSelectCAList("InitialCAListCte", qOptions, buList.get(0),
+                    customer, isSupplierRestricted, supplierSiteCodeMap, loginId, siteCodeActivated, filterString, compositeKeyExpression);
             CteQueryResponseDTO caListResultsCte = initialCaListCte;
 
             CteQueryResponseDTO exportUnrestrictedCaListCte = getCaListAfterFilteringExportUnrestrictedCTE(lockString, caListResultsCte.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
@@ -759,6 +762,14 @@ public class CorrectiveActionDAO extends BaseDAO {
         resultDTOMap.put(totalCount, records);
 
         return resultDTOMap;
+    }
+
+    private String getCompositeKeyExpression() {
+        List<String> pkList = new ArrayList<>(Arrays.asList(
+                "CORRECT.CORRECT_PK",
+                "CALINE_D.CALINE_D_PK"
+        ));
+        return getNestedConcatString(pkList, "'|'").toString();
     }
 
     private CAListResultDTO arrayToCARecord(Object item[], List<SelectDTO> selects){
@@ -927,6 +938,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         ca.setEffectMtsn(!isNull(item[i]) ? Long.parseLong((item[i]).toString()) : null);
         i++;
         ca.setCaBuyer((String) item[i++]);
+        ca.setCompositeKey((String) item[i++]);
         // additional fields?
         List<CustomDataDTO> addFields = new ArrayList<>();
         if (!selects.isEmpty()) {
@@ -965,10 +977,9 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
 
-    public CteQueryResponseDTO getBaseSelectCAList(String cteName, String lockString, QueryOptionsDTO qOptions, String businessUnit, String customer, String filterStrin, boolean isSupplierRestricted,
-                                                   Map<String, Set<String>> supplierSiteCodeMap,
-                                                   String loginid,
-                                                   boolean siteCodeActivated, String filterString){
+    public CteQueryResponseDTO getBaseSelectCAList(String cteName, QueryOptionsDTO qOptions, String businessUnit, String customer,
+                                                   boolean isSupplierRestricted, Map<String, Set<String>> supplierSiteCodeMap,
+                                                   String loginid, boolean siteCodeActivated, String filterString, String compositeKeyExpression){
 
 
         List<SelectDTO> selects = qOptions.getSelects();
@@ -1103,7 +1114,8 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append(" CORRECT.DATE_EFFECTIVENESS_DUE, \n");
         sql.append(" G_PROJECT.PROJECT_DESC, \n");
         sql.append(" CORRECT.EFFECT_MTSN,");
-        sql.append(" CORRECT.CA_BUYER ");
+        sql.append(" CORRECT.CA_BUYER, \n");
+        sql.append(compositeKeyExpression).append(" AS compositeKey");
 
         // handle selection additions here
         for(SelectDTO s : selects) {
