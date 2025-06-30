@@ -1088,7 +1088,8 @@ public class ReceivingDAO extends BaseDAO {
             }
         }
         sql.append("  RES.MEAN,  \n");
-        sql.append("  RES.INT_CRIT_TYPE  \n");
+        sql.append("  RES.INT_CRIT_TYPE,  \n");
+        sql.append("  RI_CRITERIA.PERCENT_QTY \n"); // 114
 
         sql.append(String.format("FROM %s RES \n", resultTable));
         joinPortionOfGetCritariaListSQL(sql, riCommCritTable, snField);
@@ -1253,6 +1254,7 @@ public class ReceivingDAO extends BaseDAO {
                 if (!isNull(item[109])) {
                     dto.setAccountability((String) item[109]);
                 }
+                dto.setPercentQty(!isNull(item[114]) ? ((BigDecimal)item[114]).longValue() : null);
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());

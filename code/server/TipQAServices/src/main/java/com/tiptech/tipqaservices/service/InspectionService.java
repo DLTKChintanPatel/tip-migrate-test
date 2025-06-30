@@ -2219,6 +2219,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setBilateralTolerance(ipCriteria.getBilateralTolerance());
                     inspectionCriteriaDTO.setUnits2(ipCriteria.getUnits2());
                     inspectionCriteriaDTO.setAccountability(ipCriteria.getAccountability());
+                    inspectionCriteriaDTO.setPercentQty(ipCriteria.getPercentQty());
                 }
 
             } else {  //Common Criteria.
@@ -2264,6 +2265,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setBilateralTolerance(ipCommCrit.getBilateralTolerance());
                     inspectionCriteriaDTO.setUnits2(ipCommCrit.getUnits2());
                     inspectionCriteriaDTO.setAccountability(ipCommCrit.getAccountability());
+                    inspectionCriteriaDTO.setPercentQty(ipCommCrit.getPercentQty());
                 }
             }
 
@@ -2549,7 +2551,7 @@ public class InspectionService {
         String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, ipCriteria.getInspectionLevel());
         inspectionCriteriaDTO.setInspectionLevel(inspectLevel);
 
-        BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
+        BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty() == null ? 0L : inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
         inspectionCriteriaDTO.setSampleSize(sampleSize);
 
         if ("1916".equals(inspectionCriteriaDTO.getPlanCode())  && "V".equals(inspectionCriteriaDTO.getMeasurementType())) {
@@ -2610,7 +2612,7 @@ public class InspectionService {
             String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, ipCommCritIntfc.getInspectionLevel());
 //            inspectionCriteriaDTO.set(inspectLevel);
 
-            BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
+            BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty() == null ? 0L : inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
             inspectionCriteriaDTO.setSampleSize(sampleSize);
 
             if ("1916".equals(inspectionCriteriaDTO.getPlanCode())  && "V".equals(inspectionCriteriaDTO.getMeasurementType())) {
@@ -2670,7 +2672,7 @@ public class InspectionService {
             String inspectLevel = this.getInspectionLevel(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, businessUnit, inspectionCriteriaDTO.getInspectionLevel());
 //            inspectionCriteriaDTO.set(inspectLevel);
 
-            BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
+            BigDecimal sampleSize = this.getSampleSizeByCalulation(null, inspectionCriteriaDTO.getPlanCode(), currentLevel, inspectLevel, inspectionCriteriaDTO.getAql(), businessUnit, inspectionCriteriaDTO.getPercentQty() == null ? 0L : inspectionCriteriaDTO.getPercentQty(), inspectionCriteriaDTO.getMeasurementType(),new BigDecimal(lotQty));
             inspectionCriteriaDTO.setSampleSize(sampleSize);
 
             if ("1916".equals(inspectionCriteriaDTO.getPlanCode())  && "V".equals(inspectionCriteriaDTO.getMeasurementType())) {
