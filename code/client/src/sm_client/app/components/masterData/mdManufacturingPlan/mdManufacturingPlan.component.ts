@@ -25,12 +25,14 @@ import { FindFormComponent } from '../../common/findFormAngular/genericFindForm/
 // import { cancelAttachmentBars, saveAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
 import { RoutingStepRelationResponseDTO } from '../../../common/dataservice/dto/routingStepRelationResponseDTO.model';
+import { MdManufacturingPlanCommonController } from './mdManufacturingPlanCommon.controller';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
 	selector: 'md-manufacturing-plan',
     templateUrl: './mdManufacturingPlan.html'
   })
-export class MdManufacturingPlanComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;
     angularDataService: AngularDataService;
     mdManufacturingPlanService: MdManufacturingPlanService;
@@ -55,7 +57,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     API_BASE_URL: any;
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService) {
        super("mdmanufacturingplan", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
        
@@ -207,14 +209,17 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
     }
 
     setRecord() {
+        if (this.domain?.currentSelectedRecord?.planNumber) {
+            this.unsubscribeRecord(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+        }
         this.domain.currentSelectedRecordOriginalData = this.domain.manufacturingPlanListGridDataResult.length > 0 ?
             this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex] : {};
         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
         this.getManufacturingPlanRouteCodeData();
         // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
-
-        this.domain.isScreenReadOnly = this.domain.isScreenReadOnly
-        || this.domain.currentSelectedRecord.rStatus == 'I' || this.planAccessType != 'E';
+        this.getLatestManufacturingPlan();
+        this.domain.setDisableUpdatedPlanStatus(false);
+        this.domain.isScreenReadOnly = this.checkScreenReadOnly();
         this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
     }
 
@@ -238,14 +243,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
         }
     }
 
-    cancelChanges() {
-        //! TODO - Migrate AttachmentBar
-        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.domain.clearFlags();
-            this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
-            this.domain.dispatchEvent("CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES");
-        // });
-    }
+
     addNewRecord() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
@@ -415,18 +413,27 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
         );
     }
 
-    updatePlanClick() {
-        this.messageDialogBoxService.show(this.getVariMessage("YOU_ARE_ABOUT_TO_INCREMENT_THE_PLAN_REVISION_AND_CHANGE_THE_PLAN_APPROVAL_STATUS_TO_NEW_DO_YOU_WISH_TO_CONTINUE"),
-            this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.updatePlanRevision().then(()=>{
-                    this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
-                });
+    async updatePlanClick() {
+        const result = await this.messageDialogBoxService.show(
+            this.getVariMessage(
+              "YOU_ARE_ABOUT_TO_INCREMENT_THE_PLAN_REVISION_AND_CHANGE_THE_PLAN_APPROVAL_STATUS_TO_NEW_DO_YOU_WISH_TO_CONTINUE"
+            ),
+            this.enums.MESSAGE_DIALOG_BOX.YESNO
+        );
+        
+        if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            await this.getLatestManufacturingPlan();
+            if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+                return;
             }
-        });
+            this.updatePlanRevision().then(()=>{
+                this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+            });
+        }
     }
 
     updatePlanRevision() {
+        this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
         let params = {
             "planNumber":   this.domain.currentSelectedRecord.planNumber,
             "planRevision": this.domain.currentSelectedRecord.planRevision,
@@ -434,12 +441,15 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
         };
         return new Promise( resolve => { this.mdManufacturingPlanService.updateManufacturingPlanForMfg(params)
             .subscribe(data => {
+                this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold === 'T' ? true : false;
                     this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                     this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                    this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                    this.domain.setDisableUpdatedPlanStatus(false);
                     let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
                     if (previousPlanIndex != -1) {
                         this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
@@ -453,42 +463,53 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
             });
     })
 }
-    cancelPlanRevision() {
-        this.showWarningMessage('CANCEL_PLAN_REVISION_WARNING_MESSAGE', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                    this.domain.clearFlags();
-                    this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
-                    
-                    let params = {
-                        "manufacturingPlan": this.domain.currentSelectedRecord,
-                        "businessUnit":      this.userData.businessUnit
-                    };
+    async cancelPlanRevision() {
+        const response = await this.showWarningMessage('CANCEL_PLAN_REVISION_WARNING_MESSAGE', this.enums.MESSAGE_DIALOG_BOX.YESNO);
 
-                    this.mdManufacturingPlanService.cancelManufacturingPlanRevision(params).subscribe(data => {
-                        if (data.message) {
-                            this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            if (data.workOrderList) {
-                                let message = this.getVariMessage('ROUTE_FROM_PRIOR_PLAN_REVISION_APPLIED_WO').replace('%1%', data.workOrderList.join(', '));
-                                this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            }
-                            this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
-                            this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
-                            let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
-                            if (previousPlanIndex != -1) {
-                                this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
-                                this.domain.manufacturingPlanListGridDataResult.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
-                            } else {
-                                this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
-                                this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
-                            }
-                            this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
-                        }
-                    });
-                });
+        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            let isPlanAssociatedRecordLocked = await this.getPlanAssociatedLockedRecordsStatus(this.domain.currentSelectedRecord.planNumber, this.domain.currentSelectedRecord.planRevision, this.domain.currentSelectedRecord.businessUnit, "CANCEL_PLAN_REVISION");
+            if (isPlanAssociatedRecordLocked) {
+                return;
             }
-        });
+            await this.getLatestManufacturingPlan();
+            if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+                return;
+            }
+            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+                this.domain.clearFlags();
+                this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                let params = {
+                    "manufacturingPlan": this.domain.currentSelectedRecord,
+                    "businessUnit":      this.userData.businessUnit
+                };
+
+                this.mdManufacturingPlanService.cancelManufacturingPlanRevision(params).subscribe(data => {
+                    this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                    if (data.message) {
+                        this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.workOrderList) {
+                            let message = this.getVariMessage('ROUTE_FROM_PRIOR_PLAN_REVISION_APPLIED_WO').replace('%1%', data.workOrderList.join(', '));
+                            this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                        this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
+                        this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
+                        this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.domain.setDisableUpdatedPlanStatus(false);
+                        let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
+                        if (previousPlanIndex != -1) {
+                            this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                            this.domain.manufacturingPlanListGridDataResult.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                        } else {
+                            this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
+                            this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
+                        }
+                        this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
+                    }
+                });
+            });
+        }
     }
 
     applyPriorReleasedPlan() {
@@ -532,10 +553,6 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
             "routeNumber":         this.domain.currentSelectedRecord.routeNumber,
         };
        this.workOrderFindFormComponent.showFindForm(true, true, null, null, null, null, findForm);
-    }
-
-    recordChanged() {
-        this.domain.recordEdited = true;
     }
 
     isRecordChanged() {
@@ -795,10 +812,10 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
     })
 }
 
-cancelTravelerReport() {
-    hideModal("#travelerReportModal");
-   // angular.element('#travelerReportModal').modal('hide');
-}
+    cancelTravelerReport() {
+        hideModal("#travelerReportModal");
+    // angular.element('#travelerReportModal').modal('hide');
+    }
 
     attachmentValueChanged() {
         window.localStorage.setItem(LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS, this.domain.includeAttachments);
@@ -826,6 +843,10 @@ cancelTravelerReport() {
         || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'F' && !this.domain.newRecord) 
         || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T' 
         && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');
+    }
+
+    checkScreenReadOnly() {
+        return this.domain.currentSelectedRecord.rStatus == 'I' || this.planAccessType != 'E';
     }
 
 }

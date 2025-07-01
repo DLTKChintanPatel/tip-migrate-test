@@ -187,6 +187,7 @@ export class ViewMonthlyResultsService {
         this.resultsFilters.ratingMonth = "";
         this.resultsFilters.ratingYear = "";
         this.resultsFilters.riActivity = "";
+        this.resultsFilters.riQualityActivity = "";
         this.resultsFilters.partentSupplierId = "";
         this.resultsFilters.surveyApprovalClass = "";
         this.resultsFilters.orderBy = "S";

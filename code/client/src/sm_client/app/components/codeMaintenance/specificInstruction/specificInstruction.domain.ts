@@ -7,8 +7,11 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasic
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { SpecificInstructionComponent } from './specificInstruction.component';
+import { MODULE_NAME } from '../../common/enums-angular';
+import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
+import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
 
-export type SpecificInstructionEventTypes = 'HIDE_HEADER' | 'MANUFACTURING_PLAN_RECORD_CHANGED' | 'SPECIFIC_INSTRUCTION_RECORD_CHANGED' | 'AUDIT_TRAIL' | 'COPY_HEADER' | 'CREATE_SPECIFIC_INSTRUCTION' | 'DELETE_SPECIFIC_INSTRUCTION' | 'REACTIVATE_SPECIFIC_INSTRUCTION' | 'SAVE_DATA' | 'CANCEL_CHANGES' | 'OPERATION_STEP_SELECTION_CHANGED' | 'CURRENT_OPERATION_SWITCH_TOGGLED' | 'SPECIFIC_INSTRUCTION_RECORD_UPDATED' | 'ESCAPE_PRESSED_MODAL_CLOSED' | 'APPROVAL_PARENT_RECORD_CHANGED';
+export type SpecificInstructionEventTypes = 'HIDE_HEADER' | 'MANUFACTURING_PLAN_RECORD_CHANGED' | 'SPECIFIC_INSTRUCTION_RECORD_CHANGED' | 'AUDIT_TRAIL' | 'COPY_HEADER' | 'CREATE_SPECIFIC_INSTRUCTION' | 'DELETE_SPECIFIC_INSTRUCTION' | 'REACTIVATE_SPECIFIC_INSTRUCTION' | 'SAVE_DATA' | 'CANCEL_CHANGES' | 'OPERATION_STEP_SELECTION_CHANGED' | 'CURRENT_OPERATION_SWITCH_TOGGLED' | 'SPECIFIC_INSTRUCTION_RECORD_UPDATED' | 'ESCAPE_PRESSED_MODAL_CLOSED' | 'APPROVAL_PARENT_RECORD_CHANGED' | 'SET_SCREEN_VIEW_ONLY' | 'REFRESH_RECORD' | 'RECORD_REFRESHED' | 'SUBSCRIBE_PLAN_UPDATE';;
 const OC = new WeakMap();
 
 export type PartitionedHtmlStringsAndSpanIds = {
@@ -19,7 +22,7 @@ export type PartitionedHtmlStringsAndSpanIds = {
 @Injectable({
     providedIn: 'root',
 })
-export class SpecificInstructionDomain extends EventQueueService<SpecificInstructionEventTypes, any> implements DomainInterface{
+export class SpecificInstructionDomain extends EventQueueService<SpecificInstructionEventTypes, any> implements DomainInterface, RecordLock{
     specificInstructionGridData: any[];
     firstLoad: boolean;
     currentRecordIndex: number;
@@ -64,7 +67,11 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     originalSpecificInstructionData: any;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     operationStepsGridComponent: GridComponent;
-    
+    lockedSn: number;
+    recordLockStatusMessage: string;
+    lockedByOther: boolean;
+    topicSubscribers: any[] = [];
+    readonly recordLockModuleCode: string = MODULE_NAME.SN;
 
     constructor() {
         super();
@@ -101,7 +108,7 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
         this.allowedOpMethods = [ "I", "S" ];
         this.usingChildren = false;
         this.specificInstructionQuery = {};
-        //this.allAttachmentBarComponents = [];
+        this.lockedSn = 0;
     }
 
     clearDomain() {
@@ -110,17 +117,6 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
 
     dumpToLog() {
         $log.info('specificInstruction', OC.get(this));
-    }
-
-    dataModified() {
-        this.isDataModified = true;
-        this.createNewDisable = true;
-        this.deleteDisable = true;
-        this.saveDataDisable = false;
-        // WR-2019-MFG-PLAN-0031.07
-        if (this.currentSelectedSpecificInstructionRecord.planNumber && this.currentSelectedSpecificInstructionRecord.planApprovalStatus == null || this.currentSelectedSpecificInstructionRecord.planApprovalStatus == undefined) {
-            this.currentSelectedSpecificInstructionRecord.planApprovalStatus = "NEW";
-        }
     }
 
     cancelDataModified(self) {
@@ -144,6 +140,21 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
 
     clear(){
         this.clearDomain()
+    }
+
+    setScreenReadOnly(): void {
+        this.dispatchEvent('SET_SCREEN_VIEW_ONLY');
+    }
+
+    resetEditFlags(): void {
+        this.isDataModified = false;
+        this.createNewDisable = false;
+        this.deleteDisable = false
+        this.saveDataDisable = true;
+    }
+
+    refreshSelectedRecord(): void {
+        this.dispatchEvent('REFRESH_RECORD');
     }
 
 }

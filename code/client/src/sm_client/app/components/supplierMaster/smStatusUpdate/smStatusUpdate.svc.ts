@@ -25,6 +25,7 @@ export class SmStatusUpdateService {
                 "alignment":    'center',
                 "dataField":    'supplierStatus',
                 "caption":      lang['SM_SUPPLIER_STATUS'],
+                "allowEditing": true,
                 "cellTemplate": (container, options) => {
                     $(container)[0].innerText = options.data.statusDescription ? options.data.supplierStatus + ' - ' + options.data.statusDescription : options.data.supplierStatus;
                 },
@@ -55,7 +56,8 @@ export class SmStatusUpdateService {
             {
                 "alignment": 'center',
                 "dataField": 'creason',
-                "caption":   lang['REASON_STATUS_CHANGED']
+                "caption":   lang['REASON_STATUS_CHANGED'],
+                "allowEditing": true
             },
             {
                 "allowEditing": false,

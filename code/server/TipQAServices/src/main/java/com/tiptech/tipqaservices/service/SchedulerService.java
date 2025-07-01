@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardConfigWebDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
+import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.LicenseDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -111,6 +112,9 @@ public class SchedulerService {
     @Autowired
     QueryService queryService;
 
+    @Autowired
+    private GUserSettingsDAO gUserSettingsDAO;
+
     // ToDo: We'll probably want to make the schedule run time configurable
     //  for customers, and give them a way of disabling it altogether
     //  Set a 10 min cycle time for now
@@ -146,6 +150,7 @@ public class SchedulerService {
             if (!recorded) {
                 LOGGER.error("Error in saving hourly user count.");
             }
+            gUserSettingsDAO.cleanUpStaleAuditRecords();
         }
     }
     public boolean allowRecordHourlyCountScheduler() {

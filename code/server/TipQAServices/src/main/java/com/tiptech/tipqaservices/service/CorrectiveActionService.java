@@ -785,64 +785,36 @@ public class CorrectiveActionService extends BaseDAO {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(),
-                userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions, maxplus, request.getSupplierSiteCodeMap(),
-                    userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
-        if (!tempCaRecords.isEmpty() && max > 0 && tempCaRecords.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+
+        Map<Long, List<CAListResultDTO>> resultMap = correctiveActionDAO.queryCaListPagination(
+                userInfo.getSuppliers(),
+                userInfo.getRestrictCustomer(),
+                userInfo.getBusinessUnit(),
+                businessUnitList,
+                caTypesToView,
+                qOptions,
+                maxplus,
+                request.getSupplierSiteCodeMap(),
+                userInfo.getLoginId(),
+                utilService.isSupplierRestricted(),
+                userInfo.isActivateSupplierBySiteCode(),
+                request.getLoadOptions(),
+                request.getExportingData(),
+                !isNullorEmpty(userInfo.getRestrictSupplier())
+        );
+
+        List<CAListResultDTO> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<CAListResultDTO>> entry = resultMap.entrySet().iterator().next();
+
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
         }
-        List<CAListResultDTO> caRecords = new ArrayList<>();
 
-        List<ExportItemDTO<CAListResultDTO>> expitems = new ArrayList<>();
-        
-        for (CAListResultDTO caRecord : tempCaRecords) {
-            expitems.add(new ExportItemDTO<>(caRecord.getCaPn(), caRecord.getProprietary(), caRecord.getCountryCode(), caRecord));
-        }
-        
-        List<CAListResultDTO> caRecordsWithCauseCode = exportLicenseSvc.filterExportUnrestricted(expitems);
-
-        //Moving nonrestricted user out of for loop
-        if(isNullorEmpty(userInfo.getRestrictSupplier())) {
-            caRecords.addAll(caRecordsWithCauseCode);
-        } else {
-            //Filter those which doesn't have cause code
-            for (CAListResultDTO caRecord : caRecordsWithCauseCode) {
-                if ("VD".equals(caRecord.getCaStatus())) {
-                    continue;
-                }
-                boolean hasSite = utilService.hasSupplierSiteCodeAccess(caRecord.getCaSupplier(), caRecord.getSiteCode());
-                //TWJ-4571 Now grabbing max type record not rev specific
-                CaTypeHist caTypes = caTypeDAO.getCaTypeHist(caRecord.getCaType(), null, businessUnitList);
-                if (utilService.isSupplierRestricted()) {
-                    caRecords.add(caRecord);
-                } else {
-                    List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
-                    List<CalineCaCo> caLineCaCoWithCauseCodePopulated = calineCaCo.stream().filter(record -> !isNullorEmpty(record.getCauseCode()))
-                                .collect(Collectors.toList());
-                    boolean hasCauseCode = false;
-                    if((caLineCaCoWithCauseCodePopulated == null || caLineCaCoWithCauseCodePopulated.isEmpty()) && "T".equalsIgnoreCase(caTypes.getAllowPortalViewWoCause()) 
-                            && !isNullorEmpty(userInfo.getRestrictSupplier()) && hasSite) {
-                        caRecords.add(caRecord);
-                    } else {
-                        for (int i = 0; i < calineCaCo.size() && !hasCauseCode; i++) {
-                            //hasCauseCode = hasCauseCode ? hasCauseCode : !isNullorEmpty(calineCaCo.get(i).getCauseCode());
-                            //TWJ-4571 - We now need to evaluate the cause code for either charge supplier with failure or allow viewable from the portal with assigned cause.
-                            if (!hasCauseCode && !isNullorEmpty(calineCaCo.get(i).getCauseCode())) {
-                                GCauseCodes cause = gCauseCodesDAO.getCauseCode(calineCaCo.get(i).getCauseCode(), businessUnitList);
-                                if (!isNull(cause) && ("T".equals(cause.getChargeV()) || "T".equals(cause.getAllowPortalView()))) {
-                                    hasCauseCode = true;
-                                }
-                            }
-                        }
-                        if (hasCauseCode && hasSite) {
-                            caRecords.add(caRecord);
-                        }
-                    }
-                }
-
-            }
+        response.setCAResponseDTO(resultList);
+        if(request.getRequireTotalCount() != null && request.getRequireTotalCount()) {
+            response.setTotalCount(totalCount);
         }
 
         HashMap<String, String> caTypesAvailableToViewOnly = new HashMap<>();
@@ -858,7 +830,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
 
         //Mark flag in read only CAs.
-        for (CAListResultDTO caRecord : caRecords) {
+        for (CAListResultDTO caRecord : resultList) {
             if (caTypesAvailableToViewOnly.containsKey(caRecord.getCaType())) {
                 caRecord.setIsCaViewOnly(Boolean.TRUE);
             } else {
@@ -866,20 +838,10 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
 
-        //Set Pwadmin object for CA in response
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), CaPwadmin.class);
-        if(request.getShowLine() == null || !request.getShowLine()) {
-            //Remove the Duplicates
-            HashSet<Object> seen = new HashSet<>();
-            caRecords.removeIf(e -> !seen.add(e.getCasn()));  
-        }
-
-        while (max > 0 && caRecords.size() > max) {
-            caRecords.remove(max);
-        }
-        response.setCAResponseDTO(caRecords);
-
         response.setCaPwadmin(caPwAdmin);
+
+
 
         return response;
     }
@@ -1673,6 +1635,7 @@ public class CorrectiveActionService extends BaseDAO {
         List<CalineDDTO> calineDListResponse = new ArrayList<>();
         List<CalineDDTO> calineDList = req.getCaLineDList();
         List<CalineD> calineDListFromDb = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+
         if (!isNull(calineDListFromDb)) {
             calineDListFromDb.forEach((calineDFromDb) -> {
                 boolean found = false;
@@ -1683,8 +1646,12 @@ public class CorrectiveActionService extends BaseDAO {
                     try {
                         correctiveActionDAO.deleteCaLetter(calineDFromDb);
                         CalineCls calineCls = correctiveActionDAO.getCalineClsByLetterA(calineDFromDb.getCasn(),calineDFromDb.getBusinessUnit(),calineDFromDb.getCaLetter());
+                        CalineCaCo calineCaCo = correctiveActionDAO.getCalineCaCoByLetterA(calineDFromDb.getCasn(), calineDFromDb.getBusinessUnit(), calineDFromDb.getCaLetter());
                         if(!isNull(calineCls)){
                             correctiveActionDAO.deleteClsLetter(calineCls);
+                        }
+                        if(!isNull(calineCaCo)){
+                            correctiveActionDAO.deleteCaCoLetter(calineCaCo);
                         }
                         
                     } catch (Exception ex) {
@@ -1925,13 +1892,29 @@ public class CorrectiveActionService extends BaseDAO {
             }
             if (!canSave) {
                 calineCaCoRespList.add(calineCaCoUpdate);
-            }
-            if (!canSave) {
                 continue;
             }
+            String shouldUpdateRevisionInfo = "F";
 
-            calineCaCoUpdate.setRevisedDate(dateUtils.getCurrentUTCDate());
-            calineCaCoUpdate.setRevisedBy(req.getLoginId());
+            if (isNew) {
+                shouldUpdateRevisionInfo = "T";
+            } else if (calineCaCo.getIsCurrentlyBeingModified() != null) {
+                shouldUpdateRevisionInfo = calineCaCo.getIsCurrentlyBeingModified();
+            } else {
+                if(canSave){
+                    shouldUpdateRevisionInfo = "T";
+                }
+                else{
+                    shouldUpdateRevisionInfo = "F";
+                }
+            }
+            if ("T".equals(shouldUpdateRevisionInfo)) {
+                calineCaCoUpdate.setRevisedDate(dateUtils.getCurrentUTCDate());
+                calineCaCoUpdate.setRevisedBy(req.getLoginId());
+            } else if (!isNew) {
+                calineCaCoUpdate.setRevisedDate(fetchedCalineCaCo.getRevisedDate());
+                calineCaCoUpdate.setRevisedBy(fetchedCalineCaCo.getRevisedBy());
+            }
             if (isNew) {
                 calineCaCoUpdate.setRevision(1);
                 this.updateCalineCaCoMemoText(calineCaCoUpdate);

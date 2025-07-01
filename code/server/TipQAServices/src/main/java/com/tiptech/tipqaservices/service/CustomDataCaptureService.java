@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
@@ -43,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GtCustomData;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.ImCustomData;
 import com.tiptech.tipqadatamodel.domain.IpCustomData;
@@ -91,6 +93,7 @@ import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -302,6 +305,9 @@ public class CustomDataCaptureService {
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
+
+    @Autowired
+    private ToolDAO toolDAO;
 
     public class AttributeClass {
 
@@ -780,7 +786,9 @@ public class CustomDataCaptureService {
 
                     if (specData.getRecordAssetGroupsGrid() != null && !specData.getRecordAssetGroupsGrid().isEmpty()) {
                         for (int i = 0; i < specData.getRecordAssetGroupsGrid().size(); i++) {
-                            GUiAssetSpecData gUiAssetSpecData = specData.getRecordAssetGroupsGrid().get(i);
+                            GUiAssetSpecData oldGUiAssetSpecData = specData.getRecordAssetGroupsGrid().get(i);
+                            GUiAssetSpecData gUiAssetSpecData = new GUiAssetSpecData();
+                            BeanUtils.copyProperties(oldGUiAssetSpecData, gUiAssetSpecData);
                             gUiAssetSpecData.setGUiCustomRecordsPk(customRecordToSave.getGUiCustomRecordsPk());
                             gUiAssetSpecData.setWhoModified(userInfo.getLoginId());
                             gUiAssetSpecData.setDateModified(currentDate);
@@ -2058,6 +2066,7 @@ public class CustomDataCaptureService {
                     && elementData.getRecordAssetData() != null && elementData.getRecordAssetData().size() > 0) {
                 List<SnAssetCustomData> assetDataToSave = new ArrayList<>();
                 Date now = dateUtils.getCurrentUTCDate();
+                List<Pair<Long, SnAssetCustomData>> oldSnAssetCustomDataPkNewAssetCustomDataList = new ArrayList<>();
                 for(SnAssetCustomDataSaveDTO assetSaveDto: elementData.getRecordAssetData()) {
                     SnAssetCustomData assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkAndGroupNo(snCustomData.getSnCustomDataPk(), assetSaveDto.getGroupNo());
                     if(assetCustomData == null) {
@@ -2069,11 +2078,32 @@ public class CustomDataCaptureService {
                     assetCustomData.setDateModified(now);
                     assetCustomData.setWhoModified(userInfo.getLoginId());
                     assetDataToSave.add(assetCustomData);
+                    if (snCustomDataOld != null) {
+                        SnAssetCustomData oldAssetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkAndGroupNo(snCustomDataOld.getSnCustomDataPk(), assetSaveDto.getGroupNo());
+                        if (oldAssetCustomData != null) {
+                            oldSnAssetCustomDataPkNewAssetCustomDataList.add(new Pair<>(oldAssetCustomData.getSnAssetCustomDataPk(), assetCustomData));
+                        }
+                    }
                 }
                 shopFloorDAO.saveOrUpdateObjects(assetDataToSave);
+                updateGTAssetUsageRecordIfAssetChanged(oldSnAssetCustomDataPkNewAssetCustomDataList);
             }
         }
         return success;
+    }
+
+    public void updateGTAssetUsageRecordIfAssetChanged(List<Pair<Long, SnAssetCustomData>> oldSnAssetCustomDataPkNewAssetCustomDataPairList) throws Exception {
+        List<GtMasterUsage> gtMasterUsageList = new ArrayList<>();
+        // get asset
+        for (Pair<Long, SnAssetCustomData> pair: oldSnAssetCustomDataPkNewAssetCustomDataPairList) {
+            GtMasterUsage gtMasterUsage = toolDAO.gtMasterUsageForDataSegment(pair.getLeft());
+            // Update snAssetCustomDataPk
+            if (gtMasterUsage != null) {
+                gtMasterUsage.setSnAssetCustomDataPk(pair.getRight().getSnAssetCustomDataPk());
+                gtMasterUsageList.add(gtMasterUsage);
+            }
+        }
+        shopFloorDAO.saveOrUpdateObjects(gtMasterUsageList);
     }
 
     public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber, Session session) throws Exception {
@@ -2152,7 +2182,6 @@ public class CustomDataCaptureService {
                                 shopFloorDAO.saveOrUpdateObjects(newSnAssetCustomList);
                             }
                         }
-
                     }
                 }
             }
@@ -2926,26 +2955,29 @@ public class CustomDataCaptureService {
                         .collect(Collectors.toList());
                 if(timeLapseElements.size() > 0) {
                     for(CustomElementDTO element : timeLapseElements) {
-                        List<OperationTimeLapseData> timeLapseData = customElementDao.getOperationTimeLapseList(oldOperationRecord.getGOperationPk(),
+                        List<OperationTimeLapseData> originalTimeLapseData = customElementDao.getOperationTimeLapseList(oldOperationRecord.getGOperationPk(),
                                 element.getGUiElementsPk(), oldOperationRecord.getRevision());
-                        for (int j = 0; j < timeLapseData.size(); j++) {
-                            OperationTimeLapseData item = timeLapseData.get(j);
-                            item.setOperationTimeLapseDataPk(0);
-                            item.setgOperationPk(newOperationRecord.getGOperationPk());
+                        List<OperationTimeLapseData> copiedTimeLapseData = new ArrayList<>();
+                        for (int j = 0; j < originalTimeLapseData.size(); j++) {
+                            OperationTimeLapseData originalItem = originalTimeLapseData.get(j);
+                            OperationTimeLapseData newItem = new OperationTimeLapseData();
+                            BeanUtils.copyProperties(originalItem, newItem);
+                            newItem.setOperationTimeLapseDataPk(0);
+                            newItem.setgOperationPk(newOperationRecord.getGOperationPk());
                             if(j == 0) { // DateTime Row
                                 for(int k=0; k<oldOperationList.size(); k++) {
-                                    if(oldOperationList.get(k).getGOperationPk() == item.getOperationCodeCollectionPk()){
-                                        item.setOperationCodeCollectionPk(newOperationList.get(k).getGOperationPk());
+                                    if(oldOperationList.get(k).getGOperationPk() == originalItem.getOperationCodeCollectionPk()){
+                                        newItem.setOperationCodeCollectionPk(newOperationList.get(k).getGOperationPk());
                                         break;
                                     }
                                 }
                             }
                             else {
-                                item.setOperationCodeCollectionPk(newOperationRecord.getGOperationPk());
+                                newItem.setOperationCodeCollectionPk(newOperationRecord.getGOperationPk());
                             }
+                            copiedTimeLapseData.add(newItem);
                         }
-
-                        timeLapseDataToSave.addAll(timeLapseData);
+                        timeLapseDataToSave.addAll(copiedTimeLapseData);
                     }
                 }
             }
@@ -3682,5 +3714,58 @@ public class CustomDataCaptureService {
                 lowerLevel.getCustomElementDataMap().put(elementId, customData);
             }
         }
+    }
+
+    @Transactional
+    public FindCustomElementsResponseDTO findCutomElementsPagination(FindCustomElementsRequestDTO request) throws SQLException {
+        FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        
+        // Default loadOptions if null
+        Map<String, String> loadOptions = request.getLoadOptions();
+        if (loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
+        
+        // Call the paginated DAO method
+        Map<Long, List<GUiElements>> resultMap = customElementDao.findCustomElementsPagination(
+                session, request.getLabel(), request.getElementType(), businessUnits,
+                request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(),
+                request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
+                request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),
+                request.getAppliesToFleetManagement(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(),
+                request.getForEventType(), request.getForEventBusinessUnit(), request.getRStatus(), loadOptions, request.getExportingData());
+        
+        // Extract total count and result list from the map (following DMDocumentService pattern)
+        List<GUiElements> customElements = new ArrayList<>();
+        Long totalCount = 0L;
+        if (!resultMap.isEmpty()) {
+            Map.Entry<Long, List<GUiElements>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            customElements = entry.getValue();
+        }
+        response.setTotalCount(totalCount);
+        
+        // Convert entities to DTOs
+        List<CustomElementDTO> customElementsDto = new ArrayList<>();
+        for(GUiElements element : customElements){
+            CustomElementDTO customElement = new CustomElementDTO();
+            String[] propertiesToIgnore = {"attributes"};
+            PropertyHelper.copyProperties(element, customElement, propertiesToIgnore);
+            if(element.getAttributes() != null){
+                Clob clobObject = element.getAttributes();
+                String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                customElement.setAttributes(clobString);
+            }
+            customElementsDto.add(customElement);
+        }
+        response.setCustomElements(customElementsDto);
+        return response;
     }
 }

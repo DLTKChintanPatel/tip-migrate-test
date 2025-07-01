@@ -5,6 +5,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstChangeEventResponseDTO;
@@ -49,6 +50,8 @@ import com.tiptech.tipqaservices.dto.ManufacturingPlanQueryListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
+import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
@@ -457,6 +460,11 @@ public class ManufacturingPlanController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = manufacturingPlanService.updateManufacturingPlan(request);
+                    RecordLockStatusDTO recordLockStatus = manufacturingPlanService.getRecordLockStatusForPlanUpdate(request.getPlanNumber(), request.getBusinessUnit());
+                    ManufacturingPlanDTO manufacturingPlanDTO = (ManufacturingPlanDTO) recordLockStatus.getAdditionalInfo();
+                    if(manufacturingPlanDTO.getPlanApprovalStatus().equals("NEW")) {
+                        pushNotificationService.publish("PLAN-UPDATE" + request.getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
+                    }
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
@@ -546,6 +554,11 @@ public class ManufacturingPlanController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = manufacturingPlanService.cancelManufacturingPlanRevision(request);
+                    RecordLockStatusDTO recordLockStatus = manufacturingPlanService.getRecordLockStatusForPlanUpdate(request.getManufacturingPlan().getPlanNumber(), request.getBusinessUnit());
+                    ManufacturingPlanDTO manufacturingPlanDTO = (ManufacturingPlanDTO) recordLockStatus.getAdditionalInfo();
+                    if(manufacturingPlanDTO.getPlanApprovalStatus().equals("APPROVED")) {
+                        pushNotificationService.publish("PLAN-UPDATE" + request.getManufacturingPlan().getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
+                    }
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
@@ -770,6 +783,11 @@ public class ManufacturingPlanController {
                 if (request != null && request.validate()) {
                     if ("PLAN HEADER".equals(request.getPlanItem())) {
                         response = manufacturingPlanService.updateReadyForApprovalStatusForPlanHeader(request);
+                        RecordLockStatusDTO recordLockStatus = manufacturingPlanService.getRecordLockStatusForPlanUpdate(request.getPlanNumber(), request.getBusinessUnit());
+                        ManufacturingPlanDTO manufacturingPlanDTO = (ManufacturingPlanDTO) recordLockStatus.getAdditionalInfo();
+                        if(!manufacturingPlanDTO.getPlanApprovalStatus().equals("NEW")) {
+                            pushNotificationService.publish("PLAN-UPDATE" + request.getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
+                        }
                     } else {
                         response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
                     }
@@ -803,6 +821,13 @@ public class ManufacturingPlanController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = manufacturingPlanService.cancelPlanApproval(request);
+                    if ("PLAN HEADER".equals(request.getPlanItem())) {
+                        RecordLockStatusDTO recordLockStatus = manufacturingPlanService.getRecordLockStatusForPlanUpdate(request.getPlanNumber(), request.getBusinessUnit());
+                        ManufacturingPlanDTO manufacturingPlanDTO = (ManufacturingPlanDTO) recordLockStatus.getAdditionalInfo();
+                        if(manufacturingPlanDTO.getPlanApprovalStatus().equals("NEW")) {
+                            pushNotificationService.publish("PLAN-UPDATE" + request.getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
+                        }
+                    }
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
@@ -990,4 +1015,49 @@ public class ManufacturingPlanController {
         pushNotificationService.publish(businessUnit, payload);
     }
 
+    @RequestMapping(value = "gd/getPlanAssociatedLockedRecordsStatus", method = RequestMethod.PUT)
+    public ManufacturingPlanResponseDTO getPlanAssociatedLockedRecordsStatus(@RequestBody ManufacturingPlanRequestDTO request) throws Throwable {
+        ManufacturingPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
+        try {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getPlanAssociatedLockedRecordsStatus(request);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ManufacturingPlanResponseDTO();
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "gd/getLatestManufacturingPlan", method = RequestMethod.PUT)
+    public SaveUpdateManufacturingPlanResponseDTO getLatestManufacturingPlan(@RequestBody ManufacturingPlanRequestDTO request) throws Throwable {
+        SaveUpdateManufacturingPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
+        try {
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getLatestManufacturingPlan(request);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveUpdateManufacturingPlanResponseDTO();
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

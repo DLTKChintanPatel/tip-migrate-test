@@ -7,11 +7,12 @@ import { MdManufacturingPlanDomain } from "../../masterData/mdManufacturingPlan/
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import lodash from "lodash";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { isNullOrEmpty, isNullOrUndefined} from "../../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty} from "../../../utils/objectUtils";
 import { map } from "rxjs/operators";
 import { SpecificInstructionListService } from "./specificInstructionList/specificInstructionList.service";
 import DataSource from "devextreme/data/data_source";
 import { SnSpecInstructions } from "src/sm_client/app/common/dataservice/domain/snSpecInstructions.model";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 
 export class SpecificInstructionCommonController extends BaseComponentController {
 
@@ -30,7 +31,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
     mapSource: DataSource;
     
 
-    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService){
+    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService){
         super(name, angularDataService, uiRouter, specificInstructionDomain, tipSharedService);
         this.tipSharedService = tipSharedService;
         this.domain = specificInstructionDomain;
@@ -43,6 +44,11 @@ export class SpecificInstructionCommonController extends BaseComponentController
         if(this.isFromMfgPlan) {
             this.operationStepsGridConfig = this.getOperationStepsGridConfig();  
         }
+
+        this.subscribeToEventQueueService(this.domain, "REFRESH_RECORD", () => {
+            console.log('Record Refreshed');
+            this.refreshInstructionRecord();
+        });
     }
 
     onInit(): void{
@@ -130,8 +136,8 @@ export class SpecificInstructionCommonController extends BaseComponentController
 
     setValuesOfSpecificInstruction(fromTabName: string, self: any, specificInstructionList: SnSpecInstructions[]) {
         this.domain.specificInstructionGridData = specificInstructionList? specificInstructionList : [];
+        this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData.length > 0? lodash.cloneDeep(this.domain.specificInstructionGridData[0]) : {};
         setTimeout(() => {
-            this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData.length > 0? lodash.cloneDeep(this.domain.specificInstructionGridData[0]) : {};
             if(fromTabName === "Details") {
                 this.setDataFieldsofDetailstab(self);
             }
@@ -152,7 +158,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
         if(!isNullOrUndefined(self.visibleAttachmentSettings)) {
             self.visibleAttachmentSettings.attachmentGrp = self.specificInstructionRecord.attachmentGrpViewable? self.specificInstructionRecord.attachmentGrpViewable : 0;
         }
-        self.loadSpecificInstrucion();
+        self.initializeVariables();
         self.firstLoad = true;
     }
 
@@ -297,7 +303,10 @@ export class SpecificInstructionCommonController extends BaseComponentController
         this.domain.createNewDisable = !this.canCreateSpecificInstruction();
     }
 
-    setRecord(record) {
+    setRecord(record, isFromQuery = false) {
+        if (this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn && !isFromQuery) {
+            this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
+        }
         this.domain.currentSelectedSpecificInstructionRecord = record;
         this.domain.dispatchEvent("SPECIFIC_INSTRUCTION_RECORD_CHANGED");
         if (this.domain.syncOperationStepSelection) {
@@ -351,5 +360,79 @@ export class SpecificInstructionCommonController extends BaseComponentController
         return true;
     }
 
+    refreshInstructionRecord() {
+        let params = {
+            "rStatus":       "A",
+            "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.usingChildren,
+            "specInstSn":    this.domain.currentSelectedSpecificInstructionRecord.specInstSn
+        };
 
+        this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body )).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.specificInstructionList) {
+                    this.domain.currentSelectedSpecificInstructionRecord = data.specificInstructionList[0];
+                    let rowIndex = this.domain.specificInstructionGridData.findIndex(rec => rec.specInstSn == this.domain.currentSelectedSpecificInstructionRecord.specInstSn);
+                    if ( rowIndex > -1 ) {
+                        this.domain.specificInstructionGridData[rowIndex] = this.domain.currentSelectedSpecificInstructionRecord;
+                    }
+                    rowIndex = this.domain.currentSpecificInstructionGridResults.findIndex(rec => rec.specInstSn == this.domain.currentSelectedSpecificInstructionRecord.specInstSn);
+                    if ( rowIndex > -1 ) {
+                        this.domain.currentSpecificInstructionGridResults[rowIndex] = this.domain.currentSelectedSpecificInstructionRecord;
+                    }
+                    this.domain.dispatchEvent('RECORD_REFRESHED');
+                }
+            }
+        });
+    }
+
+    hasPlanRevisionOrApprovalStatusChanged(): boolean {
+        if (!this.isFromMfgPlan ||  !this.mdManufacturingPlanDomain.isMfgPlanUpdated()) {
+            return false;
+        }
+        const latestPlan = this.mdManufacturingPlanDomain.latestManufacturingPlan;
+        const currentRecord = this.mdManufacturingPlanDomain.currentSelectedRecord;
+
+        if (isObjectNullOrEmpty(latestPlan)) {
+            return false;
+        }
+        let higherOreLower = 'higher';
+        if (latestPlan.planRevision !== currentRecord.planRevision) {
+            higherOreLower = latestPlan.planRevision > currentRecord.planRevision? 'higher': 'lower';
+            this.showMismatchWarning(
+                "MFG_PLAN_SAVED_PLAN_REVISION_MISMATCH_MESSAGE",
+                latestPlan.planRevision.toString(),
+                higherOreLower
+            );
+            this.mdManufacturingPlanDomain.setDisableUpdatedPlanStatus(true);
+            return true;
+        }
+
+        if (latestPlan.planApprovalStatus !== currentRecord.planApprovalStatus) {
+            this.showMismatchWarning(
+                "MFG_PLAN_SAVED_PLAN_APPROVAL_STATUS_MISMATCH_MESSAGE",
+                latestPlan.planApprovalStatus
+            );
+            this.mdManufacturingPlanDomain.setDisableUpdatedPlanStatus(true);
+            return true;
+        }
+
+        return false;
+    }
+
+
+
+    private showMismatchWarning(messageKey: string, planRevisionOrStatus: string, higherOreLower: string = 'higher'): void {
+        const rawMessage = this.getVariMessage(messageKey);
+        this.warningMessage = rawMessage.replace("%1%", planRevisionOrStatus);
+        this.warningMessage = this.warningMessage.replace("%2%", higherOreLower);
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    viewOnlyCheckForMfgPlan(): boolean {
+        return this.isFromMfgPlan && !objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus();
+    }
 }   

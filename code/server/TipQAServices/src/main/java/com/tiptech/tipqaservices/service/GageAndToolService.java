@@ -6543,4 +6543,37 @@ public class GageAndToolService {
         dmWhereUsedRequestDTO.setDmWhereUsedDTOList(dmWhereUsedDTOList);
         dmDocumentService.updateDmWhereUsedList(dmWhereUsedRequestDTO);
     }
+
+
+    /**
+     * Updates a GT Calibration Record with nonconformance information.
+     * This is called when an NC is created from GT to ensure the GT record
+     * is updated regardless of how the user navigates back.
+     *
+     * @param gtsn The GT serial number to update
+     * @param ncsn The NC sequence number
+     * @param businessUnit The business unit
+     * @return true if update was successful, false otherwise
+     */
+    public boolean updateGtCalibrationWithNcInfo(Long gtsn, Long ncsn, String businessUnit) {
+        if (gtsn == null || gtsn <= 0) {
+            logger.error("Invalid GTSN provided for GT Calibration update");
+            return false;
+        }
+
+        try {
+            GtCalRecord calRecord = gtCalRecordDAO.getGtCalRecord(businessUnit, gtsn);
+            if (calRecord != null) {
+                calRecord.setNcsn(ncsn);
+                gtCalRecordDAO.saveOrUpdate(calRecord);
+                return true;
+            } else {
+                logger.error("GT Calibration record not found for GTSN: " + gtsn);
+                return false;
+            }
+        } catch (Exception e) {
+            logger.error("Error updating GT Calibration record with NC info", e);
+            return false;
+        }
+    }
 }

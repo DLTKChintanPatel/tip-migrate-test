@@ -95,7 +95,7 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     isFetchingDmRecord: boolean = false;
-    private readonly ROW_KEY = 'dmsn';
+    private readonly ROW_KEY = 'dmDocumentPk';
     constructor() {
         super();
         this.clear();
@@ -223,6 +223,7 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
         };
 
         this.copyDmData = null;
+        this.initGridStateInfo();
     }
 
     clearDmData(): void {
@@ -268,6 +269,10 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
 
     getPwadmin(): DmPwadmin {
         return this.pwAdmin;
+    }
+
+    getDmType (){
+        return this.dmData.dmType;
     }
 
     setCurrentGridResults(results: DmDocument[]): void {

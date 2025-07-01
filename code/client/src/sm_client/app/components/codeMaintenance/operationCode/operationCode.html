@@ -32,13 +32,25 @@
             </button>
         </div>
         <div class="col-md-4 col-sm-4">
+            <button id='lockRecordBtn' 
+                class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" 
+                [hidden]="domain.lockedSn == 0 && !domain.lockedByOther || domain.accessType != 'E'" 
+                [disabled] = "isNullOrEmpty(domain.currentSelectedOperationRecord)">
+                    <i class="fa fa-lock fa-lg"></i>
+            </button>
+            <button id='lockRecordBtn' 
+                class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
+                [hidden]="(domain.lockedSn != 0 || domain.lockedByOther) && domain.accessType == 'E'" 
+                [disabled] = "isNullOrEmpty(domain.currentSelectedOperationRecord)">
+                    <i class="fa fa-unlock fa-lg"></i>
+            </button> 
             <button id='operationCodeButton5' class="btn" title="Refresh" [hidden]="hideManufactureElements()" [disabled]="disabledRefreshBtn()" (click)="refreshList()"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
             <button id='operationCodeButton6' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button id='operationCodeButton7' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button id='operationCodeButton8' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button id='operationCodeButton9' class="btn" title="End" [disabled]="!allowNext()"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <button id='operationCodeButton10' class="btn" title="New" [disabled]="domain.accessType != 'E' || domain.createNewDisable || viewOnlyCheckForMfgPlan()" [hidden]="domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I'" (click)="createNewOperationCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button id='operationCodeButton11' class="btn" title="Delete" [disabled]="domain.deleteDisable || domain.accessType != 'E' || (domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.businessUnit != userData.businessUnit) || viewOnlyCheckForMfgPlan() || domain.currentSelectedOperationRecord.planNumber" [hidden]="domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button id='operationCodeButton11' class="btn" title="Delete" [disabled]="domain.deleteDisable || domain.accessType != 'E' || (domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.businessUnit != userData.businessUnit) || viewOnlyCheckForMfgPlan() || (domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.planNumber)" [hidden]="domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button id='operationCodeButton12' class="btn" title="Save" [disabled]="domain.saveDataDisable" [hidden]="domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I'" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button id='operationCodeButton13' class="btn" title="Cancel" [disabled]="domain.saveDataDisable" [hidden]="domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>  
             <button id='operationCodeButton14' class="btn" attr.title="{{vari[0].AUDIT_HISTORY}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="disableAuditTrail()" (click)="openAuditTrailModal()">

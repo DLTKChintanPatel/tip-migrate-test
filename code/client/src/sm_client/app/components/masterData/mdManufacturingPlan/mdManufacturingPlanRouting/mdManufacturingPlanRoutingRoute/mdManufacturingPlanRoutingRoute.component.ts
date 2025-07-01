@@ -13,11 +13,14 @@ import { MdManufacturingPlanRoutingRouteService } from './mdManufacturingPlanRou
 import { GRouteCode } from '../../../../../common/dataservice/domain/gRouteCode.model';
 import {  MdManufacturingPlanRoutingComponent } from '../mdManufacturingPlanRouting.component';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MdManufacturingPlanRoutingDomain } from '../mdManufacturingPlanRouting.domain';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
 @Component({
 	selector: 'md-manufacturing-plan-routing-route',
     templateUrl: './mdManufacturingPlanRoutingRoute.html'
   })
-export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentController implements OnInit, OnDestroy{
+export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingRouteService: MdManufacturingPlanRoutingRouteService;
     domain: MdManufacturingPlanDomain;
     gRouteCode: GRouteCode;
@@ -25,19 +28,35 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
     mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent;
     messageDialogBoxService: MessageDialogBoxService;
     focusId: string;
+    mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
+    planAccessType: string;
 
-    constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent) {
-        super("MdManufacturingPlanRoutingRoute", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
+        super("MdManufacturingPlanRoutingRoute", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
    
         this.mdManufacturingPlanRoutingRouteService = mdManufacturingPlanRoutingRouteService;
         this.mdManufacturingPlanRoutingComponent = mdManufacturingPlanRoutingComponent;
         this.domain = mdManufacturingPlanDomain;
+        this.mfgRoutingDomain = mfgRoutingDomain;
         this.setGRouteCode();
 
         this.historyRecord = {};
         this.domain.routingList = [];
         if (this.domain.newRouteRecord) {
             this.domain.routeRecordEdited = true;
+        }
+        this.domain.routeScreenReadOnly = false;
+        this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
+                
+        if ( this.userData.menuAccessMap.MDfrmRouting953?.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ||
+                !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
+            this.domain.routeScreenReadOnly = true;
+        }
+        if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
+            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus();
+        } else {
+            this.domain.routeScreenReadOnly = true;
         }
 
         if (this.domain.displayDetail == null) {
@@ -57,6 +76,15 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
         this.subscribeToEventQueueService(this.domain, 'ROUTING_SAVE', () => {
             this.validateRecord();
         });
+
+        this.subscribeToEventQueueService(this.mfgRoutingDomain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.domain.routeScreenReadOnly = true;
+        });
+
+        this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
 
@@ -69,8 +97,17 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
     }
 
     startedEditing () {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.setGRouteCode();
+            this.domain.routeScreenReadOnly = true;
+            return;
+        }
         this.domain.routeRecordEdited = true;
         this.domain.isNew = false;
+
+        if (this.domain?.routingData?.gRouteCode?.grouteCodePk > 0) {
+            this.lockRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.mfgRoutingDomain);
+        }
     }
 
     validateRecord () {
@@ -134,6 +171,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
                 } else {
                     if (data.routeCode) {
                         this.mdManufacturingPlanRoutingComponent.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode, data.updatedPlan);
+                        this.resetRecordSubscription(this.domain.oldRouteCode.grouteCodePk, data.routeCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
                     }
                     this.domain.routingData.gRouteCode = data.routeCode;
                     this.domain.routingData.operationSteps = data.operationSteps;
@@ -178,6 +216,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
                     this.setGRouteCode();
                     if (data.routeCode) {
                         this.mdManufacturingPlanRoutingComponent.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode, data.updatedPlan);
+                        this.lockStatusCheck(data.routeCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
                     }
                     this.domain.newRouteRecord = false;
                     this.domain.routeRecordEdited = false;
@@ -197,6 +236,9 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
     setGRouteCode(): void {
         if (this.domain.routingData?.gRouteCode) {
             this.gRouteCode = this.domain.routingData.gRouteCode;
+            if (this.domain.routingData.gRouteCode.grouteCodePk > 0) {
+                this.lockStatusCheck(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
+            }
         } else {
             this.gRouteCode = {};
         }

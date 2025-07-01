@@ -63,14 +63,13 @@
 			[disabled] = "isNullOrEmpty(domain.selectedListRow)">
 				<i class="fa fa-unlock fa-lg"></i>
 		</button>
-        <tip-nav-bar 
-        *ngIf = "!hidden()"
-        [lang]= "vari[0]"
-        [currentGridState] = "domain.gridStateInfo"
-        [allowPrevious] = "allowPrev()"
-        [allowNext] = "allowNext()"
-        (onNavigation) = "navigateNcRecord($event)"
-         ></tip-nav-bar>
+        <tip-nav-bar *ngIf = "!areNavigationButtonsHidden()"
+            [lang]= "vari[0]"
+            [currentGridState] = "domain.gridStateInfo"
+            [allowPrevious] = "allowPrev()"
+            [allowNext] = "allowNext()"
+            (onNavigation) = "navigateNcRecord($event)">
+        </tip-nav-bar>
         <button id='createNewBtn' 
 			*ngIf="domain.userHasEditAccess"
 			class="btn" title="New" 
@@ -1053,8 +1052,8 @@
 <tip-nc-type-list-modal 
     #ncTypeListModal 
     [lang]="vari[0]" 
-    *ngIf="ncTypeListModal.componentLoaded" 
-    (onOkClicked)="ncTypeSelectOkClick($event)"
+    *ngIf="domain.ncTypeListModal.componentLoaded" 
+    (onOkClicked)="domain.ncTypeListModalOkClick($event)"
 ></tip-nc-type-list-modal>
     
     

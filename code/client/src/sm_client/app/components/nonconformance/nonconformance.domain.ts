@@ -29,8 +29,8 @@ import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-p
 import { PopupSetupResponseDTO } from '../../common/dataservice/dto/popupSetupResponseDTO.model';
 import { SupplierContactDTO } from '../../common/dataservice/dto/supplierContactDTO.model';
 import { GManufacturer } from '../../common/dataservice/domain/gManufacturer.model';
-import { isObjectNullOrEmpty } from '../../utils/objectUtils';
 import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
+import { NcTypeListModal } from '../common/ncTypeListModal/ncTypeListModal.component';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY" | "POP_UP_DATA_OK_CLICKED" | "RECORD_REFRESHED" | "POP_UP_DATA_CANCEL_CLICKED";
@@ -131,11 +131,13 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
+    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
 	firstLetterAdded: boolean;
 	addedNewLine: boolean;
     stepOrderOkClick: Function;
+    ncTypeListModalOkClick: Function;
     topicSubscribers: any[] = [];
     displayLabelID: {
         "supplier":     string;
@@ -189,6 +191,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     copyNcTaskPlan: boolean = false;
     isFromChildNc: boolean;
 	lastInsertedTempTpsn: number;
+    readOnlyForSupplierRestrictedUser: boolean;
 
     constructor () {
         super();
@@ -260,6 +263,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         this.defaultContacts = [];
 		this.initGridStateInfo();
         this.isFromChildNc = false;
+        this.readOnlyForSupplierRestrictedUser = false;
     }
 
 	initGridStateInfo() {

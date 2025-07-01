@@ -11,6 +11,7 @@ import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { ColumnMappingUtil } from './columnMappingUtil.util';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
+import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 
 export class GridHelper extends TipDxListHelper{
   
@@ -225,8 +226,7 @@ export class GridHelper extends TipDxListHelper{
         }
     }
 
-    static handleExporting(e: ExportingEvent, isExportingCallback: (value: boolean) => void): void {
-       
+    static handleExporting(e: ExportingEvent, isExportingCallback: (value: boolean) => void, shouldCancelExporting?: () => boolean): void {
         isExportingCallback(true);
         console.log( 'onExporting super', e );
 
@@ -239,9 +239,7 @@ export class GridHelper extends TipDxListHelper{
         });
 
         let fileName: any = e.component.option('export.fileName');
-        if(!fileName) {
-            fileName = "DataFile";
-        }
+        fileName ??= "DataFile";
         const workbook = new Workbook();
         const worksheet = workbook.addWorksheet(fileName);
         exportDataGrid({
@@ -250,6 +248,10 @@ export class GridHelper extends TipDxListHelper{
             autoFilterEnabled: true,
         }).then(
             () => {
+                if (shouldCancelExporting?.()) {
+                    isExportingCallback(false);
+                    return;
+                }
                 workbook.xlsx.writeBuffer().then((buffer) => {
                     saveAs(new Blob([buffer], { type: 'application/octet-stream' }), fileName + '.xlsx');
                     isExportingCallback(false);
@@ -301,7 +303,7 @@ export class GridHelper extends TipDxListHelper{
 		if (Array.isArray(filterArray)) {
 			if (typeof filterArray[0] === 'string' && filterArray[0].startsWith('additionalFields')) {
 				const newSelector = ColumnMappingUtil.getMapping(filterArray[0]);
-				if (newSelector && newSelector.name && typeof newSelector.name === 'string') {
+				if (newSelector?.name && typeof newSelector.name === 'string') {
 					filterArray[0] = newSelector.name;
 					if (newSelector.type === 'datetime') {
 						const unixTimestamp = filterArray[2]; 
@@ -349,5 +351,156 @@ export class GridHelper extends TipDxListHelper{
             }
         }
         return filter;
+    }
+    
+    static addMissingAndOperator(filter: any[]): any[] {
+        // Base case: single condition like ["field", "=", value]
+        if (filter.length === 3 && typeof filter[0] === "string" && typeof filter[1] === "string") {
+            return filter;
+        }
+
+        let result = [];
+
+        for (let i = 0; i < filter.length; i++) {
+            const item = filter[i];
+            if (Array.isArray(item)) {
+                // Recursively add missing "and" Operator
+                result.push(GridHelper.addMissingAndOperator(item));
+
+                // Insert "and" if the next item is another condition array
+                if (i < filter.length - 1 && Array.isArray(filter[i + 1])) {
+                    result.push("and");
+                }
+            } else if (typeof item === "string" && (item.toLowerCase() === "and" || item.toLowerCase() === "or")) {
+                result.push(item);
+            } else {
+                console.warn("Unexpected filter operator:", item);
+            }
+        }
+
+        return result;
+    }
+
+    static addRemoveReadOnly(e: any, editableColumns: string[], isReadOnlyCondition: (data: any) => boolean): void {
+        if (e.rowType !== "data" || !e.data || !e.column) {
+            return;
+        }
+        let isReadOnly: boolean = isReadOnlyCondition(e.data);
+        if (editableColumns.includes(e.column.dataField)) {
+            if (isReadOnly) {
+                e.cellElement.classList.add('readonly');
+            } else {
+                e.cellElement.classList.remove('readonly');
+            }
+        }
+    }
+
+    static handleMutualExclusiveSelection<T>(
+        e: any, 
+        typeChecker: (item: T) => boolean, 
+        islastSelectedTypeA: boolean
+    ): boolean {
+        if (e.selectedRowsData.length > 1) {
+            let typeA = e.selectedRowsData.filter(row => typeChecker(row));
+            let typeB = e.selectedRowsData.filter(row => !typeChecker(row));
+
+            if (typeA.length > 0 && typeB.length > 0) {
+                if (islastSelectedTypeA) {
+                    e.component.deselectRows(typeB);
+                } else {
+                    e.component.deselectRows(typeA);
+                }
+            }
+        } else if (e.selectedRowsData.length > 0) {
+            e.component.repaint();
+        }
+
+        if (e.selectedRowsData.length > 0) {
+            let typeA = e.selectedRowsData.filter(row => typeChecker(row));
+            let typeB = e.selectedRowsData.filter(row => !typeChecker(row));
+
+            if (typeA.length > 0 && typeB.length === 0) {
+                islastSelectedTypeA = true;
+            } else if (typeB.length > 0 && typeA.length === 0) {
+                islastSelectedTypeA = false;
+            }
+        }
+
+        return islastSelectedTypeA;
+    }
+
+    static disableCheckboxes(
+        e: any,
+        currentSelectedRows: any[],
+        typeChecker: (row: any) => boolean
+    ): void {
+        let hasTypeA = currentSelectedRows.some(row => !typeChecker(row));
+        if (e.column.type === "selection" && typeChecker(e.data) && hasTypeA) {
+            this.makeCheckBoxDisable(e);
+        }
+        let hasTypeB = currentSelectedRows.some(row => typeChecker(row));
+        if (e.column.type === "selection" && !typeChecker(e.data) && hasTypeB) {
+            this.makeCheckBoxDisable(e);
+        }
+    }
+
+    static makeCheckBoxDisable(e: any): void {
+        let checkbox = e.cellElement.querySelector('input[type="checkbox"]') as HTMLInputElement;
+        if (checkbox) {
+            checkbox.disabled = true;
+            checkbox.style.opacity = '0.5';
+            checkbox.style.cursor = 'not-allowed';
+        }
+        e.cellElement.style.pointerEvents = 'none';
+        e.cellElement.style.opacity = '0.5';
+    }
+
+    static getEditableColumns(columns: any[]): string[] {
+        if (!columns || columns.length === 0) {
+            return [];
+        }
+        let result: string[] = [];
+        this.getNestedEditableColumns(columns, result);
+        return result;
+    }
+  
+    private static getNestedEditableColumns(columns: any[], result: string[]): void {
+        for (let col of columns) {
+            if (col.columns) {
+                this.getNestedEditableColumns(col.columns, result);
+            } else if (col?.allowEditing !== false && col?.dataField) {
+                result.push(col.dataField);
+            }
+        }
+    }
+
+    static getSelectedRowsData<T>(gridComponent: GridComponent): T[] {
+        if (!gridComponent) {
+            return [];
+        }
+        let dataGrid = gridComponent.getGridInstance?.();
+        if (dataGrid) {
+            let selectedRows = dataGrid.getSelectedRowsData();
+            return selectedRows || [];
+        }
+        return [];
+    }
+
+    static processDateObjectsInFilter(filterArray: any[]): any[] {
+        if (!Array.isArray(filterArray)) {
+            return filterArray;
+        }
+
+        for (let i = 0; i < filterArray.length; i++) {
+            if (Array.isArray(filterArray[i])) {
+                // Recursively process nested filter arrays
+                filterArray[i] = this.processDateObjectsInFilter(filterArray[i]);
+            } else if (filterArray[i] instanceof Date) {
+                // Convert Date object to date-only string without timezone using existing utility
+                filterArray[i] = dateToFrmtDateYyyyMmDd(filterArray[i]);
+            }
+        }
+
+        return filterArray;
     }
 }

@@ -22,6 +22,9 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import dxDataGrid from 'devextreme/ui/data_grid';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { LoadResultObject } from 'devextreme/common/data';
 
 @Component({
     templateUrl: './dmList.html',
@@ -55,8 +58,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
     selectionUpdated: boolean = false;
-    isGridContentReadyExecuted: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
     dmListGridCustomStore: CustomStore;
+    isGridContentReadyExecuted: boolean = false;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
         private dmListService: DmListService, public dmProcessService: DmProcessService, notificationService: NotificationService) {
@@ -109,8 +112,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         if(this.domain.isRecordRefreshing) {
             this.refreshData();
         }
-        this.isGridContentReadyExecuted = false;
         super.recordLockCheck();
+        this.isGridContentReadyExecuted = false;
     }
 
     ngOnDestroy(): void {
@@ -134,8 +137,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             this.domain.setCurrentRecordIndex.bind(this.domain),
             );
         this.dmListGridConfig = this.listGetGridConfig();
-        this.updatePivotDataSource();
-        
+    
         this.gridDataSource.refreshMapSource();
         this.loadListGridBasedOnPreviousActions();
     }
@@ -166,6 +168,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         } else if (this.passedQuery) {
             this.loadDmListGrid(this.passedQuery);
             this.passedQuery = null;
+        } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
+            this.refreshData();
         }
     }
 
@@ -176,30 +180,21 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             "gridContainer": this.dmListGridContainer,
             "gridHelper": this.gridHelper,
             "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
-            "isMultiSelect": this.domain.pwAdmin.alwProcessRptPrint == 'T' // TO DO
+            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelectionChanged(data, navigateToRecord),
+            "isMultiSelect": false
         } as TipGridConfigPreparationParams;
+    }
+
+    listGridSelectionChanged(rowData: DmDocument, nav: boolean = false): void {
+        this.domain.currentDmRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
+		this.domain.setSelectedListRow({ ...rowData });
+		this.changeSelectedRow();
+		this.listGridSelect({ ...rowData }, nav);
     }
 
     listGetGridConfig(): TipGridConfig<DmDocument> {
         let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.dmListService.getListGridColumns(this.vari[0]);
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
-        gridConfig.paging = {
-            "enabled":  false,
-            "pageSize": 5
-        };
-        gridConfig.height = 500;
-
-        gridConfig.columnAutoWidth = true;
-
         const superOnIninitialized = gridConfig.onInitialized;
 		gridConfig.onInitialized = (e) => {
 			superOnIninitialized(e);
@@ -211,23 +206,17 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             e.component.beginUpdate();
             $log.info('onContentReady', e);
             superOnContentReady(e);
-
-            this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
-                changeRecordSelection: this.changeSelectedRowAndDoOtherTask.bind(this),
-            })
-            this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRowAndDoOtherTask.bind(this),
-            });
-            if (this.repaintGrid) { // grid isn't always loading showing all data
-                this.repaintGrid = false;
-                e.component.repaint();
-            }
-
-            this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
+            this.isGridContentReadyExecuted = true;
             e.component.endUpdate();
-            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
+            
         };
+
+        const superOnSelectionChanged = gridConfig.onSelectionChanged;
+		gridConfig.onSelectionChanged = (e) => {
+            if(this.isGridContentReadyExecuted) {
+                superOnSelectionChanged(e);
+            }
+		}
 
         const superOnRowClick = gridConfig.onRowClick;
         gridConfig.onRowClick = (e) => {
@@ -240,10 +229,10 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
                     this.lastRowCLickedId = e.rowIndex;
-                    this.listGridSelect(e.key, true, false);
+                    this.listGridSelect(e.data, true, false);
                 } else {
                     this.clickTimer = setTimeout( () => {
-                        this.listGridSelect(e.key, false, false);
+                        this.listGridSelect(e.data, false, false);
                     }, 350);
                 }
                 this.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
@@ -252,7 +241,6 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             }
         };
 
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent,  (() => this.openPivotGrid())));
@@ -263,8 +251,6 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
 		if(!this.domain.isPivotGridUpdated) {
 			this.setPivotGridConfig();
 			this.updatePivotDataSource();
-
-			this.domain.isPivotGridUpdated = true;
 		}
 	}
 
@@ -284,38 +270,11 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     }
 
     updatePivotDataSource(): void {
-        // this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.dmListGridData,
-        //     this.buildAdditionalGridColumns());
-
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 
         this.performDmListQuery(params, true).then((data) => {
             this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
         });
-    }
-
-    clearGridSelection(): void {
-        this.domain.currentDmRecordIndex = -1;
-        this.domain.selectedListRow = null;
-        let dataGrid = this.dataGrid.getGridInstance();
-        if (dataGrid) {
-            let selectedKeys = dataGrid.getSelectedRowKeys();
-            dataGrid.deselectRows(selectedKeys);
-        }
-    }
-
-    setRecordAfterSortOrFilterChanged(): void {
-        this.domain.currentDmRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
-        if (this.domain.currentDmRecordIndex == -1) {
-            if (this.domain.currentGridResults.length > 0) {
-                this.domain.currentDmRecordIndex = 0;
-                this.domain.selectedListRow = this.domain.currentGridResults[0];
-            } else {
-                this.clearGridSelection();
-            }
-        }
-        this.changeSelectedRow();
-        this.listGridSelect(this.domain.selectedListRow, false, true);
     }
 
     refreshData(): void {
@@ -330,38 +289,26 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         this.dmListGridCustomStore = this.dataGrid.setupCustomStoreForQuery(this.domain['ROW_KEY'], params, (params) => this.performDmListQuery(params));
     }
 
-    performDmListQuery(params: QueryBuilderQueryType, isPivotGridQuery: boolean = false) {
+    performDmListQuery(params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
         return firstValueFrom(this.dmListService.queryDmDocument(params)).then(data => {
+            const resultList = data.resultList ?? [];
+            this.domain.isPivotGridUpdated = isPivotGridQuery;
+            this.dataGrid.getGridInstance().beginUpdate();
             if (data.message && data.messageType != "INFO") {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (!isPivotGridQuery) {
+            } else if (!isPivotGridQuery && !params.exportingData) {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
-                const currentPageIndex = this.dataGrid.getGridInstance().pageIndex();
-
-                this.domain.gridStateInfo.pageData.set(currentPageIndex, data.resultList ? data.resultList : []);
-                this.dataGrid.updateSelectedRowIndex(currentPageIndex);
-                this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(currentPageIndex));
-                // this.domain.pwAdmin = data.dmPwadmin;
-                // this.pwAdmin = data.dmPwadmin;
-                // this.domain.setCurrentGridResults(this.domain.gridStateInfo.pageData.get(currentPageIndex));
-                // this.ncRowData = null;
-                // this.needRefreshForFormatting = true;
-                // if(!lodash.size(this.domain.getNcList())) {
-                //     this.domain.setNcData({});
-                // } 
-
-                this.dmListGridData = data.resultList ? data.resultList as unknown as DmDocument[] : [];
+                this.domain.setCurrentGridResults(resultList);
+                this.dmListGridData = resultList as unknown as DmDocument[];
                 this.domain.gridSettings = {};
-                this.clearGridSelection();
                 this.domain.dmResults = this.dmListGridData;
                 this.domain.currentGridResults = lodash.cloneDeep(this.dmListGridData);
                 this.repaintGrid = true;
                 this.gridDataSource.refreshMapSource();
-
-                // this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
-            } 			
+            } 	
+            this.dataGrid.getGridInstance().endUpdate();		
 
             return Promise.resolve( {
                 "data":       data.resultList ?? [],
@@ -385,61 +332,34 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             let loadoption = {filter: this.dataGrid.getGridInstance().getCombinedFilter()};
             params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
         }
-        params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-        this.setupCustomStoreForQuery(params);
         if (params) {
-            $log.info(`queryDmDocument start: ${new Date().getTime() - this.domain.startMs}`);
-            this.dmListService.queryDmDocument(params)
-                .subscribe(data => {
-                    $log.info(`queryDmDocument received: ${new Date().getTime() - this.domain.startMs}`);
-                    $log.info('loadDmListGrid Received: ', data);
-                    this.dataGrid.getGridInstance().beginUpdate();
-                    this.pivotGridConfig = {};
-                    this.loadPivotGrid = false;
-                    if (data.message && data.messageType != "INFO") {
-                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (data.message) {
-                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
-                        this.dmListGridData = data.resultList ? data.resultList as unknown as DmDocument[] : [];
-                        this.domain.gridSettings = {};
-                        this.updatePivotDataSource();
-                        this.clearGridSelection();
-                        this.domain.dmResults = this.dmListGridData;
-                        this.domain.currentGridResults = lodash.cloneDeep(this.dmListGridData);
-                        this.repaintGrid = true;
-                        this.gridDataSource.refreshMapSource();
-                        if (data.resultList && data.resultList.length == 1) {
-                            //this.listGridSelect(data.resultList[0]);
-                        }
-                        setTimeout(() => {
-                            this.loadPivotGrid = true;
-                            this.setPivotGridConfig();
-                        }, 100);
-                    }
-                    this.dataGrid.getGridInstance().endUpdate();
-                    $log.info('RESULTS: ', data);
-                });
+            params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+            this.setupCustomStoreForQuery(params);
         }
     }
 
-    changeSelectedRow(): void {
+    changeSelectedRow(shouldUpdateDataGrid: boolean = false): void {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.selectedListRow], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentDmRecordIndex, this.domain.selectedListRow);
+        if (dataGrid && shouldUpdateDataGrid) {
+            dataGrid.selectRows([this.domain.selectedListRow], false);
+            this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
+        }
+        this.domain.obsoleteDis = (this.domain.selectedListRow.dmStatus == 'OBS' ? true : false || this.domain.selectedListRow.dmStatus == 'VD' ? true : false);
     }
 
-    changeSelectedRowAndDoOtherTask() {
-        this.changeSelectedRow();
-        this.listGridSelect(this.domain.selectedListRow, false, true);
-        this.domain.obsoleteDis = (this.domain.selectedListRow.dmStatus == 'OBS' ? true : false || this.domain.selectedListRow.dmStatus == 'VD' ? true : false);
-
+    scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            let gridPageIndex = dataGrid.pageIndex();
+            if (pageIndex != gridPageIndex && pageIndex != (gridPageIndex + 1)) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
     
     queryDm($event: QueryParamsType): void {
         this.domain.gridStateInfo.listQueryInitiated = true;
-		this.domain.isPivotGridUpdated = false;		
 		this.domain.initGridStateInfo();
         this.loadDmListGrid($event.params, $event.querySource);
     }

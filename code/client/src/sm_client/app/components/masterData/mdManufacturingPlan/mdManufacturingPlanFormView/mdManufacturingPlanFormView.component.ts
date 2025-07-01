@@ -24,12 +24,15 @@ import { PartNumberFindFormComponent } from "../../../common/findFormAngular/par
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { map } from "rxjs/operators";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { MdManufacturingPlanCommonController } from "../mdManufacturingPlanCommon.controller";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
 	selector: 'md-manufacturing-plan-form-view',
     templateUrl: './mdManufacturingPlanFormView.html'
   })
-export class MdManufacturingPlanFormViewComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: MdManufacturingPlanDomain;
     mdManufacturingPlanFormViewService: MdManufacturingPlanFormViewService;
@@ -76,7 +79,7 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
     @ViewChild('changeComments') changeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('planComments') planCommentsAttachmentComponent: TipAttachmentBarComponent;
 
-    constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent) {
+    constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, public notificationService: NotificationService) {
         super("mdManufacturingPlanFormView", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
    
         this.angularDataService = angularDataService;
@@ -119,12 +122,23 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
             this.initCommentsAndAttachmentBar();
             this.loadSummeryChanges();
             this.getSfHeaderEnableState();
+            if (this.domain?.currentSelectedRecord?.planNumber) {
+                this.lockStatusCheck(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+            }
         });
 
         this.subscribeToEventQueueService(this.domain, 'GET_MANUFACTURING_PLAN_AUDITS', () => {
             this.openAuditTrailModal();
         });
 
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.setScreenViewOnly();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 
     ngOnDestroy(): void {
@@ -133,9 +147,11 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.isScreenReadOnly = this.mdManufacturingPlanComponent.checkScreenReadOnly() || this.domain.getDisableUpdatedPlanStatus();
     }
 
     ngAfterViewInit(): void {
+        this.getLatestManufacturingPlan();
         this.summaryChangeGridHelper = new GridHelper(this.angularDataService, this.summaryChangeGridContainer, this.summaryChangeGridGenericName, this.summaryChangeGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfigs(this);
         this.mdManufactruingAuditTrailHelper = new GridHelper(this.angularDataService, this.mdManufacturingPlanAuditTrailListGridContainer, this.mdManufacturingPlanAuditTrailListGenericName, this.mdManufactruingAuditGrid.getGridInstance());
@@ -145,6 +161,10 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
         this.setPlanCommentsEditorConfig();        
         this.initCommentsAndAttachmentBar();        
         this.getSfHeaderEnableState();
+
+        if (this.domain?.currentSelectedRecord?.planNumber > 0) {
+            this.lockStatusCheck(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+        }
     }
 
     loadSummeryChanges() {
@@ -247,17 +267,17 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
     }
 
     saveChangeCommentsAttachment(attachmentGrp) {
-        this.domain.recordEdited = true;
+        this.recordChanged();
         this.domain.currentSelectedRecord.changeCommentsAttachmentGrp = attachmentGrp;
     }
 
     savePlanCommentsAttachment(attachmentGrp) {
-        this.domain.recordEdited = true;
+        this.recordChanged();
         this.domain.currentSelectedRecord.planCommentsAttachmentGrp = attachmentGrp;
     }
 
     saveSfHeaderAttachment(attachmentGrp) {
-        this.domain.recordEdited = true;
+        this.recordChanged();
         this.domain.currentSelectedRecord.shopFloorHeaderAttachGrp = attachmentGrp;
     }
 
@@ -265,15 +285,15 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
         if (commentsId == '#changeComments' && !this.loading && this.demoModel1 != this.domain.currentSelectedRecord.changeCommentsMemoText) {
             this.domain.changeCommentsTextEdited = true;
             this.domain.currentSelectedRecord.changeCommentsMemoText = this.demoModel1;
-            this.domain.recordEdited = true;
+            this.recordChanged();
         } else if (commentsId == '#planComments' && !this.loading && this.demoModel2 != this.domain.currentSelectedRecord.planCommentsMemoText) {
             this.domain.planCommentsTextEdited = true;
             this.domain.currentSelectedRecord.planCommentsMemoText = this.demoModel2;
-            this.domain.recordEdited = true;
+            this.recordChanged();
         } else if (commentsId == '#sfHeaderText' && !this.loading && this.demoModel3 != this.domain.currentSelectedRecord.sfHeaderMemoText) {
             this.domain.sfHeaderTextEdited = true;
             this.domain.currentSelectedRecord.sfHeaderMemoText = this.demoModel3;
-            this.domain.recordEdited = true;
+            this.recordChanged();
         }
     }
 
@@ -464,7 +484,14 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
             if (data.message) {
                 this.handleMessageOnSaveMfgPlan(data);
             } else if (data.manufacturingPlan) {
-                if (this.isNullOrEmpty(this.domain.currentSelectedRecord.gManufacturingPlanPk)) {
+                if (this.domain.newRecord) {
+                    this.lockStatusCheck(data.manufacturingPlan.planNumber, this.notificationService, this.domain);
+                } else {
+                    this.unlockRecord(data.manufacturingPlan.planNumber, this.domain);
+                }
+                this.domain.latestManufacturingPlan = lodash.cloneDeep(data.manufacturingPlan);
+                this.domain.setDisableUpdatedPlanStatus(false);
+                if (isNullOrEmpty(this.domain.currentSelectedRecord.gManufacturingPlanPk)) {
                     this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
                 }
                 data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold === 'T' ? true : false;
@@ -508,10 +535,19 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
+                if (transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedRecord?.planNumber) {
+                    this.unsubscribeRecord(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
+                if (transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedRecord?.planNumber) {
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+                    }
+                    this.unsubscribeRecord(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
+                }
                 break;
         }
         return true;
@@ -618,7 +654,7 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
 
     getSfHeaderEnableState() {
         this.sfHeaderEnableState = lodash.get(this, 'domain.currentSelectedRecord.shopFloorHeaderEnable', null) === 'T' ? true : false;
-        this.enableDisableSfHeaderAttachSetting();
+        this.enableDisableAttachSetting(this.sfHeaderAttachmentSettings);
     }
 
     getStringValueFromBool() {
@@ -628,22 +664,18 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
 
     toggleShopFloorHeaderEnable() {
         this.sfHeaderEnableState = !this.sfHeaderEnableState;
-        this.enableDisableSfHeaderAttachSetting();
+        this.enableDisableAttachSetting(this.sfHeaderAttachmentSettings);
         this.recordChanged();
     }
 
-    enableDisableSfHeaderAttachSetting() {
-        this.sfHeaderAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState;
+    enableDisableAttachSetting(attachmentSettings) {
+        attachmentSettings.isViewOnly = this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !this.sfHeaderEnableState;
     }
 
     getMessageForInvalidWidthAndHeight(width, height) {
         let warningMessage = this.getVariMessage("THE_ATTACHED_FILE_SIZE_EXCEEDS_THE_MAXIMUM_PIXELS");
         warningMessage = warningMessage.replace("%1%", width).replace("%2%", height);
         return warningMessage;
-    }
-
-    recordChanged() {
-        this.domain.recordEdited = true;
     }
 
     setSfHeaderEditorConfig() {
@@ -709,6 +741,13 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
         this.changeCommentsAttachmentComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.changeCommentsAttachmentGrp;
         this.planCommentsAttachmentComponent.settings.attachmentGrp = this.domain.currentSelectedRecord.planCommentsAttachmentGrp;
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+    }
+
+    setScreenViewOnly(): void {
+        this.domain.isScreenReadOnly = true;
+        this.enableDisableAttachSetting(this.sfHeaderAttachmentSettings);
+        this.enableDisableAttachSetting(this.changeCommentsAttachmentSettings);
+        this.enableDisableAttachSetting(this.planCommentsAttachmentSettings);
     }
 }
 

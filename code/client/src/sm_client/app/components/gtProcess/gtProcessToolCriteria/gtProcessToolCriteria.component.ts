@@ -21,7 +21,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { TipSkillValidationComponent } from '../../common/tipSkillValidation/tipSkillValidation.component';
+import { SkillValidationParams, TipSkillValidationComponent } from '../../common/tipSkillValidation/tipSkillValidation.component';
 import { TipSkillLevelOverrideComponent } from '../../common/tipSkillLevelOverride/tipSkillLevelOverride.component';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -44,6 +44,7 @@ import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import {  SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriteriaDTO.model';
 
 @Component({
 	selector: 'gt-process-query',
@@ -81,7 +82,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     screenViewOnly: boolean;
     loggedInUserSkillLevels: string[];
     resultRemarksAttachSettings: TipAttachmentSettings;
-    gtToolCriteriaGridConfig: TipGridConfig<any>;
+    gtToolCriteriaGridConfig: TipGridConfig<gtToolCriteriaDTO>;
     gtToolCriteriagridCanEdit: boolean;
     gridInstance : dxDataGrid<any, any>;
     selectedRowIndex: number;
@@ -99,6 +100,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     instructionsEditMemo: any;
     imageSrc: any;
     sanitizer: DomSanitizer;
+    handlingSelection: boolean;
+    lastColumnEdited: string;
 
     gtToolCriteriaGridDataGridHelper:  GridHelper;
     @ViewChild("gtToolCriteriaGrid") gtToolCriteriaGrid: GridComponent;
@@ -107,6 +110,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     @ViewChild("instructionEditAttachment") instructionEditAttachmentBar: TipAttachmentBarComponent;
     memo: any;
     standardTextFindForm = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
+
     @ViewChild(StandardTextFindFormComponent) set standardTextFindFormInit(element: StandardTextFindFormComponent) {
         this.standardTextFindForm.componentSetter(element);
     }
@@ -179,6 +183,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
         this.findFormLoaded = {};
+        this.selectedCriteria = {};
 
         let self = this;
         this.subscribeToEventQueueService(this.domain as any, 'SAVE_DATA', function () {
@@ -217,7 +222,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         return this.selectedCriteria && !this.screenViewOnly && this.hasValidationPassed(this.selectedCriteria.critCode, this.selectedCriteria.gtCalResultPk);
     }
 
-    checkSkillValidation(params) {
+    checkSkillValidation(params: SkillValidationParams) {
         if (!this.domain.viewOnlyUser && (!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasValidationPassed(this.validationData.critCode, this.validationData.gtCalResultPk)) {
             this.validatingSkillLevel = true;
             this.validatingSkillLevelValue = params.value;
@@ -362,7 +367,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     e.component.selectRowsByIndexes( [0]);
                     this.selectedRowIndex = 0;
                     if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
-                        let params = {
+                        let params: SkillValidationParams = {
                             "value":       this.selectedCriteria.critCode,
                             "valueSn":     this.selectedCriteria.gtCalResultPk,
                             "valueType":   "gtCriteria",
@@ -381,60 +386,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if (e.selectedRowsData.length > 0 && this.selectedCriteria && (e.selectedRowsData[0].critCode != this.selectedCriteria.critCode || this.selectedCriteria.critType != e.selectedRowsData[0].critType)) {
-                if (this.selectedCriteria.measure != null && this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
-                    this.showWarningIfTargetNull();
-                    return;
-                }
-                if (this.domain.recordEdited) {
-                    this.futureRowIndex = this.getIndexOfCriteriaInGrid(e.selectedRowsData[0]);
-                    if (this.checkPassFail() && this.checkResultText()) {
-                        this.saveCritRows().then( () => {
-                            this.selectedCriteria = lodash.cloneDeep(this.gtToolCriteriaGridData[this.futureRowIndex]);
-                            this.selectedRowIndex = lodash.cloneDeep(this.futureRowIndex);
-                            this.futureRowIndex = null;
-                            this.loadInspectionData();
-                            if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
-                                let params = {
-                                    "value":       this.selectedCriteria.critCode,
-                                    "valueSn":     this.selectedCriteria.gtCalResultPk,
-                                    "valueType":   "gtCriteria",
-                                    "modLinkFrom": "GT_CAL_RESULT",
-                                    "module":      "GT"
-                                };
-                                this.validationData = this.selectedCriteria;
-                                this.checkSkillValidation(params);
-                            }
-                        });
-                    } else {
-                        e.component.selectRowsByIndexes( [this.selectedRowIndex] );
-                    }
-                   
-                } else {
-                    this.selectedCriteria = e.selectedRowsData[0];
-                    this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
-                    this.loadInspectionData();
-                    if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
-                        let params = {
-                            "value":       this.selectedCriteria.critCode,
-                            "valueSn":     this.selectedCriteria.gtCalResultPk,
-                            "valueType":   "gtCriteria",
-                            "modLinkFrom": "GT_CAL_RESULT",
-                            "module":      "GT"
-                        };
-                        this.validationData = this.selectedCriteria;
-                        this.checkSkillValidation(params);
-                    }
-                }
-            } else {
-                if (this.futureRowIndex == null) {
-                    if (e.selectedRowsData.length > 0) {
-                        this.selectedCriteria = e.selectedRowsData[0];
-                    }
-                    this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
-                    this.loadInspectionData();
-                }
-            }
+            this.handleSelection(e.component.getSelectedRowsData());
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -487,7 +439,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                                 e1.component.open();
                             }
                             if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
-                                let params = {
+                                let params: SkillValidationParams = {
                                     "value":       e.row.data.critCode,
                                     "valueSn":     e.row.data.gtCalResultPk,
                                     "valueType":   "gtCriteria",
@@ -613,9 +565,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                                 });
                             }
                         }
+                        self.lastColumnEdited = e.dataField;
                     } else {
                         if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
-                            let params = {
+                            let params: SkillValidationParams = {
                                 "value":       e.row.data.critCode,
                                 "valueSn":     e.row.data.gtCalResultPk,
                                 "valueType":   "gtCriteria",
@@ -636,6 +589,18 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.toolbar = this.gtToolCriteriaGridDataGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
+
+     changeSelectedRecord() {
+       let dataGrid = this.gtToolCriteriaGrid.getGridInstance();
+       dataGrid.selectRowsByIndexes([this.selectedRowIndex]).then(() => {
+              if(this.lastColumnEdited) {
+                  dataGrid.focus(dataGrid.getCellElement(this.selectedRowIndex, this.lastColumnEdited));
+                  dataGrid.editCell(this.selectedRowIndex, this.lastColumnEdited);
+                  this.lastColumnEdited = null;
+              }
+        });
+    }
+
 
     showWarningIfTargetNull() {
         let warning = this.getVariMessage("PLEASE_SET_CRITERIA_CODE_TARGET_VALUE");
@@ -763,7 +728,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     index++;
                 }
                 if (index >= 0 && index < e.component.totalCount()) {
-                    setTimeout(() => {
+                    setTimeout(() => {   
                         e.component.beginUpdate();
                         e.component.selectRowsByIndexes([ index ]);
                         $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
@@ -848,7 +813,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 "attachmentGrp": attachmentGrpSignature
             };
             this.gtProcessToolCriteriaService.getAdhocAttachment(params).subscribe(result => {
-                if (result.attachment) {
+                if (result && result.attachment) {
                     this.inspectionImage = result.attachment;
                 } else {
                     this.inspectionImage = this.transparentImage;
@@ -910,7 +875,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     createTimeStamp () {
         $log.info( 'createTimeStamp()' );
-        let currentTime = moment().format( "MMM DD, YYYY" ) + " at " + moment().format( "h:mm:ss A" );
+        let currentTime = moment().format( "MMM DD, YYYY" ) + " at " + moment().format( "h:mm:ss A" ) + ' (' + this.getVariMessage("LOCAL_TIME") + ')';
 
         let userData = super.getUser().getUserData();
         var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
@@ -1115,72 +1080,71 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         }
     }
 
-    saveCritRows ( ) {
-        return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            let saveToolCriteriaRowRequestDTO = {
-                "assetNumber":  this.domain.gtSelectRow.toolNum,
-                "businessUnit": this.domain.gtSelectRow.businessUnit,
-                "isInit":       false,
-                "toolCriteria": [],
+    async saveCritRows(): Promise<boolean> {
+
+        await TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings);
+       
+        let saveToolCriteriaRowRequestDTO = {
+            "assetNumber": this.domain.gtSelectRow.toolNum,
+            "businessUnit": this.domain.gtSelectRow.businessUnit,
+            "isInit": false,
+            "toolCriteria": [],
+        };
+        let findingPopulatedWithoutAction = false;
+        for (var i = 0; i < this.gtToolCriteriaGridData.length; i++) {
+            var saveChecks = {
+                "isNewCriteriaRow": false,
+                "isNewMeasurement": false,
+                "isResultTextRevised": false
             };
-            let findingPopulatedWithoutAction = false;
-            for (var i = 0; i < this.gtToolCriteriaGridData.length; i++) {
-                var saveChecks = {
-                    "isNewCriteriaRow":    false,
-                    "isNewMeasurement":    false,
-                    "isResultTextRevised": false
-                };
-                if ( !this.gtToolCriteriaGridData[i].isNewCriteriaRow ) {
-                    this.gtToolCriteriaGridData[i].isNewCriteriaRow = false;
-                }
-                if ( !this.gtToolCriteriaGridData[i].isNewMeasurement ) {
-                    this.gtToolCriteriaGridData[i].isNewMeasurement = false;
-                }
-                if ( !this.gtToolCriteriaGridData[i].isResultTextRevised ) {
-                    this.gtToolCriteriaGridData[i].isResultTextRevised = false;
-                }
-
-                if (this.gtToolCriteriaGridData[i].findingCode && this.gtToolCriteriaGridData[i].findingCode !== "" &&
-                    !this.gtToolCriteriaGridData[i].actionCode) {
-                    findingPopulatedWithoutAction = true;
-                    break;
-                }
-
-                this.processResultsRemarks( this.gtToolCriteriaGridData[i] );
-
-                this.gtToolCriteriaGridData[i] = lodash.merge( {}, saveChecks, this.gtToolCriteriaGridData[i] ); //set some defaults.
-                $log.info( "rowData: ", this.gtToolCriteriaGridData[i] );
-                saveToolCriteriaRowRequestDTO.toolCriteria.push( this.gtToolCriteriaGridData[i] );
+            if (!this.gtToolCriteriaGridData[i].isNewCriteriaRow) {
+                this.gtToolCriteriaGridData[i].isNewCriteriaRow = false;
             }
-            $log.info( 'saveToolCriteriaRowRequestDTO', saveToolCriteriaRowRequestDTO );
-            if (findingPopulatedWithoutAction) {
-                let message = this.vari[0].PLEASE_ENTER_ACTION;
-                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
+            if (!this.gtToolCriteriaGridData[i].isNewMeasurement) {
+                this.gtToolCriteriaGridData[i].isNewMeasurement = false;
+            }
+            if (!this.gtToolCriteriaGridData[i].isResultTextRevised) {
+                this.gtToolCriteriaGridData[i].isResultTextRevised = false;
+            }
+
+            if (this.gtToolCriteriaGridData[i].findingCode && this.gtToolCriteriaGridData[i].findingCode !== "" &&
+                !this.gtToolCriteriaGridData[i].actionCode) {
+                findingPopulatedWithoutAction = true;
+                break;
+            }
+
+            this.processResultsRemarks(this.gtToolCriteriaGridData[i]);
+
+            this.gtToolCriteriaGridData[i] = lodash.merge({}, saveChecks, this.gtToolCriteriaGridData[i]); //set some defaults.
+            $log.info("rowData: ", this.gtToolCriteriaGridData[i]);
+            saveToolCriteriaRowRequestDTO.toolCriteria.push(this.gtToolCriteriaGridData[i]);
+        }
+        $log.info('saveToolCriteriaRowRequestDTO', saveToolCriteriaRowRequestDTO);
+        if (findingPopulatedWithoutAction) {
+            let message = this.vari[0].PLEASE_ENTER_ACTION;
+            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else {
+            const data = await firstValueFrom(this.gtProcessService.saveUpdateGtProcess(saveToolCriteriaRowRequestDTO));
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                return false;
             } else {
-                return firstValueFrom(this.gtProcessService.saveUpdateGtProcess( saveToolCriteriaRowRequestDTO )).then( data =>{
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.updateDmWhereUsedList();
-                        this.domain.setToolCriteria(data.toolCriteria);
-                        //this.domain.toolCriteria = data.toolCriteria;
-                        this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-                        if (!this.selectedRowIndex || this.selectedRowIndex < 0) { //TODO: 
-                            this.selectedRowIndex = 0;
-                        }
-                        this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
-                        this.domain.recordEdited = false;
-                        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-                            super.unlockRecord(this.domain.gtSelectRow.gtsn);
-                        }
-                    }
-                    Promise.resolve("");
-                    
-                } );
+                this.updateDmWhereUsedList();
+                this.domain.setToolCriteria(data.toolCriteria);
+                //this.domain.toolCriteria = data.toolCriteria;
+                if (!this.selectedRowIndex || this.selectedRowIndex < 0) { //TODO: 
+                    this.selectedRowIndex = 0;
+                }
+                this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                this.domain.recordEdited = false;
+                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                    super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                }
+                 return true;
             }
-        // });
-        });
+        }
     }
 
     compareToolNumAndAssetNum() {
@@ -1801,4 +1765,78 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         }
         TipAttachmentBarComponent.updateDmWhereUsedList([this.resultRemarksAttachmentBar, this.instructionEditAttachmentBar]);
     }
+
+    async handleSelection(data: gtToolCriteriaDTO[]) {
+            if (this.handlingSelection) {
+                return;
+            }
+            let selectedRowsData = data;
+            
+            if (selectedRowsData.length > 0 && this.selectedCriteria && (selectedRowsData[0].critCode != this.selectedCriteria.critCode || this.selectedCriteria.critType != selectedRowsData[0].critType)) {
+                if (this.selectedCriteria.measure != null && this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
+                    this.showWarningIfTargetNull();
+                    return;
+                }
+                if (this.domain.recordEdited) {
+                    this.futureRowIndex = this.getIndexOfCriteriaInGrid(selectedRowsData[0]);
+                    if (this.checkPassFail() && this.checkResultText()) {
+                        this.handlingSelection = true;
+                        this.saveCritRows().then((isSaved) => {
+                            setTimeout(() => {
+                                this.handlingSelection = false;
+                                if (isSaved) {
+                                    this.selectedCriteria = lodash.cloneDeep(this.gtToolCriteriaGridData[this.futureRowIndex]);
+                                    this.selectedRowIndex = lodash.cloneDeep(this.futureRowIndex);
+                                    this.futureRowIndex = null;
+                                    // this.loadInspectionData();
+                                    this.changeSelectedRecord();
+                                    if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
+                                        let params: SkillValidationParams = {
+                                            "value": this.selectedCriteria.critCode,
+                                            "valueSn": this.selectedCriteria.gtCalResultPk,
+                                            "valueType": "gtCriteria",
+                                            "modLinkFrom": "GT_CAL_RESULT",
+                                            "module": "GT"
+                                        };
+                                        this.validationData = this.selectedCriteria;
+                                        this.checkSkillValidation(params);
+                                    }
+                                
+                                } else {
+                                    this.changeSelectedRecord();
+                                }
+    
+                            }, 100)
+                        });
+    
+                    } else {
+                        this.changeSelectedRecord();
+                    }
+    
+                } else {
+                    this.selectedCriteria = selectedRowsData[0];
+                    this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
+                    this.loadInspectionData();
+                    if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
+                        let params: SkillValidationParams = {
+                            "value": this.selectedCriteria.critCode,
+                            "valueSn": this.selectedCriteria.gtCalResultPk,
+                            "valueType": "gtCriteria",
+                            "modLinkFrom": "GT_CAL_RESULT",
+                            "module": "GT"
+                        };
+                        this.validationData = this.selectedCriteria;
+                        this.checkSkillValidation(params);
+                    }
+                }
+            } else {
+                if (this.futureRowIndex == null) {
+                    if (selectedRowsData.length > 0) {
+                        this.selectedCriteria = selectedRowsData[0];
+                    }
+                    this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
+                    this.loadInspectionData();
+                }
+            }
+        }
 }
