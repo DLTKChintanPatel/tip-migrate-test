@@ -25,6 +25,7 @@ import { FindFormComponent } from '../../../common/findFormAngular/genericFindFo
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'operation-code-skill-level-relation',
@@ -229,6 +230,13 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                 this.screenIsViewOnly = true;
             }
             this.disabledButton();
+        }
+        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            if (!isObjectNullOrEmpty(this.domain.currentSelectedOperationRecord)) {
+                if (this.domain.currentSelectedOperationRecord.planApprovalStatus != "NEW") {
+                    this.screenIsViewOnly = true;
+                }
+            }
         }
         if ( this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
             let params = {
