@@ -12342,3 +12342,4 @@ PRINT_LIST_CH_RECORDS_IN_QUERY = Print List of All Complaint Handling Records in
 PRINT_ALL_CH_RECORDS_IN_QUERY = Print All Complaint Handling Records in Current Query
 MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_REVISION_UPDATE=One or more Plan Associated Records are in a locked state by another user so the Revision cannot be cancelled.\n\n
 MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_APPPROVAL_STATUS_UPDATE=One or more Plan Associated Records are in a locked state by another user so the Revision cannot Marked as Ready for Approval.\n\n
+SECURITY_VIOLATION_MESSAGE=Unauthorized access detected
