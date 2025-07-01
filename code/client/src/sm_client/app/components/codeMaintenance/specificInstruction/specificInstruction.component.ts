@@ -171,8 +171,8 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             } else {
                 this.getLatestManufacturingPlan();
             }
-        } else if (snTopic == MODULE_NAME.SN) {
-            this.onNotificationArrived(data, topic, domain);
+        } else {
+            super.onNotificationArrived(data, topic, domain);
         }
     }
 

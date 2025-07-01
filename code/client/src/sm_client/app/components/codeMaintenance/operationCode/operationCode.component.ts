@@ -189,8 +189,8 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
             } else {
                 this.getLatestManufacturingPlan();
             }
-        } else if (snTopic == MODULE_NAME.OP) {
-            this.onNotificationArrived(data, topic, domain);
+        } else {
+            super.onNotificationArrived(data, topic, domain);
         }
     }
 
