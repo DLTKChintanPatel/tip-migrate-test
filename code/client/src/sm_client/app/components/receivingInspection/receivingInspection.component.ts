@@ -1838,15 +1838,13 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         } else if (params.reportOption == "selectedRi") {
             let selectedRows = this.domain.getAllSelectedListRows();
             params.risnList = selectedRows.map(item => item.risn);
-        } else if (params.reportOption == "allRiInCurQuery") {
+        } else {
             // Load all records in current query for download
             if (this.domain.lastQuery) {
                 await this.loadListForRiReportDownload(this.domain.lastQuery, undefined, true);
                 params.risnList = this.domain.riListForDownload.map(item => item.risn);
             }
-        } else {
-            params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
-        }
+        } 
 
         if(params.risnList.length > 0){
             params.risnList = [... new Set(params.risnList)];
