@@ -213,23 +213,24 @@ public class ShopFloorDAO extends BaseDAO {
         }
         String projectsql = getProjectSql(loginId, businessUnitList );
         CteQueryResponseDTO businessUnitsCte = paginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
-        sb.append(businessUnitsCte.getQueryString() + ",");
         CteQueryResponseDTO countryCodesByLoginIdCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
-        sb.append(countryCodesByLoginIdCte.getQueryString() + ",");
         CteQueryResponseDTO itemMasterCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "IP_RECORD", "PART_NUMBER", false, businessUnitsCte.getCteName());
-        sb.append(itemMasterCte.getQueryString() + ",");
         CteQueryResponseDTO securityGroupCte = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
-        sb.append(securityGroupCte.getQueryString() + ",");
         CteQueryResponseDTO exportControlActiveCte = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
-        sb.append(exportControlActiveCte.getQueryString() + ",");
         CteQueryResponseDTO exportLicenseCte = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
-        sb.append(exportLicenseCte.getQueryString() + ",");
+
+        sb.append(businessUnitsCte.getQueryString() + COMMA_DELIMITER);
+        sb.append(countryCodesByLoginIdCte.getQueryString() + COMMA_DELIMITER);
+        sb.append(itemMasterCte.getQueryString() + COMMA_DELIMITER);
+        sb.append(securityGroupCte.getQueryString() + COMMA_DELIMITER);
+        sb.append(exportControlActiveCte.getQueryString() + COMMA_DELIMITER);
+        sb.append(exportLicenseCte.getQueryString() + COMMA_DELIMITER);
         String initialSFEListCte = "InitialSFEListCTE";
         prepareWorkOrderPaginationListQuery(sb, false, showBatchOp, initialSFEListCte, compositeKey);
         addSfeWorkOrderQueryConditionsAndJoinsForPagination(sb, rStatus, customer, projectsql, qOptions, filterString);
         sb.append(" )");
         CteQueryResponseDTO initialSFEListCTE = new CteQueryResponseDTO(sb.toString(), initialSFEListCte);
-        sb.append(",");
+        sb.append(COMMA_DELIMITER);
 
         CteQueryResponseDTO exportUnrestrictedInspectionListCte = getWorkOrderListAfterFilteringExportUnrestrictedCTE(lockString, initialSFEListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
                 securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
