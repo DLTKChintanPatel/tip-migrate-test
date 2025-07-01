@@ -168,12 +168,11 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     setCurrentRecord(record?: CAListResultDTO, processingToNextState?: boolean): Promise<boolean> {
         this.domain.setHeaderInfo( record );
-        if (record != this.domain.getSelectedListRow()) {
-            if (this.domain.getSelectedListRow() && this.domain.getSelectedListRow().casn) {
-                this.unlockCa(this.domain.selectedListRow.casn, false, false );
+        if (record != this.domain.caData?.caResults) {
+            if (this.domain.caData?.caResults?.casn) {
+                this.unlockCa(this.domain.caData.caResults.casn, false, false );
             }
         }
-        this.domain.setSelectedListRow(record);
         this.domain.setCaRecord({});
         this.domain.setCaType({});
         return new Promise((resolve, reject) => {
@@ -418,7 +417,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
         if ( selectedRows.length > 0 ) {
             let caType = selectedRows[0];
-            this.domain.clear();
+            this.domain.clearDomainData();
             this.domain.setCaData( {} );
 
             let params = {
@@ -435,7 +434,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                         this.domain.setCaData( data );
                         newCaRecord.caDateReq = dateToFrmtDate(data?.caDateReq);
                         this.domain.setCaRecord( newCaRecord );
-                        this.domain.setSelectedListRow( null );
                         this.domain.setIsCaCreating( true );
                         this.domain.setIsCaUpdating( false );
                         this.domain.setCaType( caType );
@@ -1151,7 +1149,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         if (!isNullOrEmpty(caRecord?.caWhoResp) && caRecord?.caWhoResp == event.newWhoResp) {
             this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.unlockCa(this.domain.selectedListRow.casn);
+            this.unlockCa(caRecord.casn);
         } else if ( !isNullOrEmpty( caRecord?.casn ) && caRecord?.casn != 0 ) {
             let validationParams = {
                 "businessUnit":               this.userData.businessUnit,
@@ -1165,11 +1163,11 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 if ( data?.message ) {
                     this.warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.unlockCa(this.domain.selectedListRow.casn);
+                    this.unlockCa(caRecord.casn);
                 } else if (!data?.valid) {
                     this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.unlockCa(this.domain.selectedListRow.casn);
+                    this.unlockCa(caRecord.casn);
                 } else {
                     let params: any = {
                         "businessUnit":      this.userData.businessUnit,
@@ -1190,14 +1188,14 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.domain.dispatchEvent('CA_REASSIGNED');
                         }
-                        this.unlockCa(this.domain.selectedListRow.casn);
+                        this.unlockCa(caRecord.casn);
                     } );
                 }
             });
         } else {
             this.warningMessage = this.vari[0].SAVE_CA_FIRST;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.unlockCa(this.domain.selectedListRow.casn);
+            this.unlockCa(caRecord.casn);
         }
     }
 
@@ -1486,11 +1484,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         this.uiRouter.stateService.go( 'app.correctiveaction.caidentification', {} );
     }
 
-    navigateToIdentificationTab ( caRecord ) {
-        this.domain.setHeaderInfo( caRecord );
-        this.navigateToIdentification();
-    }
-
     isEditingRecord() {
         return (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating());
     }
@@ -1655,64 +1648,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
         this.domain.clearPreviousStateData();
     }
-
-    // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch (eventType) {
-    //         case "stateChange":
-    //             const goingToState = transitionInfo.goingToState
-    //             if (transitionInfo) {
-    //                 if (!this.isFromCaUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(goingToState)) {
-    //                     this.goingToStateWithoutSaving = goingToState;
-    //                     doLogout = false;
-    //                     this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
-    //                     return false;
-    //                 }
-    //             }
-    //             super.cleanup(eventType, transitionInfo);
-    //             $log.info("goingtostate=", goingToState);
-
-    //             if ((!goingToState.includes("app.correctiveaction") || goingToState.includes("app.correctiveaction.calist")) && this.domain.selectedListRow && this.domain.selectedListRow.casn && this.domain.selectedListRow.casn > 0) {
-    //                 this.unlockCa(this.domain.selectedListRow.casn);
-    //                 this.domain.setCaReturnState(null);
-    //             }
-    //             doLogout = false;
-    //             break;
-    //         case "tip:download":
-    //                 doLogout = false;
-    //                 break;
-    //         case "unloadHandler":
-    //             break;
-    //         case "tip:logout":
-    //             super.cleanup();
-    //             if ((!transitionInfo?.goingToState.includes("app.correctiveaction") || transitionInfo?.goingToState.includes("app.correctiveaction.calist")) && this.domain.selectedListRow && this.domain.selectedListRow.casn && this.domain.selectedListRow.casn > 0) {
-    //                 this.unlockCa(this.domain.selectedListRow.casn);
-    //                 this.domain.setCaReturnState(null);
-    //             }
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return true;
-    // }
-
-    // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange":
-    //             super.cleanup();
-    //             $log.info( "goingtostate=", transitionInfo?.goingToState );
-    //             // this.saveData();
-    //             if ( ( !transitionInfo?.goingToState.includes( "app.correctiveaction" ) ) ) {
-    //                 //needs to be inside child methods otherwise if you are in edit mode you lose your link to parent if save was not done first
-    //                 //this.domain.clearPreviousStateData();
-    //             }
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
 
     openPopup82(isScreenViewOnly: boolean, caRecord, isRequired, letter) {
         return new Promise((resolve, reject) => {

@@ -285,7 +285,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.domain.sName = this.uiRouter.globals.current.name;
 		this.domain.caReturnState = this.domain.caReturnState ? this.domain.caReturnState : this.stateParams.caReturnState;
 		this.domain.stateToReturnFromParent = this.domain.stateToReturnFromParent ? this.domain.stateToReturnFromParent : this.stateParams.stateToReturnFromParent;
-		this.currentDateExtended = this.domain.selectedListRow ? this.domain.selectedListRow.caExtension : null;
+		this.currentDateExtended = this.domain.caData?.caResults?.caExtension;
 		//if redirected from a ca-link
 		let url = new URL(window.location.href);
 		if (url && url.searchParams && url.searchParams.get("casn")) {
@@ -315,7 +315,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.isFromCaUIConfig = true;
-			this.domain.clear();
+			this.domain.clearDomainData();
 			this.casn = null;
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 			this.getPwadmin();
@@ -433,10 +433,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 							this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
 							// super.setHeaderInfo( this.caRecord, this.parentScope );
 
-							// this.domain.setCaGridList( [] );
-							this.domain.currentCaRecordIndex = 0;
 							this.domain.setCaRecord(this.caRecord);
-							// this.domain.currentGridResults = [];
 							if (this.goToApprovals) {
 								this.tipSharedService.uiRouter.stateService.go("app.correctiveaction.caapprovals", {});
 							} else {
@@ -603,7 +600,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		// if (this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncsn) {
 		//     this.unlockNc(this.domain.getNcData().ncRecord.ncsn);
 		// }
-		this.domain.setSelectedListRow(null);
 		this.domain.setCaType(this.stateParams.caType);
 	}
 
@@ -1288,6 +1284,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									//     this.$state.go('app.auditprocess.auditresult', this.stateParams);
 									// }
 
+									if (this.domain.getIsCaCreating()) {
+										this.domain.isGridUninitializedAfterRecordCreation = true;
+									}
 									this.domain.setIsCaCreating(false);
 									this.domain.setIsCaUpdating(false);
 									if (this.caRecord.casn && (this.tipSharedService.stateInfoService.getPreviousState().name != "app.auditprocess.auditresult" && !this.domain.isCAFromAM)) {
@@ -1303,7 +1302,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 										this.caData.subtierSuppliers = data.subtierSuppliers;
 										this.caData.caCategories = data.caCategories;
 										this.domain.setCaRecord(this.caRecord);
-										this.domain.setSelectedListRow(this.caRecord);
 										this.domain.caData.caResults = this.caRecord;
 										// this.eraseRedBorders();
 										// this.saveCustomElementsData();
@@ -1336,17 +1334,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 											this.updateViews();
 											this.setIsStatusViewOnly(false);
 
-											let CaList = this.domain.getCurrentGridResults();
-											CaList.push(this.caRecord);
-											this.domain.setCurrentGridResults(CaList);
-											this.domain.allSelectedListRows = [this.caRecord];
-											this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length - 1);
 											this.domain.setCaRecord(this.caRecord);
-											this.domain.setSelectedListRow(this.caRecord);
-
-											let gridList: CAListResultDTO[] = this.domain.getGridResults() || [];
-											gridList.push(this.caRecord);
-											this.domain.setGridResults(gridList);
 
 											// this.caLinkedDocumentGridData = data.caLinkedDocuments;
 										});
@@ -4588,7 +4576,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         super.updateDomainData(data);
                         this.caData = data;
                         this.caRecord = this.caData.caResults;
-                        this.domain.currentCaRecordIndex = 0;
                         this.domain.setCaRecord(this.caRecord);
                     }
                 }
