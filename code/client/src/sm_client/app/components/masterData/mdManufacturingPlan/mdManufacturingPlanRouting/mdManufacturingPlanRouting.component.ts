@@ -199,8 +199,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             } else {
                 this.getLatestManufacturingPlan();
             }
-        } else if (snTopic == MODULE_NAME.RO) {
-            this.onNotificationArrived(data, topic, domain);
+        } else {
+            super.onNotificationArrived(data, topic, domain);
         }
     }
 
