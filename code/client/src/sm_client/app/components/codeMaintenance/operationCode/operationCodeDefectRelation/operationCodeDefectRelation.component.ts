@@ -20,6 +20,7 @@ import { OperationDefectRelationDTO } from '../../../../common/dataservice/dto/o
 import { DefectCodeFindFormComponent } from '../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'operation-code-defect-relation',
@@ -191,6 +192,13 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             this.domain.saveDataDisable = true;
+        }
+        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            if (!isObjectNullOrEmpty(this.domain.currentSelectedOperationRecord)) {
+                if (this.domain.currentSelectedOperationRecord.planApprovalStatus != "NEW") {
+                    this.screenIsViewOnly = true;
+                }
+            }
         }
         if ( this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
             let params = {
