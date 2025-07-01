@@ -1,8 +1,7 @@
   <!-- --ignore-html-conversion -->
   <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-sm-6" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
-            <!-- <div id="xbarChart"></div> -->
+        <div class="col-sm-6" *ngIf="xbarData?.length > 0" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
             <dx-chart #xbarChart
             [dataSource]="xbarData" id="xbarChart"
             [commonSeriesSettings]="commonSeriesSettingsXbarData" 
@@ -25,8 +24,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-6" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
-            <!-- <div id="histogramChart"></div> -->
+        <div class="col-sm-6" *ngIf="histogramBins?.length > 0" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
             <dx-chart #histogramChart id="histogramChart"
                 [dataSource]="histogramBins" 
                 [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
@@ -47,8 +45,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-12" [hidden]="!xbarChartIsExpanded">
-            <!-- <div id="xbarChartExpanded"></div> -->
+        <div class="col-sm-12" *ngIf="xbarData?.length > 0" [hidden]="!xbarChartIsExpanded">
             <dx-chart #xbarChartExpanded [dataSource]="xbarData" id="xbarChartExpanded"
             [commonSeriesSettings]="commonSeriesSettingsXbarData" 
             [legend]="legendXbarData" 
@@ -67,8 +64,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-12" [hidden]="!histogramChartIsExpanded">
-            <!-- <div id="histogramChartExpanded"></div> -->
+        <div class="col-sm-12" *ngIf="histogramBins?.length > 0" [hidden]="!histogramChartIsExpanded">
             <dx-chart #histogramChartExpanded id="histogramChartExpanded"
                 [dataSource]="histogramBins" 
                 [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
@@ -88,8 +84,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-12" [hidden]="!rangeChartIsExpanded">
-            <!-- <div id="rangeChartExpanded"></div> -->
+        <div class="col-sm-12" *ngIf="rangeData?.length > 0" [hidden]="!rangeChartIsExpanded">
             <dx-chart #rangeChartExpanded id="rangeChartExpanded"
             [dataSource]="rangeData" 
             [commonSeriesSettings]="commonSeriesSettingsRangeData" 
@@ -112,8 +107,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-12" [hidden]="!runChartIsExpanded">
-            <!-- <div id="runChartExpanded"></div> -->
+        <div class="col-sm-12" *ngIf="runData?.length > 0" [hidden]="!runChartIsExpanded">
             <dx-chart #runChartExpanded id="runChartExpanded"
                 [dataSource]="runData" 
                 [commonSeriesSettings]="commonSeriesSettingsRunData" 
@@ -136,9 +130,8 @@
             </div>
         </div>
     </div>
-    <div class="row" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
+    <div class="row" *ngIf="rangeData?.length > 0" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
         <div class="col-sm-6">
-            <!-- <div id="rangeChart"></div> -->
             <dx-chart #rangeChart id="rangeChart"
             [dataSource]="rangeData" 
             [commonSeriesSettings]="commonSeriesSettingsRangeData" 
@@ -160,8 +153,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-6">
-            <!-- <div id="runChart"></div> -->
+        <div class="col-sm-6" *ngIf="runData?.length > 0" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
             <dx-chart #runChart id="runChart"
                 [dataSource]="runData" 
                 [commonSeriesSettings]="commonSeriesSettingsRunData" 

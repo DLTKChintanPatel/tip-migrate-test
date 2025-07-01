@@ -115,6 +115,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     zoomAndPanRangeChart: any;
     adaptiveLayoutRunDataExpanded: any;
     zoomAndPanRunChart: any;
+    chartYAxisPadding: number = 0.02;
 
     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
         let name;
@@ -565,8 +566,10 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         const yValues = this.xbarData.map(p => p.y);
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
+        const yRange = maxY - minY;
+        const padding = yRange * this.chartYAxisPadding;
         this.valueAxisXbarData = {
-            "visualRange": [minY, maxY],
+            "visualRange": [minY - padding, maxY + padding],
             "valueMarginsEnabled": false,
             "constantLines": constantLines
         };
@@ -584,8 +587,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         this.adaptiveLayoutXbarDataExtended = { "width": 1000, "height": 600 };
 
         setTimeout(() => {
-            this.xbarChartComponent.instance.render();
-            this.xbarChartExpandedComponent.instance.render();
+            this.xbarChartComponent?.instance.render();
+            this.xbarChartExpandedComponent?.instance.render();
           }, 10);
 
     }
@@ -689,8 +692,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         }
         this.adaptiveLayoutHistogramBinsExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.histogramChartComponent.instance.render();
-            this.histogramChartExpandedComponent.instance.render();
+            this.histogramChartComponent?.instance.render();
+            this.histogramChartExpandedComponent?.instance.render();
         }, 10);
         // this.customizePointHistogramBins = (point) => {
         //     var color = this.argument < this.specMax || this.argument > this.specMax ? '#bbb8b8' : '#00ced1';
@@ -921,8 +924,10 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         const yValues = this.rangeData.map(p => p.y);
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
+        const yRange = maxY - minY;
+        const padding = yRange * this.chartYAxisPadding;
         this.valueAxisRangeData = {
-            "visualRange": [minY, maxY],
+            "visualRange": [minY - padding, maxY + padding],
             "valueMarginsEnabled": false,
             "constantLines": constantLines
         };
@@ -940,8 +945,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
 
         this.adaptiveLayoutRangeDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.rangeChartComponent.instance.render();
-            this.rangeChartExpandedComponent.instance.render();
+            this.rangeChartComponent?.instance.render();
+            this.rangeChartExpandedComponent?.instance.render();
         }, 10);
         // this.rangeChart = {
         //     "dataSource":           this.rangeData,
@@ -1085,8 +1090,10 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         const yValues = this.runData.map(p => p.y);
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
+        const yRange = maxY - minY;
+        const padding = yRange * this.chartYAxisPadding;
         this.valueAxisRunData = {
-            "visualRange": [minY, maxY],  
+            "visualRange": [minY - padding, maxY + padding],  
             "valueMarginsEnabled": false, 
             "constantLines": runChartConstantLines
         };
@@ -1103,8 +1110,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         };
         this.adaptiveLayoutRunDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.runChartComponent.instance.render();
-            this.runChartExpandedComponent.instance.render();
+            this.runChartComponent?.instance.render();
+            this.runChartExpandedComponent?.instance.render();
         }, 10);
         // this.runChart = {
         //     "dataSource":           this.runData,
