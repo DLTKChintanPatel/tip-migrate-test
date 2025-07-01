@@ -693,6 +693,18 @@ public class AuditService {
             fails.add(new ValidationResponse("CUSTOMER_NAME", validation.getText(), null));
         }
 
+        validation = ValidationType.fromString(hiddenElementList.contains("location")? "O" : amType.getLocationValidate());
+        resultPair = validationService.validateLocation(amRecord.getLocation(), businessUnit, validation, EnumTypes.MODULE_NAME.AM, "F", null);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("LOCATION_CODE", validation.getText(), amRecord.getLocation()));
+        }
+
+        validation = ValidationType.fromString(hiddenElementList.contains("factoryCode")? "O" : amType.getFactoryValidate());
+        resultPair = validationService.validateFactory(amRecord.getFactoryCode(), businessUnit, validation, EnumTypes.MODULE_NAME.AM);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("FACTORY_CODE", validation.getText(), amRecord.getFactoryCode()));
+        }
+
         String tempMessage = "";
         if (fails.size() > 0) {
             tempMessage = new ObjectMapper().writeValueAsString(fails);
