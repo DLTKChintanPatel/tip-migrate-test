@@ -390,7 +390,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
     }
 
     hasPlanRevisionOrApprovalStatusChanged(): boolean {
-        if (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.isMfgPlanUpdated()) {
+        if (!this.isFromMfgPlan ||  !this.mdManufacturingPlanDomain.isMfgPlanUpdated()) {
             return false;
         }
         const latestPlan = this.mdManufacturingPlanDomain.latestManufacturingPlan;
