@@ -21,7 +21,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { TipSkillValidationComponent } from '../../common/tipSkillValidation/tipSkillValidation.component';
+import { SkillValidationParams, TipSkillValidationComponent } from '../../common/tipSkillValidation/tipSkillValidation.component';
 import { TipSkillLevelOverrideComponent } from '../../common/tipSkillLevelOverride/tipSkillLevelOverride.component';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -222,7 +222,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         return this.selectedCriteria && !this.screenViewOnly && this.hasValidationPassed(this.selectedCriteria.critCode, this.selectedCriteria.gtCalResultPk);
     }
 
-    checkSkillValidation(params) {
+    checkSkillValidation(params: SkillValidationParams) {
         if (!this.domain.viewOnlyUser && (!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasValidationPassed(this.validationData.critCode, this.validationData.gtCalResultPk)) {
             this.validatingSkillLevel = true;
             this.validatingSkillLevelValue = params.value;
@@ -367,7 +367,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     e.component.selectRowsByIndexes( [0]);
                     this.selectedRowIndex = 0;
                     if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
-                        let params = {
+                        let params: SkillValidationParams = {
                             "value":       this.selectedCriteria.critCode,
                             "valueSn":     this.selectedCriteria.gtCalResultPk,
                             "valueType":   "gtCriteria",
@@ -439,7 +439,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                                 e1.component.open();
                             }
                             if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
-                                let params = {
+                                let params: SkillValidationParams = {
                                     "value":       e.row.data.critCode,
                                     "valueSn":     e.row.data.gtCalResultPk,
                                     "valueType":   "gtCriteria",
@@ -568,7 +568,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         self.lastColumnEdited = e.dataField;
                     } else {
                         if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
-                            let params = {
+                            let params: SkillValidationParams = {
                                 "value":       e.row.data.critCode,
                                 "valueSn":     e.row.data.gtCalResultPk,
                                 "valueType":   "gtCriteria",
@@ -1791,7 +1791,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                                     // this.loadInspectionData();
                                     this.changeSelectedRecord();
                                     if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
-                                        let params = {
+                                        let params: SkillValidationParams = {
                                             "value": this.selectedCriteria.critCode,
                                             "valueSn": this.selectedCriteria.gtCalResultPk,
                                             "valueType": "gtCriteria",
@@ -1818,7 +1818,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
                     this.loadInspectionData();
                     if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
-                        let params = {
+                        let params: SkillValidationParams = {
                             "value": this.selectedCriteria.critCode,
                             "valueSn": this.selectedCriteria.gtCalResultPk,
                             "valueType": "gtCriteria",
