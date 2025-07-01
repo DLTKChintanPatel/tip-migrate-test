@@ -654,6 +654,9 @@ public class TrainingManagementService {
 
             GInspSkillLevel inspSkillLevel = inspSkillLevelDAO.checkActiveSkillLevel(tmSkillToProcUpdate.getPrereqSkill(), businessUnitList);
 
+            if (inspSkillLevel == null) {
+                throw new IllegalArgumentException("Invalid prerequisite skill level: " + tmSkillToProcUpdate.getPrereqSkill() + ".");
+            }
             if (isNew) {
                 tmSkillToProcUpdate.setOrigBusinessUnit(inspSkillLevel.getBusinessUnit());
                 inspSkillLevelDAO.saveOrUpdatePrereqSkillRecord(tmSkillToProcUpdate, true);
