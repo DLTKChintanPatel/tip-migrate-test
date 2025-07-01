@@ -39,7 +39,7 @@ export class OperationCodeCommonController extends  BaseComponentController  {
     }
 
   
-    viewOnlyCheckForMfgPlan() {
+    viewOnlyCheckForMfgPlan(): boolean {
         return (this.isFromMfgPlan
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)

@@ -61,7 +61,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.performPostNavigationOperationOnMfgPlan(self);
             this.getSpecificInstructionForPlan("Approvals");
-            this.domain.dispatchEvent('RESUBSCRIBE_PLAN_UPDATE');
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
