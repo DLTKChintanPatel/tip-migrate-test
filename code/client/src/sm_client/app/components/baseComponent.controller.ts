@@ -2133,8 +2133,8 @@ class BaseComponentController {
         });
     }
 
-    subscribeRecord(sn: number, notificationService: NotificationService, domain: any): void {
-        this.manageSubscription(domain.recordLockModuleCode + sn + this.userData.businessUnit, this, domain.topicSubscribers, notificationService);
+    subscribeRecordToCustomTopic(topic: string, notificationService: NotificationService, self: any): void {
+        this.manageSubscription(topic, self, self.topicSubscribers, notificationService);
     }
 
     unsubscribeRecord(sn: number, notificationService: NotificationService, domain: any): void {
