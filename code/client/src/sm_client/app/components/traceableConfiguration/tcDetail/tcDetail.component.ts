@@ -494,7 +494,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                this.domain.finishedDeviceApproval = false;
                this.showDeviceApproval();
            }
-           this.initializeUILayout();
        
        });
 
@@ -2451,6 +2450,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.domain.snSetup = data.snSetup;
                 this.domain.showTraceCodes = this.snSetupObj.activateTraceItemConfig == "T";
             }
+            this.initializeUILayout();
         } );
     }
 
@@ -4131,6 +4131,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             "ulRev":    data.snUpperLevelList[0].ulRev,
                            // "partDesc": data.snUpperLevelList[0].partDescription  //TODO
                         });
+                        this.saveCustomElementsData();
                         setTimeout(() => {
                             this.tipSharedService.uiRouter.stateService.go( "app.traceableconfiguration.tcdetail", {}, { "reload": 'app.traceableconfiguration.tcdetail' } );
                         }, 0);
@@ -4388,14 +4389,19 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     getItemMasterRecordData(forModifyKeyData = false, recordCreate = false) {
         if (!forModifyKeyData && this.newTcRecord.ulPartNumber) {
             let params = {
-                "partNumber":   this.newTcRecord.ulPartNumber,
-                "businessUnit": this.newTcRecord.businessUnit
+                "partNumber":                  this.newTcRecord.ulPartNumber,
+                "businessUnit":                this.newTcRecord.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             this.tcDetailService.getItemMaster(params, true).subscribe(data => {
                 if (!data.message && data.itemMaster) {
                     this.itemMasterRec = data.itemMaster;
                     if (this.snSetupObj.revFromBomRecv == 'N') {
                         this.newTcRecord.traceBomPartRev = this.itemMasterRec.partRevision;
+                    }
+                    // Flow over custom element data from item master
+                    if (data.flowableCustomElements && data.flowableCustomElements.length > 0) {
+                        this.flowItemMasterCustomDataToTcRec(data.flowableCustomElements);
                     }
                     if (recordCreate) {
                         this.createIndependentTc(true);
@@ -4404,14 +4410,96 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             });
         } else if (forModifyKeyData && this.modifyTcRecord.ulPartNumber) {
             let params = {
-                "partNumber":   this.modifyTcRecord.ulPartNumber,
-                "businessUnit": this.modifyTcRecord.businessUnit
+                "partNumber":                  this.modifyTcRecord.ulPartNumber,
+                "businessUnit":                this.modifyTcRecord.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             this.tcDetailService.getItemMaster(params, true).subscribe(data => {
                 if (!data.message && data.itemMaster) {
                     this.itemMasterRec = data.itemMaster;
+                    // Flow over custom element data from item master
+                    if (data.flowableCustomElements && data.flowableCustomElements.length > 0) {
+                        this.flowItemMasterCustomDataToTcRec(data.flowableCustomElements);
+                    }
                 }
             });
+        }
+    }
+
+    flowItemMasterCustomDataToTcRec(flowableCustomElementsData: any[]): void {
+        let customElementIdArray: number[] = [];
+        if (!this.lookUpUIElementById) {
+            // If lookUpUIElementById is not initialized, no custom elements are available for flow-over
+            return;
+        }
+        
+        for (let key of this.lookUpUIElementById.keys()) {
+            if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                customElementIdArray.push(this.lookUpUIElementById.get(key).elementId);
+            }
+        }
+        
+        // Filter flowable elements to only include those that are in the current UI and have flow-over enabled
+        let filteredElements = flowableCustomElementsData.filter(customElement => {
+            return customElement.flowOver == 'T' && customElementIdArray.includes(customElement.elementId);
+        });
+        
+        if (filteredElements && filteredElements.length > 0) {
+            this.assignCustomDataToElement(filteredElements);
+        }
+    }
+
+    flowItemMasterCustomDataToLowerLevelRow(flowableCustomElementsData: any[], rowData: any): void {
+        if (!this.lookUpUIElementById) {
+            // If lookUpUIElementById is not initialized, no custom elements are available for flow-over
+            return;
+        }
+        
+        let customElementIdArray: number[] = [];
+        for (let key of this.lookUpUIElementById.keys()) {
+            if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                customElementIdArray.push(this.lookUpUIElementById.get(key).elementId);
+            }
+        }
+        
+        // Filter flowable elements to only include those that are in the current UI and have flow-over enabled
+        let filteredElements = flowableCustomElementsData.filter(customElement => {
+            return customElementIdArray.includes(customElement.elementId);
+        });
+        
+        if (filteredElements && filteredElements.length > 0) {
+            // Flow custom element data to the specific grid row
+            for (let element of filteredElements) {
+                let elementId = element.elementId.toString();
+                let uiElement = this.lookUpUIElementById.get(element.elementId);
+                
+                if (uiElement) {
+                    switch (uiElement.elementType) {
+                        case 'input':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            rowData[elementId] = element.textValue;
+                            break;
+                        case 'checkbox':
+                            rowData[elementId] = element.textValue === 'T' ? true : false;
+                            break;
+                        case 'number':
+                            rowData[elementId] = element.numberValue;
+                            break;
+                        case 'date':
+                        case 'datetime':
+                            rowData[elementId] = element.dateValue;
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            rowData[elementId] = element.textValue || '';
+                            break;
+                        default:
+                            rowData[elementId] = element.textValue;
+                            break;
+                    }
+                }
+            }
         }
     }
 
@@ -5197,6 +5285,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], false);
                             this.adminDrawerView.push(data.elements[i]);
+                            // Ensure lookUpUIElementById is initialized before using it
+                            if (!this.lookUpUIElementById) {
+                                this.lookUpUIElementById = new Map();
+                            }
+                            this.lookUpUIElementById.set(data.elements[i].id, data.elements[i]);
                         }
                     }
                 }
@@ -5720,13 +5813,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     /** Save custom element data in DB **/
     saveCustomElementsData() {
         let dataToSave = this.createCustomElementDataDtoForUpperLevel();
-        if (this.snUpperLevel && this.snUpperLevel.ulsn) {
+        if ((this.snUpperLevel && this.snUpperLevel.ulsn) || (this.domain.partList && this.domain.partList.length > 0 && this.domain.partList[0].ulsn)) {
             let params = {
                 "customElementsData": dataToSave,
                 "loginId":            this.userData.loginId,
                 "businessUnit":       this.userData.businessUnit,
-                "ulsn":               this.snUpperLevel.ulsn,
-                "ulRev":              this.snUpperLevel.ulRev,
+                "ulsn":               (this.snUpperLevel && this.snUpperLevel.ulsn) ? this.snUpperLevel.ulsn : this.domain.partList[0].ulsn,
+                "ulRev":              (this.snUpperLevel && this.snUpperLevel.ulsn) ? this.snUpperLevel.ulRev : this.domain.partList[0].ulRev,
                 "screenName":         this.name
             };
             return firstValueFrom(this.tcDetailService.saveCustomElementDataForTraceableConfig(params)).then(data => {
@@ -6008,8 +6101,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     partNumberValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData<TcLowerLevel, number>): void {
         options.setValue(e.value ? e.value.toUpperCase() : '');
         let params = {
-            "partNumber":   e.value,
-            "businessUnit": this.userData.businessUnit
+            "partNumber":                  e.value,
+            "businessUnit":                this.userData.businessUnit,
+            "fetchFlowableCustomElements": true
         };
         this.tcDetailService.getPartData(params).subscribe(data => {
             if (data.message) {
@@ -6038,6 +6132,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     options.data.treatInventoryAsSingleItem = data.itemMaster.treatInventoryAsSingleItem;
                     options.data.lifeCycleDuration = data.itemMaster.lifeCycleDuration;
                    
+                }
+                
+                // Flow over custom element data from item master to grid row
+                if (data.flowableCustomElements && data.flowableCustomElements.length > 0) {
+                    this.flowItemMasterCustomDataToLowerLevelRow(data.flowableCustomElements, options.data);
                 }
             }
         });
