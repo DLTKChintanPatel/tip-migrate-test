@@ -250,6 +250,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
   listGridSelect(rowData: any, navigateToRecord: boolean): void {
 
       this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
+      this.domain.selectedRoutingIndex = this.domain.currentRecordIndex;
       console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.selectedRouting);
       this.domain.setCurrentSelectedRecord({ ...rowData });
       console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.selectedRouting);
@@ -331,6 +332,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
                               this.dataGrid.updateSelectedRowIndex(datagrid.pageIndex());
                               this.domain.originalGridData = data.routeList;
                               this.domain.currentGridResults = this.domain.originalGridData;
+                              this.domain.gridDataResults = this.domain.originalGridData;
                           }
                         return Promise.resolve({
                               "data": data.routeList,

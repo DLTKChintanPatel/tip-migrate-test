@@ -1091,7 +1091,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         if (this.segmentRecord.defaultSelectedOption) {
             customAttributes.defaultSelectedOption = this.segmentRecord.defaultSelectedOption;
         }
-        if (this.segmentRecord.radioGroupOptions) {
+        if (this.segmentRecord.radioGroupOptions && typeof this.segmentRecord.radioGroupOptions === 'string') {
             customAttributes.radioGroupOptions = this.segmentRecord.radioGroupOptions.split(',');
         }
         if (this.segmentRecord.dropDownOptions) {

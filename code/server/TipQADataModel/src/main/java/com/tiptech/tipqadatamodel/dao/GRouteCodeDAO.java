@@ -77,7 +77,7 @@ public class GRouteCodeDAO extends BaseDAO{
         routeNumber(Map.of("dbName", "rc", "columnName1", "ROUTE_NUMBER")),
         routingSequenceId(Map.of("dbName", "rc", "columnName1", "ROUTING_SEQUENCE_ID")),
         alternate(Map.of("dbName", "rc", "columnName1", "ALTERNATE")),
-        gRouteCodePk(Map.of("dbName", "rc", "columnName1", "G_ROUTE_CODE_PK")),
+        grouteCodePk(Map.of("dbName", "rc", "columnName1", "G_ROUTE_CODE_PK")),
         planNumber(Map.of("dbName", "rc", "columnName1", "PLAN_NUMBER")),
         planRevision(Map.of("dbName", "rc", "columnName1", "PLAN_REVISION")),
         partNumber(Map.of("dbName", "G_MANUFACTURING_PLAN", "columnName1", "PART_NUMBER")),

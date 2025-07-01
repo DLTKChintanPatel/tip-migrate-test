@@ -11299,6 +11299,10 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('interface/saveOrUpdateAgentGridMaintenanceData', params);
     }
 
+    deleteAgentMaintenanceGridData(params: SaveAgentGridMaintenanceDataRequestDTO) {
+        return this.doPut<BaseDTO>('interface/deleteAgentGridMaintenanceData', params);
+    }
+
     testDbConnection(params: DbConnectionRequestDTO) {
         return this.doPut<BaseDTO>('interface/testDbConnection', params);
     }

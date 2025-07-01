@@ -13,4 +13,5 @@ export interface SpcSubgroupListRequestDTO extends BaseRequestDTO {
     stepOrder?: number;
     stepOrderSub?: number;
     workCenter?: string;
+    showSessionUptoDate?: string;
 }
