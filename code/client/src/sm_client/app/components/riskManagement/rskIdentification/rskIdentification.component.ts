@@ -147,6 +147,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.isFromUIConfig = true;
             this.domain.clear();
             this.rskRecord = {};
+            this.oldPartNumber = "";
             this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
         }
@@ -216,6 +217,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.enableDisableField();
             if (this.isFromUIConfig) {
                 this.rskRecord = {};
+                this.oldPartNumber = "";
                 this.uiConfigSetup();
             } else {
                 this.loadCustomElementsData(this.rskRecord);
@@ -497,6 +499,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     getRskRecordForIdentification(): void {
         this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord() ? this.domain.getRskRecord() : {});
+        this.oldPartNumber = this.rskRecord.rskPn;
     }
 
     setDefaultValues(): void {
@@ -560,6 +563,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
+                this.oldPartNumber = this.rskRecord.rskPn;
                 if (this.dmWhereUsedDataChanged) {
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "RSK", this.rskRecord.rsksn, 
                         this.rskRecord.rsksn, this.rskRecord.rskPn);
@@ -767,18 +771,18 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    flowItemMasterCustomDataToRskRec(flowableCustomElementsData: any[]): void {
-        // Transform the data to match RskCustomData format expected by parent method
-        const rskCustomDataArray: any[] = flowableCustomElementsData.map(customElement => ({
-            elementId: customElement.elementId,
-            textValue: customElement.textValue,
-            numberValue: customElement.numberValue,
-            dateValue: customElement.dateValue,
-            textMtsn: customElement.textMtsn,
-            attachmentGrp: customElement.attachmentGrp
-        }));
+    flowItemMasterCustomDataToRskRec(flowableCustomElementsData) {
+        let customElementIdArray = [];
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    customElementIdArray.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
         
-        this.assignCustomDataToElement(rskCustomDataArray, true);
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, true, true);
     }
 
     

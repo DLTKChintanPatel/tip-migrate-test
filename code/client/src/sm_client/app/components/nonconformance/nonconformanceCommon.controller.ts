@@ -1199,8 +1199,10 @@ export class NonconformanceCommonController extends BaseComponentController {
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
-                            case 'receiverInterface':
                                 customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                break;
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
@@ -1239,6 +1241,8 @@ export class NonconformanceCommonController extends BaseComponentController {
                                             value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                         }
                                     }
+                                } else if(value.attachmentSettings) {
+                                    value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
@@ -1256,6 +1260,14 @@ export class NonconformanceCommonController extends BaseComponentController {
                                 break;
                             default:
                                 break;
+                        }
+                    } else if(typeof value.elementId == "number" && this.customElementData[value.elementId] && !dataFromDb.find(item => item.elementId === value.elementId)) {
+                        this.customElementData[value.elementId] = null;
+                        if(value.attachmentSettings) {
+                            value.attachmentSettings.attachmentGrp = 0;
+                        }
+                        if(value.elementType == "radiogroup") {
+                            this.customElementData[ value.elementId ] = this.lookUpUIElementById.get(value.elementId).defaultSelectedOption;
                         }
                     }
                 }

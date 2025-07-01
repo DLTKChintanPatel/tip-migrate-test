@@ -952,8 +952,10 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
-                            case 'radiogroup':
                                 customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
@@ -964,14 +966,14 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                                         this.customElementMemoUpdating = true;
                                         if (isfromOtherModule) {
                                             this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
-                                                element.memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
+                                                element.memoTextOriginal = "";
                                                 customElementData[dataFromDb[i].elementId] = data.text;
                                                 this.customElementMemoUpdating = false;
                                             });
                                         } else {
                                             this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                                 customElementData[ dataFromDb[i].elementId ] = data.text;
-                                                element.memoTextOriginal = lodash.cloneDeep(customElementData[ dataFromDb[i].elementId ]);
+                                                element.memoTextOriginal = "";
                                                 this.customElementMemoUpdating = false;
                                             });
                                         }
@@ -992,6 +994,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                                             element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                         }
                                     }
+                                } else if(element.attachmentSettings) {
+                                    element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
@@ -1010,10 +1014,16 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                             default:
                                 break;
                         }
+                    } else if(typeof element.elementId == "number" && customElementData[element.elementId] && !dataFromDb.find(item => item.elementId === element.elementId)) {
+                        customElementData[element.elementId] = null;
+                        if(element.attachmentSettings) {
+                            element.attachmentSettings.attachmentGrp = 0;
+                        }
                     }
                 }
             }
         }
+
         return customElementData;
     }
 

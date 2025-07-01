@@ -4651,6 +4651,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     /** bindDataToScreen binds the NC information to the UI: Fields, grids and the NC Objective attachment bar. */
     bindDataToScreen(): void {
         this.ncRecord = this.ncData.ncRecord ? this.ncData.ncRecord : this.ncRecord;
+        this.loadedPn = this.ncRecord.ncPn;        
         this.populateCodes();
         // getDefaultContacts
         if (this.userData.restrictSupplier) {
@@ -5588,7 +5589,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.unitOfMeasure = this.ncRecord.unitOfMeasure ? this.ncRecord.unitOfMeasure : rec.unitOfMeasure;
             this.ncRecord.productGroup = this.ncRecord.productGroup ? this.ncRecord.productGroup : rec.prodGroup;
             this.ncRecord.productSubgroup = this.ncRecord.productSubgroup ? this.ncRecord.productSubgroup : rec.productSubgroup;
-            this.loadedPn = this.ncRecord.ncPn;
             this.ncRecord.ncDrawNum = this.ncRecord.ncDrawNum ? this.ncRecord.ncDrawNum : rec.drawingNumber;
             this.ncRecord.ncPnCost = this.ncRecord.ncPnCost ? this.ncRecord.ncPnCost : rec.partStdCost;
         } else {
@@ -5609,7 +5609,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.unitOfMeasure = rec.unitOfMeasure;
             this.ncRecord.productGroup = rec.prodGroup;
             this.ncRecord.productSubgroup = rec.productSubgroup;
-            this.loadedPn = this.ncRecord.ncPn;
             this.ncRecord.ncDrawNum = rec.drawingNumber;
             this.ncRecord.ncPnCost = rec.partStdCost;
         }
@@ -7184,6 +7183,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (value) {
             this.findPartNumberDetails();
         }
+        this.loadedPn = this.ncRecord.ncPn;
     }
 
     holdNc(): void {

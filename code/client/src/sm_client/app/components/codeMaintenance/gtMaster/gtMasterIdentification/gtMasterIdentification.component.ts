@@ -2656,7 +2656,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                         this.partInfoFromItemMaster(data?.itemMaster);
                         // Handle flowable custom elements if they exist
                         if (data.flowableCustomElements && data.flowableCustomElements.length > 0) {
-                            this.flowItemMasterCustomDataToGtRec(data.flowableCustomElements);
+                            this.flowItemMasterCustomDataToGTRec(data.flowableCustomElements);
                         }
                     }
                 });
@@ -2668,21 +2668,18 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.domain.gtMaster.partRevision = partNumberInfo.partRevision;
     }
 
-    flowItemMasterCustomDataToGtRec(flowableCustomElementsData: any[]): void {
-       
-        // Transform flowable elements to GtCustomData format
-        const gtCustomDataArray: any[] = flowableCustomElementsData.map(customElement => ({
-            elementId: customElement.elementId,
-            textValue: customElement.textValue,
-            numberValue: customElement.numberValue,
-            dateValue: customElement.dateValue,
-            textMtsn: customElement.textMtsn,
-            attachmentGrp: customElement.attachmentGrp
-        }));
+    flowItemMasterCustomDataToGTRec(flowableCustomElementsData) {
+        let customElementIdArray = [];
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    customElementIdArray.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
         
-        // Call existing parent method to assign custom data
-        this.assignCustomDataToElement(gtCustomDataArray, true);
-       
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, true, true);
     }
 
     showWarningMessage(message: string) {

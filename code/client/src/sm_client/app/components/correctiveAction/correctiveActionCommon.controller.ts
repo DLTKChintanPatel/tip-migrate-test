@@ -490,7 +490,16 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
     
     /** Clears the values for custom data elements */
-    clearCustomDataElementValues(elementIdList?: any) {
+    clearCustomDataElementValues(elementIdList?: any, shouldClearAllCsutomElements?: boolean) {
+        elementIdList = [];
+        if (this.lookUpUIElementById) {
+            for (var value of this.lookUpUIElementById.values()) {
+                if (value && value.isCustomElement) {
+                    elementIdList.push(value.elementId as number);
+                }
+            }
+        }
+
         for (let i = 0; i < elementIdList.length; i++) {
             if(this.lookUpUIElementById) {
                 this.lookUpUIElementById.forEach((value: TipQaUiElement, key: TipQaUiElementId) => {
@@ -546,8 +555,10 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                 case 'input':
                                 case 'checkbox':
                                 case 'dropdown':
-                                case 'radiogroup':
                                     customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                    break;
+                                case 'radiogroup':
+                                    this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                     break;
                                 case 'textarea':
                                 case 'attachmentbarWithTextarea':  
@@ -557,13 +568,13 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                         } else {
                                             if (isfromOtherModule) {
                                                 this.getMemoTextByMtsnFromOtheModule( dataFromDb[i].textMtsn, moduleName).then( data => {
-                                                    value.memoTextOriginal = lodash.cloneDeep(customElementData[ dataFromDb[i].elementId ]);
+                                                    value.memoTextOriginal = "";
                                                     customElementData[ dataFromDb[i].elementId ] = data.text;
                                                 });
                                             } else {
                                                 this.getMemoTextByMtsn( dataFromDb[i].textMtsn).then( data => {
                                                     customElementData[ dataFromDb[i].elementId ] = data.text;
-                                                    value.memoTextOriginal = lodash.cloneDeep(customElementData[ dataFromDb[i].elementId ]);
+                                                    value.memoTextOriginal = "";
                                                 });
                                             }
                                         }
@@ -573,7 +584,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                     if ( dataFromDb[i].attachmentGrp ) {
                                         if ( !validationOnly ) {
                                             if (isfromOtherModule) {
-                                                this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                                let fromModule = moduleName == "NC" ? "CA" : moduleName;
+                                                this.copyAttachmentFromSourceModuleToDestModule(fromModule, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                                     "CA", this.userData.businessUnit).then(data => {
                                                         value.attachmentSettings.attachmentGrp = data;
                                                 });
@@ -581,6 +593,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                                 value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                             }
                                         }
+                                    } else if(value.attachmentSettings) {
+                                        value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                     }
                                     break;
                                 case 'number':
