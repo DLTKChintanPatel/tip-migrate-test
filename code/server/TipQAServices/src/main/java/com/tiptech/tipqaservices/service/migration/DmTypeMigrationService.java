@@ -19,6 +19,7 @@ import com.tiptech.tipqaservices.dto.migration.ImportTracker;
 import com.tiptech.tipqaservices.dto.migration.RecordAndStatus;
 import com.tiptech.tipqaservices.dto.migration.ResultantMigrationDTO;
 import com.tiptech.tipqaservices.enums.MigrationEnums;
+import com.tiptech.tipqaservices.service.BusinessUnitService;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import com.tiptech.tipqaservices.service.MemoService;
 import com.tiptech.tipqaservices.service.UtilService;
@@ -79,6 +80,9 @@ public class DmTypeMigrationService extends BaseMigrationService {
 
     @Autowired
     DateUtils dateUtils;
+
+    @Autowired
+    BusinessUnitService businessUnitService;
 
     private static String getKey(String dmType) {
         return dmType;
@@ -339,6 +343,10 @@ public class DmTypeMigrationService extends BaseMigrationService {
         dmType.setCommentsMtsn(saveMemoHtml(businessUnit, dmTypeMigrationDTO.getDmTypeCommentText()));
         dmType.setAttachmentGrp(attachmentMigrationService.importAttachmentGrp(importTracker, dmType.getAttachmentGrp(), "DM", srcBusinessUnit, dmType.getBusinessUnit()));
         dmType.setAutoAssignDocOwner(validateApprovalGroupOrLoginId(importTracker.getRecordMapForImport().getApprovalGroupsMap(), dmType.getAutoAssignDocOwner(), importTracker));
+        
+        // Duplicate validation for import to prevent duplicate DM Type names across MBU/CBU
+        validateDuplicateDmTypeForImport(dmType);
+        
         dmTypeDAO.saveOrUpdateDmType(dmType);
         importTracker.logSaveSuccessful(recordType, getRecordDetails(dmType), operationType);
     }
@@ -420,4 +428,28 @@ public class DmTypeMigrationService extends BaseMigrationService {
         }
         return memoService.saveMemoHtml("DM", businessUnit, htmlText, 0L);
     }
+
+    /**
+     * Validates that a DM Type being imported doesn't create duplicate names across MBU/CBU business units.
+     * This prevents the import functionality from bypassing the duplicate validation that exists in the normal save flow.
+     */
+     private void validateDuplicateDmTypeForImport(DmType dmType) throws Exception {
+         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(dmType.getBusinessUnit());
+         // Check for existing DM Type with the same code across all related business units
+         List<DmType> existingDmTypes = dmTypeDAO.getDmTypeDocumentList(businessUnits, dmType.getDmTypeCode(), null);
+        
+         if (!existingDmTypes.isEmpty()) {
+             // Check if any existing DM Type is in a different business unit than the one being imported
+             for (DmType existing : existingDmTypes) {
+                 if (!existing.getBusinessUnit().equals(dmType.getBusinessUnit())) {
+                     // Found duplicate name in a different business unit (MBU vs CBU)
+                     String errorMessage = String.format(
+                         "Cannot import DM Type '%s' - duplicate name exists in business unit '%s'. ",
+                         dmType.getDmTypeCode(), existing.getBusinessUnit()
+                     );
+                     throw new Exception(errorMessage);
+                 }
+             }
+         }
+     }
 }

@@ -137,7 +137,6 @@ export class ipInspectResultService {
     }
 
     registerSpcNumResults(params: SpcNumResultsRegisterRequestDTO) {
-       //return this.angularDataService.registerSpcNumResults(request).then(result => result.data);
         return this.angularDataService.registerSpcNumResults(params).pipe(
             map(response => response.body)
         );

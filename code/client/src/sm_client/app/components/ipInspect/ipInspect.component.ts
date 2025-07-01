@@ -1853,36 +1853,36 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 }
             }
             for ( let key in this.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById.get(key)) {
+                if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById.get(+key)) {
                     let data: NcCustomElementDataDTO = {};
-                    data.elementId = parseInt(key);
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch ( this.lookUpUIElementById.get(key).elementType ) {
+                    data.elementId = +key;
+                    data.guiElementsFk = this.lookUpUIElementById.get(+key).guiElementsPk;
+                    switch ( this.lookUpUIElementById.get(+key).elementType ) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = this.customElementData[key];
+                            data.textValue = this.customElementData[+key];
                             break;
                         case 'checkbox':
-                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
+                            data.textValue = (this.customElementData[+key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
+                            data.memoText = this.customElementData[+key];
+                            if (data.memoText != this.lookUpUIElementById.get(+key).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if ( this.lookUpUIElementById.get(+key).attachmentSettings && this.lookUpUIElementById.get(+key).attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(+key).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number( this.customElementData[key] );
+                            data.numberValue = Number( this.customElementData[+key] );
                             break;
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailed( frmtDateToDate(this.customElementData[key], true )) : null;
+                            data.dateValue = this.customElementData[+key] ? dateToFrmtDateDetailed( frmtDateToDate(this.customElementData[+key], true )) : null;
                             break;
                         case 'timeControlled'://TODO
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;

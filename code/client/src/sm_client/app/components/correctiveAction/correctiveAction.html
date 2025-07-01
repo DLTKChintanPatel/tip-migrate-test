@@ -55,8 +55,8 @@
                 *ngIf = "!hidden()"
                 [lang]= "vari[0]"
                 [currentGridState] = "domain.gridStateInfo"
-                [allowPrevious] = "allowPrev()"
-                [allowNext] = "allowNext()"
+                [allowPrevious] = "!isEditingRecord()"
+                [allowNext] = "!isEditingRecord()"
                 (onNavigation) = "navigationClicked($event)"
             ></tip-nav-bar>
 
@@ -339,7 +339,7 @@
                                 <div class="col-sm-12">
                                     <input id='correctiveAction1' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCurCa"
                                     (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:0')" />
-                                    <label>{{vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION}}</label>
+                                    <label>{{vari[0].PRINT_CURRENT_RECORD}}</label>
                                 </div>
                             </div>
                             <div class="row">
