@@ -24,11 +24,12 @@ import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../../utils/
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
 import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
+import { OperationCodeCommonController } from './operationCodeCommon.controller';
 @Component({
 	selector: 'operation-code',
     templateUrl: './operationCode.html'
   })
-export class OperationCodeComponent extends  BaseComponentController implements OnInit, OnDestroy {
+export class OperationCodeComponent extends  OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeservice : OperationCodeService;
     angularDataService : AngularDataService;
     vari : any[];
@@ -296,6 +297,10 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     }
 
     createNewOperationCode() {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.domain.dispatchEvent("SET_SCREEN_VIEW_ONLY");
+            return;
+        }
         this.domain.isNewOperationCodeMode = true;
 
         //oopCodeScope and state.go??
@@ -308,6 +313,10 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     }
 
     triggerDelete() {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.domain.dispatchEvent("SET_SCREEN_VIEW_ONLY");
+            return;
+        }
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         showModal('#operationCodeDeleteWarningModel');
         //angular.element("#operationCodeDeleteWarningModel").modal("show");
@@ -326,6 +335,10 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     }
 
     openCopyOperationModal() {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.domain.dispatchEvent("SET_SCREEN_VIEW_ONLY");
+            return;
+        }
         if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode) {
             this.newOperationCode = "";
             this.newOperationCodeDesc = "";
@@ -473,6 +486,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         || this.domain.currentSelectedOperationRecord.commonOperation == "T"
         || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
         || (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'))
+        || (this.isFromMfgPlan && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus());
         ;
     }
 
@@ -486,6 +500,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         || (objectIsEmpty(this.mdManufacturingPlanDomain) ? false : objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord) ? false : this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW")
         || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
         || (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'))
+        || (this.isFromMfgPlan && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus());
         ;
     }
 
