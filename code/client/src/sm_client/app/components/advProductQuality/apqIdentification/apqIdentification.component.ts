@@ -71,6 +71,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     originalPONumber: string;
     originalPOLineNumber: number;
     originalReleaseNumber: number;
+    loadedApqPn: string;
 
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
@@ -264,6 +265,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     getApqRecordForIdentification() {
         this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord() ? this.domain.getApqRecord() : {});
+        this.loadedApqPn = this.apqRecord.apqPn;
     }
 
     getCombinedArrayOfAllSection() {
@@ -699,7 +701,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.updateSiteCode(false);
             this.updateSupplierAndSiteCodeField(false, this.apqRecord);
             this.loadPartNumberDetails(this.apqRecord.apqPn);
-            this.partNumberChanged();
+            this.partNumberChanged(true);
             this.focusId = "apqPo";
             this.doFocus();
         }
@@ -748,7 +750,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.partInfoFromItemMaster(selectedRow[0]);
         }
-        this.partNumberChanged();
+        this.partNumberChanged(true);
         this.focusId = "apqPn";
         this.doFocus();
     }
@@ -969,10 +971,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     lookupPartNumber () {
         if (this.apqRecord && this.apqRecord.apqPn) {
-            this.loadPartNumberDetails(this.apqRecord.apqPn)
-                .then(() => this.partNumberChanged());
+            this.loadPartNumberDetails(this.apqRecord.apqPn).then(() => {
+                this.partNumberChanged(true);
+            });
         } else {
             this.partInfoFromItemMaster({});
+            this.loadedApqPn = "";
         }
     }
 
@@ -1281,7 +1285,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "dataSource":          this.apqRecord,
                 "bindValue":               "apqPn",
                 "ngClickEvent":        this.openPartNumberFindForm.bind(this),
-                "ngChangeEvent":       this.partNumberChanged.bind(this),
+                "ngChangeEvent":       this.partNumberChanged.bind(this, false),
                 "ngBlurEvent":         this.lookupPartNumber.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       true,
@@ -1773,10 +1777,51 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
 
-    partNumberChanged(): void {
+    partNumberChanged(shouldDoFlowOver: boolean): void {
         this.dmWhereUsedDataChanged = true;
         this.dataModified();
+
+        if(shouldDoFlowOver) {
+            this.flowOverCustomElementFromItemMaster();
+        }
     }
+
+    flowOverCustomElementFromItemMaster(): void {
+        if (this.apqRecord && this.apqRecord.apqPn && this.apqRecord.apqPn != this.loadedApqPn) {
+            this.handleFlowableCustomElementFromItemMaster(this.apqRecord.apqPn);
+            this.loadedApqPn = this.apqRecord.apqPn;
+        }
+    }
+
+    handleFlowableCustomElementFromItemMaster(partNumber) {
+        let params = {
+            "partNumber":                  partNumber,
+            "businessUnit":                this.userData.businessUnit,
+            "fetchFlowableCustomElements": true
+        };
+        this.tipSharedService.angularDataService.getItemMaster(params).subscribe(data => {
+            if (data.body.message) {
+               this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.body.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.body.itemMaster && data.body.flowableCustomElements && data.body.flowableCustomElements.length > 0) {
+                this.flowItemMasterCustomDataToApqRec(data.body.flowableCustomElements);
+            }
+        });
+    }
+
+    flowItemMasterCustomDataToApqRec(flowableCustomElementsData) {
+        let customElementIdArray = [];
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    customElementIdArray.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
+        
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, true, true);
+    }
+
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -1825,8 +1870,9 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.updateSiteCode(false);
         if (data.partNumber && data.partNumber !== this.apqRecord.apqPn) {
             this.apqRecord.apqPn = data.partNumber;
+            this.loadedApqPn = this.apqRecord.apqPn;
             this.loadPartNumberDetails(this.apqRecord.apqPn);
-            this.partNumberChanged();
+            this.partNumberChanged(true);
         }
     }
 
@@ -1847,6 +1893,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     clearPartNumberAndRelatedFields() {
         this.apqRecord.apqPn = "";
+        this.loadedApqPn = this.apqRecord.apqPn;
         this.apqRecord.partDescription = "";
         this.apqRecord.mfgPartNumber = "";
         this.apqRecord.apqCommodity = "";
