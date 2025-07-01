@@ -113,6 +113,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
     adaptiveLayoutRunData: any;
     zoomAndPanRunChart: any;
     adaptiveLayoutRunDataExpanded: any;
+    chartYAxisPadding: number = 0.02;
     domainStandalone: SpcPastResultsCodeDomain;
     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, spcPastResultsCodeDomain:SpcPastResultsCodeDomain){
          this.domain = spcPastResultsDomain;
@@ -585,8 +586,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         }
         this.adaptiveLayoutHistogramBinsExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.histogramChartComponent.instance.render();
-            this.histogramChartExpandedComponent.instance.render();
+            this.histogramChartComponent?.instance.render();
+            this.histogramChartExpandedComponent?.instance.render();
         }, 10);
     }
     isHistogramBinsEmpty () {
@@ -759,8 +760,10 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         const yValues = this.rangeData.map(p => p.y);
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
+        const yRange = maxY - minY;
+        const padding = yRange * this.chartYAxisPadding;
         this.valueAxisRangeData = {
-            "visualRange": [minY, maxY],
+            "visualRange": [minY - padding, maxY + padding],
             "valueMarginsEnabled": false,
             "constantLines": constantLines
         };
@@ -778,8 +781,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
 
         this.adaptiveLayoutRangeDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.rangeChartComponent.instance.render();
-            this.rangeChartExpandedComponent.instance.render();
+            this.rangeChartComponent?.instance.render();
+            this.rangeChartExpandedComponent?.instance.render();
         }, 10);
     }
 
@@ -867,8 +870,10 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         const yValues = this.runData.map(p => p.y);
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
+        const yRange = maxY - minY;
+        const padding = yRange * this.chartYAxisPadding;
         this.valueAxisRunData = {
-            "visualRange": [minY, maxY],  
+            "visualRange": [minY - padding, maxY + padding],  
             "valueMarginsEnabled": false, 
             "constantLines": runChartConstantLines
         };
@@ -886,8 +891,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         };
         this.adaptiveLayoutRunDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.runChartComponent.instance.render();
-            this.runChartExpandedComponent.instance.render();
+            this.runChartComponent?.instance.render();
+            this.runChartExpandedComponent?.instance.render();
         }, 10);
     }
 
@@ -1055,8 +1060,10 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         const yValues = this.xbarData.map(p => p.y);
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
+        const yRange = maxY - minY;
+        const padding = yRange * this.chartYAxisPadding;
         this.valueAxisXbarData = {
-            "visualRange": [minY, maxY],
+            "visualRange": [minY - padding, maxY + padding],
             "valueMarginsEnabled": false,
             "constantLines": constantLines
         };
@@ -1074,8 +1081,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         this.adaptiveLayoutXbarDataExtended = { "width": 1000, "height": 600 };
 
         setTimeout(() => {
-            this.xbarChartComponent.instance.render();
-            this.xbarChartExpandedComponent.instance.render();
+            this.xbarChartComponent?.instance.render();
+            this.xbarChartExpandedComponent?.instance.render();
           }, 10);
      } 
 
