@@ -1,27 +1,44 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GManufacturingPlan } from '../../../common/dataservice/domain/gManufacturingPlan.model';
-import { GPlanningApprovalType } from '../../../common/dataservice/domain/gPlanningApprovalType.model';
-import { GPlanningType } from '../../../common/dataservice/domain/gPlanningType.model';
 import { GRouteCode } from '../../../common/dataservice/domain/gRouteCode.model';
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
 import { ManufacturingPlanDTO } from '../../../common/dataservice/dto/manufacturingPlanDTO.model';
-import { RoutingDataResponseDTO } from '../../../common/dataservice/dto/routingDataResponseDTO.model';
 import { RoutingStepRelationResponseDTO } from '../../../common/dataservice/dto/routingStepRelationResponseDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS, MODULE_NAME } from '../../common/enums-angular';
 import { TipAttachmentBarCoreComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar-core.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import lodash from 'lodash';
 
-export type MdManufacturingPlanEventTypes = 'LANGUAGE_READY' |'UPDATE_LANG' | 'GET_MANUFACTURING_PLAN_AUDITS' | 'MANUFACTURING_PLAN_RECORD_CHANGED' | 'SAVE_MANUFACTURING_PLAN_RECORD_CHANGES' | 'CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES' | 'SEND_QB_PREP' | 'PREP_QUERYBUILDER' | 'MASS_UPDATE_WORK_ORDER' | 'ROUTING_CHANGED' | 'ROUTING_CREATE' | 'ROUTING_SAVE' | 'ROUTING_CHANGED' | 'GO_TO_MFG_SPECIFIC_INSTRUCTION' | 'APPROVAL_PARENT_RECORD_CHANGED';
+export type MdManufacturingPlanEventTypes = 'LANGUAGE_READY' |
+    'UPDATE_LANG' | 
+    'GET_MANUFACTURING_PLAN_AUDITS' | 
+    'MANUFACTURING_PLAN_RECORD_CHANGED' | 
+    'SAVE_MANUFACTURING_PLAN_RECORD_CHANGES' | 
+    'CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES' | 
+    'SEND_QB_PREP' | 
+    'PREP_QUERYBUILDER' | 
+    'MASS_UPDATE_WORK_ORDER' | 
+    'ROUTING_CHANGED' | 
+    'ROUTING_CREATE' | 
+    'ROUTING_SAVE' | 
+    'ROUTING_CHANGED' | 
+    'GO_TO_MFG_SPECIFIC_INSTRUCTION' | 
+    'APPROVAL_PARENT_RECORD_CHANGED'|
+    'SET_SCREEN_VIEW_ONLY' | 
+    'REFRESH_RECORD' | 
+    'RECORD_REFRESHED';
 
 const AP = new WeakMap();
 @Injectable({
     providedIn: 'root',
 })
 
-export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturingPlanEventTypes, any> implements DomainInterface{
+export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturingPlanEventTypes, any> implements DomainInterface, RecordLock{
     
     currentSelectedRecord : any;
+    latestManufacturingPlan: ManufacturingPlanDTO;
     recordEdited: boolean;
     isScreenReadOnly: boolean;
     newRecord: boolean;
@@ -73,6 +90,14 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
     selectedRouting: GRouteCode | undefined;
     selectedRoutingIndex: number;
     currentSelectedSpecificInstructionRecord: any;
+    lockedSn: number;
+    recordLockStatusMessage: string;
+    lockedByOther: boolean;
+    topicSubscribers: any[] = [];
+    readonly recordLockModuleCode: string = MODULE_NAME.MFG;
+    usingChildren: boolean;
+    isPlanUpdated: boolean;
+    disableMfgPlanAndAssociatedScreens: boolean;
 
     constructor() {
         super();
@@ -116,6 +141,11 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
         }
         this.alwEditRouteInspStepOnly = false;
         this.allowedOpMethods = [ "I", "S" ];
+        this.lockedSn = 0;
+        this.usingChildren = false;
+        this.latestManufacturingPlan = {};
+        this.isPlanUpdated = false;
+        this.disableMfgPlanAndAssociatedScreens = false;
     }
 
     ifMfgPlanLatest() {
@@ -125,6 +155,29 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
         }
         return isLatest;
     }
+
+    isMfgPlanUpdated() {
+        let isUpdated = false;
+        if (!isObjectNullOrEmpty(this.currentSelectedRecord) && !isObjectNullOrEmpty(this.latestManufacturingPlan)) {
+            isUpdated = this.currentSelectedRecord.planRevision != this.latestManufacturingPlan.latestPlanRevision
+            || this.currentSelectedRecord.planApprovalStatus != this.latestManufacturingPlan.planApprovalStatus;
+        }
+        return isUpdated;
+    }
+
+    getDisableUpdatedPlanStatus(): boolean {
+        return this.disableMfgPlanAndAssociatedScreens;
+    }
+
+    setDisableUpdatedPlanStatus(value: boolean): void {
+        this.disableMfgPlanAndAssociatedScreens = value;
+    }
+
+    setLatestMfgPlan (latestMfgPlan: ManufacturingPlanDTO) {
+        this.latestManufacturingPlan = lodash.cloneDeep(latestMfgPlan);
+    }
+
+
 
     clearFlags() {
         this.recordEdited = false;
@@ -141,5 +194,20 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
         return false;
     }
     
+    setScreenReadOnly(): void {
+        this.dispatchEvent('SET_SCREEN_VIEW_ONLY');
+    }
+
+    resetEditFlags(): void {
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.planCommentsTextEdited = false;
+        this.changeCommentsTextEdited = false;
+        this.sfHeaderTextEdited = false;
+    }
+
+    refreshSelectedRecord(): void {
+        this.dispatchEvent('REFRESH_RECORD');
+    }
    
 }

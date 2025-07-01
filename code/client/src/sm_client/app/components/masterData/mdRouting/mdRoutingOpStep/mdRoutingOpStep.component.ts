@@ -23,12 +23,14 @@ import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { MassUpdateWorkOrderComponent } from './massUpdateWorkOrder/massUpdateWorkOrder.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 
 @Component({
     selector: 'md-routing-op-step',
     templateUrl: './mdRoutingOpStep.html',
 })
-export class MdRoutingOpStepComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;
     messageDialogBoxService: any;
     angularDataService: AngularDataService;
@@ -66,7 +68,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
     gridKey: any;
     opFindFormParams: any;
 
-    constructor(mdRoutingOpStepService : MdRoutingOpStepService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
+    constructor(mdRoutingOpStepService : MdRoutingOpStepService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent, public notificationService: NotificationService){
         super("mdRoutingOpStep", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
@@ -127,23 +129,37 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             self.domain.isRouteReadOnly = (self.domain.routingData.routeCode &&
                 self.domain.routingData.routeCode.planNumber &&
                 self.domain.routingData.routeCode.planNumber > 0) || false;
-                if (this.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+            if (this.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
                 self.domain.screenIsViewOnly = true;
-                } else {
+            } else {
                 self.domain.screenIsViewOnly = false;
-                }
-                self.opStepListGridData = self.domain.routingData.operationSteps;
-                self.fillOpCodeDesc();
-                let dataGrid = this.opStepGridListComponent.getGridInstance();
-                self.updateColumnEditOption(self, dataGrid);
-                if (self.opStepListGridData.length > 0) {
-                    self.selectedStepIndex = 0;
-                    self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-                    self.opRecordedEdited = false;
-                    dataGrid.selectRows(self.selectedStep, false );
-                }
+            }
+            self.opStepListGridData = self.domain.routingData.operationSteps;
+            self.fillOpCodeDesc();
+            let dataGrid = this.opStepGridListComponent.getGridInstance();
+            self.updateColumnEditOption(self, dataGrid);
+            if (self.opStepListGridData.length > 0) {
+                self.selectedStepIndex = 0;
+                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                 self.opRecordedEdited = false;
+                dataGrid.selectRows(self.selectedStep, false);
+            }
+            self.opRecordedEdited = false;
+            self.lockStatusCheck(self.domain.routingData.routeCode.grouteCodePk, self.notificationService, self.domain);
+        });
 
+        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+            this.domain.screenIsViewOnly = true;
+            this.domain.isRouteReadOnly = true;
+            let dataGrid = this.opStepGridListComponent.getGridInstance();
+            this.updateColumnEditOption(this, dataGrid);
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            console.log('Record Refreshed');
+            self.opStepListGridData = self.domain.routingData.operationSteps;
+            self.fillOpCodeDesc();
+            //this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
     }
@@ -158,6 +174,9 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
 
     ngAfterViewInit(): void{
         this.opStepGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.opStepListGenericName, this.opStepGridListComponent.getGridInstance());
+        if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+            this.lockStatusCheck(this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
+        }
     }
 
     updateColumnEditOption(self, dataGrid) {
@@ -213,7 +232,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         if (this.selectedStep == null || this.saveStepRelation()) {
             var self = this;
             //this.domain.recordEdited = true;
-            this.opRecordedEdited = true;
+            this.recordEdited();
             this.opNewRecord = true;
             //gridAddRow(this.gridListContainer);
             let params = {
@@ -327,10 +346,14 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
 
         this.opRecordedEdited = false;
         this.opNewRecord = false;
+        if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+            this.unlockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
+        }
     }
 
     deleteStepRelation(confirm?) {
         if (confirm) {
+            this.lockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
             this.opStepListGridData.splice(this.selectedStepIndex, 1);
             if (this.opStepListGridData.length > 0) {
                 if (this.selectedStepIndex == 0) {
@@ -387,6 +410,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 "operationSteps": this.opStepListGridData
             };
             this.oldRouteCode = lodash.cloneDeep(this.domain.routingData.routeCode);
+            let routingPrevSn = this.domain.routingData.routeCode.grouteCodePk;
             this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
                 .subscribe(data => {
                     $log.info('routingList: ', data);
@@ -417,6 +441,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                         this.fillOpCodeDesc();
                         this.openMassUpdate();
+                        this.resetRecordSubscription(routingPrevSn, this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
                     }
                 });
         }
@@ -431,6 +456,9 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.cancelStepRelation();
+                if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+                    this.unlockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
+                }
             } 
         });
     }
@@ -644,7 +672,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                             self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
                         }
                         e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
+                        self.recordEdited();
                     };
                 } else if ( e.dataField == 'deptCode' ) {
                     e.editorElement.classList.add( "uppercase" );
@@ -654,7 +682,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                             self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
                         }
                         e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
+                        self.recordEdited();
                     };
                 } else if ( e.dataField === 'operationHours' ) {
                     e.editorOptions.readOnly = !canEditStep;
@@ -664,12 +692,12 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                         }
                         e.setValue(args.value ? args.value : '');
                         e.row.data.operationHours = e.value;
-                        self.opRecordedEdited = true;
+                        self.recordEdited();
                     };
                     e.editorOptions.onKeyUp = function ( args ) {
                         let validValue = self.makeValidFloatingPointData(args.event.target.value, 6, 4);
                         args.event.target.value = validValue;
-                        self.opRecordedEdited = true;
+                        self.recordEdited();
                     };
                 } else if ( e.dataField == 'workCenter' ) {
                     e.editorElement.classList.add( "uppercase" );
@@ -678,7 +706,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                         if (!self.opRecordedEdited) {
                             self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
                         }
-                        self.opRecordedEdited = true;
+                        self.recordEdited();
                         e.row.data.workCenter = args.value.toUpperCase();
                         let params = {
                             "workCenter":   e.row.data.workCenter,
@@ -704,7 +732,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                             self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
                         }
                         e.setValue(args.value);
-                        self.opRecordedEdited = true;
+                        self.recordEdited();
                     };
 
                     if (e.dataField == "altOperation") {
@@ -1124,7 +1152,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             this.gridKey.businessUnit = this.userData.businessUnit;
             this.gridKey.opcodeRevision = rows[0].revision;
             this.gridKey.goperationHistPk = rows[0].goperationHistPk;
-            this.opRecordedEdited = true;
+            this.recordEdited();
             this.gridKey.origBusinessUnit = rows[0].businessUnit;
         }
     }
@@ -1180,7 +1208,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
             }
             this.gridKey.workCenter = data[0].workCenter;
-            this.opRecordedEdited = true;
+            this.recordEdited();
         }
     }
 
@@ -1210,7 +1238,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
             }
             this.gridKey.deptCode = rows[0].deptCode;
-            this.opRecordedEdited = true;
+            this.recordEdited();
         }
     }
 
@@ -1225,6 +1253,9 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
                 }
+                if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+                    this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk,this.notificationService , this.domain);
+                }
                 break;
             case "tip:download":
                 doLogout = false;
@@ -1236,6 +1267,12 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             case "tip:logout":
                 $log.info("unloadHandler");
                 doLogout = false;
+                if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+                    if (this.domain.lockedSn > 0) {
+                        this.unlockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
+                    }
+                    this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk,this.notificationService , this.domain);
+                }
                 break;
         }
         return doLogout;
@@ -1302,7 +1339,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         options.setValue(e.value ? e.value.toUpperCase() : '');
         options.data.operationCode = e.value ? e.value.toUpperCase() : '';
         this.fillRowOpCodeDesc(options.data);
-        this.opRecordedEdited = true;
+        this.recordEdited();
     }
 
     onTemplateNameValueChangedDeptCode(e: ValueChangedEvent, options: ColumnEditCellTemplateData){
@@ -1311,7 +1348,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         }
         options.setValue(e.value ? e.value.toUpperCase() : '');
         options.data.deptCode = e.value ? e.value.toUpperCase() : '';
-        this.opRecordedEdited = true;
+        this.recordEdited();
     }
 
     onTemplateNameValueChangedWorkCenter(e: ValueChangedEvent, options: ColumnEditCellTemplateData){
@@ -1320,7 +1357,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         }
         options.setValue(e.value ? e.value.toUpperCase() : '');
         options.data.workCenter = e.value ? e.value.toUpperCase() : '';
-        this.opRecordedEdited = true;
+        this.recordEdited();
     }
 
     onTemplateNameValueChangedStepOrder(e: ValueChangedEvent, options: ColumnEditCellTemplateData){
@@ -1329,7 +1366,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         }
         options.setValue(e.value ? e.value : '');
         options.data.stepOrderDesc = e.value ? e.value : '';
-        this.opRecordedEdited = true;
+        this.recordEdited();
     }
 
     onTemplateNameValueChangedReworkType(e: ValueChangedEvent){
@@ -1337,7 +1374,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
         }
         this.selectedStep.reworkType = e.value ? e.value.toUpperCase(): '';
-        this.opRecordedEdited = true;
+        this.recordEdited();
     }
 
     onTemplateNameValueChangedPriorityOverrideType(e: ValueChangedEvent){
@@ -1345,7 +1382,14 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
         }
         this.selectedStep.priorityOverrideType = e.value ? e.value.toUpperCase() : '';
+        this.recordEdited();
+    }
+
+    recordEdited(): void {
         this.opRecordedEdited = true;
+        if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+            this.lockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
+        }
     }
 }
 

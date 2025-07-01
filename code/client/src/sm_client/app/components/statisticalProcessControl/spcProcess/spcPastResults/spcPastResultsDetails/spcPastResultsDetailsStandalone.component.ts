@@ -113,6 +113,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
     adaptiveLayoutRunData: any;
     zoomAndPanRunChart: any;
     adaptiveLayoutRunDataExpanded: any;
+    chartYAxisPadding: number = 0.02;
     domainStandalone: SpcPastResultsCodeDomain;
     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, spcPastResultsCodeDomain:SpcPastResultsCodeDomain){
          this.domain = spcPastResultsDomain;
@@ -479,6 +480,12 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             } else {
                 this.runRange = [ 0, this.pointData.length - 1 ];
             }
+            
+            // Convert x to string for discrete bar alignment (removes bar gaps)
+            this.histogramBins = this.histogramBins.map(bin => ({
+                ...bin,
+                "x": parseFloat(bin.x.toFixed(3)).toString()
+            }));
         }
         this.configCharts();
     }
@@ -539,10 +546,18 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         this.commonSeriesSettingsHistogramBins = {
             "argumentField": "x",
             "valueField":    "y",
-            "type":          'line',
+            "type":          'bar',
             "hoverMode":     "allArgumentPoints",
             "selectionMode": "allArgumentPoints",
-            "color":         "#00ced1"
+            "color":         "#00ced1",
+            "barPadding":    0,
+            "point": {
+                "border": {
+                "color": "#0395ab",
+                "visible": true,
+                "width": 1
+                }
+            }
         };
         this.legendHistogramBins = {
             "verticalAlignment":   "bottom",
@@ -554,11 +569,11 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                 "name":       'YAXIS',
                 "valueField": 'y',
                 "tagField":   'extraData',
-                "type":       'line'
+                "type":       'bar'
             }
         ];
         this.argumentAxisHistogramBins = {
-            "visualRange":   [ this.histogramXMin, this.histogramXMax ],
+            "type": "discrete", 
             "constantLines": histogramConstantLines
         };
         this.valueAxisHistogramBins = {
@@ -571,8 +586,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         }
         this.adaptiveLayoutHistogramBinsExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.histogramChartComponent.instance.render();
-            this.histogramChartExpandedComponent.instance.render();
+            this.histogramChartComponent?.instance.render();
+            this.histogramChartExpandedComponent?.instance.render();
         }, 10);
     }
     isHistogramBinsEmpty () {
@@ -733,11 +748,23 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                 "type":       'line'
             }
         ];
+        const xValues = this.rangeData.map(p => p.x);
+        const minX = Math.min(...xValues);
+        const maxX = Math.max(...xValues);
         this.argumentAxisRangeData = {
-            "visualRange": this.subgroupRange
+            "visualRange": [minX, maxX],
+            "visualRangeUpdateMode": "reset",
+            "valueMarginsEnabled": false
         };
+
+        const yValues = this.rangeData.map(p => p.y);
+        const maxY = Math.max(...yValues);
+        const minY = Math.min(...yValues);
+        const yRange = maxY - minY;
+        const padding = yRange * this.chartYAxisPadding;
         this.valueAxisRangeData = {
-            "visualRange":   [ this.rangeGraphMin, this.rangeGraphMax ],
+            "visualRange": [minY - padding, maxY + padding],
+            "valueMarginsEnabled": false,
             "constantLines": constantLines
         };
         this.customizePointRangeData = (point) => {
@@ -754,16 +781,14 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
 
         this.adaptiveLayoutRangeDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.rangeChartComponent.instance.render();
-            this.rangeChartExpandedComponent.instance.render();
+            this.rangeChartComponent?.instance.render();
+            this.rangeChartExpandedComponent?.instance.render();
         }, 10);
     }
 
 
     configRunChart() {
-        let self = this;
         let specMax = this.specMax;
-        let target = this.target;
         let specMin = this.specMin;
 
         let runChartConstantLines:any[] = [];
@@ -832,13 +857,27 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                 "type":       'line'
             }
         ];
+
+        const xValues = this.runData.map(p => p.x);
+        const minX = Math.min(...xValues);
+        const maxX = Math.max(...xValues);
         this.argumentAxisRunData = {
-            "visualRange": this.runRange
+            "visualRange": [minX, maxX],
+            "visualRangeUpdateMode": "reset",
+            "valueMarginsEnabled": false
         };
+
+        const yValues = this.runData.map(p => p.y);
+        const maxY = Math.max(...yValues);
+        const minY = Math.min(...yValues);
+        const yRange = maxY - minY;
+        const padding = yRange * this.chartYAxisPadding;
         this.valueAxisRunData = {
-            "visualRange":   [ this.runGraphMin, this.runGraphMax ],
+            "visualRange": [minY - padding, maxY + padding],  
+            "valueMarginsEnabled": false, 
             "constantLines": runChartConstantLines
         };
+
         this.customizePointRunData = (point) => {
             return { "color": point.value < specMin || point.value > specMax ? '#ff0000' : '#00ced1' };
         };
@@ -852,8 +891,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         };
         this.adaptiveLayoutRunDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.runChartComponent.instance.render();
-            this.runChartExpandedComponent.instance.render();
+            this.runChartComponent?.instance.render();
+            this.runChartExpandedComponent?.instance.render();
         }, 10);
     }
 
@@ -1009,11 +1048,23 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                 "type":       'line'
             }
         ];
+        const xValues = this.xbarData.map(p => p.x);
+        const minX = Math.min(...xValues);
+        const maxX = Math.max(...xValues);
         this.argumentAxisXbarData = {
-            "visualRange": this.subgroupRange
+            "visualRange": [minX, maxX],
+            "visualRangeUpdateMode": "reset",
+            "valueMarginsEnabled": false
         };
+
+        const yValues = this.xbarData.map(p => p.y);
+        const maxY = Math.max(...yValues);
+        const minY = Math.min(...yValues);
+        const yRange = maxY - minY;
+        const padding = yRange * this.chartYAxisPadding;
         this.valueAxisXbarData = {
-            "visualRange":   [ this.xbarGraphMin, this.xbarGraphMax ],
+            "visualRange": [minY - padding, maxY + padding],
+            "valueMarginsEnabled": false,
             "constantLines": constantLines
         };
         this.customizePointXbarData = (point) => {
@@ -1030,8 +1081,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         this.adaptiveLayoutXbarDataExtended = { "width": 1000, "height": 600 };
 
         setTimeout(() => {
-            this.xbarChartComponent.instance.render();
-            this.xbarChartExpandedComponent.instance.render();
+            this.xbarChartComponent?.instance.render();
+            this.xbarChartExpandedComponent?.instance.render();
           }, 10);
      } 
 
@@ -1108,5 +1159,6 @@ export type StandaloneSpcPastResultDetailParams = {
     "workCenter"?:    string,
     "operationCode"?: string,
     "critSn"?:        any[],
-    "workOrder"?:  string
+    "workOrder"?:  string,
+    "showSessionUptoDate"?: string
 }

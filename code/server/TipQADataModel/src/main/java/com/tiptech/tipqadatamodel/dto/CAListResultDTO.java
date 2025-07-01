@@ -99,6 +99,10 @@ public class CAListResultDTO extends Correct{
     private Date dateEffectivenessDue;
 
     private String caProjectDesc;
+
+    private Long totalCount;
+    private String compositeKey;
+    
     public String getWorkCenterDesc() {
         return workCenterDesc;
     }
@@ -870,6 +874,22 @@ public class CAListResultDTO extends Correct{
 
     public void setCaProjectDesc(String caProjectDesc) {
         this.caProjectDesc = caProjectDesc;
+    }
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
     }
     
 }

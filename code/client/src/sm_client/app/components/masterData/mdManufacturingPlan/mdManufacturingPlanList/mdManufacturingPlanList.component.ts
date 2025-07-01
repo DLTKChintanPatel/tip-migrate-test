@@ -18,11 +18,12 @@ import { map } from 'rxjs/operators';
 import { QueryParamsType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import { MdManufacturingPlanComponent } from '../mdManufacturingPlan.component';
 import DataSource from 'devextreme/data/data_source';
+import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommon.controller';
 @Component({
 	selector: 'md-manufacturing-plan-list',
     templateUrl: './mdManufacturingPlanList.html'
 })
-export class MdManufacturingPlanListComponent extends BaseComponentController implements OnInit, OnDestroy  {
+export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy  {
     domain: MdManufacturingPlanDomain;
     mdManufacturingPlanListService: MdManufacturingPlanListService;
     angularDataService: AngularDataService;
@@ -216,9 +217,10 @@ export class MdManufacturingPlanListComponent extends BaseComponentController im
                     || self.domain.currentSelectedRecord.rStatus == 'I' || self.planAccessType != 'E';
                     this.mdManufacturingPlanComponent.getManufacturingPlanRouteCodeData();
                 } else {
+                    self.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(self.domain.currentSelectedRecord);
                     dataGrid.selectRows(this.domain.currentSelectedRecord, false);
                 }
-
+                this.domain.setDisableUpdatedPlanStatus(false);
                 this.mapSource.filter(newFilter ? newFilter : null);
                 this.mapSource.sort(newSortOptions ? newSortOptions : null);
 
@@ -244,6 +246,7 @@ export class MdManufacturingPlanListComponent extends BaseComponentController im
 
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.setDisableUpdatedPlanStatus(false);
                 if (gridDoubleClick(e)) {
                     //this.clearDomainFlags();
                     this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');

@@ -119,3 +119,18 @@ code/server/.scannerwork/*
 code/client/.scannerwork/*
 code/tools/DbUpdater/DBUpdaterApplication/.scannerwork/*
 code/client/src/sm_client/devextreme-license.ts
+
+# Claude Code Review files
+**/.hooks
+**/.claude-code
+CLAUDE.md
+**/.claude
+.mcp.json
+
+# python files of root root directory and virtual environment
+**/.venv
+/*.py
+
+# powershell and bash scripts
+*.ps1
+*.sh

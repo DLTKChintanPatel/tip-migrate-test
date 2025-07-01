@@ -47,6 +47,10 @@ import {ValueChangedEvent} from "devextreme/ui/text_box";
 import { AgentsInfoRequestDTO } from '../../common/dataservice/dto/agentsInfoRequestDTO.model';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RICriteriaRequestDTO } from '../../common/dataservice/dto/rICriteriaRequestDTO.model';
+import { ReceivingInspectionListService } from './receivingInspectionList/receivingInspectionList.service';
+import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { isNullOrUndefined } from '../../utils/objectUtils';
+import { map } from 'rxjs/operators';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -171,7 +175,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     constructor( public receivingInspectionService: ReceivingInspectionService,  public receivingInspectionDomain : ReceivingInspectionDomain, 
-        public notificationService: NotificationService, public tipShardService: TipSharedService) {
+        public notificationService: NotificationService, public tipShardService: TipSharedService,
+        public receivingInspectionListService: ReceivingInspectionListService) {
         super('receivingInspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, false);
     }
 
@@ -201,6 +206,21 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, 'LOAD_CRITERIA_BEFORE_INITIATE', () => {
+            console.log("🔵 [Main] LOAD_CRITERIA_BEFORE_INITIATE event received", {
+                timestamp: new Date().toISOString(),
+                isInitiationStarted: this.domain.isInitiationStarted,
+                component: "receivingInspection.component"
+            });
+            
+            // BUGFIX: Server Environment Race Condition Fix
+            // On server environments, there's a timing issue where isInitiationStarted flag gets reset to false
+            // between when it's set by the child component and when handlePreviewCriteria() checks it.
+            // This causes the modal hide event to call cancelChanges() which resets the flag,
+            // resulting in missing 'initialize' and 'autoChangeStatusToStarted' parameters in the API call.
+            // Reinforcing the flag here ensures it stays true throughout the criteria loading process.
+            this.domain.isInitiationStarted = true;
+            console.log("🛡️ [Main] Reinforced isInitiationStarted = true to prevent server timing race condition");
+            
             this.updateIdentificationTabFieldsAndHideModal();
             this.previewCriteriaFields = lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord);
             this.handlePreviewCriteria();
@@ -361,10 +381,63 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     cancelChanges() {
+        // Call domain's cancel changes first
         this.domain.cancelChanges();
+        
+        // If the record status was changed to "S" during initiation, revert it back to "W"
+        // This is especially important when cancelling from any tab after initialization
+        if ((this.domain.isInitiationCanceled || 
+            (this.domain.modifiedRiIdentRec?.riRecord?.inspStatus === "S" && 
+            (this.domain.isPendingInitialization))) && 
+            this.domain.modifiedRiIdentRec && 
+            this.domain.modifiedRiIdentRec.riRecord) {
+            
+            console.log("Reverting status from S to W on cancel using riReverseRiRecord");
+            console.log("Cancel conditions: isInitiationCanceled=", this.domain.isInitiationCanceled, 
+                       "isPendingInitialization=", this.domain.isPendingInitialization, 
+                       "recordIsEdited=", this.domain.recordIsEdited,
+                       "inspStatus=", this.domain.modifiedRiIdentRec?.riRecord?.inspStatus);
+            
+            // Call the existing reverseRiRecord API
+            let params = {
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                revertInitiatedStatus: true  // New flag to indicate this is an initiation reversal
+            };
+            
+            
+            this.receivingInspectionService.riReverseRiRecord(params)
+                .subscribe(data => {
+                    // Update client-side status directly in both places to ensure consistency
+                    if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+                        this.domain.modifiedRiIdentRec.riRecord.inspStatus = "W";
+                    }
+                    
+                    // Also update currentSelectedRI to keep them in sync
+                    if (this.domain.currentSelectedRI) {
+                        this.domain.currentSelectedRI.inspStatus = "W";
+                    }
+                    
+                    if (this.domain.riIdentRec && this.domain.riIdentRec.riRecord) {
+                        this.domain.riIdentRec.riRecord.inspStatus = "W";
+                    }
+                    
+                    this.domain.recordIsEdited = false;  // Hide save/cancel buttons
+                    this.domain.originalCriteriaGridData = [];  // Clear criteria data
+                    this.domain.RICriteriaListData = [];
+                    
+                    // Notify components that the record has changed
+                    this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
+                    
+                });
+        }
+        
+        // Unlock the record
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
             this.unlockRecord(this.domain.currentSelectedRI.risn);
         }
+        
+        // Notify UI that changes are canceled
         this.domain.dispatchEvent('CANCEL_RECEIVING_INSPECTION_CHANGES');
     }
 
@@ -594,13 +667,23 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     RIInitiationClickOK(e?:any) {
+        // Make sure read-only state is correctly set after any changes
+        if (this.domain.modifiedRiIdentRec.riRecord.inspStatus === "S") {
+            // Keep fields editable after successful save
+            this.domain.isScreenReadOnly = false;
+            this.domain.recordIsEdited = false;
+        }
+        
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
             if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
                 this.selectSI().then(() => {
                     this.processAfterSelectingSI();
                 });
             } else {
-                this.doInitiation();
+                // Add delay to ensure all prompts are handled before navigation
+                setTimeout(() => {
+                    this.doInitiation();
+                }, 300);
             }
         });
     }
@@ -639,7 +722,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         let params: RICriteriaRequestDTO = {
             ...this.domain.initiationData,
             "serialList":               serialList,
-            "initialize":               true,
+            "initialize":               this.domain.isInitiationCompleting ? false : true,
             "businessUnit":             this.domain.modifiedRiIdentRec.riRecord.businessUnit,
             "risn":                     this.domain.modifiedRiIdentRec.riRecord.risn,
             "userAcceptedWarnings":     this.domain.modifiedRiIdentRec.userAcceptedWarnings,
@@ -652,6 +735,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             "overwriteRiData":          true
         };
         this.saveFunction = this.RIInitiationClickOK;
+        console.log("Here are the initiationData ====>", this.domain.initiationData);
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
             if (data.message) {
                 if (data.message == 'RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART') {
@@ -660,7 +744,13 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                             this.doInitiation(false);
                         } else {
                             this.skipUsingCertifiedSupPart = true;
-                            this.doSkipLot({}, false);
+                            // CRITICAL FIX: Save criteria before auto-completion by calling saveChanges directly
+                            console.log('🔧 [DEBUG] Auto-completion calling saveChanges() - certified part path');
+                            this.saveChanges();
+                            // Use setTimeout to ensure save completes before auto-completion
+                            setTimeout(() => {
+                                this.doSkipLot({}, false);
+                            }, 500);
                         }
                     });
                 } else if (data.message == 'MATCHING_SOURCE_INSPECTION_FOUND') {
@@ -673,7 +763,13 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         } else {
                             this.skipUsingSourceInspection = true;
                             this.sourceInspectionUsed = sourceInspection;
-                            this.doSkipLot({}, false);
+                            // CRITICAL FIX: Save criteria before auto-completion by calling saveChanges directly
+                            console.log('🔧 [DEBUG] Auto-completion calling saveChanges() - source inspection path');
+                            this.saveChanges();
+                            // Use setTimeout to ensure save completes before auto-completion
+                            setTimeout(() => {
+                                this.doSkipLot({}, false);
+                            }, 500);
                         }
                     });
                 } else {
@@ -685,7 +781,16 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 }
             } else {
                 this.hideRiInitiationModal();
+                
+                // For any inspection with status "S", keep fields editable
+                if (this.domain.modifiedRiIdentRec.riRecord.inspStatus === "S") {
+                    this.domain.isScreenReadOnly = false;  // Make fields editable 
+                    this.domain.recordIsEdited = false;   
+                }
+                
+                // Open history modal
                 this.openRiNcHistoryModal();
+                
                 this.domain.initiationCriteria = true;
                 let promise;
                 if (this.autoFillWithSelectedSI && this.selectedSIRecord) {
@@ -710,11 +815,14 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     //     this.segmentScope.$broadcast('RELOAD_CRITERIA_TAB');
                     // } else {
                     if(this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "S") {
+                        // For Source Inspection records, only dispatch edit event if record status isn't "S"
+                        // Records with status "S" should remain in non-edit mode after RiNcHistory modal closes
                         if(!this.tipSharedService.stateInfoService.getCurrentState().includes("receivinginspectionidentification")) {
-                            this.domain.setIdentificationToEditMode = true;
+                            this.domain.setIdentificationToEditMode = this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S";
                             this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification'); 
                         }
-                        else {
+                        else if(this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S") {
+                            // Only put into edit mode if it's not status "S"
                             this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
                         }
                     } else {
@@ -845,7 +953,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         params_.skipUsingSourceInspection = this.skipUsingSourceInspection;
         params_.skipUsingCertifiedSupPart = this.skipUsingCertifiedSupPart;
         params_.sourceInspectionUsed = this.sourceInspectionUsed;
-        $log.info("doSkipLot params: ", params_);
+        if(this.domain.modifiedRiIdentRec?.userAcceptedWarnings &&  this.domain.modifiedRiIdentRec.userAcceptedWarnings.length > 0){
+            params_.userAcceptedWarnings = this.domain.modifiedRiIdentRec.userAcceptedWarnings;
+        }
+        console.log("doSkipLot params: ", params_);
         this.domain.skipLotParamsCashed = params_;
         this.receivingInspectionService.skipRiInspect(params_).subscribe(result => {
             $log.info("skipRiInspect result: ", result);
@@ -903,20 +1014,59 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     handlePreviewCriteria() {
+        console.log("🟡 [Main] handlePreviewCriteria() called", {
+            timestamp: new Date().toISOString(),
+            isInitiationStarted: this.domain.isInitiationStarted,
+            willAddInitializeParam: this.domain.isInitiationStarted,
+            component: "receivingInspection.component.handlePreviewCriteria"
+        });
+
+        let params: RICriteriaRequestDTO = lodash.cloneDeep(this.previewCriteriaFields);
+        params.risn = this.domain.currentSelectedRI.risn;
+        params.businessUnit = this.userData.businessUnit;
+
         if (this.previewCriteriaFields.partNumber) {
             this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', this.previewCriteriaFields.partNumber);
         }
 
-        let params: RICriteriaRequestDTO = lodash.cloneDeep(this.previewCriteriaFields);
-
-        params.risn = this.domain.currentSelectedRI.risn;
-        params.businessUnit = this.userData.businessUnit;
-        params.preview = true;
+        params = lodash.cloneDeep(this.previewCriteriaFields);
+        // Set initialize=true when it's not just a preview but actual initiation
+        if (this.domain.isInitiationStarted) {
+            params.initialize = true;
+            // Always enable auto status change (since riSetup doesn't have this flag yet)
+            params.autoChangeStatusToStarted = true;
+            
+            // When initializing, we also need to include the serialList from modifiedRiIdentRec
+            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList) {
+                params.serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+                
+                // Format dates properly for the server
+                params.serialList.forEach(item => {
+                    if (item.dateTransact) {
+                        item.dateTransact = dateToFrmtDateDetailed(item.dateTransact);
+                    }
+                    if (item.shelfLifeExpire) {
+                        item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+                    }
+                });
+            }
+        } else {
+            params.preview = true;
+        }
+        
         params.overwriteRiData = true;
     
 
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
-         console.log("previewCriteria results: ", data);
+            console.log("🚀 [Main] Calling getRiCriteriaList from handlePreviewCriteria", {
+                timestamp: new Date().toISOString(),
+                params: params,
+                hasInitialize: 'initialize' in params,
+                hasAutoChangeStatus: 'autoChangeStatusToStarted' in params,
+                initializeValue: params.initialize,
+                autoChangeStatusValue: params.autoChangeStatusToStarted
+            });
+            console.log("previewCriteria results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
@@ -925,13 +1075,43 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     }
                 });
             } else {
+                // Update the record status if returned from server (when auto-changed to "S")
+                if (data.riRecord && this.domain.isInitiationStarted) {
+                    console.log("Updating status from server response: ", data.riRecord.inspStatus);
+                    
+                    // Update status in both records
+                    if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+                        this.domain.modifiedRiIdentRec.riRecord.inspStatus = data.riRecord.inspStatus;
+                    }
+                    if (this.domain.currentSelectedRI) {
+                        this.domain.currentSelectedRI.inspStatus = data.riRecord.inspStatus;
+                    }
+                    
+                    // If status is now "S", update UI for editing
+                }
+                
+                if (data.riRecord?.inspStatus === "S" && this.domain.isInitiationStarted) {
+                    this.domain.isScreenReadOnly = false;
+                    this.domain.setFlagChange(true); // Show save/cancel buttons
+                    this.domain.isPendingInitialization = true; // Track initialization state across tab navigation
+                    
+                    // Immediately notify identification component to update field readonly status
+                    this.domain.dispatchEvent('REFRESH_UI_FIELD_STATES');
+                    
+                    // Also force change detection to update button states immediately
+                    setTimeout(() => {
+                        // This ensures that the UI updates are reflected immediately
+                        this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
+                    }, 0);
+                }
+                
                 if (data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
                     this.domain.previewCriteria = !this.domain.isInitiationStarted ? true: this.domain.previewCriteria;
                     this.domain.originalCriteriaGridData = data.riCriteriaRecords;
                     this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
                     if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
                         this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
-                    } else if(!this.domain.isInitiationStarted) {
+                    } else if(!this.domain.isInitiationStarted) { 
                         this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria');
                     }
                 } else {
@@ -1575,6 +1755,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     hideRiInitiationModal() {
+        console.log("🔵 [Main] hideRiInitiationModal() called", {
+            timestamp: new Date().toISOString(),
+            isInitiationStarted: this.domain.isInitiationStarted
+        });
         this.domain.initiationRecordsSavedLocally = false;
         this.domain.riInitiationModal.loadComponent().then((element)=> {
             element.hideModal();
@@ -1593,17 +1777,84 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             'printBarcodeForEachSN':      false,
             'showSqlQueryOnReport':       false
         };
-        //.element('#RiProcessReportModal').modal('show');
         ($(this.riProcessReportModal.nativeElement) as any).modal('show');
     }
 
-    downloadReport() {
+    async downloadReport() {
         if (this.validateRequestData()) {
-            let fields = this.prepParamsForReport();
-            if (fields.risnList && fields.risnList.length > 0) {
-                this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: fields});
+            const reportParams = await this.prepParamsForReport();
+            if (reportParams.risnList && reportParams.risnList.length > 0) {
+                this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: reportParams});
             }
         }
+    }
+
+    async loadListForRiReportDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
+        if (!isNullOrUndefined(qsource) && qsource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(params);
+        } 
+        this.domain.lastQuery = params;
+        if (params) {       
+            if(!isNullOrUndefined(downloadReport) && downloadReport) {
+                params.exportingData = true;
+            } else {
+                params.exportingData = false;
+            }
+            params.requireTotalCount = true;
+            
+            return firstValueFrom(this.receivingInspectionListService.queryRIList(params)).then((response)=>{
+                if(response){
+                    if (response.message && response.messageType != "INFO") {
+                        this.tipShardService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return Promise.resolve({
+                            "data":       [],
+                            "totalCount": 0
+                        });
+                    } else {
+                        if (response.message) {
+                            this.tipShardService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                        if (downloadReport) {
+                            this.domain.riListForDownload = response.riRecords ?? [];
+                        }
+                        return Promise.resolve({
+                            "data": response.riRecords ?? [],
+                            "totalCount": response.totalCount
+                        });
+                    }
+                }
+            });         
+        }
+    }
+
+    async prepParamsForReport(): Promise<any> {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (params.reportOption == "selectedCurRi") {
+            params.risnList = [];
+            params.risnList.push(this.domain.currentSelectedRI.risn);
+        } else if (params.reportOption == "selectedRi") {
+            let selectedRows = this.domain.getAllSelectedListRows();
+            params.risnList = selectedRows.map(item => item.risn);
+        } else {
+            // Load all records in current query for download
+            if (this.domain.lastQuery) {
+                await this.loadListForRiReportDownload(this.domain.lastQuery, undefined, true);
+                params.risnList = this.domain.riListForDownload.map(item => item.risn);
+            }
+        } 
+
+        if(params.risnList.length > 0){
+            params.risnList = [... new Set(params.risnList)];
+        }
+        return params;
+    }
+
+    async emailReport() {
+        const reportParams = await this.prepParamsForReport();
+        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: reportParams});
     }
 
     showReversalCommentModalAndReverseInspection() {
@@ -1899,6 +2150,24 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             "supplier", "siteCode", "iitype", "reinspect", "programCode", "wdsProject", "faiIncomplete"];
         keys.forEach(key => this.domain.modifiedRiIdentRec.riRecord[key] = this.domain.initiationData[key]);
         this.hideRiInitiationModal();
+    }
+
+    hidden(): boolean {
+        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.receivinginspection.receivinginspectionlist';
+    }
+
+    navigationClicked(data): void {
+        this.selectGridRow(data);
+    }
+
+    selectGridRow(data): void {
+        if (data.index > -1) {
+            this.domain.currentRIIndex = data.index;
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
+            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('receivinginspectionlist')) {
+                this.domain.dispatchEvent("RECEIVING_INSPECTION_RECORD_CHANGED");
+            }
+        }
     }
 }
 

@@ -1,8 +1,7 @@
   <!-- --ignore-html-conversion -->
   <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-sm-6" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
-            <!-- <div id="xbarChart"></div> -->
+        <div class="col-sm-6" *ngIf="xbarData?.length > 0" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
             <dx-chart #xbarChart
             [dataSource]="xbarData" id="xbarChart"
             [commonSeriesSettings]="commonSeriesSettingsXbarData" 
@@ -25,16 +24,16 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-6" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
-            <!-- <div id="histogramChart"></div> -->
+        <div class="col-sm-6" *ngIf="histogramBins?.length > 0" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
             <dx-chart #histogramChart id="histogramChart"
-            [dataSource]="histogramBins" 
-            [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
-            [legend]="legendHistogramBins" 
-            [series]="seriesHistogramBins"
-            [argumentAxis]="argumentAxisHistogramBins"
-            [valueAxis]="valueAxisHistogramBins"
-            [adaptiveLayout]="adaptiveLayoutHistogramBins"
+                [dataSource]="histogramBins" 
+                [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
+                [legend]="legendHistogramBins" 
+                [series]="seriesHistogramBins"
+                [argumentAxis]="argumentAxisHistogramBins"
+                [valueAxis]="valueAxisHistogramBins"
+                [adaptiveLayout]="adaptiveLayoutHistogramBins"
+                [barGroupPadding]="0"
             >
             <dxo-title
             text="{{vari[0].HISTOGRAM_CHART}}">
@@ -46,8 +45,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-12" [hidden]="!xbarChartIsExpanded">
-            <!-- <div id="xbarChartExpanded"></div> -->
+        <div class="col-sm-12" *ngIf="xbarData?.length > 0" [hidden]="!xbarChartIsExpanded">
             <dx-chart #xbarChartExpanded [dataSource]="xbarData" id="xbarChartExpanded"
             [commonSeriesSettings]="commonSeriesSettingsXbarData" 
             [legend]="legendXbarData" 
@@ -57,6 +55,7 @@
             (onPointClick)="onPointClickXbarData($event)"
             [customizePoint]="customizePointXbarData"
             [adaptiveLayout]="adaptiveLayoutXbarDataExtended"
+            [size]="{height: 650}"
             [zoomAndPan]="zoomAndPanXbar"></dx-chart>
             <div class="pull-right">
                 <div class="row">
@@ -65,19 +64,18 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-12" [hidden]="!histogramChartIsExpanded">
-            <!-- <div id="histogramChartExpanded"></div> -->
+        <div class="col-sm-12" *ngIf="histogramBins?.length > 0" [hidden]="!histogramChartIsExpanded">
             <dx-chart #histogramChartExpanded id="histogramChartExpanded"
-            [dataSource]="histogramBins" 
-            [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
-            [legend]="legendHistogramBins" 
-            [series]="seriesHistogramBins"
-            [argumentAxis]="argumentAxisHistogramBins"
-            [valueAxis]="valueAxisHistogramBins"
-            [adaptiveLayout]="adaptiveLayoutHistogramBinsExpanded">
-            <dxo-title
-            text="{{vari[0].HISTOGRAM_CHART}}">
-            </dxo-title>
+                [dataSource]="histogramBins" 
+                [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
+                [legend]="legendHistogramBins" 
+                [series]="seriesHistogramBins"
+                [argumentAxis]="argumentAxisHistogramBins"
+                [valueAxis]="valueAxisHistogramBins"
+                [adaptiveLayout]="adaptiveLayoutHistogramBinsExpanded"
+                [barGroupPadding]="0"
+                [size]="{height: 650}">
+                <dxo-title text="{{vari[0].HISTOGRAM_CHART}}"></dxo-title>
             </dx-chart>
             
             <div class="pull-right">
@@ -86,8 +84,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-12" [hidden]="!rangeChartIsExpanded">
-            <!-- <div id="rangeChartExpanded"></div> -->
+        <div class="col-sm-12" *ngIf="rangeData?.length > 0" [hidden]="!rangeChartIsExpanded">
             <dx-chart #rangeChartExpanded id="rangeChartExpanded"
             [dataSource]="rangeData" 
             [commonSeriesSettings]="commonSeriesSettingsRangeData" 
@@ -97,6 +94,7 @@
             [valueAxis]="valueAxisRangeData"
             (onPointClick)="onPointClickRangeData($event)"
             [customizePoint]="customizePointRangeData" [adaptiveLayout]="adaptiveLayoutRangeDataExpanded"
+            [size]="{height: 650}"
             [zoomAndPan]="zoomAndPanRangeChart">
             <dxo-title
             text="{{vari[0].RANGE_CHART}}">
@@ -109,8 +107,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-12" [hidden]="!runChartIsExpanded">
-            <!-- <div id="runChartExpanded"></div> -->
+        <div class="col-sm-12" *ngIf="runData?.length > 0" [hidden]="!runChartIsExpanded">
             <dx-chart #runChartExpanded id="runChartExpanded"
                 [dataSource]="runData" 
                 [commonSeriesSettings]="commonSeriesSettingsRunData" 
@@ -120,6 +117,7 @@
                 [valueAxis]="valueAxisRunData"
                 (onPointClick)="onPointClickRunData($event)"
                 [customizePoint]="customizePointRunData" [adaptiveLayout]="adaptiveLayoutRunDataExpanded"
+                [size]="{height: 650}"
                 [zoomAndPan]="zoomAndPanRunChart">
             <dxo-title
             text="{{vari[0].RUN_CHART}}">
@@ -132,9 +130,8 @@
             </div>
         </div>
     </div>
-    <div class="row" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
+    <div class="row" *ngIf="rangeData?.length > 0" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
         <div class="col-sm-6">
-            <!-- <div id="rangeChart"></div> -->
             <dx-chart #rangeChart id="rangeChart"
             [dataSource]="rangeData" 
             [commonSeriesSettings]="commonSeriesSettingsRangeData" 
@@ -156,8 +153,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-6">
-            <!-- <div id="runChart"></div> -->
+        <div class="col-sm-6" *ngIf="runData?.length > 0" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
             <dx-chart #runChart id="runChart"
                 [dataSource]="runData" 
                 [commonSeriesSettings]="commonSeriesSettingsRunData" 

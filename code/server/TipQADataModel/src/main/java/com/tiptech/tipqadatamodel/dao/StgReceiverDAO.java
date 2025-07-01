@@ -233,11 +233,17 @@ public class StgReceiverDAO extends BaseDAO {
     }
 
     public List<StgReceiverDates> getStgReceiverDates(String receiverNum, String businessUnit) {
+        return getStgReceiverDates(receiverNum, businessUnit, Boolean.TRUE);
+    }
+
+    public List<StgReceiverDates> getStgReceiverDates(String receiverNum, String businessUnit, Boolean includeRStatus) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        if(Boolean.TRUE.equals(includeRStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"stgReceiverDatesId"));
         return queryList(StgReceiverDates.class, conditions, session);

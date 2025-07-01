@@ -30,6 +30,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 @Repository(value = "StgWorkOrderRouteHeaderDAO")
 @Transactional
 public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
@@ -136,7 +138,9 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
     public List<StgWorkOrderRouteHeader> getWorkOrderRouteHeaderList(String workOrder, String rStatus, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
-        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+        if(!isNullorEmpty(rStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         List<StgWorkOrderRouteHeader> response = queryList(StgWorkOrderRouteHeader.class, conditions);
         return response;

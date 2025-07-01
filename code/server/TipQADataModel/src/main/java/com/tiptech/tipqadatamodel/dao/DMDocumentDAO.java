@@ -3555,7 +3555,6 @@ public class DMDocumentDAO extends BaseDAO {
                                                                                boolean isSupplierRestricted, boolean siteCodeActivated, String businessUnit, boolean fromDashboard, Map<String, String> loadOptions, Boolean exportingData) {
         List<SelectDTO> selects = qOptions.getSelects();
         Map<Long, List<DmDocumentResultDTO>> resultMap = new HashMap<>();
-        List<DmDocumentResultDTO> resultList = new ArrayList<>();
 
         Long skipRows = 0L;
         Long takeRows = 0L;
@@ -3564,7 +3563,6 @@ public class DMDocumentDAO extends BaseDAO {
         Long totalCount = 0L;
         String filterString = "";
         String lockString = "";
-        String currentDate = "";
 // TODO
 //        if (selects != null && selects.size() > 0) {
 //            paginationUtilDAO.updateEnumWithCustomFields(selects);
@@ -3572,10 +3570,7 @@ public class DMDocumentDAO extends BaseDAO {
 
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             lockString = "WITH (NOLOCK)";
-            currentDate = "GETDATE()";
-        } else {
-            currentDate = "SYSDATE";
-        }
+        } 
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         if (loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
@@ -3592,25 +3587,18 @@ public class DMDocumentDAO extends BaseDAO {
             skipRows = Long.parseLong(loadOptions.get("skip"));
         }
 
-        CteQueryResponseDTO initialDmDocListCte = getBaseDmDocQuery("InitialDmDocListCte", lockString,  buList,  dmTypes, qOptions,
+        CteQueryResponseDTO initialDmDocListCte = getBaseDmDocQuery("InitialDmDocListCte", lockString,  qOptions,
                 supplierSiteCodeMap,  loginid,
-         isSupplierRestricted, siteCodeActivated,  businessUnit, fromDashboard,  loadOptions,  exportingData);
+         isSupplierRestricted, siteCodeActivated,  businessUnit, fromDashboard,  filterString);
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("WITH " + NEW_LINE_SEPARATOR);
-//        sql.append(countryCodesByLoginIdCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-//        sql.append(businessUnitsCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-//        sql.append(itemMasterCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-//        sql.append(exportLicenseCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-//        sql.append(exportControlActiveCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-//        sql.append(securityGroupCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-        sql.append(initialDmDocListCte.getQueryString() +  NEW_LINE_SEPARATOR);
 
-//        sql.append(exportUnrestrictedNcListCte.getQueryString() + NEW_LINE_SEPARATOR);
+        sql.append(initialDmDocListCte.getQueryString() +  NEW_LINE_SEPARATOR);
 
 
         final String queryAlias = "PR";
-        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(lockString, initialDmDocListCte.getCteName(), queryAlias));
+        sql.append(paginationUtilDAO.getPaginatedResultsQueryString(initialDmDocListCte.getCteName(), queryAlias));
 
         if (isListNullOrEmpty(sortOptions)) {
             sql.append("ORDER BY " + queryAlias + ".DMSN" + " DESC");
@@ -3635,9 +3623,6 @@ public class DMDocumentDAO extends BaseDAO {
         logger.debug(sql.toString());
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
-//        if(limit > 0L) {
-//            query.setMaxResults(limit);
-//        }
 
         query.setParameterList("dmTypes", dmTypes);
         query.setParameterList("buList", buList);
@@ -3862,9 +3847,9 @@ public class DMDocumentDAO extends BaseDAO {
         return resultMap;
     }
 
-    public CteQueryResponseDTO getBaseDmDocQuery(String cteName, String lockString, List<String> buList, List<String> dmTypesToView, QueryOptionsDTO qOptions, Map<String, Set<String>> supplierSiteCodeMap,
+    public CteQueryResponseDTO getBaseDmDocQuery(String cteName, String lockString,  QueryOptionsDTO qOptions, Map<String, Set<String>> supplierSiteCodeMap,
                                                  String loginid, boolean isSupplierRestricted, boolean siteCodeActivated,
-                                                 String businessUnit, boolean fromDashboard, Map<String, String> loadOptions, Boolean exportingData) {
+                                                 String businessUnit, boolean fromDashboard,  String filterString) {
         List<SelectDTO> selects = qOptions.getSelects();
         StringBuilder sql = new StringBuilder(512);
         sql.append(" " + cteName + " AS (\n");
@@ -3908,6 +3893,12 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append("\n");
         }
 
+        if (!filterString.isEmpty()) {
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+
         if(isSupplierRestricted) {
             sql.append(" AND ( \n");
             sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("DM_DOCUMENT", "WHO_RESP",  siteCodeActivated, loginid, businessUnit));
@@ -3916,7 +3907,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(" )\n");
             sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE", siteCodeActivated));
         }
-        sql.append(" ORDER BY DM_DOCUMENT.DMSN \n");
+
         sql.append(")");
         return new CteQueryResponseDTO(sql.toString(), cteName);
     }

@@ -29,6 +29,7 @@ import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model"
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
 import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
+import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
 
 export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" 
                         | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED" | "TIP_POPUP_OK_CLICKED" | "RECORD_REFRESHED"
@@ -86,12 +87,13 @@ export interface ExtendedCaRecord extends Correct {
 @Injectable({
     providedIn: "root"
 })
-export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any> implements DomainInterface{
+export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,CADomainEvents> implements DomainInterface{
     userData: any;
     currentGridResults: CAListResultDTO[];
     originalCaGridData: CAListResultDTO[];
     selectedListRow: CAListResultDTO;
     allSelectedListRows: CAListResultDTO[];
+    caResults: CAListResultDTO[];
     currentCaRecordIndex: number;
     headerInfo: CaProcessHeaderInfo;
     originalCurrentSelectedRow: CAListResultDTO;
@@ -116,6 +118,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     amIdentificationParams: any;
     allowPreviousModule: boolean;
     gridList: CAListResultDTO[];
+    caListForDownload: CAListResultDTO[];
     reassignEnabled: any;
     caReturnState: string;
     relatedCaTypeAllowsEdit: any;
@@ -146,7 +149,8 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     nextRowIndex: number = -1;
     reverseComments: string;
     stateToReturnFromParent: string = null;
-   
+    lastQuery: QueryBuilderQueryType = {};
+    private readonly KEY_NAME = 'compositeKey';
     
     constructor () {
         super();
@@ -191,7 +195,8 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         this.clearMemoText();
         this.showDetailed = false;
         this.popupCodeSetupData = null;
-    }
+        this.processEnabled = false;
+    } 
 
     clearMemoText () {
         this.memoMap = new Map();
@@ -237,6 +242,22 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
 
     setSelectedListRow ( selectedListRow ) {
         this.selectedListRow = selectedListRow;
+        this.setSelectedHeaderRowIndex(this.currentCaRecordIndex);
+    }
+    
+    // Domain-level restoration flag management for tab navigation
+    shouldRestoreSelectionOnListTabReturn: boolean = false;
+    
+    setNeedsSelectionRestoration(reason: string = 'record_changed') {
+        this.shouldRestoreSelectionOnListTabReturn = true;
+    }
+    
+    clearSelectionRestoration() {
+        this.shouldRestoreSelectionOnListTabReturn = false;
+    }
+    
+    needsSelectionRestoration(): boolean {
+        return this.shouldRestoreSelectionOnListTabReturn;
     }
 
     // Object that holds the current list grid data
@@ -254,6 +275,14 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
 
     getGridResults() {
         return this.gridList;
+    }
+
+    setCaList(caList: CAListResultDTO[]): void {
+        this.caResults = caList;
+    }
+
+    getCaList(): CAListResultDTO[] {
+        return this.caResults;
     }
 
     // users PwAdmin security priv information
@@ -383,4 +412,11 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         this.gridSettings = gridSetting;
     }
 
+    initGridStateInfo() {
+		this.resetGridStateInfo(this.getKeyName());
+    }
+
+    getKeyName(): string {
+        return this.KEY_NAME;
+    }
 }

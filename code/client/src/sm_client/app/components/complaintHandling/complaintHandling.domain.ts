@@ -1,13 +1,11 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "../../appEvent/event.queue.service";
-import { ChIdentification } from "../../common/dataservice/domain/chIdentification.model";
+import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
 import { ChPwadmin } from "../../common/dataservice/domain/chPwadmin.model";
-import { ChSerialMaster } from "../../common/dataservice/domain/chSerialMaster.model";
 import { ChType } from "../../common/dataservice/domain/ChType.model";
 import { ChListDTO } from "../../common/dataservice/dto/chListDTO.model";
 import { ComplaintHandlingDTO } from "../../common/dataservice/dto/complaintHandlingDTO.model";
 import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import $log from 'hlog';
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
@@ -26,6 +24,7 @@ import { ShopFloorWorkOrderItem, ShopFloorOperationInfo } from "../shopFloorExec
 import { ShopFloorExecutionDomain } from "../shopFloorExecution/shopFloorExecution.domain";
 import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
+import { UserData } from "../../common/user/user";
 
 export type ChDomaintEvents = "CH_RECORD_CHANGED" 
     | "CH_RECORD_SAVE" 
@@ -64,26 +63,14 @@ export type WarningMessageType = {
     providedIn: "root"
 })
 
-export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, any> implements DomainInterface {
+export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDomaintEvents> implements DomainInterface {
 
-    chResults: ChListDTO[];
-    currentChRecordIndex: number;
-    currentGridResults: ChListDTO[];
     chType: string;
     chTypeObject: ChType;
     chData: ComplaintHandlingDTO;
     siState: string;
-    chRecord: ChIdentification;
     lockedChsn: number;
-    allAttachmentBarSettings: TipAttachmentSettings[];
     defaultContacts: SupplierContactDTO[];
-    chSerialMasterList: ChSerialMaster[];
-    isChNonTraceble: boolean;
-    isChLotControlled: boolean;
-    isChSerialized: boolean;
-    highestLetter: string;
-    selectedListRow: ChListDTO;
-    selectedRows: ChListDTO[];
     pwAdmin: ChPwadmin;
     processEnabled: boolean;
     reassignEnabled: boolean;
@@ -91,7 +78,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     isStateFromChUIConfig: boolean;
     keyMap: Map<string, string[]>;
     memoMap: Map<string | number, string>;
-    userData: any;
+    userData: UserData;
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     standardTextFindFormComponent = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
     reassignFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -99,7 +86,6 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     linkedNcCreationPrompt = new LazyLoadedChildHelper<TipLinkedNcCreationPromptComponent>();
     loginIdFindFormComponet = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     standartTextAppliesToModule: string;
-    startMs: number;
     supplierRestrictionObj: SupplierRestrictionObj;
     isShopFloorCh: boolean;
     externalCreateFlag: boolean;
@@ -138,9 +124,6 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         chDateCreat?: string;
         dateComplaint?: string;
     }
-    findFormLoaded: {
-        tiplinkednccreationprompt?: boolean
-    }
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -153,7 +136,6 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     externalDomain: ShopFloorExecutionDomain;
     serialsAddedToCh: boolean;
     typeMap: Map<string, string>;
-    rowCount: number;
     typeReportList: string[];
     sName: string;
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
@@ -164,11 +146,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     isFromChUIConfig: boolean;
     currentNumber: number;
     stateToReturn: string;
-    listGridLoadModule: string;
     thisContext: any;
-
-    lastQuery: QueryBuilderQueryType;
-    qfQuery: QueryBuilderQueryType;
     query: QueryBuilderQueryType;
     sumDelRadioValue: QueryBuilderField = {
         "model":  "SUM",
@@ -177,36 +155,20 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     };
 
     updateChType: () => void;
-    allTextFieldOf5WhyPopupPopulated: any;
     firstLetterAdded: boolean;
     isRecordRefreshing: boolean = false;
-
+    private readonly KEY_NAME = 'compositeKey';
 
     constructor() {
         super();
         this.clear();
     }
 
-
-    dumpToLog () {
-        /*
-        angular.forEach(this.getTcData(), (value,key) => {
-            $log.info('ipDomain [',key,'] [',value,']');
-        });
-        */
-    }
-
     clear (): void {
-        // this.setChList({});
-        // this.setChData({});3
-        this.chResults = [];
+        this.initGridStateInfo();
         this.headerInfo = {};
-        this.currentChRecordIndex = 0;
-        this.currentGridResults = [];
         this.lockedChsn = 0;
-        this.allAttachmentBarSettings = [];
         this.defaultContacts = [];
-        this.selectedListRow = null;
         this.pwAdmin = {};
         this.processEnabled = false;
         this.reassignEnabled = false;
@@ -215,9 +177,16 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         this.standartTextAppliesToModule = "";
         this.reassignFindFormSettings = {};
         this.allAttachmentBarComponents = [];
+        this.query = {};
         this.clearRecordSpecificDomainData();
-        this.clearFindFormObject();
-        this.allTextFieldOf5WhyPopupPopulated = false;
+    }
+
+    initGridStateInfo() {
+        this.resetGridStateInfo(this.getKeyName());
+    }
+
+    getKeyName(): string {
+        return this.KEY_NAME;
     }
 
     clearRecordSpecificDomainData(): void {
@@ -225,20 +194,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         this.chTypeObject = {};
         this.chData = {};
         this.siState = null;
-        this.chRecord = {};
-        this.chSerialMasterList = [];
-        this.isChNonTraceble = false;
-        this.isChLotControlled = false;
-        this.isChSerialized = false;
-        this.highestLetter = '';
         this.clearMemoText();
-    }
-
-    //TODO: This method should be removed after all the dependent find form and components get migrated to angular
-    clearFindFormObject() {
-        this.findFormLoaded = {
-            tiplinkednccreationprompt: false
-        }
     }
 
     clearOnStateChange(): void {
@@ -251,30 +207,6 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
 
     getPwadmin (): ChPwadmin {
         return this.pwAdmin;
-    }
-
-    setCurrentGridResults ( results: ChListDTO[] ) {
-        this.currentGridResults = results;
-    }
-
-    getCurrentGridResults (): ChListDTO[] {
-        return this.currentGridResults;
-    }
-
-    getSelectedListRow (): ChListDTO {
-        return this.selectedListRow;
-    }
-
-    setSelectedListRow ( selectedListRow: ChListDTO ): void {
-        this.selectedListRow = selectedListRow;
-    }
-
-    setChList ( chList: ChListDTO[] ): void {
-        this.chResults = chList;
-    }
-
-    getChList (): ChListDTO[] {
-        return this.chResults;
     }
 
     setChData ( result: ComplaintHandlingDTO ): void {
@@ -315,46 +247,6 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
 
     getIsStateFromChUIConfig (): boolean {
         return this.isStateFromChUIConfig;
-    }
-
-    getChSerialMasterList (): ChSerialMaster[] {
-        return this.chSerialMasterList;
-    }
-
-    setChSerialMasterList ( list: ChSerialMaster[] ) {
-        this.chSerialMasterList = list;
-    }
-
-    setIsChSerialized ( isChSerialized: boolean ) {
-        this.isChSerialized = isChSerialized;
-    }
-
-    getIsChSerialized (): boolean {
-        return this.isChSerialized;
-    }
-
-    setIsChLotControlled ( isChLotControlled: boolean ): void {
-        this.isChLotControlled = isChLotControlled;
-    }
-
-    getIsChLotControlled (): boolean {
-        return this.isChLotControlled;
-    }
-
-    setIsChNonTraceble ( isChNonTraceble: boolean ): void {
-        this.isChNonTraceble = isChNonTraceble;
-    }
-
-    getIsChNonTraceble (): boolean {
-        return this.isChNonTraceble;
-    }
-
-    setHighestLetter ( highestLetter: string ): void {
-        this.highestLetter = highestLetter;
-    }
-
-    getHighestLetter (): string {
-        return this.highestLetter;
     }
 
     getMemoText(keyString: string | number): string {

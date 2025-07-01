@@ -778,7 +778,11 @@ public class InspectionService {
                 case "B":
                 case "U":
                     kQualityIndex = minQualityIndex.min(maxQualityIndex);
-                    fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
+                    if (!isNull(specMax) && !isNull(specMin)) {
+                        fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
+                    } else {
+                        fValue = BigDecimal.ZERO;
+                    }
                     break;
                 default:
                     break;
@@ -7726,14 +7730,11 @@ public class InspectionService {
             AttachmentManager attachMgr = new AttachmentManager();
             JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList);
             ReportResponseDTO responsePdf = new ReportResponseDTO();
-            reportService.exportToPdfCustomFont(jasperPrint, responsePdf,
-                    rec.getName() + "_" + "As9102Report.pdf", "Source Han Sans");
+            reportService.exportToPdf(jasperPrint, responsePdf, rec.getName() + "_As9102Report.pdf");
             reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
         }
 
-        ReportResponseDTO response = reportService.triplesToReportResponse(tempName, zipName, reports);
-
-        return response;
+        return reportService.triplesToReportResponse(tempName, zipName, reports);
     }
 
     public IpMasterRelationQueryResultDTO getIpMaster (IpMasterRelationQueryDTO request) {

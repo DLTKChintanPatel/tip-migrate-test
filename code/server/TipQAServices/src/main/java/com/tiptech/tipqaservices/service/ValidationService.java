@@ -7,6 +7,10 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
@@ -1187,6 +1191,25 @@ public class ValidationService {
             resultPair.isSuccessful = (value != null && srVendorTypeList != null && srVendorTypeList.size() > 0);
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Supplier Type", value);
+            }
+        }
+
+        return resultPair;
+    }
+
+    public ResultAndMessage validateSurveyBy(String value, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            Boolean doesLoginIdExistInAcId = Boolean.FALSE;
+            if(value != null) {
+                doesLoginIdExistInAcId = businessUnitDAO.doesLoginIdExistInAcId(value, aBusinessUnit);
+            }
+            resultPair.isSuccessful = (value != null && Boolean.TRUE.equals(doesLoginIdExistInAcId));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Survey By", value);
             }
         }
 
@@ -3842,5 +3865,29 @@ public class ValidationService {
                     inputVal.compareTo(maximumValue) <= 0);
         }
         return isValidValue;
+    }
+
+    public boolean validateFieldBasedOnValueAndAdminDrawer(String fieldName, String fieldValue, String layoutString) {
+        if (layoutString != null) {
+            JsonObject uiLayoutObj = new JsonParser().parse(layoutString).getAsJsonObject();
+            if (uiLayoutObj != null && uiLayoutObj.has("adminDrawerView")) {
+                JsonArray adminDrawerView = uiLayoutObj.getAsJsonArray("adminDrawerView");
+                boolean isFieldInAdminDrawer = false;
+                for (JsonElement element : adminDrawerView) {
+                    JsonObject elementObj = element.getAsJsonObject();
+                    if (elementObj.has("id")) {
+                        String id = elementObj.get("id").getAsString();
+                        if (fieldName.equals(id)) {
+                            isFieldInAdminDrawer = true;
+                        }
+                    }
+                }
+                if (!isFieldInAdminDrawer && StringHelper.isNullorEmpty(fieldValue)) {
+                    return false;
+                }
+                return true;
+            }
+        }
+        return !StringHelper.isNullorEmpty(fieldValue);
     }
 }

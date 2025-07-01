@@ -19,6 +19,9 @@ import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfo
 import dxDataGrid from "devextreme/ui/data_grid";
 import { GetAgentMaintenanceGridGenericDataDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridGenericDataDTO.model";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 
 @Component({
     selector: 'maintainence',
@@ -176,7 +179,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     if (this.agentGrids.length == agentClasses.length) {
                         for (let i = 0; i < agentClasses.length; i++) {
                             agentClasses[i].forEach(column => {
-                                let columnJson: any = {};
+                                let columnJson: TipGridColumn = {};
                                 columnJson.alignment = 'center';
                                 if (column.columnName == 'VNumber') {
                                     column.columnName = 'vnumber';
@@ -194,25 +197,30 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                                 if (!column.isEditable) {
                                     columnJson.cssClass = 'readonly';
                                 }
+                                
                                 columnJson.headerFilter = {
-                                    "dataSource": {
-                                        "load": () => {
+                                    "dataSource":  new CustomStore({
+                                        "load": (loadOptions) => {
                                             let uniquePriorities = [ ...new Set(this.agentMaintenanceGrid[this.agentGrids[i].grid].map(row => row[column.columnName])) ];
                                             let result = [];
                                             uniquePriorities.forEach((uniquePriority: any) => {
                                                 let text = uniquePriority ? columnJson.dataType == "date" ? dateToFrmtDate(uniquePriority) : uniquePriority : "(Blanks)";
                                                 let existIndex = result.findIndex(element => element.text === text);
-                                                if (existIndex == -1) {
+                                                let shouldFilter = columnJson.dataType != "date" && uniquePriority && loadOptions.searchValue && 
+                                                !uniquePriority.toString().toLowerCase().includes(loadOptions.searchValue.toLowerCase());
+                                                if (existIndex == -1 && !shouldFilter) {
+                                                    let value = (columnJson.dataType == "date" && text != "(Blanks)") ? new Date(uniquePriority) : uniquePriority;
                                                     result.push({
-                                                        "text":  text,
-                                                        "value": (columnJson.dataType == "date" && text != "(Blanks)") ? new Date(uniquePriority) : uniquePriority // to do
+                                                        "text": text,
+                                                        "value": value
                                                     });
                                                 }
                                             });
-                                            return result;
+                                        
+                                            return Promise.resolve(result);
                                         }
-                                    }
-                                };
+                                    })
+                                }
                                 this.arrayOfGridColumns[this.agentGrids[i].grid].push(columnJson);
                             });
                         }
@@ -225,7 +233,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 
     getGridMaintenanceConfig(columns: any, agent: string) {
 
-        let gridConfig = GridComponent.getGridDefaultConfig(agent);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.basicGridContainerName + agent);
         gridConfig.columns = columns;
         let parentGridIndex = this.agentParentGrids.findIndex(row => row.grid == agent);
         if (parentGridIndex > -1) {
@@ -256,7 +264,10 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             };
         }
         gridConfig.selection = {
-            "mode": 'multiple'
+            "mode": 'multiple',
+            "allowSelectAll": true,
+            "showCheckBoxesMode": 'always',
+            "selectAllMode": 'page'
         };
 
         gridConfig.onCellClick = ( e ) => {
@@ -906,6 +917,9 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     saveAgentGridMaintenanceData(fromResend: boolean, fromPurge: boolean) {
         let toBeSavedOrUpdatedRows = [];
         let saveRequest: any = {};
+        if(fromPurge) {
+            hideModal("#purgeSelectedModal");
+        }
         if (fromResend || fromPurge) {
             if (this.domain.recordEdited) {
                 let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
@@ -937,8 +951,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                             rows[j].transtat = 'R';
                         }
                         updatedRows.push(rows[j]);
-                    } else if (fromPurge && ((rows[j].rStatus && rows[j].rStatus == 'E')
-                        || (rows[j].transtat && rows[j].transtat == 'E'))) {
+                    } else if (fromPurge) {
                         if (rows[j].rStatus) {
                             rows[j].rStatus = 'D';
                         } else if (rows[j].transtat) {
@@ -953,145 +966,8 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             }
         }
         let boundType = this.getBoundType();
-        switch (this.queryData.agentType) {
-            case "ASL":
-                saveRequest.stgAslData = toBeSavedOrUpdatedRows[0];
-                if (this.queryData.mrpType === "ORACLE") {
-                    saveRequest.stgAslStatusData = toBeSavedOrUpdatedRows[1];
-                }
-                break;
-            case "BOM":
-                saveRequest.stgBomUpperData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgBomLowerData = toBeSavedOrUpdatedRows[1];
-                break;
-            case "Commodity":
-                saveRequest.stgCommCodeData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "Contract":
-            case "Project":
-                saveRequest.stgProjectData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "Customer":
-                saveRequest.stgCustomerData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgCustomerSitesData = toBeSavedOrUpdatedRows[1];
-                if (this.queryData.mrpType !== "DELTEK" ) {
-                    saveRequest.stgCustomerSiteContactsData = toBeSavedOrUpdatedRows[2];
-                }
-                break;
-            case "Department":
-                saveRequest.stgDepartmentsData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "ItemMaster":
-                saveRequest.stgItemMasterData = toBeSavedOrUpdatedRows[0];
-                if (!(this.queryData.mrpType === "ORACLE")) {
-                    saveRequest.stgAltItemData = toBeSavedOrUpdatedRows[1];
-                }
-                break;
-            case "Inventory":
-                saveRequest.stgInvTransactionData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "Personnel":
-                saveRequest.stgPersonnelData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgPersonnelBumData = toBeSavedOrUpdatedRows[1];
-                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
-                    saveRequest.stgPersonnelBumJobData = toBeSavedOrUpdatedRows[2];
-                }
-                break;
-            case "POLine":
-                saveRequest.stgPoLineItemData = toBeSavedOrUpdatedRows[0];
-                if (!(this.queryData.mrpType === "SAP")) {
-                    saveRequest.stgPoLineItemClauseData = toBeSavedOrUpdatedRows[1];
-                }
-                break;
-            case "Receiver":
-                saveRequest.stgReceiverData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgSerialNumData = toBeSavedOrUpdatedRows[1];
-                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
-                    saveRequest.stgReceiverDatesData = toBeSavedOrUpdatedRows[2];
-                }
-                break;
-            case "RepairOrder":
-                saveRequest.stgRepairOrderData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "Routing":
-                saveRequest.stgOperationData = toBeSavedOrUpdatedRows[1];
-                saveRequest.stgRouteCodeData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "SNAssign":
-                saveRequest.intSnTransStampData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "Vendor":
-                saveRequest.stgVendorData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgVendorSitesData = toBeSavedOrUpdatedRows[1];
-                break;
-            case "WorkCenter":
-                saveRequest.stgWorkCenterData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "WorkOrder":
-                saveRequest.stgWorkOrderData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgWorkOrderRouteHeaderData = toBeSavedOrUpdatedRows[1];
-                saveRequest.stgWorkOrderOperationSteps = toBeSavedOrUpdatedRows[2];
-                saveRequest.stgOperationData = toBeSavedOrUpdatedRows[3];
-                saveRequest.stgWoPickListData = toBeSavedOrUpdatedRows[4];
-                saveRequest.stgBomUpperData = toBeSavedOrUpdatedRows[5];
-                saveRequest.stgBomLowerData = toBeSavedOrUpdatedRows[6];
-                break;
-            case "ASLOut":
-                saveRequest.gHostVendorPartStatusData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "ReceiverOut":
-                saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
-                saveRequest.gHostTransDispData = toBeSavedOrUpdatedRows[1];
-                break;
-            case "MaterialTransactions":
-                saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
-                saveRequest.gHostTransDispData = toBeSavedOrUpdatedRows[1];
-                break;
-            case "Operation":
-                if (boundType === "out") {
-                    saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
-                } else {
-                    saveRequest.stgOperationData = toBeSavedOrUpdatedRows[0];
-                }
-                break;
-            case "ReceiverStock":
-                saveRequest.stgReceiverStockData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "SpecificCriteria":
-                saveRequest.stgSpecificCriteriaData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "GtCalibration":
-                saveRequest.stgGtCalRecordData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgGtCalResultData = toBeSavedOrUpdatedRows[1];
-                saveRequest.stgGtCalStdUsedData = toBeSavedOrUpdatedRows[2];
-                break;
-            case "SNConfig":
-                saveRequest.stgSnConfigData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "NC":
-                saveRequest.stgNcHeaderData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgNcDetailData = toBeSavedOrUpdatedRows[1];
-                saveRequest.stgNcSerialData = toBeSavedOrUpdatedRows[2];
-                break;
-            case "Gage":
-                saveRequest.stgGageMasterData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgGtTstStationData = toBeSavedOrUpdatedRows[1];
-                break;
-            case "VendorApproval":
-                saveRequest.gHostVendorStatusData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "Manufacturing":
-                saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
-                break;
-            case "SNAssignOut":
-                saveRequest.gHostSerialAssignments = toBeSavedOrUpdatedRows[0];
-                break;
-            case "POClause":
-                saveRequest.stgClauseCodeData = toBeSavedOrUpdatedRows[0];
-                break;
-            default:
-                break;
-        }
+        saveRequest = this.populateRequestDataWithSelectedRows(toBeSavedOrUpdatedRows, boundType);
+        
         let params: SaveAgentGridMaintenanceDataRequestDTO = {
             "savedOrUpdatedObj": saveRequest,
             "agentType":         this.queryData.agentType,
@@ -1152,20 +1028,20 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         for (let i = 0; i < this.agentGrids.length; i++) {
             let dataGrid = gridComponentList[i].getGridInstance();
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
-            if (rows && rows.length > 0) {
-                rows.forEach(row => {
-                    if ((row.rStatus && row.rStatus == 'E') ||
-                        (row.transtat && row.transtat == 'E') ||
-                        (row.rstatus && row.rstatus == 'E')) {
-                        disableFlag = false;
-                    }
-                });
+            if (rows && rows.length > 0) { 
+                disableFlag = false;      
             }
             if (!disableFlag) {
                 break;
             }
         }
         return disableFlag;
+    }
+
+    isCurrentAgentOutbound(): boolean {
+        const interfaceType = this.domain.currentSelectedAgent?.interfaceType;
+        const outboundInterfaceTypes = ['QATOD365', 'QATODELTEK', 'QATOINFOR', 'QATOMSDAX', 'QATOORACLE', 'QATOSAP'];
+        return outboundInterfaceTypes.includes(interfaceType) || false;
     }
 
     toggleShowPendingRecords(): void {
@@ -1712,6 +1588,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     }
 
     addFilterValue(filterOption: any, value: any) {
+        filterOption.fieldName = this.convertFieldNamesForFilter(filterOption.fieldName);
         switch (filterOption.filterDataType) {
             case "string":
                 filterOption.stringValues = filterOption.stringValues ? filterOption.stringValues : [];
@@ -1765,8 +1642,202 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         return dataSource;
     }
 
+    openPurgeSelectedModal(): void {
+        showModal("#purgeSelectedModal");
+    }
 
+    convertFieldNamesForFilter(fieldName: string): string {
+        switch (fieldName) {
+            case "vnumber":
+                return "VNumber";
+            case "vname":
+                return "VName";
+            case "vtype":
+                return "VType";
+            default:
+                return fieldName;
+        }
+    }
 
-    
+    deleteSelectedRow(): void {
+        hideModal("#purgeSelectedModal");
+
+        let gridComponentList = this.gridComponents.toArray();
+        let toBeSavedOrUpdatedRows: any = [];
+        let boundType: string = this.getBoundType();
+        let saveRequest: any = {};
+
+        for (let i = 0; i < this.agentGrids.length; i++) {
+            let dataGrid = gridComponentList[i].getGridInstance();
+            let rows = dataGrid.getSelectedRowsData();
+            toBeSavedOrUpdatedRows.push(rows);
+        }
+
+        saveRequest = this.populateRequestDataWithSelectedRows(toBeSavedOrUpdatedRows, boundType);
+
+        let params: SaveAgentGridMaintenanceDataRequestDTO = {
+            "savedOrUpdatedObj": saveRequest,
+            "agentType":         this.queryData.agentType,
+            "businessUnit":      this.domain.originalGridDataFromInterface.businessUnit
+        };
+
+        this.maintainenceService.deleteAgentMaintenanceGridData(params).subscribe(data => {
+            let message = data.message;
+            if (message) {
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.preventAutoSelectAll = true;
+                this.refreshGrids();
+                this.domain.recordEdited = false;
+                this.editedGridRows.clear();
+            }
+        });
+    }
+
+    populateRequestDataWithSelectedRows(toBeSavedOrUpdatedRows: any, boundType: string): void {
+        let saveRequest: any = {};
+
+        switch (this.queryData.agentType) {
+            case "ASL":
+                saveRequest.stgAslData = toBeSavedOrUpdatedRows[0];
+                if (this.queryData.mrpType === "ORACLE") {
+                    saveRequest.stgAslStatusData = toBeSavedOrUpdatedRows[1];
+                }
+                break;
+            case "BOM":
+                saveRequest.stgBomUpperData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgBomLowerData = toBeSavedOrUpdatedRows[1];
+                break;
+            case "Commodity":
+                saveRequest.stgCommCodeData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "Contract":
+            case "Project":
+                saveRequest.stgProjectData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "Customer":
+                saveRequest.stgCustomerData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgCustomerSitesData = toBeSavedOrUpdatedRows[1];
+                if (this.queryData.mrpType !== "DELTEK" ) {
+                    saveRequest.stgCustomerSiteContactsData = toBeSavedOrUpdatedRows[2];
+                }
+                break;
+            case "Department":
+                saveRequest.stgDepartmentsData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "ItemMaster":
+                saveRequest.stgItemMasterData = toBeSavedOrUpdatedRows[0];
+                if (!(this.queryData.mrpType === "ORACLE")) {
+                    saveRequest.stgAltItemData = toBeSavedOrUpdatedRows[1];
+                }
+                break;
+            case "Inventory":
+                saveRequest.stgInvTransactionData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "Personnel":
+                saveRequest.stgPersonnelData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgPersonnelBumData = toBeSavedOrUpdatedRows[1];
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
+                    saveRequest.stgPersonnelBumJobData = toBeSavedOrUpdatedRows[2];
+                }
+                break;
+            case "POLine":
+                saveRequest.stgPoLineItemData = toBeSavedOrUpdatedRows[0];
+                if (!(this.queryData.mrpType === "SAP")) {
+                    saveRequest.stgPoLineItemClauseData = toBeSavedOrUpdatedRows[1];
+                }
+                break;
+            case "Receiver":
+                saveRequest.stgReceiverData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgSerialNumData = toBeSavedOrUpdatedRows[1];
+                if (this.queryData.mrpType === "TIPQA" || this.queryData.mrpType === "SAP") {
+                    saveRequest.stgReceiverDatesData = toBeSavedOrUpdatedRows[2];
+                }
+                break;
+            case "RepairOrder":
+                saveRequest.stgRepairOrderData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "Routing":
+                saveRequest.stgOperationData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgRouteCodeData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "SNAssign":
+                saveRequest.intSnTransStampData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "Vendor":
+                saveRequest.stgVendorData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgVendorSitesData = toBeSavedOrUpdatedRows[1];
+                break;
+            case "WorkCenter":
+                saveRequest.stgWorkCenterData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "WorkOrder":
+                saveRequest.stgWorkOrderData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgWorkOrderRouteHeaderData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgWorkOrderOperationSteps = toBeSavedOrUpdatedRows[2];
+                saveRequest.stgOperationData = toBeSavedOrUpdatedRows[3];
+                saveRequest.stgWoPickListData = toBeSavedOrUpdatedRows[4];
+                saveRequest.stgBomUpperData = toBeSavedOrUpdatedRows[5];
+                saveRequest.stgBomLowerData = toBeSavedOrUpdatedRows[6];
+                break;
+            case "ASLOut":
+                saveRequest.gHostVendorPartStatusData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "ReceiverOut":
+                saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
+                saveRequest.gHostTransDispData = toBeSavedOrUpdatedRows[1];
+                break;
+            case "MaterialTransactions":
+                saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
+                saveRequest.gHostTransDispData = toBeSavedOrUpdatedRows[1];
+                break;
+            case "Operation":
+                if (boundType === "out") {
+                    saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
+                } else {
+                    saveRequest.stgOperationData = toBeSavedOrUpdatedRows[0];
+                }
+                break;
+            case "ReceiverStock":
+                saveRequest.stgReceiverStockData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "SpecificCriteria":
+                saveRequest.stgSpecificCriteriaData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "GtCalibration":
+                saveRequest.stgGtCalRecordData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgGtCalResultData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgGtCalStdUsedData = toBeSavedOrUpdatedRows[2];
+                break;
+            case "SNConfig":
+                saveRequest.stgSnConfigData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "NC":
+                saveRequest.stgNcHeaderData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgNcDetailData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgNcSerialData = toBeSavedOrUpdatedRows[2];
+                break;
+            case "Gage":
+                saveRequest.stgGageMasterData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgGtTstStationData = toBeSavedOrUpdatedRows[1];
+                break;
+            case "VendorApproval":
+                saveRequest.gHostVendorStatusData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "Manufacturing":
+                saveRequest.gHostTransData = toBeSavedOrUpdatedRows[0];
+                break;
+            case "SNAssignOut":
+                saveRequest.gHostSerialAssignments = toBeSavedOrUpdatedRows[0];
+                break;
+            case "POClause":
+                saveRequest.stgClauseCodeData = toBeSavedOrUpdatedRows[0];
+                break;
+            default:
+                break;
+        }
+
+        return saveRequest;
+    }
 }
 

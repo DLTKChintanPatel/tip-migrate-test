@@ -16,7 +16,7 @@
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button id='ncDiscrepancyButton5' class="btn btn-default" [disabled]="!canEditThisStatus || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit 
-                    || readOnlyForSupplierRestrictedUser || !domain.userHasEditAccess || domain.lockedByOther" [hidden]="ncRecord?.ncStatus == 'WPD'"
+                    || domain.readOnlyForSupplierRestrictedUser || !domain.userHasEditAccess || domain.lockedByOther" [hidden]="ncRecord?.ncStatus == 'WPD'"
                     (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
@@ -728,9 +728,3 @@
 </ng-template>
 <tip-login-id-find-form #loginIdFindFormDisc [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
 </tip-login-id-find-form>
-<tip-nc-type-list-modal 
-    #ncTypeListModal 
-    [lang]="vari[0]" 
-    *ngIf="ncTypeListModal.componentLoaded" 
-    (onOkClicked)="createChildNc($event)"
-></tip-nc-type-list-modal>
