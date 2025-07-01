@@ -26,6 +26,7 @@ import { map } from "rxjs/operators";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { MdManufacturingPlanCommonController } from "../mdManufacturingPlanCommon.controller";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
 	selector: 'md-manufacturing-plan-form-view',
@@ -146,7 +147,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
     ngOnInit(): void {
         super.onInit();
-        this.domain.isScreenReadOnly = this.mdManufacturingPlanComponent.checkScreenReadOnly();
+        this.domain.isScreenReadOnly = this.mdManufacturingPlanComponent.checkScreenReadOnly() || this.domain.getDisableUpdatedPlanStatus();
     }
 
     ngAfterViewInit(): void {
@@ -489,7 +490,8 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
                     this.unlockRecord(data.manufacturingPlan.planNumber, this.domain);
                 }
                 this.domain.latestManufacturingPlan = lodash.cloneDeep(data.manufacturingPlan);
-                if (this.isNullOrEmpty(this.domain.currentSelectedRecord.gManufacturingPlanPk)) {
+                this.domain.setDisableUpdatedPlanStatus(false);
+                if (isNullOrEmpty(this.domain.currentSelectedRecord.gManufacturingPlanPk)) {
                     this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
                 }
                 data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold === 'T' ? true : false;

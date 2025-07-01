@@ -129,53 +129,36 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     selectGridRow(data): void {
         if (data.index > -1) {
             this.domain.currentRecordIndex = data.index;
+            this.domain.selectedRoutingIndex = data.index;
             this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
-            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('mdroutinglist')) {
-                this.domain.dispatchEvent("ROUTING_CHANGED");
-            }
+            // if (!this.tipSharedService.stateInfoService.getCurrentState().includes('mdroutinglist')) {
+            //     this.domain.dispatchEvent("ROUTING_CHANGED");
+            // }
         }
     }
 
-      isHidden(){
-        if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdrouting.mdroutingquery' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdrouting.mdroutinglist'){
+    isHidden() {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdrouting.mdroutingquery' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdrouting.mdroutinglist') {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
 
-     setRecord(routingRecord: any): void {
-      console.log("Setting routing record:", routingRecord);
-      this.domain.selectedRouting = routingRecord;
-      this.domain.currentSelectedRecord = routingRecord;
-      this.domain.recordEdited = false;
-      //this.domain.dispatchEvent('ROUTING_CHANGED');
-      this.updateRoutingHeaderInfo(routingRecord);
-  }
+    setRecord(routingRecord: any): void {
+        console.log("Setting routing record:", routingRecord);
+        if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+            this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
+        }
+        this.domain.selectedRouting = routingRecord;
+        this.domain.currentSelectedRecord = routingRecord;
+        this.domain.recordEdited = false;
+        //this.domain.dispatchEvent('ROUTING_CHANGED');
+        //this.updateRoutingHeaderInfo(routingRecord);
+        this.getRouteCodeData(this.domain.selectedRouting);
+    }
 
  
-
-
-   private updateRoutingHeaderInfo(data: any): void {
-      //only update domain properties
-      if (data) {
-          // Update domain header data for display (no HTTP calls)
-          this.domain.routingData = this.domain.routingData || {};
-          this.domain.routingData.routeCode = {
-              routeCode: data.routeCode || "",
-              routeDesc: data.routeDesc || "",
-              routeRev: data.routeRev || null,
-              routeNumber: data.routeNumber || null,
-              mrpRouteRev: data.mrpRouteRev || "",
-              planNumber: data.planNumber || null,
-              planRevision: data.planRevision || null,
-              alternate: data.alternate || "",
-              hostOrganization: data.hostOrganization || "",
-              businessUnit: data.businessUnit || this.userData.businessUnit
-          };
-      }
-     
-  }
 
     getRouteCodeData(routeData, onClick?) {
         if ( routeData ) {
@@ -208,7 +191,9 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                         if (onClick) {
                             this.navigateToRouteTab();
                         } else {
-                            this.domain.dispatchEvent('ROUTING_CHANGED');
+                            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('mdroutinglist')) {
+                                this.domain.dispatchEvent("ROUTING_CHANGED");
+                            }
                         }
                     }
                 });
