@@ -132,6 +132,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     
     isOwnerValid: boolean;
+    loadedPartNumber: string;
 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmIdentificationService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public cmTypeDomain: CmTypeDomain) {
@@ -146,6 +147,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             this.isFromUIConfig = true;
             this.domain.clear();
             this.cmRecord = {};
+            this.loadedPartNumber = "";
             this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
         }
@@ -226,6 +228,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             this.enableDisableField();
             if (this.isFromUIConfig) {
                 this.cmRecord = {};
+                this.loadedPartNumber = "";
                 this.uiConfigSetup();
             } else {
                 this.loadCustomElementsData(this.cmRecord);
@@ -272,10 +275,12 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                     this.domain.getCmRecordAdditionalInfo();
                     this.setCmDataInScreen(data);
                     this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
+                    this.loadedPartNumber = this.cmRecord.cmPn;
                 }
             });
         } else {
             this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord() ? this.domain.getCmRecord() : {});
+            this.loadedPartNumber = this.cmRecord.cmPn;
         }
         return promise;
     }
@@ -573,6 +578,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 this.domain.doNotCheckRecordLockStatus = true;
                 this.subscribeForRecordLockNotification();
                 this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
+                this.loadedPartNumber = this.cmRecord.cmPn;
                 this.saveCustomElementsData(this.domain.getCmRecord())
                     .then(() => {
                         if (cmRecordParams.isCreating) {
@@ -913,15 +919,35 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         if (partNumber) {
             let params = {
                 "partNumber":   partNumber,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             return firstValueFrom(this.tipSharedService.angularDataService.getItemMaster(params)).then(data => {
                 if (data.body.itemMaster) {
                     this.partInfoFromItemMaster(data.body.itemMaster);
                 }
+                // Add custom data flow logic
+                if (data.body.itemMaster && data.body.flowableCustomElements && data.body.flowableCustomElements.length > 0 && this.cmRecord.cmPn != this.loadedPartNumber) {
+                    this.flowItemMasterCustomDataToCMRec(data.body.flowableCustomElements);
+                }
+                this.loadedPartNumber = this.cmRecord.cmPn;
             });
         }
         return Promise.resolve();
+    }
+
+    flowItemMasterCustomDataToCMRec(flowableCustomElementsData) {
+        let customElementIdArray = [];
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    customElementIdArray.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
+        
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, true, true);
     }
 
     openSupplierFindForm(): void {
@@ -949,6 +975,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 .then(() => this.partNumberChanged());
         } else {
             this.partInfoFromItemMaster({});
+            this.loadedPartNumber = this.cmRecord? this.cmRecord.cmPn : null;
         }
     }
 
@@ -1971,6 +1998,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     clearPartNumberAndRelatedFields() {
         this.cmRecord.cmPn = "";
+        this.loadedPartNumber = "";
         this.cmRecord.partDescription = "";
         this.cmRecord.mfgPartNumber = "";
         this.cmRecord.cmCommodity = "";

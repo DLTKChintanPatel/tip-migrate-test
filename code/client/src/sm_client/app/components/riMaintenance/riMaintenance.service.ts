@@ -2,9 +2,15 @@
 'use strict';
 
 import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { RiCustomDataGetRequestDTO } from "../../common/dataservice/dto/riCustomDataGetRequestDTO.model";
+import { RiCustomDataGetResponseDTO } from "../../common/dataservice/dto/riCustomDataGetResponseDTO.model";
+import { RiCustomDataSaveRequestDTO } from "../../common/dataservice/dto/riCustomDataSaveRequestDTO.model";
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
 import { RICriteriaAuxRequestDTO } from "../../common/dataservice/dto/rICriteriaAuxRequestDTO.model";
 import { RICriteriaRequestDTO } from "../../common/dataservice/dto/rICriteriaRequestDTO.model";
@@ -147,7 +153,22 @@ export class ReceivingMaintenanceService {
         ];
     return columns
     }
-    
+
+    getAllCustomElements(params: CustomElementGetRequestDTO) {
+        return this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body));
+    }
+
+    getSavedCustomElementDataForRi(params: RiCustomDataGetRequestDTO): Observable<RiCustomDataGetResponseDTO> {
+        return this.angularDataService.getSavedCustomElementDataForRi(params).pipe(map(response => response.body));
+    }
+
+    saveCustomElementDataForRi(params: RiCustomDataSaveRequestDTO) {
+        return this.angularDataService.saveCustomElementDataForRi(params).pipe(map(response => response.body));
+    }
+
+    getItemMaster(params: ItemMasterRequestDTO) {
+        return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
+    }
 
 }
 
