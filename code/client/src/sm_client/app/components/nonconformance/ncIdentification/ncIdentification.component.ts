@@ -121,7 +121,7 @@ import { StandardDispositionListRequestDTO } from "src/sm_client/app/common/data
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { GStandardDisp } from "src/sm_client/app/common/dataservice/domain/gStandardDisp.model";
-import { NcTypeListModal, NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.component";
+import { NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 
 type SerialNumberObjectType = {
@@ -7105,6 +7105,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     openNcTypeChangeModal(): void {
+        this.domain.ncTypeListModalOkClick = (selectedRows) => this.changeDocumentType(selectedRows);
         this.domain.ncTypeListModal.loadComponent().then(element => {
             let ncTypeListModalParams: NcTypeListParams = {
                 "modLinkFrom": !isNullOrEmptyString(this.ncRecord.modLinkFrom) ? this.ncRecord.modLinkFrom : "NC",

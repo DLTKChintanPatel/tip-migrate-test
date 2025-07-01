@@ -4163,7 +4163,11 @@ public class ReceivingInspectionService {
                 case "B":
                 case "U":
                     kQualityIndex = minQualityIndex.min(maxQualityIndex);
-                    fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
+                    if (!isNull(specMax) && !isNull(specMin)) {
+                        fValue = stdDev.divide(specMax.subtract(specMin), 6, RoundingMode.HALF_UP);
+                    } else {
+                        fValue = BigDecimal.ZERO;
+                    }
                     break;
                 default:
                     break;

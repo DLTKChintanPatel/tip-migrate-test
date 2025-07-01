@@ -137,6 +137,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
 	firstLetterAdded: boolean;
 	addedNewLine: boolean;
     stepOrderOkClick: Function;
+    ncTypeListModalOkClick: Function;
     topicSubscribers: any[] = [];
     displayLabelID: {
         "supplier":     string;
