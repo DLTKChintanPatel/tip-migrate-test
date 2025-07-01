@@ -551,4 +551,12 @@ public class StgWoPickListDAO extends BaseDAO {
         ClassValidationDTO validationDto = new ClassValidationDTO(stgWoPickList, logId, agentInfo, currentTime, logs);
         stgWoPickList.validateAllStringColumns(validationDto);
     }
+
+    public List<StgWoPickList> getStgWoPickLists(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        return queryList(StgWoPickList.class, conditions, session);
+    }
 }

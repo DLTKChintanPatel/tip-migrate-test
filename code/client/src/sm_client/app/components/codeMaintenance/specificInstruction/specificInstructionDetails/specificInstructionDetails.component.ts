@@ -249,6 +249,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.performPostNavigationOperationOnMfgPlan(self);
             this.initAttachmentBars();
             this.getSpecificInstructionForPlan("Details",this);
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
@@ -601,7 +602,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             let manufacturingPlansPlanNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
             let condition = planApprovalStatus != 'NEW'
             || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
-            || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
+            || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A'
+            || this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus();
             this.domain.screenIsViewOnly = this.domain.screenIsViewOnly || condition;
         }
         this.visibleAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit);
@@ -2455,6 +2457,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     dataModified(): void {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.cancelChanges();
+            this.domain.screenIsViewOnly = true;
+            this.checkForEditable();
+            return;
+        }
         this.domain.isDataModified = true;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
