@@ -158,7 +158,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.isFromCaUIConfig = true;
-			this.domain.clear();
+			this.domain.clearDomainData();
 
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 			this.caType = this.domain.getCaType();
@@ -1651,10 +1651,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             } else {
                 this.caData.caResults = data.caRecord;
                 this.caData.calineCaCo = data.calineCaCo;
-				this.domain.setSelectedListRow( this.caData.caResults );
                 this.domain.setHeaderInfo( this.caData.caResults );
-                this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
-				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
+				this.setCurrentRecord( this.caData.caResults, true).then(response => {
 					if(response) {
 						if (this.getMenuAccessMatch('CAtsCauseCorrect336') == 'N') {
 							this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()} );
@@ -1807,7 +1805,6 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 											this.caRecord = this.caData.caResults = lodash.clone(data.correct);
 											this.domain.setHeaderInfo(this.caRecord);
 											this.domain.setCaRecord(this.caRecord);
-											this.domain.setSelectedListRow(this.caRecord);
 											this.domain.caData.caResults = this.caRecord;
 											this.domain.setIsCaUpdating(false);
 											this.tipSharedService.uiRouter.stateService.go("app.correctiveaction.caidentification", {});
@@ -2194,20 +2191,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     }
 
 	updateDateContainmentDueInGridList(date) {
-		let gridListData = this.domain.getGridResults();
-		if (gridListData) {
-			let index = gridListData.findIndex(caData => caData.casn == this.caRecord.casn);
-			if (index != -1) {
-				gridListData[index].dateContainmentDue = dateToFrmtDate(date);
-			}
-			this.domain.setGridResults(gridListData);
-		let currentGridList = this.domain.getCurrentGridResults();
-		index = currentGridList.findIndex(caData => caData.casn == this.caRecord.casn);
-		if (index != -1) {
-			currentGridList[index].dateContainmentDue = dateToFrmtDate(date);
-		}
-		this.domain.setCurrentGridResults(currentGridList);
-		}
+		this.domain.caData.caResults.dateContainmentDue = dateToFrmtDate(date);
 	}
 
 	getNextDateInRange() {

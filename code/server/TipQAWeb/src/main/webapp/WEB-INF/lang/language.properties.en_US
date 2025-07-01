@@ -7799,7 +7799,6 @@ PRINT_CORRECTIVE_ACTION_POPUP=Print Corrective Action Popup
 PRINT_CREATED_NC=Do you wish to print a list of the Nonconformances created during this session?
 PRINT_CURRENTLY_SELECTED_APQ_RECORD=Print Currently Selected APQ Record
 PRINT_CURRENTLY_SELECTED_CM_RECORD=Print Currently Selected CM Record
-PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION=Print currently Selected Corrective Action
 PRINT_CURRENTLY_SELECTED_FME_RECORD=Print Currently Selected FME Record
 PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION=Print Currently Selected In-Process Inspection
 PRINT_CURRENTLY_SELECTED_RECEIVING_INSPECTION=Print currently Selected Receiving Inspection
