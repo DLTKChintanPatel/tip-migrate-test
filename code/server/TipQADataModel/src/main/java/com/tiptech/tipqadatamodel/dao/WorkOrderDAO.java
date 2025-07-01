@@ -1326,7 +1326,7 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public List<Object[]> getWorkOrderOperationsItemsForPagination(
-            String SfeWorkOrderPaginationCTE,
+            String sfeWorkOrderPaginationCTE,
             String businessUnit,
             List<String> businessUnitList,
             Long routeRev,
@@ -1341,13 +1341,13 @@ public class WorkOrderDAO extends BaseDAO {
             String customer,
             String rStatus) {
         Session session = sessionFactory.getCurrentSession();
-        return getWorkOrderOperationsItemsForPagination(session, SfeWorkOrderPaginationCTE, businessUnit, businessUnitList,
+        return getWorkOrderOperationsItemsForPagination(session, sfeWorkOrderPaginationCTE, businessUnit, businessUnitList,
                 routeRev, allowQueryLbu, stepOrder, showBatchOp, changeEventNumber, qOptions, loadOptions, exportingData, loginId,
                 customer, rStatus);
     }
 
     public List<Object[]> getWorkOrderOperationsItemsForPagination( Session session,
-                                                                             String SfeWorkOrderPaginationCTE,
+                                                                             String sfeWorkOrderPaginationCTE,
                                                                              String businessUnit,
                                                                              List<String> businessUnitList,
                                                                              Long routeRev,
@@ -1367,9 +1367,6 @@ public class WorkOrderDAO extends BaseDAO {
         String lockString = "";
         if(loadOptions == null) {
             loadOptions = new HashMap<>();
-            loadOptions.put("take", "100");
-            loadOptions.put("skip", "0");
-            exportingData = false;
         }
 
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
@@ -1394,7 +1391,7 @@ public class WorkOrderDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(11000);
         addWoOpStepItemsSubQueries(sb, lockString, allowQueryLbu);
         sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
-        sb.append(SfeWorkOrderPaginationCTE);
+        sb.append(sfeWorkOrderPaginationCTE);
         sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
         getWorkOrderOperationsItemsCTE(sb, filterString, "BaseWorkOperationCTE", lockString, allowQueryLbu,
                 stepOrder, showBatchOp, changeEventNumber, qOptions);
