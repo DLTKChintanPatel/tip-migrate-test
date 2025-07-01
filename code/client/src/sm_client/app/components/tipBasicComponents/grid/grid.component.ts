@@ -830,10 +830,11 @@ export class GridComponent implements OnInit, OnChanges {
                 optionValue = GridHelper.processSortSelectors(optionValue);
             }
 
-            if (i === 'filter' && Array.isArray(optionValue)) {
+			if (i === 'filter' && Array.isArray(optionValue)) {
                 optionValue = GridHelper.replaceFilterSelectors(optionValue);
                 optionValue = GridHelper.handleNotEqualOperation(optionValue);
                 optionValue = GridHelper.addMissingAndOperator(optionValue);
+                optionValue = GridHelper.processDateObjectsInFilter(optionValue);
             }
 
 			if (i in loadOptions && !isNullOrEmptyZeroAsNotNull(optionValue)) {
