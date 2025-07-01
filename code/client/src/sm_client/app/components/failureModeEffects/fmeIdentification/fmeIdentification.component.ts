@@ -157,6 +157,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.isFromUIConfig = true;
             this.domain.clear();
             this.fmeRecord = {};
+            this.loadedPn = "";
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
         }
 
@@ -230,6 +231,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.enableDisableField();
             if (this.isFromUIConfig) {
                 this.fmeRecord = {};
+                this.loadedPn = "";
                 uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
                 this.uiConfigSetup();
             } else {
@@ -265,6 +267,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord() ? this.domain.getFmeRecord() : {});
         if(this.fmeRecord){
             this.loadedPn = this.fmeRecord.fmePn;
+        } else {
+            this.loadedPn = "";
         }
     }
 
@@ -559,6 +563,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 this.saveDataCompleted(data.fmeData, data.fmeListRow, fmeRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord());
+                this.loadedPn = this.fmeRecord.fmePn;
                 if (this.dmWhereUsedDataChanged) {
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "FME", this.fmeRecord.fmesn, 
                     this.fmeRecord.fmesn, this.fmeRecord.fmePn);
@@ -752,6 +757,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.fmeRecord.planner = rec.partPlanner;
             this.fmeRecord.fmeBuyer = rec.partBuyer;
             this.loadedPn = rec.partNumber;
+        } else {
+            this.loadedPn = "";
         }
         if (!listNullOrEmpty(flowableCustomElements)) {
             this.flowItemMasterCustomDataToFmeRec(flowableCustomElements);
@@ -948,13 +955,13 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                         } else if (data.itemMaster) {
                             this.partInfoFromItemMaster(data.itemMaster, data.flowableCustomElements);
                         } else {
-                            //Clear the part number associated fields when there is no valid pn record for the corresponding part number input
-                            this.partInfoFromItemMaster({});
+                            this.loadedPn = this.fmeRecord.fmPn;
                         }
                         this.dataModified();
                     });
             } else {
                 this.partInfoFromItemMaster({});
+                this.loadedPn = "";
             }
         }
     }

@@ -16,7 +16,7 @@ import { listNullOrEmpty } from "../../utils/listUtils";
 import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
@@ -641,7 +641,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb: RskCustomData[], isFlowOver: boolean = false) {
+    assignCustomDataToElement ( dataFromDb: RskCustomData[], isFlowOver: boolean = false, isfromOtherModule?: boolean) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let value of this.lookUpUIElementById.values() ) {
@@ -650,8 +650,10 @@ export class RiskManagementCommonController extends BaseComponentController {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
-                            case 'radiogroup':
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
@@ -670,7 +672,16 @@ export class RiskManagementCommonController extends BaseComponentController {
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
-                                if ( dataFromDb[i].attachmentGrp ) {
+                                if (dataFromDb[i].attachmentGrp && value.attachmentSettings) {
+                                    if (isfromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule("G" as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "RSK", this.userData.businessUnit).then(data => {
+                                            value.attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
+                                } else if(value.attachmentSettings) {
                                     value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
@@ -688,6 +699,14 @@ export class RiskManagementCommonController extends BaseComponentController {
                                 break;
                             default:
                                 break;
+                        }
+                    } else if(typeof value.elementId == "number" && this.customElementData[value.elementId] && !dataFromDb.find(item => item.elementId === value.elementId)) {
+                        this.customElementData[value.elementId] = null;
+                        if(value.attachmentSettings) {
+                            value.attachmentSettings.attachmentGrp = 0;
+                        }
+                        if(value.elementType == "radiogroup") {
+                            this.customElementData[ value.elementId ] = this.lookUpUIElementById.get(value.elementId).defaultSelectedOption;
                         }
                     }
                 }

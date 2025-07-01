@@ -1,7 +1,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
+import BaseComponentController, { AttachmentModuleName, StateTransitionInfo } from "../../baseComponent.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { GtMasterDomain } from "./gtMaster.domain";
 import { GtMasterService } from "./gtMaster.service";
@@ -798,17 +798,19 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb: GtCustomData[], isFlowOver: boolean = false ) {
+    assignCustomDataToElement ( dataFromDb: GtCustomData[], isFlowOver: boolean = false, isfromOtherModule?: boolean) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
-                for ( let key of this.lookUpUIElementById.keys() ) {
-                    if ( dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId ) {
-                        switch ( this.lookUpUIElementById.get(key).elementType ) {
+                for ( let value of this.lookUpUIElementById.values() ) {
+                    if ( dataFromDb[i].elementId == value.elementId ) {
+                        switch ( value.elementType ) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
-                            case 'radiogroup':
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                             case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
@@ -816,19 +818,28 @@ export class GtMasterCommonController extends BaseComponentController  {
                                    if(isFlowOver) {
                                     this.getMemoTextByMtsnForItemMaster( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data;
-                                        this.lookUpUIElementById.get(key).memoTextOriginal = "";
+                                        value.memoTextOriginal = "";
                                     });
                                    } else {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data;
-                                        this.lookUpUIElementById.get(key).memoTextOriginal = "";
+                                        value.memoTextOriginal = "";
                                     });
                                    }
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
-                                if ( dataFromDb[i].attachmentGrp ) {
-                                    this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                if (dataFromDb[i].attachmentGrp && value.attachmentSettings) {
+                                    if (isfromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule("G" as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "GT", this.userData.businessUnit).then(data => {
+                                            value.attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
+                                } else if(value.attachmentSettings) {
+                                    value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
@@ -845,6 +856,14 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 break;
                             default:
                                 break;
+                        }
+                    } else if(typeof value.elementId == "number" && this.customElementData[value.elementId] && !dataFromDb.find(item => item.elementId === value.elementId)) {
+                        this.customElementData[value.elementId] = null;
+                        if(value.attachmentSettings) {
+                            value.attachmentSettings.attachmentGrp = 0;
+                        }
+                        if(value.elementType == "radiogroup") {
+                            this.customElementData[ value.elementId ] = this.lookUpUIElementById.get(value.elementId).defaultSelectedOption;
                         }
                     }
                 }

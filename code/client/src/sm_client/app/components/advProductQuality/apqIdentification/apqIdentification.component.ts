@@ -71,7 +71,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     originalPONumber: string;
     originalPOLineNumber: number;
     originalReleaseNumber: number;
-    loadedApq: string;
+    loadedApqPn: string;
 
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
@@ -265,6 +265,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     getApqRecordForIdentification() {
         this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord() ? this.domain.getApqRecord() : {});
+        this.loadedApqPn = this.apqRecord.apqPn;
     }
 
     getCombinedArrayOfAllSection() {
@@ -975,6 +976,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             });
         } else {
             this.partInfoFromItemMaster({});
+            this.loadedApqPn = "";
         }
     }
 
@@ -1785,9 +1787,9 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     flowOverCustomElementFromItemMaster(): void {
-        if (this.apqRecord && this.apqRecord.apqPn && this.apqRecord.apqPn != this.loadedApq) {
+        if (this.apqRecord && this.apqRecord.apqPn && this.apqRecord.apqPn != this.loadedApqPn) {
             this.handleFlowableCustomElementFromItemMaster(this.apqRecord.apqPn);
-            this.loadedApq = this.apqRecord.apqPn;
+            this.loadedApqPn = this.apqRecord.apqPn;
         }
     }
 
@@ -1817,7 +1819,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
         
         flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
-        this.assignCustomDataToElement(flowableCustomElementsData);
+        this.assignCustomDataToElement(flowableCustomElementsData, true, true);
     }
 
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
@@ -1868,6 +1870,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.updateSiteCode(false);
         if (data.partNumber && data.partNumber !== this.apqRecord.apqPn) {
             this.apqRecord.apqPn = data.partNumber;
+            this.loadedApqPn = this.apqRecord.apqPn;
             this.loadPartNumberDetails(this.apqRecord.apqPn);
             this.partNumberChanged(true);
         }
@@ -1890,6 +1893,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     clearPartNumberAndRelatedFields() {
         this.apqRecord.apqPn = "";
+        this.loadedApqPn = this.apqRecord.apqPn;
         this.apqRecord.partDescription = "";
         this.apqRecord.mfgPartNumber = "";
         this.apqRecord.apqCommodity = "";
