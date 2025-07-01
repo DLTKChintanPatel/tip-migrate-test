@@ -31,8 +31,6 @@ import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPla
 import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
 import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
 import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes';
-import { MODULE_NAME } from '../../../common/enums-angular';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing',

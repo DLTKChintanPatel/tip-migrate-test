@@ -432,7 +432,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    viewOnlyCheckForMfgPlan() {
+    viewOnlyCheckForMfgPlan(): boolean {
         return this.isFromMfgPlan && !objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus();
     }
 }   

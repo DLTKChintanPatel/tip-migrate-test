@@ -135,7 +135,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.subscribeToEventQueueService(this.domain, 'HIDE_HEADER', () => {
             this.displayDetail = false;
         });
-        this.subscribeToEventQueueService(this.domain, 'RESUBSCRIBE_PLAN_UPDATE', () => {
+        this.subscribeToEventQueueService(this.domain, 'SUBSCRIBE_PLAN_UPDATE', () => {
             this.subscribeToParentMfgPlanForUpdate();
         });
         this.subscribeToParentMfgPlanForUpdate();

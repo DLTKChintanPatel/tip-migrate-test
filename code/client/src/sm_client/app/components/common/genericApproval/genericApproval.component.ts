@@ -407,7 +407,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         }
     }
 
-    hasPlanRevisionOrApprovalStatusChanged () {
+    hasPlanRevisionOrApprovalStatusChanged (): boolean {
         if (this.planItem == 'ROUTING' || this.planItem == 'OPERATION CODE' || this.planItem == 'INSTRUCTIONS') {
             let status: boolean = this.parentVm.hasPlanRevisionOrApprovalStatusChanged();
             if (status) {

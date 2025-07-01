@@ -27,7 +27,7 @@ export type OperationCodeDomainEventTypes = 'OPERATION_RECORD_CHANGED' |
     'SET_SCREEN_VIEW_ONLY' | 
     'REFRESH_RECORD' | 
     'RECORD_REFRESHED' |
-    'RESUBSCRIBE_PLAN_UPDATE';
+    'SUBSCRIBE_PLAN_UPDATE';
 
 const OC = new WeakMap();
 

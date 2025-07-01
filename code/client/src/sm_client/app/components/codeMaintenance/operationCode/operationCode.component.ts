@@ -124,7 +124,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
             self.vari = self.angularDataService.returnLanguage();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'RESUBSCRIBE_PLAN_UPDATE', () => {
+        this.subscribeToEventQueueService(this.domain, 'SUBSCRIBE_PLAN_UPDATE', () => {
             this.subscribeToParentMfgPlanForUpdate();
         });
        
@@ -519,7 +519,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
         this.displayDetail = !this.displayDetail;
     }
 
-    viewOnlyCheckForMfgPlan() {
+    viewOnlyCheckForMfgPlan(): boolean {
         return this.isFromMfgPlan
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)

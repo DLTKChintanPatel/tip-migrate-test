@@ -160,17 +160,6 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
  
 
-
-//    private updateRoutingHeaderInfo(data: any): void {
-//       //only update domain properties
-//       if (data) {
-//           // Update domain header data for display (no HTTP calls)
-//           this.domain.routingData = this.domain.routingData || {};
-//           this.domain.routingData.routeCode = data;
-//       }
-     
-//   }
-
     getRouteCodeData(routeData, onClick?) {
         if ( routeData ) {
             let params = {

@@ -249,7 +249,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.performPostNavigationOperationOnMfgPlan(self);
             this.initAttachmentBars();
             this.getSpecificInstructionForPlan("Details",this);
-            this.domain.dispatchEvent('RESUBSCRIBE_PLAN_UPDATE');
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
