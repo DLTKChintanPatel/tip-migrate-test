@@ -41,6 +41,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     supervisorFixed: boolean;
     forceCloseOperationWhenNoData: boolean;
     isExporting: boolean;
+    findFormLoaded: boolean = true;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
 	    super("loginIdFindForm", angularDataService, uiRouter, null, tipSharedService);
@@ -168,17 +169,18 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
 
     clickOK() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
-        this.findFormComponent.hideFindForm();
+        this.hideFindForm();
     }
 
     clickCancel() {
         this.onCancelClicked.emit();
-        this.findFormComponent.hideFindForm();
+        this.hideFindForm();
     }
 
     clearFields() {
         this.findFormData = {};
         this.gridInfo.gridData = [];
+        this.findFormLoaded = true;
     }
 
     showFindForm(params?: any, multiSelect?: boolean) {
@@ -248,6 +250,11 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
 			});
 		});
 	}
+
+    hideFindForm(): void {
+        this.findFormComponent.hideFindForm();
+        this.findFormLoaded = false;
+    }
 }
 
 type FindFormDataType = {
