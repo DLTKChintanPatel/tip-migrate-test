@@ -6073,9 +6073,9 @@ public class ManufacturingPlanService {
         if (hasLockedRecords) {
             String message = "";
             if(request.getActionItem().equals("CANCEL_PLAN_REVISION")) {
-                message = "One or more Plan Associated Records are in a locked state by another user so the Revision cannot be cancelled.\n\n";
+                message = PropertyUtil.getString("MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_REVISION_UPDATE");
             } else if(request.getActionItem().equals("READY_FOR_APPROVAL")){
-                message = "One or more Plan Associated Records are in a locked state by another user so the Revision cannot Marked as Ready for Approval.\n\n";
+                message = PropertyUtil.getString("MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_APPPROVAL_STATUS_UPDATE");
             }
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             responseDTO.setMessage( message + lockMessage);
