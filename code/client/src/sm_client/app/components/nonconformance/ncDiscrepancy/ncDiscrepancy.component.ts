@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { ExtendedNonconform, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, GProcessCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, GProcessCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -84,7 +84,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } fr
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanDTO.model";
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
-import { NcTypeListModal, NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.component";
+import { NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 
 
@@ -146,10 +146,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.loginIdFindForm.componentSetter(element);
     }
 
-    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
-    @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
-        this.ncTypeListModal.componentSetter(element);
-    }
 
     stateName: string;
     stateParams: StateParams;
@@ -2309,7 +2305,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     openNcTypeModal(): void {
-        this.ncTypeListModal.loadComponent().then((element) => {
+        this.domain.ncTypeListModalOkClick = (selectedRows) => this.createChildNc(selectedRows);
+        this.domain.ncTypeListModal.loadComponent().then((element) => {
             let ncTypeListModalParams: NcTypeListParams = {
                 "modLinkFrom": "NC",
                 "typeSrClass": this.domain.isShopFloorNc ? "P" : "",

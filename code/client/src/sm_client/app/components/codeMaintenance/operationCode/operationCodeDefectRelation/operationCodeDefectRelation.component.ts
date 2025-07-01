@@ -19,6 +19,8 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { OperationDefectRelationDTO } from '../../../../common/dataservice/dto/operationDefectRelationDTO.model';
 import { DefectCodeFindFormComponent } from '../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'operation-code-defect-relation',
@@ -42,7 +44,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     @ViewChild('defectRelationSetGrid') defectRelationSetGrid: GridComponent;
     messageDialogBoxService: MessageDialogBoxService;
     
-    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
+    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService ) {
         super("operationCodeDefectRelation", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
         super.activate();
         this.operationCodeDefectRelationService = operationCodeDefectRelationService;
@@ -84,6 +86,12 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.domain.clearDomain();
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
+            this.uiRouter.stateService.go("app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist");
         });
     }
 
@@ -184,6 +192,13 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             this.domain.saveDataDisable = true;
+        }
+        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            if (!isObjectNullOrEmpty(this.domain.currentSelectedOperationRecord)) {
+                if (this.domain.currentSelectedOperationRecord.planApprovalStatus != "NEW") {
+                    this.screenIsViewOnly = true;
+                }
+            }
         }
         if ( this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
             let params = {
@@ -352,6 +367,12 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     }
 
     dataModified () {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.cancelData();
+            this.screenIsViewOnly = true;
+            this.mdManufacturingPlanDomain.isPlanUpdated = true;
+            return;
+        }
         this.isDataModified = true;
         this.domain.saveDataDisable = false;
 

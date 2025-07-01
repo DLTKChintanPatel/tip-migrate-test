@@ -749,7 +749,8 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     hasTypeEditAccess(): boolean {
-        return this.domain.dmData.dmType && this.userData.allowDenyMap.DMTypesEdit.includes(this.domain.dmData.dmType.dmTypeCode);
+        const isNewDocument = !this.domain.dmData.dmRecord || !this.domain.dmData.dmRecord.dmRecordPk;   
+        return this.domain.dmData.dmType && (this.userData.allowDenyMap.DMTypesEdit.includes(this.domain.dmData.dmType.dmTypeCode) || isNewDocument);
     }
 
     loginIdFindFormClickOK(rows: LoginIdFindFormEvent): void {

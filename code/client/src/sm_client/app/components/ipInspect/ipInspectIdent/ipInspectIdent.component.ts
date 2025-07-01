@@ -178,6 +178,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         }
         let displayAdminPane = false;
 
+        this.isFirstLoadPartNumber = true;
+
         this.subscribeToEventQueueService(this.ipTypeParamsDomain, "RECORD_CHANGED_CHILD", (event) => {
            this.getData();
         });

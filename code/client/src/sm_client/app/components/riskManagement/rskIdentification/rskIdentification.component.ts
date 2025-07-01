@@ -67,6 +67,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     originalPONumber: string;
     originalPOLineNumber: number;
     originalReleaseNumber: number;
+    oldPartNumber: string;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -146,6 +147,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.isFromUIConfig = true;
             this.domain.clear();
             this.rskRecord = {};
+            this.oldPartNumber = "";
             this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
         }
@@ -215,6 +217,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.enableDisableField();
             if (this.isFromUIConfig) {
                 this.rskRecord = {};
+                this.oldPartNumber = "";
                 this.uiConfigSetup();
             } else {
                 this.loadCustomElementsData(this.rskRecord);
@@ -496,6 +499,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     getRskRecordForIdentification(): void {
         this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord() ? this.domain.getRskRecord() : {});
+        this.oldPartNumber = this.rskRecord.rskPn;
     }
 
     setDefaultValues(): void {
@@ -559,6 +563,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
+                this.oldPartNumber = this.rskRecord.rskPn;
                 if (this.dmWhereUsedDataChanged) {
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "RSK", this.rskRecord.rsksn, 
                         this.rskRecord.rsksn, this.rskRecord.rskPn);
@@ -738,7 +743,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
-            this.partInfoFromItemMaster(selectedRow[0]);
+            this.loadPartNumberDetails(selectedRow[0].partNumber);
         }
         this.partNumberChanged();
         this.focusId = "rskPn";
@@ -762,7 +767,22 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.rskRecord.rskDrawNum = rec.drawingNumber;
             this.rskRecord.planner = rec.partPlanner;
             this.rskRecord.rskBuyer = rec.partBuyer;
+
         }
+    }
+
+    flowItemMasterCustomDataToRskRec(flowableCustomElementsData) {
+        let customElementIdArray = [];
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    customElementIdArray.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
+        
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, true, true);
     }
 
     
@@ -921,15 +941,21 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     loadPartNumberDetails(partNumber: string) {
-        if (partNumber) {
+        if (partNumber && partNumber != this.oldPartNumber) {
+            this.oldPartNumber = partNumber;
             let params: ItemMasterRequestDTO = {
                 "partNumber":   partNumber,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             return firstValueFrom(this.tipSharedService.angularDataService.getItemMaster(params)).then(data => {
-                if (data.body.itemMaster) {
+                if (data.body?.itemMaster) {
                     this.partInfoFromItemMaster(data.body.itemMaster);
+                    if (data.body.flowableCustomElements && data.body.flowableCustomElements.length > 0) {
+                        this.flowItemMasterCustomDataToRskRec(data.body.flowableCustomElements);
+                    }
                 }
+
             });
         }
         return Promise.resolve();
@@ -960,6 +986,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 .then(() => this.dataModified());
         } else {
             this.partInfoFromItemMaster({});
+            this.oldPartNumber = isNullOrEmptyZeroAsNotNull(this.rskRecord?.rskPn) ?  "" : this.rskRecord.rskPn;
         }
     }
 
