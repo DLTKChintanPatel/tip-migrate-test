@@ -4070,11 +4070,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				"supplier": this.caRecord.caSupplier
 			};
 			this.caIdentificationService.validateSupplier(params).subscribe(data => {
-				this.caRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-				if (this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0) {
-					this.caRecord.siteCode = "";
+				if (data.siteCodeList) {
+					this.caRecord.siteCodeList = data.siteCodeList;
+				} else if (this.caRecord.siteCode) {
+					this.caRecord.siteCodeList = [this.caRecord.siteCode];
+				} else {
+					this.caRecord.siteCodeList = [];
 				}
-				if (isNullOrUndefined(this.caRecord.siteCode)) {
+				if (this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0) {
 					this.caRecord.siteCode = "";
 				}
 			});

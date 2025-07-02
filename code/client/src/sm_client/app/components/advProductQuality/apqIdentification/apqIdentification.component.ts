@@ -674,11 +674,16 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
                 .then(result => result.body)
                 .then(data => {
-                    const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                    let siteCodeList = [];
+                    if (data.siteCodeList) {
+                        siteCodeList = data.siteCodeList;
+                    } else if (this.apqRecord.siteCode) {
+                        siteCodeList = [this.apqRecord.siteCode];
+                    }
                     if (siteCodeList && this.apqRecord.siteCode && siteCodeList.indexOf(this.apqRecord.siteCode) < 0) {
                         this.apqRecord.siteCode = "";
                     }
-                    this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+                    this.apqRecord.siteCodeList = siteCodeList.map(r => ({ name: r , id: r }));
                 });
         }
     }
