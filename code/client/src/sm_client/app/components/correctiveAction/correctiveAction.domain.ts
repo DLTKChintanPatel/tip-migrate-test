@@ -135,6 +135,7 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
     reverseComments: string;
     stateToReturnFromParent: string = null;
     lastQuery: QueryBuilderQueryType = {};
+    qfQuery: QueryBuilderQueryType;
     private readonly KEY_NAME = 'compositeKey';
     
     constructor () {
