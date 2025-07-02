@@ -129,6 +129,8 @@ export class IpInspectCommonController extends BaseComponentController {
     preventIpTypeValiadtion: boolean;
     showLimitedRecord: boolean;
     recordLockIsProcessing: boolean = false;
+    isFirstLoadPartNumber: boolean = false;
+    loadedPartNumber: string;
     ipCreationResolveFunc: () => void;
 
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
@@ -607,8 +609,10 @@ export class IpInspectCommonController extends BaseComponentController {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
-                            case 'radiogroup':
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
@@ -649,6 +653,14 @@ export class IpInspectCommonController extends BaseComponentController {
                             default:
                                 break;
                         }
+                    } else if(typeof value.elementId == "number" && this.customElementData[value.elementId] && !dataFromDb.find(item => item.elementId === value.elementId)) {
+                        this.customElementData[value.elementId] = null;
+                        if(value.attachmentSettings) {
+                            value.attachmentSettings.attachmentGrp = 0;
+                        }
+                        if(value.elementType == "radiogroup") {
+                            this.customElementData[ value.elementId ] = this.lookUpUIElementById.get(value.elementId).defaultSelectedOption;
+                        }
                     }
                 }
             }
@@ -669,6 +681,7 @@ export class IpInspectCommonController extends BaseComponentController {
             } else if (data.itemMaster) {
                 this.populatePartNumberRelatedFields(data.itemMaster, data.flowableCustomElements, populateOnlyCustomFields);
             }
+            this.loadedPartNumber = this.domain.inspectDetails.ipRec.partNumber;
         });
     }
 
@@ -679,9 +692,10 @@ export class IpInspectCommonController extends BaseComponentController {
             this.domain.inspectDetails.ipRec.partRevision = this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : itemMasterRec.partRevision;
             this.domain.inspectDetails.ipRec.partCriticalityCode = itemMasterRec.partCriticalityCode;
         }
-        if (flowableCustomElements && flowableCustomElements.length > 0) {
+        if (flowableCustomElements && flowableCustomElements.length > 0 && !this.isFirstLoadPartNumber && this.domain.inspectDetails.ipRec.partNumber != this.loadedPartNumber) {
             this.flowItemMasterCustomDataToIpRec(flowableCustomElements);
         }
+        this.isFirstLoadPartNumber = false;
     }
 
     flowItemMasterCustomDataToIpRec(flowableCustomElementsData) {
@@ -2687,10 +2701,12 @@ export class IpInspectCommonController extends BaseComponentController {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
+                        this.customDataDivArray = [];
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
                             this.adminDrawerView.push(data.elements[i]);
+                            this.customDataDivArray.push(data.elements[i].elementId);
                         }
                     }
                 }
@@ -2922,8 +2938,9 @@ export class IpInspectCommonController extends BaseComponentController {
     async getPartNumberData() {
         if (this.newRec.partNumber && this.domain.locus != "SFE" && this.partNumberModified) {
             let params = {
-                "partNumber":   this.newRec.partNumber,
-                "businessUnit": this.userData.businessUnit
+                "partNumber":                  this.newRec.partNumber,
+                "businessUnit":                this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
            let data = await firstValueFrom(this.ipInspectService.getItemMaster(params));
             if ( data.message ) {
@@ -2934,6 +2951,10 @@ export class IpInspectCommonController extends BaseComponentController {
                 this.domain.part = data.itemMaster;
                 if (this.newRec) {
                     this.setItemMasterRelatedFieldsInCreateIpModal(this.domain.part);
+                    // Flow over custom element data from item master using existing method
+                    if (data.flowableCustomElements && data.flowableCustomElements.length > 0) {
+                        this.flowItemMasterCustomDataToIpRec(data.flowableCustomElements);
+                    }
                     //Needs to be checked on part number changed and op changed.
                     await this.faiCheckAdjust();
                 }

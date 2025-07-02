@@ -60,8 +60,11 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             this.smListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED;
         }
         this.domain.setSupplierSelected(false);
+        this.domain.setCurrentSupplier({});
+        super.setHeaderInfo({});
         this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME;
+        this.domain.isPivotGridUpdated = false;
 
         this.activate();
         this.addCol = {};
@@ -199,13 +202,10 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         try {
             const data = await firstValueFrom(this.supplierMasterService.getSupplierListData(params as QueryRequestDTO));
             let smListGridData: SupplierListResultDTO[] = data.supplierListResponseDTO ?? [];
-            if (data.message) {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (!isPivotGridQuery && !params.exportingData) {
-                const currentPageIndex = this.getGridInstance().pageIndex();
                 smListGridData.forEach(rowData => rowData.lastReceipt = dateToFrmtDate(rowData.lastReceipt));
-                this.domain.gridStateInfo.pageData.set(currentPageIndex, smListGridData);
-                this.smListGrid.updateSelectedRowIndex(currentPageIndex);
             }
             this.domain.isPivotGridUpdated = isPivotGridQuery;
             return {

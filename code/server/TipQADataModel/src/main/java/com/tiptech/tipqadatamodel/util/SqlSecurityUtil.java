@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dto.SqlValidationResult;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -58,32 +59,41 @@ public class SqlSecurityUtil {
         
         // Only allow SELECT statements and CTEs (which start with WITH)
         if (!lowerCaseQuery.startsWith("select") && !lowerCaseQuery.startsWith("with")) {
-            logger.warn("SQL_SECURITY_NON_SELECT_CTE_QUERY_ATTEMPTED: {}", lowerCaseQuery.substring(0, Math.min(50, lowerCaseQuery.length())));
-            return new SqlValidationResult(false, "SQL_SECURITY_NON_SELECT_CTE_QUERY_ATTEMPTED", null);
+            String actualStart = lowerCaseQuery.substring(0, Math.min(20, lowerCaseQuery.length())).trim();
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_NON_SELECT_CTE_QUERY_ATTEMPTED").replace("%1%", actualStart);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         // Check for forbidden keywords with context awareness
-        if (containsForbiddenKeywords(lowerCaseQuery)) {
-            logger.warn("SQL_SECURITY_FORBIDDEN_KEYWORD_FOUND_IN_QUERY");
-            return new SqlValidationResult(false, "SQL_SECURITY_FORBIDDEN_KEYWORD_FOUND_IN_QUERY", null);
+        String forbiddenKeyword = getForbiddenKeyword(lowerCaseQuery);
+        if (forbiddenKeyword != null) {
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_FORBIDDEN_KEYWORD_FOUND_IN_QUERY").replace("%1%", forbiddenKeyword);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         // Block multiple statements (semicolon followed by non-whitespace)
         if (lowerCaseQuery.matches(".*;\\s*\\w+.*")) {
-            logger.warn("SQL_SECURITY_MULTIPLE_STATEMENTS_DETECTED_IN_QUERY");
-            return new SqlValidationResult(false, "SQL_SECURITY_MULTIPLE_STATEMENTS_DETECTED_IN_QUERY", null);
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_MULTIPLE_STATEMENTS_DETECTED_IN_QUERY");
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         // Block common SQL injection patterns
-        if (containsSqlInjectionPatterns(lowerCaseQuery)) {
-            logger.warn("SQL_SECURITY_SQL_INJECTION_PATTERN_DETECTED_IN_QUERY");
-            return new SqlValidationResult(false, "SQL_SECURITY_SQL_INJECTION_PATTERN_DETECTED_IN_QUERY", null);
+        String injectionPattern = getSqlInjectionPattern(lowerCaseQuery);
+        if (injectionPattern != null) {
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_SQL_INJECTION_PATTERN_DETECTED_IN_QUERY").replace("%1%", injectionPattern);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         // Additional validation for dangerous string manipulations
-        if (containsDangerousStringPatterns(lowerCaseQuery)) {
-            logger.warn("SQL_SECURITY_DANGEROUS_STRING_PATTERN_DETECTED_IN_QUERY");
-            return new SqlValidationResult(false, "SQL_SECURITY_DANGEROUS_STRING_PATTERN_DETECTED_IN_QUERY", null);
+        String dangerousPattern = getDangerousStringPattern(lowerCaseQuery);
+        if (dangerousPattern != null) {
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_DANGEROUS_STRING_PATTERN_DETECTED_IN_QUERY").replace("%1%", dangerousPattern);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         logger.debug("Query validation successful");
@@ -113,40 +123,50 @@ public class SqlSecurityUtil {
                                     lowerCaseQuery.contains("insert into"));
         
         if (!isValidInsertStart) {
-            logger.warn("SQL_SECURITY_NON_INSERT_QUERY_ATTEMPTED: {}", lowerCaseQuery.substring(0, Math.min(50, lowerCaseQuery.length())));
-            return new SqlValidationResult(false, "SQL_SECURITY_NON_INSERT_QUERY_ATTEMPTED", null);
+            String actualStart = lowerCaseQuery.substring(0, Math.min(20, lowerCaseQuery.length())).trim();
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_NON_INSERT_QUERY_ATTEMPTED").replace("%1%", actualStart);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         // For Oracle BEGIN/END blocks, validate they contain only INSERT and RETURNING clauses
         if (lowerCaseQuery.startsWith("begin")) {
             if (!isValidOracleInsertBlock(lowerCaseQuery)) {
-                logger.warn("SQL_SECURITY_INVALID_ORACLE_BEGIN_END_BLOCK_STRUCTURE");
-                return new SqlValidationResult(false, "SQL_SECURITY_INVALID_ORACLE_BEGIN_END_BLOCK_STRUCTURE", null);
+                String errorMessage = PropertyUtil.getString("SQL_SECURITY_INVALID_ORACLE_BEGIN_END_BLOCK_STRUCTURE");
+                logger.warn(errorMessage);
+                return new SqlValidationResult(false, errorMessage, null);
             }
         }
         
         // Check for forbidden keywords with context awareness for INSERT queries
-        if (containsForbiddenInsertKeywords(lowerCaseQuery)) {
-            logger.warn("SQL_SECURITY_FORBIDDEN_KEYWORD_FOUND_IN_INSERT_QUERY");
-            return new SqlValidationResult(false, "SQL_SECURITY_FORBIDDEN_KEYWORD_FOUND_IN_INSERT_QUERY", null);
+        String forbiddenInsertKeyword = getForbiddenInsertKeyword(lowerCaseQuery);
+        if (forbiddenInsertKeyword != null) {
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_FORBIDDEN_KEYWORD_FOUND_IN_INSERT_QUERY").replace("%1%", forbiddenInsertKeyword);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         // Block multiple statements (semicolon followed by non-whitespace, except for Oracle END;)
         if (lowerCaseQuery.matches(".*;\\s*\\w+.*") && !lowerCaseQuery.matches(".*insert.*returning.*into.*end;?\\s*$")) {
-            logger.warn("SQL_SECURITY_MULTIPLE_STATEMENTS_DETECTED_IN_INSERT_QUERY");
-            return new SqlValidationResult(false, "SQL_SECURITY_MULTIPLE_STATEMENTS_DETECTED_IN_INSERT_QUERY", null);
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_MULTIPLE_STATEMENTS_DETECTED_IN_INSERT_QUERY");
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         // Block common SQL injection patterns
-        if (containsSqlInjectionPatterns(lowerCaseQuery)) {
-            logger.warn("SQL_SECURITY_SQL_INJECTION_PATTERN_DETECTED_IN_INSERT_QUERY");
-            return new SqlValidationResult(false, "SQL_SECURITY_SQL_INJECTION_PATTERN_DETECTED_IN_INSERT_QUERY", null);
+        String insertInjectionPattern = getSqlInjectionPattern(lowerCaseQuery);
+        if (insertInjectionPattern != null) {
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_SQL_INJECTION_PATTERN_DETECTED_IN_INSERT_QUERY").replace("%1%", insertInjectionPattern);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         // Additional validation for dangerous string manipulations
-        if (containsDangerousStringPatterns(lowerCaseQuery)) {
-            logger.warn("SQL_SECURITY_DANGEROUS_STRING_PATTERN_DETECTED_IN_INSERT_QUERY");
-            return new SqlValidationResult(false, "SQL_SECURITY_DANGEROUS_STRING_PATTERN_DETECTED_IN_INSERT_QUERY", null);
+        String insertDangerousPattern = getDangerousStringPattern(lowerCaseQuery);
+        if (insertDangerousPattern != null) {
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_DANGEROUS_STRING_PATTERN_DETECTED_IN_INSERT_QUERY").replace("%1%", insertDangerousPattern);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         logger.debug("INSERT query validation successful");
@@ -157,12 +177,19 @@ public class SqlSecurityUtil {
      * Checks for forbidden keywords with better context awareness
      */
     private static boolean containsForbiddenKeywords(String query) {
+        return getForbiddenKeyword(query) != null;
+    }
+    
+    /**
+     * Returns the specific forbidden keyword found in dangerous context, or null if none found
+     */
+    private static String getForbiddenKeyword(String query) {
         for (String keyword : FORBIDDEN_KEYWORDS) {
             if (isKeywordInDangerousContext(query, keyword)) {
-                return true;
+                return keyword;
             }
         }
-        return false;
+        return null;
     }
     
     /**
@@ -216,16 +243,41 @@ public class SqlSecurityUtil {
      * Updated to be more permissive of legitimate UNION queries
      */
     private static boolean containsSqlInjectionPatterns(String query) {
-        return query.matches(".*['\"]\\s*;.*") || 
-               query.matches(".*\\bor\\s+1\\s*=\\s*1\\b.*") ||
-               query.matches(".*\\band\\s+1\\s*=\\s*1\\b.*") ||
-               query.matches(".*\\bor\\s+['\"].*['\"]\\s*=\\s*['\"].*['\"].*") ||
-               query.contains("'='") ||
-               query.contains("\"=\"") ||
-               // More specific UNION injection pattern - looks for suspicious UNION usage
-               query.matches(".*\\bunion\\s+select\\s+[0-9',\\s]+.*") ||
-               query.matches(".*'\\s*\\+\\s*'.*") ||
-               query.matches(".*\"\\s*\\+\\s*\".*");
+        return getSqlInjectionPattern(query) != null;
+    }
+    
+    /**
+     * Returns the specific SQL injection pattern found, or null if none found
+     */
+    private static String getSqlInjectionPattern(String query) {
+        if (query.matches(".*['\"]\\s*;.*")) {
+            return "Quote followed by semicolon ('; or \";)";
+        }
+        if (query.matches(".*\\bor\\s+1\\s*=\\s*1\\b.*")) {
+            return "Boolean injection pattern (OR 1=1)";
+        }
+        if (query.matches(".*\\band\\s+1\\s*=\\s*1\\b.*")) {
+            return "Boolean injection pattern (AND 1=1)";
+        }
+        if (query.matches(".*\\bor\\s+['\"].*['\"]\\s*=\\s*['\"].*['\"].*")) {
+            return "String comparison injection pattern (OR 'x'='x')";
+        }
+        if (query.contains("'='")) {
+            return "Direct string comparison ('=')";
+        }
+        if (query.contains("\"=\"")) {
+            return "Direct string comparison (\"=\")";
+        }
+        if (query.matches(".*\\bunion\\s+select\\s+[0-9',\\s]+.*")) {
+            return "Suspicious UNION SELECT with numeric/string literals";
+        }
+        if (query.matches(".*'\\s*\\+\\s*'.*")) {
+            return "String concatenation injection pattern (' + ')";
+        }
+        if (query.matches(".*\"\\s*\\+\\s*\".*")) {
+            return "String concatenation injection pattern (\" + \")";
+        }
+        return null;
     }
     
     /**
@@ -233,28 +285,48 @@ public class SqlSecurityUtil {
      * Updated to allow legitimate CAST and CONVERT usage
      */
     private static boolean containsDangerousStringPatterns(String query) {
-        // Check for dangerous CHAR() function calls (but allow varchar, nchar, etc.)
-        return query.matches(".*\\bchar\\s*\\(\\s*[0-9]+\\s*\\).*") ||
-               query.contains("ascii(") ||
-               // Allow CONCAT as it's commonly used in legitimate queries
-               // query.contains("concat(") ||
-               // Only flag long hex strings that might be used for obfuscation
-               query.matches(".*0x[0-9a-f]{8,}.*") ||
-               // Check for suspicious CAST/CONVERT patterns with hex that might be used for obfuscation
-               query.matches(".*cast\\s*\\(\\s*0x[0-9a-f]+.*") ||
-               query.matches(".*convert\\s*\\(\\s*.*char.*0x[0-9a-f]+.*");
+        return getDangerousStringPattern(query) != null;
+    }
+    
+    /**
+     * Returns the specific dangerous string pattern found, or null if none found
+     */
+    private static String getDangerousStringPattern(String query) {
+        if (query.matches(".*\\bchar\\s*\\(\\s*[0-9]+\\s*\\).*")) {
+            return "CHAR() function with numeric parameter (potential obfuscation)";
+        }
+        if (query.contains("ascii(")) {
+            return "ASCII() function (potential obfuscation)";
+        }
+        if (query.matches(".*0x[0-9a-f]{8,}.*")) {
+            return "Long hexadecimal string (potential obfuscation)";
+        }
+        if (query.matches(".*cast\\s*\\(\\s*0x[0-9a-f]+.*")) {
+            return "CAST function with hexadecimal value (potential obfuscation)";
+        }
+        if (query.matches(".*convert\\s*\\(\\s*.*char.*0x[0-9a-f]+.*")) {
+            return "CONVERT function with CHAR and hexadecimal value (potential obfuscation)";
+        }
+        return null;
     }
     
     /**
      * Checks for forbidden keywords specifically for INSERT queries
      */
     private static boolean containsForbiddenInsertKeywords(String query) {
+        return getForbiddenInsertKeyword(query) != null;
+    }
+    
+    /**
+     * Returns the specific forbidden keyword found in dangerous INSERT context, or null if none found
+     */
+    private static String getForbiddenInsertKeyword(String query) {
         for (String keyword : FORBIDDEN_INSERT_KEYWORDS) {
             if (isKeywordInDangerousInsertContext(query, keyword)) {
-                return true;
+                return keyword;
             }
         }
-        return false;
+        return null;
     }
     
     /**
@@ -374,9 +446,11 @@ public class SqlSecurityUtil {
         }
         
         // Check for dangerous characters and injection attempts FIRST (before trimming)
-        if (containsDangerousUrlCharacters(dbConnUrl)) {
-            logger.warn("SQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_CONNECTION_URL");
-            return new SqlValidationResult(false, "SQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_CONNECTION_URL", null);
+        String dangerousUrlPattern = getDangerousUrlCharacterPattern(dbConnUrl);
+        if (dangerousUrlPattern != null) {
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_CONNECTION_URL").replace("%1%", dangerousUrlPattern);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         String trimmedUrl = dbConnUrl.trim();
@@ -384,14 +458,18 @@ public class SqlSecurityUtil {
         
         // Check for basic JDBC URL format
         if (!lowerCaseUrl.startsWith("jdbc:")) {
-            logger.warn("SQL_SECURITY_INVALID_JDBC_URL_FORMAT: {}", lowerCaseUrl.substring(0, Math.min(50, lowerCaseUrl.length())));
-            return new SqlValidationResult(false, "SQL_SECURITY_INVALID_JDBC_URL_FORMAT", null);
+            String actualStart = lowerCaseUrl.substring(0, Math.min(20, lowerCaseUrl.length()));
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_INVALID_JDBC_URL_FORMAT").replace("%1%", actualStart);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         // Validate based on database type and URL pattern
         if (!isValidDatabaseUrlPattern(lowerCaseUrl, dbType)) {
-            logger.warn("SQL_SECURITY_INVALID_URL_PATTERN_FOR_DATABASE_TYPE {}: {}", dbType, lowerCaseUrl.substring(0, Math.min(50, lowerCaseUrl.length())));
-            return new SqlValidationResult(false, "SQL_SECURITY_INVALID_URL_PATTERN_FOR_DATABASE_TYPE", null);
+            String urlSample = lowerCaseUrl.substring(0, Math.min(50, lowerCaseUrl.length()));
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_INVALID_URL_PATTERN_FOR_DATABASE_TYPE").replace("%1%", dbType).replace("%2%", urlSample);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         // Sanitize URL by removing potentially dangerous parameters
@@ -452,16 +530,30 @@ public class SqlSecurityUtil {
      * Checks for dangerous characters that could be used for injection
      */
     private static boolean containsDangerousUrlCharacters(String url) {
+        return getDangerousUrlCharacterPattern(url) != null;
+    }
+    
+    /**
+     * Returns the specific dangerous URL character pattern found, or null if none found
+     */
+    private static String getDangerousUrlCharacterPattern(String url) {
         String lowerUrl = url.toLowerCase();
         
         // Check for script injection attempts
-        if (url.matches(".*[<>\"'\\\\].*") ||
-            lowerUrl.contains("javascript:") ||
-            lowerUrl.contains("vbscript:") ||
-            lowerUrl.contains("data:") ||
-            lowerUrl.contains("file:")) {
-            logger.debug("Found script injection pattern in URL");
-            return true;
+        if (url.matches(".*[<>\"'\\\\].*")) {
+            return "HTML/Script injection characters found (<, >, \", ', \\)";
+        }
+        if (lowerUrl.contains("javascript:")) {
+            return "JavaScript protocol detected (javascript:)";
+        }
+        if (lowerUrl.contains("vbscript:")) {
+            return "VBScript protocol detected (vbscript:)";
+        }
+        if (lowerUrl.contains("data:")) {
+            return "Data protocol detected (data:)";
+        }
+        if (lowerUrl.contains("file:")) {
+            return "File protocol detected (file:)";
         }
         
         // Check for control characters (including null character)
@@ -469,21 +561,36 @@ public class SqlSecurityUtil {
         for (int i = 0; i < url.length(); i++) {
             char c = url.charAt(i);
             if (c < 0x20 || c == 0x7F) {
-                logger.debug("Found control character at position {}: code {}", i, (int)c);
-                return true;
+                return "Control character found at position " + i + ": ASCII code " + (int)c;
             }
         }
         
         // Check for SQL injection patterns in URL - look for semicolon followed by SQL keywords
-        if (lowerUrl.contains(";") && 
-            (lowerUrl.contains("drop") || lowerUrl.contains("delete") || lowerUrl.contains("insert") ||
-             lowerUrl.contains("update") || lowerUrl.contains("create") || lowerUrl.contains("alter") ||
-             lowerUrl.contains("exec") || lowerUrl.contains("execute"))) {
-            logger.debug("Found SQL injection pattern in URL");
-            return true;
+        if (lowerUrl.contains(";")) {
+            if (lowerUrl.contains("drop")) {
+                return "SQL injection pattern detected: semicolon followed by DROP keyword";
+            }
+            if (lowerUrl.contains("delete")) {
+                return "SQL injection pattern detected: semicolon followed by DELETE keyword";
+            }
+            if (lowerUrl.contains("insert")) {
+                return "SQL injection pattern detected: semicolon followed by INSERT keyword";
+            }
+            if (lowerUrl.contains("update")) {
+                return "SQL injection pattern detected: semicolon followed by UPDATE keyword";
+            }
+            if (lowerUrl.contains("create")) {
+                return "SQL injection pattern detected: semicolon followed by CREATE keyword";
+            }
+            if (lowerUrl.contains("alter")) {
+                return "SQL injection pattern detected: semicolon followed by ALTER keyword";
+            }
+            if (lowerUrl.contains("exec") || lowerUrl.contains("execute")) {
+                return "SQL injection pattern detected: semicolon followed by EXEC/EXECUTE keyword";
+            }
         }
         
-        return false;
+        return null;
     }
     
     /**
@@ -525,9 +632,11 @@ public class SqlSecurityUtil {
         }
         
         // Check for dangerous characters first
-        if (containsDangerousUrlCharacters(serviceUrl)) {
-            logger.warn("SQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_SERVICE_URL");
-            return new SqlValidationResult(false, "SQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_SERVICE_URL", null);
+        String dangerousServiceUrlPattern = getDangerousUrlCharacterPattern(serviceUrl);
+        if (dangerousServiceUrlPattern != null) {
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_SERVICE_URL").replace("%1%", dangerousServiceUrlPattern);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         String trimmedUrl = serviceUrl.trim();
@@ -535,14 +644,18 @@ public class SqlSecurityUtil {
         
         // Check for valid HTTP/HTTPS format
         if (!lowerCaseUrl.startsWith("http://") && !lowerCaseUrl.startsWith("https://")) {
-            logger.warn("SQL_SECURITY_INVALID_SERVICE_URL_FORMAT: {}", lowerCaseUrl.substring(0, Math.min(50, lowerCaseUrl.length())));
-            return new SqlValidationResult(false, "SQL_SECURITY_INVALID_SERVICE_URL_FORMAT", null);
+            String actualStart = lowerCaseUrl.substring(0, Math.min(20, lowerCaseUrl.length()));
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_INVALID_SERVICE_URL_FORMAT").replace("%1%", actualStart);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         // Validate URL pattern for known service types
         if (!isValidServiceUrlPattern(lowerCaseUrl, serviceType)) {
-            logger.warn("SQL_SECURITY_INVALID_SERVICE_URL_PATTERN_FOR_TYPE {}: {}", serviceType, lowerCaseUrl.substring(0, Math.min(50, lowerCaseUrl.length())));
-            return new SqlValidationResult(false, "SQL_SECURITY_INVALID_SERVICE_URL_PATTERN_FOR_TYPE", null);
+            String urlSample = lowerCaseUrl.substring(0, Math.min(50, lowerCaseUrl.length()));
+            String errorMessage = PropertyUtil.getString("SQL_SECURITY_INVALID_SERVICE_URL_PATTERN_FOR_TYPE").replace("%1%", serviceType).replace("%2%", urlSample);
+            logger.warn(errorMessage);
+            return new SqlValidationResult(false, errorMessage, null);
         }
         
         // Sanitize URL

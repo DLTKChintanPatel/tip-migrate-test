@@ -47,6 +47,10 @@ import {ValueChangedEvent} from "devextreme/ui/text_box";
 import { AgentsInfoRequestDTO } from '../../common/dataservice/dto/agentsInfoRequestDTO.model';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RICriteriaRequestDTO } from '../../common/dataservice/dto/rICriteriaRequestDTO.model';
+import { ReceivingInspectionListService } from './receivingInspectionList/receivingInspectionList.service';
+import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { isNullOrUndefined } from '../../utils/objectUtils';
+import { map } from 'rxjs/operators';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -171,7 +175,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     constructor( public receivingInspectionService: ReceivingInspectionService,  public receivingInspectionDomain : ReceivingInspectionDomain, 
-        public notificationService: NotificationService, public tipShardService: TipSharedService) {
+        public notificationService: NotificationService, public tipShardService: TipSharedService,
+        public receivingInspectionListService: ReceivingInspectionListService) {
         super('receivingInspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, false);
     }
 
@@ -348,11 +353,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     allowPrev() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited ; 
     }
 
     allowNext() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length - 1 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited ; 
     }
 
     allowLast() {
@@ -1775,13 +1780,81 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         ($(this.riProcessReportModal.nativeElement) as any).modal('show');
     }
 
-    downloadReport() {
+    async downloadReport() {
         if (this.validateRequestData()) {
-            let fields = this.prepParamsForReport();
-            if (fields.risnList && fields.risnList.length > 0) {
-                this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: fields});
+            const reportParams = await this.prepParamsForReport();
+            if (reportParams.risnList && reportParams.risnList.length > 0) {
+                this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: reportParams});
             }
         }
+    }
+
+    async loadListForRiReportDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
+        if (!isNullOrUndefined(qsource) && qsource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(params);
+        } 
+        this.domain.lastQuery = params;
+        if (params) {       
+            if(!isNullOrUndefined(downloadReport) && downloadReport) {
+                params.exportingData = true;
+            } else {
+                params.exportingData = false;
+            }
+            params.requireTotalCount = true;
+            
+            return firstValueFrom(this.receivingInspectionListService.queryRIList(params)).then((response)=>{
+                if(response){
+                    if (response.message && response.messageType != "INFO") {
+                        this.tipShardService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return Promise.resolve({
+                            "data":       [],
+                            "totalCount": 0
+                        });
+                    } else {
+                        if (response.message) {
+                            this.tipShardService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                        if (downloadReport) {
+                            this.domain.riListForDownload = response.riRecords ?? [];
+                        }
+                        return Promise.resolve({
+                            "data": response.riRecords ?? [],
+                            "totalCount": response.totalCount
+                        });
+                    }
+                }
+            });         
+        }
+    }
+
+    async prepParamsForReport(): Promise<any> {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (params.reportOption == "selectedCurRi") {
+            params.risnList = [];
+            params.risnList.push(this.domain.currentSelectedRI.risn);
+        } else if (params.reportOption == "selectedRi") {
+            let selectedRows = this.domain.getAllSelectedListRows();
+            params.risnList = selectedRows.map(item => item.risn);
+        } else {
+            // Load all records in current query for download
+            if (this.domain.lastQuery) {
+                await this.loadListForRiReportDownload(this.domain.lastQuery, undefined, true);
+                params.risnList = this.domain.riListForDownload.map(item => item.risn);
+            }
+        } 
+
+        if(params.risnList.length > 0){
+            params.risnList = [... new Set(params.risnList)];
+        }
+        return params;
+    }
+
+    async emailReport() {
+        const reportParams = await this.prepParamsForReport();
+        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: reportParams});
     }
 
     showReversalCommentModalAndReverseInspection() {
