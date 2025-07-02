@@ -5410,7 +5410,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         } else if(!isNullOrEmptyZeroAsNotNull(data?.supplier)) {
             caSupplier = data?.supplier;
         }
-        if((!isNullOrEmptyZeroAsNotNull(data?.supplier) && this.domain.supplierRestrictionObj.supplierRestricted) || !this.domain.supplierRestrictionObj.supplierRestricted) {
+        if((!isNullOrEmptyZeroAsNotNull(caSupplier) && this.domain.supplierRestrictionObj.supplierRestricted) || !this.domain.supplierRestrictionObj.supplierRestricted) {
             this.caRecord.caSupplier = caSupplier;
             this.caRecord.siteCode = !isNullOrEmptyZeroAsNotNull(data?.siteCode) ? data?.siteCode : "";;
         } else {
