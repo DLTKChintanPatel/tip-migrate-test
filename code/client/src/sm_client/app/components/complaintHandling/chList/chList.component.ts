@@ -267,17 +267,24 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         }
     }
 
-    queryCh(event: QueryParamsType): void {
-        if(event.params.radioChoice === "SUM") {
+    queryCh(queryParams: QueryParamsType): void {
+        if(queryParams.params.radioChoice === "SUM") {
             this.domain.sumDelRadioValue.radio1.check = true;
             this.domain.sumDelRadioValue.radio2.check = false;
         } else {
             this.domain.sumDelRadioValue.radio1.check = false;
             this.domain.sumDelRadioValue.radio2.check = true;
         }
+        if (queryParams.querySource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
+        }
         this.domain.initGridStateInfo();
-        this.shouldNavigateToIdentification = !event.params.previewQuery;
-        this.loadChListGrid(event.params);
+        this.shouldNavigateToIdentification = !queryParams.params.previewQuery;
+        this.loadChListGrid(queryParams.params);
+    }
+
+    clearChQuery(): void {
+        this.domain.qfQuery = null;
     }
 
     loadSfeQuery(workOrder: ShopFloorWorkOrderItem): void {

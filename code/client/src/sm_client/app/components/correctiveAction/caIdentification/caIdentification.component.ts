@@ -4599,6 +4599,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         super.updateDomainData(data);
                         this.caData = data;
                         this.caRecord = this.caData.caResults;
+						this.loadedPartNumber = this.caRecord.caPn;
                         this.domain.setCaRecord(this.caRecord);
                     }
                 }
