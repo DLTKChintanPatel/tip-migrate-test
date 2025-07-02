@@ -429,11 +429,11 @@ public class DeviceApprovalDAO extends BaseDAO{
         return response;
     }
 
-    public String getNcDispInfo(long ncsn, String businessUnit, String serialNumber, String partNumber, String lotCode, String dateCode, String heatCode, String traceCode, String inventoryItemNumber, Date closeDate) {
+    public String getNcDispInfo(long ncsn, String businessUnit, String serialNumber, String partNumber, String lotCode, String dateCode, String heatCode, String traceCode, String inventoryItemNumber, Date closeDate,List<String> businessUnitListPC) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
         String response = "";
-        
+
         logger.trace("DEBUG getNcDispInfo - NCSN: " + ncsn + ", BU: " + businessUnit + ", SN: " + serialNumber + ", PN: " + partNumber + ", LOT: " + lotCode);
 
         sb.append("select gdc.DIS_CODE, gdc.DIS_LONG_DESC, gdc.DEVICE_HISTORY_CHECK ");
@@ -461,7 +461,7 @@ public class DeviceApprovalDAO extends BaseDAO{
         sb.append("and (nsd.line_number = nd.line_number) ");
         sb.append("and (nsd.business_unit = nd.business_unit) ");
         sb.append("and (gdc.dis_code = nd.disposition) ");
-        sb.append("and (gdc.business_unit = nd.business_unit) ");
+        sb.append("and (gdc.business_unit IN (:BULISTPC)) ");
         sb.append("and (gdc.MRP_DIS_CODE <> :MRP_DIS_CODE)");
 
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -481,6 +481,9 @@ public class DeviceApprovalDAO extends BaseDAO{
         }
         if (!isNullorEmpty(traceCode)) {
             query.setParameter("TRACE_CODE", traceCode);
+        }
+        if ((businessUnitListPC != null) && !businessUnitListPC.isEmpty()) {
+            query.setParameterList("BULISTPC", businessUnitListPC);
         }
         query.setParameter("MRP_DIS_CODE", "A");
                 
