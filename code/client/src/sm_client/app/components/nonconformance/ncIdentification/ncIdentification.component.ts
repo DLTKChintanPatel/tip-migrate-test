@@ -5441,11 +5441,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
             let tempSiteCode = this.ncRecord.siteCode;
             this.ncIdentificationService.validateSupplier(params).subscribe(data => {
-                this.ncRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                this.ncRecord.siteCode = tempSiteCode;
-                if (this.ncRecord.siteCodeList && tempSiteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
-                    this.ncRecord.siteCode = "";
-                }
+                if (data.siteCodeList) {
+					this.ncRecord.siteCodeList = data.siteCodeList;
+				} else if (this.ncRecord.siteCode) {
+					this.ncRecord.siteCodeList = [this.ncRecord.siteCode];
+				} else {
+					this.ncRecord.siteCodeList = [];
+				}
+				if (this.ncRecord.siteCodeList && this.ncRecord.siteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
+					this.ncRecord.siteCode = "";
+				}
                 this.ncRecord.siteCodeList.sort();
             });
         }
