@@ -140,6 +140,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.caLineItem = {};
 		this.currentLetterScope.letterHighest = 'A';
+		this.domain.updateCaType = this.updateCaType.bind(this);
 	}
 
 	ngOnInit(): void {
