@@ -1140,24 +1140,23 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             "poLine":        this.record.poLine,
             "businessUnit":  this.userData.businessUnit,
         };
-        this.inventoryService
+        if (params.poNumber && (params.poLine || params.poLine == 0) && (params.releaseNum || params.releaseNum == 0)) {
+            this.inventoryService
             .validatePO(params)
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.updateSupplierAndSitecode();
+                    this.clearSupplierAndSitecode();
                 } else if (!isNullOrEmptyZeroAsNotNull(data.supplier)) {
-                    this.record.poNumber = data.poNumber;
                     this.record.partNumber = data.partNumber;
                     this.record.siteCode = data.siteCode;
                     this.record.supplier = data.supplier;
-                    this.record.poLine = data.poLine;
-                    this.record.poReleaseNum = data.releaseNum;
                     this.getAdditionalPartDataAndSuplierName();
                 } else {
                     this.clearPoRelatedData();
                 }
             });
+        }
     }
 
     clearFlags() {
@@ -1780,7 +1779,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         }
     }
 
-    updateSupplierAndSitecode() {
+    clearSupplierAndSitecode() {
         this.record.siteCode = "";
         this.record.supplier = "";
     }
