@@ -1616,7 +1616,7 @@ public class CustomDataCaptureService {
         updateElement(sessionFactory.getCurrentSession(), request, response);
     }
 
-    public void updateElementProperties(GUiElements uiElement, CustomElementCreateRequestDTO request) {
+    public void setElementProperties(GUiElements uiElement, CustomElementCreateRequestDTO request) {
         uiElement.setLabel(request.getLabel());
         uiElement.setRevision(uiElement.getRevision()+1);
         uiElement.setElementType(request.getElementType());
@@ -1656,7 +1656,7 @@ public class CustomDataCaptureService {
         GUiElements uiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());
         if(!request.isNonUpdateRevision()) {
             //Create new element with updated data
-            this.updateElementProperties(uiElement, request);
+            this.setElementProperties(uiElement, request);
         }
         boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
         // custom Logic for timeLapse
@@ -1676,41 +1676,10 @@ public class CustomDataCaptureService {
     }
 
     private void initializeCustomElement(GUiElements uiElement, CustomElementCreateRequestDTO request) throws SQLException {
-        uiElement.setLabel(request.getLabel());
-        uiElement.setElementType(request.getElementType());
         uiElement.setRStatus("A");
         uiElement.setRevision(1);
-        uiElement.setWhoModified(isNull(request.getWhoModified()) ? request.getLoginId() : request.getWhoModified());
-        uiElement.setDateModified(isNull(request.getDateModified()) ? dateUtils.getCurrentUTCDate() : request.getDateModified());
-        uiElement.setMruCapable(request.getMruCapable());
-        uiElement.setGroupName(request.getGroupName());
         uiElement.setBusinessUnit(request.getBusinessUnit());
-        uiElement.setAppliesToOperation(request.getAppliesToOperation());
-        uiElement.setAppliesToNC(request.getAppliesToNC());
-        uiElement.setAppliesToRI(request.getAppliesToRI());
-        uiElement.setAppliesToIP(request.getAppliesToIP());
-        uiElement.setAppliesToCH(request.getAppliesToCH());
-        uiElement.setAppliesToCA(request.getAppliesToCA());
-        uiElement.setAppliesToAM(request.getAppliesToAM());
-        uiElement.setAppliesToDM(request.getAppliesToDM());
-        uiElement.setAppliesToGT(request.getAppliesToGT());
-        uiElement.setAppliesToSR(request.getAppliesToSR());
-        uiElement.setAppliesToAPQ(request.getAppliesToAPQ() != null ? request.getAppliesToAPQ() : "F");
-        uiElement.setAppliesToRSK(request.getAppliesToRSK() != null ? request.getAppliesToRSK() : "F");
-        uiElement.setAppliesToFME(request.getAppliesToFME() != null ? request.getAppliesToFME() : "F");
-        uiElement.setAppliesToCM(request.getAppliesToCM() != null ? request.getAppliesToCM() : "F");
-        uiElement.setAppliesToFleetManagement(request.getAppliesToFleetManagement() != null ? request.getAppliesToFleetManagement() : "F");
-        uiElement.setAppliesToSN(request.getAppliesToSN() != null ? request.getAppliesToSN() : "F");
-        uiElement.setDataCaptureLevel(request.getDataCaptureLevel());
-        uiElement.setMachineCapable(request.getMachineCapable());
-        uiElement.setMachineDataDeviceId(request.getMachineDataDeviceId());
-        uiElement.setMachineDataRetrievalMethod(request.getMachineDataRetrievalMethod());
-        uiElement.setMachineDataTestName(request.getMachineDataTestName());
-        uiElement.setToleranceValidation(request.getToleranceValidation() != null ? request.getToleranceValidation() : "N");
-        uiElement.setSegmentStyle(request.getSegmentStyle());
-        uiElement.setSegmentStyleFormData(request.getSegmentStyleFormData());
-        uiElement.setSegmentStyleHours(request.getSegmentStyleHours());
-        uiElement.setSegmentStyleUse(request.getSegmentStyleUse());
+        setElementProperties(uiElement, request);
     }
 
     private boolean processFormatCriteria(QueryCriteria crit, List<SnCustomElementDataDTO> elementDataList, String workCenter, String operationCode, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {
