@@ -89,6 +89,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.currentLetterScope.letterHighest = 'A';
 		this.thisContext = this;
 		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+		this.domain.updateCaType = this.updateCaType.bind(this);
 	}
 
 	ngOnInit(): void {
