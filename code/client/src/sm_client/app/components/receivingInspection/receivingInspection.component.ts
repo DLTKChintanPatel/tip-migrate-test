@@ -353,11 +353,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     allowPrev() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited ; 
     }
 
     allowNext() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length - 1 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited ; 
     }
 
     allowLast() {

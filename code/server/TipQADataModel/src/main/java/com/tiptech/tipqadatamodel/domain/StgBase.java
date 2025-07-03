@@ -361,11 +361,12 @@ public class StgBase extends DomainBase {
         return clobObject;
     }
 
-    public String clobToString(Clob clobObject) throws SQLException {
-        String str = "";
-        if (clobObject != null) {
-            str = clobObject.getSubString(1, (int) clobObject.length());
+    public String clobToString(Clob clob) throws SQLException {
+        if(clob == null || clob.length() == 0) {
+            return "";
         }
-        return str;
+        long length = clob.length();
+        // Safe to read the CLOB
+        return clob.getSubString(1, (int) length);
     }
 }
