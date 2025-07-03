@@ -2974,7 +2974,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	lookUpPO() {
 		this.isPoValid = true;
 		if (!this.caData.caTypes || !this.caRecord) {
-			
 			this.updateSupplierAndSiteCodeField();
 			return this.isPoValid;
 		}
@@ -3007,7 +3006,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 											this.isPoValid = true;
 										}
 									});
-							}else if(this.caType.poNumberValidate === "O" || this.caType.poNumberValidate === "D") {
+							} else if(this.caType.poNumberValidate === "O" || this.caType.poNumberValidate === "D") {
 								this.caRecord.caSupplier = data.supplier;
 								this.caRecord.siteCode = data.siteCode;
 								this.updateSiteCode();
