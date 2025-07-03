@@ -77,26 +77,10 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        <!-- JUnit 4 - Keep for gradual migration -->
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <version>4.13.2</version>
-            <scope>test</scope>
-        </dependency>
-        
         <!-- JUnit 5 -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>${junit-version}</version>
-            <scope>test</scope>
-        </dependency>
-        
-        <!-- JUnit Vintage Engine for JUnit 4 compatibility -->
-        <dependency>
-            <groupId>org.junit.vintage</groupId>
-            <artifactId>junit-vintage-engine</artifactId>
             <version>${junit-version}</version>
             <scope>test</scope>
         </dependency>
