@@ -665,11 +665,16 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
                 .then(result => result.body)
                 .then(data => {
-                    const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                    let siteCodeList = [];
+                    if (data.siteCodeList) {
+                        siteCodeList = data.siteCodeList;
+                    } else if (this.cmRecord.siteCode) {
+                        siteCodeList = [this.cmRecord.siteCode];
+                    }
                     if (siteCodeList && this.cmRecord.siteCode && siteCodeList.indexOf(this.cmRecord.siteCode) < 0) {
                         this.cmRecord.siteCode = "";
                     }
-                    this.cmRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+                    this.cmRecord.siteCodeList = siteCodeList;
                 });
         }
     }
