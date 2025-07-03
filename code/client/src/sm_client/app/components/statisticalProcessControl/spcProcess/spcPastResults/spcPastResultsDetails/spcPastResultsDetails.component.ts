@@ -1,9 +1,8 @@
 // LINT_TAG 5FE7C10288AEFE5C5B241554F713605032349F8A64E877104D774CFDFD4BE1A9
 'use strict';
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import { DxChartComponent } from 'devextreme-angular';
-import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
@@ -11,7 +10,6 @@ import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../../../utils/observableUtils';
 import BaseComponentController from '../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import {SpcPastResultsComponent} from '../spcPastResults.component';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
@@ -116,6 +114,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     adaptiveLayoutRunDataExpanded: any;
     zoomAndPanRunChart: any;
     chartYAxisPadding: number = 0.02;
+    visibleDataPointLimit: number = 60;
 
     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
         let name;
@@ -255,10 +254,6 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         for (let i = 0; i < this.pointData.length; i++) {
             this.runData.push({ "x": i, "y": this.pointData[i].measure, "extraData": lodash.cloneDeep(this.pointData[i]) });
         }
-        let subgroupCount = this.setup.defaultSubgroups;
-        if (!subgroupCount) {
-            subgroupCount = 25;
-        }
         if (this.subgroupData.length > 0) {
             let lastSubgroup = this.subgroupData[this.subgroupData.length - 1];
             this.xbarBar = lastSubgroup.xbarBar;
@@ -273,8 +268,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             this.xbarGraphMin = ((lastSubgroup.xlcl - lastSubgroup.xbarBar) * 1.2) + lastSubgroup.xbarBar;
             this.rangeGraphMax = ((lastSubgroup.rucl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
             this.rangeGraphMin = ((lastSubgroup.rlcl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
-            if (this.subgroupData.length > subgroupCount) {
-                this.subgroupRange = [ this.subgroupData.length - subgroupCount, this.subgroupData.length - 1 ];
+            if (this.subgroupData.length > this.visibleDataPointLimit) {
+                this.subgroupRange = [ this.subgroupData.length - this.visibleDataPointLimit, this.subgroupData.length - 1 ];
             } else {
                 this.subgroupRange = [ 0, this.subgroupData.length - 1 ];
             }
@@ -366,7 +361,11 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             for (let i = 0; i < centerBinCount + 2; i++) {
                 this.histogramBins[i].normalY = Math.pow(Math.E, -1 * (Math.pow((this.histogramBins[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
             }
-            this.runRange = [ 0, this.pointData.length - 1 ];
+            if (this.pointData.length > this.visibleDataPointLimit) {
+                this.runRange = [ this.pointData.length - this.visibleDataPointLimit, this.pointData.length - 1 ];
+            } else {
+                this.runRange = [ 0, this.pointData.length - 1 ];
+            }
             
             // Convert x to string for discrete bar alignment (removes bar gaps)
             this.histogramBins = this.histogramBins.map(bin => ({
@@ -554,11 +553,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                 "type":       'line'
             }
         ];
-        const xValues = this.xbarData.map(p => p.x);
-        const minX = Math.min(...xValues);
-        const maxX = Math.max(...xValues);
         this.argumentAxisXbarData = {
-            "visualRange": [minX, maxX],
+            "visualRange": [this.subgroupRange[0], this.subgroupRange[1]],
             "visualRangeUpdateMode": "reset",
             "valueMarginsEnabled": false
         };
@@ -912,11 +908,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                 "type":       'line'
             }
         ];
-        const xValues = this.rangeData.map(p => p.x);
-        const minX = Math.min(...xValues);
-        const maxX = Math.max(...xValues);
         this.argumentAxisRangeData = {
-            "visualRange": [minX, maxX],
+            "visualRange": [this.subgroupRange[0], this.subgroupRange[1]],
             "visualRangeUpdateMode": "reset",
             "valueMarginsEnabled": false
         };
@@ -1078,11 +1071,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             }
         ];
 
-        const xValues = this.runData.map(p => p.x);
-        const minX = Math.min(...xValues);
-        const maxX = Math.max(...xValues);
         this.argumentAxisRunData = {
-            "visualRange": [minX, maxX],
+            "visualRange": [this.runRange[0], this.runRange[1]],
             "visualRangeUpdateMode": "reset",
             "valueMarginsEnabled": false
         };
