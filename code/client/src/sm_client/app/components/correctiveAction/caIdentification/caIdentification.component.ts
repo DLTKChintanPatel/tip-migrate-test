@@ -277,6 +277,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.complainthandlingdomain = complainthandlingdomain;
 		this.nonconformancedomain = nonconformancedomain;
 		this.changeManagementDomain = changeManagementDomain;
+		this.domain.updateCaType = this.updateCaType.bind(this);
 	}
 
 	ngOnInit(): void {

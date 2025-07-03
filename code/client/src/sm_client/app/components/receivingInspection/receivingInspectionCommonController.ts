@@ -291,7 +291,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 //todo
-                //this.updateRiSetup(this);
+                this.domain.updateRiSetup();
             };
         }
 
