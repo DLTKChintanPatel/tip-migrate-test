@@ -113,8 +113,6 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     zoomAndPanRangeChart: any;
     adaptiveLayoutRunDataExpanded: any;
     zoomAndPanRunChart: any;
-    chartYAxisPadding: number = 0.02;
-    visibleDataPointLimit: number = 60;
 
     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
         let name;
@@ -268,8 +266,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             this.xbarGraphMin = ((lastSubgroup.xlcl - lastSubgroup.xbarBar) * 1.2) + lastSubgroup.xbarBar;
             this.rangeGraphMax = ((lastSubgroup.rucl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
             this.rangeGraphMin = ((lastSubgroup.rlcl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
-            if (this.subgroupData.length > this.visibleDataPointLimit) {
-                this.subgroupRange = [ this.subgroupData.length - this.visibleDataPointLimit, this.subgroupData.length - 1 ];
+            if (this.subgroupData.length > this.domain.visibleDataPointLimit) {
+                this.subgroupRange = [ this.subgroupData.length - this.domain.visibleDataPointLimit, this.subgroupData.length - 1 ];
             } else {
                 this.subgroupRange = [ 0, this.subgroupData.length - 1 ];
             }
@@ -361,8 +359,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             for (let i = 0; i < centerBinCount + 2; i++) {
                 this.histogramBins[i].normalY = Math.pow(Math.E, -1 * (Math.pow((this.histogramBins[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
             }
-            if (this.pointData.length > this.visibleDataPointLimit) {
-                this.runRange = [ this.pointData.length - this.visibleDataPointLimit, this.pointData.length - 1 ];
+            if (this.pointData.length > this.domain.visibleDataPointLimit) {
+                this.runRange = [ this.pointData.length - this.domain.visibleDataPointLimit, this.pointData.length - 1 ];
             } else {
                 this.runRange = [ 0, this.pointData.length - 1 ];
             }
@@ -563,7 +561,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
         const yRange = maxY - minY;
-        const padding = yRange * this.chartYAxisPadding;
+        const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisXbarData = {
             "visualRange": [minY - padding, maxY + padding],
             "valueMarginsEnabled": false,
@@ -918,7 +916,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
         const yRange = maxY - minY;
-        const padding = yRange * this.chartYAxisPadding;
+        const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisRangeData = {
             "visualRange": [minY - padding, maxY + padding],
             "valueMarginsEnabled": false,
@@ -1081,7 +1079,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
         const yRange = maxY - minY;
-        const padding = yRange * this.chartYAxisPadding;
+        const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisRunData = {
             "visualRange": [minY - padding, maxY + padding],  
             "valueMarginsEnabled": false, 

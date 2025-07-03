@@ -111,8 +111,6 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
     adaptiveLayoutRunData: any;
     zoomAndPanRunChart: any;
     adaptiveLayoutRunDataExpanded: any;
-    chartYAxisPadding: number = 0.02;
-    visibleDataPointLimit: number = 60;
     domainStandalone: SpcPastResultsCodeDomain;
     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, spcPastResultsCodeDomain:SpcPastResultsCodeDomain){
          this.domain = spcPastResultsDomain;
@@ -380,8 +378,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             this.xbarGraphMin = ((lastSubgroup.xlcl - lastSubgroup.xbarBar) * 1.2) + lastSubgroup.xbarBar;
             this.rangeGraphMax = ((lastSubgroup.rucl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
             this.rangeGraphMin = ((lastSubgroup.rlcl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
-            if (this.subgroupData.length > this.visibleDataPointLimit) {
-                this.subgroupRange = [ this.subgroupData.length - this.visibleDataPointLimit, this.subgroupData.length - 1 ];
+            if (this.subgroupData.length > this.domain.visibleDataPointLimit) {
+                this.subgroupRange = [ this.subgroupData.length - this.domain.visibleDataPointLimit, this.subgroupData.length - 1 ];
             } else {
                 this.subgroupRange = [ 0, this.subgroupData.length - 1 ];
             }
@@ -470,8 +468,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             for (let i = 0; i < centerBinCount + 2; i++) {
                 this.histogramBins[i].normalY = Math.pow(Math.E, -1 * (Math.pow((this.histogramBins[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
             }
-            if (this.pointData.length > this.visibleDataPointLimit) {
-                this.runRange = [ this.pointData.length - this.visibleDataPointLimit, this.pointData.length - 1 ];
+            if (this.pointData.length > this.domain.visibleDataPointLimit) {
+                this.runRange = [ this.pointData.length - this.domain.visibleDataPointLimit, this.pointData.length - 1 ];
             } else {
                 this.runRange = [ 0, this.pointData.length - 1 ];
             }
@@ -753,7 +751,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
         const yRange = maxY - minY;
-        const padding = yRange * this.chartYAxisPadding;
+        const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisRangeData = {
             "visualRange": [minY - padding, maxY + padding],
             "valueMarginsEnabled": false,
@@ -860,7 +858,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
         const yRange = maxY - minY;
-        const padding = yRange * this.chartYAxisPadding;
+        const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisRunData = {
             "visualRange": [minY - padding, maxY + padding],  
             "valueMarginsEnabled": false, 
@@ -1047,7 +1045,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
         const yRange = maxY - minY;
-        const padding = yRange * this.chartYAxisPadding;
+        const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisXbarData = {
             "visualRange": [minY - padding, maxY + padding],
             "valueMarginsEnabled": false,
