@@ -728,6 +728,7 @@ public class DeviceApprovalService {
 //                if(isNull(aRequest) || (!isNull(aRequest) && aRequest.getIsCheckClosedNonAcceptedDispoNC())){
                 // For lot-code-based NCs (ncOpenNotUnique = "T"), don't pass upper level serial number
                 // as the NC was created without a serial number
+                List<String> businessUnitListPC = businessUnitService.getChildParentBusinessUnitList(nonconform.getBusinessUnit());
                 String serialNumberForDispCheck = "T".equals(nonconform.getNcOpenNotUnique()) ? null : snUpperLevel.getUlSerialNumber();
                 result = deviceApprovalDAO.getNcDispInfo(
                         nonconform.getNcsn(),
@@ -739,7 +740,8 @@ public class DeviceApprovalService {
                         snUpperLevel.getUlHeatCode(),
                         snUpperLevel.getUlTraceCode(),
                         snUpperLevel.getInventoryItemNumber(),
-                        nonconform.getNcDateCls());
+                        nonconform.getNcDateCls(),
+                        businessUnitListPC);
                 logger.debug("Result after checking for NC disposition information is :" + result);
                 if(result.length() > 0) {
                     sbMsg.append(getExcept(indentLevel, "UNACCEPTABLE NC DISPOSITION"));

@@ -118,6 +118,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		this.thisContext = this;
 		this.caFlwUpPrevStatus = [ "NEW", "WCA", "WA" ];
 		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+        this.domain.updateCaType = this.updateCaType.bind(this);
 	}
 
 	ngOnInit(): void {
