@@ -1616,13 +1616,47 @@ public class CustomDataCaptureService {
         updateElement(sessionFactory.getCurrentSession(), request, response);
     }
 
+    public void updateElementProperties(GUiElements uiElement, CustomElementCreateRequestDTO request) {
+        uiElement.setLabel(request.getLabel());
+        uiElement.setRevision(uiElement.getRevision()+1);
+        uiElement.setElementType(request.getElementType());
+        uiElement.setWhoModified(isNull(request.getWhoModified()) ? request.getLoginId() : request.getWhoModified());
+        uiElement.setDateModified(isNull(request.getDateModified()) ? dateUtils.getCurrentUTCDate() : request.getDateModified());
+        uiElement.setMruCapable(request.getMruCapable());
+        uiElement.setGroupName(request.getGroupName());
+        uiElement.setAppliesToOperation(request.getAppliesToOperation());
+        uiElement.setAppliesToNC(request.getAppliesToNC());
+        uiElement.setAppliesToRI(request.getAppliesToRI());
+        uiElement.setAppliesToIP(request.getAppliesToIP());
+        uiElement.setAppliesToCH(request.getAppliesToCH());
+        uiElement.setAppliesToCA(request.getAppliesToCA());
+        uiElement.setAppliesToAM(request.getAppliesToAM());
+        uiElement.setAppliesToDM(request.getAppliesToDM());
+        uiElement.setAppliesToGT(request.getAppliesToGT());
+        uiElement.setAppliesToSR(request.getAppliesToSR());
+        uiElement.setAppliesToAPQ(request.getAppliesToAPQ() != null ? request.getAppliesToAPQ() : "F");
+        uiElement.setAppliesToRSK(request.getAppliesToRSK() != null ? request.getAppliesToRSK() : "F");
+        uiElement.setAppliesToFME(request.getAppliesToFME() != null ? request.getAppliesToFME() : "F");
+        uiElement.setAppliesToCM(request.getAppliesToCM() != null ? request.getAppliesToCM() : "F");
+        uiElement.setAppliesToFleetManagement(request.getAppliesToFleetManagement() != null ? request.getAppliesToFleetManagement() : "F");
+        uiElement.setAppliesToSN(request.getAppliesToSN() != null ? request.getAppliesToSN() : "F");
+        uiElement.setDataCaptureLevel(request.getDataCaptureLevel());
+        uiElement.setMachineCapable(request.getMachineCapable());
+        uiElement.setMachineDataDeviceId(request.getMachineDataDeviceId());
+        uiElement.setMachineDataRetrievalMethod(request.getMachineDataRetrievalMethod());
+        uiElement.setMachineDataTestName(request.getMachineDataTestName());
+        uiElement.setToleranceValidation(request.getToleranceValidation() != null ? request.getToleranceValidation() : "N");
+        uiElement.setSegmentStyle(request.getSegmentStyle());
+        uiElement.setSegmentStyleFormData(request.getSegmentStyleFormData());
+        uiElement.setSegmentStyleHours(request.getSegmentStyleHours());
+        uiElement.setSegmentStyleUse(request.getSegmentStyleUse());
+    }
+
     public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException{
         GUiElements uiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());
         if(!request.isNonUpdateRevision()) {
             //Create new element with updated data
-            uiElement.setRevision(uiElement.getRevision()+1);
-            uiElement.setDateModified(request.getDateModified());
-            uiElement.setWhoModified(request.getWhoModified());
+            this.updateElementProperties(uiElement, request);
         }
         boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
         // custom Logic for timeLapse
