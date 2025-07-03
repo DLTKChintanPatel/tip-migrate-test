@@ -1762,7 +1762,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 saveRequest.stgRouteCodeData = toBeSavedOrUpdatedRows[0];
                 break;
             case "SNAssign":
-                saveRequest.intSnTransStampData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgSnTransStampData = toBeSavedOrUpdatedRows[0];
                 break;
             case "Vendor":
                 saveRequest.stgVendorData = toBeSavedOrUpdatedRows[0];
