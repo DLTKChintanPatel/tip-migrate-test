@@ -33,7 +33,7 @@ public class GtMasterUsage  extends DomainBase {
      private String contract;
      private String programCode;
      private Long stepOrderSub;
-     private long snAssetCustomDataPk;
+     private Long snAssetCustomDataPk;
 
     public GtMasterUsage() {
     }
@@ -47,7 +47,7 @@ public class GtMasterUsage  extends DomainBase {
         this.toolNum = toolNum;
         this.businessUnit = businessUnit;
     }
-    public GtMasterUsage(long gtMasterUsagePk, long gtUsageSn, long moduleSn, String module, String toolNum, String receiverNum, String partNumber, Date dateUsed, String loginid, String critCode, String businessUnit, String workOrder, String operation, Long stepOrder, String project, String factoryCode, String locateCode, String workCenter, String deptNumber, String contract, String programCode, Long stepOrderSub, long snAssetCustomDataPk) {
+    public GtMasterUsage(long gtMasterUsagePk, long gtUsageSn, long moduleSn, String module, String toolNum, String receiverNum, String partNumber, Date dateUsed, String loginid, String critCode, String businessUnit, String workOrder, String operation, Long stepOrder, String project, String factoryCode, String locateCode, String workCenter, String deptNumber, String contract, String programCode, Long stepOrderSub, Long snAssetCustomDataPk) {
        this.gtMasterUsagePk = gtMasterUsagePk;
        this.gtUsageSn = gtUsageSn;
        this.moduleSn = moduleSn;
@@ -228,11 +228,11 @@ public class GtMasterUsage  extends DomainBase {
         this.stepOrderSub = stepOrderSub;
     }
 
-    public long getSnAssetCustomDataPk() {
+    public Long getSnAssetCustomDataPk() {
         return snAssetCustomDataPk;
     }
 
-    public void setSnAssetCustomDataPk(long snAssetCustomDataPk) {
+    public void setSnAssetCustomDataPk(Long snAssetCustomDataPk) {
         this.snAssetCustomDataPk = snAssetCustomDataPk;
     }
 }

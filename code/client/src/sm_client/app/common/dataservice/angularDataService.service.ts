@@ -6355,7 +6355,7 @@ export class AngularDataService {
         return this.doPut<CorrectiveActionResponseDTO>('ca/get', params, hideLoadPanel);
     }
 
-    queryCAList(params: QueryRequestDTO) {
+    queryCAList(params: QueryRequestDTO): Observable<HttpResponse<CaListResponseDTO>> {
         return this.doPut<CaListResponseDTO>('ca/queryCAList', params);
     }
 

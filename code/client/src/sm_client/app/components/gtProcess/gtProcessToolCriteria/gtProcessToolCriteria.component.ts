@@ -101,7 +101,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     imageSrc: any;
     sanitizer: DomSanitizer;
     handlingSelection: boolean;
-    lastColumnEdited: string;
+    currentColumnClicked: string;
 
     gtToolCriteriaGridDataGridHelper:  GridHelper;
     @ViewChild("gtToolCriteriaGrid") gtToolCriteriaGrid: GridComponent;
@@ -398,6 +398,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.onCellClick = ( e ) => {
             $log.info( 'onCellClick', e );
             e.component.selectRowsByIndexes( [e.rowIndex] );
+            if(e.data && e.rowType === "data") {
+                this.currentColumnClicked = e.column.dataField;
+            }
             if (e.data?.toleranceType == "R") {
                 e.component.columnOption("target", "allowEditing", true);
             } else {
@@ -565,7 +568,6 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                                 });
                             }
                         }
-                        self.lastColumnEdited = e.dataField;
                     } else {
                         if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
                             let params: SkillValidationParams = {
@@ -593,10 +595,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
      changeSelectedRecord() {
        let dataGrid = this.gtToolCriteriaGrid.getGridInstance();
        dataGrid.selectRowsByIndexes([this.selectedRowIndex]).then(() => {
-              if(this.lastColumnEdited) {
-                  dataGrid.focus(dataGrid.getCellElement(this.selectedRowIndex, this.lastColumnEdited));
-                  dataGrid.editCell(this.selectedRowIndex, this.lastColumnEdited);
-                  this.lastColumnEdited = null;
+              if(this.currentColumnClicked && dataGrid.columnOption(this.currentColumnClicked, "allowEditing")) {
+                  dataGrid.focus(dataGrid.getCellElement(this.selectedRowIndex, this.currentColumnClicked));
+                  dataGrid.editCell(this.selectedRowIndex, this.currentColumnClicked);
+                  this.currentColumnClicked = null;
               }
         });
     }
