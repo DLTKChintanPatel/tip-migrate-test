@@ -412,6 +412,12 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         }
     }
 
+    resetCurrentSelectedRecordAndIndex() {
+        if (isNullOrUndefined(this.domain?.currentIpGridResults) || this.domain?.currentIpGridResults?.length == 0) {
+            this.domain.ipSelectRow = null;
+            this.domain.currentIpRecordIndex = 0;
+        }
+    }
 
     loadIPListGrid(params?: QueryBuilderQueryType, qsource?: QuerySourceType, isFromSFE?: boolean) {
         if (isObjectNullOrEmpty(params)) {
@@ -471,6 +477,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 this.domain.ipInspectListGridData = data.records;
                 this.domain.currentIpGridResults = lodash.cloneDeep(this.domain.ipInspectListGridData);
                 this.domain.currentIpInspectInspectionGridData = lodash.cloneDeep(this.domain.ipInspectListGridData);
+                this.resetCurrentSelectedRecordAndIndex();
                 this.domain.ipInspectListGridDataSource.refreshMapSource();
             }
 
