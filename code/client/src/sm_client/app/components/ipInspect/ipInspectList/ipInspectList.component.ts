@@ -413,13 +413,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     resetCurrentSelectedRecordAndIndex() {
-        let index = this.domain.currentIpGridResults.findIndex( item => {
-            return item.ipsn == this.domain.ipSelectRow?.ipsn;});
-        if (!this.domain.ipSelectRow || index< 0) {
+        if (isNullOrUndefined(this.domain?.currentIpGridResults) || this.domain?.currentIpGridResults?.length == 0) {
             this.domain.ipSelectRow = null;
             this.domain.currentIpRecordIndex = 0;
-        } else {
-            this.domain.currentIpRecordIndex = index;
         }
     }
 
