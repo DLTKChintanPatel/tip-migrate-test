@@ -1210,6 +1210,7 @@ public class InterfaceService {
                         add("custom1");
                         add("custom2");
                         add("custom3");
+                        add("transType");
                     }
                 };
                 break;
@@ -1222,6 +1223,7 @@ public class InterfaceService {
                         add("hostMrpType");
                         add("hostLastModifiedDate");
                         add("hostLastImportDate");
+                        add("transType");
                     }
                 };
                 break;
@@ -1230,6 +1232,7 @@ public class InterfaceService {
                     {
                         add("businessUnit");
                         add("hostLastModifiedDate");
+                        add("transType");
                     }
                 };
                 break;
