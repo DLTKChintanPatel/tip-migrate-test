@@ -357,6 +357,9 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     updatePivotDataSource() {
+        if (isObjectNullOrEmpty(this.domain.lastQuery)) {
+            return;
+        }
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 		
 		this.performListQuery(params, true).then((data) => {

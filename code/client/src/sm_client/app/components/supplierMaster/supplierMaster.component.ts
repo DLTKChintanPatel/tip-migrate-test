@@ -296,7 +296,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
     
     async loadListForReportDownload(): Promise<SupplierListResultDTO[]> {
-        const params = {...this.domain.query, exportingData: true};
+        const params = {...this.domain.lastQuery, exportingData: true};
         const data = await firstValueFrom(this.supplierMasterService.getSupplierListData(params as QueryRequestDTO));
         if (data.message) {
             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
