@@ -678,13 +678,14 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         return data.caresponseDTO ?? [];
     }
 
-    async toggleReport() {
-        if (this.domain.caData) {
-            this.allCaListForReport = await this.loadListForReportDownload();
-            this.selectedCaListForReport = this.domain.getAllSelectedListRows().filter(row => 
-                this.allCaListForReport.some(ca => ca[this.domain.getKeyName()] == row[this.domain.getKeyName()]));
+   toggleReport(): void {
+        if (this.domain.caData?.caResults?.casn) {
+            this.allCaListForReport = null;
+            this.processReport.reportOption = "selectedCurCa";
             this.setCaTypeToCaProcessReportType();
             showModal('#processReport');
+        } else {
+            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -761,22 +762,28 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
     }
 
-    caReportOptionChanged() {
-        console.log("caReportOptionChanged");
+    async caReportOptionChanged(): Promise<void> {
         this.reportTypeList = [];
         this.processReport.reportType = '';
-        if (this.processReport.reportOption == "listOfAllCa") {
-            this.setCaTypeToCaProcessReportType();
-            this.reportTypeDisable = true;
-        } else if (this.processReport.reportOption == "selectedCurCa") {
+        if (this.processReport.reportOption == "selectedCurCa") {
             this.reportTypeDisable = false;
             this.setCaTypeToCaProcessReportType();
-        } else if (this.processReport.reportOption == "allCaInCq") {
-            this.reportTypeDisable = false;
-            this.setCaTypeToCaProcessReportType();
-        } else if (this.processReport.reportOption == "selectedCa") {
-            this.reportTypeDisable = false;
-            this.setCaTypeToCaProcessReportType();
+        } else {
+            if (!this.allCaListForReport) {
+                this.allCaListForReport = await this.loadListForReportDownload();
+            }
+            if (this.processReport.reportOption == "listOfAllCa") {
+                this.setCaTypeToCaProcessReportType();
+                this.reportTypeDisable = true;
+            } else if (this.processReport.reportOption == "allCaInCq") {
+                this.reportTypeDisable = false;
+                this.setCaTypeToCaProcessReportType();
+            } else if (this.processReport.reportOption == "selectedCa") {
+                this.selectedCaListForReport = this.domain.getAllSelectedListRows().filter(row => 
+                    this.allCaListForReport.some(ca => ca[this.domain.getKeyName()] == row[this.domain.getKeyName()]));
+                this.reportTypeDisable = false;
+                this.setCaTypeToCaProcessReportType();
+            }
         }
     }
 
