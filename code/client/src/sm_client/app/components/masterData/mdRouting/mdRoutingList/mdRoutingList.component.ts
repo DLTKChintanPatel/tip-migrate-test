@@ -83,12 +83,19 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CHANGED_AND_GRID_UPDATED', () => {
-            self.createMapSource();
+           // self.createMapSource();
             self.updateGridRow();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {   
             self.changeSelectedRow(true);       
+        });
+
+        this.subscribeToEventQueueService(this.domain, "ROUTING_REFRESH", () => {  
+            this.setupGrid();  
+             //self.updateGridRow();
+            this.refreshData();
+                 
         });
 
         this.doubleClicked = false;
@@ -165,7 +172,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
           //this.firstLoad = true;
           gridConfig.columns = this.mdRoutingListService.getListGridColumns(this.vari[0]);
           gridConfig.columnAutoWidth = true;
-            gridConfig.wordWrapEnabled = true;
+          gridConfig.wordWrapEnabled = true;
     
           const superOnContentReady = gridConfig.onContentReady;
           gridConfig.onContentReady = (e) => {
@@ -181,9 +188,9 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
           gridConfig.onInitialized = (e) => {
               superOnIninitialized(e);
           };
-          gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
-        };
+        //   gridConfig.onInitNewRow = ( e ) => {
+        //     $log.info( 'onInitNewRow', e );
+        // };
 
           gridConfig.toolbar = this.gridListHelper.getToolBarConfig(gridConfig.columns);
          return gridConfig;
@@ -193,6 +200,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
           this.domain.dataGrid = this.dataGrid;
           this.domain.recordEdited = false;
           this.loadGridData();
+          //this.updateGridRow();
       }
 
       loadGridData(): void {
@@ -248,12 +256,10 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
 
        //  Main row selection handler (similar to ItemMaster's listGridSelect)
   listGridSelect(rowData: any, navigateToRecord: boolean): void {
-
       this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
       this.domain.selectedRoutingIndex = this.domain.currentRecordIndex;
       console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.selectedRouting);
       this.domain.setCurrentSelectedRecord({ ...rowData });
-      console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.selectedRouting);
       this.changeSelectedRow(false, navigateToRecord);
   }
 
@@ -421,7 +427,8 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
     updateGridRow() {
         let dataGrid = this.gridListComponent.getGridInstance();
         setTimeout(( )=> {
-            dataGrid.selectRows(this.domain.selectedRouting, false).then(() => {
+            // dataGrid.selectRows(this.domain.selectedRouting, false).then(() => {
+            dataGrid.selectRows([this.domain.selectedRouting.grouteCodePk], false).then(() => {
                 this.scrollToSelectedListRow(dataGrid, this.domain.selectedRoutingIndex);
         })},250);
     }
@@ -530,6 +537,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
         }
         return columns;
     }
+
 }
 
 
