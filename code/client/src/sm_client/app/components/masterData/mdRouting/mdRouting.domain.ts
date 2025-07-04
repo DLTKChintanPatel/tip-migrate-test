@@ -11,7 +11,7 @@ export type MdRoutingDomainEventType = "ROUTING_CHANGED" |
     "ROUTING_SAVE"|
     'SET_SCREEN_VIEW_ONLY' | 
     'REFRESH_RECORD' | 
-    'RECORD_REFRESHED'| "RECORD_CHANGED_OR_SAVED_OR_CANCELED";
+    'RECORD_REFRESHED'| 'ROUTING_REFRESH' | "RECORD_CHANGED_OR_SAVED_OR_CANCELED";
 import { RoutingListDTO } from 'src/sm_client/app/common/dataservice/dto/routingListDTO.model';
 import { PaginatedGridDomain } from '../../tipBasicComponents/grid/paginatedGrid.domain';
 import { DomainEventTypes } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -55,12 +55,12 @@ export class MdRoutingDomain extends PaginatedGridDomain<RoutingListDTO, MdRouti
     readonly recordLockModuleCode: string = MODULE_NAME.RO;
     usingChildren: boolean;
     queryData: any = {}; 
-      gridStateInfo: any = { 
-          loadOptions: {},
-          shouldUpdateSelectionOnNextLoad: false,
-          selectedHeaderRowIndex: null,
-          listQueryInitiated: false 
-      };
+    //   gridStateInfo: any = { 
+    //       loadOptions: {},
+    //       shouldUpdateSelectionOnNextLoad: false,
+    //       selectedHeaderRowIndex: null,
+    //       listQueryInitiated: false 
+    //   };
       activeRecordsGrid: string = 'A'; 
       dataGrid: any;
       isPivotGridUpdated: boolean = false; 
@@ -91,12 +91,12 @@ export class MdRoutingDomain extends PaginatedGridDomain<RoutingListDTO, MdRouti
       }
 
       getCurrentSelectedRecord(): any {
-          return this.currentSelectedRecord;
+          return this.selectedRouting;
       }
 
       setCurrentSelectedRecord(record: any): void {
           this.currentSelectedRecord = record;
-          this.selectedRouting = { ...record };
+          this.selectedRouting = record; // Use reference instead of copy for consistency
           this.gridStateInfo.selectedHeaderRowIndex = this.currentRecordIndex;
       }
 
