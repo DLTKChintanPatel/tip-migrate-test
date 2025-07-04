@@ -1852,6 +1852,28 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         return params;
     }
 
+    validateRequestData(): boolean {
+        const reportOption = this.processReport.reportOption;
+        const isPrintCurrentRecord = reportOption == "selectedCurRi";
+        const isPrintSelectedRecords = reportOption == "selectedRi";
+        const isPrintAllRecords = 
+            reportOption == "allRiInCurQuery" || 
+            reportOption == "listOfAllRi";
+        const noCurrentRecord = !this.domain.currentSelectedRI?.risn;
+        const selectedRows = this.domain.getAllSelectedListRows();
+        const noSelectedRows = !selectedRows?.length;
+        const noGridData = !this.domain.gridStateInfo?.totalCount;
+
+        if ((noCurrentRecord && isPrintCurrentRecord) || (noSelectedRows && isPrintSelectedRecords)) {
+            this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (noGridData && isPrintAllRecords) {
+            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
     async emailReport() {
         const reportParams = await this.prepParamsForReport();
         this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: reportParams});
