@@ -493,7 +493,15 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                     this.warningMessage = data.message;
                     showModal('#generalRoutingWarningModal');
                 } else {
-                    this.removeFromGrid();
+                    //this.removeFromGrid();
+                    this.domain.setDeletionPerformed(true,this.domain.selectedRouting.grouteCodePk);
+                     if (this.uiRouter.globals && this.uiRouter.globals.current && this.uiRouter.globals.current.name?.includes("app.masterdata.mdrouting.mdroutinglist")) {
+                        //this.domain.dispatchEvent('ROUTING_CHANGED_AND_GRID_UPDATED');
+                        this.domain.dispatchEvent('ROUTING_REFRESH');
+                     } else {
+                         this.navigateToListTab();
+                         this.domain.dispatchEvent('ROUTING_REFRESH');
+                    }
                 }
             });
     }
@@ -547,12 +555,14 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                 this.domain.routingData.routeCode = {};
             }
             this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
+
         }
+        
         if (this.uiRouter.globals && this.uiRouter.globals.current && this.uiRouter.globals.current.name?.includes("app.masterdata.mdrouting.mdroutinglist")) {
-           // this.Scope.$broadcast('ROUTING_CHANGED_AND_GRID_UPDATED');
-            this.domain.dispatchEvent('ROUTING_CHANGED_AND_GRID_UPDATED');
+           // Already on list tab, event dispatched above
+           this.domain.dispatchEvent('ROUTING_CHANGED_AND_GRID_UPDATED');
         } else {
-            this.navigateToListTab();
+        this.navigateToListTab();
         }
     }
 
