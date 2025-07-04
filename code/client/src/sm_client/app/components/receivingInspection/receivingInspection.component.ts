@@ -1781,7 +1781,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     async downloadReport() {
-        if (this.validateRequestData()) {
+        if (await this.validateReportRequestData()) {
             const reportParams = await this.prepParamsForReport();
             if (reportParams.risnList && reportParams.risnList.length > 0) {
                 this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: reportParams});
@@ -1835,24 +1835,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         if (params.reportOption == "selectedCurRi") {
             params.risnList = [];
             params.risnList.push(this.domain.currentSelectedRI.risn);
-        } else if (params.reportOption == "selectedRi") {
-            let selectedRows = this.domain.getAllSelectedListRows();
-            params.risnList = selectedRows.map(item => item.risn);
-        } else {
-            // Load all records in current query for download
-            if (this.domain.lastQuery) {
-                await this.loadListForRiReportDownload(this.domain.lastQuery, undefined, true);
-                params.risnList = this.domain.riListForDownload.map(item => item.risn);
-            }
         } 
-
-        if(params.risnList.length > 0){
-            params.risnList = [... new Set(params.risnList)];
-        }
         return params;
     }
 
-    validateRequestData(): boolean {
+    async validateReportRequestData(): Promise<boolean> {
         const reportOption = this.processReport.reportOption;
         const isPrintCurrentRecord = reportOption == "selectedCurRi";
         const isPrintSelectedRecords = reportOption == "selectedRi";
@@ -1870,7 +1857,23 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         } else if (noGridData && isPrintAllRecords) {
             this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
+        } else if(isPrintCurrentRecord){
+            return true;
         }
+
+        await this.loadListForRiReportDownload(this.domain.lastQuery, undefined, true);
+        if (isPrintSelectedRecords) {
+            this.domain.riListForDownload = this.domain.getAllSelectedListRows().filter(row =>
+                this.domain.riListForDownload.some(ch => ch[this.domain.getKeyName()] == row[this.domain.getKeyName()]));
+            if (!this.domain.riListForDownload?.length) {
+                this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        }
+
+        this.processReport.risnList = [...new Set(this.domain.riListForDownload.map(ri => ri.risn))];
+
+
         return true;
     }
 
