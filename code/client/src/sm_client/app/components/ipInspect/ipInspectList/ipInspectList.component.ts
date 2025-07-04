@@ -544,6 +544,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     updatePivotDataSource() {
+        if (isObjectNullOrEmpty(this.domain.lastQuery)) {
+            return;
+        }
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 
 		this.performIpListQuery(params, true).then((data) => {
