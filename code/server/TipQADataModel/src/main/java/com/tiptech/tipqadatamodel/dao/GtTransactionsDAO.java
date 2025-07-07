@@ -78,7 +78,7 @@ public class GtTransactionsDAO extends BaseDAO {
         sql.append(tableName).append(".OUT_ALTERNATE_GT_LOC_CONTACT");
         if(includeLocation) {
             sql.append(", \n");
-            sql.append("NULL"); //for non-Employee transaction screens, the location code should be blank
+            sql.append("NULL AS LOCATION_CODE"); //for non-Employee transaction screens, the location code should be blank
         }
     }
     
@@ -602,5 +602,557 @@ public class GtTransactionsDAO extends BaseDAO {
         }
 
         return addFields;
+    }
+
+    public String getUnifiedTransactionSql(List<String> buList, Map<String, QueryOptionsDTO> optMap, String additionalConditions, int limit) {
+        if (optMap.isEmpty()) {
+            return "";
+        }
+        
+        // Collect all additional selects from all QueryOptionsDTO objects
+        List<SelectDTO> allSelects = new ArrayList<>();
+        for (QueryOptionsDTO qOpt : optMap.values()) {
+            if (qOpt.getSelects() != null) {
+                allSelects.addAll(qOpt.getSelects());
+            }
+        }
+        
+        StringBuilder unionQuery = new StringBuilder();
+        boolean first = true;
+        
+        // Build UNION query for each requested transaction type
+        for (Map.Entry<String, QueryOptionsDTO> entry : optMap.entrySet()) {
+            String transType = entry.getKey();
+            QueryOptionsDTO qOpt = entry.getValue();
+            
+            if (!first) {
+                unionQuery.append(" UNION ALL ");
+            }
+            first = false;
+            
+            switch (transType) {
+                case "C": // Customer transactions
+                    unionQuery.append(buildCustTransSubquery(qOpt, additionalConditions, allSelects));
+                    break;
+                case "E": // Tool use transactions
+                    unionQuery.append(buildToolUseSubquery(qOpt, additionalConditions, allSelects));
+                    break;
+                case "S": // Vendor use transactions
+                    unionQuery.append(buildVendUseSubquery(qOpt, additionalConditions, allSelects));
+                    break;
+                case "T": // Transfer use transactions
+                    unionQuery.append(buildTransUseSubquery(qOpt, additionalConditions, allSelects));
+                    break;
+            }
+        }
+        
+        unionQuery.append(" ORDER BY BUSINESS_UNIT, TOOL_NUM, OUT_DATE DESC");
+        
+        if (limit > 0) {
+            unionQuery.append(" LIMIT ").append(limit);
+        }
+        
+        return unionQuery.toString();
+    }
+
+    public List<GtTransRecordDTO> queryAllTransactionsUnified(List<String> buList, Map<String, QueryOptionsDTO> optMap, String additionalConditions, int limit) {
+        if (optMap.isEmpty()) {
+            return new ArrayList<>();
+        }
+        
+        // Collect all additional selects from all QueryOptionsDTO objects
+        List<SelectDTO> allSelects = new ArrayList<>();
+        for (QueryOptionsDTO qOpt : optMap.values()) {
+            if (qOpt.getSelects() != null) {
+                allSelects.addAll(qOpt.getSelects());
+            }
+        }
+        
+        StringBuilder unionQuery = new StringBuilder();
+        boolean first = true;
+        
+        // Build UNION query for each requested transaction type
+        for (Map.Entry<String, QueryOptionsDTO> entry : optMap.entrySet()) {
+            String transType = entry.getKey();
+            QueryOptionsDTO qOpt = entry.getValue();
+            
+            if (!first) {
+                unionQuery.append(" UNION ALL ");
+            }
+            first = false;
+            
+            switch (transType) {
+                case "C": // Customer transactions
+                    unionQuery.append(buildCustTransSubquery(qOpt, additionalConditions, allSelects));
+                    break;
+                case "E": // Tool use transactions
+                    unionQuery.append(buildToolUseSubquery(qOpt, additionalConditions, allSelects));
+                    break;
+                case "S": // Vendor use transactions
+                    unionQuery.append(buildVendUseSubquery(qOpt, additionalConditions, allSelects));
+                    break;
+                case "T": // Transfer use transactions
+                    unionQuery.append(buildTransUseSubquery(qOpt, additionalConditions, allSelects));
+                    break;
+            }
+        }
+        
+        unionQuery.append(" ORDER BY BUSINESS_UNIT, TOOL_NUM, OUT_DATE DESC");
+        
+        if (limit > 0) {
+            unionQuery.append(" LIMIT ").append(limit);
+        }
+        
+        NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(unionQuery.toString());
+        query.setParameter("busUnit", buList.get(0));
+        if(unionQuery.indexOf("buList") > 0) {
+            query.setParameterList("buList", buList);
+        }
+        if (limit > 0L) {
+            query.setMaxResults(limit);
+        }
+
+        // Set parameters from all optMap entries
+        for (Map.Entry<String, QueryOptionsDTO> entry : optMap.entrySet()) {
+            QueryOptionsDTO qOptions = entry.getValue();
+            Map<String, List> vars = qOptions.getLists();
+            for(String key : vars.keySet()) {
+                query.setParameterList(key, vars.get(key));
+            }
+            Map<String, Date> dates = qOptions.getDates();
+            for(String key : dates.keySet()) {
+                query.setParameter(key, dates.get(key));
+            }
+        }
+        
+        @SuppressWarnings("unchecked")
+        List<Object[]> results = query.getResultList();
+        
+        return convertToGtTransRecordDTO(results, allSelects);
+    }
+
+    private String buildCustTransSubquery(QueryOptionsDTO qOpt, String additionalConditions, List<SelectDTO> allSelects) {
+        StringBuilder sb = new StringBuilder();
+        baseTransSelect("GT_CUST_TRANS", sb);
+        // Standardized field order: 34 base + 25 transaction fields = 59 total fields
+        sb.append(", GT_CUST_TRANS.DUE_DATE")                    // 35
+          .append(", GT_CUST_TRANS.OWNING_CONTRACT")             // 36
+          .append(", GT_CUST_TRANS.CONTRACT_AUTH_DOC")           // 37
+          .append(", GT_CUST_TRANS.CONTRACT_AUTH_DATE")          // 38
+          .append(", GT_CUST_TRANS.CONTRACT_DATE")               // 39
+          .append(", GT_CUST_TRANS.RECEIVING_DOCUMENT")          // 40
+          .append(", G_CUSTOMER.CUSTOMER_NAME")                 // 41
+          .append(", GT_CUST_TRANS.UID_HDRSN")                   // 42
+          .append(", GT_CUST_TRANS.GT_CUST_TRANS_PK")            // 43
+          .append(", GT_CUST_TRANS.CUST_USE_IN_MTSN")            // 44
+          .append(", GT_CUST_TRANS.CUST_USE_OUT_MTSN")           // 45
+          // Tool Use placeholders
+          .append(", NULL AS ISSUED_TO_LOCATION")                // 46
+          .append(", NULL AS WORK_ORDER")                        // 47
+          .append(", NULL AS PROJECT")                           // 48
+          .append(", NULL AS FACTORY_CODE")                      // 49
+          .append(", NULL AS WORK_CENTER")                       // 50
+          .append(", NULL AS PROGRAM_CODE")                      // 51
+          .append(", NULL AS GT_TOOL_USE_PK")                    // 52
+          .append(", NULL AS TOOL_USE_IN_MTSN")                  // 53
+          .append(", NULL AS TOOL_USE_OUT_MTSN")                 // 54
+          // Vendor Use placeholders
+          .append(", NULL AS V_NUMBER")                          // 55
+          .append(", NULL AS SITE_CODE")                         // 56
+          .append(", NULL AS PO_NUMBER")                         // 57
+          .append(", NULL AS LINE_NUMBER")                       // 58
+          .append(", NULL AS V_NAME")                            // 59
+          .append(", NULL AS RELEASE_NUM")                       // 60
+          .append(", NULL AS GT_VEND_USE_PK")                    // 61
+          .append(", NULL AS VEND_USE_MTSN")                     // 62
+          .append(", NULL AS VEND_USE_OUT_MTSN")                 // 63
+          // Trans Use placeholders
+          .append(", NULL AS IN_TOOL_TYPE")                      // 64
+          .append(", NULL AS OUT_TOOL_TYPE")                     // 65
+          .append(", NULL AS GT_TRANS_USE_PK")                   // 66
+          .append(", NULL AS TRANS_USE_IN_MTSN")                 // 67
+          .append(", NULL AS TRANS_USE_OUT_MTSN")                // 68
+          .append(", 'C' AS TRANS_TYPE \n");                      // 69
+        
+        // Add additional selects from all QueryOptionsDTO objects
+        sb.append(getSelectsQuery(allSelects));
+        baseFromJoin("GT_CUST_TRANS", sb);
+        sb.append("LEFT JOIN G_CUSTOMER ON G_CUSTOMER.CUSTOMER_NUMBER = GT_CUST_TRANS.CUSTOMER_NUMBER AND G_CUSTOMER.BUSINESS_UNIT = GT_CUST_TRANS.BUSINESS_UNIT \n")
+          .append("WHERE GT_CUST_TRANS.BUSINESS_UNIT = :busUnit \n")
+          .append(additionalConditions);
+        String criteria = buildCriteriaClause(qOpt);
+        if (!criteria.isEmpty()) {
+            sb.append(" ").append(criteria);
+        }
+        return sb.toString();
+    }
+
+    private String buildToolUseSubquery(QueryOptionsDTO qOpt, String additionalConditions, List<SelectDTO> allSelects) {
+        StringBuilder sb = new StringBuilder();
+        baseTransSelect("GT_TOOL_USE", sb, true); // include location to match other queries
+        // Standardized field order: 34 base + 35 transaction fields = 69 total fields
+        // Customer Trans placeholders
+        sb.append(", GT_TOOL_USE.DUE_DATE")                        // 35
+          .append(", NULL AS OWNING_CONTRACT")                   // 36
+          .append(", NULL AS CONTRACT_AUTH_DOC")                 // 37
+          .append(", NULL AS CONTRACT_AUTH_DATE")                // 38
+          .append(", NULL AS CONTRACT_DATE")                     // 39
+          .append(", NULL AS RECEIVING_DOCUMENT")                // 40
+          .append(", NULL AS CUSTOMER_NAME")                     // 41
+          .append(", NULL AS UID_HDRSN")                         // 42
+          .append(", NULL AS GT_CUST_TRANS_PK")                  // 43
+          .append(", NULL AS CUST_USE_IN_MTSN")                  // 44
+          .append(", NULL AS CUST_USE_OUT_MTSN")                 // 45
+          // Tool Use actual fields
+          .append(", GT_TOOL_USE.ISSUED_TO_LOCATION")            // 46
+          .append(", GT_TOOL_USE.WORK_ORDER")                    // 47
+          .append(", GT_TOOL_USE.PROJECT")                       // 48
+          .append(", GT_TOOL_USE.FACTORY_CODE")                  // 49
+          .append(", GT_TOOL_USE.WORK_CENTER")                   // 50
+          .append(", GT_TOOL_USE.PROGRAM_CODE")                  // 51
+          .append(", GT_TOOL_USE.GT_TOOL_USE_PK")                // 52
+          .append(", GT_TOOL_USE.TOOL_USE_IN_MTSN")              // 53
+          .append(", GT_TOOL_USE.TOOL_USE_OUT_MTSN")             // 54
+          // Vendor Use placeholders
+          .append(", NULL AS V_NUMBER")                          // 55
+          .append(", NULL AS SITE_CODE")                         // 56
+          .append(", NULL AS PO_NUMBER")                         // 57
+          .append(", NULL AS LINE_NUMBER")                       // 58
+          .append(", NULL AS V_NAME")                            // 59
+          .append(", NULL AS RELEASE_NUM")                       // 60
+          .append(", NULL AS GT_VEND_USE_PK")                    // 61
+          .append(", NULL AS VEND_USE_MTSN")                     // 62
+          .append(", NULL AS VEND_USE_OUT_MTSN")                 // 63
+          // Trans Use placeholders
+          .append(", NULL AS IN_TOOL_TYPE")                      // 64
+          .append(", NULL AS OUT_TOOL_TYPE")                     // 65
+          .append(", NULL AS GT_TRANS_USE_PK")                   // 66
+          .append(", NULL AS TRANS_USE_IN_MTSN")                 // 67
+          .append(", NULL AS TRANS_USE_OUT_MTSN")                // 68
+          .append(", 'E' AS TRANS_TYPE \n");                      // 69
+        
+        // Add additional selects from all QueryOptionsDTO objects
+        sb.append(getSelectsQuery(allSelects));
+        
+        baseFromJoin("GT_TOOL_USE", sb);
+        sb.append("WHERE GT_TOOL_USE.BUSINESS_UNIT = :busUnit \n")
+          .append(additionalConditions);
+        String criteria = buildCriteriaClause(qOpt);
+        if (!criteria.isEmpty()) {
+            sb.append(" ").append(criteria);
+        }
+        return sb.toString();
+    }
+
+    private String buildVendUseSubquery(QueryOptionsDTO qOpt, String additionalConditions, List<SelectDTO> allSelects) {
+        StringBuilder sb = new StringBuilder();
+        baseTransSelect("GT_VEND_USE", sb);
+        // Standardized field order: 34 base + 35 transaction fields = 69 total fields
+        // Customer Trans placeholders
+        sb.append(", GT_VEND_USE.DUE_DATE")                        // 35
+          .append(", NULL AS OWNING_CONTRACT")                   // 36
+          .append(", GT_MASTER.CONTRACT_AUTH_DOC")               // 37
+          .append(", GT_MASTER.CONTRACT_AUTH_DATE")              // 38
+          .append(", NULL AS CONTRACT_DATE")                     // 39
+          .append(", NULL AS RECEIVING_DOCUMENT")                // 40
+          .append(", G_VENDOR.V_NAME AS CUSTOMER_NAME")          // 41
+          .append(", NULL AS UID_HDRSN")                         // 42
+          .append(", NULL AS GT_CUST_TRANS_PK")                  // 43
+          .append(", NULL AS CUST_USE_IN_MTSN")                  // 44
+          .append(", NULL AS CUST_USE_OUT_MTSN")                 // 45
+          // Tool Use placeholders
+          .append(", NULL AS ISSUED_TO_LOCATION")                // 46
+          .append(", NULL AS WORK_ORDER")                        // 47
+          .append(", NULL AS PROJECT")                           // 48
+          .append(", NULL AS FACTORY_CODE")                      // 49
+          .append(", NULL AS WORK_CENTER")                       // 50
+          .append(", NULL AS PROGRAM_CODE")                      // 51
+          .append(", NULL AS GT_TOOL_USE_PK")                    // 52
+          .append(", NULL AS TOOL_USE_IN_MTSN")                  // 53
+          .append(", NULL AS TOOL_USE_OUT_MTSN")                 // 54
+          // Vendor Use actual fields
+          .append(", GT_VEND_USE.V_NUMBER")                      // 55
+          .append(", GT_VEND_USE.SITE_CODE")                     // 56
+          .append(", GT_VEND_USE.PO_NUMBER")                     // 57
+          .append(", GT_VEND_USE.LINE_NUMBER")                   // 58
+          .append(", G_VENDOR.V_NAME")                           // 59
+          .append(", GT_VEND_USE.RELEASE_NUM")                   // 60
+          .append(", GT_VEND_USE.GT_VEND_USE_PK")                // 61
+          .append(", GT_VEND_USE.VEND_USE_MTSN")                 // 62
+          .append(", GT_VEND_USE.VEND_USE_OUT_MTSN")             // 63
+          // Trans Use placeholders
+          .append(", NULL AS IN_TOOL_TYPE")                      // 64
+          .append(", NULL AS OUT_TOOL_TYPE")                     // 65
+          .append(", NULL AS GT_TRANS_USE_PK")                   // 66
+          .append(", NULL AS TRANS_USE_IN_MTSN")                 // 67
+          .append(", NULL AS TRANS_USE_OUT_MTSN")                // 68
+          .append(", 'S' AS TRANS_TYPE \n");                      // 69
+        
+        // Add additional selects from all QueryOptionsDTO objects
+        sb.append(getSelectsQuery(allSelects));
+        
+        baseFromJoin("GT_VEND_USE", sb);
+        sb.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = GT_VEND_USE.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = GT_VEND_USE.BUSINESS_UNIT \n")
+          .append("WHERE GT_VEND_USE.BUSINESS_UNIT = :busUnit \n")
+          .append(additionalConditions);
+        String criteria = buildCriteriaClause(qOpt);
+        if (!criteria.isEmpty()) {
+            sb.append(" ").append(criteria);
+        }
+        return sb.toString();
+    }
+
+    private String buildTransUseSubquery(QueryOptionsDTO qOpt, String additionalConditions, List<SelectDTO> allSelects) {
+        StringBuilder sb = new StringBuilder();
+        baseTransSelect("GT_TRANS_USE", sb);
+        // Standardized field order: 34 base + 35 transaction fields = 69 total fields
+        // Customer Trans placeholders
+        sb.append(", NULL AS DUE_DATE")                          // 35
+          .append(", NULL AS OWNING_CONTRACT")                   // 36
+          .append(", NULL AS CONTRACT_AUTH_DOC")                 // 37
+          .append(", NULL AS CONTRACT_AUTH_DATE")                // 38
+          .append(", NULL AS CONTRACT_DATE")                     // 39
+          .append(", NULL AS RECEIVING_DOCUMENT")                // 40
+          .append(", NULL AS CUSTOMER_NAME")                     // 41
+          .append(", NULL AS UID_HDRSN")                         // 42
+          .append(", NULL AS GT_CUST_TRANS_PK")                  // 43
+          .append(", NULL AS CUST_USE_IN_MTSN")                  // 44
+          .append(", NULL AS CUST_USE_OUT_MTSN")                 // 45
+          // Tool Use placeholders
+          .append(", NULL AS ISSUED_TO_LOCATION")                // 46
+          .append(", NULL AS WORK_ORDER")                        // 47
+          .append(", NULL AS PROJECT")                           // 48
+          .append(", NULL AS FACTORY_CODE")                      // 49
+          .append(", NULL AS WORK_CENTER")                       // 50
+          .append(", NULL AS PROGRAM_CODE")                      // 51
+          .append(", NULL AS GT_TOOL_USE_PK")                    // 52
+          .append(", NULL AS TOOL_USE_IN_MTSN")                  // 53
+          .append(", NULL AS TOOL_USE_OUT_MTSN")                 // 54
+          // Vendor Use placeholders
+          .append(", NULL AS V_NUMBER")                          // 55
+          .append(", NULL AS SITE_CODE")                         // 56
+          .append(", NULL AS PO_NUMBER")                         // 57
+          .append(", NULL AS LINE_NUMBER")                       // 58
+          .append(", NULL AS V_NAME")                            // 59
+          .append(", NULL AS RELEASE_NUM")                       // 60
+          .append(", NULL AS GT_VEND_USE_PK")                    // 61
+          .append(", NULL AS VEND_USE_MTSN")                     // 62
+          .append(", NULL AS VEND_USE_OUT_MTSN")                 // 63
+          // Trans Use actual fields
+          .append(", GT_TRANS_USE.IN_TOOL_TYPE")                 // 64
+          .append(", GT_TRANS_USE.OUT_TOOL_TYPE")                // 65
+          .append(", GT_TRANS_USE.GT_TRANS_USE_PK")              // 66
+          .append(", GT_TRANS_USE.TRANS_USE_IN_MTSN")            // 67
+          .append(", GT_TRANS_USE.TRANS_USE_OUT_MTSN")           // 68
+          .append(", 'T' AS TRANS_TYPE \n");                      // 69
+        
+        // Add additional selects from all QueryOptionsDTO objects
+        sb.append(getSelectsQuery(allSelects));
+        
+        baseFromJoin("GT_TRANS_USE", sb);
+        sb.append("WHERE GT_TRANS_USE.BUSINESS_UNIT = :busUnit \n")
+          .append(additionalConditions);
+        String criteria = buildCriteriaClause(qOpt);
+        if (!criteria.isEmpty()) {
+            sb.append(" ").append(criteria);
+        }
+        return sb.toString();
+    }
+
+    private String buildCriteriaClause(QueryOptionsDTO qOpt) {
+        StringBuilder whereClause = new StringBuilder();
+        if (qOpt != null && qOpt.getCriteria() != null) {
+            for (String criterion : qOpt.getCriteria()) {
+                if (criterion != null && !criterion.trim().isEmpty()) {
+                    String trimmed = criterion.trim();
+                    // Skip standalone AND, empty parentheses, or malformed criteria
+                    if (!trimmed.equals("AND") && !trimmed.equals("(") && !trimmed.equals(")") 
+                        && !trimmed.equals("AND (") && !trimmed.equals(") AND")) {
+                        
+                        // Clean up the criterion - remove leading/trailing AND
+                        String cleanCriterion = trimmed;
+                        if (cleanCriterion.startsWith("AND ")) {
+                            cleanCriterion = cleanCriterion.substring(4);
+                        }
+                        if (cleanCriterion.endsWith(" AND")) {
+                            cleanCriterion = cleanCriterion.substring(0, cleanCriterion.length() - 4);
+                        }
+                        
+                        if (!cleanCriterion.trim().isEmpty()) {
+                            whereClause.append(" AND ").append(cleanCriterion);
+                        }
+                    }
+                }
+            }
+        }
+        return whereClause.toString();
+    }
+
+    private List<GtTransRecordDTO> convertToGtTransRecordDTO(List<Object[]> results, List<SelectDTO> allSelects) {
+        List<GtTransRecordDTO> dtoList = new ArrayList<>();
+        
+        if (results != null && !results.isEmpty()) {
+            for (Object[] row : results) {
+                GtTransRecordDTO dto = new GtTransRecordDTO();
+                
+                // Use the existing baseTransRecord method to map common fields (0-33)
+                int i = baseTransRecord(row, dto);
+                
+                // Get transaction type from the last field (position 68)
+                String transType = (String) row[68];
+                
+                // Now map transaction-specific fields based on standardized positions
+                // All queries now have identical field positions 34-68
+                
+                if ("C".equals(transType)) {
+                    // Customer Trans actual fields (positions 34-44)
+                    if (row[34] != null) dto.setDueDate((Date)row[34]);
+                    if (row[35] != null) dto.setOwningContract((String)row[35]);
+                    if (row[36] != null) dto.setContractAuthDoc((String)row[36]);
+                    if (row[37] != null) dto.setContractAuthDate((Date)row[37]);
+                    if (row[38] != null) dto.setContractDate((Date)row[38]);
+                    if (row[39] != null) dto.setReceivingDocument((String)row[39]);
+                    if (row[40] != null) dto.setCustomerName((String)row[40]);
+                    if (row[41] != null) dto.setUidHdrsn(((BigDecimal)row[41]).longValue());
+                    if (row[42] != null) dto.setGtCustTransPk(((BigDecimal)row[42]).longValue());
+                    dto.setInMtsn(row[43] != null ? ((BigDecimal)row[43]).longValue() : 0);
+                    dto.setOutMtsn(row[44] != null ? ((BigDecimal)row[44]).longValue() : 0);
+                    
+                } else if ("E".equals(transType)) {
+                    // Tool Use actual fields (positions 45-53)
+                    if (row[34] != null) dto.setDueDate((Date)row[34]); // GT_TOOL_USE.DUE_DATE
+                    // Individual method incorrectly reads ISSUED_TO_LOCATION as location
+                    if (row[45] != null) dto.setLocation((String)row[45]); // Match individual method bug
+                    if (row[46] != null) dto.setWorkOrder((String)row[46]);
+                    if (row[47] != null) dto.setProject((String)row[47]);
+                    if (row[48] != null) dto.setFactoryCode((String)row[48]);
+                    if (row[49] != null) dto.setWorkCenter((String)row[49]);
+                    if (row[50] != null) dto.setProgramCode((String)row[50]);
+                    if (row[51] != null) dto.setGtToolUsePk(((BigDecimal)row[51]).longValue());
+                    dto.setInMtsn(row[52] != null ? ((BigDecimal)row[52]).longValue() : 0);
+                    dto.setOutMtsn(row[53] != null ? ((BigDecimal)row[53]).longValue() : 0);
+                    
+                } else if ("S".equals(transType)) {
+                    // Vendor Use actual fields (positions 54-62) + customer name from position 40
+                    if (row[34] != null) dto.setDueDate((Date)row[34]); // GT_VEND_USE.DUE_DATE
+                    if (row[37] != null) dto.setContractAuthDate((Date)row[37]); // GT_MASTER.CONTRACT_AUTH_DATE
+                    if (row[54] != null) dto.setvNumber((String)row[54]);
+                    if (row[55] != null) dto.setSiteCode((String)row[55]);
+                    if (row[56] != null) dto.setPoNumber((String)row[56]);
+                    if (row[57] != null) dto.setLineNumber(((BigDecimal)row[57]).longValue());
+                    if (row[58] != null) dto.setvName((String)row[58]);
+                    if (row[59] != null) dto.setReleaseNum(((BigDecimal)row[59]).longValue());
+                    if (row[60] != null) dto.setGtVendUsePk(((BigDecimal)row[60]).longValue());
+                    dto.setInMtsn(row[61] != null ? ((BigDecimal)row[61]).longValue() : 0);
+                    dto.setOutMtsn(row[62] != null ? ((BigDecimal)row[62]).longValue() : 0);
+                    // Individual Vendor method does not set customerName, only vName
+                    
+                } else if ("T".equals(transType)) {
+                    // Trans Use actual fields (positions 63-67)
+                    if (row[63] != null) dto.setInToolType((String)row[63]);
+                    if (row[64] != null) dto.setOutToolType((String)row[64]);
+                    if (row[65] != null) dto.setGtTransUsePk(((BigDecimal)row[65]).longValue());
+                    dto.setInMtsn(row[66] != null ? ((BigDecimal)row[66]).longValue() : 0);
+                    dto.setOutMtsn(row[67] != null ? ((BigDecimal)row[67]).longValue() : 0);
+                }
+                
+                // Set additional fields to match individual DAO methods behavior
+                // Use the collected selects from all QueryOptionsDTO objects
+                dto.setAdditionalFields(getAdditionalFields(row, 69, allSelects, dto.getBusinessUnit()));
+                
+                dtoList.add(dto);
+            }
+        }
+        
+        return dtoList;
+    }
+
+    public List<GtTransRecordDTO> executeCustomSql(String customSql, List<String> buList, Map<String, QueryOptionsDTO> optMap, int limit) {
+        try {
+            NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(customSql);
+            
+            // Bind parameters following the same pattern as other methods
+            query.setParameter("busUnit", buList.get(0));
+            if(customSql.indexOf("buList") > 0) {
+                query.setParameterList("buList", buList);
+            }
+            if (limit > 0L) {
+                query.setMaxResults(limit);
+            }
+
+            // Set parameters from all optMap entries
+            for (Map.Entry<String, QueryOptionsDTO> entry : optMap.entrySet()) {
+                QueryOptionsDTO qOptions = entry.getValue();
+                Map<String, List> vars = qOptions.getLists();
+                for(String key : vars.keySet()) {
+                    query.setParameterList(key, vars.get(key));
+                }
+                Map<String, Date> dates = qOptions.getDates();
+                for(String key : dates.keySet()) {
+                    query.setParameter(key, dates.get(key));
+                }
+            }
+            
+            @SuppressWarnings("unchecked")
+            List<Object[]> results = query.getResultList();
+            
+            return convertToGtTransRecordDTO(results, new ArrayList<>());
+            
+        } catch (Exception e) {
+            logger.error("Failed to execute custom SQL query: " + customSql, e);
+            return new ArrayList<>();
+        }
+    }
+    
+    public List<GtTransRecordDTO> executeCustomSqlWithoutParams(String customSql) {
+        try {
+            NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(customSql);
+            
+            @SuppressWarnings("unchecked")
+            List<Object[]> results = query.getResultList();
+            
+            return convertToGtTransRecordDTO(results, new ArrayList<>());
+            
+        } catch (Exception e) {
+            logger.error("Failed to execute custom SQL query: " + customSql, e);
+            return new ArrayList<>();
+        }
+    }
+    
+    public List<GtTransRecordDTO> executeCustomSqlWithFiltering(String customSql, Map<String, Integer> recordConditionCounts, List<String> buList, Map<String, QueryOptionsDTO> optMap, int limit) {
+        try {
+            NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(customSql);
+            
+            // Bind parameters following the same pattern as other methods
+            query.setParameter("busUnit", buList.get(0));
+            if(customSql.indexOf("buList") > 0) {
+                query.setParameterList("buList", buList);
+            }
+            if (limit > 0L) {
+                query.setMaxResults(limit);
+            }
+
+            // Set parameters from all optMap entries
+            for (Map.Entry<String, QueryOptionsDTO> entry : optMap.entrySet()) {
+                QueryOptionsDTO qOptions = entry.getValue();
+                Map<String, List> vars = qOptions.getLists();
+                for(String key : vars.keySet()) {
+                    query.setParameterList(key, vars.get(key));
+                }
+                Map<String, Date> dates = qOptions.getDates();
+                for(String key : dates.keySet()) {
+                    query.setParameter(key, dates.get(key));
+                }
+            }
+            
+            @SuppressWarnings("unchecked")
+            List<Object[]> results = query.getResultList();
+            
+            return convertToGtTransRecordDTO(results, new ArrayList<>());
+            
+        } catch (Exception e) {
+            logger.error("Failed to execute custom SQL query with filtering: " + customSql, e);
+            return new ArrayList<>();
+        }
     }
 }
