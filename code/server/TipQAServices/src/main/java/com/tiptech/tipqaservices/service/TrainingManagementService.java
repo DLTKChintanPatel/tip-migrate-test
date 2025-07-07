@@ -1201,12 +1201,6 @@ public class TrainingManagementService {
 
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
 
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int) setup.getMaxRecordCount();
-        int maxplus = 0;
-        if (max > 0) {
-            maxplus = max + 1;
-        }
         List<String> additionalCriteria = getCriteriaWithPersonnelAccess(buList.get(0), response);
         if(!isNullorEmpty(response.getMessage())) {
             return response;
@@ -1220,12 +1214,7 @@ public class TrainingManagementService {
             additionalCriteria.add(" AND TM_PERSONNEL.R_STATUS = :rStatus ");
         }
 
-        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria, maxplus, req.getrStatus());
-        if (!list.isEmpty() && max > 0 && list.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-            list.subList(max, list.size()).clear();
-        }
+        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria, req.getrStatus(), req.getLoadOptions());
 
         response.setPersonnelToSkillRelList(list);
 
