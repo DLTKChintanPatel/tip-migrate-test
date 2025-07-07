@@ -9,8 +9,10 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdInfoRespObj;
 import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PaginationQueryParams;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdResponseDTO;
@@ -18,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.enums.TmPersonnelColumns;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -39,6 +42,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -57,13 +61,48 @@ public class TmPersonnelDAO extends BaseDAO {
     
     @Autowired
     private DateUtils dateUtils;
+
+    @Autowired
+    private PaginationUtilDAO paginationUtilDAO;
     
     
-    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> businessUnits, QueryOptionsDTO qOptions, List<String> addCrit, int limit, String rStatus) {
+    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> businessUnits, QueryOptionsDTO qOptions, List<String> addCrit, String rStatus, Map<String, String> loadOptions) {
+        CteQueryResponseDTO baseCte = getPersonnelToSkillRelCte("PersonnelToSkillrelCte", qOptions, addCrit);
+
+        PaginationQueryParams params = PaginationQueryParams.builder()
+                .qOptions(qOptions)
+                .loadOptions(loadOptions)
+                .baseCte(baseCte)
+                .defaultOrderByColumn("TM_PERSONNEL_PK")
+                .columnMapping(TmPersonnelColumns.toMap())
+                .queryParametersSetter(getQueryParametersSetterForPersonnelToSkillRel(businessUnits, baseCte.getQueryString().contains(":rStatus") ? rStatus : null))
+                .build();
+
+        List<Object[]> queryResponse = paginationUtilDAO.executePaginationQuery(params);
+        List<PersonnelToSkillRelationObject> result = new ArrayList<>();
+        
+        for (Object item[] : queryResponse) {
+            PersonnelToSkillRelationObject record = new PersonnelToSkillRelationObject(item);
+            result.add(record);
+        }
+        
+        return result;
+    }
+
+    private Consumer<NativeQuery<Object[]>> getQueryParametersSetterForPersonnelToSkillRel(List<String> buList, String rStatus) {
+        return query -> {
+            query.setParameterList("businessUnit", buList);
+            if(!isNullorEmpty(rStatus)) {
+                query.setParameter("rStatus", rStatus);
+            }
+        };
+    }
+
+    private CteQueryResponseDTO getPersonnelToSkillRelCte(String cteName, QueryOptionsDTO qOptions, List<String> addCrit) {
         StringBuilder sql = new StringBuilder( 1024 );
-        
+
         List<SelectDTO> selects = qOptions.getSelects();
-        
+
         sql.append("SELECT DISTINCT TM_PERSONNEL.PISN, \n");
         sql.append("TM_PERSONNEL.PERSONNEL_ID, \n");
         sql.append("TM_PERSONNEL.LOGINID, \n");
@@ -83,14 +122,14 @@ public class TmPersonnelDAO extends BaseDAO {
             sql.append(s.getSelectAs());
         }
         sql.append(" \n");
-        
+
         sql.append("FROM TM_PERSONNEL \n");
         sql.append("LEFT JOIN TM_PERSONNEL_BUM ON TM_PERSONNEL_BUM.PISN = TM_PERSONNEL.PISN \n");
         for (String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
         }
-        
+
         sql.append("WHERE (1 = 1) \n");
         for (String item : addCrit) {
             sql.append(item);
@@ -100,45 +139,11 @@ public class TmPersonnelDAO extends BaseDAO {
             sql.append(crit);
             sql.append("\n");
         }
-        
+
         sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT IN (:businessUnit) ");
         sql.append(" ORDER BY TM_PERSONNEL.PISN \n");
 
-        String qStr = sql.toString();
-        logger.debug(qStr);
-        
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(qStr);
-        
-        if(qStr.contains("businessUnit")) {
-            query.setParameterList("businessUnit", businessUnits);
-        }
-
-        if(qStr.contains(":rStatus")) {
-            query.setParameter("rStatus", rStatus);
-        }
-
-        if (limit > 0) {
-            query.setMaxResults(limit);
-        }
-        Map<String, List> vars = qOptions.getLists();
-        for (String key : vars.keySet()) {
-            query.setParameterList(key, vars.get(key));
-        }
-        Map<String, Date> dates = qOptions.getDates();
-        for (String key : dates.keySet()) {
-            query.setParameter(key, dates.get(key));
-        }
-        
-        List<Object[]> queryResponse = query.list();
-        List<PersonnelToSkillRelationObject> result = new ArrayList<>();
-        
-        for (Object item[] : queryResponse) {
-            PersonnelToSkillRelationObject record = new PersonnelToSkillRelationObject(item);
-            result.add(record);
-        }
-        
-        return result;
+        return new CteQueryResponseDTO(sql.toString(), cteName);
     }
     
     public PersonnelToSkillRelationQueryResponseDTO getPersonnelToSkillRelQueryResult (String businessUnit, String loginId, String personnelId, String firstName, String lastName, String departmentNumber, String supervisor, String skillLevel, Date dateSkillObtained, Date dateSkillExpires, String skillRequried, String designationAchieved, String documentAchieved, String appliesToAm, String appliesToNc, String appliesToCa, String appliesToRi, String appliesToGt, String appliesToSn, String appliesToIp, String appliesToTm, String rStatus ) {
