@@ -308,10 +308,10 @@ public class GPartGroupDAO extends BaseDAO{
         if(!isNullorEmpty(req.getPartGroupDesc())){
             if(req.getPartGroupDesc().contains("_") || req.getPartGroupDesc().contains("%"))
             {
-                predicates.add(builder.like(root.get("partGroupDesc"), req.getPartGroupDesc()));
+                predicates.add(builder.like(builder.lower(root.get("partGroupDesc")), req.getPartGroupDesc().toLowerCase()));
             }
             else{
-                predicates.add(builder.equal(root.get("partGroupDesc"), req.getPartGroupDesc()));
+                predicates.add(builder.equal(builder.lower(root.get("partGroupDesc")), req.getPartGroupDesc().toLowerCase()));
             }
         }
         if(!isNullorEmpty(req.getRStatus())) {
