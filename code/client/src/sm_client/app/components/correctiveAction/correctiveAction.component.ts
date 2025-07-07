@@ -670,6 +670,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
         
     async loadListForReportDownload(): Promise<CAListResultDTO[]> {
+        if (!this.domain.caData?.caResults?.casn) {
+            return [];
+        }
+        
         const params = {...this.domain.lastQuery, exportingData: true};
         const data = await firstValueFrom(this.angularDataService.queryCAList(params).pipe(map(res => res.body)));
         if (data.message) {
@@ -679,18 +683,17 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
    toggleReport(): void {
-        if (this.domain.caData?.caResults?.casn) {
-            this.allCaListForReport = null;
-            this.processReport.reportOption = "selectedCurCa";
-            this.setCaTypeToCaProcessReportType();
-            showModal('#processReport');
-        } else {
-            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
-        }
+        this.allCaListForReport = null;
+        this.processReport.reportOption = "selectedCurCa";
+        this.setCaTypeToCaProcessReportType();
+        showModal('#processReport');
     }
 
     setCaTypeToCaProcessReportType(): void {
-        $log.info("setCaTypeToCaProcessReportType");
+        if (!this.domain.caData?.caResults?.casn) {
+            return;
+        }
+
         let params: any = {
             "businessUnit": this.userData.businessUnit
         };
