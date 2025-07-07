@@ -212,9 +212,9 @@ public class ProgramDAO extends BaseDAO {
 
         if(!StringHelper.isNullorEmpty(programDesc)){
             if(programDesc.contains("%") || programDesc.contains("_")){
-                sql.append("        AND G_PROGRAM_CODE.PROGRAM_DESC LIKE :programDesc");
+                sql.append("        AND LOWER(G_PROGRAM_CODE.PROGRAM_DESC) LIKE LOWER(:programDesc)");
             }else{
-                sql.append("        AND G_PROGRAM_CODE.PROGRAM_DESC = :programDesc");
+                sql.append("        AND LOWER(G_PROGRAM_CODE.PROGRAM_DESC) = LOWER(:programDesc)");
             }
         }
 
