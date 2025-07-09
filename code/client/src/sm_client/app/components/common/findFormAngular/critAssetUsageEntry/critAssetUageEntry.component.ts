@@ -152,7 +152,12 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     getAllRequiredAssets() { 
         let params: RiCriteriaMultiReqToolListRequestDTO = {
-            "riCriteriaReqToolDTOList": this.inspectionCriteriaListData.map(crit => ({ ['critSn']: crit.critSn, ['critCode']: crit.critCode, ['critRev']: crit.critRev })),
+            "riCriteriaReqToolDTOList": this.inspectionCriteriaListData.map(crit => ({ 
+                ['critSn']: crit.critSn, 
+                ['critCode']: crit.critCode, 
+                ['critRev']: crit.critRev,
+                ['critType']: crit.critType
+            })),
             "businessUnit":             this.inspectionCriteriaListData && this.inspectionCriteriaListData.length > 0 ? this.inspectionCriteriaListData[0].businessUnit : '',
         };
         return this.critAssetUsageEntryService.getRiMultiCriteriaReqToolList(params).pipe(map(data => {

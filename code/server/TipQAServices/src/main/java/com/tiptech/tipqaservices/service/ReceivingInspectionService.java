@@ -6108,7 +6108,7 @@ public class ReceivingInspectionService {
             long critSn = !isNull(req.getCommonCriteria().getCritSn()) ? req.getCommonCriteria().getCritSn() : 0L;
             String critCode = req.getCommonCriteria().getCritCode();
             for(RICriteriaRecordDTO critRecord : riCriteriaRecordList) {
-                if (critCode.equals(critRecord.getCritCode()) && critRecord.getCritSn() >= critSn) {
+                if (critCode.equals(critRecord.getCritCode()) && "I".equals(critRecord.getCritType()) && critRecord.getCritSn() >= critSn) {
                     critSn = critRecord.getCritSn() + 1L;
                 }
             }
@@ -8774,8 +8774,9 @@ public class ReceivingInspectionService {
         List<String> critCodeList = request.getRiCriteriaReqToolDTOList().stream()
                 .map(RiCriteriaReqToolDTO::getCritCode)
                 .collect(Collectors.toList());
+        // Set critSn = 0 if critType is "I" (for common criteria)
         List<Long> critSnList = request.getRiCriteriaReqToolDTOList().stream()
-                .map(RiCriteriaReqToolDTO::getCritSn)
+                .map(tool -> !"I".equals(tool.getCritType()) ? tool.getCritSn() : 0L)
                 .collect(Collectors.toList());
         List<Long> critRevList = request.getRiCriteriaReqToolDTOList().stream()
                 .map(RiCriteriaReqToolDTO::getCritRev)
@@ -8783,8 +8784,10 @@ public class ReceivingInspectionService {
         List<RiCritRequiredTools> results = riCriteriaDAO.getRiMultiCriteriaReqToolList(critCodeList, critRevList, critSnList, request.getBusinessUnit());
         List<RiCritRequiredTools> filteredList = new ArrayList<>();
         for(RiCriteriaReqToolDTO tool: request.getRiCriteriaReqToolDTOList()) {
+            // Use the same logic for fetching required tools / Assets: critSn = 0 if critType is "I"
+            Long effectiveCritSn = !"I".equals(tool.getCritType()) ? tool.getCritSn() : 0L;
             List<RiCritRequiredTools> res = results.stream().filter(requiredTool ->
-                            requiredTool.getCritCode().equals(tool.getCritCode()) && requiredTool.getCritSn() == tool.getCritSn()
+                            requiredTool.getCritCode().equals(tool.getCritCode()) && requiredTool.getCritSn() == effectiveCritSn
                             && requiredTool.getCritRev() == tool.getCritRev()).collect(Collectors.toList());
             if (res != null && res.size() > 0){
                 filteredList.addAll(res);
