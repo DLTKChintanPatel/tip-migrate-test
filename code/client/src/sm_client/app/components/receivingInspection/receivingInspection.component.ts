@@ -1700,12 +1700,28 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openSourceCreateModal() {
-        this.findFormLoaded.tipsourcecreate = true;
+        // Force component unload/reload to ensure fresh state
+        this.sourceCreateModal.componentLoaded = false;
+        this.findFormLoaded.tipsourcecreate = false;
+        
+        // Allow DOM to update before reloading
         setTimeout(() => {
-        this.sourceCreateModal.loadComponent().then(element => {
-            element.openSourceCreateModal();
-            })
+            this.findFormLoaded.tipsourcecreate = true;
+            this.sourceCreateModal.componentLoaded = true;
+            
+            // Additional timeout to ensure component initialization completes
+            setTimeout(() => {
+                this.sourceCreateModal.loadComponent().then(element => {
+                    element.openSourceCreateModal();
+                });
+            }, 50);
         }, 0);
+    }
+
+    closeSourceCreateModal() {
+        // Properly cleanup the source create modal component
+        this.sourceCreateModal.componentLoaded = false;
+        this.findFormLoaded.tipsourcecreate = false;
     }
 
     siCreateCallback(siData) {
@@ -1715,6 +1731,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             this.domain.receivingInspectionListData = [ siData ];
         }
         this.domain.currentRIIndex = this.domain.currentRIIndex || this.domain.currentRIIndex === 0 ? this.domain.currentRIIndex + 1 : 0;
+        
+        // Properly cleanup the source create modal after SI creation
+        this.closeSourceCreateModal();
+        
         this.domain.dispatchEvent('ADD_SI_RECORD', siData);
     }
 
