@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -178,13 +179,16 @@ public class UserService {
     @Autowired
     private HttpSession httpSession;
 
+    @Autowired
+    private LoggedInUsersService loggedInUsersService;
+
     private final AtomicLong loginSession = new AtomicLong(0);
 
     final static Logger logger = LogManager.getLogger(UserService.class);
 
     private long getAndIncrementSession() {
         long l = loginSession.getAndIncrement();
-        if(l < 0) {  //long increment will wrap around to MIN_VALUE which is less than 0. 
+        if(l < 0) {  //long increment will wrap around to MIN_VALUE which is less than 0.
             l = 0L;
             loginSession.set(l);
         }
@@ -253,6 +257,14 @@ public class UserService {
 //                return userLoginResponseDTO;
 //            }
 //        }
+
+        List<GAudit> gAuditList = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId(), sessionId);
+        if(!gAuditList.isEmpty()) {
+            userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            userLoginResponseDTO.setLoginId(loginId);
+            userLoginResponseDTO.setMessage("You are already Logged in. If you proceed and login again your existing session will be closed and any unsaved changes will be lost. Are you sure you want to continue and login again?");
+            return userLoginResponseDTO;
+        }
 
         if(StringHelper.isNullorEmpty(businessUnitName)) {
             businessUnitName = acIds.getDfltBusinessUnit();
