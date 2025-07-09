@@ -169,6 +169,14 @@ class BaseComponentController {
     }
 
     beforeTransitionStart(transition: Transition) {
+        // Update StateInfoService before cleanup to ensure component constructors see correct state
+        let stateInfo = {
+            currentState: transition.to().name,
+            previousState: transition.from().name,
+            currentStateParams: transition.targetState().params()
+        };
+        this.tipSharedService.stateInfoService.setTransitionInfo(stateInfo);
+        
         let stateTransitionInfo: StateTransitionInfo = {
             goingToState: transition.to().name,
             leavingState: transition.from().name,
