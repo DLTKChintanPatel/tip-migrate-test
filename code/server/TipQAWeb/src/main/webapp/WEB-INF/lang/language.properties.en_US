@@ -12341,5 +12341,3 @@ PRINT_ALL_RECEIVING_INSPECTIONS_IN_QUERY=Print All Receiving Inspections in Curr
 PRINT_LIST_OF_RECEIVING_INSPECTIONS_IN_QUERY=Print List of Receiving Inspections in Current Query
 PRINT_SELECTED_RECEIVING_INSPECTIONS=Print Selected Receiving Inspection(s)
 IP_PROCESS=IP Process
-RECORD_LOCK_OPERATION_CODE_AGENT_WARNING_MESSAGE=Cannot update Operation Code %1% as it is in a locked state by Login %2% on %3%
-RECORD_LOCK_ROUTING_AGENT_WARNING_MESSAGE=Cannot update Routing %1% as it is in a locked state by Login %2% on %3%

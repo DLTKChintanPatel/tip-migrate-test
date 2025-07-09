@@ -6052,10 +6052,7 @@ public class InterfaceToTipQaDataService {
                     if (recordLockStatus.isIsLocked()) {
                         Date dateLocked = dateUtils.convertToBuTimeZone(recordLockStatus.getDateLocked(), businessUnitDAO.getBuTimeZone(businessUnit));
                         String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(dateLocked);
-                        String lockMessage = PropertyUtil.getString("RECORD_LOCK_ROUTING_AGENT_WARNING_MESSAGE")
-                                .replace("%1%", gRouting.getRouteCode())
-                                .replace("%2%", recordLockStatus.getLockedBy())
-                                .replace("%3%", formattedDate);
+                        String lockMessage = "Cannot update Routing "+ gRouting.getRouteCode() +" as it is in a locked state by Login "+ recordLockStatus.getLockedBy() +" on "+ formattedDate;
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, lockMessage, logs);
                         continue;
                     }
@@ -6327,10 +6324,7 @@ public class InterfaceToTipQaDataService {
                     if (recordLockStatus.isIsLocked()) {
                         Date dateLocked = dateUtils.convertToBuTimeZone(recordLockStatus.getDateLocked(), businessUnitDAO.getBuTimeZone(businessUnit));
                         String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(dateLocked);
-                        String lockMessage = PropertyUtil.getString("RECORD_LOCK_OPERATION_CODE_AGENT_WARNING_MESSAGE")
-                                .replace("%1%", gOperation.getOperationCode())
-                                .replace("%2%", recordLockStatus.getLockedBy())
-                                .replace("%3%", formattedDate);
+                        String lockMessage = "Cannot update Operation Code "+ gOperation.getOperationCode() +" as it is in a locked state by Login "+ recordLockStatus.getLockedBy() +" on "+ formattedDate;
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, lockMessage, logs);
                         continue;
                     }
