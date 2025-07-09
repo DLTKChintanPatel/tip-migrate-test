@@ -96,6 +96,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     ngOnInit(): void {
+        super.onInit();
+        
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
             $log.info("passedQuery: ", this.passedQuery);
