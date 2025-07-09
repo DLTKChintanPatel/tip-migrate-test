@@ -1741,6 +1741,16 @@ public class ReportService {
         return utilService.removeImageTagFromHtml(text);
     }
 
+    public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromMtsn(String moduleType, String businessUnit, Long mtsn) {
+        if(isNull(mtsn) || mtsn.equals(0L)) {
+            return null;
+        }
+        MemoRequestDTO memoDto = new MemoRequestDTO(moduleType, "A", mtsn);
+        MemoResponseDTO memoResponse = memoService.getMemoText(memoDto, businessUnit);
+        String text = StringHelper.filterMemoTextForPdf(memoResponse.getText());
+        return utilService.getMemoTextForReportDTO(StringHelper.removeTrailingBrTagsFromText(text));
+    }
+
     private SnCustomData getCustomData(Long stepSn, long elementId, String businessUnit, String screenName) {
         if (stepSn == null || stepSn <= 0) {
             return null;
