@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -20,6 +20,10 @@ export class FindFormComponent implements AfterViewInit {
 	@Input() gridOnlyFindForm: boolean = false;
 	@Input() modalClass: string = "modal";
 	@Input() width: number = 400;
+	@Input() isTipTreeList: boolean = false;
+
+	@Output() onListTabClicked = new EventEmitter();
+
 	@ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
 	@ViewChild('queryTab', { static: false }) queryTabElement: ElementRef;
 	@ViewChild('listTab', { static: false }) listTabElement: ElementRef;
@@ -127,13 +131,13 @@ export class FindFormComponent implements AfterViewInit {
 			//select first row if user queries and navigates to list tab and no row is selected
 			this.selectFirstRow = !ignoreSelection;
 			const dataGrid = this.findFormService.getGridInstance();
-			const isSingleSelectionMode = dataGrid.getGridInstance().option('selection.mode') !== 'multiple';
+			const isSingleSelectionMode = !this.isTipTreeList ? dataGrid.getGridInstance().option('selection.mode') !== 'multiple' : true;
 			const rowSelectionKey = this.findFormService.getGridInfo()?.rowSelectionKey;
 			dataGrid.getGridInstance().option("onContentReady", (e) => {
 				let keys = e.component.getSelectedRowKeys();
 				let gridData = this.findFormService.getGridInfo()?.gridData;
 				const hasGridSingleResult = !isNullOrUndefined(gridData) && gridData.length === 1;
-				if (keys.length == 0 && this.selectFirstRow && (isSingleSelectionMode || hasGridSingleResult)) {
+				if (keys.length == 0 && this.selectFirstRow && (isSingleSelectionMode || hasGridSingleResult) && !this.isTipTreeList) {
 					GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
 					this.selectFirstRow = false;
 				}
@@ -147,6 +151,8 @@ export class FindFormComponent implements AfterViewInit {
 					} else {
 						dataGrid.selectRows([ e.data ], false);
 					}
+				} else if(this.isTipTreeList) {
+					e.component.selectRows([e.data], false);
 				}
 			});
 
@@ -154,17 +160,21 @@ export class FindFormComponent implements AfterViewInit {
 				// 2025-06-05: Delay clearing to allow DevExtreme state restoration to complete first
 				// This fixes timing issue where synchronous clearing interferes with asynchronous grid state restoration
 				setTimeout(() => {
-					const dataGrid = this.findFormService.getGridInstance();
-					
-					// Clear selection for new queries
-					dataGrid.getGridInstance().clearSelection();
-					
-					// 2025-06-05: Clear page state for new queries - reset to page 1
-					// This ensures new queries always start on page 1 instead of preserving previous page
-					dataGrid.getGridInstance().option('paging.pageIndex', 0);
-					
-					if (isSingleSelectionMode) {
-						GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+					if(!this.isTipTreeList) {
+						const dataGrid = this.findFormService.getGridInstance();
+						
+						// Clear selection for new queries
+						dataGrid.getGridInstance().clearSelection();
+						
+						// 2025-06-05: Clear page state for new queries - reset to page 1
+						// This ensures new queries always start on page 1 instead of preserving previous page
+						dataGrid.getGridInstance().option('paging.pageIndex', 0);
+						
+						if (isSingleSelectionMode) {
+							GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+						}
+					} else {
+						this.onListTabClicked.emit();
 					}
 				}, 0); // Allow DevExtreme's async state restoration to run first
 				this.preserveSelection = true;
