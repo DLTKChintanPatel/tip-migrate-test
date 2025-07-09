@@ -936,8 +936,6 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                         ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace("%1%", data.duplicateWarning.reinspectionWarnData);
                     } else if (data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT") {
                         ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace("%1%", data.duplicateWarning.reinspectionWarnData);
-                    } else if (data.duplicateWarning.duplicateWarning == "DUPLICATE_IP_WARNING_MESSAGE") {
-                        ipInspectMessage = this.vari[0].DUPLICATE_IP_WARNING_MESSAGE;
                     } else {
                         ipInspectMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
                     }
