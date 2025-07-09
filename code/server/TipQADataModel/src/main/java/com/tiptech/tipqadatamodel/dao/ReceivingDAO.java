@@ -1268,7 +1268,13 @@ public class ReceivingDAO extends BaseDAO {
                 if (!isNull(item[109])) {
                     dto.setAccountability((String) item[109]);
                 }
-                dto.setPercentQty(!isNull(item[114]) ? ((BigDecimal)item[114]).longValue() : null);
+                // Calculate correct index for PERCENT_QTY based on whether CHAR_DIMENSION_PROPERTIES column is included
+                int percentQtyIndex = "S".equals(inspOrigin) ? 113 : 114;
+                if (item.length > percentQtyIndex && !isNull(item[percentQtyIndex])) {
+                    dto.setPercentQty(((BigDecimal)item[percentQtyIndex]).longValue());
+                } else {
+                    dto.setPercentQty(null);
+                }
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
