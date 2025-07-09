@@ -148,4 +148,8 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
         }
         return false;
     }
+
+    isRecordLocked(): boolean {
+        return this.domain.lockedSn != 0 || this.domain.lockedByOther;
+    }
 }
