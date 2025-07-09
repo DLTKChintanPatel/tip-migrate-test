@@ -6046,6 +6046,18 @@ public class InterfaceToTipQaDataService {
                     gRouting.setWorkOrder(snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A");
                 }
 
+                if (!newRecord) {
+                    RecordLockStatusDTO recordLockStatus = recordLockingService.getRecordLockStatus(gRouting.getGRouteCodePk(),
+                            "RO", businessUnit);
+                    if (recordLockStatus.isIsLocked()) {
+                        Date dateLocked = dateUtils.convertToBuTimeZone(recordLockStatus.getDateLocked(), businessUnitDAO.getBuTimeZone(businessUnit));
+                        String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(dateLocked);
+                        String lockMessage = "Cannot update Routing "+ gRouting.getRouteCode() +" as it is in a locked state by Login "+ recordLockStatus.getLockedBy() +" on "+ formattedDate;
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, lockMessage, logs);
+                        continue;
+                    }
+                }
+
                 if ("A".equals(gRouting.getRStatus())) {
                     /** transType -
                      A=Add
@@ -6068,23 +6080,7 @@ public class InterfaceToTipQaDataService {
                     }
 
                     if (processRC) {
-                        /*
-                            Update G_ROUTE_CODE only if
-                                ROUTE_DESC, MRP_ROUTE_REV, ALTERNATE
-                            are changed
-                        */
                         if (shouldUpdateRouting(newRecord, stgRouting, gRouting, agentInfo)) {
-                            if (!newRecord) {
-                                RecordLockStatusDTO recordLockStatus = recordLockingService.getRecordLockStatus(gRouting.getGRouteCodePk(),
-                                        "RO", businessUnit);
-                                if (recordLockStatus.isIsLocked()) {
-                                    Date dateLocked = dateUtils.convertToBuTimeZone(recordLockStatus.getDateLocked(), businessUnitDAO.getBuTimeZone(businessUnit));
-                                    String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(dateLocked);
-                                    String lockMessage = "Cannot update Routing "+ gRouting.getRouteCode() +" as it is in a locked state by Login "+ recordLockStatus.getLockedBy() +" on "+ formattedDate;
-                                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, lockMessage, logs);
-                                    continue;
-                                }
-                            }
                             propertiesToSkip = getNullPropertyNames(stgRouting);
                             if (newRecord) {
                                 gRouting.setPlanApprovalStatus("APPROVED");
@@ -6322,7 +6318,7 @@ public class InterfaceToTipQaDataService {
                 GOperation gOperation = stgOperationDAO.getGOperation(stgOperation.getOperationCode(), businessUnits, businessUnit, true);
                 GOperationExt gOperationExt = gOperationDAO.getGRoutingExt(gOperation);
                 Boolean newRecord = !(gOperation.getGOperationPk() > 0L);
-                if (!newRecord && EnumTypes.BACKGROUND_AGENT.OPERATION.getValue().equals(agentInfo.getAgentType())) {
+                if (!newRecord) {
                     RecordLockStatusDTO recordLockStatus = recordLockingService.getRecordLockStatus(gOperation.getGOperationPk(),
                             "OP", businessUnit);
                     if (recordLockStatus.isIsLocked()) {
