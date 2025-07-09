@@ -6108,7 +6108,7 @@ public class ReceivingInspectionService {
             long critSn = !isNull(req.getCommonCriteria().getCritSn()) ? req.getCommonCriteria().getCritSn() : 0L;
             String critCode = req.getCommonCriteria().getCritCode();
             for(RICriteriaRecordDTO critRecord : riCriteriaRecordList) {
-                if (critCode.equals(critRecord.getCritCode()) && "I".equals(critRecord.getCritType()) && critRecord.getCritSn() >= critSn) {
+                if (critCode.equals(critRecord.getCritCode()) && critRecord.getCritSn() >= critSn) {
                     critSn = critRecord.getCritSn() + 1L;
                 }
             }
