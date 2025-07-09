@@ -1035,7 +1035,7 @@ public class InspectionService {
             ipDuplicateDTO duplicateReinspection = duplicateReinspection( req );
             if ( duplicateReinspection.getDuplicateWarning() != null ) {
                 response.setDuplicateWarning( duplicateReinspection );
-                response.setMessage( "DUPLICATE_WORK_ORDER_SERIAL_NUMBER_COMBINATION" );
+                response.setMessage( "DUPLICATE_WARNING" );
                 return response;
             }
         }
@@ -1044,7 +1044,7 @@ public class InspectionService {
             ipDuplicateDTO duplicateIP = checkForDuplicateIP(req);
             if (!isNullorEmpty(duplicateIP.getDuplicateWarning())) {
                 response.setDuplicateWarning(duplicateIP);
-                response.setMessage("DUPLICATE_WORK_ORDER_EXISTS");
+                response.setMessage("DUPLICATE_WARNING");
                 return response;
             }
         }

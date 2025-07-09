@@ -930,14 +930,16 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             if (data.message) {
                 if (data.message == "DUPLICATE_WARNING") {
                     let ipInspectMessage = "";
-                    if (data.duplicateWarning.DuplicateWarning == "NO_REMAINING_QTY_TO_INSPECT") {
+                    if (data.duplicateWarning.duplicateWarning == "NO_REMAINING_QTY_TO_INSPECT") {
                         ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace("%1%", this.domain.inspectDetails.ipRec.operationCode);
-                    } else if (data.duplicateWarning.DuplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION") {
+                    } else if (data.duplicateWarning.duplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION") {
                         ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace("%1%", data.duplicateWarning.reinspectionWarnData);
-                    } else if (data.duplicateWarning.DuplicateWarning == "IP_DUPLICATE_NON_REINSPECT") {
+                    } else if (data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT") {
                         ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace("%1%", data.duplicateWarning.reinspectionWarnData);
+                    } else if (data.duplicateWarning.duplicateWarning == "DUPLICATE_IP_WARNING_MESSAGE") {
+                        ipInspectMessage = this.vari[0].DUPLICATE_IP_WARNING_MESSAGE;
                     } else {
-                        ipInspectMessage = this.getVariMessage(data.duplicateWarning.DuplicateWarning); // to do
+                        ipInspectMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
                     }
                     this.tipSharedService.messageDialogBoxService.show(ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message == "TRACEABLE_WARNING") {
