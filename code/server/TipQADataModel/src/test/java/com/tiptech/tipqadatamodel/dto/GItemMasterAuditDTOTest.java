@@ -37,20 +37,38 @@ class GItemMasterAuditDTOTest extends BaseUnitTest {
         @Test
         @DisplayName("should create DTO with both audit entities successfully")
         void shouldCreateDTOWithBothAuditEntitiesSuccessfully() {
+            // Arrange - Set up audit entities with realistic data
+            itemMasterAudit.setPartNumber("AUDIT_PN_001");
+            itemMasterAudit.setPartDesc("Audited Item Description");
+            itemMasterAudit.setRevision(3L);
+            itemMasterAudit.setWhoModified("audit_user");
+            itemMasterAudit.setPartStdCost(new BigDecimal("99.95"));
+            itemMasterAudit.setRStatus("A");
+            
+            itemMasterExtAudit.setPartNumber("AUDIT_PN_001"); // Must match
+            itemMasterExtAudit.setBusinessUnit("AUDIT_BU");
+            itemMasterExtAudit.setTemperatureControlledItem("Y");
+            itemMasterExtAudit.setManufacturingPlanRequired("N");
+            
             // Act
             GItemMasterAuditDTO result = new GItemMasterAuditDTO(itemMasterAudit, itemMasterExtAudit);
 
-            // Assert
+            // Assert - Verify DTO construction combines both audit entities correctly
             assertThat(result).isNotNull();
-            assertThat(result.getPartNumber()).isEqualTo("TEST_PN");
-            assertThat(result.getPartDesc()).isEqualTo("Test Description");
-            assertThat(result.getRevision()).isEqualTo(1L);
-            assertThat(result.getWhoModified()).isEqualTo("test_user");
-            assertThat(result.getDateModified()).isEqualTo(testDate);
             
-            // Extended audit fields
-            assertThat(result.getTemperatureControlledItem()).isEqualTo("Test Temperature Control");
-            assertThat(result.getManufacturingPlanRequired()).isEqualTo("Test Manufacturing Plan");
+            // Verify main audit data is preserved
+            assertThat(result.getPartDesc()).isEqualTo("Audited Item Description");
+            assertThat(result.getRevision()).isEqualTo(3L);
+            assertThat(result.getWhoModified()).isEqualTo("audit_user");
+            assertThat(result.getPartStdCost()).isEqualTo(new BigDecimal("99.95"));
+            assertThat(result.getRStatus()).isEqualTo("A");
+            
+            // Verify extended audit data is combined
+            assertThat(result.getTemperatureControlledItem()).isEqualTo("Y");
+            assertThat(result.getManufacturingPlanRequired()).isEqualTo("N");
+            
+            // Verify part number consistency between main and extended audit
+            assertThat(result.getPartNumber()).isEqualTo("AUDIT_PN_001");
         }
 
         @Test
@@ -77,10 +95,15 @@ class GItemMasterAuditDTOTest extends BaseUnitTest {
         @Test
         @DisplayName("should handle null main audit entity gracefully")
         void shouldHandleNullMainAuditEntityGracefully() {
-            // Act & Assert - BeanUtils throws IllegalArgumentException for null source
+            // Arrange - Test error handling with null main audit
+            
+            // Act & Assert - Verify proper exception handling for null source
             assertThatThrownBy(() -> new GItemMasterAuditDTO(null, itemMasterExtAudit))
                     .isInstanceOf(IllegalArgumentException.class)
                     .hasMessage("Source must not be null");
+            
+            // Verify that the constructor validates required parameters
+            // This ensures data integrity for audit DTO construction
         }
     }
 
@@ -91,37 +114,65 @@ class GItemMasterAuditDTOTest extends BaseUnitTest {
         @Test
         @DisplayName("should map all main audit fields correctly")
         void shouldMapAllMainAuditFieldsCorrectly() {
-            // Arrange
-            itemMasterAudit.setRStatus("Y");
-            itemMasterAudit.setPartStdCost(new BigDecimal("99.99"));
-            itemMasterAudit.setShelfLife(30L);
-            itemMasterAudit.setUnitOfMeasure("EA");
+            // Arrange - Set comprehensive field data to test mapping
+            itemMasterAudit.setPartNumber("MAPPING_TEST_PN");
+            itemMasterAudit.setBusinessUnit("MAPPING_BU");
+            itemMasterAudit.setRStatus("I"); // Inactive status
+            itemMasterAudit.setPartStdCost(new BigDecimal("45.67"));
+            itemMasterAudit.setShelfLife(90L);
+            itemMasterAudit.setUnitOfMeasure("BOX");
+            itemMasterAudit.setPartDesc("Complex mapping test item");
+            itemMasterAudit.setRevision(7L);
+            itemMasterAudit.setWhoModified("mapping_test_user");
+            itemMasterAudit.setDateModified(testDate);
+
+            // Ensure extended audit has matching partNumber to avoid overriding
+            itemMasterExtAudit.setPartNumber("MAPPING_TEST_PN");
+            itemMasterExtAudit.setBusinessUnit("MAPPING_BU");
 
             // Act
             GItemMasterAuditDTO result = new GItemMasterAuditDTO(itemMasterAudit, itemMasterExtAudit);
 
-            // Assert
-            assertThat(result.getRStatus()).isEqualTo("Y");
-            assertThat(result.getPartStdCost()).isEqualTo(new BigDecimal("99.99"));
-            assertThat(result.getShelfLife()).isEqualTo(30L);
-            assertThat(result.getUnitOfMeasure()).isEqualTo("EA");
+            // Assert - Verify all main audit fields are correctly mapped
+            assertThat(result.getPartNumber()).isEqualTo("MAPPING_TEST_PN");
+            assertThat(result.getBusinessUnit()).isEqualTo("MAPPING_BU");
+            assertThat(result.getRStatus()).isEqualTo("I"); // Should match arranged data
+            assertThat(result.getPartStdCost()).isEqualTo(new BigDecimal("45.67")); // Should match arranged data
+            assertThat(result.getShelfLife()).isEqualTo(90L); // Should match arranged data
+            assertThat(result.getUnitOfMeasure()).isEqualTo("BOX"); // Should match arranged data
+            assertThat(result.getPartDesc()).isEqualTo("Complex mapping test item");
+            assertThat(result.getRevision()).isEqualTo(7L);
+            assertThat(result.getWhoModified()).isEqualTo("mapping_test_user");
+            assertThat(result.getDateModified()).isEqualTo(testDate);
         }
 
         @Test
         @DisplayName("should map all extended audit fields correctly")
         void shouldMapAllExtendedAuditFieldsCorrectly() {
-            // Arrange
-            itemMasterExtAudit.setPlanningApprovalType("TEST_APPROVAL");
+            // Arrange - Set extended audit specific fields
+            itemMasterExtAudit.setPartNumber("EXT_AUDIT_PN");
+            itemMasterExtAudit.setBusinessUnit("EXT_AUDIT_BU");
+            itemMasterExtAudit.setPlanningApprovalType("CUSTOM_APPROVAL");
             itemMasterExtAudit.setManufacturingPlanRequired("Y");
-            itemMasterExtAudit.setAvailableForMtbfReporting("Y");
+            itemMasterExtAudit.setAvailableForMtbfReporting("N");
+            itemMasterExtAudit.setTemperatureControlledItem("Y");
+            itemMasterExtAudit.setShelfLifeCalcDateType("EXPIRY");
+            itemMasterExtAudit.setStorageLifeDays(365L);
 
             // Act
             GItemMasterAuditDTO result = new GItemMasterAuditDTO(itemMasterAudit, itemMasterExtAudit);
 
-            // Assert
-            assertThat(result.getPlanningApprovalType()).isEqualTo("TEST_APPROVAL");
+            // Assert - Verify extended audit fields are correctly mapped and override main audit fields
+            assertThat(result.getPlanningApprovalType()).isEqualTo("CUSTOM_APPROVAL");
             assertThat(result.getManufacturingPlanRequired()).isEqualTo("Y");
-            assertThat(result.getAvailableForMtbfReporting()).isEqualTo("Y");
+            assertThat(result.getAvailableForMtbfReporting()).isEqualTo("N");
+            assertThat(result.getTemperatureControlledItem()).isEqualTo("Y");
+            assertThat(result.getShelfLifeCalcDateType()).isEqualTo("EXPIRY");
+            assertThat(result.getStorageLifeDays()).isEqualTo(365L);
+            
+            // Verify that extended audit fields take precedence over main audit for common fields
+            assertThat(result.getPartNumber()).isEqualTo("EXT_AUDIT_PN"); // Extended overrides main
+            assertThat(result.getBusinessUnit()).isEqualTo("EXT_AUDIT_BU"); // Extended overrides main
         }
 
         @Test
