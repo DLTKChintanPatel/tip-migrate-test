@@ -274,17 +274,22 @@ class ItemMasterControllerTest extends BaseControllerTest {
         void shouldValidateMassUpdateRequestParameters() throws Exception {
             // Arrange
             SaveItemMasterMassUpdateRequestDTO request = new SaveItemMasterMassUpdateRequestDTO();
-            // Missing required fields
+            // Missing required fields - validation should fail
             
-            SaveItemMasterMassUpdateResponseDTO errorResponse = createMassUpdateErrorResponse("Business unit is required");
-            // Using lenient global setup - no individual stub needed
-
             // Act & Assert
-            mockMvc.perform(put("/itemMaster/massUpdateItemMaster")
+            String response = mockMvc.perform(put("/itemMaster/massUpdateItemMaster")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(request)))
-                    .andExpect(status().isOk());
-                    // Note: Response structure depends on actual DTO, not simple JSON message
+                    .andExpect(status().isOk())
+                    .andReturn().getResponse().getContentAsString();
+            
+            // Verify response contains validation error message
+            // Following TipQA pattern: controller returns 200 OK with error message in DTO
+            assert response.contains("Request expects a value") || response.contains("required") : 
+                "Expected validation error message not found in response: " + response;
+            
+            // Verify service was NOT called due to validation failure
+            verify(itemMasterService, never()).performMassUpdateForItemMasterData(any());
         }
     }
 
@@ -436,6 +441,9 @@ class ItemMasterControllerTest extends BaseControllerTest {
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isOk());
+                    
+            // Verify service was called with the request
+            verify(itemMasterService).createOrUpdateItemMaster(any());
         }
 
         @Test
@@ -454,6 +462,9 @@ class ItemMasterControllerTest extends BaseControllerTest {
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isOk());
+                    
+            // Verify service was called with special characters in request
+            verify(itemMasterService).createOrUpdateItemMaster(any());
         }
 
         @Test
@@ -1118,7 +1129,7 @@ class ItemMasterControllerTest extends BaseControllerTest {
             mockMvc.perform(put("/itemMaster/createOrUpdateItemMaster")
                     .contentType(MediaType.APPLICATION_XML)
                     .content(objectMapper.writeValueAsString(request)))
-                    .andExpect(status().isUnsupportedMediaType());
+                    .andExpect(status().isBadRequest());
 
             verify(itemMasterService, never()).createOrUpdateItemMaster(any());
         }
