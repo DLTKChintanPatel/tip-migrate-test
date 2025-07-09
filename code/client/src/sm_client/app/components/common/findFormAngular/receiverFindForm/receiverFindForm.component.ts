@@ -352,6 +352,9 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     showFindForm(pageScope?: any, pnValue?: any, multiSelect?: boolean, supplier?: string, siteCode?: string) {
         this.clearFields();
         this.findFormLoaded = true;
+        setTimeout(() => {
+            this.prepareGridInfo();
+        });
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.parentScope = pageScope;
