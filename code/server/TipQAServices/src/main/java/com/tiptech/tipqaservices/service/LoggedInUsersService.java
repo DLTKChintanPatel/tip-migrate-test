@@ -161,4 +161,13 @@ public class LoggedInUsersService {
             userCnt.setMonthAvg(userCounts[1] != null ? Long.parseLong(((Number) userCounts[1]).toString()) : 0L);
         }
     }
+
+    public List<GAudit> getGAuditRecordsByLoginId(String loginId, String ipAddress) throws Throwable {
+        List<GAudit> gAudits = loggedInUsersDAO.getGAuditRecordsByLoginId(loginId);
+        return gAudits.stream().filter(gAudit -> !ipAddress.equals(gAudit.getSessionName())).collect(Collectors.toList());
+    }
+
+    public boolean signOutFromDevice(String loginId, String ipAddress)  {
+        return loggedInUsersDAO.signOutFromDevice(loginId, ipAddress);
+    }
 }

@@ -3,6 +3,8 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableAccess;
 import com.tiptech.tipqadatamodel.domain.GTransactLog;
+import com.tiptech.tipqadatamodel.domain.MessageJob;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
@@ -30,11 +32,13 @@ import com.tiptech.tipqaservices.dto.getLanguageRequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBURequestDTO;
 import com.tiptech.tipqaservices.dto.setDefaultBUResponseDTO;
 import com.tiptech.tipqaservices.service.LanguageService;
+import com.tiptech.tipqaservices.service.LoggedInUsersService;
 import com.tiptech.tipqaservices.service.TransactionLogService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.VersionInfoService;
 import com.tiptech.tipqaweb.security.TipUser;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -123,6 +127,12 @@ public class LoginController {
 
     @Autowired
     private UserSettingsService userSettingsService;
+
+    @Autowired
+    private LoggedInUsersService loggedInUsersService;
+
+    @Autowired
+    private PushNotificationService pushNotificationService;
 
     private SecurityContextRepository securityContextRepository =
             new HttpSessionSecurityContextRepository();
@@ -807,4 +817,27 @@ public class LoginController {
     public ResponseEntity<String> samlLogout() {
         return new ResponseEntity<>("Success", HttpStatus.OK);
     }
+
+    @RequestMapping(value = "/signoutFromOtherDevice", method = RequestMethod.PUT)
+    public BaseDTO signoutFromOtherDevice(@RequestBody UserLoginRequestDTO request, HttpServletRequest req) {
+        BaseDTO response = new BaseDTO();
+        try {
+            boolean isSuccess = loggedInUsersService.signOutFromDevice(request.getLoginId(), req.getSession().getId());
+            if(isSuccess) {
+                record NotificationPayload(String session, String action) {}
+                NotificationPayload payload = new NotificationPayload(req.getSession().getId(), "signout");
+                MessageJob msg = new MessageJob();
+                msg.setTopic("signout");
+                msg.setMessage(req.getSession().getId());
+
+                pushNotificationService.publish("signout", payload);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage("Service failed due to unexpected exception. " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
 }

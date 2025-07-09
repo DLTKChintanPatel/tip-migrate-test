@@ -2064,6 +2064,8 @@ class BaseComponentController {
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags(domain)
             }, true);
+        } else if(data.action == "signout") {
+            this.logout(true);
         }
     }
 
