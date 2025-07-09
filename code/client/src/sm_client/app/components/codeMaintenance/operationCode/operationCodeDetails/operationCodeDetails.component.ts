@@ -176,6 +176,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         });
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
             this.screenIsViewOnly = true;
+            this.domain.deleteDisable = true;
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');

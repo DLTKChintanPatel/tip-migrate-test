@@ -175,8 +175,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
         this.tinyMceLoaded = false;
+        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
         this.tinymceFirstLoad = true;
         this.isAuditTrailGridContentReady = false;
         this.isAuditTrailScreen = false;
@@ -214,6 +214,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (self.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
                 self.lockStatusCheck(self.domain.currentSelectedSpecificInstructionRecord.specInstSn, self.notificationService, self.domain);
             }
+            this.domain.screenIsViewOnly = false;
             self.initializeVariables();
         });
         
@@ -254,7 +255,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.initializeVariables();
         });
 
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
