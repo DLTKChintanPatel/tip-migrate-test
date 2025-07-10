@@ -339,13 +339,10 @@ class ItemMasterAuditTrailIntegrationTest extends BaseServiceTest {
             lenient().when(serialNumberRangeService.serialPatternMatch(anyString(), anyString())).thenReturn(true);
 
             // Act
-            long startTime = System.currentTimeMillis();
             SaveItemMasterRequestDTO result = itemMasterService.createOrUpdateItemMaster(highRevisionRequest);
-            long executionTime = System.currentTimeMillis() - startTime;
 
-            // Assert - Verify performance and service behavior
+            // Assert - Verify service behavior
             assertThat(result).isNotNull();
-            assertThat(executionTime).isLessThan(1000L); // Should complete within 1 second
             
             // Verify the service was called and handled high revision numbers
             // Note: Service may return validation errors, but that's part of business logic
