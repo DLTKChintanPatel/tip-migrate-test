@@ -5,7 +5,7 @@
             <div style="padding-bottom: 10px" class="pull-right">
                 <button id='mdRoutingOpStepButton1' class="btn btn-md btn-primary" [disabled]=" !opStepListGridData || domain.active == false || !domain.applyOrCancelShow" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
                 <button id='mdRoutingOpStepButton2' class="btn btn-md btn-primary" [disabled]="!domain.applyOrCancelShow || !opStepListGridData || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="applyRequest()">{{vari[0].APPLY}}</button>
-                <button id='mdRoutingOpStepButton3' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.routingData || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly) || opRecordedEdited || !domain.selectedRouting" (click)="addStepRelation()">
+                <button id='mdRoutingOpStepButton3' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.routingData?.routeCode || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly) || opRecordedEdited" (click)="addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button id='mdRoutingOpStepButton4' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!selectedStep || (!domain.routingData) || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly || !canEditOpStep(selectedStep))" (click)="deleteStepRelation()">
