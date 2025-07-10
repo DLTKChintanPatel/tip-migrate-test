@@ -270,7 +270,8 @@ export function removeSpanElementIfRedundant(htmlContent: string, id) {
         let firstPartBeforeCustomElement = htmlContent.substring(0, index);
         let secondPartAfterCustomElement = htmlContent.substring(index);
         let startIndexOfCustomElement = firstPartBeforeCustomElement.lastIndexOf("<span");
-        let endIndexOfCustomElement = secondPartAfterCustomElement.indexOf("</span>") + 7;
+        const spanEndTagLength: number = 7;
+        let endIndexOfCustomElement = secondPartAfterCustomElement.indexOf("</span>") + spanEndTagLength;
         let customElementHtml = htmlContent.substring(startIndexOfCustomElement, firstPartBeforeCustomElement.length + endIndexOfCustomElement);
         return htmlContent.replace(customElementHtml, "");
 }
