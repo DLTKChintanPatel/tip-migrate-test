@@ -23,7 +23,6 @@ import { DomainEventTypes } from '../../codeMaintenance/genericCodeMaintenance/g
 
 export class MdRoutingDomain extends PaginatedGridDomain<RoutingListDTO, MdRoutingDomainEventType> implements DomainInterface, RecordLock{
 
-    mapSource: any;
     memoMap: Map<any, any>;
     screenIsViewOnly: boolean;
     routingList: any[];
@@ -63,7 +62,6 @@ export class MdRoutingDomain extends PaginatedGridDomain<RoutingListDTO, MdRouti
     //   };
       activeRecordsGrid: string = 'A'; 
       dataGrid: any;
-      isPivotGridUpdated: boolean = false; 
       newQueryExecuted: boolean = false; 
 
       shouldPerformOpenQueryOnGridLoad(): boolean {
@@ -153,7 +151,6 @@ export class MdRoutingDomain extends PaginatedGridDomain<RoutingListDTO, MdRouti
 
     clear () {
         this.active = true;
-        this.mapSource = {};
         this.memoMap = new Map();
         this.screenIsViewOnly = false;
         this.routingList = [];
