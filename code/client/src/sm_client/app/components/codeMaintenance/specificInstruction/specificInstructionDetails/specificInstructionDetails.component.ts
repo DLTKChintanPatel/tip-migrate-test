@@ -253,11 +253,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
-            console.log('Record Refreshed');
-            this.initializeVariables();
-        });
-
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
         this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
     }
@@ -302,10 +297,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.domain.createNewRecord = false;
             this.createNewSpecificInstruction();
         } else {
-            this.initializeVariables();
-        }
-        if (this.specificInstructionRecord?.specInstSn > 0) {
-            this.lockStatusCheck(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+            this.getAndInitializeRecord();
         }
     }
 
@@ -2476,6 +2468,30 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if(this.specificInstructionRecord.specInstSn > 0) {
             this.lockRecord(this.specificInstructionRecord.specInstSn, this.domain);
         }
+    }
+
+    getAndInitializeRecord() {
+        let params = {
+            "rStatus":       this.domain.currentSelectedSpecificInstructionRecord.RStatus,
+            "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.usingChildren,
+            "specInstSn":    this.domain.currentSelectedSpecificInstructionRecord.specInstSn
+        };
+
+        this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body )).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.specificInstructionList) {
+                    this.domain.currentSelectedSpecificInstructionRecord = data.specificInstructionList[0];
+                }
+            }
+            this.initializeVariables();
+            if (this.specificInstructionRecord?.specInstSn > 0) {
+                this.lockStatusCheck(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+            }
+        });
     }
 
 }   
