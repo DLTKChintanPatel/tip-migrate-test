@@ -14,10 +14,13 @@
                     [disabled]="!checkEnableLock() || isNullOrEmpty(domain.currentSelectedRecord)"><i class="fa fa-lock fa-lg"></i></button>
                 <button id='gtMasterButton4' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedToolNum != 0 || domain.lockedByOther" 
                     [disabled]="!checkEnableLock() || isNullOrEmpty(domain.currentSelectedRecord)"><i class="fa fa-unlock fa-lg"></i></button>
-                <button id='gtMasterButton5' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button id='gtMasterButton6' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button id='gtMasterButton7' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button id='gtMasterButton8' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <tip-nav-bar 
+                [hidden]="areNavigationButtonsHidden()" 
+                [currentGridState]="domain.gridStateInfo" 
+                [allowPrevious] = "allowPrev()"
+                [allowNext] = "allowNext()"
+                (onNavigation)="navigateGtRecord($event)">
+                </tip-nav-bar>
                 <button id='gtMasterButton9' class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly || creationDisabled" [hidden]="domain.currentSelectedRecord?.rstatus == 'I'"
                     (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button id='gtMasterButton10' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord?.businessUnit != userData.businessUnit"

@@ -17,6 +17,7 @@ import { GtMasterDeleteReactivetDTO } from "src/sm_client/app/common/dataservice
 import { GtMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model";
 import { GtTypeGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
 
 @Injectable({
@@ -147,6 +148,13 @@ export class GtMasterService {
     
     getGTMasterRecord(params: GtMasterRequestDTO) {
         return this.angularDataService.getGTMasterRecord(params).pipe(
+            map(res => res.body)
+        );
+    }
+
+
+    getGtMasterListData(params: QueryRequestDTO) {
+        return this.angularDataService.queryGtMaster(params).pipe(
             map(res => res.body)
         );
     }
