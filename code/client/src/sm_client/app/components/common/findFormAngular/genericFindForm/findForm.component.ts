@@ -34,19 +34,40 @@ export class FindFormComponent implements AfterViewInit {
 	selectFirstRow: boolean = true;
 	preserveSelection: boolean = false;
 
+	private get modalContent() {
+		return $(this.findFormElement.nativeElement).find('.modal-content');
+	}
+
 	constructor(findFormService: FindFormService) {
 		this.findFormService = findFormService;
 	}
 
 	ngAfterViewInit(): void {
 		if (!this.ignoreResize) {
-			($(this.findFormElement.nativeElement).find('.modal-content') as any).resizable({ "minWidth": this.width, "handles": 'e' });
+			(this.modalContent as any).resizable({ 
+				"minWidth": this.width, 
+				"minHeight": 450,
+				"maxHeight": this.calculateMaxResizableHeight(),
+				"handles": 'e,s,se',
+				"resize": () => {
+					this.updateGridHeightOnResize();
+				}
+			});
 		}
+
 		if (this.width > 400) {
-			($(this.findFormElement.nativeElement).find('.modal-content') as any).width(this.width);
+			(this.modalContent as any).width(this.width);
 		}
+
 		if (!this.ignoreDrag) {
-			($(this.findFormElement.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
+			(this.modalContent as any).draggable({
+				handle: '.modal-header',
+				"stop": () => {
+					const newMaxHeight = this.calculateMaxResizableHeight();
+					(this.modalContent as any)
+						.resizable('option', 'maxHeight', newMaxHeight);
+				}
+			});
 		}
         $(this.findFormElement.nativeElement).on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -193,4 +214,18 @@ export class FindFormComponent implements AfterViewInit {
 		this.showGridOnly();
 	}
 
+	private updateGridHeightOnResize(): void {
+		const modalContentHeight = this.modalContent.height();
+		const newGridHeight = modalContentHeight - 200;
+		const gridInstance = this.findFormService.getGridInstance();
+		if (gridInstance && gridInstance.getGridInstance()) {
+			gridInstance.getGridInstance().option('height', newGridHeight);
+		}
+	}
+	
+	private calculateMaxResizableHeight(): number {
+		const modalTop = this.modalContent.offset()?.top || 0;
+		const availableSpace = window.innerHeight - (modalTop || 160);
+		return availableSpace;
+	}
 }
