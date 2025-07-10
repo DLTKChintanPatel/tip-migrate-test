@@ -167,12 +167,12 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                 "routeCode":         routeData.routeCode,
                 "alternate":         routeData.alternate,
                 "routingSequenceId": routeData.routingSequenceId,
-                "routeRev":          routeData.routeRev,
                 "routeNumber":       routeData.routeNumber,
                 "planNumber":        routeData.planNumber,
                 "planRevision":      routeData.planRevision,
                 "rStatus":           this.domain.active ? "A" : "I",
-                "mrpRouteRev":       routeData.mrpRouteRev
+                "mrpRouteRev":       routeData.mrpRouteRev,
+                "ignoreRouteRev":    true
             };
             this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
                 .subscribe(data => {
@@ -182,6 +182,8 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                         showModal("#generalRoutingWarningModal");
                     } else {
                         this.domain.routingData = data;
+                        this.domain.selectedRouting = data;
+                        this.domain.currentSelectedRecord = data;
                         if (this.domain.accessType == "V" || (this.domain.routingData && this.domain.routingData.routeCode && this.domain.routingData.routeCode.businessUnit != this.userData.businessUnit)) {
                             this.domain.screenIsViewOnly = true;
                         } else {
