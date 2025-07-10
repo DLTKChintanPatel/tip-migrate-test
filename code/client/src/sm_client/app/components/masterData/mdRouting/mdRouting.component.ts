@@ -174,8 +174,6 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                         showModal("#generalRoutingWarningModal");
                     } else {
                         this.domain.routingData = data;
-                        this.domain.selectedRouting = data;
-                        this.domain.currentSelectedRecord = data;
                         if (this.domain.accessType == "V" || (this.domain.routingData && this.domain.routingData.routeCode && this.domain.routingData.routeCode.businessUnit != this.userData.businessUnit)) {
                             this.domain.screenIsViewOnly = true;
                         } else {
