@@ -217,10 +217,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
         this.getManufacturingPlanRouteCodeData();
         // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
-        this.getLatestManufacturingPlan();
-        this.domain.setDisableUpdatedPlanStatus(false);
+        this.getLatestManufacturingPlan(false, true);
         this.domain.isScreenReadOnly = this.checkScreenReadOnly();
-        this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
     }
 
     allowPrev() {
@@ -376,7 +374,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
         || !this.domain.ifMfgPlanLatest()
         || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 )
-        || this.planAccessType != 'E';
+        || this.planAccessType != 'E'
+        || (this.domain.lockedSn != 0 || this.domain.lockedByOther);
     }
 
     disabledPriorReleasedPlan() {

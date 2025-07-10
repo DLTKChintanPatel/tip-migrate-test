@@ -92,6 +92,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.domain.clearDomain();
             this.loadData();
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
         this.subscribeToEventQueueService(this.domain, 'REFRESH_OPERATION_CODE_LIST', () => {
             this.domain.clearDomain();
