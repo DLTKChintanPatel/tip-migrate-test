@@ -61,24 +61,8 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
             self.mdRoutingComponent.navigateToRouteTab();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'ROUTING_CHANGED', () => {
-            self.updateGridRow();
-        });
-
-        this.subscribeToEventQueueService(this.domain, 'ROUTING_CHANGED_AND_GRID_UPDATED', () => {
-           // self.createMapSource();
-            self.updateGridRow();
-        });
-
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {   
-            self.changeSelectedRow(true);       
-        });
-
         this.subscribeToEventQueueService(this.domain, "ROUTING_REFRESH", () => {  
-            this.setupGrid();  
-             //self.updateGridRow();
-            this.refreshData();
-                 
+            this.setupGrid();
         });
 
         this.activate();
@@ -164,10 +148,8 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
       }
 
        setupGrid(): void {
-          this.domain.dataGrid = this.dataGrid;
           this.domain.recordEdited = false;
           this.loadGridData();
-          //this.updateGridRow();
       }
 
       loadGridData(): void {
@@ -219,39 +201,15 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
           } as TipGridConfigPreparationParams;
       }
 
-       //  Main row selection handler (similar to ItemMaster's listGridSelect)
-  listGridSelect(rowData: any, navigateToRecord: boolean): void {
-      this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
-      this.domain.selectedRoutingIndex = this.domain.currentRecordIndex;
-      console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.selectedRouting);
-      this.domain.setCurrentSelectedRecord({ ...rowData });
-      this.changeSelectedRow(false, navigateToRecord);
-  }
-
-  // Change selected row handler (similar to ItemMaster's changeSelectedRow)
-  changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage?: boolean): void {
-      let dataGrid = this.dataGrid.getGridInstance();
-      const allSelectedListRows = this.domain.getAllSelectedListRows();
-      if (dataGrid && shouldUpdateDatagrid) {
-          if (allSelectedListRows && allSelectedListRows.length > 1) {
-              dataGrid.selectRows(allSelectedListRows, false);
-          } else {
-              dataGrid.selectRows([this.domain.getCurrentSelectedRecord()], false);
-          }
-          console.log("CURRENT PAGE INDEX GOING INSIDE SCROLL METHOD : ",this.domain.gridStateInfo.currentPageIndex);
-          this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
-      }
-
-      let routingRecord = this.domain.selectedRouting;
-      //let routingRecord = this.domain.getCurrentSelectedRecord();
-      console.log("CURRENT SELECTED RECORD : ",routingRecord);
-      if (!isNullOrUndefined(routingRecord)) {
-          this.mdRoutingComponent.setRecord(routingRecord);
-          if (!isNullOrUndefined(navigateToPage) && navigateToPage) {
-              this.navigateToDetailPage();
-          }
-      }
-  }
+    listGridSelect(rowData: any, navigateToRecord: boolean): void {
+        if (!isNullOrUndefined(rowData)) {
+            GridHelper.scrollToSelectedListRowStandard(this.dataGrid.getGridInstance(), rowData.grouteCodePk);
+            this.mdRoutingComponent.setRecord(rowData);
+            if (navigateToRecord) {
+                this.navigateToDetailPage();
+            }
+        }
+    }
 
 
   navigateToDetailPage(): void {
@@ -278,11 +236,6 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
             const routeList = data.routeList ?? [];
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
-            } else if (!params.exportingData) {
-                this.domain.activeRecordsGrid = this.domain.queryData.activeDeactive;
-                this.domain.originalGridData = routeList;
-                this.domain.currentGridResults = this.domain.originalGridData;
-                this.domain.gridDataResults = this.domain.originalGridData;
             }
             return Promise.resolve({
                 "data": routeList,
@@ -295,71 +248,6 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
                 "totalCount": 0
             });
         });
-    }
-
-      refreshData() {
-          if ( this.domain.queryData ) {
-              if (this.dataGrid && this.dataGrid.getGridInstance()) {
-                  this.dataGrid.getGridInstance().clearSelection();
-              }           
-              this.loadGridData();
-          }
-      }
-
-      onHeaderSelectionChanged(selectedAll: boolean) {
-          console.log("Header selection changed:", selectedAll);
-          const gridInstance = this.dataGrid.getGridInstance();
-          
-          if (selectedAll) {
-              gridInstance.selectAll();
-          } else {
-              gridInstance.clearSelection();
-          }
-      }
-
-   
-      activate() {
-          if (!this.domain.routingList) {
-              this.domain.routingList = [];
-          }
-    
-    }
-
-    getListGridConfigs (self) {
-       return this.getRoutingListGridConfig();
-    }
-
-    clearGridSelection() {
-        this.domain.selectedRoutingIndex = -1;
-        this.domain.selectedRouting = null;
-        this.domain.emptyHeader();
-        let dataGrid = this.gridListComponent.getGridInstance();
-        if (dataGrid) {
-            let selectedKeys = dataGrid.getSelectedRowKeys();
-            dataGrid.deselectRows(selectedKeys);
-        }
-    }
-
-    setRecordAfterSortOrFilterChanged() {
-        this.domain.selectedRoutingIndex = this.domain.gridDataResults.indexOf(this.domain.selectedRouting);
-        if (this.domain.selectedRoutingIndex == -1) {
-            if (this.domain.gridDataResults.length > 0) {
-                this.domain.selectedRoutingIndex = 0;
-                this.domain.selectedRouting = this.domain.gridDataResults[0];
-            } else {
-                this.clearGridSelection();
-            }
-        }
-        this.updateGridRow();
-    }
-
-    updateGridRow() {
-        let dataGrid = this.gridListComponent.getGridInstance();
-        setTimeout(( )=> {
-            // dataGrid.selectRows(this.domain.selectedRouting, false).then(() => {
-            dataGrid.selectRows([this.domain.selectedRouting.grouteCodePk], false).then(() => {
-                this.scrollToSelectedListRow(dataGrid, this.domain.selectedRoutingIndex);
-        })},250);
     }
 
     getListGridColumns(lang : Map<string, string>, isBUOracleERPIntegrated) {
