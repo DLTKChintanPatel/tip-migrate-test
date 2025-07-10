@@ -3,12 +3,9 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
-import BaseComponentController from '../../../baseComponent.controller';
-import { getAllSortOptions, GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { MdRoutingComponent } from '../mdRouting.component';
@@ -20,13 +17,10 @@ import { firstValueFrom } from '../../../../utils/observableUtils';
 import { listNullOrEmpty } from '../../../../utils/listUtils';
   import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { RoutingListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingListRequestDTO.model';
-import { RoutingListDTO } from 'src/sm_client/app/common/dataservice/dto/routingListDTO.model';
-import lodash from "lodash";
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-
-
- 
+import { LoadResultObject } from 'devextreme/common/data';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
     selector: 'md-routing-list',
@@ -36,22 +30,13 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
     domain: MdRoutingDomain;
     angularDataService: AngularDataService;
     mdRoutingListService: MdRoutingListService;
-    routingListGridData: any[];
     gridListContainer: string;
     routingListGenericName: string;
     gridListConfig: TipGridConfig<any>;
     mdRoutingComponent: MdRoutingComponent;
-    doubleClicked: boolean;
-    firstLoad: boolean;
-    sortOptions: any;
-    filter: any;
     gridConfig: TipGridConfig<any>;
     gridListHelper: GridHelper;
     customStore: CustomStore;
-    isBUOracleERPIntegrated: boolean = false;
-    routingdata: any = {}; 
-      warningMessage: string = '';
-       isActive: boolean = true;
     @ViewChild('gridListComponent', { static: false }) gridListComponent: GridComponent;
 
     constructor(mdRoutingListService : MdRoutingListService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdRoutingComponent: MdRoutingComponent){
@@ -62,8 +47,6 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingListService = mdRoutingListService;
         this.vari = this.angularDataService.returnLanguage();
-
-        this.routingListGridData = [];
         this.gridListContainer = 'opRoutingGridListContainer';
         this.routingListGenericName = 'opRoutingListGenericName';
        
@@ -98,8 +81,6 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
                  
         });
 
-        this.doubleClicked = false;
-
         this.activate();
 
         
@@ -117,8 +98,6 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
 
     ngOnInit(): void {
         super.onInit();
-        //this.isActive = this.domain.queryData.activeDeactive;
-        this.isActive=true;
     }
 
     ngAfterViewInit(): void{
@@ -136,18 +115,6 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
           }
            this.setupGrid();
     }
-
-  getVariMessage(messageKey: string): string {
-      return this.vari && this.vari[0] && this.vari[0][messageKey] ? this.vari[0][messageKey] : messageKey;
-  }
-
-  showWarningMessage(message: string): Promise<any> {
-      return Promise.resolve(); 
-  }
-
-  closeWarning(): void {
-      this.warningMessage = '';
-  }
 
   isNewFilterOrSortApplied(oldFilter: any, newFilter: any, oldSort: any, newSort: any): boolean {
       return JSON.stringify(oldFilter) !== JSON.stringify(newFilter) ||
@@ -221,8 +188,6 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
                   }
             }
               
-              this.routingdata = {};
-              this.domain.isPivotGridUpdated = false;
               if (params) {
                   this.setupCustomStoreForQuery(params);        
               }
@@ -248,7 +213,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
                 "dataSource": this.customStore,
                 "gridContainer": this.gridListContainer,
                 "gridHelper": this.gridListHelper,
-                "isMultiSelect": this.isActive,
+                "isMultiSelect": true,
                 "performTaskAfterQueryFunc": () => this.performTaskAfterQuery(),
                 "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
           } as TipGridConfigPreparationParams;
@@ -308,51 +273,29 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
       }
 
 
-      performRoutingListQuery(params: RoutingListRequestDTO, isPivotGridQuery: boolean = false) {
-        console.log("performRoutingListQuery called with params:", params);
-        console.log("loadOptions:", params.loadOptions);
-          return firstValueFrom(this.mdRoutingListService.getRoutingListWithPagination(params))
-                  .then((data) => {
-                    console.log("RESPONSE COMING:", data);
-                      if (data.message && data.messageType != "INFO") {
-                          this.warningMessage = this.getVariMessage(data.message);
-                          this.showWarningMessage(this.warningMessage).then(() =>
-                              this.closeWarning()
-                          );
-                          return Promise.resolve({
-                              "data":       [],
-                              "totalCount": 0
-                          });
-                      } else if (!isPivotGridQuery) {
-                          if (data.message) {
-                              this.routingdata = data.routeList;
-                              this.warningMessage = this.getVariMessage(data.message);
-                              this.showWarningMessage(this.warningMessage).then(() =>
-                                  this.closeWarning()
-                              );
-                          } else {
-                              this.domain.activeRecordsGrid = this.domain.queryData.activeDeactive;
-
-                              const datagrid = this.dataGrid.getGridInstance();
-                              this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.routeList ? data.routeList : []);
-                              this.dataGrid.updateSelectedRowIndex(datagrid.pageIndex());
-                              this.domain.originalGridData = data.routeList;
-                              this.domain.currentGridResults = this.domain.originalGridData;
-                              this.domain.gridDataResults = this.domain.originalGridData;
-                          }
-                        return Promise.resolve({
-                              "data": data.routeList,
-                              "totalCount": data.totalCount 
-                          });
-                      }
-                  }).catch(err => {
-					console.log(err);
-					return Promise.resolve({
-						"data":       [],
-						"totalCount": 0
-					});
-				});
-      }
+    performRoutingListQuery(params: RoutingListRequestDTO): Promise<LoadResultObject> {
+        return firstValueFrom(this.mdRoutingListService.getRoutingListWithPagination(params)).then((data) => {
+            const routeList = data.routeList ?? [];
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
+                this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else if (!params.exportingData) {
+                this.domain.activeRecordsGrid = this.domain.queryData.activeDeactive;
+                this.domain.originalGridData = routeList;
+                this.domain.currentGridResults = this.domain.originalGridData;
+                this.domain.gridDataResults = this.domain.originalGridData;
+            }
+            return Promise.resolve({
+                "data": routeList,
+                "totalCount": data.totalCount ?? 0
+            });
+        }).catch(err => {
+            this.showMessageBox(err, MESSAGE_DIALOG_BOX.OK);
+            return Promise.resolve({
+                "data":       [],
+                "totalCount": 0
+            });
+        });
+    }
 
       refreshData() {
           if ( this.domain.queryData ) {
@@ -360,7 +303,6 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
                   this.dataGrid.getGridInstance().clearSelection();
               }           
               this.loadGridData();
-              this.domain.isPivotGridUpdated = false;
           }
       }
 
@@ -377,28 +319,15 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
 
    
       activate() {
-          this.firstLoad = true;
           if (!this.domain.routingList) {
               this.domain.routingList = [];
           }
     
     }
 
-    createMapSource() {
-        this.domain.mapSource = new DataSource({
-            "store":    this.domain.routingList.slice(),
-            "paginate": false
-        });
-        this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
-        this.sortOptions = null;
-        this.filter = null;
-    }
-
     getListGridConfigs (self) {
        return this.getRoutingListGridConfig();
     }
-
-    getRouteCodeDataIfNotDoubleClicked() {}
 
     clearGridSelection() {
         this.domain.selectedRoutingIndex = -1;
