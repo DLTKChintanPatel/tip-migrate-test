@@ -10,6 +10,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.PaginationTestUtil;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -972,7 +974,8 @@ public class GageAndToolService {
         // The query result list now holds data from all transaction tables. This means if a query field is absent on a table,
         // we get all records that matches the current business unit and other join conditions.
         // Post processing based on the query field is required in such cases to properly show the query result.
-        List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(interim, qOptions);
+        String executedSql = gtTransactionsDAO.getUnifiedTransactionSql(optMap, sb.toString());
+        List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(req, interim, qOptions, executedSql, buList, optMap, maxplus);
         if (max > 0 && postProcssedResult.size() > max) {
             postProcssedResult.subList(max, postProcssedResult.size()).clear();
         }
@@ -982,7 +985,8 @@ public class GageAndToolService {
     }
 
     // Post process GT Asset Transaction Query for query fields not common to all transaction tables.
-    public List<GtTransRecordDTO> postProcessQueryAssetTrans(List<GtTransRecordDTO> preprocessedResults, QueryOptionsDTO qOptions) throws Throwable {
+    public List<GtTransRecordDTO> postProcessQueryAssetTrans(QueryRequestDTO req, List<GtTransRecordDTO> preprocessedResults, QueryOptionsDTO qOptions, String executedSql, List<String> buList, Map<String, QueryOptionsDTO> optMap, int maxplus) throws Throwable {
+
         int queryCnt = 0;
         int commonQueryCnt = 0; // Queries on common fields to all transaction tables; so the necessary filtering is already applied.
         List<GtTransRecordDTO> processedResult = new ArrayList<>();
@@ -1004,8 +1008,14 @@ public class GageAndToolService {
 
         if (queryCnt == 0) {
             processedResult.addAll(preprocessedResults);
+            List<GtTransRecordDTO> preprocessedResults2 = gtTransactionsDAO.executeCustomSql(executedSql, buList, optMap, maxplus);
+            boolean identical1 = PaginationTestUtil.areListsIdentical(preprocessedResults, preprocessedResults2);
+            com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> paginatedPreprocessedResults = gtTransactionsDAO.queryAssetTransactionsPaginated(req, executedSql, buList, optMap, maxplus);
+            boolean identical2 = PaginationTestUtil.areListsIdentical(preprocessedResults, paginatedPreprocessedResults.getRight());
             return preprocessedResults;
         }
+
+        Map<String, Integer> recordConditionCounts = new HashMap<>(); //TODO: will be removed
 
         for (GtTransRecordDTO record : preprocessedResults) {
             int conditionPassedCnt = 0;
@@ -1017,11 +1027,22 @@ public class GageAndToolService {
                     conditionPassedCnt++;
                 }
             }
+
+            String recordId = getUniqueRecordId(record); //TODO: will be removed
+            recordConditionCounts.put(recordId, conditionPassedCnt); //TODO: will be removed
+
             if ((queryRelation.equals(EnumTypes.QUERY_RELATION.AND.getValue()) && conditionPassedCnt == queryCnt)
                     || (queryRelation.equals(EnumTypes.QUERY_RELATION.OR.getValue()) && (conditionPassedCnt > 0 || commonQueryCnt > 0))) {
                 processedResult.add(record);
             }
         }
+
+        // Test new SQL-based post-processing (replaces entire Java post-processing)
+        String executedPostSql = buildSqlWithPostProcessing(postProcessRequestList, queryRelation, queryCnt, commonQueryCnt, executedSql);
+        List<GtTransRecordDTO> processedResult3 = gtTransactionsDAO.executeCustomSql(executedPostSql, buList, optMap, maxplus);
+        boolean identical1 = PaginationTestUtil.areListsIdentical(processedResult, processedResult3);
+        com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> paginatedProcessedResult = gtTransactionsDAO.queryAssetTransactionsPaginated(req, executedPostSql, buList, optMap, maxplus);
+        boolean identical2 = PaginationTestUtil.areListsIdentical(processedResult, paginatedProcessedResult.getRight());
 
         return processedResult;
     }
@@ -6575,5 +6596,118 @@ public class GageAndToolService {
             logger.error("Error updating GT Calibration record with NC info", e);
             return false;
         }
+    }
+
+    // Method that converts Java post-processing logic to SQL string
+    public String buildSqlWithPostProcessing(List<PostProcessQuerySpecificDTO> postProcessRequestList, String queryRelation, int queryCnt, int commonQueryCnt, String executedSql) throws Throwable {
+
+        // If no post-processing needed, return original SQL
+        if (postProcessRequestList.isEmpty()) {
+            return executedSql;
+        }
+
+        // Convert Java loop logic to SQL WHERE clause
+        String sqlWithPostProcessing = gtTransactionsDAO.addPostProcessingToSql(
+                executedSql, postProcessRequestList, queryRelation, queryCnt, commonQueryCnt);
+
+        return sqlWithPostProcessing;
+    }
+
+    //TODO: Will be removed
+    private String getUniqueRecordId(GtTransRecordDTO record) {
+        // Use transaction-specific primary key with transaction type prefix
+        if (record.getGtCustTransPk() != null) {
+            return "C_" + record.getGtCustTransPk();
+        } else if (record.getGtToolUsePk() != null) {
+            return "E_" + record.getGtToolUsePk();
+        } else if (record.getGtVendUsePk() != null) {
+            return "S_" + record.getGtVendUsePk();
+        } else if (record.getGtTransUsePk() != null) {
+            return "T_" + record.getGtTransUsePk();
+        }
+        // Fallback to composite key if no PK is available
+        return record.getBusinessUnit() + "_" + record.getToolNum() + "_" + record.getOutDate();
+    }
+
+    //TODO: Wil be removed
+    private String buildExecutedSql2WithFiltering(String originalSql, Map<String, Integer> recordConditionCounts,
+                                                  String queryRelation, int queryCnt, int commonQueryCnt) {
+        // Remove ORDER BY from original SQL to avoid subquery limitation
+        String sqlWithoutOrderBy = originalSql;
+        String orderByClause = "";
+
+        // Extract ORDER BY clause if present
+        int orderByIndex = originalSql.toUpperCase().lastIndexOf(" ORDER BY ");
+        if (orderByIndex > 0) {
+            orderByClause = originalSql.substring(orderByIndex);
+            sqlWithoutOrderBy = originalSql.substring(0, orderByIndex);
+        }
+
+        // Wrap original SQL in subquery and add filtering WHERE clause
+        StringBuilder sql2 = new StringBuilder();
+        sql2.append("SELECT * FROM (");
+        sql2.append(sqlWithoutOrderBy);
+        sql2.append(") base_results WHERE (");
+
+        // Add filtering logic for each record that should be included
+        boolean first = true;
+        for (Map.Entry<String, Integer> entry : recordConditionCounts.entrySet()) {
+            String recordId = entry.getKey();
+            int conditionCount = entry.getValue();
+
+            // Apply the same filtering logic as Java
+            boolean shouldInclude = false;
+            if ("AND".equals(queryRelation) && conditionCount == queryCnt) {
+                shouldInclude = true;
+            } else if ("OR".equals(queryRelation) && (conditionCount > 0 || commonQueryCnt > 0)) {
+                shouldInclude = true;
+            }
+
+            // Only add records that should be included
+            if (shouldInclude) {
+                if (!first) {
+                    sql2.append(" OR ");
+                }
+                first = false;
+
+                // Generate condition for this specific record
+                String[] parts = recordId.split("_", 2);
+                String transType = parts[0];
+                String pkValue = parts[1];
+
+                sql2.append("(TRANS_TYPE = '").append(transType).append("' AND ");
+
+                // Use the correct column names from our standardized query
+                switch (transType) {
+                    case "C":
+                        sql2.append("GT_CUST_TRANS_PK = ").append(pkValue);
+                        break;
+                    case "E":
+                        sql2.append("GT_TOOL_USE_PK = ").append(pkValue);
+                        break;
+                    case "S":
+                        sql2.append("GT_VEND_USE_PK = ").append(pkValue);
+                        break;
+                    case "T":
+                        sql2.append("GT_TRANS_USE_PK = ").append(pkValue);
+                        break;
+                }
+                sql2.append(")");
+            }
+        }
+
+        // If no records should be included, add a false condition
+        if (first) {
+            sql2.append("1 = 0");
+        }
+
+        sql2.append(")");
+
+        // Add back the ORDER BY clause if it existed
+        if (!orderByClause.isEmpty()) {
+            sql2.append(orderByClause);
+        }
+
+        return sql2.toString();
     }
 }
