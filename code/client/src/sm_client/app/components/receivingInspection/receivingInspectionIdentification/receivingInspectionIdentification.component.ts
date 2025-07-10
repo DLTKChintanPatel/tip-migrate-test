@@ -148,6 +148,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
+        this.domain.updateRiSetup = this.updateRiSetup.bind(this);
     }
 
     ngOnInit(): void {

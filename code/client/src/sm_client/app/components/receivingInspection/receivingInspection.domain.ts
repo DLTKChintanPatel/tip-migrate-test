@@ -117,6 +117,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     userData: any;
     tipEmailReportComponent: TipEmailReportComponent;
     riListForDownload: ReceivingInspectionRecordDTO[];
+    updateRiSetup: () => void;
 
     // non-traceable Result
     RINonTraceableResultData: ExtendedLinkedNcDTO[];

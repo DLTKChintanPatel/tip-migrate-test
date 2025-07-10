@@ -25,8 +25,11 @@
                 <div class="pull-right">
                     <button id='ncIdentificationButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData?.isWebAdmin" [disabled]="ncTypeSetupDomain?.screenIsViewOnly"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                    <button id='ncIdentificationButton7' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!(ncPwAdmin?.allowPhysicalAccountProcess=='T') || !(ncType?.physicalAccountability=='T')"
-                        (click)="openPhysicalAccountability()" [disabled]="!domain.userHasEditAccess || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
+                    <button id='ncIdentificationButton7' class="btn btn-sm btn-primary" type="button" name="button"
+                        [hidden]="!(ncPwAdmin?.allowPhysicalAccountProcess=='T') || !(ncType?.physicalAccountability=='T')"
+                        [disabled]="disablePhysicalAccountabilityButton()"
+                        (click)="openPhysicalAccountability()"
+                    >{{vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
                 </div>
             </div>
         </div>
