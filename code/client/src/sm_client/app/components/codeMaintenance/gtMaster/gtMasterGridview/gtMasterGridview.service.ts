@@ -41,6 +41,12 @@ export class GtMasterGridViewService {
         );
     }
 
+    getGtMasterListData(params: QueryRequestDTO) {
+        return this.angularDataService.queryGtMaster(params).pipe(
+            map(res => res.body)
+        );
+    }
+
 
     getListGridColumns(lang): TipGridColumn[] {
         let columns: TipGridColumn[] = [
@@ -66,7 +72,7 @@ export class GtMasterGridViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'whoModified',
+                "dataField": 'revisedByName',
                 "caption":   lang.REVISED_BY_NAME
             },
             {
@@ -175,7 +181,7 @@ export class GtMasterGridViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'statusCodeLogin',
+                "dataField": 'statusRevisedByName',
                 "caption":   lang.STATUS_REVISED_BY_NAME
             },
             {
@@ -288,7 +294,7 @@ export class GtMasterGridViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": '"natoStockroomNumber": ',
+                "dataField": 'natoStockroomNumber',
                 "caption":   lang.N_STOCK_NUMBER
             },
             {
@@ -408,7 +414,7 @@ export class GtMasterGridViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'invPostDate',
+                "dataField": 'accountForDuringLastInv',
                 "caption":   lang.ACCOUNTED_FOR_DURING_LAST_INVENTORY
             },
             {
@@ -435,7 +441,7 @@ export class GtMasterGridViewService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'toolNumDesc',
+                "dataField": 'assetNumDesc',
                 "caption":   lang.ASSET_NUMBER_DESC
             },
             {
