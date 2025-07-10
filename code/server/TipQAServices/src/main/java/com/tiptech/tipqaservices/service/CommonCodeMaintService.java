@@ -301,6 +301,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToSourceDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeClassificationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeClassificationListResponseDTO;
@@ -5598,36 +5599,45 @@ public class CommonCodeMaintService {
         if (userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int) setup.getMaxRecordCount();
-        int maxplus = 0;
-        if (max > 0) {
-            maxplus = max + 1;
-        }
+//        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+//        int max = (int) setup.getMaxRecordCount();
+//        int maxplus = 0;
+//        if (max > 0) {
+//            maxplus = max + 1;
+//        }
         List<String> securityGroups = userInfo.getSecurityGroups();
 
         String active = "A";
         if (StringUtils.isNotEmpty(req.getrStatus())) {
             active = req.getrStatus();
         }
-        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups, userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes(), maxplus);
-        if (tlist != null && max > 0 && tlist.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-        }
+        //List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups, userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes(), maxplus);
+//        if (tlist != null && max > 0 && tlist.size() > max) {
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+//        }
+        com.tiptech.tipqadatamodel.util.Pair<Long, List<GtMasterDTO>> resultPair = gtMasterDAO.queryGtMasterPagination(
+                                                    buList,
+                                                    qOptions,
+                                                    req,
+                                                    active,
+                                                    req.getStockRoom(),
+                                                    req.getToolType(),
+                                                    securityGroups,
+                                                    userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes(),
+                                                    userInfo.getLoginId()
+                                                    );
+
         List<GtMasterResponseDTO> reslist = new ArrayList<>();
+        List<GtMasterDTO> tlist = resultPair.getRight();
 
         for (GtMasterDTO rec : tlist) {
-            if (StringUtils.isEmpty(rec.getPartNumber()) || !exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
-                GtMasterResponseDTO dto = new GtMasterResponseDTO();
-                copyProperties(rec, dto);
-                reslist.add(dto);
-            }
-        }
-        if (max > 0 && reslist.size() > max) {
-            reslist.subList(max, reslist.size()).clear();
+            GtMasterResponseDTO dto = new GtMasterResponseDTO();
+            copyProperties(rec, dto);
+            reslist.add(dto);
         }
         response.setGtMasterResponseList(reslist);
+        response.setTotalCount(resultPair.getLeft());
 
         return response;
 
