@@ -27,7 +27,7 @@ export class MdRoutingCommonController extends  BaseComponentController  {
     }
 
     refreshInstructionRecord(): void {
-        let routeData = this.domain.routingData;
+        let routeData = this.domain.routingData?.routeCode;
         if ( routeData ) {
             let params: RoutingDataRequestDTO = {
                 "businessUnit":      routeData.businessUnit,
