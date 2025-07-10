@@ -26,7 +26,7 @@
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input id='dmTypeVoidRevReassign3' type="checkbox" [disabled]="screenIsViewOnly || domain.dmType.reassignResetEscalation == 'F'"
+                                        <input id='dmTypeVoidRevReassign3' type="checkbox" [disabled]="screenIsViewOnly"
                                             tipTrueFalseValue trueValue="T" falseValue="F"  [(ngModel)]="domain.dmType.reassignResetEscalation"
                                             (ngModelChange)="dataModified();" (focus)="helpModalListener(vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_reassigning_doc_Reset_Escalation', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:2')" />
                                         <label>{{vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
@@ -109,13 +109,13 @@
                                 <div class="col-xs-12 col-sm-12 col-md-12">
                                     <div>
                                         <input id='dmTypeVoidRevReassign9' type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
-                                             [(ngModel)]="domain.dmType.alwRvrsFromObs" (ngModelChange)="dataModified()" 
+                                             [(ngModel)]="domain.dmType.alwRvrsFromObs" (ngModelChange)="dataModified()"
                                              (focus)="helpModalListener(vari[0].ALLOW_REVERSE_FROM_STATUS_OBS, 'Obsolete_Docs_DM_Type', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:8')" />
                                         <label>{{vari[0].ALLOW_REVERSE_FROM_STATUS_OBS}}</label>
                                     </div>
                                     <div>
                                         <input id='dmTypeVoidRevReassign10' type="checkbox" [disabled]="screenIsViewOnly" tipTrueFalseValue trueValue="T" falseValue="F"
-                                            [(ngModel)]="domain.dmType.resetObsStatusToWe" (ngModelChange)="dataModified()" 
+                                            [(ngModel)]="domain.dmType.resetObsStatusToWe" (ngModelChange)="dataModified()"
                                             (focus)="helpModalListener(vari[0].RESET_REVERSED_STATUS_REVISION_TO_WE, 'Obsolete_Docs_DM_Type', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:9')" />
                                         <label>{{vari[0].RESET_REVERSED_STATUS_REVISION_TO_WE}}</label>
                                     </div>
@@ -219,7 +219,7 @@
                                      [(ngModel)]="domain.dmType.editDocRevisionWoReverse" (ngModelChange)="dataModified()"
                                     (focus)="helpModalListener(vari[0].DOCUMENT_REVISION, 'Allow_Edit_of_these_fields', 'b990c291ab6c9768c9c081c2bc012335020640559eed33ed82e0b41787718973:22')" />
                                 <label>{{vari[0].DOCUMENT_REVISION}}</label>
-                            </div> 
+                            </div>
                         </div>
                     </div>
                 </fieldset>

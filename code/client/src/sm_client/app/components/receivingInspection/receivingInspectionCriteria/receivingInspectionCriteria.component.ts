@@ -823,9 +823,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
            // "allowUpdating": this.receivingInspectionCriteriaGridCanEdit,
         };
         gridConfig.editing.allowUpdating = this.canEditCriteriaGridAndResults;
-        gridConfig.paging = {
-            "pageSize": 10
-        };
         gridConfig.sorting = {
             "mode": 'none'
         };

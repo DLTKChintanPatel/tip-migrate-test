@@ -277,6 +277,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.complainthandlingdomain = complainthandlingdomain;
 		this.nonconformancedomain = nonconformancedomain;
 		this.changeManagementDomain = changeManagementDomain;
+		this.domain.updateCaType = this.updateCaType.bind(this);
 	}
 
 	ngOnInit(): void {
@@ -2973,7 +2974,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	lookUpPO() {
 		this.isPoValid = true;
-		if (!this.caData.caTypes || !this.caRecord || this.caType.poNumberValidate === "O" || this.caType.poNumberValidate === "D") {
+		if (!this.caData.caTypes || !this.caRecord) {
 			this.updateSupplierAndSiteCodeField();
 			return this.isPoValid;
 		}
@@ -3006,6 +3007,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 											this.isPoValid = true;
 										}
 									});
+							} else if(this.caType.poNumberValidate === "O" || this.caType.poNumberValidate === "D") {
+								this.caRecord.caSupplier = data.supplier;
+								this.caRecord.siteCode = data.siteCode;
+								this.updateSiteCode();
+								this.updateSupplierAndSiteCodeField();
 							} else {
 								this.warningMessage = this.vari[0][message];
 								this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -4070,11 +4076,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				"supplier": this.caRecord.caSupplier
 			};
 			this.caIdentificationService.validateSupplier(params).subscribe(data => {
-				this.caRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-				if (this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0) {
-					this.caRecord.siteCode = "";
+				if (data.siteCodeList) {
+					this.caRecord.siteCodeList = data.siteCodeList;
+				} else if (this.caRecord.siteCode) {
+					this.caRecord.siteCodeList = [this.caRecord.siteCode];
+				} else {
+					this.caRecord.siteCodeList = [];
 				}
-				if (isNullOrUndefined(this.caRecord.siteCode)) {
+				if (this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0) {
 					this.caRecord.siteCode = "";
 				}
 			});
@@ -4599,6 +4608,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         super.updateDomainData(data);
                         this.caData = data;
                         this.caRecord = this.caData.caResults;
+						this.loadedPartNumber = this.caRecord.caPn;
                         this.domain.setCaRecord(this.caRecord);
                     }
                 }
@@ -5409,7 +5419,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         } else if(!isNullOrEmptyZeroAsNotNull(data?.supplier)) {
             caSupplier = data?.supplier;
         }
-        if((!isNullOrEmptyZeroAsNotNull(data?.supplier) && this.domain.supplierRestrictionObj.supplierRestricted) || !this.domain.supplierRestrictionObj.supplierRestricted) {
+        if((!isNullOrEmptyZeroAsNotNull(caSupplier) && this.domain.supplierRestrictionObj.supplierRestricted) || !this.domain.supplierRestrictionObj.supplierRestricted) {
             this.caRecord.caSupplier = caSupplier;
             this.caRecord.siteCode = !isNullOrEmptyZeroAsNotNull(data?.siteCode) ? data?.siteCode : "";;
         } else {

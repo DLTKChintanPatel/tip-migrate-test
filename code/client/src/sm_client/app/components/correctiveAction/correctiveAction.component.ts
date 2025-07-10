@@ -688,7 +688,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
     }
 
-    async setCaTypeToCaProcessReportType() {
+    setCaTypeToCaProcessReportType(): void {
         $log.info("setCaTypeToCaProcessReportType");
         let params: any = {
             "businessUnit": this.userData.businessUnit
