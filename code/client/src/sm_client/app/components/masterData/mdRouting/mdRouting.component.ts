@@ -433,9 +433,6 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.warningMessage = this.vari[0].REACTIVATE_ROUTING;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                if (this.domain.routingData?.routeCode?.grouteCodePk > 0) {
-                    this.lockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
-                }
                 this.reactivateRouting();
             } 
         });
@@ -449,15 +446,11 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         //marker
         this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body ))
             .subscribe( data => {
-                $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal('#generalRoutingWarningModal');
                 } else {
                     this.onRecordDeleteOrReactivate();
-                }
-                if (this.domain.routingData?.routeCode?.grouteCodePk > 0) {
-                    this.lockRecord(this.domain.routingData.grouteCodePk, this.domain);
                 }
             });
     }
