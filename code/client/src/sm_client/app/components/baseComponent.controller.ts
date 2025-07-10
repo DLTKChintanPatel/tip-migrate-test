@@ -2201,6 +2201,24 @@ class BaseComponentController {
         });
     }
 
+    getRecordLockStatusbyDomain(sn: number, recordLockModuleCode: string): Promise<boolean> {
+        const params: RecordLockingRequestDTO = {
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            lockSN: sn,
+            moduleCode: recordLockModuleCode
+        };
+
+        return firstValueFrom(
+            this.angularDataService.recordLockStatus(params).pipe(
+                map(result => {
+                    const data = result.body;
+                    return !!(data?.isLocked && data.lockedBy != this.userData.loginId);
+                })
+            )
+        );
+    }
+
     updateLockStatus(lockSn: number, lockByOther: boolean, domain: any) {
         domain.lockedSn = lockSn;
         domain.lockedByOther = lockByOther;
