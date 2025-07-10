@@ -8,8 +8,11 @@
             <div class='col-xs-12'>
                 <div id="QueryParentId" class="white-bk">
                     <tip-query-builder 
-                        [queryBuilderConfig]="queryArg" [lang]='vari[0]'
-                        (query)="queryCa($event)">
+                        [queryBuilderConfig]="queryArg"
+                        [lang]='vari[0]'
+                        [quickFindQuery]="domain.qfQuery"
+                        (query)="queryCa($event)"
+                        (clearQuery)="clearCaQuery()">
                     </tip-query-builder>
                 </div>
             </div>

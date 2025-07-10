@@ -1,5 +1,6 @@
 'use strict';
 import $log from 'hlog';
+import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CorrectiveActionCommonController } from '../correctiveActionCommon.controller';
 import { CorrectiveActionDomain } from '../correctiveAction.domain';
@@ -132,7 +133,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.caListGridHelper = new GridHelper(this.angularDataService, this.caListGridContainer, 
             this.caListConfigGenericName, this.caListGrid.getGridInstance());
         
-        // Follow NC module pattern for direct initialization
         this.domain.pwadminLoaded.then(() => {
             if (this.vari) {
                 this.caListGridConfig = this.getListGridConfig(this.vari);
@@ -148,7 +148,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.activate();
         this.conditionFormatComponent.setupConditionFormat();
         
-        // Load grid data following NC module pattern - single call in ngAfterViewInit
         this.loadListGridBasedOnPreviousActions();
     }
 
@@ -256,9 +255,16 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     }
 
     queryCa(queryParams: QueryParamsType): void {
+        if (queryParams.querySource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
+        }
         this.domain.initGridStateInfo();
         this.shouldNavigateToIdentification = !queryParams.params.previewQuery;
         this.loadCAList(queryParams.params);
+    }
+
+    clearCaQuery(): void {
+        this.domain.qfQuery = null;
     }
 
     loadCAList(params?: QueryBuilderQueryType) {

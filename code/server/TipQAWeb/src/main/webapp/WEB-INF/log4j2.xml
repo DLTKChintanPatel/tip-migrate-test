@@ -37,6 +37,17 @@
             <DefaultRolloverStrategy fileIndex="min" max="15"/>
         </RollingFile>
 
+        <!-- Log file for LoginId Usage Analysis (Security TFS #2407068) -->
+        <RollingFile name="LoginIdAnalysisRollingFile" fileName="${sys:catalina.home}/TipQA/logs/loginid-analysis.log"
+                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/loginid-analysis-%d{MM-dd-yyyy}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %m%n"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+                <SizeBasedTriggeringPolicy size="50 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy fileIndex="min" max="30"/>
+        </RollingFile>
+
         <!-- Log file for AC module-->
         <RollingFile name="AcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/AcModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/AcModule-%d{MM-dd-yyyy}-%i.log.gz">
@@ -316,6 +327,11 @@
 
         <Logger name="com.tiptech.tipqadatamodel.dao.LicenseDAO" level="INFO" additivity="false">
             <AppenderRef ref="AuditRollingFile" />
+        </Logger>
+
+        <!-- LoginId Usage Analysis Logger for Security TFS #2407068 -->
+        <Logger name="com.tiptech.tipqaweb.security.LoginIdValidationFilter" level="DEBUG">
+            <AppenderRef ref="LoginIdAnalysisRollingFile"/>
         </Logger>
 
         <Logger name="org.hibernate" level="ERROR" additivity="false">

@@ -1762,7 +1762,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 saveRequest.stgRouteCodeData = toBeSavedOrUpdatedRows[0];
                 break;
             case "SNAssign":
-                saveRequest.intSnTransStampData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgSnTransStampData = toBeSavedOrUpdatedRows[0];
                 break;
             case "Vendor":
                 saveRequest.stgVendorData = toBeSavedOrUpdatedRows[0];
@@ -1773,9 +1773,9 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 break;
             case "WorkOrder":
                 saveRequest.stgWorkOrderData = toBeSavedOrUpdatedRows[0];
-                saveRequest.stgWorkOrderRouteHeaderData = toBeSavedOrUpdatedRows[1];
-                saveRequest.stgWorkOrderOperationSteps = toBeSavedOrUpdatedRows[2];
-                saveRequest.stgOperationData = toBeSavedOrUpdatedRows[3];
+                saveRequest.stgOperationData = toBeSavedOrUpdatedRows[1];
+                saveRequest.stgWorkOrderRouteHeaderData = toBeSavedOrUpdatedRows[2];
+                saveRequest.stgWorkOrderOperationSteps = toBeSavedOrUpdatedRows[3];
                 saveRequest.stgWoPickListData = toBeSavedOrUpdatedRows[4];
                 saveRequest.stgBomUpperData = toBeSavedOrUpdatedRows[5];
                 saveRequest.stgBomLowerData = toBeSavedOrUpdatedRows[6];
