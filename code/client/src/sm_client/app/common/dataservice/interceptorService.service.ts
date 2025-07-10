@@ -3,15 +3,24 @@ import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { EncryptDecryptService } from '../../sharedTools/encryptdecrypt.service';
+import { TipSharedService } from '../../sharedTools/tipSharedService.service';
+
 import { environment } from '../../../../environments/environment';
 import lodash from 'lodash';
 import { isNullOrUndefined } from '../../utils/objectUtils';
+import { Enums } from '../../components/common/enums-angular';
 
 @Injectable()
 export class InterceptorService implements HttpInterceptor {
     encryptDecryptService: EncryptDecryptService;
-    constructor(encryptDecryptService : EncryptDecryptService){
+    tipSharedService: TipSharedService;
+    
+    constructor(
+        encryptDecryptService: EncryptDecryptService,
+        tipSharedService: TipSharedService
+    ){
         this.encryptDecryptService = encryptDecryptService;
+        this.tipSharedService = tipSharedService;
     }
     ExcludeURLList = [
         "/sm/login",
@@ -42,6 +51,28 @@ export class InterceptorService implements HttpInterceptor {
                 return res
             }),
             catchError((error: HttpErrorResponse) => {
+                // Debug logging for all 401 errors
+                console.log('HTTP Error caught in interceptor:', error);
+                console.log('Error status:', error.status);
+                console.log('Error error object:', error.error);
+                
+                // Check for security violations first 
+                // Code added for TFS-2407068: High Severity Security Finding
+                // nlp : Commented this block of code as we are in observation mode : 6/30/2025
+                // if (error.status === 401 && 
+                //     error.error && 
+                //     error.error.code === 'SECURITY_VIOLATION') {
+                    
+                //     console.log('Security violation detected, showing user alert');
+                    
+                //     // Show security violation dialog using TipSharedService
+                //     this.tipSharedService.messageDialogBoxService.show(
+                //         "SECURITY_VIOLATION_MESSAGE", 
+                //         new Enums().MESSAGE_DIALOG_BOX.OK
+                //     );
+                // }
+                
+                // Handle other errors as before
                 let errorMsg = '';
                 if (error.error instanceof ErrorEvent) {
                     console.log('This is client side error');

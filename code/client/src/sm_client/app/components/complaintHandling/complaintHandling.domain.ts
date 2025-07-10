@@ -148,6 +148,7 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     stateToReturn: string;
     thisContext: any;
     query: QueryBuilderQueryType;
+    qfQuery: QueryBuilderQueryType;
     sumDelRadioValue: QueryBuilderField = {
         "model":  "SUM",
         "radio1": { "val": "SUM", "display": "SUMMARY", "check": true },
