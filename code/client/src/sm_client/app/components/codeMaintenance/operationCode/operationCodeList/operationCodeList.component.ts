@@ -117,6 +117,8 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         if (!this.domain.gridSettings) {
             this.domain.gridSettings = {};
         }
+        this.domain.lockedSn = 0;
+        this.domain.lockedByOther = false;
     }
 
     getMapsource(): DataSource<any, any> {
