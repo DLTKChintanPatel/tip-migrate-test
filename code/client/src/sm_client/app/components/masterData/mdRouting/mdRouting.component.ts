@@ -139,15 +139,12 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         }
     }
 
-    setRecord(routingRecord: any): void {
-        console.log("Setting routing record:", routingRecord);
+    setRecord(routingRecord: any, navigateToRecord = false): void {
         if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
             this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
         }
         this.domain.recordEdited = false;
-        //this.domain.dispatchEvent('ROUTING_CHANGED');
-        //this.updateRoutingHeaderInfo(routingRecord);
-        this.getRouteCodeData(routingRecord);
+        this.getRouteCodeData(routingRecord, navigateToRecord);
     }
 
  
@@ -179,7 +176,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                         } else {
                             this.domain.screenIsViewOnly = false;
                         }
-                        // this.setScreenViewOnly(this.domain.routingData.routeCode);
+                        this.domain.isRouteReadOnly = !!this.domain.routingData?.routeCode?.planNumber;
                         if (onClick) {
                             this.navigateToRouteTab();
                         } else {
@@ -369,7 +366,6 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             "routeNumber":        1,
             "planApprovalStatus": "APPROVED"
         };
-        // this.setScreenViewOnly(this.domain.routingData.routeCode);
         this.domain.dispatchEvent("ROUTING_CREATE");
     }
 
