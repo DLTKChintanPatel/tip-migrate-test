@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild } from '@angular/core';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -74,6 +74,27 @@ export class FindFormComponent implements AfterViewInit {
                 'max-height': '100%'
             });
         });
+	}
+
+	ngOnDestroy(): void {
+		// Clean up jQuery event handlers to prevent memory leaks
+		if (this.findFormElement && this.findFormElement.nativeElement) {
+			const modalContent = this.modalContent;
+			const findFormElement = $(this.findFormElement.nativeElement);
+			
+			// Remove draggable handlers
+			if (modalContent.length) {
+				(modalContent as any).draggable('destroy');
+			}
+			
+			// Remove resizable handlers
+			if (modalContent.length) {
+				(modalContent as any).resizable('destroy');
+			}
+			
+			// Remove modal event handlers
+			findFormElement.off('show.bs.modal');
+		}
 	}
 
 	showFindForm() {
@@ -217,9 +238,26 @@ export class FindFormComponent implements AfterViewInit {
 	private updateGridHeightOnResize(): void {
 		const modalContentHeight = this.modalContent.height();
 		const newGridHeight = modalContentHeight - 200;
+		
+		// Update grid height in list tab
 		const gridInstance = this.findFormService.getGridInstance();
 		if (gridInstance && gridInstance.getGridInstance()) {
 			gridInstance.getGridInstance().option('height', newGridHeight);
+		}
+		
+		// Update query tab content height to prevent overflow
+		this.updateQueryTabHeightOnResize(modalContentHeight);
+	}
+	
+	private updateQueryTabHeightOnResize(modalContentHeight: number): void {
+		if (this.queryTabElement && this.queryTabElement.nativeElement) {
+			const availableHeight = modalContentHeight - 130;
+			$(this.queryTabElement.nativeElement).css({
+				'max-height': availableHeight + 'px',
+				'overflow-y': 'auto',
+				'padding-left': 20,
+				'padding-right': 20
+			});
 		}
 	}
 	
