@@ -1769,17 +1769,12 @@ public class TrainingManagementDAO extends BaseDAO {
             sql.append("\n");
         }
 
-        for (String crit : qOptions.getCriteria()) {
-            sql.append(crit);
-            sql.append("\n");
-        }
-
         if(!skipBuFilter) {
             sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT in (:buList)");
         }
-        sql.append("\n)");
+        sql.append("\n");
 
-        return new CteQueryResponseDTO(sql.toString(), "TM_PERSONNEL_PK");
+        return new CteQueryResponseDTO(sql.toString(), cteName);
     }
 
     public StringBuilder getSelectQueryForPersonnelMasterList(List<SelectDTO> selects) {
@@ -1953,23 +1948,20 @@ public class TrainingManagementDAO extends BaseDAO {
 
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = idx;
                 for ( SelectDTO s : selects ) {
-                    i++;
+                    idx++;
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());
-                    data.setCustomValue(item[i]);
+                    data.setCustomValue(item[idx]);
                     addFields.add(data);
                 }
             }
             dto.setAdditionalFields(addFields);
+            idx++;
+            totalCount = ((Number) item[idx]).longValue();
 
             result.add(dto);
-        }
-
-        if (!queryResponse.isEmpty()) {
-            totalCount = result.size();
         }
 
         return new Pair<>(totalCount, result);
@@ -1977,7 +1969,7 @@ public class TrainingManagementDAO extends BaseDAO {
 
     private Consumer<NativeQuery<Object[]>> getPersonnelMasterQueryParametersSetter(boolean skipBuFilter, String active, List<String> businessUnits) {
         return (query) -> {
-            query.setParameter("status", "A");
+            query.setParameter("status", active);
             if (!skipBuFilter) {
                 query.setParameterList("buList", businessUnits);
             }

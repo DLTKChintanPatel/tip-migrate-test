@@ -2126,7 +2126,7 @@ public class TrainingManagementService {
             }
         }
         response.setTmPersonnelDTO(filteredListWithoutDuplicate);
-        response.setTotalCount(filteredListWithoutDuplicate.size());
+        response.setTotalCount(resultPair.getLeft());
 
         return response;
     }
