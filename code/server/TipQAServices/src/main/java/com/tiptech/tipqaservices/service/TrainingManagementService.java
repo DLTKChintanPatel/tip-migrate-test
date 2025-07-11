@@ -1214,9 +1214,19 @@ public class TrainingManagementService {
             additionalCriteria.add(" AND TM_PERSONNEL.R_STATUS = :rStatus ");
         }
 
-        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria, req.getrStatus(), req.getLoadOptions());
+        List<Object[]> queryResponse = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria, req.getrStatus(), req.getLoadOptions());
 
-        response.setPersonnelToSkillRelList(list);
+        List<PersonnelToSkillRelationObject> result = new ArrayList<>();
+
+        long totalCount = 0;
+        for (Object[] item : queryResponse) {
+            PersonnelToSkillRelationObject record = new PersonnelToSkillRelationObject(item);
+            result.add(record);
+            totalCount = (long)item[item.length - 1];
+        }
+
+        response.setPersonnelToSkillRelList(result);
+        response.setTotalCount(totalCount);
 
         return response;
     }
