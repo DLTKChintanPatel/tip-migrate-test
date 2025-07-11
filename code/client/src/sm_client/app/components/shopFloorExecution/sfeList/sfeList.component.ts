@@ -133,17 +133,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         super.activate();
 
         this.getListCurrentDate();
-
-        if (this.stateParams.data) {
-            let params = this.stateParams.data.params;
-            let queryType = this.domain.getQueryType();
-            this.domain.current.lastQuery = params;
-            if (queryType === 'SFE_WO') {
-                this.domain.infoWORoute.lastQuery = params;
-            }
-            this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
-            this.qeQueryBegin(true, params);
-        }
     }
 
     ngOnDestroy(): void {
@@ -194,10 +183,19 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.setQueryType(origQueryType);
             });
         }
-        this.conditionFormatComponent.setupConditionFormat()
-        if(this.domain.isFromDashboard == true) {
+        if (this.stateParams.data) {
+            let params = this.stateParams.data.params;
+            let queryType = this.domain.getQueryType();
+            this.domain.current.lastQuery = params;
+            if (queryType === 'SFE_WO') {
+                this.domain.infoWORoute.lastQuery = params;
+            }
+            this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
+            this.qeQueryBegin(true, params);
+        } else {
             this.refreshData();
         }
+        this.conditionFormatComponent.setupConditionFormat()
     }
 
     initializeGridHelper(): void {
@@ -1354,10 +1352,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         if (this.domain.current.lastQuery) {
             return this.setupCustomStoreForQuery(this.domain.current.lastQuery);
         }
-        return Promise.resolve({
-            data: [],
-            totalCount: 0
-        });
+        // return Promise.resolve({
+        //     data: [],
+        //     totalCount: 0
+        // });
     }
 
     refreshGrid(): void {
