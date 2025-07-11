@@ -5,15 +5,18 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent, getAllSortOptions, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TmPersonnelToSkillRelationCommonController } from './../tmPersonnelToSkillRelationCommon.controller';
 import { TmPersonnelToSkillRelationService } from './../tmPersonnelToSkillRelation.service';
 import { ExtendedPersonnelToSkillRelationObject, TmPersonnelToSkillRelationDomain } from './../tmPersonnelToSkillRelation.domain';
 import { TmPersonnelToSkillRelationListService } from './tmPersonnelToSkillRelationList.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType, QueryBuilderConfig } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { CustomStore, LoadResultObject } from 'devextreme/common/data';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
 	selector: 'tm-personnel-to-skill-relation-list',
@@ -34,6 +37,8 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
     multipleSelection: boolean;
     filter: any;
     sortOptions: any;
+
+	listGridCustomStore: CustomStore;
 
     @ViewChild(GridComponent) tmPersonnelToSkillRelationListGrid: GridComponent;
 
@@ -73,14 +78,17 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
             "addCol":       this.domain.addCol
         }
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
-            this.changeSelectedRow();
-        });
-        this.loadListData();
+        // this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
+        //     this.changeSelectedRow();
+        // });
+        // this.loadListData();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+		if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
+            this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+        }
     }
 
     ngAfterViewInit(): void {
@@ -96,177 +104,148 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
         }
     }
 
-    loadListData() {
-        this.firstLoad = true;
-        if (this.domain.newQueryExecuted) {
-            this.repaintGrid = true;
-            this.domain.newQueryExecuted = false;
-            this.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
-        }
-        this.createMapSource();
-    }
+    // loadListData() {
+    //     this.firstLoad = true;
+    //     if (this.domain.newQueryExecuted) {
+    //         this.repaintGrid = true;
+    //         this.domain.newQueryExecuted = false;
+    //         this.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
+    //     }
+    //     // this.createMapSource();
+    // }
 
-    createMapSource() {
-        this.mapSource = new DataSource({
-            "store":    this.domain.tmPersonnelToSkillRelGridData.slice(),
-            "paginate": false
-        });
-        this.domain.currentGridResults = (this.mapSource.store() as any)._array.slice();
-        this.sortOptions = null;
-        this.filter = null;
-    }
+    // createMapSource() {
+    //     this.mapSource = new DataSource({
+    //         "store":    this.domain.tmPersonnelToSkillRelGridData.slice(),
+    //         "paginate": false
+    //     });
+    //     this.domain.currentGridResults = (this.mapSource.store() as any)._array.slice();
+    //     this.sortOptions = null;
+    //     this.filter = null;
+    // }
+
+	prepareGetGridConfigParams(): TipGridConfigPreparationParams {
+		return {
+			"isListGrid": true,
+			"dataSource": this.listGridCustomStore,
+			"gridContainer": this.tmPersonnelToSkillRelationListGridContainer,
+			"gridHelper": this.tmPersonnelToSkillRelationListGridHelper,
+			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.onNewRowSelection(navigateToRecord),
+			"isMultiSelect": true
+		};
+	}
 
     listGetGridConfig () {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.tmPersonnelToSkillRelationListGridContainer);
+        let gridConfig = this.tmPersonnelToSkillRelationListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.tmPersonnelToSkillRelationListService.getListGridColumns( this.vari[0] );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { "mode": 'single' };
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.paging = {
-            "enabled":  false,
-            "pageSize": 8
-        };
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
-        // gridConfig.scrolling.columnRenderingMode = 'virtual';
-        // gridConfig.scrolling.rowRenderingMode = 'virtual';
-        gridConfig.height = 500;
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e);
-
-            if (this.domain.tmPersonnelToSkillRelGridData.length > 0) {
-                if (this.firstLoad) {
-                    this.firstLoad = false;
-                    if (!lodash.isEqual(this.domain.gridSettings, {})) {
-                        this.domain.gridSettings.selectedRowKeys = [];
-                        e.component.state(this.domain.gridSettings);
-                    }
-                    let selectedKeys = e.component.getSelectedRowKeys();
-                    if (selectedKeys.length == 0 && objectIsEmpty(this.domain.selectedListRow)) {
-                        this.domain.selectedListRow = this.domain.currentGridResults[0];
-                    }
-                    this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
-                    if (this.domain.currentTmPersonalToSkillRelationRecordIndex >= 0) {
-                        this.changeSelectedRow();
-                    }
-                }
-
-                let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = getAllSortOptions(e.component);
-
-                let isFilterOrSortChanged = this.isNewFilterOrSortApplied(this.filter, newFilter, this.sortOptions, newSortOptions);
-
-                if (isFilterOrSortChanged) {
-                    this.filter = newFilter;
-                    this.sortOptions = newSortOptions;
-                    this.mapSource.filter(this.filter ? this.filter : null);
-                    this.mapSource.sort(this.sortOptions ? this.sortOptions : null);
-
-                    this.mapSource.load().then((items) => {
-                        $log.info('My filtered datasource', items);
-                        this.domain.currentGridResults = items;
-                        this.setRecordAfterSortOrFilterChanged();
-                    });
-                }
-
-                if (this.repaintGrid) { // grid isn't always loading showing all data
-                    this.repaintGrid = false;
-                    e.component.repaint();
-                }
-            }
-            this.domain.gridSettings = e.component.state();
-            e.component.endUpdate();
-            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            if (e.selectedRowsData.length > 0) {
-                this.domain.selectedListRow = e.selectedRowsData[0];
-                this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
-            } else {
-                this.clearGridSelection();
-            }
-        };
-        gridConfig.onRowClick = ( e ) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
-                    this.navigateToDetailPage();
-                } else {
-                    this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                    this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex];
-                    this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
-                    this.changeSelectedRow();
-                }
-            }
-        };
-        gridConfig.stateStoring = this.tmPersonnelToSkillRelationListGridHelper.initGridStateStoring();
+        // gridConfig.onRowClick = ( e ) => {
+        //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+        //         if (gridDoubleClick(e)) {
+        //             this.navigateToDetailPage();
+        //         } else {
+        //             this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf( e.data );
+        //             this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex];
+        //             this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+        //             // this.changeSelectedRow();
+        //         }
+        //     }
+        // };
+        // gridConfig.stateStoring = this.tmPersonnelToSkillRelationListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.tmPersonnelToSkillRelationListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
+	onNewRowSelection(navigateToRecord: boolean): void {
+		if (navigateToRecord) {
+			this.navigateToDetailPage();
+		}
+	}
+
     queryData(queryParams: QueryParamsType) {
-        this.performQuery(queryParams.params, queryParams.querySource);
+		this.domain.gridStateInfo.listQueryInitiated = true;
+
+		if (queryParams.querySource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
+        }
+
+		if (!listNullOrEmpty(this.tmPersonnelToSkillRelationListGrid?.getGridInstance()?.getCombinedFilter())) {
+			let loadoption = {filter: this.tmPersonnelToSkillRelationListGrid.getGridInstance().getCombinedFilter()};
+			queryParams.params.loadOptions = this.tmPersonnelToSkillRelationListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+		}
+		
+		this.setupCustomStoreForQuery(queryParams.params);
     }
 
-    performQuery(params: QueryBuilderQueryType, qsource: QuerySourceType) {
-        if (qsource == 'QF') {
-            this.domain.qfQuery = lodash.cloneDeep(params);
-        }
+	setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
+		this.listGridCustomStore = this.tmPersonnelToSkillRelationListGrid.setupCustomStoreForQuery(
+			this.domain.getRowKeyPropertyName(), 
+			params, 
+			(params) => this.performQuery(params)
+		);
+	}
+
+    async performQuery(params: QueryBuilderQueryType): Promise<LoadResultObject>  {
         $log.info(`queryPersonnelToSkillRel start: ${new Date().getTime() - this.domain.startMs}`);
-        this.tmPersonnelToSkillRelationListService.queryPersonnelToSkillRel(params).subscribe(data =>{
-            $log.info(`queryPersonnelToSkillRel received: ${new Date().getTime() - this.domain.startMs}`);
-            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                this.warningMessage = data.message;
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.clear();
-                // this.domain.headerFlagsReset();
-                this.domain.tmPersonnelToSkillRelGridData = data.personnelToSkillRelList;
-                this.domain.tmPersonnelToSkillRelGridData.forEach(element => {
-                    element.deptNum = lodash.toUpper(element.deptNum);
-                });
-                this.domain.newQueryExecuted = true;
-                this.domain.modifiedCritRecord = null;
-                this.loadListData();
-            }
-        });
+        try {
+			const data = await firstValueFrom(this.tmPersonnelToSkillRelationListService.queryPersonnelToSkillRel(params));
+
+			$log.info(`queryPersonnelToSkillRel received: ${new Date().getTime() - this.domain.startMs}`);
+			if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
+				this.warningMessage = data.message;
+				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+			} else {
+				this.domain.clear();
+				this.domain.tmPersonnelToSkillRelGridData = data.personnelToSkillRelList;
+				this.domain.tmPersonnelToSkillRelGridData.forEach(element => {
+					element.deptNum = lodash.toUpper(element.deptNum);
+				});
+				this.tmPersonnelToSkillRelationListGrid.setPageData(0, data.personnelToSkillRelList);
+				this.domain.newQueryExecuted = true;
+				this.domain.modifiedCritRecord = null;
+				// this.loadListData();
+			}
+
+			return {
+				"data": this.domain.tmPersonnelToSkillRelGridData ?? [],
+				"totalCount": data.totalCount ?? 0
+			};
+		} catch (err) {
+			this.tipSharedService.messageDialogBoxService.show(err, MESSAGE_DIALOG_BOX.OK);
+			return {
+				"data": [],
+				"totalCount": 0
+			};
+		};
     }
 
-    changeSelectedRow() {
-        let dataGrid = this.tmPersonnelToSkillRelationListGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.selectedListRow], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentTmPersonalToSkillRelationRecordIndex, this.domain.selectedListRow);
-    }
+    // changeSelectedRow() {
+    //     let dataGrid = this.tmPersonnelToSkillRelationListGrid.getGridInstance();
+    //     dataGrid.selectRows([this.domain.selectedListRow], false);
+    //     GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentTmPersonalToSkillRelationRecordIndex, this.domain.selectedListRow);
+    // }
 
-    clearGridSelection() {
-        this.domain.currentTmPersonalToSkillRelationRecordIndex = -1;
-        this.domain.selectedListRow = {};
-        let dataGrid = this.tmPersonnelToSkillRelationListGrid.getGridInstance();
-        if (dataGrid) {
-            let selectedKeys = dataGrid.getSelectedRowKeys();
-            dataGrid.deselectRows(selectedKeys);
-        }
-    }
+    // clearGridSelection() {
+    //     this.domain.currentTmPersonalToSkillRelationRecordIndex = -1;
+    //     this.domain.selectedListRow = {};
+    //     let dataGrid = this.tmPersonnelToSkillRelationListGrid.getGridInstance();
+    //     if (dataGrid) {
+    //         let selectedKeys = dataGrid.getSelectedRowKeys();
+    //         dataGrid.deselectRows(selectedKeys);
+    //     }
+    // }
 
-    setRecordAfterSortOrFilterChanged() {
-        this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
-        if (this.domain.currentTmPersonalToSkillRelationRecordIndex == -1) {
-            if (this.domain.currentGridResults.length > 0) {
-                this.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
-                this.domain.selectedListRow = this.domain.currentGridResults[0];
-            } else {
-                this.clearGridSelection();
-            }
-        }
-        this.changeSelectedRow();
-    }
+    // setRecordAfterSortOrFilterChanged() {
+    //     this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+    //     if (this.domain.currentTmPersonalToSkillRelationRecordIndex == -1) {
+    //         if (this.domain.currentGridResults.length > 0) {
+    //             this.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
+    //             this.domain.selectedListRow = this.domain.currentGridResults[0];
+    //         } else {
+    //             this.clearGridSelection();
+    //         }
+    //     }
+    //     // this.changeSelectedRow();
+    // }
 
     navigateToDetailPage() {
         this.tipSharedService.uiRouter.stateService.go( 'app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist' );

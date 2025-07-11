@@ -6,6 +6,7 @@ import { PersonnelToSkillRelationObject } from 'src/sm_client/app/common/dataser
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin.model';
 import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/skillRelationRecord.model';
+import { PaginatedGridDomain } from '../../../tipBasicComponents/grid/paginatedGrid.domain';
 
 export type TmPersonnelToSkillRelationDomainEventType = "RECORD_CHANGED_OR_SAVED_OR_CANCELED";
 
@@ -18,7 +19,7 @@ export interface ExtendedPersonnelToSkillRelationObject extends PersonnelToSkill
 @Injectable({
     providedIn: 'root'
 })
-export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPersonnelToSkillRelationDomainEventType, any> implements DomainInterface {
+export class TmPersonnelToSkillRelationDomain extends PaginatedGridDomain<ExtendedPersonnelToSkillRelationObject, TmPersonnelToSkillRelationDomainEventType> implements DomainInterface {
     userData: any;
     createNewDisable: boolean;
     deleteDisable: boolean;
@@ -43,6 +44,8 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
     qfQuery: QueryBuilderQueryType;
     modifiedCritRecord: ExtendedPersonnelToSkillRelationObject;
     tmSkillRelationListData: SkillRelationRecord[];
+
+    private readonly rowKeyPropertyName = 'pisn';
 
     constructor() {
         super();
@@ -101,5 +104,9 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
 
     setCurrentGridResults(data: ExtendedPersonnelToSkillRelationObject[]) {
         this.currentGridResults = data;
+    }
+
+    getRowKeyPropertyName(): string {
+        return this.rowKeyPropertyName;
     }
 }
