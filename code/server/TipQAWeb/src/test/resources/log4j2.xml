@@ -4,8 +4,9 @@
         <Console name="Console" target="SYSTEM_OUT">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
         </Console>
-        <RollingFile name="RollingFile" fileName="${sys:catalina.home}/TipQA/logs/app.log"
-                     filePattern="logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-%i.log.gz">
+        <!-- Test-specific file appenders with valid paths -->
+        <RollingFile name="RollingFile" fileName="target/test-logs/app.log"
+                     filePattern="target/test-logs/app-%d{MM-dd-yyyy}-%i.log.gz">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
             <Policies>
                <TimeBasedTriggeringPolicy />
@@ -13,8 +14,8 @@
             </Policies>
             <DefaultRolloverStrategy max="20"/>
         </RollingFile>
-        <RollingFile name="HibernateRollingFile" fileName="${sys:catalina.home}/TipQA/logs/dberrors.log"
-                     filePattern="logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-%i.log.gz">
+        <RollingFile name="HibernateRollingFile" fileName="target/test-logs/dberrors.log"
+                     filePattern="target/test-logs/db-%d{MM-dd-yyyy}-%i.log.gz">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
             <Policies>
                <TimeBasedTriggeringPolicy />
@@ -37,8 +38,8 @@
         <Logger name="org.hibernate.type.descriptor.sql" level="error" additivity="false">
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>
-        <Root level="ALL">
-            <AppenderRef ref="Console" level="OFF"/>
+        <Root level="WARN">
+            <AppenderRef ref="Console" level="WARN"/>
             <AppenderRef ref="RollingFile" level="ERROR"/>
             <AppenderRef ref="HibernateRollingFile" level="ERROR"/>
         </Root>
