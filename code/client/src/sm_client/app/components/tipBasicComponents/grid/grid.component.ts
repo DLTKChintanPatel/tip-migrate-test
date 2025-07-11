@@ -264,8 +264,8 @@ export class GridComponent implements OnInit, OnChanges {
 		});
 		return config;
 	}
-
 	getDefaultGridConfigWithPagination <T> (params: TipGridConfigPreparationParams): TipGridConfig<T> {
+
 		const {  dataSource, gridContainer, gridHelper, isListGrid, isMultiSelect } = params;
 		this.isListGrid = isListGrid;
 		if (params.onHeaderSelectionChangedFunc) {
