@@ -137,6 +137,10 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
         // this.saveDataToDb(true, false); TODO:
     }
 
+	areNavigationButtonsHidden(): boolean {
+       return this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist";
+    }
+
     allowPrev () {
         return ( !this.domain.dataChanged && this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex > 0 ) ? true : false;
     }
@@ -144,6 +148,10 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
     allowNext () {
         return ( !this.domain.dataChanged && this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
+
+	setDataOnNavigation() { 
+
+	}
 
     validateData() {
         let isValid = true;
