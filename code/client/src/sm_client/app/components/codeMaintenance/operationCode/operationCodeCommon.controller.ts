@@ -51,9 +51,10 @@ export class OperationCodeCommonController extends  BaseComponentController  {
     refreshOperationCodeRecord(isOperationChanged: boolean = false) {
         let params = {
             "operationCode":             this.domain.currentSelectedOperationRecord.operationCode,
-            "rStatus":                   this.domain.currentSelectedOperationRecord.RStatus,
+            "rStatus":                   this.domain.currentSelectedOperationRecord.rstatus,
             "businessUnit":              this.userData.businessUnit,
             "planNumber":                this.domain.currentSelectedOperationRecord.planNumber,
+            "gOperationPk":              this.domain.currentSelectedOperationRecord.goperationPk,
             "queryLbu":                  this.domain.usingChildren
         };
         this.angularDataService.getOperationCodeQueryResult(params).pipe(map(response => response.body )).subscribe(data =>{
