@@ -39,6 +39,7 @@ import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -66,27 +67,20 @@ public class TmPersonnelDAO extends BaseDAO {
     private PaginationUtilDAO paginationUtilDAO;
     
     
-    public List<PersonnelToSkillRelationObject> queryPersonnelToSkillRel(List<String> businessUnits, QueryOptionsDTO qOptions, List<String> addCrit, String rStatus, Map<String, String> loadOptions) {
+    public List<Object[]> queryPersonnelToSkillRel(List<String> businessUnits, QueryOptionsDTO qOptions, List<String> addCrit, String rStatus, Map<String, String> loadOptions) {
         CteQueryResponseDTO baseCte = getPersonnelToSkillRelCte("PersonnelToSkillrelCte", qOptions, addCrit);
 
         PaginationQueryParams params = PaginationQueryParams.builder()
                 .qOptions(qOptions)
                 .loadOptions(loadOptions)
                 .baseCte(baseCte)
-                .defaultOrderByColumn("TM_PERSONNEL_PK")
+                .defaultOrderByColumn("PISN")
                 .columnMapping(TmPersonnelColumns.toMap())
                 .queryParametersSetter(getQueryParametersSetterForPersonnelToSkillRel(businessUnits, baseCte.getQueryString().contains(":rStatus") ? rStatus : null))
                 .build();
 
-        List<Object[]> queryResponse = paginationUtilDAO.executePaginationQuery(params);
-        List<PersonnelToSkillRelationObject> result = new ArrayList<>();
-        
-        for (Object item[] : queryResponse) {
-            PersonnelToSkillRelationObject record = new PersonnelToSkillRelationObject(item);
-            result.add(record);
-        }
-        
-        return result;
+
+        return paginationUtilDAO.executePaginationQuery(params);
     }
 
     private Consumer<NativeQuery<Object[]>> getQueryParametersSetterForPersonnelToSkillRel(List<String> buList, String rStatus) {
@@ -100,7 +94,7 @@ public class TmPersonnelDAO extends BaseDAO {
 
     private CteQueryResponseDTO getPersonnelToSkillRelCte(String cteName, QueryOptionsDTO qOptions, List<String> addCrit) {
         StringBuilder sql = new StringBuilder( 1024 );
-
+        sql.append(" ").append(cteName).append(" AS (\n");
         List<SelectDTO> selects = qOptions.getSelects();
 
         sql.append("SELECT DISTINCT TM_PERSONNEL.PISN, \n");
@@ -141,7 +135,6 @@ public class TmPersonnelDAO extends BaseDAO {
         }
 
         sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT IN (:businessUnit) ");
-        sql.append(" ORDER BY TM_PERSONNEL.PISN \n");
 
         return new CteQueryResponseDTO(sql.toString(), cteName);
     }
