@@ -30,6 +30,7 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -1339,11 +1340,12 @@ public class WorkOrderDAO extends BaseDAO {
             Boolean exportingData,
             String loginId,
             String customer,
-            String rStatus) {
+            String rStatus,
+            Set<Long> stepSnSet) {
         Session session = sessionFactory.getCurrentSession();
         return getWorkOrderOperationsItemsForPagination(session, sfeWorkOrderPaginationCTE, businessUnit, businessUnitList,
                 routeRev, allowQueryLbu, stepOrder, showBatchOp, changeEventNumber, qOptions, loadOptions, exportingData, loginId,
-                customer, rStatus);
+                customer, rStatus, stepSnSet);
     }
 
     public List<Object[]> getWorkOrderOperationsItemsForPagination( Session session,
@@ -1360,7 +1362,8 @@ public class WorkOrderDAO extends BaseDAO {
                                                                              Boolean exportingData,
                                                                              String loginId,
                                                                              String customer,
-                                                                             String rStatus) {
+                                                                             String rStatus,
+                                                                             Set<Long> stepSnSet) {
         Long skipRows = 0L;
         Long takeRows = 0L;
         String filterString = "";
@@ -1394,7 +1397,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append(sfeWorkOrderPaginationCTE);
         sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
         getWorkOrderOperationsItemsCTE(sb, filterString, "BaseWorkOperationCTE", lockString, allowQueryLbu,
-                stepOrder, showBatchOp, changeEventNumber, qOptions);
+                stepOrder, showBatchOp, changeEventNumber, qOptions, stepSnSet);
         sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
         CteQueryResponseDTO deduplicatedSFEListCTE = getDeduplicatedWorkOrderListCTE("finalSfeCTE", "BaseWorkOperationCTE");
         sb.append(deduplicatedSFEListCTE.getQueryString() + NEW_LINE_SEPARATOR);
@@ -1504,7 +1507,8 @@ public class WorkOrderDAO extends BaseDAO {
                                               long stepOrder,
                                               String showBatchOp,
                                               Long changeEventNumber,
-                                              QueryOptionsDTO qOptions) {
+                                              QueryOptionsDTO qOptions,
+                                              Set<Long> stepSnSet) {
         sb.append(" " + cteName + " AS (\n");
         sb.append("SELECT DISTINCT\n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER,\n"); //0
@@ -1656,6 +1660,13 @@ public class WorkOrderDAO extends BaseDAO {
                 sb.append( "\n" );
             }
         }
+        
+        // Add stepSnSet filtering for dashboard queries to maintain proper pagination
+        if(stepSnSet != null && !stepSnSet.isEmpty()) {
+            sb.append("AND ");
+            sb.append(getInClause("G_WORK_ORDER_OPERATION_STEPS.STEP_SN", new ArrayList<>(stepSnSet)));
+        }
+        
         if(!filterString.isEmpty()){
             sb.append(" AND ( \n");
             sb.append(filterString);
