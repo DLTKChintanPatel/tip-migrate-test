@@ -100,24 +100,6 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
            this.setupGrid();
     }
 
-  isNewFilterOrSortApplied(oldFilter: any, newFilter: any, oldSort: any, newSort: any): boolean {
-      return JSON.stringify(oldFilter) !== JSON.stringify(newFilter) ||
-             JSON.stringify(oldSort) !== JSON.stringify(newSort);
-  }
-
-  scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
-     if (rowIndex >= 0) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor(rowIndex / pgSize);
-            let gridPageIndex = dataGrid.pageIndex();
-            if (pageIndex != gridPageIndex && pageIndex != (gridPageIndex + 1)) {
-                dataGrid.pageIndex(pageIndex);
-            }
-        }
-  }
-
- 
-
     getRoutingListGridConfig(): TipGridConfig<RoutingListRequestDTO> {
           let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
           //this.firstLoad = true;
@@ -204,18 +186,9 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
     listGridSelect(rowData: any, navigateToRecord: boolean): void {
         if (!isNullOrUndefined(rowData)) {
             GridHelper.scrollToSelectedListRowStandard(this.dataGrid.getGridInstance(), rowData.grouteCodePk);
-            this.mdRoutingComponent.setRecord(rowData);
-            if (navigateToRecord) {
-                this.navigateToDetailPage();
-            }
+            this.mdRoutingComponent.setRecord(rowData, navigateToRecord);
         }
     }
-
-
-  navigateToDetailPage(): void {
-      this.mdRoutingComponent.navigateToRouteTab();
-  }
-
 
        setupCustomStoreForQuery(params: any) {
           this.customStore = this.dataGrid.setupCustomStoreForQuery("grouteCodePk", params, (params) => this.performRoutingListQuery(params));
