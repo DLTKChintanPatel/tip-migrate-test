@@ -4377,6 +4377,10 @@ public class CommonCodeMaintService {
         } else {
             businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         }
+        // Ensure only active procedure codes are returned by setting status to "A" if not specified
+        if (StringHelper.isNullorEmpty(req.getStatus())) {
+            req.setStatus("A");
+        }
         List<GtCommCode> commcode = gtCommCodeDAO.getProcedureCode(businessUnits, req);
         List<GtCommCodeReponseDTO> commcodeList = new ArrayList<GtCommCodeReponseDTO>();
         for (GtCommCode cc : commcode) {
