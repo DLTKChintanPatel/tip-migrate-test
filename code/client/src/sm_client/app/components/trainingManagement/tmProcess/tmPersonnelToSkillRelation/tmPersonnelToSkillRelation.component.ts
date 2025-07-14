@@ -8,6 +8,7 @@ import { TmPersonnelToSkillRelationService } from "./tmPersonnelToSkillRelation.
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 
 @Component({
     selector: 'tm-personnel-to-skill-relation',
@@ -73,10 +74,10 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
         return this.domain.saveDataDisable;
     }
 
-    setRecord(record: ExtendedPersonnelToSkillRelationObject) {
+    setDataOnNavigation(data: TipNavigationEvent) {
         // this.domain.modifiedCritRecord = null;
-        this.domain.selectedListRow = record;
-        this.domain.originalRecord = lodash.cloneDeep(record);
+        this.domain.selectedListRow = data.record;
+        this.domain.originalRecord = lodash.cloneDeep(data.record);
         this.domain.recordCreationInProcess = false;
         this.domain.dataChanged = false;
         this.domain.deleteDisable =  false;
@@ -87,45 +88,45 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
     }
 
     // Navigation
-    prevRecord () {
-        $log.info( 'prevRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentTmPersonalToSkillRelationRecordIndex > 0 ) {
-                this.domain.currentTmPersonalToSkillRelationRecordIndex--;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex] );
-            }
-        }
-    }
+    // prevRecord () {
+    //     $log.info( 'prevRecord' );
+    //     if ( !this.checkIfUnsavedDataAvailable() ) {
+    //         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentTmPersonalToSkillRelationRecordIndex > 0 ) {
+    //             this.domain.currentTmPersonalToSkillRelationRecordIndex--;
+    //             this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex] );
+    //         }
+    //     }
+    // }
 
-    nextRecord () {
-        $log.info( 'nextRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentTmPersonalToSkillRelationRecordIndex < this.domain.currentGridResults.length - 1 ) {
-                this.domain.currentTmPersonalToSkillRelationRecordIndex++;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex] );
-            }
-        }
-    }
+    // nextRecord () {
+    //     $log.info( 'nextRecord' );
+    //     if ( !this.checkIfUnsavedDataAvailable() ) {
+    //         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentTmPersonalToSkillRelationRecordIndex < this.domain.currentGridResults.length - 1 ) {
+    //             this.domain.currentTmPersonalToSkillRelationRecordIndex++;
+    //             this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex] );
+    //         }
+    //     }
+    // }
 
-    firstRecord () {
-        $log.info( 'firstRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-                this.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex] );
-            }
-        }
-    }
+    // firstRecord () {
+    //     $log.info( 'firstRecord' );
+    //     if ( !this.checkIfUnsavedDataAvailable() ) {
+    //         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+    //             this.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
+    //             this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex] );
+    //         }
+    //     }
+    // }
 
-    lastRecord () {
-        $log.info( 'lastRecord' );
-        if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
-                this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex] );
-            }
-        }
-    }
+    // lastRecord () {
+    //     $log.info( 'lastRecord' );
+    //     if ( !this.checkIfUnsavedDataAvailable() ) {
+    //         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+    //             this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.length - 1;
+    //             this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex] );
+    //         }
+    //     }
+    // }
 
     deleteWarning() {
         this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
@@ -141,17 +142,17 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
        return this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist";
     }
 
-    allowPrev () {
-        return ( !this.domain.dataChanged && this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex > 0 ) ? true : false;
-    }
-
-    allowNext () {
-        return ( !this.domain.dataChanged && this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
-    }
-
-	setDataOnNavigation() { 
-
+	canNavigate(): boolean {
+		return !this.domain.dataChanged && this.domain.saveDataDisable;
 	}
+
+    // allowPrev () {
+    //     return ( !this.domain.dataChanged && this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex > 0 ) ? true : false;
+    // }
+
+    // allowNext () {
+    //     return ( !this.domain.dataChanged && this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+    // }
 
     validateData() {
         let isValid = true;
