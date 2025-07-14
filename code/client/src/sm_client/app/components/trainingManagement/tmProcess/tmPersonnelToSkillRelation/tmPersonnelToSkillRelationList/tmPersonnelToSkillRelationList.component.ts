@@ -102,6 +102,8 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
                 this.tmPersonnelToSkillRelationListGridConfig = this.listGetGridConfig();
             });
         }
+
+		this.loadListGridBasedOnPreviousActions();
     }
 
     // loadListData() {
@@ -165,20 +167,30 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 		}
 	}
 
-    queryData(queryParams: QueryParamsType) {
-		this.domain.clear();
-		this.domain.gridStateInfo.listQueryInitiated = true;
+	loadListGridBasedOnPreviousActions(): void {
+		if (!isObjectNullOrEmpty(this.domain.qfQuery)) {
+				this.queryArg.autoLoad = false;
+				this.loadDataOnQuery(this.domain.qfQuery);
+			}
+	}
 
+	queryData(queryParams: QueryParamsType) {
 		if (queryParams.querySource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
         }
+		
+		this.domain.clear();		
+		this.domain.gridStateInfo.listQueryInitiated = true;
+		this.loadDataOnQuery(queryParams.params);
+	}
 
+    loadDataOnQuery(params: QueryBuilderQueryType) {
 		if (!listNullOrEmpty(this.tmPersonnelToSkillRelationListGrid?.getGridInstance()?.getCombinedFilter())) {
 			let loadoption = {filter: this.tmPersonnelToSkillRelationListGrid.getGridInstance().getCombinedFilter()};
-			queryParams.params.loadOptions = this.tmPersonnelToSkillRelationListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+			params.loadOptions = this.tmPersonnelToSkillRelationListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
 		}
 		
-		this.setupCustomStoreForQuery(queryParams.params);
+		this.setupCustomStoreForQuery(params);
     }
 
 	setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
