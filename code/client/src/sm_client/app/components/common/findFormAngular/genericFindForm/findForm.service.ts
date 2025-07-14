@@ -6,22 +6,38 @@ import { FindFormGridInfo } from './findForm.types';
   providedIn: 'root'
 })
 export class FindFormService {
-  private gridInstance: GridComponent;
-  private gridInfo: FindFormGridInfo<any>;
+  private gridInstanceList: GridComponent[] = [];
+  private gridInfoList: FindFormGridInfo<any>[] = [];
 
   setGridInstance(grid: GridComponent): void {
-    this.gridInstance = grid;
+    this.gridInstanceList.push(grid);
   }
 
   getGridInstance(): GridComponent {
-    return this.gridInstance;
+    if(this.gridInstanceList.length > 0) {
+      return this.gridInstanceList[this.gridInstanceList.length - 1];
+    }
   }
 
   setGridInfo(gridInfo: FindFormGridInfo<any>): void {
-    this.gridInfo = gridInfo;
+    this.gridInfoList.push(gridInfo);
   }
 
   getGridInfo(): FindFormGridInfo<any> {
-    return this.gridInfo;
+    if(this.gridInfoList.length > 0) {
+      return this.gridInfoList[this.gridInfoList.length - 1];
+    }
+  }
+
+  removeGridInstance(): void {
+    if(this.gridInstanceList.length > 0) {
+      this.gridInstanceList.pop();
+    }
+  }
+
+  removeGridInfo(): void {
+    if(this.gridInfoList.length > 0) {
+      this.gridInfoList.pop();
+    }
   }
 }

@@ -4,6 +4,8 @@ import { showTabContent, hideTabContent, addClassToElement, removeClassFromEleme
 import { FindFormService } from './findForm.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { FindFormGridInfo } from './findForm.types';
 
 @Component({
   selector: 'find-form',
@@ -55,13 +57,21 @@ export class FindFormComponent implements AfterViewInit {
         });
 	}
 
-	showFindForm() {
+	showFindForm(gridInstance?: GridComponent, gridInfo?: FindFormGridInfo<any>) {
+		if(isNullOrUndefined(gridInstance)) {
+			this.findFormService.setGridInstance(gridInstance);
+		}
+		if(isNullOrUndefined(gridInfo)) {
+			this.findFormService.setGridInfo(gridInfo);
+		}
 		if(this.gridOnlyFindForm) this.populateGridOnlyFindForm();
 		else this.navigateToQueryTab();
 		($(this.findFormElement.nativeElement) as any).modal('show');
 	}
 
 	hideFindForm() {
+		this.findFormService.removeGridInfo();
+		this.findFormService.removeGridInstance();
 		($(this.findFormElement.nativeElement) as any).modal('hide');
 	}
 

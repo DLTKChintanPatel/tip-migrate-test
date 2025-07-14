@@ -443,6 +443,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     hideFindForm(): void {
         this.findFormComponent.hideFindForm();
         this.findFormLoaded = false;
+        
     }
 }
 
