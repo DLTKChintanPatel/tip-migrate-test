@@ -1015,9 +1015,10 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     //Notification
     onNotificationArrived(data) {
-          if(data.action == "signout") {
-                this.logout(true);
-          }
+        let userData = this.angularDataService.getUser().getUserData();
+        if(this.userData && this.userData.sessionId != data.sessionId && data.action == "signout") {
+               this.logout(true)
+        }
     }
 
     initiateChangeBU()  {

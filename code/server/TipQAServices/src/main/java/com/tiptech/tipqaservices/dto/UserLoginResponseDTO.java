@@ -63,6 +63,8 @@ public class UserLoginResponseDTO extends BaseDTO {
     private String primarySecurityGroup;
     private boolean samlUser;
     private Map<String, String> userParameters;
+    private String  sessionId;
+
 
     private String passPhrase;
     
@@ -448,6 +450,14 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setUserParameters(Map<String, String> userParameters) {
         this.userParameters = userParameters;
+    }
+
+    public String getSessionId() {
+        return sessionId;
+    }
+
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
     }
 
     @Override

@@ -362,11 +362,13 @@ public class LicenseDAO extends BaseDAO {
                 if (isLogout) {  //delete
                     //Delete all rows for this user/bu/machine/server.  Do not prevent logout if this has an error.
                     gAuditList.stream().forEach((ga) -> {
-                        ga.setIsLoggedIn("F");
-                        ga.setLogoutTime(dateUtils.getCurrentUTCDate());
-                        GAudit persistedGAudit = session.merge(ga);
-                        logger.info("Syncing audit: login id "+ loginId + " has it's IS_LOGGED_IN flag set to 'F'");
-                        logger.info("Syncing audit: Updated G_AUDIT_PK "+ persistedGAudit.getGAuditPk());
+                        if(ga.getSessionName().equals(sessionId)) {
+                            ga.setIsLoggedIn("F");
+                            ga.setLogoutTime(dateUtils.getCurrentUTCDate());
+                            GAudit persistedGAudit = session.merge(ga);
+                            logger.info("Syncing audit: login id " + loginId + " has it's IS_LOGGED_IN flag set to 'F'");
+                            logger.info("Syncing audit: Updated G_AUDIT_PK " + persistedGAudit.getGAuditPk());
+                        }
                     });
                 }
                 else {  //updateRelation

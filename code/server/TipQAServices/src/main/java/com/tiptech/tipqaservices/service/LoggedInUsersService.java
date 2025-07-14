@@ -162,12 +162,8 @@ public class LoggedInUsersService {
         }
     }
 
-    public List<GAudit> getGAuditRecordsByLoginId(String loginId, String ipAddress) throws Throwable {
+    public Long getGAuditRecordsByLoginId(String loginId, String sessionId) throws Throwable {
         List<GAudit> gAudits = loggedInUsersDAO.getGAuditRecordsByLoginId(loginId);
-        return gAudits.stream().filter(gAudit -> !ipAddress.equals(gAudit.getSessionName())).collect(Collectors.toList());
-    }
-
-    public boolean signOutFromDevice(String loginId, String ipAddress)  {
-        return loggedInUsersDAO.signOutFromDevice(loginId, ipAddress);
+        return gAudits.stream().filter(gAudit -> !sessionId.equals(gAudit.getSessionName())).count();
     }
 }

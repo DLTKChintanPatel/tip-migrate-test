@@ -101,6 +101,7 @@ import static java.util.Objects.isNull;
 import jakarta.servlet.http.HttpSession;
 import com.tiptech.tipqadatamodel.util.AESUtil;
 
+
 @Service(value = "UserService")
 @Scope("singleton")
 public class UserService {
@@ -182,6 +183,7 @@ public class UserService {
     @Autowired
     private LoggedInUsersService loggedInUsersService;
 
+
     private final AtomicLong loginSession = new AtomicLong(0);
 
     final static Logger logger = LogManager.getLogger(UserService.class);
@@ -258,12 +260,14 @@ public class UserService {
 //            }
 //        }
 
-        List<GAudit> gAuditList = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId(), sessionId);
-        if(!gAuditList.isEmpty()) {
-            userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            userLoginResponseDTO.setLoginId(loginId);
-            userLoginResponseDTO.setMessage("You are already Logged in. If you proceed and login again your existing session will be closed and any unsaved changes will be lost. Are you sure you want to continue and login again?");
-            return userLoginResponseDTO;
+        if(userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice() == false) {
+            Long numberOfDeviceUserAlreadySignedIn = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId(), sessionId);
+            if(numberOfDeviceUserAlreadySignedIn > 0) {
+                userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                userLoginResponseDTO.setLoginId(loginId);
+                userLoginResponseDTO.setMessage("You are already Logged in. If you proceed and login again your existing session will be closed and any unsaved changes will be lost. Are you sure you want to continue and login again?");
+                return userLoginResponseDTO;
+            }
         }
 
         if(StringHelper.isNullorEmpty(businessUnitName)) {
@@ -389,6 +393,7 @@ public class UserService {
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
         userLoginResponseDTO.setPersonnelId(acIds.getPersonnelId());
         userLoginResponseDTO.setForcePasswordChange(acIds.getChgPwNextLogin());
+        userLoginResponseDTO.setSessionId(sessionId);
         // only check if we don't already have to change pw
         if(!"T".equals(userLoginResponseDTO.getForcePasswordChange())
                 && gSetup.getFrcPasswordChg() != null

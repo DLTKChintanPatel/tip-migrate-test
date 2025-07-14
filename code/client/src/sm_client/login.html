@@ -250,7 +250,7 @@ License: You must have a valid license purchased only from themeforest(the above
 			  $("#continueBtn").click(signoutFromOtherDevice);
 			 
 			 
-			  function doLogin() {	
+			  function doLogin(signOut) {	
 					  username = $("#loginid").val().toLowerCase();
 					  password = $("#pwd").val();
 				   var request;
@@ -277,7 +277,8 @@ License: You must have a valid license purchased only from themeforest(the above
 							},
 						data: JSON.stringify({
 						  loginId: username,
-						  password: password 
+						  password: password,
+						  signOutFromOtherDevice: signOut == true ? signOut : false
 						})
 					})
 					.then(
@@ -328,31 +329,10 @@ License: You must have a valid license purchased only from themeforest(the above
 				}
 
 			function signoutFromOtherDevice() {
-				username = $("#loginid").val().toLowerCase();
-				password = $("#pwd").val();
-				let request = {
-					  loginId: username,
-				}
-				var login = doLogin;
-				 fetch('http://localhost:8080/TipQAWeb/signoutFromOtherDevice', {
-  									method: 'PUT',
-  								    headers: {
-                                    'Content-Type': 'application/json'
-                },
-  						body: JSON.stringify({
-							loginId: username
-						})
-                 })   // API URL
-                .then(response => response.json())  // Parse JSON
-                .then(data => {
-                   if(!data.message) {
-					   login();
-				   }
-                })
-                .catch(error => console.error('Error:', error));
+				doLogin(true);
 			}
 
-				function tabPressed(id){
+			function tabPressed(id){
 					switch (id) {
 						case "pwd":
 							break;
@@ -405,9 +385,6 @@ License: You must have a valid license purchased only from themeforest(the above
 			function multipleLoginUserError() {
 				$("#multiple_login_user").hide();
 			}
-
-			
-
 
 
 		</script>
