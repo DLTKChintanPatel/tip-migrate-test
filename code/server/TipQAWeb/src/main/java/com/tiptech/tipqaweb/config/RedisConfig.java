@@ -1,6 +1,5 @@
 package com.tiptech.tipqaweb.config;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -8,12 +7,7 @@ import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.connection.RedisStandaloneConfiguration;
 import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.listener.ChannelTopic;
-import org.springframework.data.redis.listener.RedisMessageListenerContainer;
-import org.springframework.data.redis.listener.adapter.MessageListenerAdapter;
-import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
-import com.tiptech.tipqaweb.service.LockNotificationSubscriber;
 
 @Configuration
 public class RedisConfig {
@@ -35,9 +29,6 @@ public class RedisConfig {
 
     @Value("${redis.enabled:true}")
     private boolean redisEnabled;
-
-    @Autowired(required = false)
-    private LockNotificationSubscriber lockNotificationSubscriber;
 
     @Bean
     public RedisConnectionFactory redisConnectionFactory() {
@@ -69,27 +60,5 @@ public class RedisConfig {
         
         template.afterPropertiesSet();
         return template;
-    }
-
-    @Bean
-    public ChannelTopic lockRecordTopic() {
-        return new ChannelTopic("lock-record");
-    }
-
-    @Bean
-    public MessageListenerAdapter messageListenerAdapter() {
-        return new MessageListenerAdapter(lockNotificationSubscriber);
-    }
-
-    @Bean
-    public RedisMessageListenerContainer redisMessageListenerContainer() {
-        if (!redisEnabled) {
-            return null;
-        }
-        
-        RedisMessageListenerContainer container = new RedisMessageListenerContainer();
-        container.setConnectionFactory(redisConnectionFactory());
-        container.addMessageListener(messageListenerAdapter(), lockRecordTopic());
-        return container;
     }
 }

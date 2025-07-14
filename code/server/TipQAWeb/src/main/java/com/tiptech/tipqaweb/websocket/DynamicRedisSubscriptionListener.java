@@ -23,10 +23,10 @@ public class DynamicRedisSubscriptionListener  implements ApplicationListener<Se
 
     private static final Logger logger = LogManager.getLogger(DynamicRedisSubscriptionListener.class);
 
-    @Autowired(required = false)
+    @Autowired
     private RedisMessageListenerContainer redisMessageListenerContainer;
 
-    @Autowired(required = false)
+    @Autowired
     private LockNotificationSubscriber lockNotificationSubscriber;
 
     private final Set<String> subscribedChannels = ConcurrentHashMap.newKeySet();
@@ -35,7 +35,7 @@ public class DynamicRedisSubscriptionListener  implements ApplicationListener<Se
     public void onApplicationEvent(SessionSubscribeEvent event) {
         StompHeaderAccessor sha = StompHeaderAccessor.wrap(event.getMessage());
         String destination = sha.getDestination(); // e.g., /topics/record-lock-channel
-
+        System.out.println("Request to Subscribe Redis channel: " + destination);
         if (destination != null && destination.startsWith("/topics/")) {
             String redisChannel = destination.replace("/topics/", "");
 

@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqaweb.service.LockNotificationPublisher.LockNotificationMessage;
 
 @Service
 public class LockNotificationSubscriber implements MessageListener {
