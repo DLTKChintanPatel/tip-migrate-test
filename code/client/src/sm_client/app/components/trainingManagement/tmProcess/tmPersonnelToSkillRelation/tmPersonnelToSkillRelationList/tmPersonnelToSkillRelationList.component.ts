@@ -162,6 +162,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 	}
 
     queryData(queryParams: QueryParamsType) {
+		this.domain.clear();
 		this.domain.gridStateInfo.listQueryInitiated = true;
 
 		if (queryParams.querySource == 'QF') {
@@ -194,7 +195,6 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 				this.warningMessage = data.message;
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 			} else {
-				this.domain.clear();
 				this.domain.tmPersonnelToSkillRelGridData = data.personnelToSkillRelList;
 				this.domain.tmPersonnelToSkillRelGridData.forEach(element => {
 					element.deptNum = lodash.toUpper(element.deptNum);

@@ -80,6 +80,7 @@ export class TmPersonnelToSkillRelationDomain extends PaginatedGridDomain<Extend
     }
 
     clear() {
+		this.initGridStateInfo();
         this.tmPersonnelToSkillRelGridData = [];
         this.selectedListRow = {};
         this.originalRecord = null;
@@ -87,6 +88,10 @@ export class TmPersonnelToSkillRelationDomain extends PaginatedGridDomain<Extend
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
         this.gridSettings = {};
+    }
+
+	initGridStateInfo() {
+        this.resetGridStateInfo(this.getRowKeyPropertyName());
     }
 
     getSelectedListRow() {
