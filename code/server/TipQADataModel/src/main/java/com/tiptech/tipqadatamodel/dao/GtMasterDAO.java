@@ -1062,18 +1062,9 @@ public class GtMasterDAO extends BaseDAO {
     }
 
     public CteQueryResponseDTO getGtMasterCte(String cteName, QueryOptionsDTO qOptions, String active, String stockRoom, String toolType, List<String> securityGroups, String allowCombAccessToTooltypes,   boolean toolTypeSpecified,boolean stockRoomSpecified) {
-//        StringBuilder sql = new StringBuilder(8192);
-//        List<String> pMDueDateQoptionGtMasterCriteriaList = new ArrayList<>();
-//        sql.append(" ").append(cteName).append(" AS (\n");
-//        sql.append(getSelectStatementForGtMaster(qOptions.getSelects(), compositeKeyExpression));
-
 
         List<SelectDTO> selects = qOptions.getSelects();
-
         StringBuilder sql = new StringBuilder( 4096 );
-
-
-
         List<String> pMDueDateQoptionGtMasterCriteriaList = new ArrayList<>();
 
         sql.append( " GtMasterQuery AS ( ");
@@ -1171,181 +1162,7 @@ public class GtMasterDAO extends BaseDAO {
             sql.append(crit);
             sql.append("\n");
         }
-       // sql.append(" )\n");
-        
         return new CteQueryResponseDTO(sql.toString(), cteName);
-    }
-
-//    private String getSelectStatementForGtMaster(List<SelectDTO> selects, String compositeKeyExpression) {
-//        StringBuilder sql = new StringBuilder(4096);
-//
-//        sql.append("SELECT DISTINCT \n");
-//
-//        // All GT_MASTER columns (120+ columns)
-//        sql.append("GT_MASTER.ACCURACY, \n");
-//        sql.append("GT_MASTER.ASSOCIATED_TO, \n");
-//        sql.append("GT_MASTER.ATTACHMENT_GRP, \n");
-//        sql.append("GT_MASTER.BUSINESS_UNIT, \n");
-//        sql.append("GT_MASTER.CALIBRATION_COST, \n");
-//        sql.append("GT_MASTER.CAL_DUE_DATE, \n");
-//        sql.append("GT_MASTER.CAL_GTSN, \n");
-//        sql.append("GT_MASTER.CAL_INT_OR_EXT, \n");
-//        sql.append("GT_MASTER.CAL_STANDARD, \n");
-//        sql.append("GT_MASTER.CAL_STATUS, \n");
-//        sql.append("GT_MASTER.CAL_USES, \n");
-//        sql.append("GT_MASTER.CATALOG_MTSN, \n");
-//        sql.append("GT_MASTER.CATEGORY, \n");
-//        sql.append("GT_MASTER.CERTIFICATE_NUM, \n");
-//        sql.append("GT_MASTER.CMS_NUMBER, \n");
-//        sql.append("GT_MASTER.COMM_REF_NUM, \n");
-//        sql.append("GT_MASTER.CONCATENATED_UID, \n");
-//        sql.append("GT_MASTER.CONTRACT_AUTH_DATE, \n");
-//        sql.append("GT_MASTER.CONTRACT_AUTH_DOC, \n");
-//        sql.append("GT_MASTER.CONTRACT_POST_DATE, \n");
-//        sql.append("GT_MASTER.COST, \n");
-//        sql.append("GT_MASTER.CUSTODIAN, \n");
-//        sql.append("GT_MASTER.DATE_CONFIRMED, \n");
-//        sql.append("GT_MASTER.DATE_MODIFIED, \n");
-//        sql.append("GT_MASTER.DATE_SERVICE, \n");
-//        sql.append("GT_MASTER.DELINQ_NOTICE_DATE, \n");
-//        sql.append("GT_MASTER.DELINQ_NOTICE_SENT, \n");
-//        sql.append("GT_MASTER.DEPT_NUMBER, \n");
-//        sql.append("GT_MASTER.DUE_DATE, \n");
-//        sql.append("GT_MASTER.ENVIRONMENT_NUM, \n");
-//        sql.append("GT_MASTER.ESC_CALIB_DATE, \n");
-//        sql.append("GT_MASTER.ESC_CALIB_LOGINID, \n");
-//        sql.append("GT_MASTER.ESC_TRANS_DATE, \n");
-//        sql.append("GT_MASTER.ESC_TRANS_LOGINID, \n");
-//        sql.append("GT_MASTER.EXTENDED_COST, \n");
-//        sql.append("GT_MASTER.FED_SUPPLY_CLASS, \n");
-//        sql.append("GT_MASTER.FED_SUPPLY_CODE, \n");
-//        sql.append("GT_MASTER.FIRMWARE_REVISION, \n");
-//        sql.append("GT_MASTER.FIXED_ASSET_NUMBER, \n");
-//        sql.append("GT_MASTER.FREQUENCY, \n");
-//        sql.append("GT_MASTER.FREQUENCY_TYPE, \n");
-//        sql.append("GT_MASTER.FREQ_CHANGE_DATE, \n");
-//        sql.append("GT_MASTER.GAUGE_IDENTITY, \n");
-//        sql.append("GT_MASTER.GTYPE, \n");
-//        sql.append("GT_MASTER.GT_MASTER_MTSN, \n");
-//        sql.append("GT_MASTER.GT_MASTER_PK, \n");
-//        sql.append("GT_MASTER.GT_STATUS_CODE, \n");
-//        sql.append("GT_MASTER.INDUSTRIAL_SEC_CLASS, \n");
-//        sql.append("GT_MASTER.INV_DATE, \n");
-//        sql.append("GT_MASTER.INV_LAST_ACCOUNTED, \n");
-//        sql.append("GT_MASTER.INV_POST_DATE, \n");
-//        sql.append("GT_MASTER.INV_REF_DOC, \n");
-//        sql.append("GT_MASTER.INV_REF_DOC_DATE, \n");
-//        sql.append("GT_MASTER.IS_TEXT_REVISED, \n");
-//        sql.append("GT_MASTER.LAST_ACTIVITY_DATE, \n");
-//        sql.append("GT_MASTER.LAST_CAL_BY, \n");
-//        sql.append("GT_MASTER.LAST_CAL_DATE, \n");
-//        sql.append("GT_MASTER.LAST_PM_BY, \n");
-//        sql.append("GT_MASTER.LINE_NUMBER, \n");
-//        sql.append("GT_MASTER.LOANTYPE, \n");
-//        sql.append("GT_MASTER.LOCATION, \n");
-//        sql.append("GT_MASTER.LOCATION_CMNTS, \n");
-//        sql.append("GT_MASTER.LOCATION_CODE, \n");
-//        sql.append("GT_MASTER.MANUFACTURER, \n");
-//        sql.append("GT_MASTER.MANUFACTURER_SN, \n");
-//        sql.append("GT_MASTER.MODEL_NUM, \n");
-//        sql.append("GT_MASTER.NATIONAL_STOCKROOM_NUMBER, \n");
-//        sql.append("GT_MASTER.NATO_STOCKROOM_NUMBER, \n");
-//        sql.append("GT_MASTER.ORIG_FREQUENCY, \n");
-//        sql.append("GT_MASTER.OTHER_STOCKROOM_NUMBER, \n");
-//        sql.append("GT_MASTER.OWNING_CONTRACT, \n");
-//        sql.append("GT_MASTER.OWNING_DEPARTMENT, \n");
-//        sql.append("GT_MASTER.OWNING_ORGANIZATION, \n");
-//        sql.append("GT_MASTER.PART_NUMBER, \n");
-//        sql.append("GT_MASTER.PART_REVISION, \n");
-//        sql.append("GT_MASTER.PASS_FAIL, \n");
-//        sql.append("GT_MASTER.PM_GTSN, \n");
-//        sql.append("GT_MASTER.PM_STATUS, \n");
-//        sql.append("GT_MASTER.PO_NUMBER, \n");
-//        sql.append("GT_MASTER.PRIORITY, \n");
-//        sql.append("GT_MASTER.PURCHASE_DATE, \n");
-//        sql.append("GT_MASTER.RANGE_NUM, \n");
-//        sql.append("GT_MASTER.RAW_UID, \n");
-//        sql.append("GT_MASTER.RECALC_CAL_DUE, \n");
-//        sql.append("GT_MASTER.RECALC_CAL_STATUS_DATE, \n");
-//        sql.append("GT_MASTER.R_STATUS, \n");
-//        sql.append("GT_MASTER.SITE_CODE, \n");
-//        sql.append("GT_MASTER.SKILL_LEVEL, \n");
-//        sql.append("GT_MASTER.STATUS_CODE_DATE, \n");
-//        sql.append("GT_MASTER.STATUS_CODE_LOGIN, \n");
-//        sql.append("GT_MASTER.STOCK_ROOM, \n");
-//        sql.append("GT_MASTER.STORED_UID, \n");
-//        sql.append("GT_MASTER.SUBDIVIDED, \n");
-//        sql.append("GT_MASTER.TECHNICIAN, \n");
-//        sql.append("GT_MASTER.TEST_STATION_NUM, \n");
-//        sql.append("GT_MASTER.TOOL_CLASS, \n");
-//        sql.append("GT_MASTER.TOOL_CRITICALITY_CODE, \n");
-//        sql.append("GT_MASTER.TOOL_FAMILY, \n");
-//        sql.append("GT_MASTER.TOOL_LIMITATION_ATTACH_GRP, \n");
-//        sql.append("GT_MASTER.TOOL_LIMITATION_CODE, \n");
-//        sql.append("GT_MASTER.TOOL_LIMITATION_MTSN, \n");
-//        sql.append("GT_MASTER.TOOL_NUM, \n");
-//        sql.append("GT_MASTER.TOOL_NUM_COST, \n");
-//        sql.append("GT_MASTER.TOOL_NUM_DESC, \n");
-//        sql.append("GT_MASTER.TOOL_NUM_REV, \n");
-//        sql.append("GT_MASTER.TOOL_QUANTITY, \n");
-//        sql.append("GT_MASTER.TOTAL_NUM_USES, \n");
-//        sql.append("GT_MASTER.TRANS_OUT_DISPLAY_MESSAGE, \n");
-//        sql.append("GT_MASTER.UID_CONFIRMED, \n");
-//        sql.append("GT_MASTER.UNIT_OF_MEASURE, \n");
-//        sql.append("GT_MASTER.USE_AS_FREQ_ADJ, \n");
-//        sql.append("GT_MASTER.USE_AS_TST_STATION, \n");
-//        sql.append("GT_MASTER.V_NUMBER, \n");
-//        sql.append("GT_MASTER.WEAR_TOLERRANCE, \n");
-//        sql.append("GT_MASTER.WEIGHT, \n");
-//        sql.append("GT_MASTER.WHO_CONFIRMED, \n");
-//        sql.append("GT_MASTER.WHO_MODIFIED, \n");
-//        sql.append("GT_MASTER.STORAGE_TYPE, \n");
-//        sql.append("GT_MASTER.SET_ALLOC_MAT_CURE_ON_OP_COMP, \n");
-//        sql.append("GT_MASTER.INIT_MACH_HANDL_EXP_IN_SFE, \n");
-//        sql.append("GT_MASTER.USE_ASSET_STOCK_LOC_REL, \n");
-//        sql.append("GT_MASTER.WAREHOUSE, \n");
-//
-//        // Additional columns from joins
-//        sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') FIRST_PM_DUE_DATE, \n");
-//        sql.append("G_LOCATION_CODES.PRIMARY_LOCATION_CONTACT, \n");
-//        sql.append("G_LOCATION_CODES.SECONDARY_LOCATION_CONTACT, \n");
-//        sql.append("G_LOCATION_CODES.ALTERNATE_LOCATION_CONTACT, \n");
-//        sql.append("GT_LOCATION.PRIMARY_GT_LOCATION_CONTACT, \n");
-//        sql.append("GT_LOCATION.SECONDARY_GT_LOCATION_CONTACT, \n");
-//
-//        // Composite key
-//        sql.append(compositeKeyExpression).append(" AS compositeKey");
-//
-//        // Dynamic selections
-//        if (selects != null && !selects.isEmpty()) {
-//            for (SelectDTO s : selects) {
-//                sql.append(", \n");
-//                sql.append(s.getDbField());
-//                sql.append(" AS ");
-//                sql.append(s.getSelectAs());
-//            }
-//        }
-//
-//        sql.append(" \n");
-//        return sql.toString();
-//    }
-
-    private String getCompositeKeyExpression(List<String> joins) {
-        List<String> pkList = new ArrayList<>(Arrays.asList(
-                "GT_MASTER.GT_MASTER_PK"
-        ));
-
-        if (StringHelper.stringListHasSubstring(joins, "GT_PREVENT_MAINTENANCE ")) {
-            pkList.add("GT_PREVENT_MAINTENANCE.GT_PREVENT_MAINTENANCE_PK");
-        }
-        if (StringHelper.stringListHasSubstring(joins, "G_LOCATION_CODES ")) {
-            pkList.add("G_LOCATION_CODES.G_LOCATION_CODES_PK");
-        }
-        if (StringHelper.stringListHasSubstring(joins, "GT_LOCATION ")) {
-            pkList.add("GT_LOCATION.GT_LOCATION_PK");
-        }
-
-        return getNestedConcatString(pkList, "'|'").toString();
     }
 
     public Consumer<NativeQuery<Object[]>> getQueryParametersSetter(List<String> buList,
@@ -1383,20 +1200,6 @@ public class GtMasterDAO extends BaseDAO {
                 query.setParameter(key, dates.get(key));
             }
         };
-    }
-
-    public BinaryOperator<String> getAdditionalFilterApplier() {
-        return (currentCteName, newCteName) -> String.format("""
-        ,
-        %s AS (
-            SELECT RankedQuery.* FROM (
-                SELECT alias.*,
-                       ROW_NUMBER() OVER (PARTITION BY alias.GT_MASTER_PK ORDER BY alias.GT_MASTER_PK) AS rn
-                FROM %s alias
-            ) RankedQuery
-            WHERE rn = 1
-        )
-        """, newCteName, currentCteName);
     }
 
     private Pair<Long, List<GtMasterDTO>> prepareGtMasterList(List<Object[]> queryResponse, List<SelectDTO> selects) {
