@@ -30,6 +30,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
     queryArg: QueryBuilderConfig;
     gridCanEdit: boolean;
     qyeryButton: boolean;
+	shouldNavigateToIdentificationAfterQuery: boolean;
 
 	listGridCustomStore: CustomStore;
 
@@ -113,6 +114,8 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 
 	onNewRowSelection(data: ExtendedPersonnelToSkillRelationObject, navigateToRecord: boolean): void {
         this.domain.selectedListRow = data;
+		navigateToRecord ||= this.shouldNavigateToIdentificationAfterQuery;
+		this.shouldNavigateToIdentificationAfterQuery = false;
 
 		if (navigateToRecord) {
 			this.navigateToDetailPage();
@@ -133,6 +136,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 		
 		this.domain.clear();		
 		this.domain.gridStateInfo.listQueryInitiated = true;
+		this.shouldNavigateToIdentificationAfterQuery = true;
 		this.loadDataOnQuery(queryParams.params);
 	}
 
@@ -166,6 +170,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 				data.personnelToSkillRelList.forEach(element => {
 					element.deptNum = lodash.toUpper(element.deptNum);
 				});
+				this.shouldNavigateToIdentificationAfterQuery &&= (!listNullOrEmpty(data.personnelToSkillRelList.length) && data.personnelToSkillRelList.length == 1);
 				this.tmPersonnelToSkillRelationListGrid.setPageData(0, data.personnelToSkillRelList);
 				this.domain.modifiedCritRecord = null;
 			}
