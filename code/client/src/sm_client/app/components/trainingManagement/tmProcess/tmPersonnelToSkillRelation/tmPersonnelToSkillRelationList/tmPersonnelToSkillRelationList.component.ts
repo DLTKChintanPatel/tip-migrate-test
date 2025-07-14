@@ -130,7 +130,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 			"dataSource": this.listGridCustomStore,
 			"gridContainer": this.tmPersonnelToSkillRelationListGridContainer,
 			"gridHelper": this.tmPersonnelToSkillRelationListGridHelper,
-			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.onNewRowSelection(navigateToRecord),
+			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.onNewRowSelection(data, navigateToRecord),
 			"isMultiSelect": true
 		};
 	}
@@ -155,7 +155,11 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
         return gridConfig;
     }
 
-	onNewRowSelection(navigateToRecord: boolean): void {
+	onNewRowSelection(data: ExtendedPersonnelToSkillRelationObject, navigateToRecord: boolean): void {
+		this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.tmPersonnelToSkillRelGridData.indexOf( data );
+        this.domain.selectedListRow = data;
+		this.domain.originalRecord = lodash.cloneDeep(data);
+
 		if (navigateToRecord) {
 			this.navigateToDetailPage();
 		}
