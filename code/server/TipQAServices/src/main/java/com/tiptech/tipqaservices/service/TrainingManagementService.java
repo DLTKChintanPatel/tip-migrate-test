@@ -1222,7 +1222,7 @@ public class TrainingManagementService {
         for (Object[] item : queryResponse) {
             PersonnelToSkillRelationObject record = new PersonnelToSkillRelationObject(item);
             result.add(record);
-            totalCount = (long)item[item.length - 1];
+            totalCount = ((Number)item[item.length - 1]).longValue();
         }
 
         response.setPersonnelToSkillRelList(result);
