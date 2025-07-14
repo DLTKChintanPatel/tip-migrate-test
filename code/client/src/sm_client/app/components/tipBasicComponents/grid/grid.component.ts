@@ -437,7 +437,9 @@ export class GridComponent implements OnInit, OnChanges {
 						}
 						this.selectGridPageRows([row], false, false, true);
 					}
-					this.performTaskAfterQueryFunc();
+					if (this.performTaskAfterQueryFunc) {
+						this.performTaskAfterQueryFunc();
+					}
 				}, 1000);
 			} else {				
 				e.component.pageIndex(0);
