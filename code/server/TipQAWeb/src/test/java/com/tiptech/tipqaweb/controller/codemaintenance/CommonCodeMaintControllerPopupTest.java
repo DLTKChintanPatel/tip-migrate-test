@@ -30,7 +30,6 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-import static org.hamcrest.Matchers.containsString;
 
 @DisplayName("CommonCodeMaintController Popup Tests")
 class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
@@ -114,7 +113,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("Data retrieved successfully")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("Data retrieved successfully")));
 
                 // Verify business logic
                 verify(commonCodeMaintService, times(1)).getTipPopupData(any(TipPopupRequestDTO.class));
@@ -150,7 +149,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("CA popup data retrieved")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("CA popup data retrieved")));
 
                 // Verify business logic - CA module should be processed
                 verify(commonCodeMaintService, times(1)).getTipPopupData(any(TipPopupRequestDTO.class));
@@ -185,7 +184,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("CH popup data retrieved")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("CH popup data retrieved")));
 
                 // Verify business logic - CH module should be processed
                 verify(commonCodeMaintService, times(1)).getTipPopupData(any(TipPopupRequestDTO.class));
@@ -220,7 +219,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("AM popup data retrieved")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("AM popup data retrieved")));
 
                 // Verify business logic - AM module should be processed
                 verify(commonCodeMaintService, times(1)).getTipPopupData(any(TipPopupRequestDTO.class));
@@ -241,7 +240,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isOk())
-                    .andExpect(content().string(containsString("Module not supported")));
+                    .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("Module not supported")));
 
             // Verify business logic - service should not be called for unsupported modules
             verify(commonCodeMaintService, never()).getTipPopupData(any(TipPopupRequestDTO.class));
@@ -268,7 +267,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("Unauthorized Access")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("Unauthorized Access")));
 
                 // Verify business logic - service should not be called for unauthorized access
                 verify(commonCodeMaintService, never()).getTipPopupData(any(TipPopupRequestDTO.class));
@@ -299,7 +298,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("Service unavailable")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("Service unavailable")));
 
                 // Verify business logic - exception should be handled gracefully
                 verify(commonCodeMaintService, times(1)).getTipPopupData(any(TipPopupRequestDTO.class));
@@ -337,7 +336,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("Data saved successfully")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("Data saved successfully")));
 
                 // Verify business logic
                 verify(commonCodeMaintService, times(1)).saveTipPopupData(any(TipPopupRequestResponseDTO.class));
@@ -371,7 +370,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("CA popup data saved")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("CA popup data saved")));
 
                 // Verify business logic - CA module should be processed
                 verify(commonCodeMaintService, times(1)).saveTipPopupData(any(TipPopupRequestResponseDTO.class));
@@ -404,7 +403,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("CH popup data saved")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("CH popup data saved")));
 
                 // Verify business logic - CH module should be processed
                 verify(commonCodeMaintService, times(1)).saveTipPopupData(any(TipPopupRequestResponseDTO.class));
@@ -437,7 +436,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("AM popup data saved")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("AM popup data saved")));
 
                 // Verify business logic - AM module should be processed
                 verify(commonCodeMaintService, times(1)).saveTipPopupData(any(TipPopupRequestResponseDTO.class));
@@ -457,7 +456,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isOk())
-                    .andExpect(content().string(containsString("Module not supported")));
+                    .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("Module not supported")));
 
             // Verify business logic - service should not be called for unsupported modules
             verify(commonCodeMaintService, never()).saveTipPopupData(any(TipPopupRequestResponseDTO.class));
@@ -483,7 +482,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("Unauthorized Access")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("Unauthorized Access")));
 
                 // Verify business logic - service should not be called for unauthorized access
                 verify(commonCodeMaintService, never()).saveTipPopupData(any(TipPopupRequestResponseDTO.class));
@@ -513,7 +512,7 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("Database connection failed")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("Database connection failed")));
 
                 // Verify business logic - exception should be handled gracefully
                 verify(commonCodeMaintService, times(1)).saveTipPopupData(any(TipPopupRequestResponseDTO.class));
@@ -621,14 +620,14 @@ class CommonCodeMaintControllerPopupTest extends BaseControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(getRequest)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("Data retrieved successfully")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("Data retrieved successfully")));
 
                 // When & Then - Save should fail without EDIT_ACCESS
                 mockMvc.perform(put("/saveTipPopupData")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(saveRequest)))
                         .andExpect(status().isOk())
-                        .andExpect(content().string(containsString("Unauthorized Access")));
+                        .andExpect(content().string(org.hamcrest.CoreMatchers.containsString("Unauthorized Access")));
             }
         }
     }
