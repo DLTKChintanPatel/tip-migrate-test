@@ -21,7 +21,6 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 import { GtMasterReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterReportRequestDTO.model';
 import { TipEmailReportComponent } from '../../tipBasicComponents/tip-email-report/tip-email-report.component';
 import { TipNavigationEvent } from '../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
-import { GtMasterResponseListDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseListDTO.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { gtMasterGridViewState } from './gtMasterGridview/gtMasterGridview.state';
 import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
@@ -229,31 +228,6 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                     this.domain.setDeletionPerformed(true, this.domain.headerToolNum);
                     this.uiRouter.stateService.go(gtMasterGridViewState.name, {}, {"reload": gtMasterGridViewState.name});
                 }
-                
-        
-                // this.domain.multipleSelectedRecords = null;
-                // this.domain.originalGridData = this.domain.originalGridData.filter(gtMasterRecord => !toolNums.includes(gtMasterRecord.toolNum));
-                // this.domain.currentGridResults = this.domain.currentGridResults.filter(gtMasterRecord => !toolNums.includes(gtMasterRecord.toolNum));
-                // if (this.domain.currentGridResults.length > 0) {
-                //     if (this.domain.currentRecordIndex == 0) {
-                //         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                //     } else if (this.domain.currentRecordIndex >= this.domain.currentGridResults.length) {
-                //         this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-                //         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                //     } else {
-                //         this.domain.currentRecordIndex--;
-                //         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                //     }
-                //     this.domain.saveCancel();
-                //     //setTimeout(() => {
-                //         this.domain.dispatchEvent('DELETE_DATA');
-                //     //}, 100);
-                // } else {
-                //     this.domain.currentSelectedRecord = {};
-                //     this.domain.saveCancel();
-                //     this.navToQueryTab();
-                // }
-                // this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
             });
     }
 
@@ -282,57 +256,8 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                     this.domain.setDeletionPerformed(true, this.domain.headerToolNum);
                     this.uiRouter.stateService.go(gtMasterGridViewState.name, {}, {"reload": gtMasterGridViewState.name});
                 }
-                // this.domain.multipleSelectedRecords = null;
-                // this.domain.originalGridData = this.domain.originalGridData.filter(gtMasterRecord => !toolNums.includes(gtMasterRecord.toolNum));
-                // this.domain.currentGridResults = this.domain.currentGridResults.filter(gtMasterRecord => !toolNums.includes(gtMasterRecord.toolNum));
-                // if (this.domain.currentGridResults.length > 0) {
-                //     if (this.domain.currentRecordIndex == 0) {
-                //         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                //     } else if (this.domain.currentRecordIndex >= this.domain.currentGridResults.length) {
-                //         this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-                //         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                //     } else {
-                //         this.domain.currentRecordIndex--;
-                //         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                //     }
-                //     this.domain.saveCancel();
-                //     this.domain.dispatchEvent('RECORD_REFRESHED');
-                // } else {
-                //     this.domain.currentSelectedRecord = {};
-                //     this.domain.saveCancel();
-                //     this.navToQueryTab();
-                // }
-                // this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
             });
     }
-
-    // prevRecord() {
-    //     if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
-    //         this.domain.currentRecordIndex--;
-    //         this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    //     }
-    // }
-
-    // nextRecord() {
-    //     if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
-    //         this.domain.currentRecordIndex++;
-    //         this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    //     }
-    // }
-
-    // firstRecord() {
-    //     if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-    //         this.domain.currentRecordIndex = 0;
-    //         this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    //     }
-    // }
-
-    // lastRecord() {
-    //     if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-    //         this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-    //         this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-    //     }
-    // }
 
     setRecord(record: ExtendedGtMaster) {
         this.domain.currentSelectedRecord = record;
@@ -562,7 +487,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         return data.gtMasterResponseList ?? [];
     }
 
-    async validateRequestData(): Promise<boolean>{
+    async validateRequestData(): Promise<boolean> {
         let isValid = true;
         if (!this.userData.businessUnit) {
             isValid = false;

@@ -350,7 +350,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (!isPivotGridQuery && !params.exportingData) {
-                this.loadGTAssetTransData(params);
+               this.loadGTAssetTransData(params);
                 gtMasterListGridData.forEach(rowData => {
                     rowData.dateModified = dateToFrmtDate(rowData.dateModified);
                     rowData.lastActivityDate = dateToFrmtDate(rowData.lastActivityDate);
@@ -546,10 +546,16 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     buildAdditionalGridColumns(): TipGridColumn[] {
+        let allSelectedRowsKey = this.domain.gridStateInfo.allSelectedRows.map( r => r.rowKey);
         const columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], this.getGridInstance(), 
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
+        if (!listNullOrEmpty(additionalColumns)) {
+            setTimeout(()=> {
+                this.getGridInstance().selectRows(allSelectedRowsKey, true);
+            }, 5000);
+        }
         return additionalColumns;
     }
     
