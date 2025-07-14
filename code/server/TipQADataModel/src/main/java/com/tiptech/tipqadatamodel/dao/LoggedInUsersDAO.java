@@ -356,37 +356,9 @@ public class LoggedInUsersDAO extends BaseDAO {
             List<QueryCondition> conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
             conditions.add(new QueryCondition(ConditionType.EQ, "isLoggedIn", "T"));
-            
-            List<OrderCondition> orders = new ArrayList<>();
-            orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "loginTime"));
-            
-            return queryList(GAudit.class, conditions, orders, session);
+            return queryList(GAudit.class, conditions, session);
         } finally {
             session.close();
         }
     }
-
-    @Transactional
-    public boolean signOutFromDevice(String loginId, String ipAddress) {
-        Session session = sessionFactory.getCurrentSession();
-        try {
-            List<QueryCondition> conditions = new ArrayList<>();
-            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
-
-            List<GAudit> recordsToDelete = queryList(GAudit.class, conditions, session);
-            if (recordsToDelete != null && !recordsToDelete.isEmpty()) {
-                for (GAudit record : recordsToDelete) {
-                    if(!ipAddress.equals(record.getSessionName())) {
-                        session.delete(record);
-                    }
-                }
-                return true;
-            }
-            return false;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
-
 }

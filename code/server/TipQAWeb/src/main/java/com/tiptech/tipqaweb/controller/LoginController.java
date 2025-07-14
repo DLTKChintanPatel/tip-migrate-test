@@ -296,7 +296,7 @@ public class LoginController {
             login.setLoginId(username);
             login.setPassword(password); 
             login.setRemoteHost(request.getRemoteHost());
-            
+            login.setSignOutFromOtherDevice(userLoginRequestDTO.getSignOutFromOtherDevice());
             //If module id doesn't work in request then default it to SQM for now
             if(userLoginRequestDTO.getModuleId() != null && "SFE".equals(userLoginRequestDTO.getModuleId())) {
                 response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFE, context.getRealPath(""), request.getSession().getId());
@@ -304,6 +304,11 @@ public class LoginController {
                 response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM, context.getRealPath(""), request.getSession().getId());
             }
             if (Objects.nonNull(response) && response.isIsAuthenticated()) {
+                if(userLoginRequestDTO.getSignOutFromOtherDevice()) {
+                    record NotificationPayload(String sessionId, String action) {}
+                    NotificationPayload payload = new NotificationPayload(request.getSession().getId(), "signout");
+                    pushNotificationService.publish("signout", payload);
+                }
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                EncryptionPassPhraseGenerator encryptionPassPhraseGenerator = new EncryptionPassPhraseGenerator();
                 String passphrase = encryptionPassPhraseGenerator.generatePassPhraseForCurrentSession();
@@ -816,28 +821,6 @@ public class LoginController {
     @RequestMapping(value = "/saml/logout", method = RequestMethod.GET)
     public ResponseEntity<String> samlLogout() {
         return new ResponseEntity<>("Success", HttpStatus.OK);
-    }
-
-    @RequestMapping(value = "/signoutFromOtherDevice", method = RequestMethod.PUT)
-    public BaseDTO signoutFromOtherDevice(@RequestBody UserLoginRequestDTO request, HttpServletRequest req) {
-        BaseDTO response = new BaseDTO();
-        try {
-            boolean isSuccess = loggedInUsersService.signOutFromDevice(request.getLoginId(), req.getSession().getId());
-            if(isSuccess) {
-                record NotificationPayload(String session, String action) {}
-                NotificationPayload payload = new NotificationPayload(req.getSession().getId(), "signout");
-                MessageJob msg = new MessageJob();
-                msg.setTopic("signout");
-                msg.setMessage(req.getSession().getId());
-
-                pushNotificationService.publish("signout", payload);
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception. " + e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
     }
 
 }
