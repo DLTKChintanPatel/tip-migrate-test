@@ -172,20 +172,8 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     ngAfterViewInit(): void {
         this.gtMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, 
-            this.gridListGenericName, this.getGridInstance());
-
-        if (this.vari) {
-            this.gridListConfig = this.getListGridConfigs();
-        } else {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
-                this.gridListConfig = this.getListGridConfigs();
-            });
-        }
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-            this.gridListConfig = this.getListGridConfigs();
-        });
+                                                                    this.gridListGenericName, this.getGridInstance());
+        this.gridListConfig = this.getListGridConfigs();
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, 
             this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
 
@@ -261,6 +249,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     getListGridConfigs(): TipGridConfig<ExtendedGtMaster> {
         let gridConfig = this.gtMasterListGridComponent.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
+        gridConfig.stateStoring = this.gtMasterListGridHelper.initGridStateStoring(this.domain.getGridSettings());
         gridConfig.toolbar = this.gtMasterListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, () => this.openPivotGrid()));
@@ -283,8 +272,10 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.domain.recordEdited = false;
         this.domain.currentSelectedRecord = rowData;
         this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
-        this.selectedGtMasters = this.domain.getAllSelectedListRows();
-        this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
+        if (navigateToPage || this.domain.initiateQuery) {
+            this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
+            this.domain.initiateQuery = false;
+        }
         GridHelper.scrollToSelectedListRowStandard(this.getGridInstance(), rowData[this.domain.getKeyName()]);
         if (navigateToPage) {
             this.navToIdentificationTab();
@@ -303,6 +294,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.domain.initGridStateInfo();
         this.domain.gridStateInfo.listQueryInitiated = true;
         this.domain.isPivotGridUpdated = false;
+        this.domain.initiateQuery = true;
         this.loadGTMasterData(queryParams.params, queryParams.querySource);
     }
 
@@ -373,6 +365,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             this.domain.isPivotGridUpdated = isPivotGridQuery;
             this.domain.currentGridResults = gtMasterListGridData;
             this.domain.originalGridData = gtMasterListGridData;
+            this.routingListGridData = gtMasterListGridData;
             return Promise.resolve({
                 "data": gtMasterListGridData ?? [],
                 "totalCount": data.totalCount ?? 0
@@ -408,6 +401,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     openGtMassUpdateModal() {
+        this.selectedGtMasters = this.domain.getAllSelectedListRows();
         if (this.selectedGtMasters && this.selectedGtMasters.length) {
             showModal("#gtMasterMassUpdateModal");
         }

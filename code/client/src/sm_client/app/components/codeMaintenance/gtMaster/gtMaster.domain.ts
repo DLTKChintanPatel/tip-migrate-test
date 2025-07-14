@@ -148,6 +148,7 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
     wasRecordLockedbyOther?: boolean = false;
     gridSettings: any;
     query: QueryBuilderQueryType;
+    initiateQuery: boolean = false;
 
     constructor() {
         super();   
