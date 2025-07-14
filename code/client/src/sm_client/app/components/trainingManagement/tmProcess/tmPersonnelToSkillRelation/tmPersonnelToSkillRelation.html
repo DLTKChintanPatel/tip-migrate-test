@@ -67,8 +67,8 @@
                         <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
                             [lang]="vari[0]"
                             [currentGridState]="domain.gridStateInfo"
-                            [allowPrevious]="!isEditingRecord()"
-                            [allowNext]="!isEditingRecord()"
+                            [allowPrevious]="canNavigate()"
+                            [allowNext]="canNavigate()"
                             (onNavigation)="setDataOnNavigation($event)">
                         </tip-nav-bar>
                     </div>
