@@ -14,6 +14,7 @@ import com.tiptech.tipqaservices.dto.SaveRecordLockResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UnlockRecordLockRequestDTO;
 import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaweb.service.LockNotificationPublisher;
 import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -44,6 +45,9 @@ public class RecordLockingController {
     @Autowired
     private HttpSession httpSession;
 
+    @Autowired(required = false)
+    private LockNotificationPublisher lockNotificationPublisher;
+
     @RequestMapping(value = "/lockRecord", method = RequestMethod.PUT)
     public RecordLockingResponseDTO lockRecord(@RequestBody RecordLockingRequestDTO req) {
         RecordLockingResponseDTO response = null;
@@ -59,7 +63,10 @@ public class RecordLockingController {
                     String businessUnit = req.getBusinessUnit();
                     response = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit, false);
                     if (response.isSuccess()) {
-                        pushNotificationService.publish(req.getModuleCode() + req.getLockSN() + req.getBusinessUnit(), response.getLockStatus());
+                        //pushNotificationService.publish(req.getModuleCode() + req.getLockSN() + req.getBusinessUnit(), response.getLockStatus());
+                        if (lockNotificationPublisher != null) {
+                            lockNotificationPublisher.publishLockEvent(req.getModuleCode() + req.getLockSN() + req.getBusinessUnit(), response.getLockStatus());
+                        }
                     }
                 }
             }else{
