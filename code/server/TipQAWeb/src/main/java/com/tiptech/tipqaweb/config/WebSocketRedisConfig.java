@@ -13,7 +13,7 @@ public class WebSocketRedisConfig {
     @Value("${redis.enabled:true}")
     private boolean redisEnabled;
 
-    @Autowired
+    @Autowired(required = false)
     private RedisConnectionFactory redisConnectionFactory;
 
     @Bean
@@ -21,7 +21,7 @@ public class WebSocketRedisConfig {
         if (!redisEnabled || redisConnectionFactory == null) {
             return null;
         }
-
+        
         RedisMessageListenerContainer container = new RedisMessageListenerContainer();
         container.setConnectionFactory(redisConnectionFactory);
         

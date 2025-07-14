@@ -1,6 +1,7 @@
 package com.tiptech.tipqaweb.websocket;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.event.EventListener;
 import org.springframework.data.redis.listener.ChannelTopic;
@@ -24,11 +25,14 @@ public class DynamicRedisSubscriptionListener  implements ApplicationListener<Se
 
     private static final Logger logger = LogManager.getLogger(DynamicRedisSubscriptionListener.class);
 
-    @Autowired
+    @Autowired(required = false)
     private RedisMessageListenerContainer redisMessageListenerContainer;
 
-    @Autowired
+    @Autowired(required = false)
     private LockNotificationSubscriber lockNotificationSubscriber;
+
+    @Value("${redis.enabled:true}")
+    private boolean redisEnabled;
 
     private final Set<String> subscribedChannels = ConcurrentHashMap.newKeySet();
     private final Map<String, AtomicInteger> channelSubscriptionCount = new ConcurrentHashMap<>();
@@ -40,19 +44,25 @@ public class DynamicRedisSubscriptionListener  implements ApplicationListener<Se
         String destination = sha.getDestination(); // e.g., /topics/record-lock-channel
         String sessionId = sha.getSessionId();
         
-        System.out.println("Request to Subscribe Redis channel: " + destination + " for session: " + sessionId);
+        logger.debug("WebSocket subscription request: {} for session: {}", destination, sessionId);
+        
         if (destination != null && destination.startsWith("/topics/")) {
             String redisChannel = destination.replace("/topics/", "");
             
-            // Track session to channel mapping
+            // Track session to channel mapping (needed for cleanup regardless of Redis)
             sessionChannelMap.put(sessionId, redisChannel);
             
-            // Increment subscription count for this channel
-            channelSubscriptionCount.computeIfAbsent(redisChannel, k -> new AtomicInteger(0)).incrementAndGet();
-
-            if (subscribedChannels.add(redisChannel)) { // ensure we only subscribe once
-                redisMessageListenerContainer.addMessageListener(lockNotificationSubscriber, new ChannelTopic(redisChannel));
-                System.out.println("Subscribed to Redis channel: " + redisChannel);
+            if (redisEnabled && redisMessageListenerContainer != null && lockNotificationSubscriber != null) {
+                // Redis is enabled - use Redis pub/sub
+                channelSubscriptionCount.computeIfAbsent(redisChannel, k -> new AtomicInteger(0)).incrementAndGet();
+                
+                if (subscribedChannels.add(redisChannel)) { // ensure we only subscribe once
+                    redisMessageListenerContainer.addMessageListener(lockNotificationSubscriber, new ChannelTopic(redisChannel));
+                    logger.debug("Subscribed to Redis channel: {}", redisChannel);
+                }
+            } else {
+                // Redis is disabled - WebSocket subscriptions are handled directly by Spring WebSocket
+                logger.debug("Redis disabled - WebSocket subscription handled directly for: {}", destination);
             }
         }
     }
@@ -62,23 +72,29 @@ public class DynamicRedisSubscriptionListener  implements ApplicationListener<Se
         StompHeaderAccessor sha = StompHeaderAccessor.wrap(event.getMessage());
         String sessionId = sha.getSessionId();
         
-        System.out.println("Session unsubscribed: " + sessionId);
+        logger.debug("WebSocket session unsubscribed: {}", sessionId);
         
         // Get the channel this session was subscribed to
         String redisChannel = sessionChannelMap.remove(sessionId);
         if (redisChannel != null) {
-            AtomicInteger count = channelSubscriptionCount.get(redisChannel);
-            if (count != null) {
-                int remainingCount = count.decrementAndGet();
-                System.out.println("Remaining subscribers for channel " + redisChannel + ": " + remainingCount);
-                
-                // If no more subscribers, unsubscribe from Redis
-                if (remainingCount <= 0) {
-                    channelSubscriptionCount.remove(redisChannel);
-                    subscribedChannels.remove(redisChannel);
-                    redisMessageListenerContainer.removeMessageListener(lockNotificationSubscriber, new ChannelTopic(redisChannel));
-                    System.out.println("Unsubscribed from Redis channel: " + redisChannel);
+            if (redisEnabled && redisMessageListenerContainer != null && lockNotificationSubscriber != null) {
+                // Redis is enabled - handle Redis unsubscription
+                AtomicInteger count = channelSubscriptionCount.get(redisChannel);
+                if (count != null) {
+                    int remainingCount = count.decrementAndGet();
+                    logger.debug("Remaining Redis subscribers for channel {}: {}", redisChannel, remainingCount);
+                    
+                    // If no more subscribers, unsubscribe from Redis
+                    if (remainingCount <= 0) {
+                        channelSubscriptionCount.remove(redisChannel);
+                        subscribedChannels.remove(redisChannel);
+                        redisMessageListenerContainer.removeMessageListener(lockNotificationSubscriber, new ChannelTopic(redisChannel));
+                        logger.debug("Unsubscribed from Redis channel: {}", redisChannel);
+                    }
                 }
+            } else {
+                // Redis is disabled - WebSocket unsubscription handled automatically by Spring WebSocket
+                logger.debug("Redis disabled - WebSocket unsubscription handled directly for channel: {}", redisChannel);
             }
         }
     }

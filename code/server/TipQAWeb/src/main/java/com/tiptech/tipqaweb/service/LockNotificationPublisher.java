@@ -9,32 +9,49 @@ import org.springframework.stereotype.Service;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 @Service
 public class LockNotificationPublisher {
 
     private static final Logger logger = LogManager.getLogger(LockNotificationPublisher.class);
     
-    @Autowired
+    @Autowired(required = false)
     private RedisTemplate<String, Object> redisTemplate;
+
+    @Autowired
+    private PushNotificationService pushNotificationService;
 
     @Value("${redis.enabled:true}")
     private boolean redisEnabled;
 
     public void publishLockEvent(String topic, RecordLockStatusDTO statusDto) {
-        if (!redisEnabled || redisTemplate == null) {
-            logger.debug("Redis is disabled or not available, skipping lock event publication");
-            return;
+        if (redisEnabled && redisTemplate != null) {
+            // Use Redis pub/sub when enabled
+            try {
+                ObjectMapper objectMapper = new ObjectMapper();
+                objectMapper.configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);
+                String jsonMessage = objectMapper.writeValueAsString(statusDto);
+                redisTemplate.convertAndSend(topic, jsonMessage);
+                logger.debug("Published lock event to Redis topic: {} with status: {}", topic, statusDto);
+            } catch (Exception e) {
+                logger.error("Failed to publish lock event to Redis topic: {} with status: {}", topic, statusDto, e);
+                // Fallback to direct WebSocket when Redis fails
+                publishDirectWebSocket(topic, statusDto);
+            }
+        } else {
+            // Use direct WebSocket when Redis is disabled
+            logger.debug("Redis is disabled, using direct WebSocket for topic: {}", topic);
+            publishDirectWebSocket(topic, statusDto);
         }
+    }
 
+    private void publishDirectWebSocket(String topic, RecordLockStatusDTO statusDto) {
         try {
-            ObjectMapper objectMapper = new ObjectMapper();
-            objectMapper.configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);
-            String jsonMessage = objectMapper.writeValueAsString(statusDto);
-            redisTemplate.convertAndSend(topic, jsonMessage);
-            logger.debug("Published lock event to topic: {} with status: {}", topic, statusDto);
+            pushNotificationService.publish(topic, statusDto);
+            logger.debug("Published lock event directly to WebSocket: {} with status: {}", topic, statusDto);
         } catch (Exception e) {
-            logger.error("Failed to publish lock event to topic: {} with status: {}", topic, statusDto, e);
+            logger.error("Failed to publish lock event to WebSocket: {} with status: {}", topic, statusDto, e);
         }
     }
 }
