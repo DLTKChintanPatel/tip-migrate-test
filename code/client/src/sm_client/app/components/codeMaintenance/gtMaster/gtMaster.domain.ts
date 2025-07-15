@@ -96,8 +96,6 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
-    originalGridData: ExtendedGtMaster[];
-    currentGridResults: ExtendedGtMaster[];
     currentSelectedRecord: ExtendedGtMaster;
     activeRecords: boolean;
     isGtMasterRecReadOnly: boolean;
@@ -146,8 +144,6 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
     topicSubscribers: any[] = [];
     isRecordRefreshing?: boolean = false;
     wasRecordLockedbyOther?: boolean = false;
-    gridSettings: any;
-    query: QueryBuilderQueryType;
     initiateQuery: boolean = false;
 
     constructor() {
@@ -172,7 +168,6 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
     }
 
     clear() {
-        this.query = {};
     }
 
     initialize() {
@@ -182,8 +177,6 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
-        this.originalGridData = [];
-        this.currentGridResults = [];
         this.currentSelectedRecord = {};
         this.activeRecords = true;
         this.isGtMasterRecReadOnly = false;
@@ -250,19 +243,4 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
         return this.gtType;
     }
 
-    getGridSettings() {
-        return this.gridSettings;
-    }
-
-    setGridSettings(gridSettings) {
-        this.gridSettings = gridSettings;
-    }
-
-        setQuery(query: QueryBuilderQueryType): void {
-            this.query = query;
-        }
-    
-        getQuery(): QueryBuilderQueryType {
-            return this.query;
-        }
 }
