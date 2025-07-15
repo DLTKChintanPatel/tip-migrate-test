@@ -152,7 +152,6 @@ export class GtMasterService {
         );
     }
 
-
     getGtMasterListData(params: QueryRequestDTO) {
         return this.angularDataService.queryGtMaster(params).pipe(
             map(res => res.body)

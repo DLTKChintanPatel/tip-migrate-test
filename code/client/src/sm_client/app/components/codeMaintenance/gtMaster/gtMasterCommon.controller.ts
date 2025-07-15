@@ -119,7 +119,7 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     populateGtMasterDescList() {
         this.domain.gtDescriptionList = [];
-        this.domain.originalGridData.map((data) => {
+        this.domain.getListGridCurrentPageResults().map((data) => {
             this.addToGtMasterDescription(data.toolNumDesc);
         });
         this.sortGtMasterDescription();
@@ -203,17 +203,6 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 }
                                 this.addToGtMasterDescription(this.domain.gtMaster.toolNumDesc);
                                 this.sortGtMasterDescription();
-                                if (this.domain.newRecord == true) {
-                                    this.domain.originalGridData.push(this.domain.gtMaster);
-                                    this.domain.currentGridResults.push(this.domain.gtMaster);
-                                    this.domain.currentRecordIndex = (this.domain.currentGridResults.length - 1);
-                                } else {
-                                    let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-                                    if (index != -1) {
-                                        this.domain.originalGridData[index] = this.domain.gtMaster;
-                                    }
-                                    this.domain.currentGridResults[this.domain.currentRecordIndex] = this.domain.gtMaster;
-                                }
                                 //Reset the flags
                                 this.domain.saveCancel();
                                 this.checkIfSelectedGtMasterHasReadOnlyToolStatus();

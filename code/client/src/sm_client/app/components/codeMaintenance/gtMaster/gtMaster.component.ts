@@ -272,12 +272,11 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     allowPrev() {
-        return this.domain.saveDataDisable && this.domain.gridStateInfo.selectedHeaderRowIndex > 0;
+        return this.domain.saveDataDisable;
     }
 
     allowNext() {
-        const headerPageResults = this.domain.getListGridHeaderPageResults();
-        return this.domain.saveDataDisable && this.domain.gridStateInfo.selectedHeaderRowIndex < (headerPageResults.length - 1);
+        return this.domain.saveDataDisable;
     }
 
     areNavigationButtonsHidden(): boolean {
@@ -346,7 +345,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             warningMessage = this.vari[0].EMPTY_ASSET_NUMBER_WARNING_MESSAGE;
         }
         if(this.domain.copyWizardNewRecordAssetNumber !== this.getDefaultToolNum()) {
-            this.domain.originalGridData.forEach(element => {
+            this.domain.getListGridCurrentPageResults().forEach(element => {
                 if (element.toolNum === this.domain.copyWizardNewRecordAssetNumber.toUpperCase()) {
                     warningMessage = this.vari[0].DUPLICATE;
                 }

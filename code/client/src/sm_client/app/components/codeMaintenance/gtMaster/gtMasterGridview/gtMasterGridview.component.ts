@@ -39,6 +39,7 @@ import CustomStore from 'devextreme/data/custom_store';
 import { LoadResultObject } from "devextreme/common/data/custom-store";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { formatDate } from '@angular/common';
 
 @Component({
     selector: 'gt-master-grid-view',
@@ -133,7 +134,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         };
         this.domain.addCol.active = {
             "display": 'ACTIVE',
-            "val":     this.domain.getQuery()?.rStatus != "I"
+            "val":     this.domain.lastQuery?.rStatus != "I"
         };
 
         this.domain.queryArg = {
@@ -249,7 +250,6 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     getListGridConfigs(): TipGridConfig<ExtendedGtMaster> {
         let gridConfig = this.gtMasterListGridComponent.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
-        gridConfig.stateStoring = this.gtMasterListGridHelper.initGridStateStoring(this.domain.getGridSettings());
         gridConfig.toolbar = this.gtMasterListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, () => this.openPivotGrid()));
@@ -320,7 +320,6 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         }
         params.rStatus = this.domain.addCol.active.val ? 'A' : 'I';
         this.domain.lastQuery = params;
-        this.domain.setQuery(params);
         this.setupCustomStoreForQuery(params);
     }
     
@@ -332,10 +331,27 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         );
     }
     
+    formateDateProperty(gtMasterListGridData: ExtendedGtMaster[]) {
+        gtMasterListGridData.forEach(rowData => {
+            rowData.dateModified = dateToFrmtDate(rowData.dateModified);
+            rowData.lastActivityDate = dateToFrmtDate(rowData.lastActivityDate);
+            rowData.lastCalDate = dateToFrmtDate(rowData.lastCalDate);
+            rowData.calDueDate = dateToFrmtDate(rowData.calDueDate);
+            rowData.purchaseDate = dateToFrmtDate(rowData.purchaseDate);
+            rowData.contractAuthDate = dateToFrmtDate(rowData.contractAuthDate);
+            rowData.contractPostDate = dateToFrmtDate(rowData.contractPostDate);
+            rowData.invDate = frmtDateToDate(rowData.invDate);
+            rowData.invRefDocDate = frmtDateToDate(rowData.invRefDocDate);
+            rowData.invPostDate = dateToFrmtDate(rowData.invPostDate);
+            rowData.dateService = dateToFrmtDate(rowData.dateService);
+            rowData.dueDate = dateToFrmtDate(rowData.dueDate);
+            rowData.freqChangeDate = dateToFrmtDate(rowData.freqChangeDate);
+            rowData.recalcCalStatusDate = dateToFrmtDate(rowData.recalcCalStatusDate);
+            rowData.pmDueDate = dateToFrmtDate(rowData.pmDueDate);
+        });
+        return gtMasterListGridData;
+    }
     performGtMasterListQuery(params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
-        if (params) {
-            this.domain.query = lodash.cloneDeep(params);
-        }
         return firstValueFrom(this.gtMasterGridViewService.getGtMasterListData(params as QueryRequestDTO))
         .then((data) => {
             let gtMasterListGridData: ExtendedGtMaster[] = data.gtMasterResponseList ?? [];
@@ -343,28 +359,10 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (!isPivotGridQuery && !params.exportingData) {
                this.loadGTAssetTransData(params);
-                gtMasterListGridData.forEach(rowData => {
-                    rowData.dateModified = dateToFrmtDate(rowData.dateModified);
-                    rowData.lastActivityDate = dateToFrmtDate(rowData.lastActivityDate);
-                    rowData.lastCalDate = dateToFrmtDate(rowData.lastCalDate);
-                    rowData.calDueDate = dateToFrmtDate(rowData.calDueDate);
-                    rowData.purchaseDate = dateToFrmtDate(rowData.purchaseDate);
-                    rowData.contractAuthDate = dateToFrmtDate(rowData.contractAuthDate);
-                    rowData.contractPostDate = dateToFrmtDate(rowData.contractPostDate);
-                    rowData.invDate = frmtDateToDate(rowData.invDate);
-                    rowData.invRefDocDate = frmtDateToDate(rowData.invRefDocDate);
-                    rowData.invPostDate = dateToFrmtDate(rowData.invPostDate);
-                    rowData.dateService = dateToFrmtDate(rowData.dateService);
-                    rowData.dueDate = dateToFrmtDate(rowData.dueDate);
-                    rowData.freqChangeDate = dateToFrmtDate(rowData.freqChangeDate);
-                    rowData.recalcCalStatusDate = dateToFrmtDate(rowData.recalcCalStatusDate);
-                    rowData.pmDueDate = dateToFrmtDate(rowData.pmDueDate);
-                });
-                this.populateGtMasterDescList();
+               gtMasterListGridData = this.formateDateProperty(gtMasterListGridData);
+               this.populateGtMasterDescList();
             }
             this.domain.isPivotGridUpdated = isPivotGridQuery;
-            this.domain.currentGridResults = gtMasterListGridData;
-            this.domain.originalGridData = gtMasterListGridData;
             this.routingListGridData = gtMasterListGridData;
             return Promise.resolve({
                 "data": gtMasterListGridData ?? [],
