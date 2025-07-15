@@ -225,10 +225,14 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.setDeletionPerformed(true, this.domain.headerToolNum);
-                    this.uiRouter.stateService.go(gtMasterGridViewState.name, {}, {"reload": gtMasterGridViewState.name});
+                    this.reloadScreenAfterDeleteOrReactivate();
                 }
             });
+    }
+
+    reloadScreenAfterDeleteOrReactivate() {
+        this.domain.setDeletionPerformed(true, this.domain.headerToolNum);
+        this.uiRouter.stateService.go(gtMasterGridViewState.name, {}, {"reload": gtMasterGridViewState.name});
     }
 
     reactivateSegment() {
@@ -253,8 +257,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                 } else if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.setDeletionPerformed(true, this.domain.headerToolNum);
-                    this.uiRouter.stateService.go(gtMasterGridViewState.name, {}, {"reload": gtMasterGridViewState.name});
+                    this.reloadScreenAfterDeleteOrReactivate();
                 }
             });
     }
