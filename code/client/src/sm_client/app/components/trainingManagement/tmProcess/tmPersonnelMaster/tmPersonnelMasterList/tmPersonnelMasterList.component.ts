@@ -157,11 +157,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
 
     async performTmPersonnelMasterQuery(params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
         try {
-            $log.info(`performTmPersonnelMasterQuery start: ${new Date().getTime() - this.domain.startMs}`);
             const data = await firstValueFrom(this.tmPersonnelMasterListService.listPersonnelMaster(params));
-            $log.info(`performTmPersonnelMasterQuery received: ${new Date().getTime() - this.domain.startMs}`);
-            $log.info('performTmPersonnelMasterQuery: ', data);
-            
             let tmPersonnelMasterGridData: TmPersonnelDTO[] = data.tmPersonnelDTO ?? [];
             
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
