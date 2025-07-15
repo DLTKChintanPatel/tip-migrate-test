@@ -35,7 +35,7 @@ export class TmPersonnelToSkillRelationDomain extends PaginatedGridDomain<Extend
     modifiedCritRecord: ExtendedPersonnelToSkillRelationObject;
     tmSkillRelationListData: SkillRelationRecord[];
 
-    private readonly rowKeyPropertyName = 'pisn';
+    private readonly ROW_KEY_PROPERTY_NAME = 'pisn';
 
     constructor() {
         super();
@@ -79,6 +79,6 @@ export class TmPersonnelToSkillRelationDomain extends PaginatedGridDomain<Extend
     }
 
     getRowKeyPropertyName(): string {
-        return this.rowKeyPropertyName;
+        return this.ROW_KEY_PROPERTY_NAME;
     }
 }
