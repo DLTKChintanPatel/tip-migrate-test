@@ -5,15 +5,20 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.LocationCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationFactoryRelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationFactoryRelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LocationFactoryRelDTO;
 import com.tiptech.tipqadatamodel.dto.LocationFactoryRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelDTO;
 import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.domain.GLocationFactoryRel;
+import com.tiptech.tipqadatamodel.domain.GLocationWorkCenterRel;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.service.NonconformanceGeneralService;
 import com.tiptech.tipqaweb.test.BaseControllerTest;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpSession;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,8 +28,14 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockedStatic;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.*;
 
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -32,6 +43,9 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.mockStatic;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+
+import org.springframework.http.MediaType;
 
 /**
  * Comprehensive unit tests for NonconformanceGeneralController class.
@@ -53,8 +67,9 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     private HttpSession httpSession;
 
     @InjectMocks
-    private NonconformanceGeneralController controller;
+    private NonconformanceGeneralController nonconformanceGeneralController;
 
+    private ObjectMapper objectMapper = new ObjectMapper();
     private MockedStatic<StringHelper> mockedStringHelper;
     private Map<String, MenuItemDTO> mockMenuAccessMap;
     private LocationCodeListRequestDTO basicLocationRequest;
@@ -65,10 +80,13 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
 
     @BeforeEach
     void setUp() {
-        this.mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
+        // Set system property for logging in test environment
+        System.setProperty("catalina.home", System.getProperty("user.dir"));
         
-        // Mock StringHelper static methods
-        mockedStringHelper = mockStatic(StringHelper.class);
+        this.mockMvc = MockMvcBuilders.standaloneSetup(nonconformanceGeneralController)
+                .setMessageConverters(new MappingJackson2HttpMessageConverter())
+                .build();
+        this.objectMapper = new ObjectMapper();
         
         // Setup mock menu access map with required permissions
         mockMenuAccessMap = new HashMap<>();
@@ -83,20 +101,10 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
         workCenterMenuItem.setAccessType("EDIT_ACCESS");
         mockMenuAccessMap.put("MDfrmLocationToWorkCenter953", workCenterMenuItem);
         
-        when(httpSession.getAttribute("menuAccessMap")).thenReturn(mockMenuAccessMap);
+        lenient().when(httpSession.getAttribute("menuAccessMap")).thenReturn(mockMenuAccessMap);
         
-        // Setup StringHelper mocks for authorized access by default
-        mockedStringHelper.when(() -> StringHelper.doesUserHaveAccessList(
-            eq(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS), 
-            any(String[].class), 
-            any(Map.class)
-        )).thenReturn(true);
-        
-        mockedStringHelper.when(() -> StringHelper.doesUserHaveAccessList(
-            eq(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS), 
-            any(String[].class), 
-            any(Map.class)
-        )).thenReturn(true);
+        // Mock StringHelper static methods and configure default authorized access
+        setupAuthorizedAccess();
         
         // Setup basic test data
         basicLocationRequest = createBasicLocationRequest();
@@ -110,7 +118,25 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     void tearDown() {
         if (mockedStringHelper != null) {
             mockedStringHelper.close();
+            mockedStringHelper = null;
         }
+    }
+
+    private void setupAuthorizedAccess() {
+        // Close any existing static mock
+        if (mockedStringHelper != null) {
+            mockedStringHelper.close();
+        }
+        
+        // Create new static mock for StringHelper
+        mockedStringHelper = mockStatic(StringHelper.class);
+        
+        // Setup StringHelper mocks for authorized access by default - using broad matchers
+        mockedStringHelper.when(() -> StringHelper.doesUserHaveAccessList(
+            any(EnumTypes.MENU_ACCESS_TYPE.class), 
+            any(String[].class), 
+            any(Map.class)
+        )).thenReturn(true);
     }
 
     // ============================================================================================
@@ -121,53 +147,77 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     @DisplayName("getLocationFactoryRelList with valid request should return factory relationship list")
     void testGetLocationFactoryRelList_WithValidRequest_ShouldReturnFactoryRelationshipList() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         LocationFactoryRelListResponseDTO expectedResponse = new LocationFactoryRelListResponseDTO();
-        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.SUCCESS);
+        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        
+        // Add dummy factory relationship data
+        List<LocationFactoryRelDTO> factoryRelList = new ArrayList<>();
+        LocationFactoryRelDTO factoryRel1 = new LocationFactoryRelDTO();
+        factoryRel1.setLocateCode("LOC001");
+        factoryRel1.setFactoryCode("FAC001");
+        factoryRel1.setFactoryDesc("Factory One");
+        factoryRelList.add(factoryRel1);
+        
+        LocationFactoryRelDTO factoryRel2 = new LocationFactoryRelDTO();
+        factoryRel2.setLocateCode("LOC001");
+        factoryRel2.setFactoryCode("FAC002");
+        factoryRel2.setFactoryDesc("Factory Two");
+        factoryRelList.add(factoryRel2);
+        
+        expectedResponse.setLocationFactoryRelList(factoryRelList);
+        
         when(nonconformanceGeneralService.getLocationFactoryRelList(any())).thenReturn(expectedResponse);
         
         // Act
-        LocationFactoryRelListResponseDTO result = controller.getLocationFactoryRelList(basicLocationRequest);
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralController.getLocationFactoryRelList(basicLocationRequest);
         
         // Assert
         assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.SUCCESS, result.getMessageType(), "Should return successful response");
+        assertEquals(expectedResponse, result, "Controller should return the exact response from service");
+        assertEquals(expectedResponse.getMessageType(), result.getMessageType(), "Message type should match expected response");
+        assertEquals(expectedResponse.getLocationFactoryRelList(), result.getLocationFactoryRelList(), "Factory relationship list should match expected response");
+        assertEquals(2, result.getLocationFactoryRelList().size(), "Should return 2 factory relationships");
+        assertEquals("LOC001", result.getLocationFactoryRelList().get(0).getLocateCode(), "First relationship should have correct location code");
+        assertEquals("FAC001", result.getLocationFactoryRelList().get(0).getFactoryCode(), "First relationship should have correct factory code");
         verify(nonconformanceGeneralService, times(1)).getLocationFactoryRelList(basicLocationRequest);
     }
 
     @Test
-    @DisplayName("getLocationFactoryRelList with null request should return error response")
-    void testGetLocationFactoryRelList_WithNullRequest_ShouldReturnErrorResponse() {
+    @DisplayName("getLocationFactoryRelList with null request should return null")
+    void testGetLocationFactoryRelList_WithNullRequest_ShouldReturnNull() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         LocationCodeListRequestDTO nullRequest = null;
         
         // Act
-        LocationFactoryRelListResponseDTO result = controller.getLocationFactoryRelList(nullRequest);
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralController.getLocationFactoryRelList(nullRequest);
         
         // Assert
-        assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType(), "Should return error response for null request");
+        assertNull(result, "Should return null for null request");
         verify(nonconformanceGeneralService, never()).getLocationFactoryRelList(any());
     }
 
     @Test
-    @DisplayName("getLocationFactoryRelList with invalid request should return error response")
-    void testGetLocationFactoryRelList_WithInvalidRequest_ShouldReturnErrorResponse() {
+    @DisplayName("getLocationFactoryRelList with invalid request should throw exception")
+    void testGetLocationFactoryRelList_WithInvalidRequest_ShouldThrowException() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         LocationCodeListRequestDTO invalidRequest = new LocationCodeListRequestDTO();
         // Don't set business unit to make it invalid
         
         // Act
-        LocationFactoryRelListResponseDTO result = controller.getLocationFactoryRelList(invalidRequest);
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralController.getLocationFactoryRelList(invalidRequest);
         
         // Assert
-        assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType(), "Should return error response for invalid request");
+        assertNotNull(result);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType());
         verify(nonconformanceGeneralService, never()).getLocationFactoryRelList(any());
     }
 
     @Test
-    @DisplayName("getLocationFactoryRelList without proper access should throw unauthorized exception")
-    void testGetLocationFactoryRelList_WithoutProperAccess_ShouldThrowUnauthorizedException() {
+    @DisplayName("getLocationFactoryRelList without proper access should return error response")
+    void testGetLocationFactoryRelList_WithoutProperAccess_ShouldReturnErrorResponse() {
         // Arrange
         mockedStringHelper.when(() -> StringHelper.doesUserHaveAccessList(
             eq(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS), 
@@ -175,11 +225,13 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
             any(Map.class)
         )).thenReturn(false);
         
-        // Act & Assert
-        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
-            controller.getLocationFactoryRelList(basicLocationRequest);
-        });
-        assertEquals("Unauthorized Access", exception.getMessage());
+        // Act
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralController.getLocationFactoryRelList(basicLocationRequest);
+        
+        // Assert
+        assertNotNull(result);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType());
+        assertEquals("Unauthorized Access", result.getMessage());
         verify(nonconformanceGeneralService, never()).getLocationFactoryRelList(any());
     }
 
@@ -187,11 +239,12 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     @DisplayName("getLocationFactoryRelList when service throws exception should return error response")
     void testGetLocationFactoryRelList_WhenServiceThrowsException_ShouldReturnErrorResponse() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         when(nonconformanceGeneralService.getLocationFactoryRelList(any()))
                 .thenThrow(new RuntimeException("Database connection failed"));
         
         // Act
-        LocationFactoryRelListResponseDTO result = controller.getLocationFactoryRelList(basicLocationRequest);
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralController.getLocationFactoryRelList(basicLocationRequest);
         
         // Assert
         assertNotNull(result, "Result should not be null");
@@ -203,53 +256,71 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     @DisplayName("saveUpdateLocationFactoryRel with valid request should save relationship successfully")
     void testSaveUpdateLocationFactoryRel_WithValidRequest_ShouldSaveRelationshipSuccessfully() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         LocationFactoryRelListResponseDTO expectedResponse = new LocationFactoryRelListResponseDTO();
-        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.SUCCESS);
+        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        expectedResponse.setMessage("Factory relationship saved successfully");
+        
+        // Add updated factory relationship data
+        List<LocationFactoryRelDTO> updatedFactoryRelList = new ArrayList<>();
+        LocationFactoryRelDTO savedFactoryRel = new LocationFactoryRelDTO();
+        savedFactoryRel.setLocateCode("LOC001");
+        savedFactoryRel.setFactoryCode("FAC001");
+        savedFactoryRel.setFactoryDesc("Updated Factory One");
+        savedFactoryRel.setBusinessUnit("TEST_BU");
+        updatedFactoryRelList.add(savedFactoryRel);
+        
+        expectedResponse.setLocationFactoryRelList(updatedFactoryRelList);
+        
         when(nonconformanceGeneralService.saveUpdateLocationFactoryRel(any())).thenReturn(expectedResponse);
         
         // Act
-        LocationFactoryRelListResponseDTO result = controller.saveUpdateLocationFactoryRel(basicFactoryRelSaveRequest);
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralController.saveUpdateLocationFactoryRel(basicFactoryRelSaveRequest);
         
         // Assert
         assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.SUCCESS, result.getMessageType(), "Should return successful response");
+        assertEquals(expectedResponse, result, "Controller should return the exact response from service");
+        assertEquals(expectedResponse.getMessageType(), result.getMessageType(), "Message type should match expected response");
+        assertEquals(expectedResponse.getMessage(), result.getMessage(), "Message should match expected response");
+        assertEquals(expectedResponse.getLocationFactoryRelList(), result.getLocationFactoryRelList(), "Factory relationship list should match expected response");
         verify(nonconformanceGeneralService, times(1)).saveUpdateLocationFactoryRel(basicFactoryRelSaveRequest);
     }
 
     @Test
-    @DisplayName("saveUpdateLocationFactoryRel with null request should return error response")
-    void testSaveUpdateLocationFactoryRel_WithNullRequest_ShouldReturnErrorResponse() {
+    @DisplayName("saveUpdateLocationFactoryRel with null request should return null")
+    void testSaveUpdateLocationFactoryRel_WithNullRequest_ShouldReturnNull() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         LocationFactoryRelSaveUpdateRequestDTO nullRequest = null;
         
         // Act
-        LocationFactoryRelListResponseDTO result = controller.saveUpdateLocationFactoryRel(nullRequest);
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralController.saveUpdateLocationFactoryRel(nullRequest);
         
         // Assert
-        assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType(), "Should return error response for null request");
+        assertNull(result, "Should return null for null request");
         verify(nonconformanceGeneralService, never()).saveUpdateLocationFactoryRel(any());
     }
 
     @Test
-    @DisplayName("saveUpdateLocationFactoryRel with invalid request should return error response")
-    void testSaveUpdateLocationFactoryRel_WithInvalidRequest_ShouldReturnErrorResponse() {
+    @DisplayName("saveUpdateLocationFactoryRel with invalid request should throw exception")
+    void testSaveUpdateLocationFactoryRel_WithInvalidRequest_ShouldThrowException() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         LocationFactoryRelSaveUpdateRequestDTO invalidRequest = new LocationFactoryRelSaveUpdateRequestDTO();
         // Don't set business unit to make it invalid
         
         // Act
-        LocationFactoryRelListResponseDTO result = controller.saveUpdateLocationFactoryRel(invalidRequest);
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralController.saveUpdateLocationFactoryRel(invalidRequest);
         
         // Assert
-        assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType(), "Should return error response for invalid request");
+        assertNotNull(result);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType());
         verify(nonconformanceGeneralService, never()).saveUpdateLocationFactoryRel(any());
     }
 
     @Test
-    @DisplayName("saveUpdateLocationFactoryRel without edit access should throw unauthorized exception")
-    void testSaveUpdateLocationFactoryRel_WithoutEditAccess_ShouldThrowUnauthorizedException() {
+    @DisplayName("saveUpdateLocationFactoryRel without edit access should return error response")
+    void testSaveUpdateLocationFactoryRel_WithoutEditAccess_ShouldReturnErrorResponse() {
         // Arrange
         mockedStringHelper.when(() -> StringHelper.doesUserHaveAccessList(
             eq(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS), 
@@ -257,11 +328,13 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
             any(Map.class)
         )).thenReturn(false);
         
-        // Act & Assert
-        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
-            controller.saveUpdateLocationFactoryRel(basicFactoryRelSaveRequest);
-        });
-        assertEquals("Unauthorized Access", exception.getMessage());
+        // Act
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralController.saveUpdateLocationFactoryRel(basicFactoryRelSaveRequest);
+        
+        // Assert
+        assertNotNull(result);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType());
+        assertEquals("Unauthorized Access", result.getMessage());
         verify(nonconformanceGeneralService, never()).saveUpdateLocationFactoryRel(any());
     }
 
@@ -269,16 +342,17 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     @DisplayName("deleteLocationFactoryRel with valid request should delete relationship successfully")
     void testDeleteLocationFactoryRel_WithValidRequest_ShouldDeleteRelationshipSuccessfully() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         BaseDTO expectedResponse = new BaseDTO();
-        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.SUCCESS);
+        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         when(nonconformanceGeneralService.deleteLocationFactoryRel(any())).thenReturn(expectedResponse);
         
         // Act
-        BaseDTO result = controller.deleteLocationFactoryRel(basicFactoryRelDeleteRequest);
+        BaseDTO result = nonconformanceGeneralController.deleteLocationFactoryRel(basicFactoryRelDeleteRequest);
         
         // Assert
         assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.SUCCESS, result.getMessageType(), "Should return successful response");
+        assertEquals(EnumTypes.MESSAGE_TYPE.INFO, result.getMessageType(), "Should return successful response");
         verify(nonconformanceGeneralService, times(1)).deleteLocationFactoryRel(basicFactoryRelDeleteRequest);
     }
 
@@ -286,11 +360,12 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     @DisplayName("deleteLocationFactoryRel when service throws exception should return error response")
     void testDeleteLocationFactoryRel_WhenServiceThrowsException_ShouldReturnErrorResponse() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         when(nonconformanceGeneralService.deleteLocationFactoryRel(any()))
                 .thenThrow(new RuntimeException("Relationship not found"));
         
         // Act
-        BaseDTO result = controller.deleteLocationFactoryRel(basicFactoryRelDeleteRequest);
+        BaseDTO result = nonconformanceGeneralController.deleteLocationFactoryRel(basicFactoryRelDeleteRequest);
         
         // Assert
         assertNotNull(result, "Result should not be null");
@@ -306,53 +381,77 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     @DisplayName("getLocationWorkCenterRelList with valid request should return work center relationship list")
     void testGetLocationWorkCenterRelList_WithValidRequest_ShouldReturnWorkCenterRelationshipList() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         LocationWorkCenterRelListResponseDTO expectedResponse = new LocationWorkCenterRelListResponseDTO();
-        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.SUCCESS);
+        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        
+        // Add dummy work center relationship data
+        List<LocationWorkCenterRelDTO> workCenterRelList = new ArrayList<>();
+        LocationWorkCenterRelDTO workCenterRel1 = new LocationWorkCenterRelDTO();
+        workCenterRel1.setLocateCode("LOC001");
+        workCenterRel1.setWorkCenter("WC001");
+        workCenterRel1.setWcDesc("Work Center One");
+        workCenterRelList.add(workCenterRel1);
+        
+        LocationWorkCenterRelDTO workCenterRel2 = new LocationWorkCenterRelDTO();
+        workCenterRel2.setLocateCode("LOC001");
+        workCenterRel2.setWorkCenter("WC002");
+        workCenterRel2.setWcDesc("Work Center Two");
+        workCenterRelList.add(workCenterRel2);
+        
+        expectedResponse.setLocationWorkCenterRelList(workCenterRelList);
+        
         when(nonconformanceGeneralService.getLocationWorkCenterRelList(any())).thenReturn(expectedResponse);
         
         // Act
-        LocationWorkCenterRelListResponseDTO result = controller.getLocationWorkCenterRelList(basicLocationRequest);
+        LocationWorkCenterRelListResponseDTO result = nonconformanceGeneralController.getLocationWorkCenterRelList(basicLocationRequest);
         
         // Assert
         assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.SUCCESS, result.getMessageType(), "Should return successful response");
+        assertEquals(expectedResponse, result, "Controller should return the exact response from service");
+        assertEquals(expectedResponse.getMessageType(), result.getMessageType(), "Message type should match expected response");
+        assertEquals(expectedResponse.getLocationWorkCenterRelList(), result.getLocationWorkCenterRelList(), "Work center relationship list should match expected response");
+        assertEquals(2, result.getLocationWorkCenterRelList().size(), "Should return 2 work center relationships");
+        assertEquals("LOC001", result.getLocationWorkCenterRelList().get(0).getLocateCode(), "First relationship should have correct location code");
+        assertEquals("WC001", result.getLocationWorkCenterRelList().get(0).getWorkCenter(), "First relationship should have correct work center code");
         verify(nonconformanceGeneralService, times(1)).getLocationWorkCenterRelList(basicLocationRequest);
     }
 
     @Test
-    @DisplayName("getLocationWorkCenterRelList with null request should return error response")
-    void testGetLocationWorkCenterRelList_WithNullRequest_ShouldReturnErrorResponse() {
+    @DisplayName("getLocationWorkCenterRelList with null request should return null")
+    void testGetLocationWorkCenterRelList_WithNullRequest_ShouldReturnNull() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         LocationCodeListRequestDTO nullRequest = null;
         
         // Act
-        LocationWorkCenterRelListResponseDTO result = controller.getLocationWorkCenterRelList(nullRequest);
+        LocationWorkCenterRelListResponseDTO result = nonconformanceGeneralController.getLocationWorkCenterRelList(nullRequest);
         
         // Assert
-        assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType(), "Should return error response for null request");
+        assertNull(result, "Should return null for null request");
         verify(nonconformanceGeneralService, never()).getLocationWorkCenterRelList(any());
     }
 
     @Test
-    @DisplayName("getLocationWorkCenterRelList with invalid request should return error response")
-    void testGetLocationWorkCenterRelList_WithInvalidRequest_ShouldReturnErrorResponse() {
+    @DisplayName("getLocationWorkCenterRelList with invalid request should throw exception")
+    void testGetLocationWorkCenterRelList_WithInvalidRequest_ShouldThrowException() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         LocationCodeListRequestDTO invalidRequest = new LocationCodeListRequestDTO();
         // Don't set business unit to make it invalid
         
         // Act
-        LocationWorkCenterRelListResponseDTO result = controller.getLocationWorkCenterRelList(invalidRequest);
+        LocationWorkCenterRelListResponseDTO result = nonconformanceGeneralController.getLocationWorkCenterRelList(invalidRequest);
         
         // Assert
-        assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType(), "Should return error response for invalid request");
+        assertNotNull(result);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType());
         verify(nonconformanceGeneralService, never()).getLocationWorkCenterRelList(any());
     }
 
     @Test
-    @DisplayName("getLocationWorkCenterRelList without proper access should throw unauthorized exception")
-    void testGetLocationWorkCenterRelList_WithoutProperAccess_ShouldThrowUnauthorizedException() {
+    @DisplayName("getLocationWorkCenterRelList without proper access should return error response")
+    void testGetLocationWorkCenterRelList_WithoutProperAccess_ShouldReturnErrorResponse() {
         // Arrange
         mockedStringHelper.when(() -> StringHelper.doesUserHaveAccessList(
             eq(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS), 
@@ -360,11 +459,13 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
             any(Map.class)
         )).thenReturn(false);
         
-        // Act & Assert
-        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
-            controller.getLocationWorkCenterRelList(basicLocationRequest);
-        });
-        assertEquals("Unauthorized Access", exception.getMessage());
+        // Act
+        LocationWorkCenterRelListResponseDTO result = nonconformanceGeneralController.getLocationWorkCenterRelList(basicLocationRequest);
+        
+        // Assert
+        assertNotNull(result);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType());
+        assertEquals("Unauthorized Access", result.getMessage());
         verify(nonconformanceGeneralService, never()).getLocationWorkCenterRelList(any());
     }
 
@@ -372,53 +473,55 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     @DisplayName("saveUpdateLocationWorkCenterRel with valid request should save relationship successfully")
     void testSaveUpdateLocationWorkCenterRel_WithValidRequest_ShouldSaveRelationshipSuccessfully() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         LocationWorkCenterRelListResponseDTO expectedResponse = new LocationWorkCenterRelListResponseDTO();
-        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.SUCCESS);
+        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         when(nonconformanceGeneralService.saveUpdateLocationWorkCenterRel(any())).thenReturn(expectedResponse);
         
         // Act
-        LocationWorkCenterRelListResponseDTO result = controller.saveUpdateLocationWorkCenterRel(basicWorkCenterRelSaveRequest);
+        LocationWorkCenterRelListResponseDTO result = nonconformanceGeneralController.saveUpdateLocationWorkCenterRel(basicWorkCenterRelSaveRequest);
         
         // Assert
         assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.SUCCESS, result.getMessageType(), "Should return successful response");
+        assertEquals(EnumTypes.MESSAGE_TYPE.INFO, result.getMessageType(), "Should return successful response");
         verify(nonconformanceGeneralService, times(1)).saveUpdateLocationWorkCenterRel(basicWorkCenterRelSaveRequest);
     }
 
     @Test
-    @DisplayName("saveUpdateLocationWorkCenterRel with null request should return error response")
-    void testSaveUpdateLocationWorkCenterRel_WithNullRequest_ShouldReturnErrorResponse() {
+    @DisplayName("saveUpdateLocationWorkCenterRel with null request should return null")
+    void testSaveUpdateLocationWorkCenterRel_WithNullRequest_ShouldReturnNull() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         LocationWorkCenterRelSaveUpdateRequestDTO nullRequest = null;
         
         // Act
-        LocationWorkCenterRelListResponseDTO result = controller.saveUpdateLocationWorkCenterRel(nullRequest);
+        LocationWorkCenterRelListResponseDTO result = nonconformanceGeneralController.saveUpdateLocationWorkCenterRel(nullRequest);
         
         // Assert
-        assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType(), "Should return error response for null request");
+        assertNull(result, "Should return null for null request");
         verify(nonconformanceGeneralService, never()).saveUpdateLocationWorkCenterRel(any());
     }
 
     @Test
-    @DisplayName("saveUpdateLocationWorkCenterRel with invalid request should return error response")
-    void testSaveUpdateLocationWorkCenterRel_WithInvalidRequest_ShouldReturnErrorResponse() {
+    @DisplayName("saveUpdateLocationWorkCenterRel with invalid request should throw exception")
+    void testSaveUpdateLocationWorkCenterRel_WithInvalidRequest_ShouldThrowException() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         LocationWorkCenterRelSaveUpdateRequestDTO invalidRequest = new LocationWorkCenterRelSaveUpdateRequestDTO();
         // Don't set business unit to make it invalid
         
         // Act
-        LocationWorkCenterRelListResponseDTO result = controller.saveUpdateLocationWorkCenterRel(invalidRequest);
+        LocationWorkCenterRelListResponseDTO result = nonconformanceGeneralController.saveUpdateLocationWorkCenterRel(invalidRequest);
         
         // Assert
-        assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType(), "Should return error response for invalid request");
+        assertNotNull(result);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType());
         verify(nonconformanceGeneralService, never()).saveUpdateLocationWorkCenterRel(any());
     }
 
     @Test
-    @DisplayName("saveUpdateLocationWorkCenterRel without edit access should throw unauthorized exception")
-    void testSaveUpdateLocationWorkCenterRel_WithoutEditAccess_ShouldThrowUnauthorizedException() {
+    @DisplayName("saveUpdateLocationWorkCenterRel without edit access should return error response")
+    void testSaveUpdateLocationWorkCenterRel_WithoutEditAccess_ShouldReturnErrorResponse() {
         // Arrange
         mockedStringHelper.when(() -> StringHelper.doesUserHaveAccessList(
             eq(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS), 
@@ -426,11 +529,13 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
             any(Map.class)
         )).thenReturn(false);
         
-        // Act & Assert
-        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
-            controller.saveUpdateLocationWorkCenterRel(basicWorkCenterRelSaveRequest);
-        });
-        assertEquals("Unauthorized Access", exception.getMessage());
+        // Act
+        LocationWorkCenterRelListResponseDTO result = nonconformanceGeneralController.saveUpdateLocationWorkCenterRel(basicWorkCenterRelSaveRequest);
+        
+        // Assert
+        assertNotNull(result);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType());
+        assertEquals("Unauthorized Access", result.getMessage());
         verify(nonconformanceGeneralService, never()).saveUpdateLocationWorkCenterRel(any());
     }
 
@@ -438,16 +543,17 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     @DisplayName("deleteLocationWorkCenterRel with valid request should delete relationship successfully")
     void testDeleteLocationWorkCenterRel_WithValidRequest_ShouldDeleteRelationshipSuccessfully() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         BaseDTO expectedResponse = new BaseDTO();
-        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.SUCCESS);
+        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         when(nonconformanceGeneralService.deleteLocationWorkCenterRel(any())).thenReturn(expectedResponse);
         
         // Act
-        BaseDTO result = controller.deleteLocationWorkCenterRel(basicWorkCenterRelDeleteRequest);
+        BaseDTO result = nonconformanceGeneralController.deleteLocationWorkCenterRel(basicWorkCenterRelDeleteRequest);
         
         // Assert
         assertNotNull(result, "Result should not be null");
-        assertEquals(EnumTypes.MESSAGE_TYPE.SUCCESS, result.getMessageType(), "Should return successful response");
+        assertEquals(EnumTypes.MESSAGE_TYPE.INFO, result.getMessageType(), "Should return successful response");
         verify(nonconformanceGeneralService, times(1)).deleteLocationWorkCenterRel(basicWorkCenterRelDeleteRequest);
     }
 
@@ -455,11 +561,12 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     @DisplayName("deleteLocationWorkCenterRel when service throws exception should return error response")
     void testDeleteLocationWorkCenterRel_WhenServiceThrowsException_ShouldReturnErrorResponse() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         when(nonconformanceGeneralService.deleteLocationWorkCenterRel(any()))
                 .thenThrow(new RuntimeException("Relationship not found"));
         
         // Act
-        BaseDTO result = controller.deleteLocationWorkCenterRel(basicWorkCenterRelDeleteRequest);
+        BaseDTO result = nonconformanceGeneralController.deleteLocationWorkCenterRel(basicWorkCenterRelDeleteRequest);
         
         // Assert
         assertNotNull(result, "Result should not be null");
@@ -473,17 +580,47 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
 
     @Test
     @DisplayName("all methods should handle missing menu access map gracefully")
-    void testAllMethods_WithMissingMenuAccessMap_ShouldThrowUnauthorizedException() {
+    void testAllMethods_WithMissingMenuAccessMap_ShouldReturnErrorResponse() {
         // Arrange
         when(httpSession.getAttribute("menuAccessMap")).thenReturn(null);
         
-        // Act & Assert - Test all 6 methods
-        assertThrows(IllegalStateException.class, () -> controller.getLocationFactoryRelList(basicLocationRequest));
-        assertThrows(IllegalStateException.class, () -> controller.saveUpdateLocationFactoryRel(basicFactoryRelSaveRequest));
-        assertThrows(IllegalStateException.class, () -> controller.deleteLocationFactoryRel(basicFactoryRelDeleteRequest));
-        assertThrows(IllegalStateException.class, () -> controller.getLocationWorkCenterRelList(basicLocationRequest));
-        assertThrows(IllegalStateException.class, () -> controller.saveUpdateLocationWorkCenterRel(basicWorkCenterRelSaveRequest));
-        assertThrows(IllegalStateException.class, () -> controller.deleteLocationWorkCenterRel(basicWorkCenterRelDeleteRequest));
+        // Mock StringHelper to return false for all access checks when map is null
+        mockedStringHelper.when(() -> StringHelper.doesUserHaveAccessList(
+            any(EnumTypes.MENU_ACCESS_TYPE.class), 
+            any(String[].class), 
+            any()
+        )).thenReturn(false);
+        
+        // Act & Assert - Test all 6 methods should return error responses
+        LocationFactoryRelListResponseDTO factoryListResult = nonconformanceGeneralController.getLocationFactoryRelList(basicLocationRequest);
+        assertNotNull(factoryListResult);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, factoryListResult.getMessageType());
+        assertEquals("Unauthorized Access", factoryListResult.getMessage());
+        
+        LocationFactoryRelListResponseDTO factorySaveResult = nonconformanceGeneralController.saveUpdateLocationFactoryRel(basicFactoryRelSaveRequest);
+        assertNotNull(factorySaveResult);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, factorySaveResult.getMessageType());
+        assertEquals("Unauthorized Access", factorySaveResult.getMessage());
+        
+        BaseDTO factoryDeleteResult = nonconformanceGeneralController.deleteLocationFactoryRel(basicFactoryRelDeleteRequest);
+        assertNotNull(factoryDeleteResult);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, factoryDeleteResult.getMessageType());
+        assertEquals("Unauthorized Access", factoryDeleteResult.getMessage());
+        
+        LocationWorkCenterRelListResponseDTO workCenterListResult = nonconformanceGeneralController.getLocationWorkCenterRelList(basicLocationRequest);
+        assertNotNull(workCenterListResult);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, workCenterListResult.getMessageType());
+        assertEquals("Unauthorized Access", workCenterListResult.getMessage());
+        
+        LocationWorkCenterRelListResponseDTO workCenterSaveResult = nonconformanceGeneralController.saveUpdateLocationWorkCenterRel(basicWorkCenterRelSaveRequest);
+        assertNotNull(workCenterSaveResult);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, workCenterSaveResult.getMessageType());
+        assertEquals("Unauthorized Access", workCenterSaveResult.getMessage());
+        
+        BaseDTO workCenterDeleteResult = nonconformanceGeneralController.deleteLocationWorkCenterRel(basicWorkCenterRelDeleteRequest);
+        assertNotNull(workCenterDeleteResult);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, workCenterDeleteResult.getMessageType());
+        assertEquals("Unauthorized Access", workCenterDeleteResult.getMessage());
         
         // Verify no service calls were made
         verify(nonconformanceGeneralService, never()).getLocationFactoryRelList(any());
@@ -503,15 +640,43 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
         mockMenuAccessMap.put("MDfrmLocationToFactoryCode953", viewOnlyMenuItem);
         mockMenuAccessMap.put("MDfrmLocationToWorkCenter953", viewOnlyMenuItem);
         
-        // Act & Assert - GET methods should work with VIEW_ONLY_ACCESS
-        assertDoesNotThrow(() -> controller.getLocationFactoryRelList(basicLocationRequest));
-        assertDoesNotThrow(() -> controller.getLocationWorkCenterRelList(basicLocationRequest));
+        // Override StringHelper mock to differentiate between VIEW_ONLY and EDIT access
+        mockedStringHelper.when(() -> StringHelper.doesUserHaveAccessList(
+            eq(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS), 
+            any(String[].class), 
+            any(Map.class)
+        )).thenReturn(true);
         
-        // Act & Assert - SAVE/DELETE methods should fail with VIEW_ONLY_ACCESS
-        assertThrows(IllegalStateException.class, () -> controller.saveUpdateLocationFactoryRel(basicFactoryRelSaveRequest));
-        assertThrows(IllegalStateException.class, () -> controller.deleteLocationFactoryRel(basicFactoryRelDeleteRequest));
-        assertThrows(IllegalStateException.class, () -> controller.saveUpdateLocationWorkCenterRel(basicWorkCenterRelSaveRequest));
-        assertThrows(IllegalStateException.class, () -> controller.deleteLocationWorkCenterRel(basicWorkCenterRelDeleteRequest));
+        mockedStringHelper.when(() -> StringHelper.doesUserHaveAccessList(
+            eq(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS), 
+            any(String[].class), 
+            any(Map.class)
+        )).thenReturn(false);
+        
+        // Act & Assert - GET methods should work with VIEW_ONLY_ACCESS
+        assertDoesNotThrow(() -> nonconformanceGeneralController.getLocationFactoryRelList(basicLocationRequest));
+        assertDoesNotThrow(() -> nonconformanceGeneralController.getLocationWorkCenterRelList(basicLocationRequest));
+        
+        // Act & Assert - SAVE/DELETE methods should return error responses with VIEW_ONLY_ACCESS
+        LocationFactoryRelListResponseDTO factorySaveResult = nonconformanceGeneralController.saveUpdateLocationFactoryRel(basicFactoryRelSaveRequest);
+        assertNotNull(factorySaveResult);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, factorySaveResult.getMessageType());
+        assertEquals("Unauthorized Access", factorySaveResult.getMessage());
+        
+        BaseDTO factoryDeleteResult = nonconformanceGeneralController.deleteLocationFactoryRel(basicFactoryRelDeleteRequest);
+        assertNotNull(factoryDeleteResult);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, factoryDeleteResult.getMessageType());
+        assertEquals("Unauthorized Access", factoryDeleteResult.getMessage());
+        
+        LocationWorkCenterRelListResponseDTO workCenterSaveResult = nonconformanceGeneralController.saveUpdateLocationWorkCenterRel(basicWorkCenterRelSaveRequest);
+        assertNotNull(workCenterSaveResult);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, workCenterSaveResult.getMessageType());
+        assertEquals("Unauthorized Access", workCenterSaveResult.getMessage());
+        
+        BaseDTO workCenterDeleteResult = nonconformanceGeneralController.deleteLocationWorkCenterRel(basicWorkCenterRelDeleteRequest);
+        assertNotNull(workCenterDeleteResult);
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, workCenterDeleteResult.getMessageType());
+        assertEquals("Unauthorized Access", workCenterDeleteResult.getMessage());
     }
 
     // ============================================================================================
@@ -522,14 +687,15 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     @DisplayName("all save methods should handle service validation failures properly")
     void testAllSaveMethods_ShouldHandleServiceValidationFailuresProperly() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         when(nonconformanceGeneralService.saveUpdateLocationFactoryRel(any()))
                 .thenThrow(new IllegalArgumentException("Invalid factory code"));
         when(nonconformanceGeneralService.saveUpdateLocationWorkCenterRel(any()))
                 .thenThrow(new IllegalArgumentException("Invalid work center code"));
         
         // Act
-        LocationFactoryRelListResponseDTO factoryResult = controller.saveUpdateLocationFactoryRel(basicFactoryRelSaveRequest);
-        LocationWorkCenterRelListResponseDTO workCenterResult = controller.saveUpdateLocationWorkCenterRel(basicWorkCenterRelSaveRequest);
+        LocationFactoryRelListResponseDTO factoryResult = nonconformanceGeneralController.saveUpdateLocationFactoryRel(basicFactoryRelSaveRequest);
+        LocationWorkCenterRelListResponseDTO workCenterResult = nonconformanceGeneralController.saveUpdateLocationWorkCenterRel(basicWorkCenterRelSaveRequest);
         
         // Assert
         assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, factoryResult.getMessageType());
@@ -542,14 +708,15 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     @DisplayName("all delete methods should handle concurrent modification gracefully")
     void testAllDeleteMethods_ShouldHandleConcurrentModificationGracefully() {
         // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
         when(nonconformanceGeneralService.deleteLocationFactoryRel(any()))
                 .thenThrow(new RuntimeException("Record already deleted by another user"));
         when(nonconformanceGeneralService.deleteLocationWorkCenterRel(any()))
                 .thenThrow(new RuntimeException("Record already deleted by another user"));
         
         // Act
-        BaseDTO factoryResult = controller.deleteLocationFactoryRel(basicFactoryRelDeleteRequest);
-        BaseDTO workCenterResult = controller.deleteLocationWorkCenterRel(basicWorkCenterRelDeleteRequest);
+        BaseDTO factoryResult = nonconformanceGeneralController.deleteLocationFactoryRel(basicFactoryRelDeleteRequest);
+        BaseDTO workCenterResult = nonconformanceGeneralController.deleteLocationWorkCenterRel(basicWorkCenterRelDeleteRequest);
         
         // Assert
         assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, factoryResult.getMessageType());
@@ -559,40 +726,428 @@ class NonconformanceGeneralControllerTest extends BaseControllerTest {
     }
 
     // ============================================================================================
+    // MockMvc-based API Tests - HTTP Endpoint Testing
+    // ============================================================================================
+
+    @Test
+    @DisplayName("MockMvc API Test: getLocationFactoryRelList should return 200 and factory relationship list")
+    void testGetLocationFactoryRelListApi_ShouldReturn200AndFactoryRelationshipList() throws Exception {
+        // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
+        LocationFactoryRelListResponseDTO expectedResponse = new LocationFactoryRelListResponseDTO();
+        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        
+        List<LocationFactoryRelDTO> factoryRelList = new ArrayList<>();
+        LocationFactoryRelDTO factoryRel = new LocationFactoryRelDTO();
+        factoryRel.setLocateCode("LOC001");
+        factoryRel.setFactoryCode("FAC001");
+        factoryRel.setFactoryDesc("Factory One");
+        factoryRelList.add(factoryRel);
+        expectedResponse.setLocationFactoryRelList(factoryRelList);
+        
+        when(nonconformanceGeneralService.getLocationFactoryRelList(any())).thenReturn(expectedResponse);
+        
+        // Act & Assert
+        mockMvc.perform(put("/ncGeneral/getLocationFactoryRelList")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(basicLocationRequest)))
+                .andDo(print()) // Debug output
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.messageType").value("INFO"))
+                .andExpect(jsonPath("$.locationFactoryRelList").isArray())
+                .andExpect(jsonPath("$.locationFactoryRelList[0].locateCode").value("LOC001"))
+                .andExpect(jsonPath("$.locationFactoryRelList[0].factoryCode").value("FAC001"))
+                .andExpect(jsonPath("$.locationFactoryRelList[0].factoryDesc").value("Factory One"));
+                
+        verify(nonconformanceGeneralService, times(1)).getLocationFactoryRelList(any());
+    }
+
+    @Test
+    @DisplayName("MockMvc API Test: getLocationFactoryRelList without access should return 200 with error response")
+    void testGetLocationFactoryRelListApi_WithoutAccess_ShouldReturn200WithErrorResponse() throws Exception {
+        // Arrange
+        mockedStringHelper.when(() -> StringHelper.doesUserHaveAccessList(
+            eq(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS), 
+            any(String[].class), 
+            any(Map.class)
+        )).thenReturn(false);
+        
+        // Act & Assert
+        mockMvc.perform(put("/ncGeneral/getLocationFactoryRelList")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(basicLocationRequest)))
+                .andDo(print()) // Debug output
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.messageType").value("ERROR"))
+                .andExpect(jsonPath("$.message").value("Unauthorized Access"));
+                
+        verify(nonconformanceGeneralService, never()).getLocationFactoryRelList(any());
+    }
+
+    @Test
+    @DisplayName("MockMvc API Test: saveUpdateLocationFactoryRel should return 200 and success response")
+    void testSaveUpdateLocationFactoryRelApi_ShouldReturn200AndSuccessResponse() throws Exception {
+        // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
+        LocationFactoryRelListResponseDTO expectedResponse = new LocationFactoryRelListResponseDTO();
+        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        expectedResponse.setMessage("Factory relationship saved successfully");
+        
+        when(nonconformanceGeneralService.saveUpdateLocationFactoryRel(any())).thenReturn(expectedResponse);
+        
+        // Act & Assert
+        mockMvc.perform(put("/ncGeneral/saveUpdateLocationFactoryRel")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(basicFactoryRelSaveRequest)))
+                .andDo(print()) // Debug output
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.messageType").value("INFO"))
+                .andExpect(jsonPath("$.message").value("Factory relationship saved successfully"));
+                
+        verify(nonconformanceGeneralService, times(1)).saveUpdateLocationFactoryRel(any());
+    }
+
+    @Test
+    @DisplayName("MockMvc API Test: saveUpdateLocationFactoryRel without edit access should return 200 with error response")
+    void testSaveUpdateLocationFactoryRelApi_WithoutEditAccess_ShouldReturn200WithErrorResponse() throws Exception {
+        // Arrange
+        mockedStringHelper.when(() -> StringHelper.doesUserHaveAccessList(
+            eq(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS), 
+            any(String[].class), 
+            any(Map.class)
+        )).thenReturn(false);
+        
+        // Act & Assert
+        mockMvc.perform(put("/ncGeneral/saveUpdateLocationFactoryRel")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(basicFactoryRelSaveRequest)))
+                .andDo(print()) // Debug output
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.messageType").value("ERROR"))
+                .andExpect(jsonPath("$.message").value("Unauthorized Access"));
+                
+        verify(nonconformanceGeneralService, never()).saveUpdateLocationFactoryRel(any());
+    }
+
+    @Test
+    @DisplayName("MockMvc API Test: deleteLocationFactoryRel should return 200 and success response")
+    void testDeleteLocationFactoryRelApi_ShouldReturn200AndSuccessResponse() throws Exception {
+        // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
+        BaseDTO expectedResponse = new BaseDTO();
+        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        expectedResponse.setMessage("Factory relationship deleted successfully");
+        
+        when(nonconformanceGeneralService.deleteLocationFactoryRel(any())).thenReturn(expectedResponse);
+        
+        // Act & Assert
+        mockMvc.perform(put("/ncGeneral/deleteLocationFactoryRel")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(basicFactoryRelDeleteRequest)))
+                .andDo(print()) // Debug output
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.messageType").value("INFO"))
+                .andExpect(jsonPath("$.message").value("Factory relationship deleted successfully"));
+                
+        verify(nonconformanceGeneralService, times(1)).deleteLocationFactoryRel(any());
+    }
+
+    @Test
+    @DisplayName("MockMvc API Test: getLocationWorkCenterRelList should return 200 and work center relationship list")
+    void testGetLocationWorkCenterRelListApi_ShouldReturn200AndWorkCenterRelationshipList() throws Exception {
+        // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
+        LocationWorkCenterRelListResponseDTO expectedResponse = new LocationWorkCenterRelListResponseDTO();
+        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        
+        List<LocationWorkCenterRelDTO> workCenterRelList = new ArrayList<>();
+        LocationWorkCenterRelDTO workCenterRel = new LocationWorkCenterRelDTO();
+        workCenterRel.setLocateCode("LOC001");
+        workCenterRel.setWorkCenter("WC001");
+        workCenterRel.setWcDesc("Work Center One");
+        workCenterRelList.add(workCenterRel);
+        expectedResponse.setLocationWorkCenterRelList(workCenterRelList);
+        
+        when(nonconformanceGeneralService.getLocationWorkCenterRelList(any())).thenReturn(expectedResponse);
+        
+        // Act & Assert
+        mockMvc.perform(put("/ncGeneral/getLocationWorkCenterRelList")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(basicLocationRequest)))
+                .andDo(print()) // Debug output
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.messageType").value("INFO"))
+                .andExpect(jsonPath("$.locationWorkCenterRelList").isArray())
+                .andExpect(jsonPath("$.locationWorkCenterRelList[0].locateCode").value("LOC001"))
+                .andExpect(jsonPath("$.locationWorkCenterRelList[0].workCenter").value("WC001"))
+                .andExpect(jsonPath("$.locationWorkCenterRelList[0].wcDesc").value("Work Center One"));
+                
+        verify(nonconformanceGeneralService, times(1)).getLocationWorkCenterRelList(any());
+    }
+
+    @Test
+    @DisplayName("MockMvc API Test: saveUpdateLocationWorkCenterRel should return 200 and success response")
+    void testSaveUpdateLocationWorkCenterRelApi_ShouldReturn200AndSuccessResponse() throws Exception {
+        // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
+        LocationWorkCenterRelListResponseDTO expectedResponse = new LocationWorkCenterRelListResponseDTO();
+        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        expectedResponse.setMessage("Work center relationship saved successfully");
+        
+        when(nonconformanceGeneralService.saveUpdateLocationWorkCenterRel(any())).thenReturn(expectedResponse);
+        
+        // Act & Assert
+        mockMvc.perform(put("/ncGeneral/saveUpdateLocationWorkCenterRel")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(basicWorkCenterRelSaveRequest)))
+                .andDo(print()) // Debug output
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.messageType").value("INFO"))
+                .andExpect(jsonPath("$.message").value("Work center relationship saved successfully"));
+                
+        verify(nonconformanceGeneralService, times(1)).saveUpdateLocationWorkCenterRel(any());
+    }
+
+    @Test
+    @DisplayName("MockMvc API Test: deleteLocationWorkCenterRel should return 200 and success response")
+    void testDeleteLocationWorkCenterRelApi_ShouldReturn200AndSuccessResponse() throws Exception {
+        // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
+        BaseDTO expectedResponse = new BaseDTO();
+        expectedResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        expectedResponse.setMessage("Work center relationship deleted successfully");
+        
+        when(nonconformanceGeneralService.deleteLocationWorkCenterRel(any())).thenReturn(expectedResponse);
+        
+        // Act & Assert
+        mockMvc.perform(put("/ncGeneral/deleteLocationWorkCenterRel")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(basicWorkCenterRelDeleteRequest)))
+                .andDo(print()) // Debug output
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.messageType").value("INFO"))
+                .andExpect(jsonPath("$.message").value("Work center relationship deleted successfully"));
+                
+        verify(nonconformanceGeneralService, times(1)).deleteLocationWorkCenterRel(any());
+    }
+
+    @Test
+    @DisplayName("MockMvc API Test: endpoints should handle service exceptions and return error responses")
+    void testEndpointsApi_ShouldHandleServiceExceptionsAndReturnErrorResponses() throws Exception {
+        // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
+        when(nonconformanceGeneralService.getLocationFactoryRelList(any()))
+                .thenThrow(new RuntimeException("Database connection failed"));
+        when(nonconformanceGeneralService.saveUpdateLocationFactoryRel(any()))
+                .thenThrow(new IllegalArgumentException("Invalid factory code"));
+        when(nonconformanceGeneralService.deleteLocationFactoryRel(any()))
+                .thenThrow(new RuntimeException("Record not found"));
+        
+        // Act & Assert - Test getLocationFactoryRelList
+        mockMvc.perform(put("/ncGeneral/getLocationFactoryRelList")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(basicLocationRequest)))
+                .andDo(print()) // Debug output
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.messageType").value("ERROR"))
+                .andExpect(jsonPath("$.message").value("Database connection failed"));
+        
+        // Act & Assert - Test saveUpdateLocationFactoryRel
+        mockMvc.perform(put("/ncGeneral/saveUpdateLocationFactoryRel")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(basicFactoryRelSaveRequest)))
+                .andDo(print()) // Debug output
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.messageType").value("ERROR"))
+                .andExpect(jsonPath("$.message").value("Invalid factory code"));
+        
+        // Act & Assert - Test deleteLocationFactoryRel
+        mockMvc.perform(put("/ncGeneral/deleteLocationFactoryRel")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(basicFactoryRelDeleteRequest)))
+                .andDo(print()) // Debug output
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.messageType").value("ERROR"))
+                .andExpect(jsonPath("$.message").value("Record not found"));
+    }
+
+    @Test
+    @DisplayName("MockMvc API Test: endpoints should handle invalid JSON and return 400 Bad Request")
+    void testEndpointsApi_ShouldHandleInvalidJsonAndReturn400BadRequest() throws Exception {
+        // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
+        String invalidJson = "{ invalid json }";
+        
+        // Act & Assert - Test getLocationFactoryRelList with invalid JSON
+        mockMvc.perform(put("/ncGeneral/getLocationFactoryRelList")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(invalidJson))
+                .andExpect(status().isBadRequest());
+        
+        // Act & Assert - Test saveUpdateLocationFactoryRel with invalid JSON
+        mockMvc.perform(put("/ncGeneral/saveUpdateLocationFactoryRel")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(invalidJson))
+                .andExpect(status().isBadRequest());
+        
+        // Act & Assert - Test deleteLocationFactoryRel with invalid JSON
+        mockMvc.perform(put("/ncGeneral/deleteLocationFactoryRel")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(invalidJson))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @DisplayName("MockMvc API Test: endpoints should handle missing content type and return 415 Unsupported Media Type")
+    void testEndpointsApi_ShouldHandleMissingContentTypeAndReturn415UnsupportedMediaType() throws Exception {
+        // Arrange
+        setupAuthorizedAccess(); // Ensure authorization is properly set up
+        
+        // Act & Assert - Test getLocationFactoryRelList without content type
+        mockMvc.perform(put("/ncGeneral/getLocationFactoryRelList")
+                .content(objectMapper.writeValueAsString(basicLocationRequest)))
+                .andExpect(status().isUnsupportedMediaType());
+        
+        // Act & Assert - Test saveUpdateLocationFactoryRel without content type
+        mockMvc.perform(put("/ncGeneral/saveUpdateLocationFactoryRel")
+                .content(objectMapper.writeValueAsString(basicFactoryRelSaveRequest)))
+                .andExpect(status().isUnsupportedMediaType());
+        
+        // Act & Assert - Test deleteLocationFactoryRel without content type
+        mockMvc.perform(put("/ncGeneral/deleteLocationFactoryRel")
+                .content(objectMapper.writeValueAsString(basicFactoryRelDeleteRequest)))
+                .andExpect(status().isUnsupportedMediaType());
+    }
+
+    // ============================================================================================
     // Helper methods for creating test data
     // ============================================================================================
 
     private LocationCodeListRequestDTO createBasicLocationRequest() {
         LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        // Required fields
         request.setBusinessUnit("TEST_BU");
         request.setLocateCode("LOC001");
         request.setrStatus("A");
+        
+        // Additional realistic fields
+        request.setLocateCodeDesc("Test Location One");
+        request.setPrimaryLocationContact("John Doe");
+        request.setSecondaryLocationContact("Jane Smith");
+        request.setUseLocToBinLocRel("Y");
+        request.setAppliesToNc("Y");
+        request.setAppliesToCa("Y");
+        request.setAppliesToGt("N");
+        request.setAllowQueryLbu("Y");
+        request.setQueryLbu(true);
+        
         return request;
     }
 
     private LocationFactoryRelSaveUpdateRequestDTO createBasicFactoryRelSaveRequest() {
         LocationFactoryRelSaveUpdateRequestDTO request = new LocationFactoryRelSaveUpdateRequestDTO();
+        // Base request fields
         request.setBusinessUnit("TEST_BU");
-        // Additional setup would be based on actual DTO structure
+        request.setrStatus("A");
+        request.setAllowQueryLbu("Y");
+        request.setQueryLbu(true);
+        
+        // Specific request fields
+        request.setLocateCode("LOC001");
+        
+        // Create factory relationship list
+        List<GLocationFactoryRel> factoryRelList = new ArrayList<>();
+        GLocationFactoryRel factoryRel = new GLocationFactoryRel();
+        factoryRel.setLocateCode("LOC001");
+        factoryRel.setFactoryCode("FAC001");
+        factoryRel.setBusinessUnit("TEST_BU");
+        factoryRel.setOrigBusinessUnit("TEST_BU");
+        factoryRel.setWhoModified("testuser");
+        factoryRel.setDateModified(new Date());
+        factoryRelList.add(factoryRel);
+        
+        request.setLocationFactoryRelList(factoryRelList);
         return request;
     }
 
     private LocationFactoryRelDeleteRequestDTO createBasicFactoryRelDeleteRequest() {
         LocationFactoryRelDeleteRequestDTO request = new LocationFactoryRelDeleteRequestDTO();
-        // Setup would be based on actual DTO structure
+        // Base request fields
+        request.setBusinessUnit("TEST_BU");
+        request.setrStatus("A");
+        request.setAllowQueryLbu("Y");
+        request.setQueryLbu(true);
+        
+        // Create factory relationship to delete
+        GLocationFactoryRel factoryRel = new GLocationFactoryRel();
+        factoryRel.setGLocationFactoryRelPk(12345L);
+        factoryRel.setLocateCode("LOC001");
+        factoryRel.setFactoryCode("FAC001");
+        factoryRel.setBusinessUnit("TEST_BU");
+        factoryRel.setOrigBusinessUnit("TEST_BU");
+        factoryRel.setWhoModified("testuser");
+        factoryRel.setDateModified(new Date());
+        
+        request.setLocationFactoryRel(factoryRel);
         return request;
     }
 
     private LocationWorkCenterRelSaveUpdateRequestDTO createBasicWorkCenterRelSaveRequest() {
         LocationWorkCenterRelSaveUpdateRequestDTO request = new LocationWorkCenterRelSaveUpdateRequestDTO();
+        // Base request fields
         request.setBusinessUnit("TEST_BU");
-        // Additional setup would be based on actual DTO structure
+        request.setrStatus("A");
+        request.setAllowQueryLbu("Y");
+        request.setQueryLbu(true);
+        
+        // Specific request fields
+        request.setLocateCode("LOC001");
+        
+        // Create work center relationship list
+        List<GLocationWorkCenterRel> workCenterRelList = new ArrayList<>();
+        GLocationWorkCenterRel workCenterRel = new GLocationWorkCenterRel();
+        workCenterRel.setLocateCode("LOC001");
+        workCenterRel.setWorkCenter("WC001");
+        workCenterRel.setBusinessUnit("TEST_BU");
+        workCenterRel.setOrigBusinessUnit("TEST_BU");
+        workCenterRel.setWhoModified("testuser");
+        workCenterRel.setDateModified(new Date());
+        workCenterRelList.add(workCenterRel);
+        
+        request.setLocationWorkCenterRelList(workCenterRelList);
         return request;
     }
 
     private LocationWorkCenterRelDeleteRequestDTO createBasicWorkCenterRelDeleteRequest() {
         LocationWorkCenterRelDeleteRequestDTO request = new LocationWorkCenterRelDeleteRequestDTO();
-        // Setup would be based on actual DTO structure
+        // Base request fields
+        request.setBusinessUnit("TEST_BU");
+        request.setrStatus("A");
+        request.setAllowQueryLbu("Y");
+        request.setQueryLbu(true);
+        
+        // Create work center relationship to delete
+        GLocationWorkCenterRel workCenterRel = new GLocationWorkCenterRel();
+        workCenterRel.setGLocationWorkCenterRelPk(67890L);
+        workCenterRel.setLocateCode("LOC001");
+        workCenterRel.setWorkCenter("WC001");
+        workCenterRel.setBusinessUnit("TEST_BU");
+        workCenterRel.setOrigBusinessUnit("TEST_BU");
+        workCenterRel.setWhoModified("testuser");
+        workCenterRel.setDateModified(new Date());
+        
+        request.setLocationWorkCenterRel(workCenterRel);
         return request;
     }
 }

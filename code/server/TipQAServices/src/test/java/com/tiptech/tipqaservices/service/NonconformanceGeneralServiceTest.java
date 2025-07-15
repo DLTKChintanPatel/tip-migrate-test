@@ -15,12 +15,16 @@ import com.tiptech.tipqadatamodel.dto.LocationFactoryRelSaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelDTO;
 import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationFactoryRelDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.service.BusinessUnitService;
 import com.tiptech.tipqaservices.service.UserInfo;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
@@ -117,6 +121,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for saveUpdateLocationFactoryRel - Valid Scenarios
     // ============================================================================================
 
+    @DisplayName("Should save single valid location-factory relationship successfully")
     @Test
     void testSaveUpdateLocationFactoryRel_WithValidSingleRelationship_ShouldSaveSuccessfully() {
         // Arrange
@@ -144,6 +149,7 @@ class NonconformanceGeneralServiceTest {
         verify(nonconformanceGeneralDAO, times(1)).getLocationFactoryRelList("LOC001", mockBusinessUnitList);
     }
 
+    @DisplayName("Should save multiple valid location-factory relationships in batch successfully")
     @Test
     void testSaveUpdateLocationFactoryRel_WithValidMultipleRelationships_ShouldSaveBatchSuccessfully() {
         // Arrange
@@ -185,6 +191,7 @@ class NonconformanceGeneralServiceTest {
         verify(nonconformanceGeneralDAO, times(1)).saveOrUpdateObjects(any());
     }
 
+    @DisplayName("Should update existing location-factory relationship successfully")
     @Test
     void testSaveUpdateLocationFactoryRel_WithExistingRelationshipUpdate_ShouldUpdateSuccessfully() {
         // Arrange - Updating existing relationship (PK > 0)
@@ -220,6 +227,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for validation - Invalid Factory Codes
     // ============================================================================================
 
+    @DisplayName("Should return error message when factory code is invalid")
     @Test
     void testSaveUpdateLocationFactoryRel_WithInvalidFactoryCode_ShouldReturnErrorMessage() {
         // Arrange
@@ -246,6 +254,7 @@ class NonconformanceGeneralServiceTest {
         verify(factoryDAO, times(1)).getFactory("INVALID_FAC", mockBusinessUnitList);
     }
 
+    @DisplayName("Should return error for first invalid factory code when mixed valid/invalid codes provided")
     @Test
     void testSaveUpdateLocationFactoryRel_WithMixedValidInvalidFactoryCodes_ShouldReturnErrorForFirst() {
         // Arrange - First factory invalid, second valid
@@ -280,6 +289,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for validation - Duplicate Detection
     // ============================================================================================
 
+    @DisplayName("Should add duplicate relationships to duplicate list and save only unique ones")
     @Test
     void testSaveUpdateLocationFactoryRel_WithDuplicateRelationship_ShouldAddToDuplicateList() {
         // Arrange
@@ -320,6 +330,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals("FAC002", savedRelationships.get(0).getFactoryCode(), "FAC002 should be saved");
     }
 
+    @DisplayName("Should not save any relationships when all are duplicates")
     @Test
     void testSaveUpdateLocationFactoryRel_WithAllDuplicateRelationships_ShouldNotSaveAny() {
         // Arrange
@@ -363,6 +374,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for validation - Module Sharing
     // ============================================================================================
 
+    @DisplayName("Should add factories with non-sharing modules to non-sharing list")
     @Test
     void testSaveUpdateLocationFactoryRel_WithNonSharingModules_ShouldAddToNonSharingList() {
         // Arrange - Factory with AM only, Location with CA only (no shared modules)
@@ -399,6 +411,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals("FAC001", savedRelationships.get(0).getFactoryCode(), "FAC001 relationship should be saved");
     }
 
+    @DisplayName("Should save successfully when factory and location share modules")
     @Test
     void testSaveUpdateLocationFactoryRel_WithSharingModules_ShouldSaveSuccessfully() {
         // Arrange - Factory and Location both have AM module
@@ -436,6 +449,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for edge cases and boundary conditions
     // ============================================================================================
 
+    @DisplayName("Should return empty result when relationship list is empty")
     @Test
     void testSaveUpdateLocationFactoryRel_WithEmptyRelationshipList_ShouldReturnEmptyResult() {
         // Arrange
@@ -458,6 +472,7 @@ class NonconformanceGeneralServiceTest {
         verify(nonconformanceGeneralDAO, times(1)).getLocationFactoryRelList(anyString(), any());
     }
 
+    @DisplayName("Should throw NullPointerException when relationship list is null")
     @Test
     void testSaveUpdateLocationFactoryRel_WithNullRelationshipList_ShouldThrowNullPointerException() {
         // Arrange
@@ -474,6 +489,7 @@ class NonconformanceGeneralServiceTest {
         verify(nonconformanceGeneralDAO, never()).saveOrUpdateObjects(any());
     }
 
+    @DisplayName("Should use query LBU in business unit service when queryLbu is true")
     @Test
     void testSaveUpdateLocationFactoryRel_WithQueryLbuTrue_ShouldUseQueryLbuInBusinessUnitService() {
         // Arrange
@@ -504,6 +520,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for exception handling
     // ============================================================================================
 
+    @DisplayName("Should propagate exception when factory DAO throws exception")
     @Test
     void testSaveUpdateLocationFactoryRel_WhenFactoryDAOThrowsException_ShouldPropagateException() {
         // Arrange
@@ -524,6 +541,7 @@ class NonconformanceGeneralServiceTest {
         }, "Should propagate exception from FactoryDAO");
     }
 
+    @DisplayName("Should propagate exception when nonconformance DAO throws exception")
     @Test
     void testSaveUpdateLocationFactoryRel_WhenNonconformanceDAOThrowsException_ShouldPropagateException() {
         // Arrange
@@ -540,6 +558,7 @@ class NonconformanceGeneralServiceTest {
         }, "Should propagate exception from NonconformanceGeneralDAO");
     }
 
+    @DisplayName("Should propagate exception when save operation fails")
     @Test
     void testSaveUpdateLocationFactoryRel_WhenSaveOperationFails_ShouldPropagateException() {
         // Arrange
@@ -562,6 +581,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for additional edge cases and missing scenarios
     // ============================================================================================
 
+    @DisplayName("Should handle null location code gracefully")
     @Test
     void testSaveUpdateLocationFactoryRel_WithNullLocationCode_ShouldHandleGracefully() {
         // Arrange - Location code not found (getActiveLocationCodeData returns null)
@@ -591,6 +611,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals(1, savedRelationships.size(), "Relationship should be saved even when location is null");
     }
 
+    @DisplayName("Should handle both duplicate relationships and non-sharing modules")
     @Test
     void testSaveUpdateLocationFactoryRel_WithMixedDuplicatesAndNonSharingModules_ShouldHandleBoth() {
         // Arrange - Mix of duplicate and non-sharing module scenarios
@@ -639,6 +660,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals(2, savedRelationships.size(), "Two relationships should be saved (excluding duplicate)");
     }
 
+    @DisplayName("Should validate all six module combinations correctly")
     @Test
     void testSaveUpdateLocationFactoryRel_WithAllSixModuleCombinations_ShouldValidateCorrectly() {
         // Arrange - Test all 6 module types: AM, CA, DM, IP, NC, RI
@@ -670,6 +692,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals(1, savedRelationships.size(), "One relationship should be saved");
     }
 
+    @DisplayName("Should handle relationships with different business units correctly")
     @Test
     void testSaveUpdateLocationFactoryRel_WithDifferentBusinessUnitsInRelationships_ShouldHandleCorrectly() {
         // Arrange - Test with different business units in relationships
@@ -706,6 +729,7 @@ class NonconformanceGeneralServiceTest {
         verify(businessUnitService, times(1)).getAllChildrenOrParentBusinessUnits("BU002");
     }
 
+    @DisplayName("Should handle gracefully when validate location factory rel returns null")
     @Test
     void testSaveUpdateLocationFactoryRel_WithValidateLocationFactoryRelReturningNull_ShouldHandleGracefully() {
         // Arrange - validateLocationFactoryRel returns null (not empty list)
@@ -733,6 +757,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals(1, savedRelationships.size(), "Relationship should be saved when validation returns null");
     }
 
+    @DisplayName("Should validate correctly when multiple modules are sharing")
     @Test
     void testSaveUpdateLocationFactoryRel_WithMultipleModulesSharing_ShouldValidateCorrectly() {
         // Arrange - Test factory and location sharing multiple modules (AM + CA + DM)
@@ -763,6 +788,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals(1, savedRelationships.size(), "Relationship should be saved with multiple shared modules");
     }
 
+    @DisplayName("Should use correct business unit service when queryLbu is false")
     @Test
     void testSaveUpdateLocationFactoryRel_WithQueryLbuFalse_ShouldUseCorrectBusinessUnitService() {
         // Arrange - Test with queryLbu=false (different from our previous queryLbu=true test)
@@ -788,6 +814,7 @@ class NonconformanceGeneralServiceTest {
         verify(businessUnitService, never()).getChildrenOrParentBusinessUnits(anyString()); // Should NOT be called when queryLbu=false
     }
 
+    @DisplayName("Should handle data enrichment when factory business unit is null")
     @Test
     void testSaveUpdateLocationFactoryRel_WithFactoryBusinessUnitNull_ShouldHandleDataEnrichment() {
         // Arrange - Test data enrichment when factory business unit is null
@@ -817,6 +844,7 @@ class NonconformanceGeneralServiceTest {
         assertNull(savedRelationships.get(0).getOrigBusinessUnit(), "origBusinessUnit should be null when factory BU is null");
     }
 
+    @DisplayName("Should add to non-sharing list when all modules are false")
     @Test
     void testSaveUpdateLocationFactoryRel_WithAllModulesFalse_ShouldAddToNonSharingList() {
         // Arrange - Factory with no modules enabled, Location with no modules enabled
@@ -852,6 +880,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for UPDATE scenarios (PK > 0)
     // ============================================================================================
 
+    @DisplayName("Should update existing relationship successfully")
     @Test
     void testSaveUpdateLocationFactoryRel_UpdateExistingRelationship_ShouldUpdateSuccessfully() {
         // Arrange - Update existing relationship (PK > 0)
@@ -884,6 +913,7 @@ class NonconformanceGeneralServiceTest {
         assertNotNull(updatedRel.getDateModified(), "Should be enriched with current date");
     }
 
+    @DisplayName("Should exclude self from duplicate check when updating")
     @Test
     void testSaveUpdateLocationFactoryRel_UpdateWithDuplicateDetection_ShouldExcludeSelfFromDuplicateCheck() {
         // Arrange - Update existing relationship where duplicate check should exclude self
@@ -913,6 +943,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals(789L, savedRelationships.get(0).getGLocationFactoryRelPk(), "Original PK should be preserved");
     }
 
+    @DisplayName("Should update all when multiple existing relationships are updated")
     @Test
     void testSaveUpdateLocationFactoryRel_UpdateMultipleExistingRelationships_ShouldUpdateAll() {
         // Arrange - Update multiple existing relationships
@@ -959,6 +990,7 @@ class NonconformanceGeneralServiceTest {
         assertTrue(savedRelationships.stream().anyMatch(r -> Long.valueOf(103L).equals(r.getGLocationFactoryRelPk())), "PK 103L should be preserved");
     }
 
+    @DisplayName("Should handle both create and update operations in mixed scenario")
     @Test
     void testSaveUpdateLocationFactoryRel_MixedCreateAndUpdateOperations_ShouldHandleBoth() {
         // Arrange - Mix of new (PK=0) and existing (PK>0) relationships
@@ -1005,6 +1037,7 @@ class NonconformanceGeneralServiceTest {
         assertTrue(hasUpdatedRelationship, "Existing relationship should retain original PK=201L");
     }
 
+    @DisplayName("Should work when updating with module sharing validation")
     @Test
     void testSaveUpdateLocationFactoryRel_UpdateWithModuleSharingValidation_ShouldWork() {
         // Arrange - Update existing relationship with module sharing validation
@@ -1042,6 +1075,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for complex scenarios and integration
     // ============================================================================================
 
+    @DisplayName("Should handle complex scenario with mixed validation results")
     @Test
     void testSaveUpdateLocationFactoryRel_ComplexScenario_WithMixedValidationResults() {
         // Arrange - Mix of valid, duplicate, invalid factory, and non-sharing modules
@@ -1080,6 +1114,7 @@ class NonconformanceGeneralServiceTest {
         verify(nonconformanceGeneralDAO, never()).saveOrUpdateObjects(any());
     }
 
+    @DisplayName("Should set all required fields during data enrichment")
     @Test
     void testSaveUpdateLocationFactoryRel_WithDataEnrichment_ShouldSetAllRequiredFields() {
         // Arrange
@@ -1169,6 +1204,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for saveUpdateLocationWorkCenterRel - Valid Scenarios
     // ============================================================================================
 
+    @DisplayName("Should save single valid location-work center relationship successfully")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithValidSingleRelationship_ShouldSaveSuccessfully() {
         // Arrange
@@ -1201,6 +1237,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals(1, savedRelationships.size(), "One relationship should be saved");
     }
 
+    @DisplayName("Should save multiple valid location-work center relationships in batch successfully")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithValidMultipleRelationships_ShouldSaveBatchSuccessfully() {
         // Arrange
@@ -1245,6 +1282,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals(3, savedRelationships.size(), "Three relationships should be saved");
     }
 
+    @DisplayName("Should update existing location-work center relationship successfully")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithExistingRelationshipUpdate_ShouldUpdateSuccessfully() {
         // Arrange - Updating existing relationship (PK > 0)
@@ -1280,6 +1318,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for validation - Invalid Work Center Codes
     // ============================================================================================
 
+    @DisplayName("Should return error message when work center is invalid")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithInvalidWorkCenter_ShouldReturnErrorMessage() {
         // Arrange
@@ -1305,6 +1344,7 @@ class NonconformanceGeneralServiceTest {
         verify(workCenterDAO, times(1)).getWorkCenter("INVALID_WC", mockBusinessUnitList);
     }
 
+    @DisplayName("Should return error for first invalid work center when mixed valid/invalid centers provided")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithMixedValidInvalidWorkCenters_ShouldReturnErrorForFirst() {
         // Arrange - First work center invalid, second valid
@@ -1338,6 +1378,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for validation - Duplicate Detection
     // ============================================================================================
 
+    @DisplayName("Should add duplicate work center relationships to duplicate list and save only unique ones")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithDuplicateRelationship_ShouldAddToDuplicateList() {
         // Arrange
@@ -1377,6 +1418,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals("WC002", savedRelationships.get(0).getWorkCenter(), "WC002 should be saved");
     }
 
+    @DisplayName("Should not save any work center relationships when all are duplicates")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithAllDuplicateRelationships_ShouldNotSaveAny() {
         // Arrange
@@ -1420,6 +1462,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for edge cases and boundary conditions
     // ============================================================================================
 
+    @DisplayName("Should return empty result when work center relationship list is empty")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithEmptyRelationshipList_ShouldReturnEmptyResult() {
         // Arrange
@@ -1441,6 +1484,7 @@ class NonconformanceGeneralServiceTest {
         verify(nonconformanceGeneralDAO, times(1)).getLocationWorkCenterRelList(anyString(), any());
     }
 
+    @DisplayName("Should throw NullPointerException when work center relationship list is null")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithNullRelationshipList_ShouldThrowNullPointerException() {
         // Arrange
@@ -1457,6 +1501,7 @@ class NonconformanceGeneralServiceTest {
         verify(nonconformanceGeneralDAO, never()).saveOrUpdateObjects(any());
     }
 
+    @DisplayName("Should use query LBU in business unit service when queryLbu is true for work centers")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithQueryLbuTrue_ShouldUseQueryLbuInBusinessUnitService() {
         // Arrange
@@ -1487,6 +1532,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for exception handling
     // ============================================================================================
 
+    @DisplayName("Should propagate exception when work center DAO throws exception")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WhenWorkCenterDAOThrowsException_ShouldPropagateException() {
         // Arrange
@@ -1506,6 +1552,7 @@ class NonconformanceGeneralServiceTest {
         }, "Should propagate exception from WorkCenterDAO");
     }
 
+    @DisplayName("Should propagate exception when nonconformance DAO throws exception for work centers")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WhenNonconformanceDAOThrowsException_ShouldPropagateException() {
         // Arrange
@@ -1522,6 +1569,7 @@ class NonconformanceGeneralServiceTest {
         }, "Should propagate exception from NonconformanceGeneralDAO");
     }
 
+    @DisplayName("Should propagate exception when work center save operation fails")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WhenSaveOperationFails_ShouldPropagateException() {
         // Arrange
@@ -1544,6 +1592,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for UPDATE scenarios (PK > 0)
     // ============================================================================================
 
+    @DisplayName("Should update existing work center relationship successfully")
     @Test
     void testSaveUpdateLocationWorkCenterRel_UpdateExistingRelationship_ShouldUpdateSuccessfully() {
         // Arrange - Update existing relationship (PK > 0)
@@ -1576,6 +1625,7 @@ class NonconformanceGeneralServiceTest {
         assertNotNull(updatedRel.getDateModified(), "Should be enriched with current date");
     }
 
+    @DisplayName("Should exclude self from duplicate check when updating work center relationship")
     @Test
     void testSaveUpdateLocationWorkCenterRel_UpdateWithDuplicateDetection_ShouldExcludeSelfFromDuplicateCheck() {
         // Arrange - Update existing relationship where duplicate check should exclude self
@@ -1605,6 +1655,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals(789L, savedRelationships.get(0).getGLocationWorkCenterRelPk(), "Original PK should be preserved");
     }
 
+    @DisplayName("Should handle both create and update operations in mixed work center scenario")
     @Test
     void testSaveUpdateLocationWorkCenterRel_MixedCreateAndUpdateOperations_ShouldHandleBoth() {
         // Arrange - Mix of new (PK=0) and existing (PK>0) relationships
@@ -1655,6 +1706,7 @@ class NonconformanceGeneralServiceTest {
     // Tests for complex scenarios and data enrichment
     // ============================================================================================
 
+    @DisplayName("Should set all required fields during work center data enrichment")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithDataEnrichment_ShouldSetAllRequiredFields() {
         // Arrange
@@ -1687,6 +1739,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals(mockCurrentDate, savedRel.getDateModified(), "Should set dateModified from current date");
     }
 
+    @DisplayName("Should handle data enrichment when work center business unit is null")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithWorkCenterBusinessUnitNull_ShouldHandleDataEnrichment() {
         // Arrange - Test data enrichment when work center business unit is null
@@ -1715,6 +1768,7 @@ class NonconformanceGeneralServiceTest {
         assertNull(savedRelationships.get(0).getOrigBusinessUnit(), "origBusinessUnit should be null when work center BU is null");
     }
 
+    @DisplayName("Should handle gracefully when validate location work center rel returns null")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithValidateLocationWorkCenterRelReturningNull_ShouldHandleGracefully() {
         // Arrange - validateLocationWorkCenterRel returns null (not empty list)
@@ -1742,6 +1796,7 @@ class NonconformanceGeneralServiceTest {
         assertEquals(1, savedRelationships.size(), "Relationship should be saved when validation returns null");
     }
 
+    @DisplayName("Should handle work center relationships with different business units correctly")
     @Test
     void testSaveUpdateLocationWorkCenterRel_WithDifferentBusinessUnitsInRelationships_ShouldHandleCorrectly() {
         // Arrange - Test with different business units in relationships
@@ -1806,5 +1861,545 @@ class NonconformanceGeneralServiceTest {
         workCenterObj.setBusinessUnit(businessUnit);
         workCenterObj.setRStatus("A"); // Active status
         return workCenterObj;
+    }
+
+    // ============================================================================================
+    // Unit Tests for the 4 new service methods for PBI-1939818
+    // ============================================================================================
+
+    // ============================================================================================
+    // Tests for getLocationFactoryRelList method
+    // ============================================================================================
+
+    @DisplayName("Should use children or parent business units when queryLbu is true for getting factory relationships")
+    @Test
+    void testGetLocationFactoryRelList_WithQueryLbuTrue_ShouldUseChildrenOrParentBusinessUnits() {
+        // Arrange
+        LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        request.setBusinessUnit("BU001");
+        request.setLocateCode("LOC001");
+        request.setQueryLbu(true);
+
+        List<LocationFactoryRelDTO> expectedRelationships = Arrays.asList(
+            createLocationFactoryRelDTO("LOC001", "FAC001", "BU001"),
+            createLocationFactoryRelDTO("LOC001", "FAC002", "BU001")
+        );
+
+        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(mockBusinessUnitList);
+        when(nonconformanceGeneralDAO.getLocationFactoryRelList("LOC001", mockBusinessUnitList))
+            .thenReturn(expectedRelationships);
+
+        // Act
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralService.getLocationFactoryRelList(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getLocationFactoryRelList(), "Location factory relationship list should not be null");
+        assertEquals(2, result.getLocationFactoryRelList().size(), "Should return 2 relationships");
+        assertEquals("FAC001", result.getLocationFactoryRelList().get(0).getFactoryCode(), "First factory code should match");
+        assertEquals("FAC002", result.getLocationFactoryRelList().get(1).getFactoryCode(), "Second factory code should match");
+
+        // Verify interactions
+        verify(businessUnitService, times(1)).getChildrenOrParentBusinessUnits("BU001");
+        verify(businessUnitService, never()).getBusinessUnitList(anyString());
+        verify(nonconformanceGeneralDAO, times(1)).getLocationFactoryRelList("LOC001", mockBusinessUnitList);
+    }
+
+    @DisplayName("Should use business unit list when queryLbu is false for getting factory relationships")
+    @Test
+    void testGetLocationFactoryRelList_WithQueryLbuFalse_ShouldUseBusinessUnitList() {
+        // Arrange
+        LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        request.setBusinessUnit("BU001");
+        request.setLocateCode("LOC001");
+        request.setQueryLbu(false);
+
+        List<LocationFactoryRelDTO> expectedRelationships = Arrays.asList(
+            createLocationFactoryRelDTO("LOC001", "FAC001", "BU001")
+        );
+
+        when(businessUnitService.getBusinessUnitList("BU001")).thenReturn(mockBusinessUnitList);
+        when(nonconformanceGeneralDAO.getLocationFactoryRelList("LOC001", mockBusinessUnitList))
+            .thenReturn(expectedRelationships);
+
+        // Act
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralService.getLocationFactoryRelList(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getLocationFactoryRelList(), "Location factory relationship list should not be null");
+        assertEquals(1, result.getLocationFactoryRelList().size(), "Should return 1 relationship");
+        assertEquals("FAC001", result.getLocationFactoryRelList().get(0).getFactoryCode(), "Factory code should match");
+
+        // Verify interactions
+        verify(businessUnitService, times(1)).getBusinessUnitList("BU001");
+        verify(businessUnitService, never()).getChildrenOrParentBusinessUnits(anyString());
+        verify(nonconformanceGeneralDAO, times(1)).getLocationFactoryRelList("LOC001", mockBusinessUnitList);
+    }
+
+    @DisplayName("Should return empty list when DAO returns empty result for factory relationships")
+    @Test
+    void testGetLocationFactoryRelList_WithEmptyResultFromDAO_ShouldReturnEmptyList() {
+        // Arrange
+        LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        request.setBusinessUnit("BU001");
+        request.setLocateCode("LOC001");
+        request.setQueryLbu(false);
+
+        when(businessUnitService.getBusinessUnitList("BU001")).thenReturn(mockBusinessUnitList);
+        when(nonconformanceGeneralDAO.getLocationFactoryRelList("LOC001", mockBusinessUnitList))
+            .thenReturn(Collections.emptyList());
+
+        // Act
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralService.getLocationFactoryRelList(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getLocationFactoryRelList(), "Location factory relationship list should not be null");
+        assertTrue(result.getLocationFactoryRelList().isEmpty(), "Should return empty list");
+
+        // Verify interactions
+        verify(businessUnitService, times(1)).getBusinessUnitList("BU001");
+        verify(nonconformanceGeneralDAO, times(1)).getLocationFactoryRelList("LOC001", mockBusinessUnitList);
+    }
+
+    @DisplayName("Should handle null location code gracefully when getting factory relationships")
+    @Test
+    void testGetLocationFactoryRelList_WithNullLocationCode_ShouldHandleGracefully() {
+        // Arrange
+        LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        request.setBusinessUnit("BU001");
+        request.setLocateCode(null);
+        request.setQueryLbu(false);
+
+        when(businessUnitService.getBusinessUnitList("BU001")).thenReturn(mockBusinessUnitList);
+        when(nonconformanceGeneralDAO.getLocationFactoryRelList(null, mockBusinessUnitList))
+            .thenReturn(Collections.emptyList());
+
+        // Act
+        LocationFactoryRelListResponseDTO result = nonconformanceGeneralService.getLocationFactoryRelList(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getLocationFactoryRelList(), "Location factory relationship list should not be null");
+        assertTrue(result.getLocationFactoryRelList().isEmpty(), "Should return empty list");
+
+        // Verify interactions
+        verify(businessUnitService, times(1)).getBusinessUnitList("BU001");
+        verify(nonconformanceGeneralDAO, times(1)).getLocationFactoryRelList(null, mockBusinessUnitList);
+    }
+
+    @DisplayName("Should propagate exception when business unit service throws exception during factory relationship retrieval")
+    @Test
+    void testGetLocationFactoryRelList_WhenBusinessUnitServiceThrowsException_ShouldPropagateException() {
+        // Arrange
+        LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        request.setBusinessUnit("BU001");
+        request.setLocateCode("LOC001");
+        request.setQueryLbu(false);
+
+        RuntimeException expectedException = new RuntimeException("Business unit service error");
+        when(businessUnitService.getBusinessUnitList("BU001")).thenThrow(expectedException);
+
+        // Act & Assert
+        RuntimeException actualException = assertThrows(RuntimeException.class, () -> {
+            nonconformanceGeneralService.getLocationFactoryRelList(request);
+        });
+
+        assertEquals("Business unit service error", actualException.getMessage());
+        verify(businessUnitService, times(1)).getBusinessUnitList("BU001");
+        verify(nonconformanceGeneralDAO, never()).getLocationFactoryRelList(anyString(), anyList());
+    }
+
+    @DisplayName("Should propagate exception when DAO throws exception during factory relationship retrieval")
+    @Test
+    void testGetLocationFactoryRelList_WhenDAOThrowsException_ShouldPropagateException() {
+        // Arrange
+        LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        request.setBusinessUnit("BU001");
+        request.setLocateCode("LOC001");
+        request.setQueryLbu(false);
+
+        RuntimeException expectedException = new RuntimeException("DAO error");
+        when(businessUnitService.getBusinessUnitList("BU001")).thenReturn(mockBusinessUnitList);
+        when(nonconformanceGeneralDAO.getLocationFactoryRelList("LOC001", mockBusinessUnitList))
+            .thenThrow(expectedException);
+
+        // Act & Assert
+        RuntimeException actualException = assertThrows(RuntimeException.class, () -> {
+            nonconformanceGeneralService.getLocationFactoryRelList(request);
+        });
+
+        assertEquals("DAO error", actualException.getMessage());
+        verify(businessUnitService, times(1)).getBusinessUnitList("BU001");
+        verify(nonconformanceGeneralDAO, times(1)).getLocationFactoryRelList("LOC001", mockBusinessUnitList);
+    }
+
+    // ============================================================================================
+    // Tests for deleteLocationFactoryRel method
+    // ============================================================================================
+
+    @DisplayName("Should delete factory relationship successfully with valid request")
+    @Test
+    void testDeleteLocationFactoryRel_WithValidRequest_ShouldDeleteSuccessfully() {
+        // Arrange
+        GLocationFactoryRel relationshipToDelete = createValidLocationFactoryRel("LOC001", "FAC001", 123L);
+        LocationFactoryRelDeleteRequestDTO request = new LocationFactoryRelDeleteRequestDTO();
+        request.setLocationFactoryRel(relationshipToDelete);
+
+        // Mock the delete operation (returns boolean)
+        when(nonconformanceGeneralDAO.deleteObject(relationshipToDelete)).thenReturn(true);
+
+        // Act
+        BaseDTO result = nonconformanceGeneralService.deleteLocationFactoryRel(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNull(result.getMessage(), "Result should not have error message");
+
+        // Verify interactions
+        verify(nonconformanceGeneralDAO, times(1)).deleteObject(relationshipToDelete);
+    }
+
+    @DisplayName("Should call DAO with null when deleting factory relationship with null relationship")
+    @Test
+    void testDeleteLocationFactoryRel_WithNullRelationship_ShouldCallDAOWithNull() {
+        // Arrange
+        LocationFactoryRelDeleteRequestDTO request = new LocationFactoryRelDeleteRequestDTO();
+        request.setLocationFactoryRel(null);
+
+        // Mock the delete operation (returns boolean)
+        when(nonconformanceGeneralDAO.deleteObject(null)).thenReturn(true);
+
+        // Act
+        BaseDTO result = nonconformanceGeneralService.deleteLocationFactoryRel(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNull(result.getMessage(), "Result should not have error message");
+
+        // Verify interactions
+        verify(nonconformanceGeneralDAO, times(1)).deleteObject(null);
+    }
+
+    @DisplayName("Should propagate exception when DAO throws exception during factory relationship deletion")
+    @Test
+    void testDeleteLocationFactoryRel_WhenDAOThrowsException_ShouldPropagateException() {
+        // Arrange
+        GLocationFactoryRel relationshipToDelete = createValidLocationFactoryRel("LOC001", "FAC001", 123L);
+        LocationFactoryRelDeleteRequestDTO request = new LocationFactoryRelDeleteRequestDTO();
+        request.setLocationFactoryRel(relationshipToDelete);
+
+        RuntimeException expectedException = new RuntimeException("Delete operation failed");
+        doThrow(expectedException).when(nonconformanceGeneralDAO).deleteObject(relationshipToDelete);
+
+        // Act & Assert
+        RuntimeException actualException = assertThrows(RuntimeException.class, () -> {
+            nonconformanceGeneralService.deleteLocationFactoryRel(request);
+        });
+
+        assertEquals("Delete operation failed", actualException.getMessage());
+        verify(nonconformanceGeneralDAO, times(1)).deleteObject(relationshipToDelete);
+    }
+
+    @DisplayName("Should handle all different relationship types when deleting factory relationships")
+    @Test
+    void testDeleteLocationFactoryRel_WithDifferentRelationshipTypes_ShouldHandleAll() {
+        // Arrange - Test with different relationship configurations
+        GLocationFactoryRel relationshipToDelete = createValidLocationFactoryRel("LOC002", "FAC999", 456L);
+        relationshipToDelete.setBusinessUnit("BU002");
+        
+        LocationFactoryRelDeleteRequestDTO request = new LocationFactoryRelDeleteRequestDTO();
+        request.setLocationFactoryRel(relationshipToDelete);
+
+        when(nonconformanceGeneralDAO.deleteObject(relationshipToDelete)).thenReturn(true);
+
+        // Act
+        BaseDTO result = nonconformanceGeneralService.deleteLocationFactoryRel(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNull(result.getMessage(), "Result should not have error message");
+
+        // Verify interactions
+        verify(nonconformanceGeneralDAO, times(1)).deleteObject(relationshipToDelete);
+    }
+
+    // ============================================================================================
+    // Tests for getLocationWorkCenterRelList method
+    // ============================================================================================
+
+    @DisplayName("Should use children or parent business units when queryLbu is true for getting work center relationships")
+    @Test
+    void testGetLocationWorkCenterRelList_WithQueryLbuTrue_ShouldUseChildrenOrParentBusinessUnits() {
+        // Arrange
+        LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        request.setBusinessUnit("BU001");
+        request.setLocateCode("LOC001");
+        request.setQueryLbu(true);
+
+        List<LocationWorkCenterRelDTO> expectedRelationships = Arrays.asList(
+            createLocationWorkCenterRelDTO("LOC001", "WC001", "BU001"),
+            createLocationWorkCenterRelDTO("LOC001", "WC002", "BU001")
+        );
+
+        when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(mockBusinessUnitList);
+        when(nonconformanceGeneralDAO.getLocationWorkCenterRelList("LOC001", mockBusinessUnitList))
+            .thenReturn(expectedRelationships);
+
+        // Act
+        LocationWorkCenterRelListResponseDTO result = nonconformanceGeneralService.getLocationWorkCenterRelList(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getLocationWorkCenterRelList(), "Location work center relationship list should not be null");
+        assertEquals(2, result.getLocationWorkCenterRelList().size(), "Should return 2 relationships");
+        assertEquals("WC001", result.getLocationWorkCenterRelList().get(0).getWorkCenter(), "First work center should match");
+        assertEquals("WC002", result.getLocationWorkCenterRelList().get(1).getWorkCenter(), "Second work center should match");
+
+        // Verify interactions
+        verify(businessUnitService, times(1)).getChildrenOrParentBusinessUnits("BU001");
+        verify(businessUnitService, never()).getBusinessUnitList(anyString());
+        verify(nonconformanceGeneralDAO, times(1)).getLocationWorkCenterRelList("LOC001", mockBusinessUnitList);
+    }
+
+    @DisplayName("Should use business unit list when queryLbu is false for getting work center relationships")
+    @Test
+    void testGetLocationWorkCenterRelList_WithQueryLbuFalse_ShouldUseBusinessUnitList() {
+        // Arrange
+        LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        request.setBusinessUnit("BU001");
+        request.setLocateCode("LOC001");
+        request.setQueryLbu(false);
+
+        List<LocationWorkCenterRelDTO> expectedRelationships = Arrays.asList(
+            createLocationWorkCenterRelDTO("LOC001", "WC001", "BU001")
+        );
+
+        when(businessUnitService.getBusinessUnitList("BU001")).thenReturn(mockBusinessUnitList);
+        when(nonconformanceGeneralDAO.getLocationWorkCenterRelList("LOC001", mockBusinessUnitList))
+            .thenReturn(expectedRelationships);
+
+        // Act
+        LocationWorkCenterRelListResponseDTO result = nonconformanceGeneralService.getLocationWorkCenterRelList(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getLocationWorkCenterRelList(), "Location work center relationship list should not be null");
+        assertEquals(1, result.getLocationWorkCenterRelList().size(), "Should return 1 relationship");
+        assertEquals("WC001", result.getLocationWorkCenterRelList().get(0).getWorkCenter(), "Work center should match");
+
+        // Verify interactions
+        verify(businessUnitService, times(1)).getBusinessUnitList("BU001");
+        verify(businessUnitService, never()).getChildrenOrParentBusinessUnits(anyString());
+        verify(nonconformanceGeneralDAO, times(1)).getLocationWorkCenterRelList("LOC001", mockBusinessUnitList);
+    }
+
+    @DisplayName("Should return empty list when DAO returns empty result for work center relationships")
+    @Test
+    void testGetLocationWorkCenterRelList_WithEmptyResultFromDAO_ShouldReturnEmptyList() {
+        // Arrange
+        LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        request.setBusinessUnit("BU001");
+        request.setLocateCode("LOC001");
+        request.setQueryLbu(false);
+
+        when(businessUnitService.getBusinessUnitList("BU001")).thenReturn(mockBusinessUnitList);
+        when(nonconformanceGeneralDAO.getLocationWorkCenterRelList("LOC001", mockBusinessUnitList))
+            .thenReturn(Collections.emptyList());
+
+        // Act
+        LocationWorkCenterRelListResponseDTO result = nonconformanceGeneralService.getLocationWorkCenterRelList(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getLocationWorkCenterRelList(), "Location work center relationship list should not be null");
+        assertTrue(result.getLocationWorkCenterRelList().isEmpty(), "Should return empty list");
+
+        // Verify interactions
+        verify(businessUnitService, times(1)).getBusinessUnitList("BU001");
+        verify(nonconformanceGeneralDAO, times(1)).getLocationWorkCenterRelList("LOC001", mockBusinessUnitList);
+    }
+
+    @DisplayName("Should handle null location code gracefully when getting work center relationships")
+    @Test
+    void testGetLocationWorkCenterRelList_WithNullLocationCode_ShouldHandleGracefully() {
+        // Arrange
+        LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        request.setBusinessUnit("BU001");
+        request.setLocateCode(null);
+        request.setQueryLbu(false);
+
+        when(businessUnitService.getBusinessUnitList("BU001")).thenReturn(mockBusinessUnitList);
+        when(nonconformanceGeneralDAO.getLocationWorkCenterRelList(null, mockBusinessUnitList))
+            .thenReturn(Collections.emptyList());
+
+        // Act
+        LocationWorkCenterRelListResponseDTO result = nonconformanceGeneralService.getLocationWorkCenterRelList(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getLocationWorkCenterRelList(), "Location work center relationship list should not be null");
+        assertTrue(result.getLocationWorkCenterRelList().isEmpty(), "Should return empty list");
+
+        // Verify interactions
+        verify(businessUnitService, times(1)).getBusinessUnitList("BU001");
+        verify(nonconformanceGeneralDAO, times(1)).getLocationWorkCenterRelList(null, mockBusinessUnitList);
+    }
+
+    @DisplayName("Should propagate exception when business unit service throws exception during work center relationship retrieval")
+    @Test
+    void testGetLocationWorkCenterRelList_WhenBusinessUnitServiceThrowsException_ShouldPropagateException() {
+        // Arrange
+        LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        request.setBusinessUnit("BU001");
+        request.setLocateCode("LOC001");
+        request.setQueryLbu(false);
+
+        RuntimeException expectedException = new RuntimeException("Business unit service error");
+        when(businessUnitService.getBusinessUnitList("BU001")).thenThrow(expectedException);
+
+        // Act & Assert
+        RuntimeException actualException = assertThrows(RuntimeException.class, () -> {
+            nonconformanceGeneralService.getLocationWorkCenterRelList(request);
+        });
+
+        assertEquals("Business unit service error", actualException.getMessage());
+        verify(businessUnitService, times(1)).getBusinessUnitList("BU001");
+        verify(nonconformanceGeneralDAO, never()).getLocationWorkCenterRelList(anyString(), anyList());
+    }
+
+    @DisplayName("Should propagate exception when DAO throws exception during work center relationship retrieval")
+    @Test
+    void testGetLocationWorkCenterRelList_WhenDAOThrowsException_ShouldPropagateException() {
+        // Arrange
+        LocationCodeListRequestDTO request = new LocationCodeListRequestDTO();
+        request.setBusinessUnit("BU001");
+        request.setLocateCode("LOC001");
+        request.setQueryLbu(false);
+
+        RuntimeException expectedException = new RuntimeException("DAO error");
+        when(businessUnitService.getBusinessUnitList("BU001")).thenReturn(mockBusinessUnitList);
+        when(nonconformanceGeneralDAO.getLocationWorkCenterRelList("LOC001", mockBusinessUnitList))
+            .thenThrow(expectedException);
+
+        // Act & Assert
+        RuntimeException actualException = assertThrows(RuntimeException.class, () -> {
+            nonconformanceGeneralService.getLocationWorkCenterRelList(request);
+        });
+
+        assertEquals("DAO error", actualException.getMessage());
+        verify(businessUnitService, times(1)).getBusinessUnitList("BU001");
+        verify(nonconformanceGeneralDAO, times(1)).getLocationWorkCenterRelList("LOC001", mockBusinessUnitList);
+    }
+
+    // ============================================================================================
+    // Tests for deleteLocationWorkCenterRel method
+    // ============================================================================================
+
+    @DisplayName("Should delete work center relationship successfully with valid request")
+    @Test
+    void testDeleteLocationWorkCenterRel_WithValidRequest_ShouldDeleteSuccessfully() {
+        // Arrange
+        GLocationWorkCenterRel relationshipToDelete = createValidLocationWorkCenterRel("LOC001", "WC001", 123L);
+        LocationWorkCenterRelDeleteRequestDTO request = new LocationWorkCenterRelDeleteRequestDTO();
+        request.setLocationWorkCenterRel(relationshipToDelete);
+
+        // Mock the delete operation (returns boolean)
+        when(nonconformanceGeneralDAO.deleteObject(relationshipToDelete)).thenReturn(true);
+
+        // Act
+        BaseDTO result = nonconformanceGeneralService.deleteLocationWorkCenterRel(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNull(result.getMessage(), "Result should not have error message");
+
+        // Verify interactions
+        verify(nonconformanceGeneralDAO, times(1)).deleteObject(relationshipToDelete);
+    }
+
+    @DisplayName("Should call DAO with null when deleting work center relationship with null relationship")
+    @Test
+    void testDeleteLocationWorkCenterRel_WithNullRelationship_ShouldCallDAOWithNull() {
+        // Arrange
+        LocationWorkCenterRelDeleteRequestDTO request = new LocationWorkCenterRelDeleteRequestDTO();
+        request.setLocationWorkCenterRel(null);
+
+        // Mock the delete operation (returns boolean)
+        when(nonconformanceGeneralDAO.deleteObject(null)).thenReturn(true);
+
+        // Act
+        BaseDTO result = nonconformanceGeneralService.deleteLocationWorkCenterRel(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNull(result.getMessage(), "Result should not have error message");
+
+        // Verify interactions
+        verify(nonconformanceGeneralDAO, times(1)).deleteObject(null);
+    }
+
+    @DisplayName("Should propagate exception when DAO throws exception during work center relationship deletion")
+    @Test
+    void testDeleteLocationWorkCenterRel_WhenDAOThrowsException_ShouldPropagateException() {
+        // Arrange
+        GLocationWorkCenterRel relationshipToDelete = createValidLocationWorkCenterRel("LOC001", "WC001", 123L);
+        LocationWorkCenterRelDeleteRequestDTO request = new LocationWorkCenterRelDeleteRequestDTO();
+        request.setLocationWorkCenterRel(relationshipToDelete);
+
+        RuntimeException expectedException = new RuntimeException("Delete operation failed");
+        doThrow(expectedException).when(nonconformanceGeneralDAO).deleteObject(relationshipToDelete);
+
+        // Act & Assert
+        RuntimeException actualException = assertThrows(RuntimeException.class, () -> {
+            nonconformanceGeneralService.deleteLocationWorkCenterRel(request);
+        });
+
+        assertEquals("Delete operation failed", actualException.getMessage());
+        verify(nonconformanceGeneralDAO, times(1)).deleteObject(relationshipToDelete);
+    }
+
+    @DisplayName("Should handle all different relationship types when deleting work center relationships")
+    @Test
+    void testDeleteLocationWorkCenterRel_WithDifferentRelationshipTypes_ShouldHandleAll() {
+        // Arrange - Test with different relationship configurations
+        GLocationWorkCenterRel relationshipToDelete = createValidLocationWorkCenterRel("LOC002", "WC999", 456L);
+        relationshipToDelete.setBusinessUnit("BU002");
+        
+        LocationWorkCenterRelDeleteRequestDTO request = new LocationWorkCenterRelDeleteRequestDTO();
+        request.setLocationWorkCenterRel(relationshipToDelete);
+
+        when(nonconformanceGeneralDAO.deleteObject(relationshipToDelete)).thenReturn(true);
+
+        // Act
+        BaseDTO result = nonconformanceGeneralService.deleteLocationWorkCenterRel(request);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNull(result.getMessage(), "Result should not have error message");
+
+        // Verify interactions
+        verify(nonconformanceGeneralDAO, times(1)).deleteObject(relationshipToDelete);
+    }
+
+    // ============================================================================================
+    // Helper methods for creating test DTOs and data
+    // ============================================================================================
+
+    private LocationFactoryRelDTO createLocationFactoryRelDTO(String locateCode, String factoryCode, String businessUnit) {
+        LocationFactoryRelDTO dto = new LocationFactoryRelDTO();
+        dto.setLocateCode(locateCode);
+        dto.setFactoryCode(factoryCode);
+        dto.setBusinessUnit(businessUnit);
+        return dto;
+    }
+
+    private LocationWorkCenterRelDTO createLocationWorkCenterRelDTO(String locateCode, String workCenter, String businessUnit) {
+        LocationWorkCenterRelDTO dto = new LocationWorkCenterRelDTO();
+        dto.setLocateCode(locateCode);
+        dto.setWorkCenter(workCenter);
+        dto.setBusinessUnit(businessUnit);
+        return dto;
     }
 }
