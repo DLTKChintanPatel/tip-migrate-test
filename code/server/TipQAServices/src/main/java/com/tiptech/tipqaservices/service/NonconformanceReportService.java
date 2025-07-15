@@ -34,7 +34,6 @@ import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.AmMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -101,7 +100,6 @@ import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCustInterfacePopup2ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
-import com.tiptech.tipqadatamodel.dto.NcFailureLevelPopupDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcHistoryReportPrintDTO;
@@ -128,7 +126,6 @@ import com.tiptech.tipqadatamodel.dto.TipPopupRequestResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
-import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
@@ -195,7 +192,6 @@ import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import static com.tiptech.tipqadatamodel.util.StringHelper.removeTrailingBrTagsFromText;
 import static java.util.Objects.isNull;
 
 @Service(value = "NonconformanceReportService")
@@ -218,9 +214,6 @@ public class NonconformanceReportService {
     
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
-
-    @Autowired
-    private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
     
     @Autowired
     DateUtils dateUtils;
@@ -266,9 +259,6 @@ public class NonconformanceReportService {
     
     @Autowired
     private GVendorDAO gVendorDAO;
-    
-    @Autowired
-    AttachmentsService attachmentsService;
     
     @Autowired
     private AttachmentsDAO attachmentsDAO;
@@ -1654,19 +1644,12 @@ public class NonconformanceReportService {
             letter.setSubTierSupplier(ncLineD.getSubtierSupplier());
             letter.setRevision(ncLineD.getRevision());
             letter.setCostOfQuality(ncLineD.getCostOfQuality());
-            letter.setDispInst(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineD.getDispMtsn())? 0 : ncLineD.getDispMtsn()), ncLineD.getBusinessUnit()).getText().equals("") ? null
-                    : memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineD.getDispMtsn())? 0 : ncLineD.getDispMtsn()), ncLineD.getBusinessUnit()).getText());
-            String filteredDisInstText = utilService.removeImageTagFromHtml(StringHelper.filterMemoTextForPdf(letter.getDispInst()));
-            letter.setDispInst(removeTrailingBrTagsFromText(filteredDisInstText));
-            letter.setInvestigation(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineD.getInvestigationMtsn())? 0 : ncLineD.getInvestigationMtsn()), ncLineD.getBusinessUnit()).getText().equals("") ? null :
-                    memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineD.getInvestigationMtsn())? 0 : ncLineD.getInvestigationMtsn()), ncLineD.getBusinessUnit()).getText());
-            letter.setInvestigation(utilService.removeImageTagFromHtml(StringHelper.filterMemoTextForPdf(letter.getInvestigation())));
+            letter.setDispositionInstructionContent(reportService.getPrintableMemoTextDtoFromMtsn("NC", ncLineD.getBusinessUnit(), ncLineD.getDispMtsn()));
+            letter.setInvestigationContent(reportService.getPrintableMemoTextDtoFromMtsn("NC", ncLineD.getBusinessUnit(), ncLineD.getInvestigationMtsn()));
             List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(ncRecord.getNcsn(), ncLineD.getNcLetter(), ncLineD.getBusinessUnit(), true, ncLineD.getLineNumber());
             //Create list for traceable items
-//            String traceableItems = "";
             StringBuilder traceableItems = new StringBuilder();
             for(NcSerialMaster searialItem : ncSerialMasterList){
-//                traceableItems += searialItem.getSn()+"  ";
                 if (!isNullorEmpty(searialItem.getSn())) {
                     traceableItems.append("S/N ");
                     traceableItems.append(searialItem.getSn());
@@ -1691,7 +1674,6 @@ public class NonconformanceReportService {
             if(traceableItems != null && traceableItems.length() > 0) {
                  letter.setTraceableItemsAlloc(traceableItems.toString());
             }
-//            letter.setTraceableItemsAlloc(isNullorEmpty(traceableItems) ?  null : traceableItems.toString());
             // attachments
             String attachments = "";
             if(!isNull(ncLineD.getAttachmentGrpInvestigation()) && (ncLineD.getAttachmentGrpInvestigation() > 0)){
