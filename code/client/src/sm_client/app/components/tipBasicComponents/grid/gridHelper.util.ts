@@ -12,6 +12,7 @@ import { exportDataGrid } from 'devextreme/excel_exporter';
 import { ColumnMappingUtil } from './columnMappingUtil.util';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
 import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 export class GridHelper extends TipDxListHelper{
   
@@ -66,7 +67,7 @@ export class GridHelper extends TipDxListHelper{
         if (gridDataList && gridDataList[0] && gridDataList[0].additionalFields) {
             addon = gridDataList[0].additionalFields;
         }
-        if (!addon) {
+        if (listNullOrEmpty(addon)) {
             return gridColumns;
         }
 
