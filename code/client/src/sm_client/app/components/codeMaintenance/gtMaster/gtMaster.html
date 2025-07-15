@@ -15,11 +15,11 @@
                 <button id='gtMasterButton4' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedToolNum != 0 || domain.lockedByOther" 
                     [disabled]="!checkEnableLock() || isNullOrEmpty(domain.currentSelectedRecord)"><i class="fa fa-unlock fa-lg"></i></button>
                 <tip-nav-bar 
-                [hidden]="areNavigationButtonsHidden()" 
-                [currentGridState]="domain.gridStateInfo" 
-                [allowPrevious] = "allowPrev()"
-                [allowNext] = "allowNext()"
-                (onNavigation)="navigateGtRecord($event)">
+                    [hidden]="areNavigationButtonsHidden()" 
+                    [currentGridState]="domain.gridStateInfo" 
+                    [allowPrevious] = "isPrevOrNextNavigationAllowed()"
+                    [allowNext] = "isPrevOrNextNavigationAllowed()"
+                    (onNavigation)="navigateGtRecord($event)">
                 </tip-nav-bar>
                 <button id='gtMasterButton9' class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly || creationDisabled" [hidden]="domain.currentSelectedRecord?.rstatus == 'I'"
                     (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>

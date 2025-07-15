@@ -41,13 +41,6 @@ export class GtMasterGridViewService {
         );
     }
 
-    getGtMasterListData(params: QueryRequestDTO) {
-        return this.angularDataService.queryGtMaster(params).pipe(
-            map(res => res.body)
-        );
-    }
-
-
     getListGridColumns(lang): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {

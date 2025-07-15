@@ -39,6 +39,8 @@ import { GtCustomData } from 'src/sm_client/app/common/dataservice/domain/gtCust
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
+import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { map } from 'rxjs';
 
 export class GtMasterCommonController extends BaseComponentController  {
     gtType: GtType;
@@ -1357,5 +1359,11 @@ export class GtMasterCommonController extends BaseComponentController  {
                 }
             });
 
+    }
+
+    getGtMasterListData(params: QueryRequestDTO) {
+        return this.angularDataService.queryGtMaster(params).pipe(
+            map(res => res.body)
+        );
     }
 }

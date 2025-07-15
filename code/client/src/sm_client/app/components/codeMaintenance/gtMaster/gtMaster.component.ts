@@ -271,11 +271,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         this.setRecord(newGtMaster);
     }
 
-    allowPrev() {
-        return this.domain.saveDataDisable;
-    }
-
-    allowNext() {
+    isPrevOrNextNavigationAllowed() {
         return this.domain.saveDataDisable;
     }
 
@@ -479,7 +475,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     async loadListForReportDownload(): Promise<GtMasterResponseDTO[]> {
         const params = {...this.domain.lastQuery, exportingData: true};
-        const data = await firstValueFrom(this.gtMasterService.getGtMasterListData(params as QueryRequestDTO));
+        const data = await firstValueFrom(this.getGtMasterListData(params as QueryRequestDTO));
         if (data.message) {
             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
