@@ -198,6 +198,12 @@ public class GtMasterResponseDTO extends BaseDTO {
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date escPmDate;
     private String escPmLoginid;
+    private String revisedByName;
+    private String statusRevisedByName;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
+    private Date accountForDuringLastInv;
+    private String assetNumDesc;
 
 
     /**
@@ -1902,5 +1908,37 @@ public class GtMasterResponseDTO extends BaseDTO {
 
     public void setEscPmLoginid(String escPmLoginid) {
         this.escPmLoginid = escPmLoginid;
+    }
+
+    public String getAssetNumDesc() {
+        return assetNumDesc;
+    }
+
+    public void setAssetNumDesc(String assetNumDesc) {
+        this.assetNumDesc = assetNumDesc;
+    }
+
+    public Date getAccountForDuringLastInv() {
+        return accountForDuringLastInv;
+    }
+
+    public void setAccountForDuringLastInv(Date accountForDuringLastInv) {
+        this.accountForDuringLastInv = accountForDuringLastInv;
+    }
+
+    public String getStatusRevisedByName() {
+        return statusRevisedByName;
+    }
+
+    public void setStatusRevisedByName(String statusRevisedByName) {
+        this.statusRevisedByName = statusRevisedByName;
+    }
+
+    public String getRevisedByName() {
+        return revisedByName;
+    }
+
+    public void setRevisedByName(String revisedByName) {
+        this.revisedByName = revisedByName;
     }
 }

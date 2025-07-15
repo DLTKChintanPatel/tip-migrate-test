@@ -13,6 +13,9 @@ import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.util.Date;
 import java.util.List;
 
@@ -31,6 +34,13 @@ public class GtMasterDTO extends GtMaster implements GtMasterIF {
     private String alternateLocationContact;
     private String gtPrimaryLocationContact;
     private String gtSecondaryLocationContact;
+    private String revisedByName;
+    private String statusRevisedByName;
+    @JsonSerialize(using = UTCDateSerializer.class)
+    @JsonDeserialize(using = UTCDateDeserializer.class)
+    private Date accountForDuringLastInv;
+    private String assetNumDesc;
+
 
     public GtMasterDTO() {
     }
@@ -91,4 +101,35 @@ public class GtMasterDTO extends GtMaster implements GtMasterIF {
         this.additionalFields = additionalFields;
     }
 
+    public String getRevisedByName() {
+        return revisedByName;
+    }
+
+    public void setRevisedByName(String revisedByName) {
+        this.revisedByName = revisedByName;
+    }
+
+    public String getStatusRevisedByName() {
+        return statusRevisedByName;
+    }
+
+    public void setStatusRevisedByName(String statusRevisedByName) {
+        this.statusRevisedByName = statusRevisedByName;
+    }
+
+    public Date getAccountForDuringLastInv() {
+        return accountForDuringLastInv;
+    }
+
+    public void setAccountForDuringLastInv(Date accountForDuringLastInv) {
+        this.accountForDuringLastInv = accountForDuringLastInv;
+    }
+
+    public String getAssetNumDesc() {
+        return assetNumDesc;
+    }
+
+    public void setAssetNumDesc(String assetNumDesc) {
+        this.assetNumDesc = assetNumDesc;
+    }
 }
