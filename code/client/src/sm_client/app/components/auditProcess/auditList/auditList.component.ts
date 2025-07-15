@@ -221,10 +221,10 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         gridConfig.selection = {
             mode: 'multiple',
             allowSelectAll: true,
-            showCheckBoxesMode: 'always'
+            showCheckBoxesMode: 'always',
+            selectAllMode: 'page'
         };
-       
-       
+              
         const superOnSelectionChanged = gridConfig.onSelectionChanged;
         gridConfig.onSelectionChanged = (e) => {
              superOnSelectionChanged(e);
