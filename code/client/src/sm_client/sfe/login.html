@@ -98,6 +98,22 @@ License: You must have a valid license purchased only from themeforest(the above
 										</div>
 									</div>
 								</div>
+
+								<div class="modal" id="multiple_login_user" tabindex="-1" role="dialog" aria-labelledby="login Error" style="display: none; position: absolute; top: 0; right: 0; bottom: auto; left: auto; width: 350px;">
+									<div class="modal-dialog" role="document" style="margin: 0; width: 100%;">
+										<div class="modal-content">
+											<div class="modal-body" style="white-space:pre-line;">
+												
+											</div>
+											<div class="modal-footer" style="padding: 10px;">
+												<button id="continueBtn" type="button" onclick="signoutFromOtherDevice()" class="btn btn-primary btn-sm rounded-lg" >Continue</button>
+											</div>
+											<div class="modal-footer" style="padding: 10px;">
+												<button id="confirmBtn" type="button" onclick="multipleLoginUserError()" class="btn btn-primary btn-sm rounded-lg" >Cancel</button>
+											</div>
+										</div>
+									</div>
+								</div>
 							</div>
 							<div class="col-sm-5 login-form" >
 								<label style="color: white;">USER ID</label>
@@ -185,7 +201,7 @@ License: You must have a valid license purchased only from themeforest(the above
 		      
 			  $("#login").click(doLogin);
 			  
-			  function doLogin() {	
+			  function doLogin(signOut) {	
 					  username = $("#loginid").val().toLowerCase();
 					  password = $("#pwd").val();
 				   var request;
@@ -213,6 +229,7 @@ License: You must have a valid license purchased only from themeforest(the above
 						data: JSON.stringify({
 						  loginId: username,
 						  password: password,
+						  signOutFromOtherDevice: signOut == true ? signOut : false,
 						  moduleId: 'SFE'
 						})
 					})
@@ -298,6 +315,25 @@ License: You must have a valid license purchased only from themeforest(the above
 
 			function loginErrorModalOkClicked() {
 				$("#login_error_modal").hide();
+			}
+
+			function showLoginError(message) {
+				if(!message.includes("You are already Logged in")) {
+						$("#login_error_modal .modal-body").text(message);
+						$("#login_error_modal").show();
+				} else {
+						$("#multiple_login_user .modal-body").text(message);
+						$("#multiple_login_user").show();
+				}
+			
+			}
+
+			function loginErrorModalOkClicked() {
+				$("#login_error_modal").hide();
+			}
+
+			function multipleLoginUserError() {
+				$("#multiple_login_user").hide();
 			}
 
 		</script>

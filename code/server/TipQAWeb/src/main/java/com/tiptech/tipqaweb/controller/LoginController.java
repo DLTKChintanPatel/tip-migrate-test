@@ -129,9 +129,6 @@ public class LoginController {
     private UserSettingsService userSettingsService;
 
     @Autowired
-    private LoggedInUsersService loggedInUsersService;
-
-    @Autowired
     private PushNotificationService pushNotificationService;
 
     private SecurityContextRepository securityContextRepository =

@@ -79,6 +79,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.io.File;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -260,7 +261,9 @@ public class UserService {
 //            }
 //        }
 
-        if(userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice() == false) {
+        String installDir = System.getenv("TIPWEB_INSTALL_DIR");
+        File systemPropFileToLoad = new File(installDir + File.separator + "uninstall.exe");
+        if(!systemPropFileToLoad.isFile() && userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice() == false) {
             Long numberOfDeviceUserAlreadySignedIn = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId(), sessionId);
             if(numberOfDeviceUserAlreadySignedIn > 0) {
                 userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
