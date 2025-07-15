@@ -8,12 +8,12 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqaservices.service.UtilService;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockedStatic;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
@@ -114,6 +114,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     // ============================================================================================
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when GSetup is null should use default 120 minutes")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenGSetupIsNull_ShouldUseDefault120Minutes() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
@@ -143,6 +144,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when GSetup has custom inactive time should use custom value")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenGSetupHasCustomInactiveTime_ShouldUseCustomValue() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
@@ -192,6 +194,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when inactive time is zero should use default 120 minutes")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenInactiveTimeIsZero_ShouldUseDefault120Minutes() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
@@ -218,6 +221,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when inactive time is negative should use default 120 minutes")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenInactiveTimeIsNegative_ShouldUseDefault120Minutes() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
@@ -244,6 +248,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when inactive time is one should use custom value")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenInactiveTimeIsOne_ShouldUseDefault120Minutes() {
         executeWithConnectionStatsMock(() -> {
             // Arrange - Testing edge case where inactive time is 1 (which should use custom value, not default)
@@ -274,6 +279,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     // ============================================================================================
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when audit schedule not allowed should skip markStaleAuditRecords")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenAuditScheduleNotAllowed_ShouldSkipMarkStaleAuditRecords() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
@@ -300,6 +306,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when logged in users schedule not allowed should skip cleanUpLoggedInUsers")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenLoggedInUsersScheduleNotAllowed_ShouldSkipCleanUpLoggedInUsers() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
@@ -334,6 +341,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when unlock schedule not allowed should skip unlockStaleRecords")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenUnlockScheduleNotAllowed_ShouldSkipUnlockStaleRecords() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
@@ -359,6 +367,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when all schedules not allowed should skip all operations")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenAllSchedulesNotAllowed_ShouldSkipAllOperations() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
@@ -387,6 +396,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     // ============================================================================================
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup should use correct date parameters")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_ShouldUseCorrectDateParameters() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
@@ -443,6 +453,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     // ============================================================================================
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when GSetupDAO throws exception should propagate exception")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenGSetupDAOThrowsException_ShouldPropagateException() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
@@ -456,6 +467,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when UtilDAO throws exception should propagate exception")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenUtilDAOThrowsException_ShouldPropagateException() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
@@ -470,6 +482,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when markStaleAuditRecords throws exception should propagate exception")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenMarkStaleAuditRecordsThrowsException_ShouldPropagateException() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
@@ -496,6 +509,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     // ============================================================================================
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup complete flow with custom configuration")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_CompleteFlow_WithCustomConfiguration() {
         executeWithConnectionStatsMock(() -> {
             // Arrange - Test complete flow with custom configuration
@@ -541,6 +555,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup key change should use mark not cleanUp for audit records")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_KeyChange_ShouldUseMarkNotCleanUpForAuditRecords() {
         executeWithConnectionStatsMock(() -> {
             // Arrange - Test specifically for the key change in PBI-1952502
@@ -570,6 +585,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     // ============================================================================================
 
     @Test
+    @DisplayName("getCurrentDateMinusXMinutes should calculate correctly")
     void testGetCurrentDateMinusXMinutes_ShouldCalculateCorrectly() {
         // Arrange
         when(utilDAO.getCurrentUTCDate()).thenReturn(mockCurrentDate);
@@ -586,6 +602,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("getCurrentDateMinusXHours should calculate correctly")
     void testGetCurrentDateMinusXHours_ShouldCalculateCorrectly() {
         // Arrange
         when(utilDAO.getCurrentUTCDate()).thenReturn(mockCurrentDate);
@@ -602,6 +619,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("getCurrentDateMinusXMinutes with custom value should calculate correctly")
     void testGetCurrentDateMinusXMinutes_WithCustomValue_ShouldCalculateCorrectly() {
         // Arrange
         when(utilDAO.getCurrentUTCDate()).thenReturn(mockCurrentDate);
@@ -618,6 +636,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("getCurrentDateMinusXHours with custom value should calculate correctly")
     void testGetCurrentDateMinusXHours_WithCustomValue_ShouldCalculateCorrectly() {
         // Arrange
         when(utilDAO.getCurrentUTCDate()).thenReturn(mockCurrentDate);
@@ -638,6 +657,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     // ============================================================================================
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup default inactive time should be 120 minutes")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_DefaultInactiveTime_ShouldBe120Minutes() {
         // This test documents the business logic from the implementation
         // Default inactive time should be 120 minutes (2 hours) as per the code
@@ -654,6 +674,7 @@ class StaleAuditRecordsCleanUpUtilityTest {
     }
 
     @Test
+    @DisplayName("identifyStaleLoginRecordsAndPerformCleanup unlock records time should be 12 hours")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_UnlockRecordsTime_ShouldBe12Hours() {
         // This test documents the business logic from the implementation
         // Unlock records time should be 12 hours as per the code: getCurrentDateMinusXHours(12)
