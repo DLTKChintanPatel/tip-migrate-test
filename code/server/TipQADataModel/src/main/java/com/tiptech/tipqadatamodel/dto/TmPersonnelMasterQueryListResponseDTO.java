@@ -9,6 +9,7 @@ import java.util.List;
  */
 public class TmPersonnelMasterQueryListResponseDTO extends BaseDTO{
     List<TmPersonnelDTO> tmPersonnelDTO;
+    private long totalCount;
 
     public List<TmPersonnelDTO> getTmPersonnelDTO() {
         return tmPersonnelDTO;
@@ -18,4 +19,11 @@ public class TmPersonnelMasterQueryListResponseDTO extends BaseDTO{
         this.tmPersonnelDTO = tmPersonnelDTO;
     }
 
+    public long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(long totalCount) {
+        this.totalCount = totalCount;
+    }
 }
