@@ -507,10 +507,12 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         }
         let inspectionRecord = this.domain.getSelectedListRow();
         if (!isNullOrUndefined(inspectionRecord)) {
-            this.domain.ipSelectRow = inspectionRecord;
             this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.findIndex( item => {
-                return item.ipsn == this.domain.ipSelectRow.ipsn;
+                return item.ipsn == inspectionRecord.ipsn;
             });
+            if(this.domain.currentIpRecordIndex >= 0) {
+                this.domain.ipSelectRow =  lodash.cloneDeep(this.domain.currentIpGridResults[this.domain.currentIpRecordIndex]);
+            }
             if(!isNullOrUndefined(navigateToPage) && navigateToPage){
                 this.navigateToTab();
             }
