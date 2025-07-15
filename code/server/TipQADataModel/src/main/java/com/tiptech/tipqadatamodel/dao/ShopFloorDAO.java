@@ -181,7 +181,6 @@ public class ShopFloorDAO extends BaseDAO {
         }
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        System.out.println("Habib: " + sb.toString());
 
         setCommonWorkOrderQueryParametersForPagination(query, loginId, businessUnitList, customer, rStatus, projectsql, false);
         setSfeWorkOrderQueryParameters(query, qOptions);
@@ -194,7 +193,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         List<SFEWorkOrderDTO> response;
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist, false, true, false, applyPagination);
+        response = convertWorkOrderListRawQueryResult(qlist, false, false, applyPagination);
         totalCount = (!response.isEmpty() && response.get(0).getTotalCount() != null) ? response.get(0).getTotalCount() : 0;
         resultMap.put(totalCount, response);
         return resultMap;
@@ -331,7 +330,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist, shouldFetchStepSn, false, req.getIsInspectionQuery(), false);
+        response = convertWorkOrderListRawQueryResult(qlist, shouldFetchStepSn, req.getIsInspectionQuery(), false);
 
         return response;
     }
@@ -347,17 +346,13 @@ public class ShopFloorDAO extends BaseDAO {
         Map<Long, List<SFEWorkOrderDTO>> resultMap = new HashMap<>();
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         Long totalCount = 0L;
-
-        // Extract pagination parameters
         Long takeRows = null;
         Long skipRows = null;
         String filterString = "";
         
-        // Extract dashboard query parameters (same as getWorkOrderListForDashboardQuery)
         String rStatus = req.getrStatus();
-        String projectsql = getProjectSql(loginId, businessUnitList);
+        String projectSql = getProjectSql(loginId, businessUnitList);
         
-        // Process load options for pagination
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         if (loadOptions != null && loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
@@ -368,20 +363,18 @@ public class ShopFloorDAO extends BaseDAO {
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
         }
         
-        if (applyPagination && loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+        if (applyPagination && loadOptions != null && !loadOptions.isEmpty() && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
         }
-        if (applyPagination && loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+        if (applyPagination && loadOptions != null && !loadOptions.isEmpty() && !isNull(loadOptions.get("skip"))) {
             skipRows = Long.parseLong(loadOptions.get("skip"));
         }
 
-        // Get composite key for pagination
         String compositeKey = null;
         if(applyPagination) {
             compositeKey = getWorkOrderCompositeKey(false);
         }
 
-        // Build the query using CTE structure with export filtering before pagination
         String finalCteName = "SFEDashboardPaginationCTE";
         CteQueryResponseDTO dashboardCteResponse = getSfeWorkOrderDashboardPaginationCTE(
                 finalCteName, filterString, req.getShowGroupOp(), req.getrStatus(), customer, loginId, 
@@ -389,19 +382,15 @@ public class ShopFloorDAO extends BaseDAO {
         
         StringBuilder sb = new StringBuilder(dashboardCteResponse.getQueryString());
         
-        // Add pagination if required
         if(applyPagination && exportingData != null && !exportingData) {
             paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sb);
         }
 
-        // Execute query
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         
-        // Set common parameters (using same logic as setCommonWorkOrderQueryParameters)
-        setCommonWorkOrderQueryParametersForPagination(query, loginId, businessUnitList, customer, rStatus, projectsql, true);
+        setCommonWorkOrderQueryParametersForPagination(query, loginId, businessUnitList, customer, rStatus, projectSql, true);
         
-        // Set dashboard-specific parameters (same logic as getWorkOrderListForDashboardQuery)
         if (req.getIsActionItemQuery()) {
             if (req.getIsActionItemQueryForApprovalGroup()) {
                 query.setParameter("approvalGroup", req.getApprovalGroup());
@@ -413,7 +402,6 @@ public class ShopFloorDAO extends BaseDAO {
             query.setParameter("businessUnit", businessUnitList.get(0));
         }
         
-        // Set pagination parameters
         if(applyPagination && exportingData != null && !exportingData) {
             if(skipRows != null && skipRows >= 0) {
                 query.setParameter("skipRows", skipRows);
@@ -423,12 +411,10 @@ public class ShopFloorDAO extends BaseDAO {
             }
         }
 
-        // Execute and convert results
         List<Object[]> qlist = query.list();
         boolean shouldFetchStepSn = req.isShowRouteOperations();
-        response = convertWorkOrderListRawQueryResult(qlist, shouldFetchStepSn, false, req.getIsInspectionQuery(), applyPagination);
+        response = convertWorkOrderListRawQueryResult(qlist, shouldFetchStepSn, req.getIsInspectionQuery(), applyPagination);
         
-        // Get total count
         totalCount = (!response.isEmpty() && response.get(0).getTotalCount() != null) ? response.get(0).getTotalCount() : 0;
         resultMap.put(totalCount, response);
 
@@ -1075,13 +1061,11 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
-    public List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist, boolean loadAdditionalField, boolean setWorkOrderPK, boolean isInspectionType, boolean applyPagination) {
+    public List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist, boolean loadAdditionalField, boolean isInspectionType, boolean applyPagination) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         for ( Object item[] : qlist ) {
             int index = 0;
             SFEWorkOrderDTO dto = new SFEWorkOrderDTO();
-            if ( setWorkOrderPK ) {
-            }
             dto.setGWorkOrderPk((((Number) item[index++]).longValue()));
             dto.setWorkOrder( (String) item[index++] );
             dto.setPartNumber( (String) item[index++] );

@@ -468,13 +468,6 @@ public class ShopFloorService {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
 
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int) setup.getMaxRecordCount();
-        int maxplus = 0;
-        if(max > 0) {
-            maxplus = max + 1;
-        }
-        List<SFEWorkOrderDTO> res = null;
         Set<Long> stepSnSet = new HashSet<>();
 
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
@@ -482,12 +475,9 @@ public class ShopFloorService {
         Map<Long, List<SFEWorkOrderDTO>> resultMap = new HashMap<>();
         boolean applyPagination;
         List<SFEWorkOrderDTO> pass = new ArrayList<>();
-        // isFromDashboard is True only for specific dashboard queries that are not handled using query builder
         if (req.getIsFromDashboard()) {
-            // Check if pagination should be applied for dashboard queries
             applyPagination = !(req.isShowRouteOperations() || "T".equals(req.getShowGroupOp()));
-            
-            // Use unified dashboard method for both paginated and non-paginated cases
+
             resultMap = shopFloorDAO.getWorkOrderListForDashboardQueryWithPagination(
                     userInfo.getLoginId(), buList, customer, req, applyPagination, 
                     req.getLoadOptions(), req.getExportingData());
@@ -517,18 +507,18 @@ public class ShopFloorService {
                     req.getLoadOptions(), req.getExportingData(), req.getrStatus(), stepSnSet, 
                     req.getIsFromDashboard(), req.isShowRouteOperations());
         } else {
-            // Done, send the result
             response.setList( pass );
             response.setWorkOrderBatchs(new ArrayList<>());
         }
 
-        if (response.getList().size() > 0) {
+
+        if (!response.getList().isEmpty()) {
             List<String> workOrderList = response.getList().stream().map(item -> item.getWorkOrder())
                     .distinct().collect(Collectors.toList());
             response.setSfeMaterialAllocationList(tcmInventoryDAO.getSfeMaterialAllocationList(workOrderList, userInfo.getBusinessUnit(), buList));
         }
         if(req.getRequireTotalCount() != null && req.getRequireTotalCount()) {
-            long total = response.getList().size() > 0? response.getList().get(0).getTotalCount() : 0;
+            long total = !response.getList().isEmpty() ? response.getList().get(0).getTotalCount() : 0;
             response.setTotalCount(total);
         }
         return response;
@@ -546,24 +536,6 @@ public class ShopFloorService {
             }
         }
         return filteredList;
-    }
-
-    /**
-     * New paginated method for dashboard queries with export license filtering
-     * Combines the dashboard query logic with pagination features
-     */
-    private Map<Long, List<SFEWorkOrderDTO>> getWorkOrderListForDashboardQueryWithPagination(
-            String loginId, List<String> buList, String customer, QueryRequestDTO req) {
-        
-        Map<Long, List<SFEWorkOrderDTO>> resultMap = new HashMap<>();
-        boolean applyPagination = true;
-        
-        // Call the new DAO method that combines dashboard query with pagination
-        // Export filtering is now handled at SQL level before pagination
-        resultMap = shopFloorDAO.getWorkOrderListForDashboardQueryWithPagination(
-                loginId, buList, customer, req, applyPagination, req.getLoadOptions(), req.getExportingData());
-        
-        return resultMap;
     }
 
     public SFEWorkOrderListResponseDTO getBatchInformationForWorkOrders(BatchInformationForWorkOrdersRequestDTO req) {
@@ -634,7 +606,6 @@ public class ShopFloorService {
         StringBuilder sb = new StringBuilder( 4092 );
         shopFloorDAO.getSfeWorkOrderPaginationCTE(sb, "", showBatchOp, rStatus, qOptions,
                 customer, userInfo.getLoginId(), businessUnitList, null, "WO", false, null);
-        // Apply stepSnSet filtering only for dashboard queries with route operations (same logic as updateRouteOperation)
         Set<Long> effectiveStepSnSet = (isFromDashboard && isShowRouteOperations) ? stepSnSet : null;
         
         List<Object[]> queryResult = workOrderDAO.getWorkOrderOperationsItemsForPagination(
@@ -642,7 +613,6 @@ public class ShopFloorService {
                 false, 0, showBatchOp, null, qOptions, loadOptions, exportingData,
                 userInfo.getLoginId(), customer, rStatus, effectiveStepSnSet);
 
-        //convert object to DTO
         List<WorkOrderOperationsResponseDTO> operationList = convertOperationListRawQueryResult(queryResult);
 
         if(operationList != null) {
@@ -791,7 +761,7 @@ public class ShopFloorService {
                             customDataFields.put("timeLapseWarning", timeLapseWarning);
                         }
                     } else {
-                        if(elementDto.getElementType().equals("timeControlled")) {
+                        if(elementDto.getElementType().equals("timeControlled")) { 
                             timeControlledElements.add(elementDto.getElementId());
                         }
                         else if(elementDto.getElementType().equals("timeLapseEvent")) {
