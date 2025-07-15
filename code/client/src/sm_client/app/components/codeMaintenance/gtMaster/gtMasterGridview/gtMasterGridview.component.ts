@@ -8,7 +8,6 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { GtMasterService } from "../gtMaster.service";
 import { ExtendedGtMaster, GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterGridViewService } from "./gtMasterGridview.service";
-import DataSource from 'devextreme/data/data_source';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipPivotGridComponent } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
@@ -31,15 +30,13 @@ import { TipPivotGridHelper } from '../../../tipBasicComponents/tip-pivot-grid/t
 import { TipGridConfig, TipGridConfigPreparationParams, TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
-import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import CustomStore from 'devextreme/data/custom_store';
 import { LoadResultObject } from "devextreme/common/data/custom-store";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
-import { formatDate } from '@angular/common';
 
 @Component({
     selector: 'gt-master-grid-view',
@@ -237,7 +234,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     queryGtMaster(params: QueryBuilderQueryType) {
-        return firstValueFrom(this.gtMasterGridViewService.queryGtMaster( params )).then( result => result );
+        return firstValueFrom(this.getGtMasterListData( params )).then( result => result );
     }
 
     updateGridRow() {
@@ -352,7 +349,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         return gtMasterListGridData;
     }
     performGtMasterListQuery(params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
-        return firstValueFrom(this.gtMasterGridViewService.getGtMasterListData(params as QueryRequestDTO))
+        return firstValueFrom(this.getGtMasterListData(params as QueryRequestDTO))
         .then((data) => {
             let gtMasterListGridData: ExtendedGtMaster[] = data.gtMasterResponseList ?? [];
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {

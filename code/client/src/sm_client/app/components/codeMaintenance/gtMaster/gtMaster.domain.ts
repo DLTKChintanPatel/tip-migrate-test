@@ -167,8 +167,7 @@ export class GtMasterDomain extends PaginatedGridDomain<ExtendedGtMaster, GtMast
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
-    clear() {
-    }
+    clear() {}
 
     initialize() {
         this.initGridStateInfo();
