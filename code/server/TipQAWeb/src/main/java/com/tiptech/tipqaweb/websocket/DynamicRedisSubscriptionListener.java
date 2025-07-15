@@ -1,5 +1,6 @@
 package com.tiptech.tipqaweb.websocket;
 
+import com.tiptech.tipqaweb.service.RedisHealthCheckService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationListener;
@@ -31,6 +32,9 @@ public class DynamicRedisSubscriptionListener  implements ApplicationListener<Se
     @Autowired(required = false)
     private LockNotificationSubscriber lockNotificationSubscriber;
 
+    @Autowired
+    private RedisHealthCheckService redisHealthCheckService;
+
     @Value("${redis.enabled:true}")
     private boolean redisEnabled;
 
@@ -52,8 +56,8 @@ public class DynamicRedisSubscriptionListener  implements ApplicationListener<Se
             // Track session to channel mapping (needed for cleanup regardless of Redis)
             sessionChannelMap.put(sessionId, redisChannel);
             
-            if (redisEnabled && redisMessageListenerContainer != null && lockNotificationSubscriber != null) {
-                // Redis is enabled - use Redis pub/sub
+            if (redisEnabled && redisMessageListenerContainer != null && lockNotificationSubscriber != null && redisHealthCheckService.isRedisAvailable()) {
+                // Redis is enabled and healthy - use Redis pub/sub
                 channelSubscriptionCount.computeIfAbsent(redisChannel, k -> new AtomicInteger(0)).incrementAndGet();
                 
                 if (subscribedChannels.add(redisChannel)) { // ensure we only subscribe once
@@ -61,8 +65,11 @@ public class DynamicRedisSubscriptionListener  implements ApplicationListener<Se
                     logger.debug("Subscribed to Redis channel: {}", redisChannel);
                 }
             } else {
-                // Redis is disabled - WebSocket subscriptions are handled directly by Spring WebSocket
-                logger.debug("Redis disabled - WebSocket subscription handled directly for: {}", destination);
+                // Redis is disabled or unhealthy - WebSocket subscriptions are handled directly by Spring WebSocket
+                String reason = !redisEnabled ? "disabled" : 
+                              redisMessageListenerContainer == null ? "container not available" :
+                              lockNotificationSubscriber == null ? "subscriber not available" : "unhealthy";
+                logger.debug("Redis is {} - WebSocket subscription handled directly for: {}", reason, destination);
             }
         }
     }
@@ -78,7 +85,7 @@ public class DynamicRedisSubscriptionListener  implements ApplicationListener<Se
         String redisChannel = sessionChannelMap.remove(sessionId);
         if (redisChannel != null) {
             if (redisEnabled && redisMessageListenerContainer != null && lockNotificationSubscriber != null) {
-                // Redis is enabled - handle Redis unsubscription
+                // Redis is enabled - handle Redis unsubscription (regardless of current health status)
                 AtomicInteger count = channelSubscriptionCount.get(redisChannel);
                 if (count != null) {
                     int remainingCount = count.decrementAndGet();

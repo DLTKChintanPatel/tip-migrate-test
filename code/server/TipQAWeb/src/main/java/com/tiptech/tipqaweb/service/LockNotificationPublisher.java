@@ -22,12 +22,15 @@ public class LockNotificationPublisher {
     @Autowired
     private PushNotificationService pushNotificationService;
 
+    @Autowired
+    private RedisHealthCheckService redisHealthCheckService;
+
     @Value("${redis.enabled:true}")
     private boolean redisEnabled;
 
     public void publishLockEvent(String topic, RecordLockStatusDTO statusDto) {
-        if (redisEnabled && redisTemplate != null) {
-            // Use Redis pub/sub when enabled
+        if (redisEnabled && redisTemplate != null && redisHealthCheckService.isRedisAvailable()) {
+            // Use Redis pub/sub when enabled and healthy
             try {
                 ObjectMapper objectMapper = new ObjectMapper();
                 objectMapper.configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);
@@ -36,12 +39,16 @@ public class LockNotificationPublisher {
                 logger.debug("Published lock event to Redis topic: {} with status: {}", topic, statusDto);
             } catch (Exception e) {
                 logger.error("Failed to publish lock event to Redis topic: {} with status: {}", topic, statusDto, e);
+                // Force health check on Redis failure
+                redisHealthCheckService.forceHealthCheck();
                 // Fallback to direct WebSocket when Redis fails
                 publishDirectWebSocket(topic, statusDto);
             }
         } else {
-            // Use direct WebSocket when Redis is disabled
-            logger.debug("Redis is disabled, using direct WebSocket for topic: {}", topic);
+            // Use direct WebSocket when Redis is disabled or unhealthy
+            String reason = !redisEnabled ? "disabled" : 
+                          redisTemplate == null ? "not configured" : "unhealthy";
+            logger.debug("Redis is {}, using direct WebSocket for topic: {}", reason, topic);
             publishDirectWebSocket(topic, statusDto);
         }
     }
