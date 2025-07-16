@@ -493,7 +493,7 @@ public class PaginationUtilDAO extends BaseDAO {
         sql.append("WITH \n");
         sql.append(params.getBaseCte().getQueryString()).append(" \n");
 
-        if (qOptions != null && qOptions.getCriteria() != null) {
+        if (qOptions != null && qOptions.getCriteria() != null && !params.isSkipQoptionsCriteria()) {
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);
                 sql.append("\n");
