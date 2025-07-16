@@ -261,9 +261,7 @@ public class UserService {
 //            }
 //        }
 
-        String installDir = System.getenv("TIPWEB_INSTALL_DIR");
-        File systemPropFileToLoad = new File(installDir + File.separator + "uninstall.exe");
-        if(!systemPropFileToLoad.isFile() && userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice() == false) {
+        if(userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice() == false) {
             Long numberOfDeviceUserAlreadySignedIn = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId(), sessionId);
             if(numberOfDeviceUserAlreadySignedIn > 0) {
                 userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

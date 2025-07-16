@@ -199,8 +199,8 @@ License: You must have a valid license purchased only from themeforest(the above
 				$("#error").hide();
 			  });
 		      
-			  $("#login").click(doLogin);
-			  
+			  $("#login").click(doLogin);			 
+			 
 			  function doLogin(signOut) {	
 					  username = $("#loginid").val().toLowerCase();
 					  password = $("#pwd").val();
@@ -272,6 +272,10 @@ License: You must have a valid license purchased only from themeforest(the above
 							break;
 					}
 				}
+
+				function signoutFromOtherDevice() {
+				       doLogin(true);
+			    }
 
 				function tabPressed(id){
 					switch (id) {
