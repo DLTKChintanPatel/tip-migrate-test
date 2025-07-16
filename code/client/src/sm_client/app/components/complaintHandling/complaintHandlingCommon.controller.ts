@@ -697,9 +697,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     chDataWasSaved() {
-		if (this.domain.isChCreating) {
-			this.domain.isGridUninitializedAfterRecordCreation = true;
-		}
         this.resetEditFlags();
         if (this.domain.chData?.chRecord?.chsn) {
             this.unlockCh(this.domain.chData.chRecord.chsn);
