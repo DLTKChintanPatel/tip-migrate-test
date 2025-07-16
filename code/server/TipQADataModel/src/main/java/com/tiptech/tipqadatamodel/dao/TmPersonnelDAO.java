@@ -129,10 +129,6 @@ public class TmPersonnelDAO extends BaseDAO {
             sql.append(item);
             sql.append("\n");
         }
-        for (String crit : qOptions.getCriteria()) {
-            sql.append(crit);
-            sql.append("\n");
-        }
 
         sql.append(" AND TM_PERSONNEL_BUM.BUSINESS_UNIT IN (:businessUnit) ");
 
