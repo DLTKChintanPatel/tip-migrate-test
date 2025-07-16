@@ -1477,16 +1477,29 @@ public class QueryService {
 
         return response;
     }
-    
-    public String queryNOP(String relation) {
-        // Previously this function was succeding for AND relation and preventing success for OR relation
-        // This created discrepancy when querying on the same field with different relation.
-        // Querying on a table that does not have intended query field brought in all records with AND relation
-        // Querying on a table that does not have intended query field brought no records with OR relation
-        // Currently bringing in all the records and then post processing the result.
 
-        if ( "AND".equals(relation) || "OR".equals(relation)) {
+//    TODO: OLD CODE: will be removed after testing.
+//    public String queryNOP(String relation) {
+//        // Previously this function was succeding for AND relation and preventing success for OR relation
+//        // This created discrepancy when querying on the same field with different relation.
+//        // Querying on a table that does not have intended query field brought in all records with AND relation
+//        // Querying on a table that does not have intended query field brought no records with OR relation
+//        // Currently bringing in all the records and then post processing the result.
+//
+//        if ( "AND".equals(relation) || "OR".equals(relation)) {
+//            return " (1 = 1) ";
+//        }
+//        return " NULL "; // this will blow up the query, but you shouldn't get here
+//    }
+
+    public String queryNOP(String relation) {
+        // FIX: Corrected AND/OR logic to properly handle neutral conditions
+        // For AND: (1 = 1) is neutral - doesn't restrict results
+        // For OR: (1 = 0) is neutral - doesn't expand results
+        if ("AND".equals(relation)) {
             return " (1 = 1) ";
+        } else if ("OR".equals(relation)) {
+            return " (1 = 0) ";
         }
         return " NULL "; // this will blow up the query, but you shouldn't get here
     }
