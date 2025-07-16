@@ -244,7 +244,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     ngOnInit(): void{
-        this.module = [ "AC", "AM", "APQ", "CA", "CH", "CM", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SFE", "SN", "SPC", "SM", "TM", "TCM" ];
+        this.module = [ "AC", "AM", "APQ", "CA", "CH", "CM", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SFE", "SM", "SN", "SPC", "TCM", "TM" ];
         this.selectedModule = this.module[0];
         this.vari[0].WORK_ORDER = "LOADING...";
         this.vari[0].PART_NUMBER = "LOADING...";
