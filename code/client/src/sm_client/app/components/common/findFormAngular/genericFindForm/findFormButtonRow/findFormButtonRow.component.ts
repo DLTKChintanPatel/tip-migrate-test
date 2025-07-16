@@ -9,6 +9,7 @@ export class FindFormButtonRowComponent {
     @Input() lang: any;
     @Input() forTab: string;
     @Input() isOkDisable: boolean;
+    @Input() isTipTreeList: boolean = false;
 
     @Output() onCancelClicked = new EventEmitter();
     @Output() onClearClicked= new EventEmitter();
@@ -23,9 +24,9 @@ export class FindFormButtonRowComponent {
 
     okClicked() {
       const gridInstance = this.findFormService.getGridInstance();
-      if (gridInstance) {
+      if (gridInstance || this.isTipTreeList) {
         const selectedRows = gridInstance.getGridInstance().getSelectedRowsData();
-        if (selectedRows && selectedRows.length > 0) {
+        if ((selectedRows && selectedRows.length > 0) || this.isTipTreeList) {
           this.onOkClicked.emit();
         } else {
           this.onCancelClicked.emit();
