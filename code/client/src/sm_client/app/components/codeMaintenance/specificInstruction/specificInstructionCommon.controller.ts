@@ -308,10 +308,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
             this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
         }
         this.domain.currentSelectedSpecificInstructionRecord = record;
-        this.domain.dispatchEvent("SPECIFIC_INSTRUCTION_RECORD_CHANGED");
-        if (this.domain.syncOperationStepSelection) {
-            this.selectOperationStepBasedOnSelectedInstructionRecord();
-        }
+        this.refreshInstructionRecord(true);
     }
 
     selectOperationStepBasedOnSelectedInstructionRecord() {
@@ -360,9 +357,9 @@ export class SpecificInstructionCommonController extends BaseComponentController
         return true;
     }
 
-    refreshInstructionRecord() {
+    refreshInstructionRecord(isInstructionChanged: boolean = false) {
         let params = {
-            "rStatus":       "A",
+            "rStatus":       this.domain.currentSelectedSpecificInstructionRecord.RStatus,
             "businessUnit":  this.userData.businessUnit,
             "queryLbu":      this.domain.usingChildren,
             "specInstSn":    this.domain.currentSelectedSpecificInstructionRecord.specInstSn
@@ -383,6 +380,13 @@ export class SpecificInstructionCommonController extends BaseComponentController
                     if ( rowIndex > -1 ) {
                         this.domain.currentSpecificInstructionGridResults[rowIndex] = this.domain.currentSelectedSpecificInstructionRecord;
                     }
+                }
+                if (isInstructionChanged) {
+                    if (this.domain.syncOperationStepSelection) {
+                        this.selectOperationStepBasedOnSelectedInstructionRecord();
+                    }
+                    this.domain.dispatchEvent("SPECIFIC_INSTRUCTION_RECORD_CHANGED");
+                } else {
                     this.domain.dispatchEvent('RECORD_REFRESHED');
                 }
             }

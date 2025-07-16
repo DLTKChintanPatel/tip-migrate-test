@@ -42,7 +42,7 @@ import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        } else if(this.domain.newRecord && !this.record) {
+        } else if(this.domain.newRecord) {
             this.changeRecordTo(this.getNewTmJobCodeRecord());
         }
 
@@ -94,7 +94,7 @@ import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode
 
     changeRecordTo(record: TmJobCode) {
         this.record = lodash.cloneDeep(record);
-        if (this.userData.menuAccessMap.TMfrmTMJobCode575 &&  this.userData.menuAccessMap.TMfrmTMJobCode575.accessType == 'E' && this.record && this.userData.businessUnit == this.record.businessUnit) {
+        if (this.userData.menuAccessMap.TMfrmTMJobCode575 &&  this.userData.menuAccessMap.TMfrmTMJobCode575.accessType == 'E' ) {
             this.domain.viewOnly = false;
         } 
          else {
