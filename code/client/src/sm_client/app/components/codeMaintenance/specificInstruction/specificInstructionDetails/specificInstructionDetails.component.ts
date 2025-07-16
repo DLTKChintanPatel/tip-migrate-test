@@ -12,7 +12,7 @@ import { StateOrName, UIRouter } from '@uirouter/core';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
-import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail } from '../../../../utils/htmlComponentUtils';
+import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail, shouldRemoveSpanElementIfRedundant } from '../../../../utils/htmlComponentUtils';
 import { delay, map } from 'rxjs/operators';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -1115,8 +1115,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             let id = this.getElementIdFromID(elements[i].id);
             if (id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                if(removeSpanElementIfRedundant(saveHtml, id, redundantElementIds, this.customDataCaptureView)) {
-                    redundantElementIds.push(id);
+                if(shouldRemoveSpanElementIfRedundant(id, redundantElementIds, this.customDataCaptureView)) {
+                    saveHtml = removeSpanElementIfRedundant(saveHtml, id);
                     continue;
                 }
                 // remove all divs that is outside of the element span
@@ -1124,6 +1124,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 wrapped.find('div.atchbar').remove();
                 wrapped.find('div#cdc-' + elements[i].id).remove();
                 wrapped.find('div#tle-' + elements[i].id).remove();
+                redundantElementIds.push(id);
                 saveHtml  = wrapped.html();
             }
         }
