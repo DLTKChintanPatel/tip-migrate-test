@@ -26,8 +26,10 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -625,15 +627,11 @@ public class GtTransactionsDAO extends BaseDAO {
             return "";
         }
         
-        // Collect all additional selects from all QueryOptionsDTO objects
-        List<SelectDTO> allSelects = new ArrayList<>();
-        for (QueryOptionsDTO qOpt : optMap.values()) {
-            if (qOpt.getSelects() != null) {
-                allSelects.addAll(qOpt.getSelects());
-            }
-        }
+        // Collect all additional selects from all QueryOptionsDTO objects, removing duplicates
+        List<SelectDTO> allSelects = collectAllSelects(optMap);
         
         StringBuilder unionQuery = new StringBuilder();
+        unionQuery.append("SELECT * FROM (");
         boolean first = true;
         
         // Build UNION query for each requested transaction type
@@ -662,7 +660,7 @@ public class GtTransactionsDAO extends BaseDAO {
             }
         }
         
-        
+        unionQuery.append(") unified_query WHERE 1=1");
         return unionQuery.toString();
     }
 
@@ -712,18 +710,18 @@ public class GtTransactionsDAO extends BaseDAO {
         // Add additional selects from all QueryOptionsDTO objects
         sb.append(getSelectsQuery(allSelects));
         baseFromJoin("GT_CUST_TRANS", sb);
-        sb.append("LEFT JOIN G_CUSTOMER ON G_CUSTOMER.CUSTOMER_NUMBER = GT_CUST_TRANS.CUSTOMER_NUMBER AND G_CUSTOMER.BUSINESS_UNIT = GT_CUST_TRANS.BUSINESS_UNIT \n")
-          .append("WHERE GT_CUST_TRANS.BUSINESS_UNIT = :busUnit");
+        sb.append("LEFT JOIN G_CUSTOMER ON G_CUSTOMER.CUSTOMER_NUMBER = GT_CUST_TRANS.CUSTOMER_NUMBER AND G_CUSTOMER.BUSINESS_UNIT = GT_CUST_TRANS.BUSINESS_UNIT \n");
+        
+        // Add joins from QueryOptionsDTO like legacy individual methods do
+        for(String join : qOpt.getJoins()) {
+            sb.append(join);
+            sb.append(" \n");
+        }
+        
+        sb.append("WHERE GT_CUST_TRANS.BUSINESS_UNIT = :busUnit");
         
         // Add additional conditions properly
-        if (!isNullorEmpty(additionalConditions)) {
-            String conditions = additionalConditions.trim();
-            if (conditions.startsWith("AND ")) {
-                sb.append(" ").append(conditions); // Already has AND
-            } else {
-                sb.append(" AND ").append(conditions);
-            }
-        }
+        appendAdditionalConditions(sb, additionalConditions);
         
         // Add criteria properly without cleanup - extract actual conditions
         addValidCriteria(sb, qOpt);
@@ -779,17 +777,17 @@ public class GtTransactionsDAO extends BaseDAO {
         sb.append(getSelectsQuery(allSelects));
         
         baseFromJoin("GT_TOOL_USE", sb);
+        
+        // Add joins from QueryOptionsDTO like legacy individual methods do
+        for(String join : qOpt.getJoins()) {
+            sb.append(join);
+            sb.append(" \n");
+        }
+        
         sb.append("WHERE GT_TOOL_USE.BUSINESS_UNIT = :busUnit");
         
         // Add additional conditions properly
-        if (!isNullorEmpty(additionalConditions)) {
-            String conditions = additionalConditions.trim();
-            if (conditions.startsWith("AND ")) {
-                sb.append(" ").append(conditions); // Already has AND
-            } else {
-                sb.append(" AND ").append(conditions);
-            }
-        }
+        appendAdditionalConditions(sb, additionalConditions);
         
         // Add criteria properly without cleanup - extract actual conditions
         addValidCriteria(sb, qOpt);
@@ -845,18 +843,18 @@ public class GtTransactionsDAO extends BaseDAO {
         sb.append(getSelectsQuery(allSelects));
         
         baseFromJoin("GT_VEND_USE", sb);
-        sb.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = GT_VEND_USE.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = GT_VEND_USE.BUSINESS_UNIT \n")
-          .append("WHERE GT_VEND_USE.BUSINESS_UNIT = :busUnit");
+        sb.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = GT_VEND_USE.V_NUMBER AND G_VENDOR.BUSINESS_UNIT = GT_VEND_USE.BUSINESS_UNIT \n");
+        
+        // Add joins from QueryOptionsDTO like legacy individual methods do
+        for(String join : qOpt.getJoins()) {
+            sb.append(join);
+            sb.append(" \n");
+        }
+        
+        sb.append("WHERE GT_VEND_USE.BUSINESS_UNIT = :busUnit");
         
         // Add additional conditions properly
-        if (!isNullorEmpty(additionalConditions)) {
-            String conditions = additionalConditions.trim();
-            if (conditions.startsWith("AND ")) {
-                sb.append(" ").append(conditions); // Already has AND
-            } else {
-                sb.append(" AND ").append(conditions);
-            }
-        }
+        appendAdditionalConditions(sb, additionalConditions);
         
         // Add criteria properly without cleanup - extract actual conditions
         addValidCriteria(sb, qOpt);
@@ -912,33 +910,22 @@ public class GtTransactionsDAO extends BaseDAO {
         sb.append(getSelectsQuery(allSelects));
         
         baseFromJoin("GT_TRANS_USE", sb);
+        
+        // Add joins from QueryOptionsDTO like legacy individual methods do
+        for(String join : qOpt.getJoins()) {
+            sb.append(join);
+            sb.append(" \n");
+        }
+        
         sb.append("WHERE GT_TRANS_USE.BUSINESS_UNIT = :busUnit");
         
         // Add additional conditions properly
-        if (!isNullorEmpty(additionalConditions)) {
-            String conditions = additionalConditions.trim();
-            if (conditions.startsWith("AND ")) {
-                sb.append(" ").append(conditions); // Already has AND
-            } else {
-                sb.append(" AND ").append(conditions);
-            }
-        }
+        appendAdditionalConditions(sb, additionalConditions);
         
         // Add criteria properly without cleanup - extract actual conditions
         addValidCriteria(sb, qOpt);
         
         return sb.toString();
-    }
-
-    private void addValidCriteria(StringBuilder sb, QueryOptionsDTO qOpt) {
-        if (qOpt != null && qOpt.getCriteria() != null) {
-            // Follow standard pattern used across the application - just append criteria strings
-            for (String crit : qOpt.getCriteria()) {
-                if (crit != null && !crit.trim().isEmpty()) {
-                    sb.append(" ").append(crit);
-                }
-            }
-        }
     }
 
     public Pair<Long, List<GtTransRecordDTO>> convertToGtTransRecordDTO(List<Object[]> results, List<SelectDTO> allSelects) {
@@ -953,7 +940,7 @@ public class GtTransactionsDAO extends BaseDAO {
                 int i = baseTransRecord(row, dto);
                 
                 // Get transaction type from the last field (position 68)
-                String transType = (String) row[68];
+                String transType = row[68] != null ? row[68].toString() : null;
                 
                 // Now map transaction-specific fields based on standardized positions
                 // All queries now have identical field positions 34-68
@@ -1026,60 +1013,9 @@ public class GtTransactionsDAO extends BaseDAO {
         return new Pair<>(totalCount, dtoList);
     }
 
-    //TODO: Will be removed
-    public List<GtTransRecordDTO> executeCustomSql(String customSql, List<String> buList, Map<String, QueryOptionsDTO> optMap, int limit) {
-        try {
-            NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(customSql);
-            
-            // Bind parameters following the same pattern as other methods
-            query.setParameter("busUnit", buList.get(0));
-            if(customSql.indexOf("buList") > 0) {
-                query.setParameterList("buList", buList);
-            }
-            if (limit > 0L) {
-                query.setMaxResults(limit);
-            }
-
-            // Set parameters from all optMap entries
-            for (Map.Entry<String, QueryOptionsDTO> entry : optMap.entrySet()) {
-                QueryOptionsDTO qOptions = entry.getValue();
-                Map<String, List> vars = qOptions.getLists();
-                for(String key : vars.keySet()) {
-                    query.setParameterList(key, vars.get(key));
-                }
-                Map<String, Date> dates = qOptions.getDates();
-                for(String key : dates.keySet()) {
-                    query.setParameter(key, dates.get(key));
-                }
-            }
-            
-            @SuppressWarnings("unchecked")
-            List<Object[]> results = query.getResultList();
-            
-            // Collect all selects from optMap
-            List<SelectDTO> allSelects = new ArrayList<>();
-            for (QueryOptionsDTO qOpt : optMap.values()) {
-                if (qOpt.getSelects() != null) {
-                    allSelects.addAll(qOpt.getSelects());
-                }
-            }
-            
-            return convertToGtTransRecordDTO(results, allSelects).getRight();
-            
-        } catch (Exception e) {
-            logger.error("Failed to execute custom SQL query: " + customSql, e);
-            return new ArrayList<>();
-        }
-    }
-
-    public Pair<Long, List<GtTransRecordDTO>> queryAssetTransactionsPaginated(QueryRequestDTO req, String executedSql, List<String> buList, Map<String, QueryOptionsDTO> optMap, int maxplus) {
-        // Collect all additional selects from all QueryOptionsDTO objects
-        List<SelectDTO> allSelects = new ArrayList<>();
-        for (QueryOptionsDTO qOpt : optMap.values()) {
-            if (qOpt.getSelects() != null) {
-                allSelects.addAll(qOpt.getSelects());
-            }
-        }
+    public Pair<Long, List<GtTransRecordDTO>> queryAssetTransactionsPaginated(QueryRequestDTO req, String executedSql, List<String> buList, Map<String, QueryOptionsDTO> optMap) {
+        // Collect all additional selects from all QueryOptionsDTO objects, removing duplicates
+        List<SelectDTO> allSelects = collectAllSelects(optMap);
         // Build CTE like ComplaintHandlingDAO does - no closing parenthesis (PaginationUtilDAO adds it)
         StringBuilder cteBuilder = new StringBuilder();
         cteBuilder.append("assetTransCte AS (\n");
@@ -1092,21 +1028,18 @@ public class GtTransactionsDAO extends BaseDAO {
                 .baseCte(assetTransCte)
                 .defaultOrderByColumn("OUT_DATE")
                 .columnMapping(AssetTransactionGridColumns.toMap())
-                .queryParametersSetter(getQueryParametersSetter(executedSql, buList, optMap, maxplus))
+                .queryParametersSetter(getQueryParametersSetter(executedSql, buList, optMap))
                 .build();
 
         List<Object[]> queryResponse = paginationUtilDAO.executePaginationQuery(params);
         return convertToGtTransRecordDTO(queryResponse, allSelects);
     }
 
-    public Consumer<NativeQuery<Object[]>> getQueryParametersSetter(String customSql, List<String> buList, Map<String, QueryOptionsDTO> optMap, int limit) {
+    public Consumer<NativeQuery<Object[]>> getQueryParametersSetter(String customSql, List<String> buList, Map<String, QueryOptionsDTO> optMap) {
         return query -> {
             query.setParameter("busUnit", buList.get(0));
             if(customSql.indexOf("buList") > 0) {
                 query.setParameterList("buList", buList);
-            }
-            if (limit > 0L) {
-                query.setMaxResults(limit);
             }
 
             // Set parameters from all optMap entries
@@ -1124,425 +1057,91 @@ public class GtTransactionsDAO extends BaseDAO {
         };
     }
 
-    private String getColumnNameFromEnum(String javaFieldName) {
-        // Use AssetTransactionGridColumns enum to map Java DTO field names to actual SQL column names
-        Map<String, Map<String, String>> columnMap = AssetTransactionGridColumns.toMap();
-        
-        if (columnMap.containsKey(javaFieldName)) {
-            Map<String, String> columnInfo = columnMap.get(javaFieldName);
-            return columnInfo.get("columnName1");
+    private void addValidCriteria(StringBuilder sb, QueryOptionsDTO qOpt) {
+        if (qOpt != null && qOpt.getCriteria() != null) {
+            // Follow standard pattern used across the application - just append criteria strings
+            for (String crit : qOpt.getCriteria()) {
+                if (crit != null && !crit.trim().isEmpty()) {
+                    sb.append(" ").append(crit);
+                }
+            }
         }
-        
-        // Default to original name if no mapping found in enum
-        return javaFieldName;
     }
 
-    private String convertPostProcessToSql(PostProcessQuerySpecificDTO request) {
-        String fieldName = getColumnNameFromEnum(request.getFieldName());
-        String operationId = request.getOp().getId();
-        List<String> values = request.getValues();
-        
-        // For number operations (51-56), filter out null/empty values like Java does
-        String targetVal = null;
-        if (operationId.equals("51") || operationId.equals("52") || operationId.equals("53") || 
-            operationId.equals("54") || operationId.equals("55") || operationId.equals("56")) {
-            // Number operations: filter out null/empty values, use first valid one
-            if (values != null && !values.isEmpty()) {
-                for (String val : values) {
-                    if (!isNullorEmpty(val)) {
-                        targetVal = val;
-                        break; // Use first valid (non-null/non-empty) value
+    /**
+     * Collect all additional selects from all QueryOptionsDTO objects, removing duplicates
+     */
+    private List<SelectDTO> collectAllSelects(Map<String, QueryOptionsDTO> optMap) {
+        List<SelectDTO> allSelects = new ArrayList<>();
+        Set<String> seenSelects = new HashSet<>();
+        for (QueryOptionsDTO qOpt : optMap.values()) {
+            if (qOpt.getSelects() != null) {
+                for (SelectDTO select : qOpt.getSelects()) {
+                    String key = select.getDbField() + ":" + select.getSelectAs();
+                    if (!seenSelects.contains(key)) {
+                        allSelects.add(select);
+                        seenSelects.add(key);
                     }
                 }
             }
-        } else {
-            // String and date operations: use first value directly (even if null/empty)
-            targetVal = (values != null && !values.isEmpty()) ? values.get(0) : null;
         }
-        
-        switch (operationId) {
-            // String equals
-            case "1": case "21": case "31": case "41":
-                if (isNullorEmpty(targetVal)) {
-                    // Both null/empty case: field must be null or empty
-                    return String.format("(%s IS NULL OR %s = '')", fieldName, fieldName);
-                } else {
-                    // Java: (both null/empty) OR (both equal) - but targetVal is not empty, so just check equality
-                    return String.format("(%s = '%s')", fieldName, escapeSqlString(targetVal));
-                }
-            
-            // String starts with - Java: (both null/empty) OR (field not null/empty AND field starts with target)
-            case "2": case "22": case "32": case "42":
-                if (isNullorEmpty(targetVal)) {
-                    // Java: (isNullorEmpty(currVal) && isNullorEmpty(targetVal)) OR (!isNullorEmpty(currVal) && currVal.startsWith(""))
-                    // Since any string starts with "", this simplifies to always true
-                    return "1 = 1";
-                } else {
-                    // Java: (!isNullorEmpty(currVal) && currVal.startsWith(targetVal))
-                    return String.format("(%s IS NOT NULL AND %s != '' AND %s LIKE '%s%%')", fieldName, fieldName, fieldName, escapeSqlString(targetVal));
-                }
-            
-            // String contains - Java: (both null/empty) OR (field not null/empty AND field contains target)
-            case "3": case "23": case "33": case "43": case "57":
-                if (isNullorEmpty(targetVal)) {
-                    // Java: (isNullorEmpty(currVal) && isNullorEmpty(targetVal)) OR (!isNullorEmpty(currVal) && currVal.contains(""))
-                    // Since any string contains "", this simplifies to: isNullorEmpty(currVal) OR !isNullorEmpty(currVal) = always true
-                    return "1 = 1";
-                } else {
-                    // Java: (!isNullorEmpty(currVal) && currVal.contains(targetVal))
-                    return String.format("(%s IS NOT NULL AND %s != '' AND %s LIKE '%%%s%%')", fieldName, fieldName, fieldName, escapeSqlString(targetVal));
-                }
-            
-            // String ends with - Java: (both null/empty) OR (field not null/empty AND field ends with target)
-            case "4": case "24": case "34": case "44":
-                if (isNullorEmpty(targetVal)) {
-                    // Java: (isNullorEmpty(currVal) && isNullorEmpty(targetVal)) OR (!isNullorEmpty(currVal) && currVal.endsWith(""))
-                    // Since any string ends with "", this simplifies to always true
-                    return "1 = 1";
-                } else {
-                    // Java: (!isNullorEmpty(currVal) && currVal.endsWith(targetVal))
-                    return String.format("(%s IS NOT NULL AND %s != '' AND %s LIKE '%%%s')", fieldName, fieldName, fieldName, escapeSqlString(targetVal));
-                }
-            
-            // String is blank
-            case "5": case "25": case "35": case "45":
-                return String.format("(%s IS NULL OR %s = '')", fieldName, fieldName);
-            
-            // String is not blank
-            case "6": case "26": case "36": case "46":
-                return String.format("(%s IS NOT NULL AND %s != '')", fieldName, fieldName);
-            
-            // String does not start with - Java: (empty field, non-empty target) OR (non-empty field, empty target) OR (non-empty field doesn't start with target)
-            case "7": case "37":
-                if (isNullorEmpty(targetVal)) {
-                    // Java: (!isNullorEmpty(currVal) && isNullorEmpty(targetVal)) - field not empty when target is empty
-                    return String.format("(%s IS NOT NULL AND %s != '')", fieldName, fieldName);
-                } else {
-                    // Java: (isNullorEmpty(currVal) && !isNullorEmpty(targetVal)) OR (!isNullorEmpty(currVal) && !currVal.startsWith(targetVal))
-                    // Translates to: (field is null/empty) OR (field doesn't start with target)
-                    return String.format("(%s IS NULL OR %s = '' OR %s NOT LIKE '%s%%')", 
-                        fieldName, fieldName, fieldName, escapeSqlString(targetVal));
-                }
-            
-            // String does not contain
-            case "8": case "38":
-                if (isNullorEmpty(targetVal)) {
-                    return String.format("(%s IS NOT NULL AND %s != '')", fieldName, fieldName);
-                } else {
-                    // Java: (null field, non-null target) OR (non-null field, null target) OR (normal not-contains)
-                    return String.format("(%s IS NULL OR %s = '' OR %s NOT LIKE '%%%s%%')", 
-                        fieldName, fieldName, fieldName, escapeSqlString(targetVal));
-                }
-            
-            // String does not end with
-            case "28": case "48":
-                if (isNullorEmpty(targetVal)) {
-                    return String.format("(%s IS NOT NULL AND %s != '')", fieldName, fieldName);
-                } else {
-                    return String.format("(%s NOT LIKE '%s%%' OR %s IS NULL OR %s = '')", 
-                        fieldName, escapeSqlString(targetVal), fieldName, fieldName);
-                }
-            
-            // String does not end with
-            case "9": case "29": case "39": case "49":
-                if (isNullorEmpty(targetVal)) {
-                    return String.format("(%s IS NOT NULL AND %s != '')", fieldName, fieldName);
-                } else {
-                    return String.format("(%s NOT LIKE '%%%s' OR %s IS NULL OR %s = '')", 
-                        fieldName, escapeSqlString(targetVal), fieldName, fieldName);
-                }
-            
-            // String does not equal
-            case "30": case "50":
-                if (isNullorEmpty(targetVal)) {
-                    return String.format("(%s IS NOT NULL AND %s != '')", fieldName, fieldName);
-                } else {
-                    return String.format("(%s != '%s' OR %s IS NULL)", 
-                        fieldName, escapeSqlString(targetVal), fieldName);
-                }
-            
-            // Number equals - Java: !isNull(currVal) && currVal.compareTo(targetVal) == 0
-            case "51":
-                if (isNullorEmpty(targetVal)) {
-                    // Java: if no valid target values, return false
-                    return "1 = 0";
-                } else {
-                    return String.format("(%s IS NOT NULL AND %s = %s)", fieldName, fieldName, targetVal);
-                }
-            
-            // Number less than - Java: !isNull(currVal) && currVal < targetVal  
-            case "52":
-                if (isNullorEmpty(targetVal)) {
-                    // Java: if no valid target values, return false
-                    return "1 = 0";
-                } else {
-                    return String.format("(%s IS NOT NULL AND %s < %s)", fieldName, fieldName, targetVal);
-                }
-            
-            // Number greater than - Java: !isNull(currVal) && currVal > targetVal
-            case "53":
-                if (isNullorEmpty(targetVal)) {
-                    // Java: if no valid target values, return false
-                    return "1 = 0";
-                } else {
-                    return String.format("(%s IS NOT NULL AND %s > %s)", fieldName, fieldName, targetVal);
-                }
-            
-            // Number less than or equal - Java: !isNull(currVal) && currVal <= targetVal
-            case "54":
-                if (isNullorEmpty(targetVal)) {
-                    // Java: if no valid target values, return false
-                    return "1 = 0";
-                } else {
-                    return String.format("(%s IS NOT NULL AND %s <= %s)", fieldName, fieldName, targetVal);
-                }
-            
-            // Number greater than or equal - Java: !isNull(currVal) && currVal >= targetVal
-            case "55":
-                if (isNullorEmpty(targetVal)) {
-                    // Java: if no valid target values, return false
-                    return "1 = 0";
-                } else {
-                    return String.format("(%s IS NOT NULL AND %s >= %s)", fieldName, fieldName, targetVal);
-                }
-            
-            // Number not equal - Java: !isNull(currVal) && currVal != targetVal
-            case "56":
-                if (isNullorEmpty(targetVal)) {
-                    // Java: if no valid target values, return false
-                    return "1 = 0";
-                } else {
-                    return String.format("(%s IS NOT NULL AND %s != %s)", fieldName, fieldName, targetVal);
-                }
-            
-            // Date is on - Java: currVal.equals(targetDate) OR (currVal.after(targetDate) AND currVal.before(targetDate+1))
-            case "101":
-                if (isNullorEmpty(targetVal)) {
-                    return String.format("(%s IS NULL)", fieldName);
-                } else {
-                    // Java logic: date equals target OR date is between target and target+1 day
-                    return String.format("(%s IS NOT NULL AND (CAST(%s AS DATE) = CAST('%s' AS DATE) OR (%s > CAST('%s' AS DATE) AND %s < DATEADD(day, 1, CAST('%s' AS DATE)))))", 
-                        fieldName, fieldName, escapeSqlString(targetVal), fieldName, escapeSqlString(targetVal), fieldName, escapeSqlString(targetVal));
-                }
-            
-            // Date is before - Java: currVal.before(truncated_target)
-            case "102":
-                if (isNullorEmpty(targetVal)) {
-                    return String.format("(%s IS NULL)", fieldName);
-                } else {
-                    // Java truncates the target date before comparison
-                    return String.format("(%s IS NOT NULL AND %s < CAST('%s' AS DATE))", fieldName, fieldName, escapeSqlString(targetVal));
-                }
-            
-            // Date is after - Java: currVal.after(truncated_target)
-            case "103":
-                if (isNullorEmpty(targetVal)) {
-                    return String.format("(%s IS NULL)", fieldName);
-                } else {
-                    // Java truncates the target date before comparison
-                    return String.format("(%s IS NOT NULL AND %s > CAST('%s' AS DATE))", fieldName, fieldName, escapeSqlString(targetVal));
-                }
-            
-            // Date is blank - Java: isNull(queryFieldValue)
-            case "110":
-                return String.format("(%s IS NULL)", fieldName);
-            
-            
-            // Text contained in list - Java: targetValues.contains(currVal)
-            case "10": case "40":
-                if (values != null && !values.isEmpty()) {
-                    StringBuilder inClause = new StringBuilder();
-                    inClause.append("(").append(fieldName).append(" IS NOT NULL AND ").append(fieldName).append(" IN (");
-                    for (int i = 0; i < values.size(); i++) {
-                        if (i > 0) inClause.append(", ");
-                        inClause.append("'").append(escapeSqlString(values.get(i))).append("'");
-                    }
-                    inClause.append("))");
-                    return inClause.toString();
-                } else {
-                    return "1 = 0"; // No values to check against
-                }
-            
-            // Date is between - Java: currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd))
-            case "104":
-                if (values != null && values.size() >= 2) {
-                    // Java: targetDateBegin = truncate(date1), targetDateEnd = truncate(date2)
-                    // Java: currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd))
-                    return String.format("(%s IS NOT NULL AND (CAST(%s AS DATE) = CAST('%s' AS DATE) OR (%s > CAST('%s' AS DATE) AND %s < CAST('%s' AS DATE))))", 
-                        fieldName, fieldName, escapeSqlString(values.get(0)), fieldName, escapeSqlString(values.get(0)), fieldName, escapeSqlString(values.get(1)));
-                } else if (!isNullorEmpty(targetVal)) {
-                    // Single date - treat as date equals
-                    return String.format("(%s IS NOT NULL AND CAST(%s AS DATE) = CAST('%s' AS DATE))", 
-                        fieldName, fieldName, escapeSqlString(targetVal));
-                } else {
-                    return "1 = 0"; // Invalid parameters
-                }
-            
-            // Date in last X days - Java: fromDays = -(X + 1), targetDateEnd = endDate(today), targetDateBegin = endDate(today) + fromDays
-            case "105":
-                if (!isNullorEmpty(targetVal)) {
-                    // Java: fromDays = -(X + 1), so for X=5: fromDays = -6
-                    // Java: targetDateEnd = endDate(getCurrentUTCDate()), targetDateBegin = addDay(targetDateEnd, fromDays)
-                    // Java: currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd))
-                    // endDate() sets time to end of day (23:59:59)
-                    int days = Integer.parseInt(targetVal);
-                    int fromDays = -(days + 1);
-                    return String.format("(%s IS NOT NULL AND (%s = DATEADD(day, %d, DATEADD(second, -1, DATEADD(day, 1, CAST(GETDATE() AS DATE)))) OR (%s > DATEADD(day, %d, DATEADD(second, -1, DATEADD(day, 1, CAST(GETDATE() AS DATE)))) AND %s < DATEADD(second, -1, DATEADD(day, 1, CAST(GETDATE() AS DATE))))))", 
-                        fieldName, fromDays, fieldName, fromDays, fieldName);
-                } else {
-                    return "1 = 0";
-                }
-            
-            // Date in next X days - Java: toDays = X, targetDateBegin = truncate(today), targetDateEnd = truncate(today) + toDays
-            case "106":
-                if (!isNullorEmpty(targetVal)) {
-                    // Java: toDays = X, targetDateBegin = getTruncateDBDate(), targetDateEnd = addDay(targetDateBegin, toDays)
-                    // Java: currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd))
-                    return String.format("(%s IS NOT NULL AND (%s = CAST(GETDATE() AS DATE) OR (%s > CAST(GETDATE() AS DATE) AND %s < DATEADD(day, %s, CAST(GETDATE() AS DATE)))))", 
-                        fieldName, fieldName, fieldName, fieldName, targetVal);
-                } else {
-                    return "1 = 0";
-                }
-            
-            // Date in between last X to Y days - Java: complex logic with swapping and negation, uses getTruncateDBDate()
-            case "107":
-                if (values != null && values.size() >= 2) {
-                    int fromDays = Integer.parseInt(values.get(0));
-                    int toDays = Integer.parseInt(values.get(1));
-                    
-                    // Java logic: if (fromDays < toDays) swap them
-                    if (fromDays < toDays) {
-                        int temp = fromDays;
-                        fromDays = toDays;
-                        toDays = temp;
-                    }
-                    
-                    // Java logic: negate both (fromDays = -fromDays, toDays = -toDays)
-                    fromDays = -fromDays;
-                    toDays = -toDays;
-                    
-                    // Java: targetDateBegin = addDay(getTruncateDBDate(), fromDays), targetDateEnd = addDay(getTruncateDBDate(), toDays)
-                    // Java: currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd))
-                    return String.format("(%s IS NOT NULL AND (%s = DATEADD(day, %d, CAST(GETDATE() AS DATE)) OR (%s > DATEADD(day, %d, CAST(GETDATE() AS DATE)) AND %s < DATEADD(day, %d, CAST(GETDATE() AS DATE)))))", 
-                        fieldName, fieldName, fromDays, fieldName, fromDays, fieldName, toDays);
-                } else {
-                    return "1 = 0";
-                }
-            
-            // Date in between next X to Y days - Java: complex logic with swapping (no negation), uses getTruncateDBDate()
-            case "108":
-                if (values != null && values.size() >= 2) {
-                    int fromDays = Integer.parseInt(values.get(0));
-                    int toDays = Integer.parseInt(values.get(1));
-                    
-                    // Java logic: if (fromDays > toDays) swap them
-                    if (fromDays > toDays) {
-                        int temp = fromDays;
-                        fromDays = toDays;
-                        toDays = temp;
-                    }
-                    
-                    // Java: targetDateBegin = addDay(getTruncateDBDate(), fromDays), targetDateEnd = addDay(getTruncateDBDate(), toDays)
-                    // Java: currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd))
-                    return String.format("(%s IS NOT NULL AND (%s = DATEADD(day, %d, CAST(GETDATE() AS DATE)) OR (%s > DATEADD(day, %d, CAST(GETDATE() AS DATE)) AND %s < DATEADD(day, %d, CAST(GETDATE() AS DATE)))))", 
-                        fieldName, fieldName, fromDays, fieldName, fromDays, fieldName, toDays);
-                } else {
-                    return "1 = 0";
-                }
-            
-            // Date in between last X to next Y days - Java: fromDays = -fromDays, uses getTruncateDBDate()
-            case "109":
-                if (values != null && values.size() >= 2) {
-                    int fromDays = Integer.parseInt(values.get(0));
-                    int toDays = Integer.parseInt(values.get(1));
-                    
-                    // Java logic: fromDays = -fromDays (only first value is negated)
-                    fromDays = -fromDays;
-                    
-                    // Java: targetDateBegin = addDay(getTruncateDBDate(), fromDays), targetDateEnd = addDay(getTruncateDBDate(), toDays)
-                    // Java: currVal.equals(targetDateBegin) || (currVal.after(targetDateBegin) && currVal.before(targetDateEnd))
-                    return String.format("(%s IS NOT NULL AND (%s = DATEADD(day, %d, CAST(GETDATE() AS DATE)) OR (%s > DATEADD(day, %d, CAST(GETDATE() AS DATE)) AND %s < DATEADD(day, %d, CAST(GETDATE() AS DATE)))))", 
-                        fieldName, fieldName, fromDays, fieldName, fromDays, fieldName, toDays);
-                } else {
-                    return "1 = 0";
-                }
-            
-            // Date is not blank - Java: !isNull(queryFieldValue)
-            case "111":
-                return String.format("(%s IS NOT NULL)", fieldName);
-            
-            default:
-                logger.warn("Unknown operation ID: " + operationId);
-                return "1 = 1"; // Default to true for unknown operations
-        }
-    }
-    
-    private String escapeSqlString(String input) {
-        if (input == null) return null;
-        return input.replace("'", "''"); // Escape single quotes for SQL
+        return allSelects;
     }
 
-    public String addPostProcessingToSql(String executedSql, 
-            List<PostProcessQuerySpecificDTO> postProcessRequestList,
-            String queryRelation, int queryCnt, int commonQueryCnt) {
-        
-        // If no post-processing conditions, return original SQL
-        if (postProcessRequestList == null || postProcessRequestList.isEmpty()) {
-            return executedSql;
-        }
-        
-        // Build individual SQL conditions from post-processing requests
-        List<String> sqlConditions = new ArrayList<>();
-        for (PostProcessQuerySpecificDTO request : postProcessRequestList) {
-            String condition = convertPostProcessToSql(request);
-            if (!isNullorEmpty(condition)) {
-                sqlConditions.add(condition);
+    /**
+     * Append additional conditions to StringBuilder with proper AND handling
+     */
+    private void appendAdditionalConditions(StringBuilder sb, String additionalConditions) {
+        if (!isNullorEmpty(additionalConditions)) {
+            String conditions = additionalConditions.trim();
+            if (conditions.startsWith("AND ")) {
+                sb.append(" ").append(conditions); // Already has AND
+            } else {
+                sb.append(" AND ").append(conditions);
             }
         }
-        
-        if (sqlConditions.isEmpty()) {
-            return executedSql; // No valid conditions
-        }
-        
-        // Build the final WHERE clause based on query relation and counts
-        String finalWhereClause = buildFinalWhereClause(sqlConditions, queryRelation, queryCnt, commonQueryCnt);
-        
-        if (isNullorEmpty(finalWhereClause)) {
-            return executedSql; // No filtering needed
-        }
-        
-        // Wrap existing SQL in subquery and add post-processing WHERE clause
-        StringBuilder finalSql = new StringBuilder();
-        finalSql.append("SELECT * FROM (");
-        finalSql.append(executedSql);
-        finalSql.append(") unified_results WHERE ");
-        finalSql.append(finalWhereClause);
-        
-        return finalSql.toString();
     }
-    
-    private String buildFinalWhereClause(List<String> sqlConditions, String queryRelation, int queryCnt, int commonQueryCnt) {
-        if (sqlConditions.isEmpty()) {
-            return commonQueryCnt > 0 ? "1 = 1" : "1 = 0"; // Include all or none
-        }
-        
-        if ("AND".equals(queryRelation)) {
-            // For AND logic: all conditions must pass (same as conditionPassedCnt == queryCnt)
-            return "(" + String.join(" AND ", sqlConditions) + ")";
-        } else if ("OR".equals(queryRelation)) {
-            // For OR logic: any condition can pass OR common queries exist
-            StringBuilder orClause = new StringBuilder();
-            orClause.append("(");
-            orClause.append(String.join(" OR ", sqlConditions));
-            orClause.append(")");
-            
-            if (commonQueryCnt > 0) {
-                orClause.append(" OR (1 = 1)"); // Always include if common queries exist
+
+    //TODO: Will be removed after testing
+    public List<GtTransRecordDTO> executeCustomSql(String customSql, List<String> buList, Map<String, QueryOptionsDTO> optMap) {
+        try {
+            NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(customSql);
+
+            // Bind parameters following the same pattern as other methods
+            query.setParameter("busUnit", buList.get(0));
+            if(customSql.indexOf("buList") > 0) {
+                query.setParameterList("buList", buList);
             }
-            
-            return orClause.toString();
+
+            // Set parameters from all optMap entries
+            for (Map.Entry<String, QueryOptionsDTO> entry : optMap.entrySet()) {
+                QueryOptionsDTO qOptions = entry.getValue();
+                Map<String, List> vars = qOptions.getLists();
+                for(String key : vars.keySet()) {
+                    query.setParameterList(key, vars.get(key));
+                }
+                Map<String, Date> dates = qOptions.getDates();
+                for(String key : dates.keySet()) {
+                    query.setParameter(key, dates.get(key));
+                }
+            }
+
+            @SuppressWarnings("unchecked")
+            List<Object[]> results = query.getResultList();
+
+            // Collect all selects from optMap
+            List<SelectDTO> allSelects = new ArrayList<>();
+            for (QueryOptionsDTO qOpt : optMap.values()) {
+                if (qOpt.getSelects() != null) {
+                    allSelects.addAll(qOpt.getSelects());
+                }
+            }
+
+            return convertToGtTransRecordDTO(results, allSelects).getRight();
+
+        } catch (Exception e) {
+            logger.error("Failed to execute custom SQL query: " + customSql, e);
+            return new ArrayList<>();
         }
-        
-        return "";
     }
 }

@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.PaginationTestUtil;
+import com.tiptech.tipqadatamodel.enums.PostProcessingFieldMapping;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -905,6 +906,86 @@ public class GageAndToolService {
         return optMap;
     }
 
+//    TODO: Old Code: will be removed after testing.
+//    public GtAssetTransactionsResponseDTO queryAssetTrans(QueryRequestDTO req) throws Throwable {
+//        GtAssetTransactionsResponseDTO response = new GtAssetTransactionsResponseDTO();
+//
+//        QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
+//
+//        List<GtAllowPairDTO> pairs = securityDao.getGtAllowedPairs(userInfo.getBusinessUnit(), userInfo.getSecurityGroups());
+//        StringBuilder sb = new StringBuilder(1024);
+//        if(StringUtils.isNotEmpty(req.getType())) {
+//            sb.append("AND (GT_MASTER.GTYPE = ").append(StringHelper.stringToSQLString(req.getType())).append(") \n");
+//        }
+//        if(StringUtils.isNotEmpty(req.getSkippable())) {
+//            sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(req.getSkippable())).append(") \n");
+//        }
+//        String temp = buildGtTypeRoomLimits(pairs);
+//        sb.append(temp);
+//
+//        List<String> buList = new ArrayList();
+//        buList.add(userInfo.getBusinessUnit());
+//        if(userInfo.getMasterBusinessUnit() != null) {
+//            buList.add(userInfo.getMasterBusinessUnit());
+//        }
+//        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+//        int max = (int) setup.getMaxRecordCount();
+//        int maxplus = 0;
+//        if(max > 0) {
+//            maxplus = max + 1;
+//        }
+//
+//        Map<String, QueryOptionsDTO> optMap = splitHandling(qOptions);
+//
+//        List<GtTransRecordDTO> interim = new ArrayList<>();
+//
+//        Iterator it = optMap.entrySet().iterator();
+//        QueryOptionsDTO qOpt;
+//        while(it.hasNext()) {
+//            Map.Entry pair = (Map.Entry)it.next();
+//            if("C".equals(pair.getKey())) {
+//                qOpt = (QueryOptionsDTO)pair.getValue();
+//                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtCustTrans(buList, qOpt, sb.toString(), maxplus);
+//                interim.addAll(tlist);
+//            }
+//            if("E".equals(pair.getKey())) {
+//                qOpt = (QueryOptionsDTO)pair.getValue();
+//
+//                //Project access
+//                String cond = projectAccess.createProjectSQL("GT_TOOL_USE.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+//                qOpt.getCriteria().add(cond);
+//
+//                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtToolUse(buList, qOpt, sb.toString(), maxplus);
+//                interim.addAll(tlist);
+//            }
+//            if("S".equals(pair.getKey())) {
+//                qOpt = (QueryOptionsDTO)pair.getValue();
+//                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtVendUse(buList, qOpt, sb.toString(), maxplus);
+//                interim.addAll(tlist);
+//            }
+//            if("T".equals(pair.getKey())) {
+//                qOpt = (QueryOptionsDTO)pair.getValue();
+//                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtTransUse(buList, qOpt, sb.toString(), maxplus);
+//                interim.addAll(tlist);
+//            }
+//        }
+//        if (!interim.isEmpty() && max > 0 && interim.size() > max) {
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
+//        }
+//        // The query result list now holds data from all transaction tables. This means if a query field is absent on a table,
+//        // we get all records that matches the current business unit and other join conditions.
+//        // Post processing based on the query field is required in such cases to properly show the query result.
+//        String executedSql = gtTransactionsDAO.getUnifiedTransactionSql(optMap, sb.toString());
+//        List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(req, interim, qOptions, executedSql, buList, optMap);
+//        if (max > 0 && postProcssedResult.size() > max) {
+//            postProcssedResult.subList(max, postProcssedResult.size()).clear();
+//        }
+//        response.setRecords(postProcssedResult);
+//
+//        return response;
+//    }
+
     public GtAssetTransactionsResponseDTO queryAssetTrans(QueryRequestDTO req) throws Throwable {
         GtAssetTransactionsResponseDTO response = new GtAssetTransactionsResponseDTO();
 
@@ -922,76 +1003,88 @@ public class GageAndToolService {
         sb.append(temp);
 
         List<String> buList = new ArrayList();
+
         buList.add(userInfo.getBusinessUnit());
         if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int) setup.getMaxRecordCount();
-        int maxplus = 0;
-        if(max > 0) {
-            maxplus = max + 1;
-        }
 
-        Map<String, QueryOptionsDTO> optMap = splitHandling(qOptions);
+        List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(req, qOptions, buList, sb.toString());
 
-        List<GtTransRecordDTO> interim = new ArrayList<>();
-
-        Iterator it = optMap.entrySet().iterator();
-        QueryOptionsDTO qOpt;
-        while(it.hasNext()) {
-            Map.Entry pair = (Map.Entry)it.next();
-            if("C".equals(pair.getKey())) {
-                qOpt = (QueryOptionsDTO)pair.getValue();
-                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtCustTrans(buList, qOpt, sb.toString(), maxplus);
-                interim.addAll(tlist);
-            }
-            if("E".equals(pair.getKey())) {
-                qOpt = (QueryOptionsDTO)pair.getValue();
-
-                //Project access
-                String cond = projectAccess.createProjectSQL("GT_TOOL_USE.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
-                qOpt.getCriteria().add(cond);
-
-                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtToolUse(buList, qOpt, sb.toString(), maxplus);
-                interim.addAll(tlist);
-            }
-            if("S".equals(pair.getKey())) {
-                qOpt = (QueryOptionsDTO)pair.getValue();
-                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtVendUse(buList, qOpt, sb.toString(), maxplus);
-                interim.addAll(tlist);
-            }
-            if("T".equals(pair.getKey())) {
-                qOpt = (QueryOptionsDTO)pair.getValue();
-                List<GtTransRecordDTO> tlist = gtTransactionsDAO.queryGtTransUse(buList, qOpt, sb.toString(), maxplus);
-                interim.addAll(tlist);
-            }
-        }
-        if (!interim.isEmpty() && max > 0 && interim.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-        }
-        // The query result list now holds data from all transaction tables. This means if a query field is absent on a table,
-        // we get all records that matches the current business unit and other join conditions.
-        // Post processing based on the query field is required in such cases to properly show the query result.
-        String executedSql = gtTransactionsDAO.getUnifiedTransactionSql(optMap, sb.toString());
-        List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(req, interim, qOptions, executedSql, buList, optMap, maxplus);
-        if (max > 0 && postProcssedResult.size() > max) {
-            postProcssedResult.subList(max, postProcssedResult.size()).clear();
-        }
         response.setRecords(postProcssedResult);
 
         return response;
     }
 
-    // Post process GT Asset Transaction Query for query fields not common to all transaction tables.
-    public List<GtTransRecordDTO> postProcessQueryAssetTrans(QueryRequestDTO req, List<GtTransRecordDTO> preprocessedResults, QueryOptionsDTO qOptions, String executedSql, List<String> buList, Map<String, QueryOptionsDTO> optMap, int maxplus) throws Throwable {
+//    TODO: Old Code: will be removed after testing.
+//    Post process GT Asset Transaction Query for query fields not common to all transaction tables.
+//    public List<GtTransRecordDTO> postProcessQueryAssetTrans(QueryRequestDTO req, List<GtTransRecordDTO> preprocessedResults, QueryOptionsDTO qOptions, String executedSql, List<String> buList, Map<String, QueryOptionsDTO> optMap) throws Throwable {
+//
+//        int queryCnt = 0;
+//        int commonQueryCnt = 0; // Queries on common fields to all transaction tables; so the necessary filtering is already applied.
+//        List<GtTransRecordDTO> processedResult = new ArrayList<>();
+//        List<QuerySpecificDTO> specialRequests = qOptions.getSpecialRequests();
+//        List<PostProcessQuerySpecificDTO> postProcessRequestList = new ArrayList<>();
+//        String queryRelation = !isNull(specialRequests) && specialRequests.size() > 0
+//                ? specialRequests.get(0).getRelation()
+//                : EnumTypes.QUERY_RELATION.AND.getValue();
+//
+//        for (QuerySpecificDTO queryOption : specialRequests) {
+//            PostProcessQuerySpecificDTO postProcessRequest = identifyQueryField(queryOption);
+//            if (!isNull(postProcessRequest.getFieldName())) {
+//                queryCnt++;
+//                postProcessRequestList.add(postProcessRequest);
+//            } else {
+//                commonQueryCnt++;
+//            }
+//        }
+//
+//        List<GtTransRecordDTO> preprocessedResultsUnified = gtTransactionsDAO.executeCustomSql(executedSql, buList, optMap);
+//        boolean isUnifiedIdentical = PaginationTestUtil.areListsIdentical(preprocessedResults, preprocessedResultsUnified);
+//        com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> paginatedPreprocessedResults = gtTransactionsDAO.queryAssetTransactionsPaginated(req, executedSql, buList, optMap);
+//        boolean isPaginatedUnifiedIdentical = PaginationTestUtil.areListsIdentical(preprocessedResults, paginatedPreprocessedResults.getRight());
+//
+//        if (queryCnt == 0) {
+//            processedResult.addAll(preprocessedResults);
+//            return preprocessedResults;
+//        }
+//
+//        // FIX: Check if there's OR relation in special requests
+//        if (EnumTypes.QUERY_RELATION.OR.getValue().equals(queryRelation)) {
+//            // If fixed logic is applied, return preprocessed results without post-processing
+//            // Individual table queries now handle OR logic correctly with queryNOP fix
+//        }
+//        for (GtTransRecordDTO record : preprocessedResults) {
+//            int conditionPassedCnt = 0;
+//            for (PostProcessQuerySpecificDTO postProcessRequest : postProcessRequestList) {
+//                Field queryField = GtTransRecordDTO.class.getDeclaredField(postProcessRequest.getFieldName());
+//                queryField.setAccessible(true);
+//                Object queryFieldValue = queryField.get(record);
+//                if (queryDAO.postProcessQueryResult(queryField, queryFieldValue, postProcessRequest)) {
+//                    conditionPassedCnt++;
+//                }
+//            }
+//            if ((queryRelation.equals(EnumTypes.QUERY_RELATION.AND.getValue()) && conditionPassedCnt == queryCnt)
+//                    || (queryRelation.equals(EnumTypes.QUERY_RELATION.OR.getValue()) && (conditionPassedCnt > 0 || commonQueryCnt > 0))) {
+//                processedResult.add(record);
+//            }
+//        }
+//
+//        // Create unified query with criteria for post-processing
+//        String executedPostSql = buildUnifiedQueryWithPostProcessingCriteria(executedSql, specialRequests, qOptions);
+//
+//        List<GtTransRecordDTO> postProcessedResult = gtTransactionsDAO.executeCustomSql(executedPostSql, buList, optMap);
+//        boolean isPostProcessIdentical = PaginationTestUtil.areListsIdentical(processedResult, postProcessedResult);
+//        com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> paginatedpostProcessedResult = gtTransactionsDAO.queryAssetTransactionsPaginated(req, executedPostSql, buList, optMap);
+//        boolean isPaginatedPostProcessIdentical = PaginationTestUtil.areListsIdentical(processedResult, paginatedpostProcessedResult.getRight());
+//        return processedResult;
+//    }
 
-        int queryCnt = 0;
-        int commonQueryCnt = 0; // Queries on common fields to all transaction tables; so the necessary filtering is already applied.
-        List<GtTransRecordDTO> processedResult = new ArrayList<>();
+    // Post process GT Asset Transaction Query for query fields not common to all transaction tables.
+    public List<GtTransRecordDTO> postProcessQueryAssetTrans(QueryRequestDTO req, QueryOptionsDTO qOptions, List<String> buList, String additionalConditions) throws Throwable {
+
+        boolean isPostCriteriaExist = false;
         List<QuerySpecificDTO> specialRequests = qOptions.getSpecialRequests();
-        List<PostProcessQuerySpecificDTO> postProcessRequestList = new ArrayList<>();
         String queryRelation = !isNull(specialRequests) && specialRequests.size() > 0
                 ? specialRequests.get(0).getRelation()
                 : EnumTypes.QUERY_RELATION.AND.getValue();
@@ -999,52 +1092,23 @@ public class GageAndToolService {
         for (QuerySpecificDTO queryOption : specialRequests) {
             PostProcessQuerySpecificDTO postProcessRequest = identifyQueryField(queryOption);
             if (!isNull(postProcessRequest.getFieldName())) {
-                queryCnt++;
-                postProcessRequestList.add(postProcessRequest);
-            } else {
-                commonQueryCnt++;
+                isPostCriteriaExist = true;
+                break;
             }
         }
 
-        if (queryCnt == 0) {
-            processedResult.addAll(preprocessedResults);
-            List<GtTransRecordDTO> preprocessedResults2 = gtTransactionsDAO.executeCustomSql(executedSql, buList, optMap, maxplus);
-            boolean identical1 = PaginationTestUtil.areListsIdentical(preprocessedResults, preprocessedResults2);
-            com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> paginatedPreprocessedResults = gtTransactionsDAO.queryAssetTransactionsPaginated(req, executedSql, buList, optMap, maxplus);
-            boolean identical2 = PaginationTestUtil.areListsIdentical(preprocessedResults, paginatedPreprocessedResults.getRight());
-            return preprocessedResults;
+        Map<String, QueryOptionsDTO> optMap = splitHandling(qOptions);
+        String executedSql = gtTransactionsDAO.getUnifiedTransactionSql(optMap, additionalConditions);
+
+        if (!isPostCriteriaExist || EnumTypes.QUERY_RELATION.OR.getValue().equals(queryRelation)) {
+            com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> preprocessedResults = gtTransactionsDAO.queryAssetTransactionsPaginated(req, executedSql, buList, optMap);
+            return preprocessedResults.getRight();
         }
 
-        Map<String, Integer> recordConditionCounts = new HashMap<>(); //TODO: will be removed
-
-        for (GtTransRecordDTO record : preprocessedResults) {
-            int conditionPassedCnt = 0;
-            for (PostProcessQuerySpecificDTO postProcessRequest : postProcessRequestList) {
-                Field queryField = GtTransRecordDTO.class.getDeclaredField(postProcessRequest.getFieldName());
-                queryField.setAccessible(true);
-                Object queryFieldValue = queryField.get(record);
-                if (queryDAO.postProcessQueryResult(queryField, queryFieldValue, postProcessRequest)) {
-                    conditionPassedCnt++;
-                }
-            }
-
-            String recordId = getUniqueRecordId(record); //TODO: will be removed
-            recordConditionCounts.put(recordId, conditionPassedCnt); //TODO: will be removed
-
-            if ((queryRelation.equals(EnumTypes.QUERY_RELATION.AND.getValue()) && conditionPassedCnt == queryCnt)
-                    || (queryRelation.equals(EnumTypes.QUERY_RELATION.OR.getValue()) && (conditionPassedCnt > 0 || commonQueryCnt > 0))) {
-                processedResult.add(record);
-            }
-        }
-
-        // Test new SQL-based post-processing (replaces entire Java post-processing)
-        String executedPostSql = buildSqlWithPostProcessing(postProcessRequestList, queryRelation, queryCnt, commonQueryCnt, executedSql);
-        List<GtTransRecordDTO> processedResult3 = gtTransactionsDAO.executeCustomSql(executedPostSql, buList, optMap, maxplus);
-        boolean identical1 = PaginationTestUtil.areListsIdentical(processedResult, processedResult3);
-        com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> paginatedProcessedResult = gtTransactionsDAO.queryAssetTransactionsPaginated(req, executedPostSql, buList, optMap, maxplus);
-        boolean identical2 = PaginationTestUtil.areListsIdentical(processedResult, paginatedProcessedResult.getRight());
-
-        return processedResult;
+        // Create unified query with criteria for post-processing
+        String executedPostSql = buildUnifiedQueryWithPostProcessingCriteria(executedSql, specialRequests, qOptions);
+        com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> processedResult = gtTransactionsDAO.queryAssetTransactionsPaginated(req, executedPostSql, buList, optMap);
+        return processedResult.getRight();
     }
 
     // Identify table specific query field for post processing GT Asset Transaction query. The field name is left null if it is a common query field.
@@ -6598,116 +6662,73 @@ public class GageAndToolService {
         }
     }
 
-    // Method that converts Java post-processing logic to SQL string
-    public String buildSqlWithPostProcessing(List<PostProcessQuerySpecificDTO> postProcessRequestList, String queryRelation, int queryCnt, int commonQueryCnt, String executedSql) throws Throwable {
+    /**
+     * Build unified query with post-processing criteria
+     */
+    private String buildUnifiedQueryWithPostProcessingCriteria(String executedSql, List<QuerySpecificDTO> specialRequests, QueryOptionsDTO qOptions) {
+        StringBuilder executedPostSql2Builder = new StringBuilder();
+        executedPostSql2Builder.append(executedSql);
 
-        // If no post-processing needed, return original SQL
-        if (postProcessRequestList.isEmpty()) {
-            return executedSql;
-        }
+        // Generate criteria for post-processing fields using existing queryService logic with UNION aliases
+        int specIdx = -1;
+        boolean firstPostProcessingCriteria = true;
+        Date today = DateUtils.truncate(dateUtils.getCurrentUTCDate(), java.util.Calendar.DAY_OF_MONTH);
 
-        // Convert Java loop logic to SQL WHERE clause
-        String sqlWithPostProcessing = gtTransactionsDAO.addPostProcessingToSql(
-                executedSql, postProcessRequestList, queryRelation, queryCnt, commonQueryCnt);
-
-        return sqlWithPostProcessing;
-    }
-
-    //TODO: Will be removed
-    private String getUniqueRecordId(GtTransRecordDTO record) {
-        // Use transaction-specific primary key with transaction type prefix
-        if (record.getGtCustTransPk() != null) {
-            return "C_" + record.getGtCustTransPk();
-        } else if (record.getGtToolUsePk() != null) {
-            return "E_" + record.getGtToolUsePk();
-        } else if (record.getGtVendUsePk() != null) {
-            return "S_" + record.getGtVendUsePk();
-        } else if (record.getGtTransUsePk() != null) {
-            return "T_" + record.getGtTransUsePk();
-        }
-        // Fallback to composite key if no PK is available
-        return record.getBusinessUnit() + "_" + record.getToolNum() + "_" + record.getOutDate();
-    }
-
-    //TODO: Wil be removed
-    private String buildExecutedSql2WithFiltering(String originalSql, Map<String, Integer> recordConditionCounts,
-                                                  String queryRelation, int queryCnt, int commonQueryCnt) {
-        // Remove ORDER BY from original SQL to avoid subquery limitation
-        String sqlWithoutOrderBy = originalSql;
-        String orderByClause = "";
-
-        // Extract ORDER BY clause if present
-        int orderByIndex = originalSql.toUpperCase().lastIndexOf(" ORDER BY ");
-        if (orderByIndex > 0) {
-            orderByClause = originalSql.substring(orderByIndex);
-            sqlWithoutOrderBy = originalSql.substring(0, orderByIndex);
-        }
-
-        // Wrap original SQL in subquery and add filtering WHERE clause
-        StringBuilder sql2 = new StringBuilder();
-        sql2.append("SELECT * FROM (");
-        sql2.append(sqlWithoutOrderBy);
-        sql2.append(") base_results WHERE (");
-
-        // Add filtering logic for each record that should be included
-        boolean first = true;
-        for (Map.Entry<String, Integer> entry : recordConditionCounts.entrySet()) {
-            String recordId = entry.getKey();
-            int conditionCount = entry.getValue();
-
-            // Apply the same filtering logic as Java
-            boolean shouldInclude = false;
-            if ("AND".equals(queryRelation) && conditionCount == queryCnt) {
-                shouldInclude = true;
-            } else if ("OR".equals(queryRelation) && (conditionCount > 0 || commonQueryCnt > 0)) {
-                shouldInclude = true;
-            }
-
-            // Only add records that should be included
-            if (shouldInclude) {
-                if (!first) {
-                    sql2.append(" OR ");
+        boolean hasAnyCriteria = false;
+        for (QuerySpecificDTO queryOption : specialRequests) {
+            try {
+                PostProcessQuerySpecificDTO postProcessRequest = identifyQueryField(queryOption);
+                specIdx++; // Increment for ALL criteria (pre-processing and post-processing)
+                if (!isNull(postProcessRequest.getFieldName())) {
+                    String generatedCriteria = generateCriteriaForUnifiedQuery(queryOption, qOptions, specIdx, today, firstPostProcessingCriteria);
+                    if (!isNull(generatedCriteria)) {
+                        if (!hasAnyCriteria) {
+                            executedPostSql2Builder.append(" AND (");
+                            hasAnyCriteria = true;
+                        }
+                        executedPostSql2Builder.append(generatedCriteria);
+                        executedPostSql2Builder.append("\n");
+                        firstPostProcessingCriteria = false;
+                    }
                 }
-                first = false;
-
-                // Generate condition for this specific record
-                String[] parts = recordId.split("_", 2);
-                String transType = parts[0];
-                String pkValue = parts[1];
-
-                sql2.append("(TRANS_TYPE = '").append(transType).append("' AND ");
-
-                // Use the correct column names from our standardized query
-                switch (transType) {
-                    case "C":
-                        sql2.append("GT_CUST_TRANS_PK = ").append(pkValue);
-                        break;
-                    case "E":
-                        sql2.append("GT_TOOL_USE_PK = ").append(pkValue);
-                        break;
-                    case "S":
-                        sql2.append("GT_VEND_USE_PK = ").append(pkValue);
-                        break;
-                    case "T":
-                        sql2.append("GT_TRANS_USE_PK = ").append(pkValue);
-                        break;
-                }
-                sql2.append(")");
+            } catch (Throwable e) {
+                // Handle exception if needed
             }
         }
 
-        // If no records should be included, add a false condition
-        if (first) {
-            sql2.append("1 = 0");
+        if (hasAnyCriteria) {
+            executedPostSql2Builder.append(")");
         }
 
-        sql2.append(")");
+        return executedPostSql2Builder.toString();
+    }
 
-        // Add back the ORDER BY clause if it existed
-        if (!orderByClause.isEmpty()) {
-            sql2.append(orderByClause);
+    /**
+     * Generate criteria for unified query using existing queryService logic with UNION aliases
+     */
+    private String generateCriteriaForUnifiedQuery(QuerySpecificDTO curr, QueryOptionsDTO qOptions, int specIdx, Date today, boolean isFirstPostProcessingCriteria) throws Throwable {
+        StringBuilder sql = new StringBuilder(256);
+
+        PostProcessingFieldMapping mapping = PostProcessingFieldMapping.fromFieldIdentifier(curr.getName());
+        if (mapping == null) {
+            return null;
         }
 
-        return sql2.toString();
+        if (!isFirstPostProcessingCriteria) {
+            if (!curr.isFirst()) {
+                sql.append(curr.getRelation());
+                sql.append(" ");
+            }
+            sql.append("(");
+            curr = handleRelationKeyBasedOnSqlString(curr, sql, " (");
+        } else {
+            sql.append("(");
+            curr.setRelation("");
+        }
+
+        sql.append(queryService.processSpecific(mapping.getUnionAlias(), qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
+        sql.append(")");
+
+        return sql.toString();
     }
 }
