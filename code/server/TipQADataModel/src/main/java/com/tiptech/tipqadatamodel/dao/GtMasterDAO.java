@@ -22,11 +22,16 @@ import com.tiptech.tipqadatamodel.dto.GtTransactionInByEmployeeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromCustomerDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromTransferDTO;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PaginationQueryParams;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
+import com.tiptech.tipqadatamodel.enums.GtRecordColumns;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
@@ -35,15 +40,20 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.query.spi.QueryOptions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BinaryOperator;
+import java.util.function.Consumer;
+import java.util.function.UnaryOperator;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -58,6 +68,9 @@ public class GtMasterDAO extends BaseDAO {
     
     @Autowired
     private GtMasterDAO gtMasterDAO;
+    
+    @Autowired
+    private PaginationUtilDAO paginationUtilDAO;
     
     final static Logger logger = LogManager.getLogger(GtMasterDAO.class);
    
@@ -855,10 +868,50 @@ public class GtMasterDAO extends BaseDAO {
             }
         }
         newRec.setAdditionalFields(addFields);
+        newRec.setRevisedByName(newRec.getWhoModified());
+        newRec.setStatusRevisedByName(newRec.getStatusRevisedByName());
+        newRec.setAccountForDuringLastInv(newRec.getInvPostDate());
+        newRec.setAssetNumDesc(newRec.getToolNumDesc());
         
         return newRec;
     }
-    
+    public UnaryOperator<String> getFilterClauseModifier(String existingTableName, String newTableName) {
+        return filterClause -> filterClause.replaceAll(existingTableName, newTableName);
+    }
+
+    public Pair<Long, List<GtMasterDTO>> queryGtMasterPagination(List<String> buList,
+                                                                 QueryOptionsDTO qOptions,
+                                                                 QueryRequestDTO req,
+                                                                 String active,
+                                                                 String stockRoom,
+                                                                 String toolType,
+                                                                 List<String> securityGroups,
+                                                                 String allowCombAccessToTooltypes,
+                                                                 String loginId) {
+        boolean stockRoomSpecified = qOptions.getCriteria().stream()
+                .anyMatch(crit -> crit.contains("GT_MASTER.STOCK_ROOM"));
+        boolean toolTypeSpecified = qOptions.getCriteria().stream()
+                .anyMatch(crit -> crit.contains("GT_MASTER.GTYPE"));
+        CteQueryResponseDTO gtMasterCte = getGtMasterCte("GtMasterListCTE", qOptions, active, stockRoom, toolType,
+                                            securityGroups, allowCombAccessToTooltypes, toolTypeSpecified, stockRoomSpecified);
+        PaginationQueryParams params = PaginationQueryParams.builder()
+                .qOptions(qOptions)
+                .loadOptions(req.getLoadOptions())
+                .exportingData(req.getExportingData())
+                .baseCte(gtMasterCte)
+                .defaultOrderByColumn("DATE_MODIFIED")
+                .columnMapping(GtRecordColumns.toMap())
+                .skipQoptionsCriteria(true)
+                .filterClauseModifier(getFilterClauseModifier("GT_MASTER", "GtMasterQuery"))
+                .exportRestrictionConfig("GT_MASTER", "PART_NUMBER", false)
+                .queryParametersSetter(getQueryParametersSetter(buList, active, stockRoom, toolType, loginId, securityGroups,
+                        allowCombAccessToTooltypes, toolTypeSpecified, stockRoomSpecified, qOptions, new StringBuilder(gtMasterCte.getQueryString())))
+                .build();
+
+        List<Object[]> queryResponse = paginationUtilDAO.executePaginationQuery(params);
+        return prepareGtMasterList(queryResponse, qOptions.getSelects());
+    }
+
     public List<GtMasterDTO> queryGtMaster(List<String> buList, QueryOptionsDTO qOptions, String active, String stockRoom, String toolType, List<String> securityGroups, String allowCombAccessToTooltypes, int limit) {
         Session session = sessionFactory.getCurrentSession();
         
@@ -905,7 +958,7 @@ public class GtMasterDAO extends BaseDAO {
             sql.append(" \n");
         }
 
-        sql.append( "WHERE GT_MASTER.BUSINESS_UNIT = :busUnit \n" );
+        sql.append( "WHERE GT_MASTER.BUSINESS_UNIT = :businessUnit \n" );
         sql.append( "AND GT_MASTER.R_STATUS = :active \n" );
         sql.append( "AND AC_GT_ACCESS.SECURITY_GROUP in (:securityGroups) \n");
         
@@ -953,9 +1006,6 @@ public class GtMasterDAO extends BaseDAO {
             }
         }
 
-
-
-
         if(!isNullorEmpty(stockRoom) && (!stockRoomSpecified || !"T".equals(allowCombAccessToTooltypes))) {
             sql.append( "AND GT_MASTER.STOCK_ROOM = :stockRoom \n" );
         }
@@ -977,7 +1027,7 @@ public class GtMasterDAO extends BaseDAO {
         logger.debug("queryGtMaster: " + sql.toString());
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("busUnit", buList.get(0));
+        query.setParameter("businessUnit", buList.get(0));
         query.setParameter("active", active);
         query.setParameterList("securityGroups", securityGroups);
         if (sql.indexOf("buList") > 0) {
@@ -1011,7 +1061,163 @@ public class GtMasterDAO extends BaseDAO {
         return records;
     }
 
+    public CteQueryResponseDTO getGtMasterCte(String cteName, QueryOptionsDTO qOptions, String active, String stockRoom, String toolType, List<String> securityGroups, String allowCombAccessToTooltypes,   boolean toolTypeSpecified,boolean stockRoomSpecified) {
 
+        List<SelectDTO> selects = qOptions.getSelects();
+        StringBuilder sql = new StringBuilder( 4096 );
+        List<String> pMDueDateQoptionGtMasterCriteriaList = new ArrayList<>();
+
+        sql.append( " GtMasterQuery AS ( ");
+        gtMasterSelect( sql, 0);
+        sql.append(", \n");
+        sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') FIRST_PM_DUE_DATE \n");
+        sql.append(", G_LOCATION_CODES.PRIMARY_LOCATION_CONTACT, G_LOCATION_CODES.SECONDARY_LOCATION_CONTACT, G_LOCATION_CODES.ALTERNATE_LOCATION_CONTACT \n");
+        sql.append(", GT_LOCATION.PRIMARY_GT_LOCATION_CONTACT, GT_LOCATION.SECONDARY_GT_LOCATION_CONTACT");
+
+        // handle selection additions here
+        for(SelectDTO s : selects) {
+            sql.append(", \n");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        sql.append(" \n");
+
+        sql.append(" FROM GT_MASTER \n");
+        sql.append(" JOIN AC_GT_ACCESS \n");
+        sql.append(" ON  AC_GT_ACCESS.GTYPE = GT_MASTER.GTYPE \n");
+        sql.append(" AND AC_GT_ACCESS.STOCK_ROOM = GT_MASTER.STOCK_ROOM \n");
+        sql.append(" AND AC_GT_ACCESS.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
+        sql.append(" LEFT JOIN G_LOCATION_CODES \n");
+        sql.append(" ON G_LOCATION_CODES.LOCATE_CODE = GT_MASTER.LOCATION_CODE \n");
+        sql.append(" AND G_LOCATION_CODES.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
+        sql.append(" LEFT JOIN GT_LOCATION \n");
+        sql.append(" ON GT_LOCATION.LOCATION = GT_MASTER.LOCATION \n");
+        sql.append(" AND GT_LOCATION.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
+        sql.append(" AND GT_LOCATION.STOCK_ROOM = GT_MASTER.STOCK_ROOM \n");
+        sql.append(" AND GT_LOCATION.GTYPE = GT_MASTER.GTYPE \n");
+
+        for(String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append(" \n");
+        }
+
+        sql.append( "WHERE GT_MASTER.BUSINESS_UNIT = :businessUnit \n" );
+        sql.append( "AND GT_MASTER.R_STATUS = :active \n" );
+        sql.append( "AND AC_GT_ACCESS.SECURITY_GROUP in (:securityGroups) \n");
+
+        for (String crit : qOptions.getCriteria()) {
+            if (crit.contains("GT_MASTER.STOCK_ROOM")) {
+                stockRoomSpecified = true;
+                break;
+            }
+        }
+        for (String crit : qOptions.getCriteria()) {
+            if (crit.contains("GT_MASTER.GTYPE")) {
+                toolTypeSpecified = true;
+                break;
+            }
+        }
+
+        boolean firstRow = true;
+        boolean firstCriteria = true;
+        for (String crit : qOptions.getCriteria()) {
+            if (firstRow) {
+                sql.append(crit).append(" 1 = 1 \n");
+                firstRow = false;
+                continue;
+            }
+
+            if (firstCriteria && !startsWithAndOr(crit)) {
+                crit = "AND " + crit;
+                firstCriteria = false;
+            }
+
+            if (crit.contains("GT_PREVENT_MAINTENANCE.PM_DUE_DATE")) {
+                pMDueDateQoptionGtMasterCriteriaList.add(
+                        crit.replace("GT_PREVENT_MAINTENANCE.PM_DUE_DATE", "FIRST_PM_DUE_DATE")
+                );
+            }  else if(crit.contains("GT_MASTER.")) {
+                pMDueDateQoptionGtMasterCriteriaList.add(
+                        crit.replaceAll("GT_MASTER.", "GtMasterQuery.")
+                );
+            } else {
+                sql.append(crit);
+                sql.append("\n");
+            }
+        }
+
+        if(!isNullorEmpty(stockRoom) && (!stockRoomSpecified || !"T".equals(allowCombAccessToTooltypes))) {
+            sql.append( "AND GT_MASTER.STOCK_ROOM = :stockRoom \n" );
+        }
+        if(!isNullorEmpty(toolType) && (!toolTypeSpecified || !"T".equals(allowCombAccessToTooltypes))) {
+            sql.append( "AND GT_MASTER.GTYPE = :toolType \n" );
+        }
+
+        sql.append(" )\n");
+        sql.append(",").append(" ").append(cteName).append(" AS (\n");
+        sql.append(" SELECT * FROM GtMasterQuery \n");
+        sql.append(" WHERE 1 = 1 \n");
+        for(String crit : pMDueDateQoptionGtMasterCriteriaList) {
+            sql.append(crit);
+            sql.append("\n");
+        }
+        return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    public Consumer<NativeQuery<Object[]>> getQueryParametersSetter(List<String> buList,
+                                                                    String active,
+                                                                    String stockRoom,
+                                                                    String toolType,
+                                                                    String loginId,
+                                                                    List<String> securityGroups,
+                                                                    String allowCombAccessToTooltypes,
+                                                                    boolean toolTypeSpecified,
+                                                                    boolean stockRoomSpecified,
+                                                                    QueryOptionsDTO qOptions,
+                                                                    StringBuilder sql) {
+        return query -> {
+            query.setParameter("businessUnit", buList.get(0));
+            query.setParameterList("buList", buList);
+            query.setParameter("active", active);
+            query.setParameterList("securityGroups", securityGroups);
+            query.setParameter("loginId", loginId);
+            if (sql.indexOf("buList") > 0) {
+                query.setParameterList("buList", buList);
+            }
+            if(!isNullorEmpty(stockRoom) && (!stockRoomSpecified || !"T".equals(allowCombAccessToTooltypes))) {
+                query.setParameter("stockRoom", stockRoom);
+            }
+            if(!isNullorEmpty(toolType) && (!toolTypeSpecified || !"T".equals(allowCombAccessToTooltypes))) {
+                query.setParameter("toolType", toolType);
+            }
+            Map<String, List> vars = qOptions.getLists();
+            for(String key : vars.keySet()) {
+                query.setParameterList(key, vars.get(key));
+            }
+            Map<String, Date> dates = qOptions.getDates();
+            for(String key : dates.keySet()) {
+                query.setParameter(key, dates.get(key));
+            }
+        };
+    }
+
+    private Pair<Long, List<GtMasterDTO>> prepareGtMasterList(List<Object[]> queryResponse, List<SelectDTO> selects) {
+        long totalCount = 0;
+        List<GtMasterDTO> response = new ArrayList<>();
+
+        for (Object[] item : queryResponse) {
+            GtMasterDTO newRec = arrayToGtMasterRecord(item, selects);
+
+            if (response.isEmpty() && item[item.length - 1] != null) {
+                totalCount = ((Number) item[item.length - 1]).longValue();
+            }
+
+            response.add(newRec);
+        }
+
+        return new Pair<>(totalCount, response);
+    }
 
     public GtMaster getGtMasterByPk(long gtMasterPk) {
         Session session = sessionFactory.getCurrentSession();
