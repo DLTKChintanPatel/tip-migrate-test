@@ -176,421 +176,422 @@ public class GtTransactionsDAO extends BaseDAO {
         
         return i;
     }
-    
-    public List<GtTransRecordDTO> queryGtToolUse(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        StringBuilder sql = new StringBuilder(4096);
-        
-        List<GtTransRecordDTO> records = new ArrayList<>();
-        
-        baseTransSelect("GT_TOOL_USE", sql, false);
 
-        // additional fields for GT_TOOL_USE
-        sql.append(", \n");
-        sql.append("GT_TOOL_USE.ISSUED_TO_LOCATION, \n");
-        sql.append("GT_TOOL_USE.DUE_DATE, \n");
-        sql.append("GT_TOOL_USE.WORK_ORDER, \n");
-        sql.append("GT_TOOL_USE.PROJECT, \n");
-        sql.append("GT_TOOL_USE.CONTRACT, \n");
-        sql.append("GT_TOOL_USE.FACTORY_CODE, \n");
-        sql.append("GT_TOOL_USE.WORK_CENTER, \n");
-        sql.append("GT_TOOL_USE.PROGRAM_CODE, \n");
-        sql.append("GT_TOOL_USE.GT_TOOL_USE_PK, \n");
-        sql.append("GT_TOOL_USE.TOOL_USE_IN_MTSN, \n");
-        sql.append("GT_TOOL_USE.TOOL_USE_OUT_MTSN \n");
-
-        sql.append(getSelectsQuery(qOptions.getSelects()));
-
-        // From
-        baseFromJoin("GT_TOOL_USE", sql);
-        
-        for(String join : qOptions.getJoins()) {
-            sql.append(join);
-            sql.append(" \n");
-        }
-        
-        sql.append("WHERE GT_TOOL_USE.BUSINESS_UNIT = :busUnit \n");
-        sql.append(extras);
-        
-        for(String crit : qOptions.getCriteria()) {
-            sql.append(crit);
-            sql.append("\n");
-        }
-        
-        logger.debug("queryGtToolUse: " + sql.toString());
-        
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        query.setParameter("busUnit", buList.get(0));
-        if(sql.indexOf("buList") > 0) {
-            query.setParameterList("buList", buList);
-        }
-        if (limit > 0L) {
-            query.setMaxResults(limit);
-        }
-        
-        Map<String, List> vars = qOptions.getLists();
-        for(String key : vars.keySet()) {
-            query.setParameterList(key, vars.get(key));
-        }
-        Map<String, Date> dates = qOptions.getDates();
-        for(String key : dates.keySet()) {
-            query.setParameter(key, dates.get(key));
-        }
-        
-        List<Object[]> queryResponse = query.list();
-        
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] item : queryResponse) {
-                GtTransRecordDTO newRec = new GtTransRecordDTO();
-                int i = baseTransRecord(item, newRec);
-
-                // additional fields handled
-                i++;
-                if(item[i] != null) {
-                    newRec.setDueDate((Date)item[i]);
-                }
-                i++;
-                newRec.setWorkOrder((String)item[i]);
-                i++;
-                newRec.setProject((String)item[i]);
-                i++;
-                newRec.setContract((String)item[i]);
-                i++;
-                newRec.setFactoryCode((String)item[i]);
-                i++;
-                newRec.setWorkCenter((String)item[i]);
-                i++;
-                newRec.setProgramCode((String)item[i]);
-                i++;
-                newRec.setGtToolUsePk(((BigDecimal)item[i]).longValue());
-                i++;
-                newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
-                i++;
-                newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
-                i++;
-
-                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects(), newRec.getBusinessUnit()));
-
-                records.add(newRec);
-            }
-        }
-        
-        return records;
-    }
-    
-    public List<GtTransRecordDTO> queryGtTransUse(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        StringBuilder sql = new StringBuilder(4096);
-        
-        List<GtTransRecordDTO> records = new ArrayList<>();
-        
-        baseTransSelect("GT_TRANS_USE", sql);
-
-        // additional fields for GT_TRANS_USE
-        sql.append(", \n");
-        sql.append("GT_TRANS_USE.IN_TOOL_TYPE, \n");
-        sql.append("GT_TRANS_USE.OUT_TOOL_TYPE, \n");
-        sql.append("GT_TRANS_USE.GT_TRANS_USE_PK, \n");
-        sql.append("GT_TRANS_USE.TRANS_USE_IN_MTSN, \n");
-        sql.append("GT_TRANS_USE.TRANS_USE_OUT_MTSN \n");
-
-        sql.append(getSelectsQuery(qOptions.getSelects()));
-        
-        // From
-        baseFromJoin("GT_TRANS_USE", sql);
-        
-        for(String join : qOptions.getJoins()) {
-            sql.append(join);
-            sql.append(" \n");
-        }
-        
-        sql.append("WHERE GT_TRANS_USE.BUSINESS_UNIT = :busUnit \n");
-        sql.append(extras);
-        
-        for(String crit : qOptions.getCriteria()) {
-            sql.append(crit);
-            sql.append("\n");
-        }
-        
-        logger.debug("queryGtTransUse: " + sql.toString());
-        
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        query.setParameter("busUnit", buList.get(0));
-        if(sql.indexOf("buList") > 0) {
-            query.setParameterList("buList", buList);
-        }
-        if (limit > 0L) {
-            query.setMaxResults(limit);
-        }
-
-        Map<String, List> vars = qOptions.getLists();
-        for(String key : vars.keySet()) {
-            query.setParameterList(key, vars.get(key));
-        }
-        Map<String, Date> dates = qOptions.getDates();
-        for(String key : dates.keySet()) {
-            query.setParameter(key, dates.get(key));
-        }
-        
-        List<Object[]> queryResponse = query.list();
-        
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] item : queryResponse) {
-                GtTransRecordDTO newRec = new GtTransRecordDTO();
-                int i = baseTransRecord(item, newRec);
-
-                // additional fields handled
-                i++;
-                newRec.setInToolType((String)item[i]);
-                i++;
-                newRec.setOutToolType((String)item[i]);
-                i++;
-                newRec.setGtTransUsePk(((BigDecimal)item[i]).longValue());
-                i++;
-                newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
-                i++;
-                newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
-                i++;
-
-                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects(), newRec.getBusinessUnit()));
-                
-                records.add(newRec);
-            }
-        }
-        
-        return records;
-    }
-    
-    public List<GtTransRecordDTO> queryGtCustTrans(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        StringBuilder sql = new StringBuilder(4096);
-        
-        List<GtTransRecordDTO> records = new ArrayList<>();
-        
-        baseTransSelect("GT_CUST_TRANS", sql);
-
-        // additional fields for GT_CUST_TRANS
-        sql.append(", \n");
-        sql.append("GT_CUST_TRANS.DUE_DATE, \n");
-        sql.append("GT_CUST_TRANS.OWNING_CONTRACT, \n");
-        sql.append("GT_CUST_TRANS.CONTRACT_AUTH_DOC, \n");
-        sql.append("GT_CUST_TRANS.CONTRACT_AUTH_DATE, \n");
-        sql.append("GT_CUST_TRANS.CONTRACT_DATE, \n");
-        sql.append("GT_CUST_TRANS.RECEIVING_DOCUMENT, \n");
-        sql.append("G_CUSTOMER.CUSTOMER_NAME, \n");
-        sql.append("GT_CUST_TRANS.UID_HDRSN, \n");
-        sql.append("GT_CUST_TRANS.GT_CUST_TRANS_PK, \n");
-        sql.append("GT_CUST_TRANS.CUST_USE_IN_MTSN, \n");
-        sql.append("GT_CUST_TRANS.CUST_USE_OUT_MTSN \n");
-
-        sql.append(getSelectsQuery(qOptions.getSelects()));
-        
-        // From
-        baseFromJoin("GT_CUST_TRANS", sql);
-        sql.append("LEFT JOIN G_CUSTOMER ON G_CUSTOMER.CUSTOMER_NUMBER = GT_CUST_TRANS.CUSTOMER_NUMBER AND G_CUSTOMER.BUSINESS_UNIT IN ( :buList ) \n");
-        
-        for(String join : qOptions.getJoins()) {
-            sql.append(join);
-            sql.append(" \n");
-        }
-        
-        sql.append("WHERE GT_CUST_TRANS.BUSINESS_UNIT = :busUnit \n");
-        sql.append(extras);
-        
-        for(String crit : qOptions.getCriteria()) {
-            sql.append(crit);
-            sql.append("\n");
-        }
-        
-        logger.debug("queryGtCustTrans: " + sql.toString());
-        
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        query.setParameter("busUnit", buList.get(0));
-        if(sql.indexOf("buList") > 0) {
-            query.setParameterList("buList", buList);
-        }
-        if (limit > 0L) {
-            query.setMaxResults(limit);
-        }
-
-        Map<String, List> vars = qOptions.getLists();
-        for(String key : vars.keySet()) {
-            query.setParameterList(key, vars.get(key));
-        }
-        Map<String, Date> dates = qOptions.getDates();
-        for(String key : dates.keySet()) {
-            query.setParameter(key, dates.get(key));
-        }
-        
-        List<Object[]> queryResponse = query.list();
-        
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] item : queryResponse) {
-                GtTransRecordDTO newRec = new GtTransRecordDTO();
-                int i = baseTransRecord(item, newRec);
-
-                // additional fields handled
-                i++;
-                if(item[i] != null) {
-                    newRec.setDueDate((Date)item[i]);
-                }
-                i++;
-                newRec.setOwningContract((String)item[i]);
-                i++;
-                newRec.setContractAuthDoc((String)item[i]);
-                i++;
-                if(item[i] != null) {
-                    newRec.setContractAuthDate((Date)item[i]);
-                }
-                i++;
-                if(item[i] != null) {
-                    newRec.setContractDate((Date)item[i]);
-                }
-                i++;
-                newRec.setReceivingDocument((String)item[i]);
-                i++;
-                newRec.setCustomerName((String)item[i]);
-                i++;
-                if(item[i] != null) {
-                    newRec.setUidHdrsn(((BigDecimal)item[i]).longValue());
-                }
-                i++;
-                newRec.setGtCustTransPk(((BigDecimal)item[i]).longValue());
-                i++;
-                newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
-                i++;
-                newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
-                i++;
-
-                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects(), newRec.getBusinessUnit()));
-                
-                records.add(newRec);
-            }
-        }
-        
-        return records;
-    }
-    
-    public List<GtTransRecordDTO> queryGtVendUse(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        StringBuilder sql = new StringBuilder(4096);
-        
-        List<GtTransRecordDTO> records = new ArrayList<>();
-        
-        baseTransSelect("GT_VEND_USE", sql);
-
-        // additional fields for GT_VEND_USE
-        sql.append(", \n");
-        sql.append("GT_VEND_USE.DUE_DATE, \n");
-        sql.append("GT_VEND_USE.V_NUMBER, \n");
-        sql.append("GT_VEND_USE.SITE_CODE, \n");
-        sql.append("GT_VEND_USE.PO_NUMBER, \n");
-        sql.append("GT_VEND_USE.LINE_NUMBER, \n");
-        sql.append("G_VENDOR.V_NAME, \n");
-        sql.append("GT_VEND_USE.GT_VEND_USE_PK, \n");
-        sql.append("GT_VEND_USE.VEND_USE_MTSN, \n");
-        sql.append("GT_VEND_USE.VEND_USE_OUT_MTSN, \n");
-        sql.append("GT_VEND_USE.RELEASE_NUM, \n");
-        sql.append("GT_MASTER.CONTRACT_AUTH_DOC, \n");
-        sql.append("GT_MASTER.CONTRACT_AUTH_DATE \n");
-
-        sql.append(getSelectsQuery(qOptions.getSelects()));
-
-        // From
-        baseFromJoin("GT_VEND_USE", sql);
-        sql.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = GT_VEND_USE.V_NUMBER AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
-        
-        for(String join : qOptions.getJoins()) {
-            sql.append(join);
-            sql.append(" \n");
-        }
-        
-        sql.append("WHERE GT_VEND_USE.BUSINESS_UNIT = :busUnit \n");
-        sql.append(extras);
-        
-        for(String crit : qOptions.getCriteria()) {
-            sql.append(crit);
-            sql.append("\n");
-        }
-        
-        logger.debug("queryGtVendUse: " + sql.toString());
-        
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        
-        query.setParameter("busUnit", buList.get(0));
-        if(sql.indexOf("buList") > 0) {
-            query.setParameterList("buList", buList);
-        }
-        if (limit > 0L) {
-            query.setMaxResults(limit);
-        }
-        
-        Map<String, List> vars = qOptions.getLists();
-        for(String key : vars.keySet()) {
-            query.setParameterList(key, vars.get(key));
-        }
-        Map<String, Date> dates = qOptions.getDates();
-        for(String key : dates.keySet()) {
-            query.setParameter(key, dates.get(key));
-        }
-        
-        List<Object[]> queryResponse = query.list();
-        
-        if(queryResponse != null && !queryResponse.isEmpty()) {
-            for(Object[] item : queryResponse) {
-                GtTransRecordDTO newRec = new GtTransRecordDTO();
-                int i = baseTransRecord(item, newRec);
-
-                // additional fields handled
-                i++;
-                if(item[i] != null) {
-                    newRec.setDueDate((Date)item[i]);
-                }
-                i++;
-                newRec.setvNumber((String)item[i]);
-                i++;
-                newRec.setSiteCode((String)item[i]);
-                i++;
-                newRec.setPoNumber((String)item[i]);
-                i++;
-                if(item[i] != null) {
-                    newRec.setLineNumber(((BigDecimal)item[i]).longValue());
-                }
-                i++;
-                newRec.setvName((String)item[i]);
-                i++;
-                newRec.setGtVendUsePk(((BigDecimal)item[i]).longValue());
-                i++;
-                newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
-                i++;
-                newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
-                i++;
-                newRec.setReleaseNum(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
-                i++;
-                if(item[i] != null) {
-                    newRec.setContractAuthDoc((String)item[i]);
-                }
-                i++;
-                if(item[i] != null) {
-                    newRec.setContractAuthDate((Date) item[i]);
-                }
-                i++;
-
-                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects(), newRec.getBusinessUnit()));
-
-                records.add(newRec);
-            }
-        }
-        
-        return records;
-    }
+//    TODO: Old Code: will be removed after testing.
+//    public List<GtTransRecordDTO> queryGtToolUse(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
+//        Session session = sessionFactory.getCurrentSession();
+//
+//        StringBuilder sql = new StringBuilder(4096);
+//
+//        List<GtTransRecordDTO> records = new ArrayList<>();
+//
+//        baseTransSelect("GT_TOOL_USE", sql, false);
+//
+//        // additional fields for GT_TOOL_USE
+//        sql.append(", \n");
+//        sql.append("GT_TOOL_USE.ISSUED_TO_LOCATION, \n");
+//        sql.append("GT_TOOL_USE.DUE_DATE, \n");
+//        sql.append("GT_TOOL_USE.WORK_ORDER, \n");
+//        sql.append("GT_TOOL_USE.PROJECT, \n");
+//        sql.append("GT_TOOL_USE.CONTRACT, \n");
+//        sql.append("GT_TOOL_USE.FACTORY_CODE, \n");
+//        sql.append("GT_TOOL_USE.WORK_CENTER, \n");
+//        sql.append("GT_TOOL_USE.PROGRAM_CODE, \n");
+//        sql.append("GT_TOOL_USE.GT_TOOL_USE_PK, \n");
+//        sql.append("GT_TOOL_USE.TOOL_USE_IN_MTSN, \n");
+//        sql.append("GT_TOOL_USE.TOOL_USE_OUT_MTSN \n");
+//
+//        sql.append(getSelectsQuery(qOptions.getSelects()));
+//
+//        // From
+//        baseFromJoin("GT_TOOL_USE", sql);
+//
+//        for(String join : qOptions.getJoins()) {
+//            sql.append(join);
+//            sql.append(" \n");
+//        }
+//
+//        sql.append("WHERE GT_TOOL_USE.BUSINESS_UNIT = :busUnit \n");
+//        sql.append(extras);
+//
+//        for(String crit : qOptions.getCriteria()) {
+//            sql.append(crit);
+//            sql.append("\n");
+//        }
+//
+//        logger.debug("queryGtToolUse: " + sql.toString());
+//
+//        NativeQuery query = session.createNativeQuery(sql.toString());
+//
+//        query.setParameter("busUnit", buList.get(0));
+//        if(sql.indexOf("buList") > 0) {
+//            query.setParameterList("buList", buList);
+//        }
+//        if (limit > 0L) {
+//            query.setMaxResults(limit);
+//        }
+//
+//        Map<String, List> vars = qOptions.getLists();
+//        for(String key : vars.keySet()) {
+//            query.setParameterList(key, vars.get(key));
+//        }
+//        Map<String, Date> dates = qOptions.getDates();
+//        for(String key : dates.keySet()) {
+//            query.setParameter(key, dates.get(key));
+//        }
+//
+//        List<Object[]> queryResponse = query.list();
+//
+//        if(queryResponse != null && !queryResponse.isEmpty()) {
+//            for(Object[] item : queryResponse) {
+//                GtTransRecordDTO newRec = new GtTransRecordDTO();
+//                int i = baseTransRecord(item, newRec);
+//
+//                // additional fields handled
+//                i++;
+//                if(item[i] != null) {
+//                    newRec.setDueDate((Date)item[i]);
+//                }
+//                i++;
+//                newRec.setWorkOrder((String)item[i]);
+//                i++;
+//                newRec.setProject((String)item[i]);
+//                i++;
+//                newRec.setContract((String)item[i]);
+//                i++;
+//                newRec.setFactoryCode((String)item[i]);
+//                i++;
+//                newRec.setWorkCenter((String)item[i]);
+//                i++;
+//                newRec.setProgramCode((String)item[i]);
+//                i++;
+//                newRec.setGtToolUsePk(((BigDecimal)item[i]).longValue());
+//                i++;
+//                newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+//                i++;
+//                newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+//                i++;
+//
+//                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects(), newRec.getBusinessUnit()));
+//
+//                records.add(newRec);
+//            }
+//        }
+//
+//        return records;
+//    }
+//
+//    public List<GtTransRecordDTO> queryGtTransUse(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
+//        Session session = sessionFactory.getCurrentSession();
+//
+//        StringBuilder sql = new StringBuilder(4096);
+//
+//        List<GtTransRecordDTO> records = new ArrayList<>();
+//
+//        baseTransSelect("GT_TRANS_USE", sql);
+//
+//        // additional fields for GT_TRANS_USE
+//        sql.append(", \n");
+//        sql.append("GT_TRANS_USE.IN_TOOL_TYPE, \n");
+//        sql.append("GT_TRANS_USE.OUT_TOOL_TYPE, \n");
+//        sql.append("GT_TRANS_USE.GT_TRANS_USE_PK, \n");
+//        sql.append("GT_TRANS_USE.TRANS_USE_IN_MTSN, \n");
+//        sql.append("GT_TRANS_USE.TRANS_USE_OUT_MTSN \n");
+//
+//        sql.append(getSelectsQuery(qOptions.getSelects()));
+//
+//        // From
+//        baseFromJoin("GT_TRANS_USE", sql);
+//
+//        for(String join : qOptions.getJoins()) {
+//            sql.append(join);
+//            sql.append(" \n");
+//        }
+//
+//        sql.append("WHERE GT_TRANS_USE.BUSINESS_UNIT = :busUnit \n");
+//        sql.append(extras);
+//
+//        for(String crit : qOptions.getCriteria()) {
+//            sql.append(crit);
+//            sql.append("\n");
+//        }
+//
+//        logger.debug("queryGtTransUse: " + sql.toString());
+//
+//        NativeQuery query = session.createNativeQuery(sql.toString());
+//
+//        query.setParameter("busUnit", buList.get(0));
+//        if(sql.indexOf("buList") > 0) {
+//            query.setParameterList("buList", buList);
+//        }
+//        if (limit > 0L) {
+//            query.setMaxResults(limit);
+//        }
+//
+//        Map<String, List> vars = qOptions.getLists();
+//        for(String key : vars.keySet()) {
+//            query.setParameterList(key, vars.get(key));
+//        }
+//        Map<String, Date> dates = qOptions.getDates();
+//        for(String key : dates.keySet()) {
+//            query.setParameter(key, dates.get(key));
+//        }
+//
+//        List<Object[]> queryResponse = query.list();
+//
+//        if(queryResponse != null && !queryResponse.isEmpty()) {
+//            for(Object[] item : queryResponse) {
+//                GtTransRecordDTO newRec = new GtTransRecordDTO();
+//                int i = baseTransRecord(item, newRec);
+//
+//                // additional fields handled
+//                i++;
+//                newRec.setInToolType((String)item[i]);
+//                i++;
+//                newRec.setOutToolType((String)item[i]);
+//                i++;
+//                newRec.setGtTransUsePk(((BigDecimal)item[i]).longValue());
+//                i++;
+//                newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+//                i++;
+//                newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+//                i++;
+//
+//                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects(), newRec.getBusinessUnit()));
+//
+//                records.add(newRec);
+//            }
+//        }
+//
+//        return records;
+//    }
+//
+//    public List<GtTransRecordDTO> queryGtCustTrans(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
+//        Session session = sessionFactory.getCurrentSession();
+//
+//        StringBuilder sql = new StringBuilder(4096);
+//
+//        List<GtTransRecordDTO> records = new ArrayList<>();
+//
+//        baseTransSelect("GT_CUST_TRANS", sql);
+//
+//        // additional fields for GT_CUST_TRANS
+//        sql.append(", \n");
+//        sql.append("GT_CUST_TRANS.DUE_DATE, \n");
+//        sql.append("GT_CUST_TRANS.OWNING_CONTRACT, \n");
+//        sql.append("GT_CUST_TRANS.CONTRACT_AUTH_DOC, \n");
+//        sql.append("GT_CUST_TRANS.CONTRACT_AUTH_DATE, \n");
+//        sql.append("GT_CUST_TRANS.CONTRACT_DATE, \n");
+//        sql.append("GT_CUST_TRANS.RECEIVING_DOCUMENT, \n");
+//        sql.append("G_CUSTOMER.CUSTOMER_NAME, \n");
+//        sql.append("GT_CUST_TRANS.UID_HDRSN, \n");
+//        sql.append("GT_CUST_TRANS.GT_CUST_TRANS_PK, \n");
+//        sql.append("GT_CUST_TRANS.CUST_USE_IN_MTSN, \n");
+//        sql.append("GT_CUST_TRANS.CUST_USE_OUT_MTSN \n");
+//
+//        sql.append(getSelectsQuery(qOptions.getSelects()));
+//
+//        // From
+//        baseFromJoin("GT_CUST_TRANS", sql);
+//        sql.append("LEFT JOIN G_CUSTOMER ON G_CUSTOMER.CUSTOMER_NUMBER = GT_CUST_TRANS.CUSTOMER_NUMBER AND G_CUSTOMER.BUSINESS_UNIT IN ( :buList ) \n");
+//
+//        for(String join : qOptions.getJoins()) {
+//            sql.append(join);
+//            sql.append(" \n");
+//        }
+//
+//        sql.append("WHERE GT_CUST_TRANS.BUSINESS_UNIT = :busUnit \n");
+//        sql.append(extras);
+//
+//        for(String crit : qOptions.getCriteria()) {
+//            sql.append(crit);
+//            sql.append("\n");
+//        }
+//
+//        logger.debug("queryGtCustTrans: " + sql.toString());
+//
+//        NativeQuery query = session.createNativeQuery(sql.toString());
+//
+//        query.setParameter("busUnit", buList.get(0));
+//        if(sql.indexOf("buList") > 0) {
+//            query.setParameterList("buList", buList);
+//        }
+//        if (limit > 0L) {
+//            query.setMaxResults(limit);
+//        }
+//
+//        Map<String, List> vars = qOptions.getLists();
+//        for(String key : vars.keySet()) {
+//            query.setParameterList(key, vars.get(key));
+//        }
+//        Map<String, Date> dates = qOptions.getDates();
+//        for(String key : dates.keySet()) {
+//            query.setParameter(key, dates.get(key));
+//        }
+//
+//        List<Object[]> queryResponse = query.list();
+//
+//        if(queryResponse != null && !queryResponse.isEmpty()) {
+//            for(Object[] item : queryResponse) {
+//                GtTransRecordDTO newRec = new GtTransRecordDTO();
+//                int i = baseTransRecord(item, newRec);
+//
+//                // additional fields handled
+//                i++;
+//                if(item[i] != null) {
+//                    newRec.setDueDate((Date)item[i]);
+//                }
+//                i++;
+//                newRec.setOwningContract((String)item[i]);
+//                i++;
+//                newRec.setContractAuthDoc((String)item[i]);
+//                i++;
+//                if(item[i] != null) {
+//                    newRec.setContractAuthDate((Date)item[i]);
+//                }
+//                i++;
+//                if(item[i] != null) {
+//                    newRec.setContractDate((Date)item[i]);
+//                }
+//                i++;
+//                newRec.setReceivingDocument((String)item[i]);
+//                i++;
+//                newRec.setCustomerName((String)item[i]);
+//                i++;
+//                if(item[i] != null) {
+//                    newRec.setUidHdrsn(((BigDecimal)item[i]).longValue());
+//                }
+//                i++;
+//                newRec.setGtCustTransPk(((BigDecimal)item[i]).longValue());
+//                i++;
+//                newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+//                i++;
+//                newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+//                i++;
+//
+//                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects(), newRec.getBusinessUnit()));
+//
+//                records.add(newRec);
+//            }
+//        }
+//
+//        return records;
+//    }
+//
+//    public List<GtTransRecordDTO> queryGtVendUse(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
+//        Session session = sessionFactory.getCurrentSession();
+//
+//        StringBuilder sql = new StringBuilder(4096);
+//
+//        List<GtTransRecordDTO> records = new ArrayList<>();
+//
+//        baseTransSelect("GT_VEND_USE", sql);
+//
+//        // additional fields for GT_VEND_USE
+//        sql.append(", \n");
+//        sql.append("GT_VEND_USE.DUE_DATE, \n");
+//        sql.append("GT_VEND_USE.V_NUMBER, \n");
+//        sql.append("GT_VEND_USE.SITE_CODE, \n");
+//        sql.append("GT_VEND_USE.PO_NUMBER, \n");
+//        sql.append("GT_VEND_USE.LINE_NUMBER, \n");
+//        sql.append("G_VENDOR.V_NAME, \n");
+//        sql.append("GT_VEND_USE.GT_VEND_USE_PK, \n");
+//        sql.append("GT_VEND_USE.VEND_USE_MTSN, \n");
+//        sql.append("GT_VEND_USE.VEND_USE_OUT_MTSN, \n");
+//        sql.append("GT_VEND_USE.RELEASE_NUM, \n");
+//        sql.append("GT_MASTER.CONTRACT_AUTH_DOC, \n");
+//        sql.append("GT_MASTER.CONTRACT_AUTH_DATE \n");
+//
+//        sql.append(getSelectsQuery(qOptions.getSelects()));
+//
+//        // From
+//        baseFromJoin("GT_VEND_USE", sql);
+//        sql.append("LEFT JOIN G_VENDOR ON G_VENDOR.V_NUMBER = GT_VEND_USE.V_NUMBER AND G_VENDOR.BUSINESS_UNIT IN ( :buList ) \n");
+//
+//        for(String join : qOptions.getJoins()) {
+//            sql.append(join);
+//            sql.append(" \n");
+//        }
+//
+//        sql.append("WHERE GT_VEND_USE.BUSINESS_UNIT = :busUnit \n");
+//        sql.append(extras);
+//
+//        for(String crit : qOptions.getCriteria()) {
+//            sql.append(crit);
+//            sql.append("\n");
+//        }
+//
+//        logger.debug("queryGtVendUse: " + sql.toString());
+//
+//        NativeQuery query = session.createNativeQuery(sql.toString());
+//
+//        query.setParameter("busUnit", buList.get(0));
+//        if(sql.indexOf("buList") > 0) {
+//            query.setParameterList("buList", buList);
+//        }
+//        if (limit > 0L) {
+//            query.setMaxResults(limit);
+//        }
+//
+//        Map<String, List> vars = qOptions.getLists();
+//        for(String key : vars.keySet()) {
+//            query.setParameterList(key, vars.get(key));
+//        }
+//        Map<String, Date> dates = qOptions.getDates();
+//        for(String key : dates.keySet()) {
+//            query.setParameter(key, dates.get(key));
+//        }
+//
+//        List<Object[]> queryResponse = query.list();
+//
+//        if(queryResponse != null && !queryResponse.isEmpty()) {
+//            for(Object[] item : queryResponse) {
+//                GtTransRecordDTO newRec = new GtTransRecordDTO();
+//                int i = baseTransRecord(item, newRec);
+//
+//                // additional fields handled
+//                i++;
+//                if(item[i] != null) {
+//                    newRec.setDueDate((Date)item[i]);
+//                }
+//                i++;
+//                newRec.setvNumber((String)item[i]);
+//                i++;
+//                newRec.setSiteCode((String)item[i]);
+//                i++;
+//                newRec.setPoNumber((String)item[i]);
+//                i++;
+//                if(item[i] != null) {
+//                    newRec.setLineNumber(((BigDecimal)item[i]).longValue());
+//                }
+//                i++;
+//                newRec.setvName((String)item[i]);
+//                i++;
+//                newRec.setGtVendUsePk(((BigDecimal)item[i]).longValue());
+//                i++;
+//                newRec.setInMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+//                i++;
+//                newRec.setOutMtsn(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+//                i++;
+//                newRec.setReleaseNum(item[i] != null ? ((BigDecimal)item[i]).longValue() : 0);
+//                i++;
+//                if(item[i] != null) {
+//                    newRec.setContractAuthDoc((String)item[i]);
+//                }
+//                i++;
+//                if(item[i] != null) {
+//                    newRec.setContractAuthDate((Date) item[i]);
+//                }
+//                i++;
+//
+//                newRec.setAdditionalFields(getAdditionalFields(item, i, qOptions.getSelects(), newRec.getBusinessUnit()));
+//
+//                records.add(newRec);
+//            }
+//        }
+//
+//        return records;
+//    }
 
     private StringBuilder getSelectsQuery (List<SelectDTO> selects) {
         StringBuilder sql = new StringBuilder(4096);
@@ -620,6 +621,49 @@ public class GtTransactionsDAO extends BaseDAO {
         }
 
         return addFields;
+    }
+
+    //TODO: Will be removed after testing
+    public List<GtTransRecordDTO> executeCustomSql(String customSql, List<String> buList, Map<String, QueryOptionsDTO> optMap) {
+        try {
+            NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(customSql);
+
+            // Bind parameters following the same pattern as other methods
+            query.setParameter("busUnit", buList.get(0));
+            if(customSql.indexOf("buList") > 0) {
+                query.setParameterList("buList", buList);
+            }
+
+            // Set parameters from all optMap entries
+            for (Map.Entry<String, QueryOptionsDTO> entry : optMap.entrySet()) {
+                QueryOptionsDTO qOptions = entry.getValue();
+                Map<String, List> vars = qOptions.getLists();
+                for(String key : vars.keySet()) {
+                    query.setParameterList(key, vars.get(key));
+                }
+                Map<String, Date> dates = qOptions.getDates();
+                for(String key : dates.keySet()) {
+                    query.setParameter(key, dates.get(key));
+                }
+            }
+
+            @SuppressWarnings("unchecked")
+            List<Object[]> results = query.getResultList();
+
+            // Collect all selects from optMap
+            List<SelectDTO> allSelects = new ArrayList<>();
+            for (QueryOptionsDTO qOpt : optMap.values()) {
+                if (qOpt.getSelects() != null) {
+                    allSelects.addAll(qOpt.getSelects());
+                }
+            }
+
+            return convertToGtTransRecordDTO(results, allSelects).getRight();
+
+        } catch (Exception e) {
+            logger.error("Failed to execute custom SQL query: " + customSql, e);
+            return new ArrayList<>();
+        }
     }
 
     public String getUnifiedTransactionSql(Map<String, QueryOptionsDTO> optMap, String additionalConditions) {
@@ -1099,49 +1143,6 @@ public class GtTransactionsDAO extends BaseDAO {
             } else {
                 sb.append(" AND ").append(conditions);
             }
-        }
-    }
-
-    //TODO: Will be removed after testing
-    public List<GtTransRecordDTO> executeCustomSql(String customSql, List<String> buList, Map<String, QueryOptionsDTO> optMap) {
-        try {
-            NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(customSql);
-
-            // Bind parameters following the same pattern as other methods
-            query.setParameter("busUnit", buList.get(0));
-            if(customSql.indexOf("buList") > 0) {
-                query.setParameterList("buList", buList);
-            }
-
-            // Set parameters from all optMap entries
-            for (Map.Entry<String, QueryOptionsDTO> entry : optMap.entrySet()) {
-                QueryOptionsDTO qOptions = entry.getValue();
-                Map<String, List> vars = qOptions.getLists();
-                for(String key : vars.keySet()) {
-                    query.setParameterList(key, vars.get(key));
-                }
-                Map<String, Date> dates = qOptions.getDates();
-                for(String key : dates.keySet()) {
-                    query.setParameter(key, dates.get(key));
-                }
-            }
-
-            @SuppressWarnings("unchecked")
-            List<Object[]> results = query.getResultList();
-
-            // Collect all selects from optMap
-            List<SelectDTO> allSelects = new ArrayList<>();
-            for (QueryOptionsDTO qOpt : optMap.values()) {
-                if (qOpt.getSelects() != null) {
-                    allSelects.addAll(qOpt.getSelects());
-                }
-            }
-
-            return convertToGtTransRecordDTO(results, allSelects).getRight();
-
-        } catch (Exception e) {
-            logger.error("Failed to execute custom SQL query: " + customSql, e);
-            return new ArrayList<>();
         }
     }
 }
