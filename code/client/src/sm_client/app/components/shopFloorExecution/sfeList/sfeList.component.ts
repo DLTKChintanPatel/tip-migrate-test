@@ -1385,9 +1385,22 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     changeSelectedRowList(navigateToPage: boolean, updateSelection: boolean): void {
         let dataGrid =  this.getDataGridBasedOnQueryType(this.domain.current.queryType);
-        // if (dataGrid && updateSelection) {
-        //     dataGrid.selectRows([this.domain.selectedWorkOrderData], false);
-        // }
+        if (dataGrid && updateSelection) {
+            // Use the grid component's selectGridPageRows method for paginated grid selection
+            let dataGridComponent = this.getDataGridComponentBasedOnQueryType(this.domain.current.queryType);
+            if (dataGridComponent && this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.compositeKey) {
+                let selectedRowMetaData = [{
+                    rowKey: this.domain.selectedWorkOrderData.compositeKey,
+                    rowData: this.domain.selectedWorkOrderData,
+                    pageIndex: this.domain.gridStateInfo.currentPageIndex,
+                    rowIndex: this.domain.current.recordIndex
+                }];
+                dataGridComponent.selectGridPageRows(selectedRowMetaData, false, navigateToPage, true);
+                
+                // Scroll viewport to show the selected row
+                GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.selectedWorkOrderData.compositeKey);
+            }
+        }
 
         if (this.getQuickQueryEntry() && (this.domain.current.gridData.length == 1 || navigateToPage)) {
             this.setQuickQueryEntry(false);
