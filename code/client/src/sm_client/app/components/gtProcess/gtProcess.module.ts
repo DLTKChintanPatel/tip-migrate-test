@@ -8,6 +8,7 @@ import { FormsModule } from "@angular/forms";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 import { GtProcessIdentModule } from "./gtProcessIdent/gtProcessIdent.module";
 import { GtProcessToolCriteriaModule } from "./gtProcessToolCriteria/gtProcessToolCriteria.module";
 import { GtProcessPmResultModule } from "./gtProcessPmResult/gtProcessPmResult.module";
@@ -23,6 +24,7 @@ import { GtProcessPmResultsModule } from "./gtResults/gtProcessPmResults/gtProce
     TipEmailReportModule,
     GridModule,
     TipDownloadFileModule,
+    TipNavigationBarModule,
     UIRouterModule.forChild({
       states: [
         gtProcessState
