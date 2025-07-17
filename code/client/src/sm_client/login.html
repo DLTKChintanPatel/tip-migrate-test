@@ -124,8 +124,6 @@ License: You must have a valid license purchased only from themeforest(the above
 											</div>
 											<div class="modal-footer" style="padding: 10px;">
 												<button id="continueBtn" type="button" onclick="signoutFromOtherDevice()" class="btn btn-primary btn-sm rounded-lg" >Continue</button>
-											</div>
-											<div class="modal-footer" style="padding: 10px;">
 												<button id="confirmBtn" type="button" onclick="multipleLoginUserError()" class="btn btn-primary btn-sm rounded-lg" >Cancel</button>
 											</div>
 										</div>
@@ -247,6 +245,7 @@ License: You must have a valid license purchased only from themeforest(the above
 			  });
 		      
 			  $("#login").click(doLogin);
+			  $("#continueBtn").click(signoutFromOtherDevice);
 			 			 
 			  function doLogin(signOut) {	
 					  username = $("#loginid").val().toLowerCase();
@@ -384,7 +383,7 @@ License: You must have a valid license purchased only from themeforest(the above
 				$("#multiple_login_user").hide();
 			}
 
-
+	
 		</script>
         <!-- END APP LEVEL JQUERY SCRIPTS -->
         <!-- END JAVASCRIPTS -->
