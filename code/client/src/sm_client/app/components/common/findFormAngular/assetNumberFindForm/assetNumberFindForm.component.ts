@@ -454,7 +454,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     }
 
     showFindForm(multiSelect?: boolean, gtData?: any, statusObj?: any, toolRecording?: any) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, null);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.gtDataReadOnly = false;
 

@@ -363,7 +363,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     }
 
     childFindFormClickCancel(data?: any) : void {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     openDepartmentFindForm() : void {
@@ -459,7 +459,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     departmentFindFormClickOk(data?: any) : void {
         this.findFormData.departmentNumber = data[0].deptNumber;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     loginIdFindFormClickOk(data?: any) : void {
@@ -477,44 +477,44 @@ export class DmDocumentFindFormComponent implements OnInit {
                 console.log(this.loginIdFind + 'is not a valid value for loginIdFind');
                 break;
         }
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     contractFindFormClickOk(data?: any) : void {
         this.findFormData.contract = data[0].contract;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     projectFindFormClickOk(data?: any) : void {
         this.findFormData.project = data[0].project;
         this.findFormData.contract = data[0].contract;
         this.findFormData.priorityRating = data[0].priorityRating;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     customerFindFormClickOk(data?: any) : void {
         this.findFormData.customer = data[0].customer;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     partNumberFindFormClickOk(data?: any) : void {
         this.findFormData.partNumber = data[0].partNumber;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     factoryFindFormClickOk(data?: any) : void {
         this.findFormData.factoryCode = data[0].factoryCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     locationFindFormClickOk(data?: any) : void {
         this.findFormData.locationCode = data[0].locateCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     programFindFormClickOk(data?: any) : void {
         this.findFormData.programCode = data[0].programCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     async populateDMTypeList() {
@@ -578,7 +578,7 @@ export class DmDocumentFindFormComponent implements OnInit {
         this.loadAuxiliaryData();
         if(findFillInTemplates) this.modalTitle = this.lang.FIND_DM_TEMPLATE;
         else this.modalTitle = this.lang.FIND_DM_DOCUMENT;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

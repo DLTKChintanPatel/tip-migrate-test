@@ -283,7 +283,7 @@ export class LocationFindFormComponent implements OnInit {
     showFindForm(findFormParams?: any, multiSelect?: boolean) {
         this.clearFields();
 	    this.findFormParams = findFormParams;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

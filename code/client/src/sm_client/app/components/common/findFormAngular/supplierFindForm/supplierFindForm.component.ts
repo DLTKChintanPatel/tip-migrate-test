@@ -218,7 +218,7 @@ export class SupplierFindFormComponent implements OnInit {
 
     showFindForm(pageScope?: any, params?: any, siteReturn?: boolean, multiSelect?: boolean) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.parentScope = pageScope;
         this.siteReturn = siteReturn;

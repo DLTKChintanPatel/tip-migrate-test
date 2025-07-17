@@ -310,7 +310,7 @@ export class NonconformanceFindFormComponent implements OnInit {
     }
 
     childFindFormClickCancel(data?: any) : void {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     openPartNumberFindForm() : void {
@@ -387,79 +387,79 @@ export class NonconformanceFindFormComponent implements OnInit {
     partNumberFindFormClickOk(data) : void {
         this.findFormData.partNumber = data[0].partNumber;
         this.findFormData.partCriticalityCode = data[0].partCriticalityCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     receiverFindFormClickOk(data) : void {
         this.findFormData.receiverNumber = data[0].receiverNum;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     workOrderFindFormClickOk(data: WorkOrderFindFormEvent) : void {
         this.findFormData.workOrder = data.workOrder;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     supplierFindFormClickOk(data) : void {
         this.findFormData.supplierNumber = data[0].supplierNumber;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     commodityFindFormClickOk(data) : void {
         this.findFormData.commodityCode = data[0].commRefNum;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     factoryFindFormClickOk(data) : void {
         this.findFormData.factoryCode = data[0].factoryCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     locationFindFormClickOk(data) : void {
         this.findFormData.locationCode = data[0].locateCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     customerFindFormClickOk(data) : void {
         this.findFormData.customer = data[0].customer;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     processCodeFindFormClickOk(data) : void {
         this.findFormData.processCode = data[0].processCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     workCenterFindFormClickOk(data) : void {
         this.findFormData.workCenter = data[0].workCenter;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     projectFindFormClickOk(data) : void {
         this.findFormData.project = data[0].project;
         this.findFormData.contract = data[0].contract;
         this.findFormData.priorityRating = data[0].priorityRating;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     programFindFormClickOk(data) : void {
         this.findFormData.programCode = data[0].programCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     partCriticalityClickOk(data) : void {
         this.findFormData.partCriticalityCode = data[0].partCriticalityCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     productGroupFindFormClickOk(data) : void {
         this.findFormData.productGroup = data[0].productGroup;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     showFindForm(multiSelect?: boolean) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

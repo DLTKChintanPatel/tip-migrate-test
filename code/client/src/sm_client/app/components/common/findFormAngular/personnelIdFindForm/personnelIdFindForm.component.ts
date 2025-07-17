@@ -180,7 +180,7 @@ export class PersonnelIdFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean, isInstructor?: boolean, moduleInfo?: ModuleInfo) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.isInstructor = isInstructor ? isInstructor: false;
         if(moduleInfo && moduleInfo.allowOnlyDepartment) {
