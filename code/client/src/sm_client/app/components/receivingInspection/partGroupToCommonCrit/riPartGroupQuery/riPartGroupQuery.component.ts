@@ -43,6 +43,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
         let params: RiPartGroupQueryRequestDTO = {
             "partGroupDesc": this.partGroupDesc,
             "partGroup":     this.partGroup ? this.partGroup.toUpperCase() : this.partGroup,
+            "RStatus":       this.domain.active == true ? "A" : "I",
             "businessUnit":  this.userData.businessUnit,
             "queryLbu":      this.domain.usingChildren
         };
