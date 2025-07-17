@@ -88,6 +88,7 @@ import com.tiptech.tipqadatamodel.dto.Get5WhyPopupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcAgingRequestDTO;
@@ -645,21 +646,14 @@ public class NonconformanceReportService {
         JRBeanCollectionDataSource ncCauseCaDataSource = new JRBeanCollectionDataSource(ncCauseCa);
            
         //NC Approval Data        
+        List<MemoTextForReportDTO> ncApprovalCommentContent = reportService.getPrintableMemoTextDtoFromMtsn("NC", ncRecord.getBusinessUnit(), ncRecord.getApprovalMtsn());
         List<NcAppr> approvalRows = nonconformanceDAO.getNcApprovals(session, ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         approvalRows = timeZoneConvertService.convertTimeZoneForNcAppr(approvalRows);
-        String approvalComments = (memoService.getMemoText(session, new MemoRequestDTO("NC", "A", isNull(ncRecord.getApprovalMtsn())? 0 : ncRecord.getApprovalMtsn()), ncRecord.getBusinessUnit(), false).getText());
-        approvalComments = utilService.removeImageTagFromHtml(StringHelper.filterMemoTextForPdf(approvalComments));
         List<String> approvalAttachments = new ArrayList<>();
         fillApprovalData(approvalAttachments, ncRecord);
         if("T".equals(ncProcessReport.getShowBlankWa()) && approvalRows.isEmpty()) {
            approvalRows.add(new NcAppr());
-       }
-         // OT - 39335 - Commented code  
-//        if(("F".equals(ncProcessReport.getShowApprovals()) && "F".equals(ncProcessReport.getShowBlankWa())) || approvalRows.isEmpty()) {
-//            ncProcessReport.setShowApprovals("F");
-//        } else {
-//            ncProcessReport.setShowApprovals("T");
-//        }
+        }
         JRBeanCollectionDataSource ncApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
         
         //NC Closure Data        
@@ -732,7 +726,7 @@ public class NonconformanceReportService {
         parameters.put("ncDispositionDataSource", ncDispositionDataSource);
         //Multiple ncApprovalData
         parameters.put("ncApprovalsDataSource", ncApprovalDataSource);
-        parameters.put("ncApprovalComments", approvalComments);
+        parameters.put("ncApprovalCommentContent", ncApprovalCommentContent);
         parameters.put("ncApprovalAttachments", approvalAttachments);
         //
         parameters.put("ncCauseCaDataSource", ncCauseCaDataSource);
@@ -1997,7 +1991,7 @@ public class NonconformanceReportService {
             }
              if(customerReportable) {
                  List<NclineD> dispList = nonconformanceDAO.getNclineDReportable(nclineCls.getNcsn(), nclineCls.getBusinessUnit(), nclineCls.getNcLetter(), "T");
-                 if(dispList.size() < 1) {
+                 if(dispList.isEmpty()) {
                      continue;
                  }
              }
@@ -2005,7 +1999,7 @@ public class NonconformanceReportService {
             String closureLetter = nclineCls.getNcLetter() + Long.toString(nclineCls.getLineNumber());
             letter.setLetter(closureLetter);
             letter.setPhyQuantity(nclineCls.getPhysicalQty());
-             if (nclinesD != null && nclinesCls != null && !nclinesCls.isEmpty() && !nclinesD.isEmpty() && (nclinesCls.size() == nclinesD.size())) {
+             if (nclinesD != null && !nclinesCls.isEmpty() && !nclinesD.isEmpty() && (nclinesCls.size() == nclinesD.size())) {
                  for (int i = 0; i < nclinesD.size(); i++) {
                      nclinesCls.get(i).setLineQty(nclinesD.get(i).getLineQty());
                  }
@@ -2014,11 +2008,10 @@ public class NonconformanceReportService {
             letter.setDateRev(dateUtils.convertToBuTimeZone(nclineCls.getNdate(), buTimeZoneId));
             letter.setRevision(nclineCls.getRevision());
             letter.setRevisedBy(nclineCls.getLoginid() + "  "+getLoginIdFullName(nclineCls.getLoginid()));
-            letter.setClosCom(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(nclineCls.getCloseMtsn())? 0 : nclineCls.getCloseMtsn()), nclineCls.getBusinessUnit()).getText().equals("") ? null
-                    : memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(nclineCls.getCloseMtsn())? 0 : nclineCls.getCloseMtsn()), nclineCls.getBusinessUnit()).getText());
-            letter.setClosCom(utilService.removeImageTagFromHtml(StringHelper.filterMemoTextForPdf(letter.getClosCom())));
+            letter.setClosureCommentContent(reportService.getPrintableMemoTextDtoFromMtsn("NC", nclineCls.getBusinessUnit(), nclineCls.getCloseMtsn()));
+
             //attachments
-            if(!isNull(nclineCls.getAttachmentGrp()) && (nclineCls.getAttachmentGrp() > 0)){
+            if(nclineCls.getAttachmentGrp() > 0){
                 
                 List<String> attachments = reportService.getAttachmentFileNameList(nclineCls.getAttachmentGrp(), nclineCls.getBusinessUnit(), "A","NC");
                 String closureAttachments = "";
@@ -2028,6 +2021,7 @@ public class NonconformanceReportService {
                 letter.setAttachment(isNullorEmpty(closureAttachments) ? null: closureAttachments);
                 attachmentList.add(nclineCls.getAttachmentGrp());
             }
+
             List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialCls(ncRecord.getNcsn(), nclineCls.getNcLetter(), nclineCls.getBusinessUnit(), true, nclineCls.getLineNumber());
             //Create list for traceable items
             StringBuilder traceableItems = new StringBuilder();
@@ -2053,7 +2047,7 @@ public class NonconformanceReportService {
                 }
                 traceableItems.append("<br/>");
             }
-            if (traceableItems != null && traceableItems.length() > 0) {
+            if (!traceableItems.isEmpty()) {
                 letter.setTraceableItemsAlloc(traceableItems.toString());
             }
              if (shouldLoadCustomElement(customElementResponse)) {
@@ -2213,28 +2207,6 @@ public class NonconformanceReportService {
         }
     }
     
-    private void fillTaskPlanDataFromUI(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord, List<Long> attachmentList) throws SQLException {  //NOPMD
-        List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), null, null);
-        for(NcTaskPlan ncTaskPlan : ncTaskPlansFromDb){
-            NcTaskPlanReportDTO row = new NcTaskPlanReportDTO();
-            BeanUtils.copyProperties(ncTaskPlan, row);
-            row.setTaskPlanText(memoService.getMemoText(new MemoRequestDTO("NC", "A",isNull(ncTaskPlan.getTaskPlanMtsn())? 0 : ncTaskPlan.getTaskPlanMtsn()), ncRecord.getBusinessUnit()).getText());
-            row.setResultsText(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncTaskPlan.getResultMtsn())? 0 : ncTaskPlan.getResultMtsn()), ncRecord.getBusinessUnit()).getText());
-            // attachments
-            if(!isNull(ncTaskPlan.getAttachGrpResult()) && (ncTaskPlan.getAttachGrpResult() > 0)){
-                row.setResultsAttachmentsNames(reportService.getAttachmentFileNameList(ncTaskPlan.getAttachGrpResult(), ncTaskPlan.getBusinessUnit(), "A","NC"));
-                attachmentList.add(ncTaskPlan.getAttachGrpResult());
-            }
-            if(!isNull(ncTaskPlan.getAttachGrpTaskPlan()) && (ncTaskPlan.getAttachGrpTaskPlan() > 0)){
-                row.setInstructionAttachmentsNames(reportService.getAttachmentFileNameList(ncTaskPlan.getAttachGrpTaskPlan(), ncTaskPlan.getBusinessUnit(), "A","NC"));
-                attachmentList.add(ncTaskPlan.getAttachGrpTaskPlan());
-            }
-            //row.setInstructionAttachmentsNames(attachments);
-            //row.setResultsAttachmentsNames(attachments);
-            response.add(row);
-        }
-    }
-    
     private void fillTaskPlanData(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord, List<Long> attachmentList, List<String> selectedLetters) throws SQLException {  //NOPMD
         List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), null, null);
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
@@ -2267,20 +2239,16 @@ public class NonconformanceReportService {
             NcTaskPlanReportDTO row = new NcTaskPlanReportDTO();
             BeanUtils.copyProperties(ncTaskPlan, row);
             row.setLineNumber(ncTaskPlan.getLineNumber());
-            String taskPlanText = StringHelper.filterMemoTextForPdf(
-                    memoService.getMemoText(new MemoRequestDTO("NC", "A",isNull(ncTaskPlan.getTaskPlanMtsn())? 0 : ncTaskPlan.getTaskPlanMtsn()), ncRecord.getBusinessUnit()).getText());
-            String resultText = StringHelper.filterMemoTextForPdf(
-                    memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncTaskPlan.getResultMtsn())? 0 : ncTaskPlan.getResultMtsn()), ncRecord.getBusinessUnit()).getText());
-            row.setTaskPlanText(utilService.removeImageTagFromHtml(taskPlanText));
-            row.setResultsText(utilService.removeImageTagFromHtml(resultText));
+            row.setTaskInstructionsContent(reportService.getPrintableMemoTextDtoFromMtsn("NC", ncRecord.getBusinessUnit(), ncTaskPlan.getTaskPlanMtsn()));
+            row.setResultsContent(reportService.getPrintableMemoTextDtoFromMtsn("NC", ncRecord.getBusinessUnit(), ncTaskPlan.getResultMtsn()));
             row.setDateCompleted(dateUtils.convertToBuTimeZone(row.getDateCompleted(), buTimeZoneId));
             row.setDateInspected(dateUtils.convertToBuTimeZone(row.getDateInspected(), buTimeZoneId));
             // attachments1
-            if(!isNull(ncTaskPlan.getAttachGrpResult()) && (ncTaskPlan.getAttachGrpResult() > 0)){
+            if(ncTaskPlan.getAttachGrpResult() > 0){
                 row.setResultsAttachmentsNames(reportService.getAttachmentFileNameList(ncTaskPlan.getAttachGrpResult(), ncTaskPlan.getBusinessUnit(), "A","NC"));
                 attachmentList.add(ncTaskPlan.getAttachGrpResult());
             }
-            if(!isNull(ncTaskPlan.getAttachGrpTaskPlan()) && (ncTaskPlan.getAttachGrpTaskPlan() > 0)){
+            if(ncTaskPlan.getAttachGrpTaskPlan() > 0){
                 row.setInstructionAttachmentsNames(reportService.getAttachmentFileNameList(ncTaskPlan.getAttachGrpTaskPlan(), ncTaskPlan.getBusinessUnit(), "A","NC"));
                 attachmentList.add(ncTaskPlan.getAttachGrpTaskPlan());
             }
@@ -3579,9 +3547,7 @@ public class NonconformanceReportService {
                 NcConclusionPopupReportDTO popupReportDTO = new NcConclusionPopupReportDTO();
                 BeanUtils.copyProperties(popupRecord, popupReportDTO);
 
-                MemoRequestDTO memoDto = new MemoRequestDTO("NC", "A", popupRecord.getCommentsMtsn());
-                String commentsText = StringHelper.filterMemoTextForPdf(memoService.getMemoText(memoDto, popupRecord.getBusinessUnit()).getText());
-                popupReportDTO.setCommentsText(utilService.removeImageTagFromHtml(commentsText));
+                popupReportDTO.setCommentsContent(reportService.getPrintableMemoTextDtoFromMtsn("NC", popupRecord.getBusinessUnit(), popupRecord.getCommentsMtsn()));
 
                 Date dateModified = dateUtils.convertToBuTimeZone(popupRecord.getDateModified(), timeZoneConvertService.getBusinessUnitTimeZoneID());
                 popupReportDTO.setDateModified(new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(dateModified));
