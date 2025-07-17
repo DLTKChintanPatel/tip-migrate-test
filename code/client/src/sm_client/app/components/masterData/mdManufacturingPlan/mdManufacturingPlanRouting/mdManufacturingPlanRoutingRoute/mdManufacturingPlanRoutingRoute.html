@@ -103,7 +103,7 @@
                     <div class="row" *ngIf="domain.displayDetail">
                         <div class="col-md-6">
                             <label class="wrap-lablel" attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
-                            <input id='mdManufacturingPlanRoutingRoute12' type="text" class="form-control" [value]="gRouteCode.dateModified" readonly
+                            <input id='mdManufacturingPlanRoutingRoute12' type="text" class="form-control" [value]="gRouteCode.dateModified ?? ''" readonly
                             (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c0b9cc33c7816b9465174a99c54c5ce6f3000f768f54d5a1dba955348c6afea8:13')" >
                         </div>
                         <div class="col-md-6">
