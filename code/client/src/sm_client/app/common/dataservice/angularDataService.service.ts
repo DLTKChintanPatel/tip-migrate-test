@@ -9960,7 +9960,7 @@ export class AngularDataService {
         return this.doPut<CreateUpdatePlanApprovalRequestDTO>("gd/createUpdatePlanApprovals", params);
     }
 
-    saveUpdateRouting(params: RoutingUpdateRequestDTO) {
+    saveUpdateRouting(params: RoutingUpdateRequestDTO): Observable<HttpResponse<RoutingUpdateResponseDTO>> {
         return this.doPut<RoutingUpdateResponseDTO>('createSaveRoutingData', params);
     }
 
