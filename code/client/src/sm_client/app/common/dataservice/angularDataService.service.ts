@@ -12953,7 +12953,7 @@ export class AngularDataService {
     }
 
     queryGtProcessList(params: QueryRequestDTO) {
-        return this.doPut<GtProcessResponseListDTO>("gt/queryGtProcess", params);
+        return this.doPut<GtProcessResponseListDTO>("gt/queryGtProcessList", params);
     }
 
     getGtCalibrationRecord(params: GtProcCalibPmResultsRequestDTO) {

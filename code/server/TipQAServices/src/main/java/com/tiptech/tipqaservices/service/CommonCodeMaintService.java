@@ -6066,6 +6066,136 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    public GtProcessResponseListDTO queryGtProcessList(QueryRequestDTO request) throws Throwable {
+        QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
+        
+        return queryGtProcessListPagination(qOptions, request.getRadioChoice(), request.getStatus(), 
+            request.getStrList(), request.getScheduledAssetsOnly(), request.getStockRoom(), 
+            request.getToolType(), request.getLoadOptions(), request.getExportingData(), request.getrStatus());
+    }
+
+    private GtProcessResponseListDTO queryGtProcessListPagination(QueryOptionsDTO qOptions, String radioChoice, 
+            String status, List<String> strList, Boolean scheduledAssetsOnly, String stockRoom, String toolType,
+            Map<String, String> loadOptions, Boolean exportingData, String rStatus) throws Throwable {
+        
+        GtProcessResponseListDTO response = new GtProcessResponseListDTO();
+        
+        if (loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
+        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<GtAllowPairDTO> pairs = securityDao.getGtAllowedPairs(userInfo.getBusinessUnit(), userInfo.getSecurityGroups());
+        
+        if (!qOptions.getSpecialRequests().isEmpty()) {
+            specialHandling(qOptions);
+        }
+        
+        // Build status options string using existing logic
+        StringBuilder sb = new StringBuilder(256);
+        if ("C".equals(radioChoice)) {
+            switch (status) {
+                case "W":
+                    sb.append("AND (GT_MASTER.CAL_STATUS <> 'S') \n");
+                    break;
+                case "S":
+                    sb.append("AND (GT_CAL_RECORD.CAL_TYPE = 'C') \n");
+                    sb.append("AND (GT_MASTER.CAL_STATUS = 'S') \n");
+                    sb.append("AND (GT_CAL_RECORD.CAL_COMPLETE = 'F') \n");
+                    break;
+                case "C":
+                    sb.append("AND (GT_CAL_RECORD.CAL_TYPE = 'C') \n");
+                    sb.append("AND (GT_CAL_RECORD.CAL_COMPLETE = 'T') \n");
+                    break;
+                default:
+                    break;
+            }
+        }
+        if ("P".equals(radioChoice)) {
+            switch (status) {
+                case "W":
+                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS <> 'S') \n");
+                    break;
+                case "S":
+                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS = 'S') \n");
+                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_COMPLETE = 'F') \n");
+                    String join = "INNER JOIN GT_PREVENT_MAINTENANCE_HIST ON (GT_PREVENT_MAINTENANCE_HIST.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) \nAND (GT_PREVENT_MAINTENANCE_HIST.GTSN = GT_CAL_RECORD.GTSN) \nAND (GT_CAL_RECORD.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE_HIST.BUSINESS_UNIT) ";
+                    qOptions.addJoin("JOIN GT_PREVENT_MAINTENANCE_HIST ", join);
+                    break;
+                case "C":
+                    sb.append("AND (GT_PREVENT_MAINTENANCE_HIST.PM_COMPLETE = 'T') \n");
+                    String joinC = "INNER JOIN GT_PREVENT_MAINTENANCE_HIST ON (GT_PREVENT_MAINTENANCE_HIST.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) \nAND (GT_PREVENT_MAINTENANCE_HIST.GTSN = GT_CAL_RECORD.GTSN) \nAND (GT_CAL_RECORD.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE_HIST.BUSINESS_UNIT) ";
+                    qOptions.addJoin("JOIN GT_PREVENT_MAINTENANCE_HIST ", joinC);
+                    break;
+                default:
+                    break;
+            }
+            if (strList != null && !strList.isEmpty()) {
+                if ("C".equals(status)) {
+                    sb.append("AND (GT_PREVENT_MAINTENANCE_HIST.PM_TYPE IN ( ");
+                } else {
+                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_TYPE IN ( ");
+                }
+                sb.append(StringHelper.stringListToSQLString(strList));
+                sb.append(" ) ) \n");
+                String joinList = "LEFT JOIN GT_PREVENT_MAINTENANCE_HIST ON (GT_PREVENT_MAINTENANCE_HIST.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) \nAND (GT_PREVENT_MAINTENANCE_HIST.GTSN = GT_CAL_RECORD.GTSN) \nAND (GT_CAL_RECORD.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE_HIST.BUSINESS_UNIT) ";
+                qOptions.addJoin("JOIN GT_PREVENT_MAINTENANCE_HIST ", joinList);
+            }
+        }
+
+        // Handle stock room and tool type restrictions
+        boolean stockRoomSpecified = false;
+        boolean toolTypeSpecified = false;
+
+        for (String crit : qOptions.getCriteria()) {
+            if (crit.contains("GT_MASTER.STOCK_ROOM")) {
+                stockRoomSpecified = true;
+                break;
+            }
+        }
+        for (String crit : qOptions.getCriteria()) {
+            if (crit.contains("GT_MASTER.GTYPE")) {
+                toolTypeSpecified = true;
+                break;
+            }
+        }
+
+        if (!isNullorEmpty(stockRoom) && (!stockRoomSpecified || !"T".equals(userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes()))) {
+            sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(stockRoom)).append(") \n");
+        }
+        if (!isNullorEmpty(toolType) && (!toolTypeSpecified || !"T".equals(userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes()))) {
+            sb.append("AND (GT_MASTER.GTYPE = ").append(StringHelper.stringToSQLString(toolType)).append(") \n");
+        }
+        String temp = gageAndToolService.buildGtTypeRoomLimits(pairs);
+        if (StringUtils.isNotEmpty(temp)) {
+            sb.append(temp);
+        }
+        
+        // Call DAO pagination method
+        Map<Long, List<GtProcessItemDTO>> resultMap = gtProcessDAO.getGtProcessListForPagination(
+            businessUnitList, qOptions, sb.toString(), status, radioChoice, 
+            scheduledAssetsOnly, loadOptions, exportingData, rStatus);
+        
+        // Extract results and total count
+        Long totalCount = resultMap.keySet().iterator().next();
+        List<GtProcessItemDTO> gtProcessList = resultMap.get(totalCount);
+        
+        // Apply same post-processing as existing method
+        for (GtProcessItemDTO item : gtProcessList) {
+            item.setInspStatus(status);
+            if ("P".equals(radioChoice)) {
+                item.setProcedureCodeToDisplay(item.getCrCommRefNum());
+            } else {
+                item.setProcedureCodeToDisplay(item.getCommRefNum());
+            }
+        }
+        
+        response.setRecords(gtProcessList);
+        response.setTotalCount(totalCount.intValue());
+        
+        return response;
+    }
+
     public OperationStatusListResponseDTO getOperationStatusList(OperationStatusListRequestDTO req) {
         OperationStatusListResponseDTO response = new OperationStatusListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());

@@ -372,6 +372,7 @@ export class GridComponent implements OnInit, OnChanges {
 	paginatedListGridContentReadyHandler(e: ContentReadyEvent, superOnContentReady: Function): void {
 		$log.info('onContentReady', e);
 		if(this.selectionOnGoing) {
+			$log.info('paginatedListGridContentReadyHandler: selectionOnGoing=true, returning early');
 			return;
 		}
 
@@ -425,18 +426,26 @@ export class GridComponent implements OnInit, OnChanges {
 
 				setTimeout(() => {
 					const pageData = this.currentGridState.pageData.get(0);
+					
 					if (pageData && pageData.length > 0 && pageData[0]) {
+
 						const row: TipPaginatedGridRowMetaData = {
 							rowKey: pageData[0][this.currentGridState.rowKeyProperty],
 							rowIndex: 0,
 							pageIndex: 0,
 							rowData: pageData[0]
 						}
+						$log.info('Grid onContentReady: Creating row metadata:', row);
+						$log.info('Grid onContentReady: Calling selectGridPageRows with shouldUpdateHeader=true');
 						this.selectGridPageRows([row], false, false, true);
+					} else {
+						$log.warn('Grid onContentReady: No pageData found or empty pageData');
 					}
+					$log.info('Grid onContentReady: Calling performTaskAfterQueryFunc');
 					this.performTaskAfterQueryFunc();
 				}, 1000);
 			} else {				
+				$log.info('Grid onContentReady: Not on page 0, setting pageIndex to 0');
 				e.component.pageIndex(0);
 			}
 		} else if (!this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad && this.currentGridState.allSelectedRows && this.currentGridState.allSelectedRows.length > 1) {
@@ -615,6 +624,7 @@ export class GridComponent implements OnInit, OnChanges {
 
 	selectGridPageRows(selectedRows: TipPaginatedGridRowMetaData[], keepPreviousSelections?: boolean, navigateToRecord?: boolean, 
 			shouldUpdateHeader?: boolean): void {
+		
 		const selectedRowKeys = selectedRows.map(row => row.rowKey);
 		const grid = this.getGridInstance();
 
@@ -641,12 +651,16 @@ export class GridComponent implements OnInit, OnChanges {
 					rowIndex: rowIndex,
 					rowData: this.currentGridState.pageData.get(newSelectedRow.pageIndex)[rowIndex]
             	});
+			} else {
+				$log.info('selectGridPageRows: Row already exists in allSelectedRows');
 			}
 		});
 		
 		if (shouldUpdateHeader && allSelectedRows && allSelectedRows.length > 0) {
 			const lastSelectedRow = allSelectedRows[allSelectedRows.length - 1];
 			this.updateHeaderRowSelection(lastSelectedRow, navigateToRecord);
+		} else {
+			$log.info('selectGridPageRows: Not updating header - shouldUpdateHeader:', shouldUpdateHeader, 'allSelectedRows.length:', allSelectedRows?.length);
 		}
 
 		this.currentGridState.allSelectedRows = allSelectedRows;
@@ -672,6 +686,8 @@ export class GridComponent implements OnInit, OnChanges {
 
 		if (this.onHeaderSelectionChangedFunc && this.currentGridState.pageData.has(selectedRow.pageIndex)) {
 			this.onHeaderSelectionChangedFunc(selectedRow.rowData, navigateToRecord);
+		} else {
+			$log.warn('updateHeaderRowSelection: Not calling onHeaderSelectionChangedFunc - onHeaderSelectionChangedFunc exists:', !!this.onHeaderSelectionChangedFunc, 'pageData has pageIndex:', this.currentGridState.pageData.has(selectedRow.pageIndex));
 		}
 	}
 
@@ -859,6 +875,8 @@ export class GridComponent implements OnInit, OnChanges {
 			const currentPageIndex = this.getGridInstance().pageIndex();
 			this.setPageData(currentPageIndex, response.data);
 			this.updateSelectedRowIndex(currentPageIndex);
+		} else {
+			$log.warn('doCommonTasksAfterQuery: Not updating grid state - shouldUpdateGridState:', shouldUpdateGridState);
 		}
 	}
 
