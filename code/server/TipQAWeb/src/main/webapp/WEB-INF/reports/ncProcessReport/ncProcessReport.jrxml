@@ -13,7 +13,7 @@
 	<parameter name="companyDetails" class="java.lang.String"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
 	<parameter name="ncNumber" class="java.lang.String"/>
-	<parameter name="ncApprovalComments" class="java.lang.String"/>
+	<parameter name="ncApprovalCommentContent" class="java.util.List"/>
 	<parameter name="ncApprovalAttachments" class="java.util.List"/>
 	<parameter name="headerDataSource" class="java.util.ArrayList"/>
 	<parameter name="ncIdentificationDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
@@ -202,7 +202,7 @@
 				<textFieldExpression><![CDATA[$F{attention}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="35">
+		<band height="35" splitType="Immediate">
 			<printWhenExpression><![CDATA[new Boolean("F".equals($F{excludeProcessingDates}))]]></printWhenExpression>
 			<subreport isUsingCache="true">
 				<reportElement positionType="Float" x="0" y="15" width="555" height="19" uuid="b52fc52c-6f3e-4aac-bca9-00d6a07d0e02">
@@ -222,7 +222,7 @@
 				<textFieldExpression><![CDATA["Processing Dates"]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="37">
+		<band height="37" splitType="Immediate">
 			<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCreatePre}))]]></printWhenExpression>
 			<subreport overflowType="Stretch">
 				<reportElement positionType="Float" x="1" y="15" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
@@ -259,10 +259,10 @@
 				<textFieldExpression><![CDATA["Discrepancy"]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="35">
+		<band height="35" splitType="Immediate">
 			<printWhenExpression><![CDATA[new Boolean("T".equals($F{showDisposition}))]]></printWhenExpression>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="554" height="15" backcolor="#A1A1A1" uuid="b5d9c911-edb5-4e8c-8a97-a8caa13877ef">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="b5d9c911-edb5-4e8c-8a97-a8caa13877ef">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showDisposition}))]]></printWhenExpression>
@@ -294,7 +294,7 @@
 				<subreportExpression><![CDATA["ncDispositionSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="37">
+		<band height="37" splitType="Immediate">
 			<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="0c4f12ee-a186-4548-8437-b833aa6eb79d">
@@ -308,11 +308,12 @@
 				<textFieldExpression><![CDATA["Approvals"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="15" width="556" height="22" uuid="9c6975a4-b216-47aa-99a2-30034a4c25a4">
+				<reportElement positionType="Float" x="0" y="15" width="555" height="22" uuid="9c6975a4-b216-47aa-99a2-30034a4c25a4">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="ncApprovalComments">
-					<subreportParameterExpression><![CDATA[$P{ncApprovalComments}]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA[$P{ncApprovalCommentContent}]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="ncApprovalAttachments">
 					<subreportParameterExpression><![CDATA[$P{ncApprovalAttachments}]]></subreportParameterExpression>
@@ -321,7 +322,7 @@
 				<subreportExpression><![CDATA["ncApprovalsSubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="35">
+		<band height="35" splitType="Immediate">
 			<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCauseCa}))]]></printWhenExpression>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="b3555626-a97d-4f3e-b5b7-04f6b292fbd0">
@@ -343,7 +344,7 @@
 				<subreportExpression><![CDATA["ncCauseAndCaSubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="35">
+		<band height="35" splitType="Immediate">
 			<printWhenExpression><![CDATA[new Boolean("T".equals($F{showClosure}))]]></printWhenExpression>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="7e09c448-81d3-40d9-9b6d-51033cc6e59a">
@@ -391,11 +392,14 @@
 				<subreportExpression><![CDATA["actionHistorySubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="51" splitType="Stretch">
+		<band height="40" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[new Boolean("T".equals($F{printTaskPlanEnd}) && $P{ncTaskPlanDataSource} != null)]]></printWhenExpression>
 			<subreport>
-				<reportElement positionType="Float" x="1" y="1" width="555" height="44" uuid="63983dfb-a32e-4fee-898b-1fd2ef72f061">
+				<reportElement positionType="Float" x="0" y="0" width="555" height="40" uuid="63983dfb-a32e-4fee-898b-1fd2ef72f061">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{printTaskPlanEnd}))]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{ncTaskPlanDataSource}]]></dataSourceExpression>
