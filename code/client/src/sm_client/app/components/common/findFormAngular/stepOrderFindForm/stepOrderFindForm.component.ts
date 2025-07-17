@@ -140,7 +140,7 @@ export class StepOrderFindFormComponent implements OnInit {
         if (workOrder) {
             this.multipleSelect = additionalParams.multipleSelection;
             this.findStepOrder(workOrder, operationCode, apliesToFilter, additionalParams);
-            this.findFormComponent.showFindForm();
+            this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         } else {
             let warningMessage = this.lang.PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);

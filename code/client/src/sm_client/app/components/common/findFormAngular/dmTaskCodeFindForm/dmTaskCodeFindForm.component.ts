@@ -205,7 +205,7 @@ export class DmTaskCodeFindFormComponent implements OnInit {
     }
 
     showFindForm(fromModule: string, multiSelect?: boolean): void {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         if (fromModule == 'DM') {
             this.fromDmModule = true;

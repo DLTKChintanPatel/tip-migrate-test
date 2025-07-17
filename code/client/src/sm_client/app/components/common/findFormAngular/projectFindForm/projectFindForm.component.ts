@@ -207,7 +207,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
     showFindForm(params?: any, multiSelect?: boolean) {
         this.clearFields();
 	    this.additionalParams = params ? params : null;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

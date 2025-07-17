@@ -155,7 +155,7 @@ export class FactoryFindFormComponent implements OnInit {
 
     showFindForm(type?: string, multiSelect?: boolean, locateCode?: string) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.moduleType = type;
         this.locateCode = locateCode;

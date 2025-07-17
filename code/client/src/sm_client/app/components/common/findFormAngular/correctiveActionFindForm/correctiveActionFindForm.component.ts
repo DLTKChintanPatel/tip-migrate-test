@@ -269,7 +269,7 @@ export class CorrectiveActionFindFormComponent implements OnInit {
     }
 
     childFindFormClickCancel(event?: any) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     openPartNumberFindForm() {
@@ -323,58 +323,58 @@ export class CorrectiveActionFindFormComponent implements OnInit {
     partNumberFindFormClickOk(data) {
         this.findFormData.partNumber = data[0].partNumber;
         this.findFormData.partCriticalityCode = data[0].partCriticalityCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
     receiverFindFormClickOk(data) {
         this.findFormData.receiverNumber = data[0].receiverNum;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
     workOrderFindFormClickOk(data: WorkOrderFindFormEvent) {
         this.findFormData.workOrder = data.workOrder;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
     supplierFindFormClickOk(data) {
         this.findFormData.supplier = data[0].supplierNumber;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
     commodityFindFormClickOk(data) {
         this.findFormData.commodityCode = data[0].commRefNum;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
     factoryFindFormClickOk(data) {
         this.findFormData.factoryCode = data[0].factoryCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
     locationFindFormClickOk(data) {
         this.findFormData.locationCode = data[0].locateCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
     customerFindFormClickOk(data) {
         this.findFormData.customer = data[0].customer;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
     projectFindFormClickOk(data) {
         this.findFormData.project = data[0].project;
         this.findFormData.contract = data[0].contract;
         this.findFormData.priorityRating = data[0].priorityRating;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
     programFindFormClickOk(data) {
         this.findFormData.programCode = data[0].programCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
     partCriticalityClickOk(data) {
         this.findFormData.partCriticalityCode = data[0].partCriticalityCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
     productGroupFindFormClickOk(data) {
         this.findFormData.productGroup = data[0].productGroup;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     showFindForm(type?: string, ncType?: string, multiSelect?: boolean) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.ncTypeToLimitTo = ncType;
         this.moduleType = type;

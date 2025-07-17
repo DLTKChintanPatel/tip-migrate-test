@@ -7,7 +7,7 @@ import { FindFormGridInfo } from './findForm.types';
 })
 export class FindFormService {
   private gridInstanceList: GridComponent[] = [];
-  private gridInfoList: FindFormGridInfo<any>[] = [];
+  private rowSelectionKeys: string[] = [];
 
   setGridInstance(grid: GridComponent): void {
     this.gridInstanceList.push(grid);
@@ -19,13 +19,13 @@ export class FindFormService {
     }
   }
 
-  setGridInfo(gridInfo: FindFormGridInfo<any>): void {
-    this.gridInfoList.push(gridInfo);
+  setSelectionKey(rowSelectionKey: string): void {
+    this.rowSelectionKeys.push(rowSelectionKey);
   }
 
-  getGridInfo(): FindFormGridInfo<any> {
-    if(this.gridInfoList.length > 0) {
-      return this.gridInfoList[this.gridInfoList.length - 1];
+  getSelectionKey(): string {
+    if(this.rowSelectionKeys.length > 0) {
+      return this.rowSelectionKeys[this.rowSelectionKeys.length - 1];
     }
   }
 
@@ -35,9 +35,9 @@ export class FindFormService {
     }
   }
 
-  removeGridInfo(): void {
-    if(this.gridInfoList.length > 0) {
-      this.gridInfoList.pop();
+  removeSelectionKey(): void {
+    if(this.rowSelectionKeys.length > 0) {
+      this.rowSelectionKeys.pop();
     }
   }
 }

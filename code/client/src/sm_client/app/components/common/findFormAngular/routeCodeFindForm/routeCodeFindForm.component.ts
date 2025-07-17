@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -18,7 +18,7 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
   templateUrl: './routeCodeFindForm.html'
 })
 
-export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
+export class RouteCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() previousState: string;
     @Input() launchExternalTypeList : string[] = [];
@@ -292,7 +292,7 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
     ensureListGridIsActive() {
         if (this.findFormListGridComponent && this.findFormListGridComponent.dataGrid) {
             this.findFormListGridComponent.findFormService.setGridInstance(this.findFormListGridComponent.dataGrid);
-            this.findFormListGridComponent.findFormService.setGridInfo(this.listGridInfo);
+            this.findFormListGridComponent.findFormService.setSelectionKey(this.listGridInfo?.rowSelectionKey);
         }
     }
 
@@ -303,19 +303,6 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
         }
         this.findFormComponent.hideFindForm();
     }
-    
-    // Override the default button behavior to ensure we use the correct grid
-    ngAfterViewInit() {
-        // After view init, ensure the list grid is registered with the service for button operations
-        setTimeout(() => {
-            if (this.findFormListGridComponent && this.findFormListGridComponent.dataGrid) {
-                // Re-register the list grid as the primary grid for button operations
-                this.findFormListGridComponent.findFormService.setGridInstance(this.findFormListGridComponent.dataGrid);
-                this.findFormListGridComponent.findFormService.setGridInfo(this.listGridInfo);
-            }
-        }, 500);
-    }
-
 
     routeCodeGridClickCancel() {
         this.findFormComponent.hideFindForm();
@@ -431,17 +418,9 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
     // Also ensure list grid is active when form is shown
     showFindForm(currentBusinessUnitOnly?: boolean, multiSelect?: boolean) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormListGridComponent.dataGrid, this.listGridInfo?.rowSelectionKey);
         this.currentBusinessUnitOnly = currentBusinessUnitOnly;
         this.multiSelect = multiSelect ? multiSelect : false;
-        
-        // Ensure the list grid is the active grid in the service after showing the form
-        setTimeout(() => {
-            if (this.findFormListGridComponent && this.findFormListGridComponent.dataGrid) {
-                this.findFormListGridComponent.findFormService.setGridInstance(this.findFormListGridComponent.dataGrid);
-                this.findFormListGridComponent.findFormService.setGridInfo(this.listGridInfo);
-            }
-        }, 600);
     }
 
     isOkDisable() {

@@ -194,7 +194,7 @@ export class CommonCriteriaFindFormComponent implements OnInit {
 
     showFindForm(moduleType?: string, multiSelect?: boolean) {
         this.moduleType = moduleType ? moduleType : null;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 
