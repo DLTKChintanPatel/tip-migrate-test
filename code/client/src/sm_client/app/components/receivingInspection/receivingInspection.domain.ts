@@ -508,6 +508,10 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     getAllSelectedListRows(): any[] {
         return super.getAllSelectedListRows();
     }
+
+    getKeyName(): string {
+        return "risn";
+    }
 }
 
 

@@ -751,24 +751,8 @@
                                 <div class="col-sm-12">
                                     <label>
                                         <input id='receivingInspection26' type="radio" [(ngModel)]="processReport.reportOption" value="selectedCurRi" name="reportOption"
-                                        (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_RECEIVING_INSPECTION, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:29')" />
-                                        {{vari[0].PRINT_CURRENTLY_SELECTED_RECEIVING_INSPECTION}}</label>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <label>
-                                        <input id='receivingInspection27' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllRi" name="reportOption"
-                                        (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:30')" />
-                                        {{vari[0].PRINT_LIST_OF_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY}}</label>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <label>
-                                        <input id='receivingInspection28' type="radio" [(ngModel)]="processReport.reportOption" value="allRiInCurQuery" name="reportOption"
-                                        (focus)="helpModalListener(vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:31')" />
-                                        {{vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY}}</label>
+                                        (focus)="helpModalListener(vari[0].PRINT_CURRENT_RECORD, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:29')" />
+                                        {{vari[0].PRINT_CURRENT_RECORD}}</label>
                                 </div>
                             </div>
                             <div class="row">
@@ -777,6 +761,22 @@
                                         <input id='receivingInspection29' type="radio" [(ngModel)]="processReport.reportOption" value="selectedRi" name="reportOption"
                                         (focus)="helpModalListener(vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:32')" />
                                         {{vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS}}</label>
+                                </div>
+                            </div>                          
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input id='receivingInspection28' type="radio" [(ngModel)]="processReport.reportOption" value="allRiInCurQuery" name="reportOption"
+                                        (focus)="helpModalListener(vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:31')" />
+                                        {{vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input id='receivingInspection27' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllRi" name="reportOption"
+                                        (focus)="helpModalListener(vari[0].PRINT_LIST_OF_RECEIVING_INSPECTIONS_IN_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:30')" />
+                                        {{vari[0].PRINT_LIST_OF_RECEIVING_INSPECTIONS_IN_QUERY}}</label>
                                 </div>
                             </div>
                         </fieldset>

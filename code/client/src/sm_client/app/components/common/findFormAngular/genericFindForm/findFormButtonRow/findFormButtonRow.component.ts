@@ -1,5 +1,4 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FindFormService } from '../findForm.service';
 
 @Component({
   selector: 'find-form-button-row',
@@ -16,10 +15,8 @@ export class FindFormButtonRowComponent {
     @Output() onQueryClicked= new EventEmitter();
     @Output() onOkClicked= new EventEmitter();
     
-    findFormService: FindFormService;
-    
-    constructor(findFormService: FindFormService) {
-      this.findFormService = findFormService;
+    constructor() {
+      
     }
 
     okClicked() {
