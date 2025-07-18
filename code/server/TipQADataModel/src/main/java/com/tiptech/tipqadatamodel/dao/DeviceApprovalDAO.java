@@ -273,6 +273,8 @@ public class DeviceApprovalDAO extends BaseDAO{
                     responseList.add(responseDTO);
                 });
             }            
+        } else {
+            logger.trace("DEBUG NC - Lot code search conditions NOT met. Serial: '" + snUpperLevel.getUlSerialNumber() + "', allowDevApprOpenNc: '" + snSetup.getAllowDevApprOpenNc() + "', isFromException: " + isFromException);
         }
 
         return responseList;
@@ -305,12 +307,18 @@ public class DeviceApprovalDAO extends BaseDAO{
         sql.append("  where (nsm.lot_code = :LOT_CODE) ");
         sql.append("    and (nsm.business_unit = n.business_unit))) ");
 
+        logger.trace("DEBUG NC Lot Code Query: " + sql.toString());
+        logger.trace("DEBUG NC Lot Code Params - BU: " + snUpperLevel.getBusinessUnit() + ", PN: " + snUpperLevel.getUlPartNumber() + ", LOT_CODE: " + snUpperLevel.getUlLotCode());
+        
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
         query.setParameter("NC_STATUS", "VD");
         query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
         query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
-        return query.list();        
+        
+        List<Object[]> results = query.list();
+        logger.trace("DEBUG NC Lot Code Results count: " + (results != null ? results.size() : 0));
+        return results;        
     }  
 
     public List<Object[]> getNcByDateCode(SnUpperLevel snUpperLevel, String baseSql) {
@@ -421,10 +429,12 @@ public class DeviceApprovalDAO extends BaseDAO{
         return response;
     }
 
-    public String getNcDispInfo(long ncsn, String businessUnit, String serialNumber, String partNumber, String lotCode, String dateCode, String heatCode, String traceCode, String inventoryItemNumber, Date closeDate) {
+    public String getNcDispInfo(long ncsn, String businessUnit, String serialNumber, String partNumber, String lotCode, String dateCode, String heatCode, String traceCode, String inventoryItemNumber, Date closeDate,List<String> businessUnitListPC) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
         String response = "";
+
+        logger.trace("DEBUG getNcDispInfo - NCSN: " + ncsn + ", BU: " + businessUnit + ", SN: " + serialNumber + ", PN: " + partNumber + ", LOT: " + lotCode);
 
         sb.append("select gdc.DIS_CODE, gdc.DIS_LONG_DESC, gdc.DEVICE_HISTORY_CHECK ");
         sb.append("from nc_serial_master nsm, nc_serial_disp nsd, ncline_d nd, g_disp_codes gdc ");
@@ -451,7 +461,7 @@ public class DeviceApprovalDAO extends BaseDAO{
         sb.append("and (nsd.line_number = nd.line_number) ");
         sb.append("and (nsd.business_unit = nd.business_unit) ");
         sb.append("and (gdc.dis_code = nd.disposition) ");
-        sb.append("and (gdc.business_unit = nd.business_unit) ");
+        sb.append("and (gdc.business_unit IN (:BULISTPC)) ");
         sb.append("and (gdc.MRP_DIS_CODE <> :MRP_DIS_CODE)");
 
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -472,13 +482,20 @@ public class DeviceApprovalDAO extends BaseDAO{
         if (!isNullorEmpty(traceCode)) {
             query.setParameter("TRACE_CODE", traceCode);
         }
+        if ((businessUnitListPC != null) && !businessUnitListPC.isEmpty()) {
+            query.setParameterList("BULISTPC", businessUnitListPC);
+        }
         query.setParameter("MRP_DIS_CODE", "A");
-        
+                
         boolean isException = false;
             
         List<Object[]> o  = (List<Object[]>)query.list();
+        logger.trace("DEBUG getNcDispInfo Results count: " + (o != null ? o.size() : 0));
         if (!isNull(o) && o.size() == 1) {
+            String disCode = (String)o.get(0)[0];
+            String disLongDesc = (String)o.get(0)[1];
             String deviceHistoryCheck = (String)o.get(0)[2];
+            logger.trace("DEBUG getNcDispInfo Found - DisCode: " + disCode + ", Desc: " + disLongDesc + ", DevHistCheck: " + deviceHistoryCheck);
             if (deviceHistoryCheck.equalsIgnoreCase("T")) {
                 sb.setLength(0);
                 sb.append("select ri.date_completed ");
@@ -541,10 +558,22 @@ public class DeviceApprovalDAO extends BaseDAO{
                 } else {
                     isException = true;
                 }
+            } else {
+                // For lot-code-based NCs (when serialNumber is null), check if disposition is unacceptable
+                // Even if DEVICE_HISTORY_CHECK is F, we should flag unacceptable dispositions as exceptions
+                if (isNullorEmpty(serialNumber)) {
+                    logger.trace("DEBUG getNcDispInfo - DeviceHistoryCheck is F for lot-code NC, but flagging as exception due to unacceptable disposition");
+                    isException = true;
+                } else {
+                    logger.trace("DEBUG getNcDispInfo - DeviceHistoryCheck is F for serial-based NC, following standard logic");
+                    // For serial-based NCs, respect the existing DEVICE_HISTORY_CHECK flag behavior
+                    isException = false;
+                }
             }
             if (isException) {
-                response = " Disposition Code: " + (String)o.get(0)[0] + " Description : " + (String)o.get(0)[1];
+                response = " Disposition Code: " + disCode + " Description : " + disLongDesc;
             }
+            logger.trace("DEBUG getNcDispInfo Final - isException: " + isException + ", response: " + response);
         }
         return response;
     }

@@ -71,6 +71,8 @@ public class DateUtils {
             "yyyy-MM-dd HH:mm:ss",
             "dd-MM-yyyy HH:mm:ss",
             "yyyy/MM/dd HH:mm:ss",
+            "MM/dd/yyyy HH:mm:ss",
+            "dd/MM/yyyy HH:mm:ss",
             "yyyy-MM-dd'T'HH:mm:ss",
             "yyyy/MM/dd'T'HH:mm:ss",
             "yyyy-MM-dd'T'HH:mm:ss.SSSX", // Handles 'Z' or time zones
@@ -1040,10 +1042,10 @@ public class DateUtils {
         for (String format : DATE_FORMATS) {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern(format);
             try {
-                // Parse with ZonedDateTime but discard the time zone info. Just take the date and time from the string
-                if (dateString.contains("XXX") || dateString.contains("XX") || dateString.contains("X")) {
+                // Check the format pattern (not dateString) for timezone indicators
+                if (format.contains("XXX") || format.contains("XX") || format.contains("X")) {
                     localDateTime = ZonedDateTime.parse(dateString, formatter).toLocalDateTime();
-                } else if (dateString.contains("HH") || dateString.contains("mm") || dateString.contains("ss")) {
+                } else if (format.contains("HH") || format.contains("mm") || format.contains("ss")) {
                     localDateTime = LocalDateTime.parse(dateString, formatter);
                 }  else {
                     localDateTime = LocalDate.parse(dateString, formatter).atStartOfDay();

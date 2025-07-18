@@ -46,11 +46,12 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
         this.domain.dispatchEvent("CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES");
     }
 
-    async getPlanAssociatedLockedRecordsStatus(planNumber: number, planRevision: number, bussinessUnit: string): Promise<boolean> {
+    async getPlanAssociatedLockedRecordsStatus(planNumber: number, planRevision: number, bussinessUnit: string, actionItem: string): Promise<boolean> {
         const params: ManufacturingPlanRequestDTO = {
             planNumber: planNumber,
             planRevision: planRevision,
-            businessUnit: bussinessUnit
+            businessUnit: bussinessUnit,
+            actionItem: actionItem
         };
     
         const response = await firstValueFrom(this.angularDataService.getPlanAssociatedLockedRecordsStatus(params));
@@ -68,7 +69,7 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
         return false;
     }
 
-    async getLatestManufacturingPlan(isRefreshRecord = false) {
+    async getLatestManufacturingPlan(isRefreshRecord: boolean = false, isPlanChanged: boolean = false) {
         let params: ManufacturingPlanRequestDTO = {
             planNumber: this.domain.currentSelectedRecord.planNumber,
             businessUnit: this.domain.currentSelectedRecord.businessUnit
@@ -80,7 +81,7 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
         } else {
             if (data.manufacturingPlan) {
                 this.domain.latestManufacturingPlan = lodash.cloneDeep(data.manufacturingPlan);
-                if (isRefreshRecord) {
+                if (isPlanChanged || isRefreshRecord) {
                     this.domain.currentSelectedRecord = data.manufacturingPlan;
                     let index = this.domain.manufacturingPlanListGridData.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
                     if (index > -1) {
@@ -92,8 +93,14 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
                         this.domain.manufacturingPlanListGridDataResult[index] = this.domain.currentSelectedRecord;
                     }
                     this.domain.currentRecordIndex = index;
+                }
+                if (isRefreshRecord) {
                     this.domain.dispatchEvent('RECORD_REFRESHED');
                 }
+            }
+            if (isPlanChanged) {
+                this.domain.setDisableUpdatedPlanStatus(false);
+                this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
             }
         }
     }
@@ -113,6 +120,8 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
                 latestPlan.planRevision.toString(),
                 higherOreLower
             );
+            this.domain.isScreenReadOnly = true;
+            this.domain.setDisableUpdatedPlanStatus(true);
             return true;
         }
 
@@ -121,6 +130,8 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
                 "MFG_PLAN_SAVED_PLAN_APPROVAL_STATUS_MISMATCH_MESSAGE",
                 latestPlan.planApprovalStatus
             );
+            this.domain.isScreenReadOnly = true;
+            this.domain.setDisableUpdatedPlanStatus(true);
             return true;
         }
 
@@ -142,5 +153,9 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
             this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
         }
         return false;
+    }
+
+    isRecordLocked(): boolean {
+        return this.domain.lockedSn != 0 || this.domain.lockedByOther;
     }
 }

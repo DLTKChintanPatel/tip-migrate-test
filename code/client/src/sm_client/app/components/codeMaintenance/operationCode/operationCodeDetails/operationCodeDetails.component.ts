@@ -176,11 +176,18 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         });
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
             this.screenIsViewOnly = true;
+            this.domain.deleteDisable = true;
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.domain.clearDomain();
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
+            this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+        });
+
         this.nmpOptions = [ {
             "id":   '',
             "name": ''
@@ -710,6 +717,11 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     dataModified () {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.cancelChanges();
+            this.screenIsViewOnly = true;
+            return;
+        }
         this.isDataModified = true;
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;

@@ -16,6 +16,8 @@ import java.util.List;
 public class FindFormLoginIdResponseDTO extends BaseDTO{
     private List<FindFormLoginIdDTO> loginIdList;
 
+    private Long totalCount;
+
     public List<FindFormLoginIdDTO> getLoginIdList() {
         return loginIdList;
     }
@@ -23,5 +25,8 @@ public class FindFormLoginIdResponseDTO extends BaseDTO{
     public void setLoginIdList(List<FindFormLoginIdDTO> loginIdList) {
         this.loginIdList = loginIdList;
     }
-    
+
+    public Long getTotalCount() { return totalCount; }
+
+    public void setTotalCount(Long totalCount) { this.totalCount = totalCount; }
 }

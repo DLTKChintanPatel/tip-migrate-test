@@ -195,16 +195,11 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
             });
     }
 
-    isEditable(): boolean {
-        if (this.domain.fromSfeWoPriorty) {
-            return this.domain.isReadOnlyFromSfeWoPriority;
-        }
-        return this.isViewOnlyWorkOrder();
-    }
-
     isViewOnlyWorkOrder(): boolean {
-        return this.domain.screenIsViewOnly
-            || (this.workOrderData && this.workOrderData.businessUnit && this.workOrderData.businessUnit != this.userData.businessUnit)
+        const isScreenViewOnly = this.domain.fromSfeWoPriorty ? this.domain.isReadOnlyFromSfeWoPriority : this.domain.screenIsViewOnly;
+        return isScreenViewOnly
+            || !this.domain.active
+            || this.workOrderData?.businessUnit != this.userData.businessUnit
             || this.checkWorkOrderCancelled(this.domain.selectedListRow)
             || this.checkIfWorkOrderIsNotApproved();
 

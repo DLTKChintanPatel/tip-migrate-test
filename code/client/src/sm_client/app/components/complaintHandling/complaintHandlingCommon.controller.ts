@@ -119,9 +119,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit();
         this.setViewAccessFlagsForTheTasbs();
 
-        if (this.previousStateName.includes('nonconformance') && this.domain.currentGridResults
-            && this.domain.currentChRecordIndex) {
-            this.setRecord(this.domain.currentGridResults[this.domain.currentChRecordIndex]);
+        if (this.previousStateName.includes('nonconformance') && this.domain.chData?.chRecord?.chsn) {
+            this.setRecord(this.domain.chData.chRecord);
         }
         if (!this.previousStateName.includes('app.complainthandling')) {
             this.domain.clearOnStateChange();
@@ -150,8 +149,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     setReassignButton(): void {
         this.currentStateName = this.stateInfoService.getCurrentState();
         this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.currentStateName.indexOf('chlist') == -1 
-        && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly != true 
-        && !this.domain.lockedByOther && this.domain.getSelectedListRow().chStatus != 'CLS'
+        && !this.domain.chData?.chRecord?.isChViewOnly
+        && !this.domain.lockedByOther && this.domain.chData?.chRecord?.chStatus != 'CLS'
         && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T" && this.domain.relatedChTypeAllowsEdit);
     }
 
@@ -210,33 +209,32 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
-    setRecord(record: ChListDTO, skipBroadcast?: boolean): void {
-        if (record) {
-            this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit();
-            this.domain.setSelectedListRow(record);
-            this.setReassignButton();
-
-            let request: ChRecordGetRequestDTO = {
-                "loginId":        this.userData.loginId,
-                "businessUnit":   record.businessUnit,
-                "chsn":           record.chsn,
-                "chnumber":       record.chNumber,
-                "securityGroups": this.userData.securityGroups,
-                "isChViewOnly":   record.isChViewOnly
-            };
-            this.complainthandlingservice.getChRecord(request)
-                .subscribe(data => {
-                    if (!data.message || data.messageType === 'INFO') {
-                        this.domain.setChData(data);
-                        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
-                        this.setHeaderInfo(data.chRecord);
-                        this.domain.setChType(data.chRecord.chType);
-                        this.domain.chTypeObject = data.chTypeObject;
-                        if (!skipBroadcast) {
-                            this.domain.dispatchEvent("CH_RECORD_CHANGED")
-                        }
-                    }
-                });
+    async setRecord(record: ChListDTO, skipBroadcast?: boolean): Promise<void> {
+        if (!record) {
+            return;
+        }
+        this.domain.relatedChTypeAllowsEdit = this.getChTypeAllowEdit();
+        this.setReassignButton();
+        const request: ChRecordGetRequestDTO = {
+            "loginId":        this.userData.loginId,
+            "businessUnit":   record.businessUnit,
+            "chsn":           record.chsn,
+            "chnumber":       record.chNumber,
+            "securityGroups": this.userData.securityGroups,
+            "isChViewOnly":   record.isChViewOnly
+        };
+        const data = await firstValueFrom(this.complainthandlingservice.getChRecord(request));
+        if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
+            this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        this.domain.setChData(data);
+        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
+        this.setHeaderInfo(data.chRecord);
+        this.domain.setChType(data.chRecord.chType);
+        this.domain.chTypeObject = data.chTypeObject;
+        if (!skipBroadcast) {
+            this.domain.dispatchEvent("CH_RECORD_CHANGED");
         }
     }
 
@@ -248,7 +246,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
 
     allowReverse(): boolean {
-        let row: ChListDTO = this.domain.getSelectedListRow();
+        let row: ChListDTO = this.domain.chData?.chRecord;
         if (!row) {
             return false;
         }
@@ -699,9 +697,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     chDataWasSaved() {
-        this.domain.isChCreating = false;
-        this.domain.isChUpdating = false;
-        if (this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chsn) {
+        this.resetEditFlags();
+        if (this.domain.chData?.chRecord?.chsn) {
             this.unlockCh(this.domain.chData.chRecord.chsn);
         }
         if (this.domain.externalDomain) {
@@ -721,46 +718,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             this.tipSharedService.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
         } else {
             this.tipSharedService.uiRouter.stateService.go(pagePath, params);
-        }
-    }
-
-    updateWithChRecord(chRecord: ChIdentification): void {
-        if (chRecord) {
-            this.setHeaderInfo(chRecord);
-            let chList: ChListDTO[] = this.domain.getChList();
-            let index: number = chList.findIndex(ch => ch.chIdentificationPk === chRecord.chIdentificationPk);
-            let updatedChRecord: ChListDTO = {};
-            if (index != -1) {
-                updatedChRecord = lodash.merge(chList[index], chRecord);
-                chList[index] = updatedChRecord;
-            }
-            this.domain.setChList(chList);
-
-            let currentChList: ChListDTO[] = this.domain.getCurrentGridResults();
-            index = currentChList.findIndex(ch => ch.chIdentificationPk === chRecord.chIdentificationPk);
-            if (index != -1) {
-                currentChList[index] = updatedChRecord;
-            }
-            this.domain.setCurrentGridResults(currentChList);
-
-            this.domain.setSelectedListRow(updatedChRecord);
-        }
-    }
-
-    addNewChRecord(chRecord: ChIdentification): void {
-        if (chRecord) {
-            this.setHeaderInfo(chRecord);
-            let chList: ChListDTO[] = this.domain.getChList();
-            let newChListRecord: ChListDTO = chRecord as ChListDTO;
-            chList.push(newChListRecord);
-            this.domain.setChList(chList);
-            let currentChList: ChListDTO[] = this.domain.getCurrentGridResults();
-            currentChList.push(newChListRecord);
-            this.domain.setCurrentGridResults(currentChList);
-            // this.domain.currentGridResults.push(row);    //duplicate CH records are being added after new CH creation
-            this.domain.currentChRecordIndex = this.domain.currentGridResults.length - 1;
-            this.domain.setSelectedListRow(newChListRecord);
-            this.domain.selectedRows = [newChListRecord];
         }
     }
 
@@ -1496,10 +1453,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         let request: ChRecordGetRequestDTO = {
             "loginId":        self.userData.loginId,
             "businessUnit":   self.userData.businessUnit,
-            "chsn":           this.domain.chResults[this.domain.currentChRecordIndex].chsn,
-            "chnumber":       this.domain.chResults[this.domain.currentChRecordIndex].chNumber,
+            "chsn":           this.domain.chData.chRecord.chsn,
+            "chnumber":       this.domain.chData.chRecord.chNumber,
             "securityGroups": self.userData.securityGroups,
-            "isChViewOnly":   this.domain.chResults[this.domain.currentChRecordIndex].isChViewOnly
+            "isChViewOnly":   this.domain.chData.chRecord.isChViewOnly
         };
         this.complainthandlingservice.getChRecord(request)
             .subscribe(data => {

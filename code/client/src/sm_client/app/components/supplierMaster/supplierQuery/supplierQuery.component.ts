@@ -60,8 +60,11 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             this.smListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED;
         }
         this.domain.setSupplierSelected(false);
+        this.domain.setCurrentSupplier({});
+        super.setHeaderInfo({});
         this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME;
+        this.domain.isPivotGridUpdated = false;
 
         this.activate();
         this.addCol = {};
@@ -164,13 +167,14 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
             this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.smListGrid);
             this.loadSmListGrid();
-        } else if (!isObjectNullOrEmpty(this.domain.query)) {
+        } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
             this.queryArg.autoLoad = false;
-            this.loadSmListGrid(this.domain.query);
+            this.loadSmListGrid(this.domain.lastQuery);
         }
     }
 
-    loadSmListGrid(params?: QueryBuilderQueryType) {
+    loadSmListGrid(params?: QueryBuilderQueryType): void {
+        this.domain.gridStateInfo.listQueryInitiated = true;
         if (isObjectNullOrEmpty(params)) {
             params = { queryType: "SM", conditions: '{}' };
         }
@@ -186,7 +190,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         this.setupCustomStoreForQuery(params);
     }
     
-    setupCustomStoreForQuery(params: QueryBuilderQueryType) {
+    setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
         this.smListGridCustomStore = this.smListGrid.setupCustomStoreForQuery(
             this.domain.getKeyName(), 
             params, 
@@ -198,13 +202,10 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         try {
             const data = await firstValueFrom(this.supplierMasterService.getSupplierListData(params as QueryRequestDTO));
             let smListGridData: SupplierListResultDTO[] = data.supplierListResponseDTO ?? [];
-            if (data.message) {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (!isPivotGridQuery) {
-                const currentPageIndex = this.getGridInstance().pageIndex();
+            } else if (!isPivotGridQuery && !params.exportingData) {
                 smListGridData.forEach(rowData => rowData.lastReceipt = dateToFrmtDate(rowData.lastReceipt));
-                this.domain.gridStateInfo.pageData.set(currentPageIndex, smListGridData);
-                this.smListGrid.updateSelectedRowIndex(currentPageIndex);
             }
             this.domain.isPivotGridUpdated = isPivotGridQuery;
             return {
@@ -221,22 +222,21 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     refreshData(): void {
-        if (this.domain.query) {
+        if (this.domain.lastQuery) {
             this.queryArg.autoLoad = false;
-            this.loadSmListGrid(this.domain.query);
+            this.loadSmListGrid(this.domain.lastQuery);
         }
     }
 
-    queryData(queryParams: QueryParamsType) {
+    queryData(queryParams: QueryParamsType): void {
         if (queryParams.querySource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
         }
-        this.domain.gridStateInfo.listQueryInitiated = true;
 		this.domain.initGridStateInfo();
         this.loadSmListGrid(queryParams.params);
     }
     
-    openPivotGrid() {		
+    openPivotGrid(): void {		
         if(!this.domain.isPivotGridUpdated) {
             this.setPivotGridConfig();
             this.updatePivotDataSource();
@@ -249,7 +249,10 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     updatePivotDataSource(): void {
-        this.performSmListQuery(this.domain.query, true).then((response) => {
+        if (isObjectNullOrEmpty(this.domain.lastQuery)) {
+            return;
+        }
+        this.performSmListQuery(this.domain.lastQuery, true).then((response) => {
             this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(response.data, this.buildAdditionalGridColumns());
         });
     }

@@ -4163,7 +4163,11 @@ public class ReceivingInspectionService {
                 case "B":
                 case "U":
                     kQualityIndex = minQualityIndex.min(maxQualityIndex);
-                    fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
+                    if (!isNull(specMax) && !isNull(specMin)) {
+                        fValue = stdDev.divide(specMax.subtract(specMin), 6, RoundingMode.HALF_UP);
+                    } else {
+                        fValue = BigDecimal.ZERO;
+                    }
                     break;
                 default:
                     break;
@@ -6756,7 +6760,7 @@ public class ReceivingInspectionService {
                 riMaster.setLotsSkipped(0L);
                 riMaster.setLastInspection(now);
     //            riMaster.setQualLotsCompl(0L);  DDD: Commented per JMW's message "Lots skipped resets for NC as well as a prompted skip. Qual lots only resets via NC"
-                session.save(riMaster);
+               session.save(riMaster);
             } else if(req.isCompleteInspection()){
                 if("T".equals(riSetup.getSkipactive()) &&
                         "R".equals(riRecord.getInspOrigin()) &&
@@ -6773,7 +6777,7 @@ public class ReceivingInspectionService {
             }
         }
 
-        // first receipt?
+        // first receipt
         if("T".equals(riSetup.getFirstReceipt()) && "F".equals(riRecord.getIitype())) {
             // we are first receipt and we handle first receipt, get master record
             riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "F");
