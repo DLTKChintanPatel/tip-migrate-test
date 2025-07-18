@@ -204,11 +204,15 @@ public class WorkOrderOperationsResponseDTO {
         this.mfgPercentageCmplt = ( element[64] == null ) ? Long.valueOf(0L) : ((BigDecimal) element[64]).longValue();
         this.stepQty = (BigDecimal) element[65];
         this.nextWorkCenter = (String) element[67];
-        if (69 < element.length && !isNull(element[69])) {
-            this.compositeKey = (String) element[69];
-        }
-        if (71 < element.length && !isNull(element[71])) {
-            this.totalCount = ((Number) element[71]).longValue();
+    }
+
+    public WorkOrderOperationsResponseDTO(Object[] element, boolean isFromPaginationQuery) {
+        this(element);
+        if (isFromPaginationQuery) {
+            if (69 < element.length && !isNull(element[69])) {
+                this.compositeKey = (String) element[69];
+            }
+            this.totalCount = ((Number) element[element.length -1]).longValue();
         }
     }
 
