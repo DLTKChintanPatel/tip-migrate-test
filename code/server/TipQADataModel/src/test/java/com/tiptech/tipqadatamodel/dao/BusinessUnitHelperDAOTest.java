@@ -31,6 +31,7 @@ import static org.assertj.core.api.Assertions.*;
 import org.mockito.ArgumentCaptor;
 import static org.mockito.Mockito.*;
 import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.atLeast;
 
 /**
  * Unit tests for BusinessUnitHelperDAO changes in PR 150427
@@ -100,7 +101,7 @@ class BusinessUnitHelperDAOTest extends BaseDAOTest {
         lenient().when(session.createNativeQuery(anyString(), eq(Object.class))).thenReturn(nativeQuery);
         lenient().when(session.createNativeQuery(contains("INSERT INTO G_AGENT_OPTIONS"), eq(Object.class))).thenReturn(nativeQuery);
         lenient().when(session.createNativeQuery(contains("INSERT INTO G_AGENTS"), eq(Object.class))).thenReturn(nativeQuery);
-        lenient().when(session.createNativeQuery(contains("INSERT INTO AGENT_STATUS"), eq(Object.class))).thenReturn(nativeQuery);
+        lenient().when(session.createNativeQuery(contains("INSERT INTO G_AGENT_STATUS"), eq(Object.class))).thenReturn(nativeQuery);
         
         // Mock the getAgentSettings method query that's causing null pointer
         lenient().when(session.createNativeQuery(contains("SELECT G_AGENTS.* FROM G_AGENTS WHERE BUSINESS_UNIT"))).thenReturn(nativeQuery);
@@ -128,14 +129,17 @@ class BusinessUnitHelperDAOTest extends BaseDAOTest {
             businessUnitHelperDAO.insertDefaultSapOutboundAgents(session, testBusinessUnit, testAgentServerPk, connection, testCreationDate);
             
             // Assert
-            // Verify that insertAgentOptions was called for the interface type
-            verify(session).createNativeQuery(contains("INSERT INTO G_AGENT_OPTIONS"));
+            // Verify that G_AGENTS insert was called 1 time (single query object reused)
+            verify(session).createNativeQuery(contains("INSERT INTO G_AGENTS"));
             
-            // Verify that G_AGENTS insert was called 4 times (for each agent type)
-            verify(session, times(4)).createNativeQuery(contains("INSERT INTO G_AGENTS"));
+            // Verify that getAgentSettings was called multiple times to check existing agents
+            verify(session, atLeast(4)).createNativeQuery(contains("SELECT G_AGENTS.*"));
             
-            // Verify that AGENT_STATUS insert was called 4 times
-            verify(session, times(4)).createNativeQuery(contains("INSERT INTO AGENT_STATUS"));
+            // Verify that G_AGENT_STATUS insert was called 4 times
+            verify(session, times(4)).createNativeQuery(contains("INSERT INTO G_AGENT_STATUS"));
+            
+            // Verify that insertAgentOptions was called via JDBC connection (Oracle path)
+            verify(connection, atLeast(1)).prepareCall(contains("INSERT INTO G_AGENT_OPTIONS"));
         }
         
         @Test
@@ -264,7 +268,7 @@ class BusinessUnitHelperDAOTest extends BaseDAOTest {
             businessUnitHelperDAO.insertDefaultSapOutboundAgents(session, testBusinessUnit, 0L, connection, testCreationDate);
             
             // Assert
-            verify(session, times(4)).createNativeQuery(contains("INSERT INTO G_AGENTS"));
+            verify(session).createNativeQuery(contains("INSERT INTO G_AGENTS"));
         }
         
         @Test
@@ -276,7 +280,7 @@ class BusinessUnitHelperDAOTest extends BaseDAOTest {
             businessUnitHelperDAO.insertDefaultSapOutboundAgents(session, testBusinessUnit, -1L, connection, testCreationDate);
             
             // Assert
-            verify(session, times(4)).createNativeQuery(contains("INSERT INTO G_AGENTS"));
+            verify(session).createNativeQuery(contains("INSERT INTO G_AGENTS"));
         }
         
         @Test
