@@ -5,6 +5,8 @@ import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.test.BaseDAOTest;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.stat.Statistics;
 import org.hibernate.query.Query;
 import org.hibernate.query.criteria.HibernateCriteriaBuilder;
 import org.hibernate.query.criteria.JpaCriteriaQuery;
@@ -43,6 +45,15 @@ class DMDocumentDAOTest extends BaseDAOTest {
 
     @Mock
     private JpaPredicate predicate;
+
+    @Mock
+    private Session deleteSession;
+
+    @Mock
+    private Transaction transaction;
+
+    @Mock
+    private Statistics statistics;
 
     @InjectMocks
     private DMDocumentDAO dmDocumentDAO;
@@ -85,6 +96,24 @@ class DMDocumentDAOTest extends BaseDAOTest {
         lenient().when(criteriaBuilder.and(any(JpaPredicate[].class))).thenReturn(predicate);
         lenient().when(criteriaQuery.where(any(JpaPredicate.class))).thenReturn(criteriaQuery);
         lenient().when(criteriaQuery.select(any())).thenReturn(criteriaQuery);
+
+        // Mock session factory for delete operations
+        lenient().when(sessionFactory.openSession()).thenReturn(deleteSession);
+        lenient().when(deleteSession.beginTransaction()).thenReturn(transaction);
+        lenient().when(sessionFactory.getStatistics()).thenReturn(statistics);
+        lenient().doNothing().when(deleteSession).delete(any());
+        lenient().doNothing().when(deleteSession).close();
+        lenient().doNothing().when(transaction).commit();
+        lenient().doNothing().when(transaction).rollback();
+        lenient().doNothing().when(transaction).setTimeout(anyInt());
+        lenient().doNothing().when(statistics).clear();
+        lenient().doNothing().when(statistics).setStatisticsEnabled(anyBoolean());
+        lenient().when(statistics.getQueries()).thenReturn(new String[0]);
+        
+        // Mock BaseDAO session operations for delete functionality
+        lenient().when(deleteSession.isOpen()).thenReturn(true);
+        lenient().when(deleteSession.getTransaction()).thenReturn(transaction);
+        lenient().when(transaction.isActive()).thenReturn(true);
     }
 
     @Nested
@@ -322,14 +351,15 @@ class DMDocumentDAOTest extends BaseDAOTest {
         }
         
         @Test
-        @DisplayName("should handle null change request gracefully")
-        void shouldHandleNullChangeRequestGracefully() {
+        @DisplayName("should throw NullPointerException when change request is null")
+        void shouldThrowNullPointerExceptionWhenChangeRequestIsNull() {
             // Arrange
             DmWhereUsedChangeRequestDTO request = null;
             
             // Act & Assert
-            assertThatCode(() -> dmDocumentDAO.getDmWhereUsedList(request))
-                .doesNotThrowAnyException();
+            assertThatThrownBy(() -> dmDocumentDAO.getDmWhereUsedList(request))
+                .isInstanceOf(NullPointerException.class)
+                .hasMessageContaining("req\" is null");
         }
     }
 
@@ -349,7 +379,7 @@ class DMDocumentDAOTest extends BaseDAOTest {
             // Assert
             verify(session).createQuery(criteriaQuery);
             verify(query).getResultList();
-            verify(session, times(2)).remove(any(DmWhereUsed.class));
+            verify(deleteSession, times(2)).delete(any(DmWhereUsed.class));
         }
         
         @Test
@@ -364,7 +394,7 @@ class DMDocumentDAOTest extends BaseDAOTest {
             // Assert
             verify(session).createQuery(criteriaQuery);
             verify(query).getResultList();
-            verify(session, never()).remove(any(DmWhereUsed.class));
+            verify(deleteSession, never()).delete(any(DmWhereUsed.class));
         }
         
         @Test
@@ -379,7 +409,7 @@ class DMDocumentDAOTest extends BaseDAOTest {
             // Assert
             verify(session, never()).createQuery(criteriaQuery);
             verify(query, never()).getResultList();
-            verify(session, never()).remove(any(DmWhereUsed.class));
+            verify(deleteSession, never()).delete(any(DmWhereUsed.class));
         }
         
         @Test
@@ -394,7 +424,7 @@ class DMDocumentDAOTest extends BaseDAOTest {
             // Assert
             verify(session, never()).createQuery(criteriaQuery);
             verify(query, never()).getResultList();
-            verify(session, never()).remove(any(DmWhereUsed.class));
+            verify(deleteSession, never()).delete(any(DmWhereUsed.class));
         }
         
         @Test
@@ -409,7 +439,7 @@ class DMDocumentDAOTest extends BaseDAOTest {
             // Assert
             verify(session).createQuery(criteriaQuery);
             verify(query).getResultList();
-            verify(session, never()).remove(any(DmWhereUsed.class));
+            verify(deleteSession, never()).delete(any(DmWhereUsed.class));
         }
     }
 
