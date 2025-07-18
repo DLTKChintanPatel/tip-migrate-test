@@ -3,7 +3,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncApprovalsSubreport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
-	<parameter name="ncApprovalComments" class="java.lang.String"/>
+	<parameter name="ncApprovalComments" class="java.util.List"/>
 	<parameter name="ncApprovalAttachments" class="java.util.List"/>
 	<queryString>
 		<![CDATA[]]>
@@ -146,23 +146,23 @@
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="026612a4-2e48-4fbc-af99-c18900b11291">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($P{ncApprovalComments} != null || $P{ncApprovalComments} != "")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($P{ncApprovalComments}!= null && !$P{ncApprovalComments}.isEmpty())]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Approval Comments"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight">
-				<reportElement positionType="Float" x="1" y="15" width="554" height="15" isRemoveLineWhenBlank="true" uuid="f7b41587-99e2-4a4b-a3aa-41854f32d11a">
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="15" width="555" height="15" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($P{ncApprovalComments}!= null && !$P{ncApprovalComments}.isEmpty())]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html">
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{ncApprovalComments}]]></textFieldExpression>
-			</textField>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{ncApprovalComments})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithCustomFont.jasper"]]></subreportExpression>
+			</subreport>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="30" width="555" height="15" backcolor="#F0F0F0" uuid="e1a451ce-2af8-4eb4-b4ef-df731f031bf7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -173,8 +173,10 @@
 				<textFieldExpression><![CDATA["Attachment"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="1" y="45" width="554" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
+				<reportElement positionType="Float" x="0" y="45" width="555" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{ncApprovalAttachments})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["TextFieldListSubReport.jasper"]]></subreportExpression>

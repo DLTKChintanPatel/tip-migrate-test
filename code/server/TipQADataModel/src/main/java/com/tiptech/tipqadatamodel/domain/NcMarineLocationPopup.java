@@ -2,10 +2,12 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
+import java.util.List;
 
 public class NcMarineLocationPopup extends DomainBase {
     private long ncLocationPopupPk;
@@ -43,6 +45,9 @@ public class NcMarineLocationPopup extends DomainBase {
     private String portCentStarbFrameValForReport;
     private String aftForwardFrameValForReport;
     private String dateModifiedForReport;
+
+    // non-DB field for report only
+    private List<MemoTextForReportDTO> commentsContent;
 
     public long getNcLocationPopupPk() {
         return ncLocationPopupPk;
@@ -290,5 +295,13 @@ public class NcMarineLocationPopup extends DomainBase {
 
     public void setDateModifiedForReport(String dateModifiedForReport) {
         this.dateModifiedForReport = dateModifiedForReport;
+    }
+
+    public List<MemoTextForReportDTO> getCommentsContent() {
+        return commentsContent;
+    }
+
+    public void setCommentsContent(List<MemoTextForReportDTO> commentsContent) {
+        this.commentsContent = commentsContent;
     }
 }
