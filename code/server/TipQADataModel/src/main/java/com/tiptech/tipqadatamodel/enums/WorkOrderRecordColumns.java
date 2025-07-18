@@ -86,7 +86,36 @@ public enum WorkOrderRecordColumns {
     openNcCount(Map.of("dbName", "onc", "columnName1", "OPEN_COUNT")),
     changeCommentsMtsn(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "CHANGE_COMMENTS_MTSN")),
     attachGrpChangeComments(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "ATTACH_GRP_CHANGE_COMMENTS")),
-    nextWorkCenter(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "NEXT_WORK_CENTER"));
+    nextWorkCenter(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "NEXT_WORK_CENTER")),
+
+    // for Route Steps
+    altOperation(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "ALT_OPERATION")),
+    dateModifiedStep(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "DATE_MODIFIED_STEP")),
+    deptCode(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "DEPT_CODE")),
+    mfgPercentageCmplt(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "MFG_PCT_COMPLETE")),
+    opControlInspection(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "OP_CONTROL_INSPECTION")),
+    opControlManufacturing(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "OP_CONTROL_MANUFACTURING")),
+    opControlOsp(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "OP_CONTROL_OSP")),
+    opcodeRevision(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "OPCODE_REVISION")),
+    operationCode(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "OPERATION_CODE")),
+    operationDesc(Map.of("dbName", "G_OPERATION_HIST", "columnName1", "OPERATION_DESC")),
+    operationHours(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "OPERATION_HOURS")),
+    operationStatus(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "OPERATION_STATUS")),
+    operator(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "OPERATOR")),
+    proccessCode(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "PROCESS_CODE")),
+    qtyAccepted(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "QTY_ACCEPTED")),
+    qtyMfg(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "QTY_MFG")),
+    qtyNcr(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "QTY_NCR")),
+    qtyScrap(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "QTY_SCRAP")),
+    reworkStep(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "REWORK_STEP")),
+    reworkType(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "REWORK_TYPE")),
+    stepOrder(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "STEP_ORDER")),
+    stepOrderDesc(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "STEP_ORDER_DESC")),
+    stepOrderSub(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "STEP_ORDER_SUB")),
+    stepQty(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "STEP_QTY")),
+    whoModifiedStep(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "WHO_MODIFIED_STEP")),
+    workCenter(Map.of("dbName", "G_WORK_ORDER_OPERATION_STEPS", "columnName1", "WORK_CENTER"));
+
 
     private final Map<String, String> columnMap;
 

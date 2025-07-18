@@ -1431,6 +1431,7 @@ public class WorkOrderDAO extends BaseDAO {
             paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sb);
         }
         String sql = sb.toString();
+        System.out.println("HABIB: TEST PASSED " + filterString);
 
 
         logger.debug("TWJ-8149: routeRev: " + routeRev);
@@ -1588,7 +1589,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("br.totalQuantity as TOTAL_QUANTITY,\n");  // 66
         sb.append("SN_TRANS_CURR.NEXT_WORK_CENTER, \n");
         sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK, \n");
-        sb.append(getStepCompositeKey()).append(" AS compositeKey \n");
+        sb.append(getStepCompositeKey()).append(" AS compositeKey, \n");
+        getQueryStringWorkOrder("WO", sb);
 
 
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS " + lockString + "\n");
@@ -1676,8 +1678,9 @@ public class WorkOrderDAO extends BaseDAO {
         }
         
         if(!filterString.isEmpty()){
+            String adjustFilterString = adjustFilterStringTableAlias("WO", filterString);
             sb.append(" AND ( \n");
-            sb.append(filterString);
+            sb.append(adjustFilterString);
             sb.append(" )\n");
         }
         sb.append(")");
@@ -5587,5 +5590,84 @@ public class WorkOrderDAO extends BaseDAO {
 
 
         return getNestedConcatString(pkList, "'|'").toString();
+    }
+
+    private void getQueryStringWorkOrder(String aliasName, StringBuilder sb) {
+        List<String> columns = getWorkOrderColumnNames();
+        for (int i = 0; i < columns.size(); i++) {
+            String column = columns.get(i);
+            sb.append(aliasName).append(".").append(column);
+            
+            // Add comma and newline for all columns except the last one
+            if (i < columns.size() - 1) {
+                sb.append(", \n");
+            } else {
+                sb.append(" \n");
+            }
+        }
+    }
+
+    /**
+     * Returns the list of work order column names used in SQL queries.
+     * This is the single source of truth for all work order columns.
+     * 
+     * @return List of work order column names in the order they should appear in SQL
+     */
+    private List<String> getWorkOrderColumnNames() {
+        return Arrays.asList(
+            "PART_NUMBER", "PART_REVISION", "WORK_ORDER_STATUS", "PRIORITY", "SN_PATTERN",
+            "ADDDATE", "JOBDATE", "PROJECT", "CONTRACT", "SCH_COMPLETE_DATE", "PLANNER",
+            "SUBJOB_NUM", "CUSTOMER_ID", "WO_OFFSET", "PART_STD_COST", "ACTUAL_COST",
+            "TOTAL_INCURRED_COST", "WORK_ORDER_TYPE", "ACCT_CLASS_CODE", "CONFIG_EFF_DATE",
+            "BOM_CONFIG_ID", "PRODUCT_GROUP", "PRODUCT_SUBGROUP", "FRACAS_IDENTIFIER",
+            "WORK_SUPERVISOR", "TEMPLATE_ROUTE_CODE_USED", "TEMPLATE_ROUTE_REV_USED",
+            "TEMPLATE_ROUTE_NUMBER_USED", "WO_ROUTING_TEMPLATE", "WO_ROUTING_TEMPLATE_REV",
+            "WHO_MODIFIED_ROUTING", "DATE_MODIFIED_ROUTING", "ROUTING_FROM_HOST",
+            "MRP_ROUTE_REV", "REPAIR_NUMBER", "ROUTE_RELEASED", "PART_IS_ON_HOLD",
+            "PART_DESC", "WORK_ORDER_NOTE_MTSN", "TRACE_BY_SERIAL_NUMBER", "WO_SERIAL_COUNT",
+            "WAREHOUSE", "FACTORY_CODE", "ATTACHMENT_GRP", "PART_FAMILY", "COMM_REF_NUM",
+            "PART_CRITICALITY_CODE", "MSL_LEVEL", "UNIT_OF_MEASURE", "MANUFACTURING_PLAN_REQUIRED",
+            "PROJECT_ID", "TASK_ID", "PLANNING_GROUP", "TASK_NAME", "ALTERNATE", "LOT_CODE",
+            "PRIORITY_RATING", "PRIORITY_SEQUENCE", "HOST_WORK_ORDER_PRIORITY", "HOLD_STEP_ORDER",
+            "HOLD_STEP_ORDER_SUB", "SHOP_FLOOR_HEADER_MTSN", "SHOP_FLOOR_HEADER_ATTACH_GRP",
+            "SHOP_FLOOR_HEADER_ENABLE", "ROUTE_NUMBER", "PROJECT_DESC", "NEXT_OPERATION",
+            "LAST_OPERATION", "NEXT_OPERATION_STEP_ORDER", "NEXT_OPERATION_STEP_ORDER_SUB",
+            "CHANGE_COMMENTS_MTSN", "ATTACH_GRP_CHANGE_COMMENTS"
+        );
+    }
+
+    /**
+     * Adjusts the filterString to replace G_WORK_ORDERS table references with the specified alias
+     * for columns that exist in the getQueryStringWorkOrder method.
+     * This method uses the same centralized column list as getQueryStringWorkOrder.
+     * This fixes "multi-part identifier could not be bound" errors when using CTEs.
+     *
+     * @param aliasName The alias name to replace G_WORK_ORDERS with (e.g., "WO")
+     * @param filterString The original filter string containing table.column references
+     * @return The adjusted filter string with correct table aliases
+     */
+    private String adjustFilterStringTableAlias(String aliasName, String filterString) {
+        if (filterString == null || filterString.isEmpty()) {
+            return filterString;
+        }
+
+        // Use the same centralized column list as getQueryStringWorkOrder
+        List<String> workOrderColumns = getWorkOrderColumnNames();
+        
+        String adjustedFilterString = filterString;
+
+        // Replace G_WORK_ORDERS.COLUMN_NAME with aliasName.COLUMN_NAME for each work order column
+        for (String column : workOrderColumns) {
+            String originalReference = "G_WORK_ORDERS." + column;
+            String newReference = aliasName + "." + column;
+
+            // Case-insensitive replacement to handle different case variations
+            adjustedFilterString = adjustedFilterString.replaceAll(
+                    "(?i)" + originalReference.replace(".", "\\."),
+                    newReference
+            );
+        }
+
+        return adjustedFilterString;
     }
 }

@@ -613,7 +613,7 @@ public class ShopFloorService {
                 false, 0, showBatchOp, null, qOptions, loadOptions, exportingData,
                 userInfo.getLoginId(), customer, rStatus, effectiveStepSnSet);
 
-        List<WorkOrderOperationsResponseDTO> operationList = convertOperationListRawQueryResult(queryResult);
+        List<WorkOrderOperationsResponseDTO> operationList = convertOperationListRawQueryResult(queryResult, true);
 
         if(operationList != null) {
             logger.debug("TWJ-8149: Total Record Sending from WorkOrderDAO so far: " + operationList.size());
@@ -838,10 +838,10 @@ public class ShopFloorService {
         response.setList( newResponse );
     }
 
-    private List<WorkOrderOperationsResponseDTO> convertOperationListRawQueryResult(List<Object[]> queryResult) {
+    private List<WorkOrderOperationsResponseDTO> convertOperationListRawQueryResult(List<Object[]> queryResult, boolean isFromPaginationQuery) {
         List<WorkOrderOperationsResponseDTO> operationList = new ArrayList<>();
         for (Object[] element : queryResult) {
-            WorkOrderOperationsResponseDTO record = new WorkOrderOperationsResponseDTO(element);
+            WorkOrderOperationsResponseDTO record = new WorkOrderOperationsResponseDTO(element, isFromPaginationQuery);
             operationList.add(record);
         }
         return operationList;
