@@ -18,7 +18,7 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
   templateUrl: './routeCodeFindForm.html'
 })
 
-export class RouteCodeFindFormComponent implements OnInit {
+export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;
     @Input() previousState: string;
     @Input() launchExternalTypeList : string[] = [];
@@ -32,8 +32,8 @@ export class RouteCodeFindFormComponent implements OnInit {
     listGridInfo: FindFormGridInfo<any> = {};
     relationGridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
-    @ViewChild(FindFormGridComponent) findFormListGridComponent : FindFormGridComponent;
-    @ViewChild(FindFormGridComponent) findFormRelationGridComponent: FindFormGridComponent;
+    @ViewChild('listGrid') findFormListGridComponent : FindFormGridComponent;
+    @ViewChild('relationGrid') findFormRelationGridComponent: FindFormGridComponent;
     
     isBUOracleERPIntegrated?: boolean = false;
     partNumberMRUValues: string[];
@@ -279,14 +279,43 @@ export class RouteCodeFindFormComponent implements OnInit {
                 this.routeCodeRowData = this.listGridInfo.gridData[0];
                 this.loadRouteCodeStepOperations();
                 this.findFormComponent.navigateToListTab();
+                
+                // After navigating to list tab, ensure list grid is the active one in service
+                setTimeout(() => {
+                    this.ensureListGridIsActive();
+                }, 100);
             }
         });
     }
+    
+    // Helper method to ensure list grid is the active grid in the service
+    ensureListGridIsActive() {
+        if (this.findFormListGridComponent && this.findFormListGridComponent.dataGrid) {
+            this.findFormListGridComponent.findFormService.setGridInstance(this.findFormListGridComponent.dataGrid);
+            this.findFormListGridComponent.findFormService.setGridInfo(this.listGridInfo);
+        }
+    }
 
     routeCodeGridClickOK() {
-        this.onOkClicked.emit(this.findFormListGridComponent.getSelectedRows())
+        // Ensure we're getting the selection from the list grid (first grid), not the relation grid
+        if (this.findFormListGridComponent) {
+            this.onOkClicked.emit(this.findFormListGridComponent.getSelectedRows());
+        }
         this.findFormComponent.hideFindForm();
     }
+    
+    // Override the default button behavior to ensure we use the correct grid
+    ngAfterViewInit() {
+        // After view init, ensure the list grid is registered with the service for button operations
+        setTimeout(() => {
+            if (this.findFormListGridComponent && this.findFormListGridComponent.dataGrid) {
+                // Re-register the list grid as the primary grid for button operations
+                this.findFormListGridComponent.findFormService.setGridInstance(this.findFormListGridComponent.dataGrid);
+                this.findFormListGridComponent.findFormService.setGridInfo(this.listGridInfo);
+            }
+        }, 500);
+    }
+
 
     routeCodeGridClickCancel() {
         this.findFormComponent.hideFindForm();
@@ -399,11 +428,20 @@ export class RouteCodeFindFormComponent implements OnInit {
         return this.angularDataService.getInterFaceProfile(params);
     }
 
+    // Also ensure list grid is active when form is shown
     showFindForm(currentBusinessUnitOnly?: boolean, multiSelect?: boolean) {
         this.clearFields();
         this.findFormComponent.showFindForm();
         this.currentBusinessUnitOnly = currentBusinessUnitOnly;
         this.multiSelect = multiSelect ? multiSelect : false;
+        
+        // Ensure the list grid is the active grid in the service after showing the form
+        setTimeout(() => {
+            if (this.findFormListGridComponent && this.findFormListGridComponent.dataGrid) {
+                this.findFormListGridComponent.findFormService.setGridInstance(this.findFormListGridComponent.dataGrid);
+                this.findFormListGridComponent.findFormService.setGridInfo(this.listGridInfo);
+            }
+        }, 600);
     }
 
     isOkDisable() {

@@ -1299,4 +1299,19 @@ public class CustomDataCaptureController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/dataCapture/findElementsPagination", method = RequestMethod.PUT)
+    public @ResponseBody FindCustomElementsResponseDTO findElementsPagination(@RequestBody FindCustomElementsRequestDTO request){
+        FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = customDataCaptureService.findCutomElementsPagination(request);
+            }
+        } catch (Exception e) {
+            response = new FindCustomElementsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

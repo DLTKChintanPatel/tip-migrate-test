@@ -47,6 +47,10 @@ import {ValueChangedEvent} from "devextreme/ui/text_box";
 import { AgentsInfoRequestDTO } from '../../common/dataservice/dto/agentsInfoRequestDTO.model';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RICriteriaRequestDTO } from '../../common/dataservice/dto/rICriteriaRequestDTO.model';
+import { ReceivingInspectionListService } from './receivingInspectionList/receivingInspectionList.service';
+import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { isNullOrUndefined } from '../../utils/objectUtils';
+import { map } from 'rxjs/operators';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -171,7 +175,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     constructor( public receivingInspectionService: ReceivingInspectionService,  public receivingInspectionDomain : ReceivingInspectionDomain, 
-        public notificationService: NotificationService, public tipShardService: TipSharedService) {
+        public notificationService: NotificationService, public tipShardService: TipSharedService,
+        public receivingInspectionListService: ReceivingInspectionListService) {
         super('receivingInspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, false);
     }
 
@@ -348,11 +353,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     allowPrev() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited ; 
     }
 
     allowNext() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length - 1 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited ; 
     }
 
     allowLast() {
@@ -1695,12 +1700,28 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openSourceCreateModal() {
-        this.findFormLoaded.tipsourcecreate = true;
+        // Force component unload/reload to ensure fresh state
+        this.sourceCreateModal.componentLoaded = false;
+        this.findFormLoaded.tipsourcecreate = false;
+        
+        // Allow DOM to update before reloading
         setTimeout(() => {
-        this.sourceCreateModal.loadComponent().then(element => {
-            element.openSourceCreateModal();
-            })
+            this.findFormLoaded.tipsourcecreate = true;
+            this.sourceCreateModal.componentLoaded = true;
+            
+            // Additional timeout to ensure component initialization completes
+            setTimeout(() => {
+                this.sourceCreateModal.loadComponent().then(element => {
+                    element.openSourceCreateModal();
+                });
+            }, 50);
         }, 0);
+    }
+
+    closeSourceCreateModal() {
+        // Properly cleanup the source create modal component
+        this.sourceCreateModal.componentLoaded = false;
+        this.findFormLoaded.tipsourcecreate = false;
     }
 
     siCreateCallback(siData) {
@@ -1710,6 +1731,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             this.domain.receivingInspectionListData = [ siData ];
         }
         this.domain.currentRIIndex = this.domain.currentRIIndex || this.domain.currentRIIndex === 0 ? this.domain.currentRIIndex + 1 : 0;
+        
+        // Properly cleanup the source create modal after SI creation
+        this.closeSourceCreateModal();
+        
         this.domain.dispatchEvent('ADD_SI_RECORD', siData);
     }
 
@@ -1775,13 +1800,106 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         ($(this.riProcessReportModal.nativeElement) as any).modal('show');
     }
 
-    downloadReport() {
-        if (this.validateRequestData()) {
-            let fields = this.prepParamsForReport();
-            if (fields.risnList && fields.risnList.length > 0) {
-                this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: fields});
+    async downloadReport() {
+        if (await this.validateReportRequestData()) {
+            const reportParams = await this.prepParamsForReport();
+            if (reportParams.risnList && reportParams.risnList.length > 0) {
+                this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: reportParams});
             }
         }
+    }
+
+    async loadListForRiReportDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
+        if (!isNullOrUndefined(qsource) && qsource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(params);
+        } 
+        this.domain.lastQuery = params;
+        if (params) {       
+            if(!isNullOrUndefined(downloadReport) && downloadReport) {
+                params.exportingData = true;
+            } else {
+                params.exportingData = false;
+            }
+            params.requireTotalCount = true;
+            
+            return firstValueFrom(this.receivingInspectionListService.queryRIList(params)).then((response)=>{
+                if(response){
+                    if (response.message && response.messageType != "INFO") {
+                        this.tipShardService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return Promise.resolve({
+                            "data":       [],
+                            "totalCount": 0
+                        });
+                    } else {
+                        if (response.message) {
+                            this.tipShardService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                        if (downloadReport) {
+                            this.domain.riListForDownload = response.riRecords ?? [];
+                        }
+                        return Promise.resolve({
+                            "data": response.riRecords ?? [],
+                            "totalCount": response.totalCount
+                        });
+                    }
+                }
+            });         
+        }
+    }
+
+    async prepParamsForReport(): Promise<any> {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (params.reportOption == "selectedCurRi") {
+            params.risnList = [];
+            params.risnList.push(this.domain.currentSelectedRI.risn);
+        } 
+        return params;
+    }
+
+    async validateReportRequestData(): Promise<boolean> {
+        const reportOption = this.processReport.reportOption;
+        const isPrintCurrentRecord = reportOption == "selectedCurRi";
+        const isPrintSelectedRecords = reportOption == "selectedRi";
+        const isPrintAllRecords = 
+            reportOption == "allRiInCurQuery" || 
+            reportOption == "listOfAllRi";
+        const noCurrentRecord = !this.domain.currentSelectedRI?.risn;
+        const selectedRows = this.domain.getAllSelectedListRows();
+        const noSelectedRows = !selectedRows?.length;
+        const noGridData = !this.domain.gridStateInfo?.totalCount;
+
+        if ((noCurrentRecord && isPrintCurrentRecord) || (noSelectedRows && isPrintSelectedRecords)) {
+            this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (noGridData && isPrintAllRecords) {
+            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if(isPrintCurrentRecord){
+            return true;
+        }
+
+        await this.loadListForRiReportDownload(this.domain.lastQuery, undefined, true);
+        if (isPrintSelectedRecords) {
+            this.domain.riListForDownload = this.domain.getAllSelectedListRows().filter(row =>
+                this.domain.riListForDownload.some(ch => ch[this.domain.getKeyName()] == row[this.domain.getKeyName()]));
+            if (!this.domain.riListForDownload?.length) {
+                this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        }
+
+        this.processReport.risnList = [...new Set(this.domain.riListForDownload.map(ri => ri.risn))];
+
+
+        return true;
+    }
+
+    async emailReport() {
+        const reportParams = await this.prepParamsForReport();
+        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: reportParams});
     }
 
     showReversalCommentModalAndReverseInspection() {

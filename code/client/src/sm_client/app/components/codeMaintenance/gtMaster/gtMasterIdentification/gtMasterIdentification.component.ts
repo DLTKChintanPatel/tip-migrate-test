@@ -51,6 +51,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     currentScreenName: string;
     tabViewOnly: boolean;
     receiving: boolean;
+    oldPartNumber: string;
     criticalView: TipQaUiElement[];
     poDetailView: TipQaUiElement[];
     contractView: TipQaUiElement[];
@@ -231,8 +232,10 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         super.activate();
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.oldPartNumber = this.domain.gtMaster.partNumber;
         } else if (this.domain.newRecord == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
             this.domain.gtMaster = {};
+            this.oldPartNumber = "";
         }
 
         this.domain.gtMaster.storageTypeList = this.getStorageTypeList();
@@ -2311,6 +2314,8 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         if (lodash.size(selectedRow)) {
             this.partInfoFromItemMaster(selectedRow[0]);
             this.dataModified();
+            // Fetch custom data for the selected part number
+           this.loadPartNumberDetails(selectedRow[0].partNumber);
         }
     }
 
@@ -2630,26 +2635,51 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     lookupPartNumber () {
         if (this.domain.gtMaster && this.domain.gtMaster.partNumber) {
+            this.loadPartNumberDetails(this.domain.gtMaster.partNumber);
+        } else {
+            this.partInfoFromItemMaster({});
+            this.oldPartNumber = "";
+        }
+    }
+
+    loadPartNumberDetails(partNumber: string) {
+        if(this.oldPartNumber != partNumber) {
+            this.oldPartNumber = partNumber;
             let params: ItemMasterRequestDTO = {
-                "partNumber":   this.domain.gtMaster.partNumber,
-                "businessUnit": this.userData.businessUnit
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             this.gtMasterIdentificationService.getItemMaster(params)
                 .subscribe(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else {
-                        this.partInfoFromItemMaster(data.itemMaster);
+                    if(data?.itemMaster) {
+                        this.partInfoFromItemMaster(data?.itemMaster);
+                        // Handle flowable custom elements if they exist
+                        if (data.flowableCustomElements && data.flowableCustomElements.length > 0) {
+                            this.flowItemMasterCustomDataToGTRec(data.flowableCustomElements);
+                        }
                     }
                 });
-        } else {
-            this.partInfoFromItemMaster({});
         }
     }
 
     partInfoFromItemMaster(partNumberInfo: any) {
         this.domain.gtMaster.partNumber = partNumberInfo.partNumber;
         this.domain.gtMaster.partRevision = partNumberInfo.partRevision;
+    }
+
+    flowItemMasterCustomDataToGTRec(flowableCustomElementsData) {
+        let customElementIdArray = [];
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    customElementIdArray.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
+        
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, true, true);
     }
 
     showWarningMessage(message: string) {

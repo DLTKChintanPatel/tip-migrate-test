@@ -1,12 +1,9 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "../../appEvent/event.queue.service";
 import { Correct } from "../../common/dataservice/domain/correct.model";
 import { CorrectiveActionResponseDTO } from "../../common/dataservice/dto/correctiveActionResponseDTO.model";
-import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.model";
 import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
-import { CaProcessQueryParams } from "./caList/caList.component";
 import { CaTypeRptTypeRel } from "../../common/dataservice/domain/caTypeRptTypeRel.model";
 import { GFracasIdentifier } from "../../common/dataservice/domain/gFracasIdentifier.model";
 import { GPartCriticality } from "../../common/dataservice/domain/gPartCriticality.model";
@@ -25,10 +22,11 @@ import { CalineD } from "../../common/dataservice/domain/calineD.model";
 import { CalineCls } from "../../common/dataservice/domain/calineCls.model";
 import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
 import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
-import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
 import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
+import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
+import { UserData } from "../../common/user/user";
 
 export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" 
                         | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED" | "TIP_POPUP_OK_CLICKED" | "RECORD_REFRESHED"
@@ -86,15 +84,9 @@ export interface ExtendedCaRecord extends Correct {
 @Injectable({
     providedIn: "root"
 })
-export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any> implements DomainInterface{
-    userData: any;
-    currentGridResults: CAListResultDTO[];
-    originalCaGridData: CAListResultDTO[];
-    selectedListRow: CAListResultDTO;
-    allSelectedListRows: CAListResultDTO[];
-    currentCaRecordIndex: number;
+export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,CADomainEvents> implements DomainInterface{
+    userData: UserData;
     headerInfo: CaProcessHeaderInfo;
-    originalCurrentSelectedRow: CAListResultDTO;
     caPwadmin: CaPwadmin;
     lockedSn: number;
     lockedByOther: boolean;
@@ -115,7 +107,6 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     memoMap: Map<any, any>;
     amIdentificationParams: any;
     allowPreviousModule: boolean;
-    gridList: CAListResultDTO[];
     reassignEnabled: any;
     caReturnState: string;
     relatedCaTypeAllowsEdit: any;
@@ -123,9 +114,6 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
 	pwadminLoaded: Promise<any>;
 	isCAFromAM: boolean;
     showDetailed: boolean;
-    qfQuery: QueryBuilderQueryType;
-    query: CaProcessQueryParams;
-    startMs: number;
     updateCaType: () => void;
 	caReturnStateCasn: any;
 	factoryListCache: any;
@@ -146,15 +134,14 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     nextRowIndex: number = -1;
     reverseComments: string;
     stateToReturnFromParent: string = null;
-   
+    lastQuery: QueryBuilderQueryType = {};
+    qfQuery: QueryBuilderQueryType;
+    private readonly KEY_NAME = 'compositeKey';
     
     constructor () {
         super();
         this.userData = {};
-        this.currentGridResults = [];
-        this.originalCaGridData = [];
         this.headerInfo = {};
-        this.currentCaRecordIndex = 0;
         this.lockedByOther = false;
         this.lockedSn = 0;
         this.caPwadmin = null;
@@ -178,29 +165,33 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     }
 
     clear () {
-        //this.setCAList({});
-        //this.setDomainData({});
+        this.clearDomainData();
+        this.initGridStateInfo();
+    }
+
+    clearDomainData(): void {
         this.isStateFromCaUIConfig = false;
         this.caData = {};
         this.userHasEditAccess = false;
         this.allAttachmentBarSettings = [];
         this.allAttachmentBarComponents = [];
-        this.currentGridResults = [];
-        this.originalCaGridData = [];
-        this.currentCaRecordIndex = 0;
         this.clearMemoText();
         this.showDetailed = false;
         this.popupCodeSetupData = null;
         this.processEnabled = false;
-    } 
+    }
 
     clearMemoText () {
         this.memoMap = new Map();
     }
 
-    // dumpToLog () {
-    //     $log.info( 'apDomain ', AP.get( this ) );
-    // }
+    initGridStateInfo() {
+		this.resetGridStateInfo(this.getKeyName());
+    }
+
+    getKeyName(): string {
+        return this.KEY_NAME;
+    }
 
     setAmIdentificationParams( data ) {
         this.amIdentificationParams = data;
@@ -229,32 +220,6 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
 
     getCaRecord () {
         return this.caData.caResults;
-    }
-
-    // Object that holds the current selected grid row data
-    getSelectedListRow () {
-        return this.selectedListRow;
-    }
-
-    setSelectedListRow ( selectedListRow ) {
-        this.selectedListRow = selectedListRow;
-    }
-
-    // Object that holds the current list grid data
-    setCurrentGridResults ( results ) {
-        this.currentGridResults = results;
-    }
-
-    getCurrentGridResults () {
-        return this.currentGridResults;
-    }
-
-    setGridResults(results) {
-        this.gridList = results;
-    }
-
-    getGridResults() {
-        return this.gridList;
     }
 
     // users PwAdmin security priv information
@@ -383,5 +348,4 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
     }
-
 }

@@ -345,27 +345,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         this.chTypeObject = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
                         this.chRecord = this.chData.chRecord;
                         this.setHeaderInfo( this.chRecord);
-                        // let row = {
-                        //     "chSupplier":    this.chRecord.chSupplier,
-                        //     "siteCode":      this.chRecord.siteCode,
-                        //     "chNumber":      this.chRecord.chnumber,
-                        //     "chType":        this.chRecord.chType,
-                        //     "chStatus":      this.chRecord.chStatus,
-                        //     "chPartNumber":  this.chRecord.chPn,
-                        //     "chDateCreated": this.chRecord.chDateCreat,
-                        //     "chDateClosed":  this.chRecord.chDateCls,
-                        //     "chSummary":     this.chRecord.chSummary,
-                        //     "chPo":          this.chRecord.chPo,
-                        //     "chLn":          this.chRecord.chLn,
-                        //     "releaseNum":    this.chRecord.releaseNum,
-                        //     "isChViewOnly":  true
-                        // };
-
-                        // this.domain.setChList( [] );
-                        // this.domain.currentGridResults = [];
-                        // this.domain.currentChRecordIndex = 0;
-                        // this.domain.setSelectedListRow( row );
-                        this.updateWithChRecord(this.chRecord); // TESTING THIS
                         if (this.goToApprovals) {
                             this.tipSharedService.uiRouter.stateService.go("app.complainthandling.chapprovals", {});
                         } else {
@@ -655,6 +634,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         if (message) {
                             this.handleValidationErrors(message);
                         } else {
+                            if (this.domain.isChCreating) {
+                                this.domain.isGridUninitializedAfterRecordCreation = true;
+                            }
                             this.getChRecordInfo(data).then(() => {
                                 //Can not save cutom element data without CHSN
                                 this.saveCustomElementsData();
@@ -688,26 +670,18 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 } else {
                     let self = this;
                     self.dataLoading = true;
-                    if (this.chRecord.chsn) {
-                        this.domain.setChData(chData);
-                        this.chRecord = chData.chRecord;
-                        this.updateWithChRecord(this.chRecord);
-                        this.formatDate();
-                    } else {
-                        this.domain.setChData(chData);
-                        this.chRecord = chData.chRecord;
-                        this.addNewChRecord(this.chRecord);
-                        this.formatDate();
-                    }
+                    this.domain.setChData(chData);
+                    this.chRecord = chData.chRecord;
+                    this.setHeaderInfo(this.chRecord);
+                    this.formatDate();
                     this.setAccess();
                     this.enableDisableFields();
                     // this.disableChQtyFldIfSerialized();
 
                     if (this.domain.isChUpdating) {
                         this.updateViews();
-                        this.domain.isChUpdating = false;
+                        this.resetEditFlags();
                         this.isChUpdating = false;
-                        this.domain.isChCreating = false;
                         this.domain.setChType("");
                         this.domain.setChTypeObject({});
                         this.paDateCheckedStatus = null;
@@ -734,8 +708,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     cancelData(): void {
         this.chRecord = this.chData.chRecord = lodash.cloneDeep(this.chRecordOrig);
-        this.domain.isChUpdating = false;
-        this.domain.isChCreating = false;
+        this.resetEditFlags();
         this.updateViews();
         // this.$state.go('app.nonconformance.chlist');
         super.navigateToPage('chlist');
@@ -976,7 +949,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     clickOkOnTraceModal(): void {
         // this.isTraceBySerial = isSerialized? isSerialized : false;
-        this.setDomainTracebility();
         if (this.isTraceBySerial) {
             this.createSerial();
         } else {
@@ -1022,10 +994,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         if (this.chRecord && this.chRecord.chStatus == "NEW" && this.chRecord.chsn > 0) {
             return true;
         }
-    }
-
-    setDomainTracebility(): void {
-        this.domain.setIsChSerialized(this.isTraceBySerial as boolean);
     }
 
     traceBySerialOk(): void {
@@ -2581,6 +2549,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+                this.resetEditFlags();
                 this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
             });
         }
@@ -2614,8 +2583,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     }
                     if (!transitionInfo.goingToState.includes('chidentification') && this.domain.isChCreating) {
                         this.domain.clearRecordSpecificDomainData();
-                        this.domain.isChUpdating = false;
-                        this.domain.isChCreating = false;
+                        this.resetEditFlags();
                         super.emptyHeaderInfo();
                     }
                     //this.domain.lockedByOther = false;

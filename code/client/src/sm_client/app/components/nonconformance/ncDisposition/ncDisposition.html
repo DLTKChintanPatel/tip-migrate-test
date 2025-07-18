@@ -1026,10 +1026,3 @@
             class="glyphicon glyphicon-info-sign show-pointert" (click)="openNonconformance(options.rowIndex)"></i>
     </div>
 </ng-template>
-
-<tip-nc-type-list-modal 
-    #ncTypeListModal 
-    [lang]="vari[0]" 
-    *ngIf="ncTypeListModal.componentLoaded" 
-    (onOkClicked)="createChildNc($event)"
-></tip-nc-type-list-modal>

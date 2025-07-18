@@ -30,7 +30,7 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
     smRecords: SupplierListResultDTOExt;
     smPwadmin: SrPwadmin;
     dmPwadmin: DmPwadmin;
-    query: QueryBuilderQueryType;
+    lastQuery: QueryBuilderQueryType;
     currentSiteCode: string;
     supplierSelected: boolean;
     supplierReadOnly: boolean;
@@ -65,7 +65,7 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
         this.smRecords = {};
         this.smPwadmin = {};
         this.dmPwadmin = {};
-        this.query = {};
+        this.lastQuery = {};
         this.currentSiteCode = null;
         this.supplierSelected = true;
         this.supplierReadOnly = false;
@@ -158,11 +158,11 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
     }
 
     setQuery(query: QueryBuilderQueryType): void {
-        this.query = query;
+        this.lastQuery = query;
     }
 
     getQuery(): QueryBuilderQueryType {
-        return this.query;
+        return this.lastQuery;
     }
 
     getCurrentSiteCode(): string {
@@ -179,11 +179,9 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
 
     setCurrentSupplier(currentSupplier: SupplierListResultDTOExt) {
         this.currentSupplier = currentSupplier;
-        if (this.currentSupplier) {
-            this.setCurrentSupplierNumber(this.currentSupplier.supplier);
-            this.setSupplierBusinessUnit(this.currentSupplier.businessUnit);
-            this.setCurrentSiteCode(this.currentSupplier.siteCode);
-        }
+        this.setCurrentSupplierNumber(this.currentSupplier?.supplier);
+        this.setSupplierBusinessUnit(this.currentSupplier?.businessUnit);
+        this.setCurrentSiteCode(this.currentSupplier?.siteCode);
     }
 
     setCurrentSupplierNumber(supplierNumber: string): void {

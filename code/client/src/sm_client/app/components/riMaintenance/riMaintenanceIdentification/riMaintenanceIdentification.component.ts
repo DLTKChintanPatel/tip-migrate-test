@@ -33,13 +33,21 @@ import { PartCriticalityFindFormComponent } from '../../common/findFormAngular/p
 import { PartFamilyFindFormComponent } from '../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
 import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
+import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
+import { firstValueFrom } from 'rxjs';
+import { PartNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model';
+import { RiCustomDataSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCustomDataSaveRequestDTO.model';
+import { NcCustomElementDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncCustomElementDataDTO.model';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { AttachmentModuleName } from '../../baseComponent.controller';
+import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html'
@@ -63,6 +71,11 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     receiving: boolean;
     updating: boolean;
     focusId:string;
+    supplierFieldReadOnly: boolean;
+    customDataDivArray: string[];
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    loadedPartNumber: string;
 
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
@@ -180,12 +193,18 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.riMaintenanceService = riMaintenanceService;
         this.domain = riMaintenanceDomain;
         this.riParametersDomain = riParametersDomain;
+        
+        // Initialize custom elements properties
+        this.customDataDivArray = [];
+        this.hasCustomElement = false;
+        this.isCustomElementUpdated = false;
        
     }
    
     ngOnInit(): void {
         super.onInit();
         this.isFromRiUIConfig = false;
+        this.supplierFieldReadOnly = false;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
@@ -198,41 +217,63 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.riIdentRec.riRecord) || this.domain.riIdentRec.riRecord.inspStatus != 'W' || !this.editAccessBasedOnModuleSetup);
 
         this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_RECORD_CHANGED", (event) => {
-            this.initializeRiIdentificationFields();
+            this.isSupplierFieldReadOnly().then(() => {
+                this.initializeRiIdentificationFields(!this.domain.isRecordSaving, true);
+            	this.domain.isRecordSaving = false;
+            })
         });
        
         this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_INITIALIZE_LAYOUT", (event) => {
-            this.initializeUILayout();
+            this.initializeUILayout(true);
         });
         
         this.subscribeToEventQueueService(this.domain, "CANCEL_RI_MAINTENANCE_CHANGES", (event) => {
-            this.initializeUILayout();
+            this.initializeRiIdentificationFields(true, true);
             this.loadRiComment();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_RECORD_SAVED", (event) => {
+            try {
+                if (this.hasCustomElement && this.domain.customElementData) {
+                    this.saveCustomElementsData().then(() => {
+                        this.domain.isRecordSaving = false;
+                    }).catch((error) => {
+                        console.error('Error saving custom elements:', error);
+                        this.domain.isRecordSaving = false;
+                    });
+                } else {
+                    this.domain.isRecordSaving = false;
+                }
+            } catch (error) {
+                console.error('Error in custom element save process:', error);
+                this.domain.isRecordSaving = false;
+            }
         });
        
 
         this.subscribeToEventQueueService(this.domain, "RI_SETUP_LOADED", (event) => {
-            this.initializeUILayout();
+            this.initializeUILayout(true);
             
         });
        
         this.subscribeToEventQueueService(this.domain, "CANCEL_RI_PARAMETERS_CHANGES", (event) => {
-            this.initializeUILayout();
+            this.initializeUILayout(true);
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             
         });
     
         this.subscribeToEventQueueService(this.domain, "CREATE_RI_PARAMETER_REVISION", (event) => {
-            this.initializeUILayout();
+            this.initializeUILayout(true);
             
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_RI_MAINTENANCE_CHANGES", (event) => {
-            this.initializeUILayout();
+            this.initializeUILayout(true);
             
         });
-        this.initializeUILayout();
+
+        this.initializeUILayout(true);
 
         let customerNamePromise: Promise<String> = Promise.resolve(
             isNullOrUndefined(this.domain.modifiedRiIdentRec.riRecord.customerName) || this.stateParams.createNewRecord ? 
@@ -244,7 +285,9 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         customerNamePromise.then((customerName) => {
             this.domain.modifiedRiIdentRec.riRecord.customerName = customerName;
             if (this.domain.recordNew || !this.objectIsEmpty(this.domain.currentSelectedRI)) {
-                this.initializeRiIdentificationFields();
+                this.isSupplierFieldReadOnly().then(() => {
+                    this.initializeRiIdentificationFields(!this.domain.recordNew, true);
+                })
             }
     
             if (this.stateParams?.focusId) {
@@ -257,14 +300,19 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "infoDrillDown": true
             };
         });
+        this.loadedPartNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
     }
     ngOnDestroy(): void {
        super.onDestroy();
     }
 
-    initializeRiIdentificationFields() {
+    initializeRiIdentificationFields(shouldLoadCustomElement: boolean, shouldLoadCustomElementData: boolean) {
         this.domain.isFieldsReadOnly = !this.domain.recordNew && (this.domain.isScreenReadOnly || this.domain.isRecordInactive());
-        this.initializeUILayout();
+        this.initializeUILayout(shouldLoadCustomElement).then(() => {
+            if(shouldLoadCustomElementData) {
+                this.loadCustomElementsData();
+            }
+        });
     }
 
     actuallyCreateNewRecord(createInspOrigin): Promise<String> {
@@ -333,8 +381,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         }
     }
 
-    initializeUILayout() {
-        this.loadLayout().then(()=>{
+    initializeUILayout(shouldLoadCustomElements: boolean) {
+        return this.loadLayout(shouldLoadCustomElements).then(()=>{
             this.initUISortingOptions();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.RIDrawerView);
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
@@ -348,6 +396,418 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 this.enableDisableFields();
             }
         });
+    }
+
+    loadCustomElements(isFieldReadOnly = false) {
+        let params = {
+            "moduleFk":     1,
+            "moduleRev":    this.domain.riSetup.risetupSn,
+            "moduleSn":     this.domain.riSetup.risetupSn,
+            "businessUnit": this.userData.businessUnit,
+            "moduleName":   "RI",
+            "screenName":   "receivingInspectionIdentification"
+        };
+        this.domain.customElementData = {};
+        if (params.moduleFk && params.moduleRev && params.moduleRev != 0) {
+            return firstValueFrom(this.riMaintenanceService.getAllCustomElements(params)).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.customDataDivArray = [];
+                    if (data.elements && data.elements.length > 0) {
+                        this.hasCustomElement = true;
+                        this.isCustomElementUpdated = false;
+                        for (let i = 0; i < data.elements.length; i++) {
+                            data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.elements[i], isFieldReadOnly);
+                            this.RIDrawerView.push(data.elements[i]);
+                            this.customDataDivArray.push(data.elements[i].id);
+                        }
+                    }
+                }
+                return new Promise<any>((resolve) => { resolve([]) })
+            });
+        } else {
+            return new Promise<any>((resolve) => { resolve([]) })
+        }
+    }
+
+    loadCustomElementsData() {
+        let elementIdList = [];
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
+
+        let risn = null;
+        let businessUnit = null;
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn) {
+            risn = this.domain.modifiedRiIdentRec.riRecord.risn;
+            businessUnit = this.domain.modifiedRiIdentRec.riRecord.businessUnit;
+        } else if (this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.risn) {
+            risn = this.domain.riIdentRec.riRecord.risn;
+            businessUnit = this.domain.riIdentRec.riRecord.businessUnit;
+        }
+
+        this.clearCustomDataElementValues(this.lookUpUIElementById);
+
+        if (risn != null && elementIdList.length > 0) {
+            let params = {
+                "elementId":    elementIdList,
+                "risn":         risn,
+                "screenName":   "receivingInspectionIdentification",
+                "businessUnit": businessUnit
+            };
+            return this.riMaintenanceService.getSavedCustomElementDataForRi(params).subscribe(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.customElementsData && data.customElementsData.length > 0) {
+                        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(data.customElementsData);
+                        this.assignCustomDataToElement(data.customElementsData, false, null, false);
+                    } else {
+                        // Try to flow data from item master if we have a part number
+                        let partNumber = null;
+                        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.partNumber) {
+                            partNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
+                        } else if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.partNumber) {
+                            partNumber = this.domain.currentSelectedRI.partNumber;
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    saveCustomElementsData() {
+        let dataToSave: NcCustomElementDataDTO[] = this.createCustomElemenetDataDto();
+        return new Promise((resolve, reject) => {
+            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn) {
+                let params: RiCustomDataSaveRequestDTO = {
+                    "customElementsData": dataToSave,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "risn":               this.domain.modifiedRiIdentRec.riRecord.risn,
+                    "screenName":         "receivingInspectionIdentification"
+                };
+                this.riMaintenanceService.saveCustomElementDataForRi(params).subscribe(data => {
+                    let message = data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    this.initializeRiIdentificationFields(true, true);
+                    resolve([]);
+                });
+            } else {
+                resolve([]);
+            }
+        });
+    }
+
+    updateCustomElementValidations(self) {
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key).isCustomElement) {
+                    if (this.name == "riMaintenanceIdentification") {
+                        if (this.lookUpUIElementById.get(key).orignalCanFlowOver != this.lookUpUIElementById.get(key).canFlowOver) {
+                            this.lookUpUIElementById.get(key).orignalCanFlowOver = this.lookUpUIElementById.get(key).canFlowOver;
+                            this.isCustomElementUpdated = true;
+                        }
+                        if (this.lookUpUIElementById.get(key).orignalIsLocked != this.lookUpUIElementById.get(key).isLocked) {
+                            this.lookUpUIElementById.get(key).orignalIsLocked = this.lookUpUIElementById.get(key).isLocked;
+                            this.isCustomElementUpdated = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    prepareElementToDisplay(elementToView, isFieldReadOnly = false) {
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        isFieldReadOnly = isFieldReadOnly || this.isFromRiUIConfig || this.domain.isScreenReadOnly;
+        elementToView.isReadOnly = isFieldReadOnly;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+
+        if (this.name == "riMaintenanceIdentification") {
+            elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+            elementToView.isLocked = elementToView.isLocked === "T" ? true : false;
+            elementToView.orignalCanFlowOver = lodash.cloneDeep(elementToView.canFlowOver);
+            elementToView.originalIsLocked = lodash.cloneDeep(elementToView.isLocked);
+        }
+
+        if (!this.domain.customElementData[elementToView.elementId]) {
+            this.domain.customElementData[elementToView.elementId] = '';
+        }
+
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (var key in lData) {
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim().length > 0 ? element.trim() : element;
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
+            }
+        }
+
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
+            elementToView.attachmentSaveEvent = this.attachmentModifiedCustomElement.bind(this, elementToView);
+        }
+
+        elementToView.dataSource = this.domain.customElementData;
+        elementToView.bindValue = elementToView.elementId;
+        elementToView.ngChangeEvent = this.valueChanged.bind(this);
+    }
+
+    clearCustomDataElementValues(lookUpUIElementById) {
+        if (lookUpUIElementById) {
+            for (let key of lookUpUIElementById.keys()) {
+                if (lookUpUIElementById.get(key) && lookUpUIElementById.get(key).isCustomElement) {
+                    let elementId = lookUpUIElementById.get(key).elementId;
+                    switch (lookUpUIElementById.get(key).elementType) {
+                        case 'input':
+                        case 'checkbox':
+                        case 'dropdown':
+                        case 'radiogroup':
+                            this.domain.customElementData[elementId] = '';
+                            break;
+                        case 'datetimepicker':
+                        case 'datetimewithstamp':
+                            this.domain.customElementData[elementId] = null;
+                            break;
+                        default:
+                            this.domain.customElementData[elementId] = '';
+                            break;
+                    }
+                }
+            }
+        }
+    }
+
+    assignCustomDataToElement(dataFromDb, validationOnly?: boolean, moduleName?: string, isFromOtherModule?: boolean): any {
+        let customElementData = validationOnly ? {} : this.domain.customElementData;
+        if (dataFromDb && dataFromDb.length > 0) {
+            for (let i = 0; i < dataFromDb.length; i++) {
+                for (let key of this.lookUpUIElementById.keys()) {
+                    let value = this.lookUpUIElementById.get(key);
+                    if (dataFromDb[i].elementId == value.elementId) {
+                        switch (value.elementType) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'receiverInterface':
+                                // For flowable custom elements, use textValue; for saved data, use elementValue
+                                let valueToSet = dataFromDb[i].textValue || dataFromDb[i].elementValue;
+                                customElementData[dataFromDb[i].elementId] = valueToSet;
+                                console.log(`Setting dropdown custom element ${dataFromDb[i].elementId} to value: ${valueToSet}`);
+                                break;
+                             case 'radiogroup':
+                                customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if (dataFromDb[i].textMtsn) {
+                                    value.memoTextOriginal = null;
+                                    if (validationOnly) {
+                                        customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                    } else {
+                                        if (isFromOtherModule) {
+                                            let params = {
+                                                "businessUnit": this.userData.businessUnit,
+                                                "moduleType":   moduleName,
+                                                "rStatus":      'A',
+                                                "mtsn":         dataFromDb[i].textMtsn
+                                            };
+                                            this.riMaintenanceService.getMemoText(params).subscribe(data => {
+                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                            });
+                                        } else {
+                                            let params = {
+                                                "businessUnit": this.userData.businessUnit,
+                                                "moduleType":   "RI",
+                                                "rStatus":      'A',
+                                                "mtsn":         dataFromDb[i].textMtsn
+                                            };
+                                            this.riMaintenanceService.getMemoText(params).subscribe(data => {
+                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                            });
+                                        }
+                                        if (value.textMtsn !== undefined) {
+                                            value.textMtsn = dataFromDb[i].textMtsn;
+                                        }
+                                    }
+                                } else {
+                                    customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue || dataFromDb[i].elementValue || "";
+                                    value.memoTextOriginal = null;
+                                }
+                                // Handle attachments if present
+                                if (dataFromDb[i].attachmentGrp && value.attachmentSettings) {
+                                    if ( !validationOnly ) {
+                                        if (isFromOtherModule) {
+                                            this.copyAttachmentFromSourceModuleToDestModule(moduleName as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                                "NC", this.userData.businessUnit).then(data => {
+                                                value.attachmentSettings.attachmentGrp = data;
+                                            });
+                                        } else {
+                                            value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        }
+                                    }
+                                } else if(value.attachmentSettings) {
+                                    value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                                                }
+                                break;
+                            case 'number':
+                                customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue || dataFromDb[i].elementValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                            case 'datetimepicker':
+                            case 'datetimewithstamp':
+                                let dateValue = dataFromDb[i].dateValue || dataFromDb[i].elementValue;
+                                if (dateValue) {
+                                    // Use frmtDateToDate if available, otherwise new Date
+                                    customElementData[dataFromDb[i].elementId] = typeof dateValue === 'string' ? new Date(dateValue) : dateValue;
+                                } else {
+                                    customElementData[dataFromDb[i].elementId] = null;
+                                }
+                                break;
+                            case 'timeControlled':
+                                customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime || dataFromDb[i].elementValue;
+                                if (dataFromDb[i].startTime) {
+                                    customElementData[dataFromDb[i].elementId + 'ev2'] = typeof dataFromDb[i].startTime === 'string' ? new Date(dataFromDb[i].startTime) : dataFromDb[i].startTime;
+                                }
+                                if (dataFromDb[i].endTime) {
+                                    customElementData[dataFromDb[i].elementId + 'ev3'] = typeof dataFromDb[i].endTime === 'string' ? new Date(dataFromDb[i].endTime) : dataFromDb[i].endTime;
+                                }
+                                break;
+                            default:
+                                customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue || dataFromDb[i].elementValue;
+                                break;
+                        }
+                    } else if(typeof value.elementId == "number" && customElementData[value.elementId] && !dataFromDb.find(item => item.elementId === value.elementId)) {
+                        customElementData[value.elementId] = null;
+                        if(value.attachmentSettings) {
+                            value.attachmentSettings.attachmentGrp = 0;
+                        }
+                        if(value.elementType == "radiogroup") {
+                            customElementData[ value.elementId ] = this.lookUpUIElementById.get(value.elementId).defaultSelectedOption;
+                        }
+                    }
+                }
+            }
+        }
+        return customElementData;
+    }
+
+    createCustomElemenetDataDto(): NcCustomElementDataDTO[] {
+        let customElementDataDTO: NcCustomElementDataDTO[] = [];
+        if (this.domain.customElementData && this.lookUpUIElementById) {
+            // Handle time controlled elements (ev2, ev3)
+            for (let key in this.domain.customElementData) {
+                if (key.includes('ev2') && !this.domain.customElementData[key.replace('ev2', '')]) {
+                    let newKey = key.replace('ev2', '');
+                    this.domain.customElementData[newKey] = "";
+                }
+                if (key.includes('ev3') && !this.domain.customElementData[key.replace('ev3', '')]) {
+                    let newKey = key.replace('ev3', '');
+                    this.domain.customElementData[newKey] = "";
+                }
+            }
+            
+            // Create DTOs for main elements
+            for (let key in this.domain.customElementData) {
+                if (!key.includes('ev2') && !key.includes('ev3')) {
+                    let elementId: number = parseInt(key);
+                    let uiElement = this.lookUpUIElementById.get(elementId);
+                    
+                    if (uiElement && uiElement.isCustomElement) {
+                        let data: NcCustomElementDataDTO = {
+                            elementId: elementId,
+                            guiElementsFk: uiElement.guiElementsPk || null,
+                            carryForwardData: uiElement.carryForwardData === "T" ? true : false
+                        };
+                        
+                        // Set values based on element type
+                        switch (uiElement.elementType) {
+                            case 'input':
+                            case 'dropdown':
+                            case 'radiogroup':
+                            case 'receiverInterface':
+                                data.textValue = this.domain.customElementData[key] || "";
+                                break;
+                            case 'checkbox':
+                                data.textValue = (this.domain.customElementData[key] == "T" || this.domain.customElementData[key] === true) ? "T" : "F";
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                data.memoText = this.domain.customElementData[key] || "";
+                                if (uiElement.attachmentSettings && uiElement.attachmentSettings.attachmentGrp) {
+                                    data.attachmentGrp = uiElement.attachmentSettings.attachmentGrp;
+                                }
+                                if (data.memoText != uiElement.memoTextOriginal) {
+                                    data.isMemoTextChanged = true;
+                                }
+                                break;
+                            case 'number':
+                                data.numberValue = Number(this.domain.customElementData[key]) || 0;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                            case 'datetimewithstamp':
+                            case 'datetimepicker':
+                                data.dateValue = this.domain.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.domain.customElementData[key], true) : null;
+                                break;
+                            case 'timeControlled':
+                                data.elapsedTime = Number(this.domain.customElementData[key]) || null;
+                                break;
+                            default:
+                                data.textValue = this.domain.customElementData[key] || "";
+                                break;
+                        }
+                        
+                        customElementDataDTO.push(data);
+                    }
+                }
+            }
+        }
+        return customElementDataDTO;
+    }
+
+    handleFlowableCustomElementFromItemMaster(partNumber) {
+        let params = {
+            "partNumber":                  partNumber,
+            "businessUnit":                this.userData.businessUnit,
+            "fetchFlowableCustomElements": true
+        };
+        this.riMaintenanceService.getItemMaster(params).subscribe(data => {
+            if (data.message) {
+               this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.itemMaster && data.flowableCustomElements && data.flowableCustomElements.length > 0) {
+                this.flowItemMasterCustomDataToRiRec(data.flowableCustomElements);
+            }
+        });
+    }
+
+    flowItemMasterCustomDataToRiRec(flowableCustomElementsData) {
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, false, "G", true);
     }
 
     uiConfigSetup() {
@@ -373,6 +833,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         */
 
         //TWJ-5875 -- inspection required needs to be set to read only on status C
+        this.lookUpUIElementById.get("supplier").isReadOnly = this.domain.isFieldsReadOnly || this.supplierFieldReadOnly;
+        this.lookUpUIElementById.get("siteCode").isReadOnly = this.domain.isFieldsReadOnly || this.supplierFieldReadOnly;
         this.lookUpUIElementById.get('inspRequired').isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.inspStatus == "C";
         this.lookUpUIElementById.get('receiptNumber').isReadOnly = this.domain.isFieldsReadOnly || this.domain.modifiedRiIdentRec.riRecord.hostMrpType !== "TIPQA";
     }
@@ -453,38 +915,49 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         self.domain.riSetup.partCritCodeValidate = self.lookUpUIElementById.partCriticalityCode.validationType;
     }
 
-    loadLayout() {
+    loadLayout(shouldLoadCustomElements: boolean) {
         if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
             this.domain.modifiedRiIdentRec.riRecord.siteCodeList = this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier);
         }
         let self = this;
         this.getDefaultUIConfig();
-        if (self.isFromRiUIConfig && self.riParametersDomain.identificationUILayoutChanged) {
-            let uiLayoutObj = JSON.parse(self.riParametersDomain.identificationUILayout);
-            self.processUILayoutString(uiLayoutObj);
-            return new Promise((resolve, reject) => {
-                resolve("");
-            });
-        }
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     'RI',
-            "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
-            "businessUnit": this.userData.businessUnit
-        };
-        return super.loadUILayout(params).then(result => {
-            if (result && lodash.isString(result.layoutObject)) {
-                let uiLayoutObj = JSON.parse(result.layoutObject);
-                this.domain.uiLayout = result;
-                if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    this.processUILayoutString(uiLayoutObj);
-                }
-            } else {
-                if (result && result.message) {
-                    $log.warn("Error from server on uiLoad: ", result.message);
-                }
+        
+        return new Promise((resolve, reject) => {
+            if(shouldLoadCustomElements) {
+                this.loadCustomElements(this.domain.isFieldsReadOnly).then(() => {
+                    if (self.isFromRiUIConfig && self.riParametersDomain.identificationUILayoutChanged) {
+                        let uiLayoutObj = JSON.parse(self.riParametersDomain.identificationUILayout);
+                        self.processUILayoutString(uiLayoutObj);
+                        resolve("");
+                    } else {
+                        let params = {
+                            "loginId":      this.userData.loginId,
+                            "screenName":   "receivingInspectionIdentification",
+                            "typeCode":     'RI',
+                            "typeRev":      this.isFromRiUIConfig ? this.riParametersDomain.currentRiSetupSn : this.domain.riSetup.risetupSn,
+                            "businessUnit": this.userData.businessUnit
+                        };
+                        super.loadUILayout(params).then(result => {
+                            if (result && lodash.isString(result.layoutObject)) {
+                                let uiLayoutObj = JSON.parse(result.layoutObject);
+                                this.domain.uiLayout = result;
+                                if (uiLayoutObj) {
+                                    $log.info("Loading custom layout from server");
+                                    this.processUILayoutString(uiLayoutObj);
+                                }
+                            } else {
+                                if (result && result.message) {
+                                    $log.warn("Error from server on uiLoad: ", result.message);
+                                }
+                            }
+                            resolve(result);
+                        }).catch(error => {
+                            reject(error);
+                        });
+                    }
+                }).catch(error => {
+                    reject(error);
+                });
             }
         });
     }
@@ -752,7 +1225,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               50,
                 "bindValue":               "partNumber",
-                "ngChangeEvent":       this.handlePartNumberUpdate.bind(this),
+                "ngChangeEvent":           this.handlePartNumberUpdate.bind(this),
+                "ngBlurEvent":             this.loadPartNumberDetails.bind(this),   
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2335,7 +2809,10 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     handlePartNumberUpdate () {
         this.valueChanged();
-        if (this.domain.modifiedRiIdentRec.riRecord.partNumber) {
+    }
+
+    loadPartNumberDetails() {
+        if (!isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.partNumber)) {
             let params = {
                 "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
@@ -2343,29 +2820,29 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.riMaintenanceIdentificationService.getItemMaster(params, true).subscribe(data => {
                 if (!data.message && data.itemMaster) {
                     this.domain.modifiedRiIdentRec.partDesc = data.itemMaster.partDesc;
-                    this.domain.modifiedRiIdentRec.riRecord.commRefNum = data.itemMaster.commRefNum;
-                    this.domain.modifiedRiIdentRec.riRecord.partBuyer = data.itemMaster.partBuyer;
-                    this.domain.modifiedRiIdentRec.riRecord.partGroup = data.itemMaster.partGroup;
-                    this.domain.modifiedRiIdentRec.riRecord.factoryCode = data.itemMaster.factoryCode;
-                    this.domain.modifiedRiIdentRec.riRecord.partRevision = data.itemMaster.partRevision;
-                    this.domain.modifiedRiIdentRec.riRecord.unitOfMeasure = data.itemMaster.unitOfMeasure;
-                    this.domain.modifiedRiIdentRec.riRecord.partFamily = data.itemMaster.partFamily;
-                    this.domain.modifiedRiIdentRec.riRecord.country = data.itemMaster.countryCode;
-                    this.domain.modifiedRiIdentRec.riRecord.drawingNumber = data.itemMaster.drawingNumber;
-                    this.domain.modifiedRiIdentRec.riRecord.partIsOnHold = data.itemMaster.partIsOnHold;
-                    this.domain.modifiedRiIdentRec.riRecord.hostOrganization = data.itemMaster.hostOrganization;
-                    this.domain.modifiedRiIdentRec.riRecord.snPattern = data.itemMaster.patternNumber;
+                    this.updateDataFromPartNumber(data.itemMaster);
                     this.populatePartCritCodeFromAssociatedItemMaster(data.itemMaster.partCriticalityCode);
+                    // Flow over custom element data from item master
+                    if(this.loadedPartNumber != this.domain.modifiedRiIdentRec.riRecord.partNumber) {
+                            this.handleFlowableCustomElementFromItemMaster(this.domain.modifiedRiIdentRec.riRecord.partNumber);
+                    }
                 } else {
                     this.domain.modifiedRiIdentRec.partDesc = null;
                     this.domain.modifiedRiIdentRec.riRecord.partGroup = null;
+                    this.updateDataFromPartNumber({});
                     this.populatePartCritCodeFromAssociatedItemMaster(null);
                 }
+                this.loadedPartNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
             });
         } else {
             this.domain.modifiedRiIdentRec.partDesc = null;
             this.domain.modifiedRiIdentRec.riRecord.partGroup = null;
+            this.updateDataFromPartNumber({})
             this.populatePartCritCodeFromAssociatedItemMaster(null);
+            
+            // Clear custom element data when part number is invalid/empty
+            this.clearCustomDataElementValues(this.lookUpUIElementById);
+            this.loadedPartNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
         }
     }
 
@@ -2409,7 +2886,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].partNumber) {
             this.domain.modifiedRiIdentRec.riRecord.partNumber = rowData[0].partNumber;
-            this.handlePartNumberUpdate();
+            this.loadPartNumberDetails();
         }
     }
 
@@ -2505,7 +2982,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             this.domain.modifiedRiIdentRec.riRecord.factoryCode = rowData[0].factoryCode;
             this.locationCodeOrFactoryCodeChanged();
         }
-       ;
+    
     }
 
     openProgramFindForm() {
@@ -2891,14 +3368,19 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.modifiedRiIdentRec.riRecord.lineNumber = selectedRow[0].poLine;
         this.domain.modifiedRiIdentRec.riRecord.releaseNum = selectedRow[0].releaseNum;
         this.domain.modifiedRiIdentRec.riRecord.partNumber = selectedRow[0].partNumber;
+        this.loadedPartNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
         this.domain.modifiedRiIdentRec.riRecord.partRevision = selectedRow[0].partRevision;
         this.domain.modifiedRiIdentRec.riRecord.supplier = selectedRow[0].supplier;
         this.domain.modifiedRiIdentRec.riRecord.siteCode = selectedRow[0].siteCode;
+        this.lookUpUIElementById.get("supplier").isReadOnly = true;
+        this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+        this.handlePartNumberUpdate();
         this.updateSiteCode();
         this.valueChanged();
     }
 
     getPoData() {
+        let shouldDisplayValidation = [ "V", "N", "L" ].includes(this.domain.riSetup.poNumberValidate);
         if (this.domain.modifiedRiIdentRec?.riRecord?.poNumber && this.domain.modifiedRiIdentRec.riRecord.lineNumber 
             && (this.domain.modifiedRiIdentRec.riRecord.releaseNum || this.domain.modifiedRiIdentRec.riRecord.releaseNum === 0)) {
             let params = {
@@ -2907,17 +3389,127 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "poLine":       this.domain.modifiedRiIdentRec.riRecord.lineNumber,
                 "releaseNum":   this.domain.modifiedRiIdentRec.riRecord.releaseNum
             };
-            this.riMaintenanceIdentificationService.validatePO(params).subscribe(data => {
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.modifiedRiIdentRec.riRecord.partNumber = data.partNumber;
-                    this.domain.modifiedRiIdentRec.riRecord.supplier = data.supplier;
-                    this.domain.modifiedRiIdentRec.riRecord.partRevision = data.partRevision;
-                }
-            });
+
+            this.riMaintenanceIdentificationService.validatePO(params)
+                .subscribe(data => {
+                    let message = data.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.poValidationFailure();
+                        } else if(shouldDisplayValidation) {
+                            if (this.domain.riSetup.poNumberValidate === 'L') {
+                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                    .then(response => {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                                            this.poValidationFailure();
+                                        } else {
+                                            this.poValidationSuccess(data, true);
+                                        }
+                                    });
+                            } else {
+                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.poValidationFailure();
+                            }
+                        }
+                    } else {
+                        this.poValidationSuccess(data, false);
+                    }
+                });
+        } else {
+           this.poValidationFailure();
         }
     }
+
+    poValidationSuccess(data: PartNumberResponseDTO, isInvalid: boolean): void {
+        this.domain.modifiedRiIdentRec.riRecord.partNumber = data.partNumber;
+        this.loadedPartNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
+        this.domain.modifiedRiIdentRec.riRecord.supplier = data.supplier;
+        this.domain.modifiedRiIdentRec.riRecord.partRevision = data.partRevision;
+        this.domain.modifiedRiIdentRec.riRecord.siteCode = data.siteCode;
+        this.lookUpUIElementById.get("supplier").isReadOnly = !isInvalid;
+        this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isLocked as boolean || !isInvalid;
+        this.updateSiteCode();
+        this.handlePartNumberUpdate();
+    }
+
+    poValidationFailure(): void {
+        this.domain.modifiedRiIdentRec.riRecord.partNumber = "";
+        this.loadedPartNumber = this.domain.modifiedRiIdentRec.riRecord.partNumber;
+        this.domain.modifiedRiIdentRec.riRecord.supplier = "";
+        this.domain.modifiedRiIdentRec.riRecord.partRevision = "";
+        this.domain.modifiedRiIdentRec.riRecord.siteCodeList = [];
+        this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
+        this.domain.modifiedRiIdentRec.vname = "";
+        this.lookUpUIElementById.get("supplier").isReadOnly = false;
+        this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isLocked ? true : false;
+        this.handlePartNumberUpdate();
+    }
+
+    updateDataFromPartNumber(itemMaster: ItemMasterDTO): void {
+        this.domain.modifiedRiIdentRec.riRecord.commRefNum = itemMaster.commRefNum;
+        this.domain.modifiedRiIdentRec.riRecord.partBuyer = itemMaster.partBuyer;
+        this.domain.modifiedRiIdentRec.riRecord.partGroup = itemMaster.partGroup;
+        this.domain.modifiedRiIdentRec.riRecord.factoryCode = itemMaster.factoryCode;
+        this.domain.modifiedRiIdentRec.riRecord.partRevision = itemMaster.partRevision;
+        this.domain.modifiedRiIdentRec.riRecord.unitOfMeasure = itemMaster.unitOfMeasure;
+        this.domain.modifiedRiIdentRec.riRecord.partFamily = itemMaster.partFamily;
+        this.domain.modifiedRiIdentRec.riRecord.country = itemMaster.countryCode;
+        this.domain.modifiedRiIdentRec.riRecord.drawingNumber = itemMaster.drawingNumber;
+        this.domain.modifiedRiIdentRec.riRecord.partIsOnHold = itemMaster.partIsOnHold;
+        this.domain.modifiedRiIdentRec.riRecord.hostOrganization = itemMaster.hostOrganization;
+        this.domain.modifiedRiIdentRec.riRecord.snPattern = itemMaster.patternNumber;
+    }
+
+
+    isSupplierFieldReadOnly(): Promise<void> {
+        let checkPONumber = !isObjectNullOrEmpty(this.domain.modifiedRiIdentRec) && !isObjectNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord)
+        && !isNullOrEmptyString(this.domain.modifiedRiIdentRec.riRecord.poNumber) ;
+        if(checkPONumber) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "poNumber":     (this.domain.modifiedRiIdentRec.riRecord.poNumber).toUpperCase(),
+                "poLine":       this.domain.modifiedRiIdentRec.riRecord.lineNumber,
+                "releaseNum":   this.domain.modifiedRiIdentRec.riRecord.releaseNum
+            };
+    
+            return firstValueFrom(this.riMaintenanceIdentificationService.validatePO(params)).then(data => {
+                if(!data.message) {
+                    if(this.domain.modifiedRiIdentRec.riRecord.supplier != data.supplier) {
+                        this.supplierFieldReadOnly = false;
+                    } else {
+                        this.supplierFieldReadOnly = true;
+                    }
+                }
+            })
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    getAttachmentSettings(isFieldsReadOnly: boolean): TipAttachmentSettings  {
+        let attachmentSetting: TipAttachmentSettings = {
+            "isViewOnly":          isFieldsReadOnly,
+            "moduleType":          "RI",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
+    }
+
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
+        elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        this.valueChanged();
+    }
+
 }
 
 

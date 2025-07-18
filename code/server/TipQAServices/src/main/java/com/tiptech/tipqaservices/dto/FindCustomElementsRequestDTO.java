@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.Map;
 
 
 public class FindCustomElementsRequestDTO {
@@ -40,6 +41,8 @@ public class FindCustomElementsRequestDTO {
     @JsonProperty("RStatus")
     private String RStatus;
     private Boolean queryLbu = false;
+    private Map<String, String> loadOptions;
+    private Boolean exportingData;
 
     public Boolean getQueryLbu() {
         return queryLbu;
@@ -266,5 +269,21 @@ public class FindCustomElementsRequestDTO {
 
     public void setAppliesToSN(String appliesToSN) {
         this.appliesToSN = appliesToSN;
+    }
+
+    public Map<String, String> getLoadOptions() {
+        return loadOptions;
+    }
+
+    public void setLoadOptions(Map<String, String> loadOptions) {
+        this.loadOptions = loadOptions;
+    }
+
+    public Boolean getExportingData() {
+        return exportingData;
+    }
+
+    public void setExportingData(Boolean exportingData) {
+        this.exportingData = exportingData;
     }
 }

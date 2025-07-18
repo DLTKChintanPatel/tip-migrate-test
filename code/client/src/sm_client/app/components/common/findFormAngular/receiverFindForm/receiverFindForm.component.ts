@@ -14,7 +14,10 @@ import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.m
 import CustomStore from 'devextreme/data/custom_store';
 import { FindFormReceiverRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormReceiverRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { PaginatedGridQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+
+export interface FindFormReceiverReqDTOForPagination extends FindFormReceiverRequestDTO , PaginatedGridQueryType {}
 
 @Component({
   selector: 'tip-receiver-find-form',
@@ -25,6 +28,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ReceiverFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
+    findFormLoaded: boolean = true;
     multiSelect: boolean = false;
     findFormData: ReceiverFindFormDataType;
     angularDataService: AngularDataService;
@@ -228,7 +232,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
             this.angularDataService.addMRUEntry("customerNumberMRU", this.findFormData.customer);
         }
 
-        let params = {
+        let params: FindFormReceiverReqDTOForPagination = {
             receiverNumber:      this.findFormData.receiverNumber,
             partNumber:          this.findFormData.partNumber,
             poNumber:            this.findFormData.poNumber,
@@ -275,6 +279,11 @@ export class ReceiverFindFormComponent implements AfterViewInit {
             }
         }
 
+        if (this.findFormGridComponent.dataGrid && this.findFormGridComponent.dataGrid.getGridInstance() && !listNullOrEmpty(this.findFormGridComponent.dataGrid.getGridInstance().getCombinedFilter())) {
+            let loadoption = {filter: this.findFormGridComponent.dataGrid.getGridInstance().getCombinedFilter()};
+            params.loadOptions = this.findFormGridComponent.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+        }
+
         this.gridInfo.gridData = this.getCustomStoreForReceiverNumberQuery(params);
         this.findFormComponent.navigateToListTab();
 
@@ -282,12 +291,12 @@ export class ReceiverFindFormComponent implements AfterViewInit {
 
     receiverGridClickOK() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
-        this.findFormComponent.hideFindForm();
+        this.hideFindForm();
     }
 
     receiverGridClickCancel() {
         this.onCancelClicked.emit();
-        this.findFormComponent.hideFindForm();
+        this.hideFindForm();
     }
 
     clearFields() {
@@ -342,6 +351,10 @@ export class ReceiverFindFormComponent implements AfterViewInit {
 
     showFindForm(pageScope?: any, pnValue?: any, multiSelect?: boolean, supplier?: string, siteCode?: string) {
         this.clearFields();
+        this.findFormLoaded = true;
+        setTimeout(() => {
+            this.prepareGridInfo();
+        });
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.parentScope = pageScope;
@@ -426,6 +439,11 @@ export class ReceiverFindFormComponent implements AfterViewInit {
 			});
 		});
 	}
+
+    hideFindForm(): void {
+        this.findFormComponent.hideFindForm();
+        this.findFormLoaded = false;
+    }
 }
 
 type SupplierDetailsDataType = {

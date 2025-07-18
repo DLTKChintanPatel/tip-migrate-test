@@ -430,11 +430,11 @@ public class ProjectDAO extends BaseDAO {
 
         //CODE ADDED FOR CHECKING CONTRACT NULL
         if (req.isFromContractFindForm()) {
-            sql.append("AND GP.CONTRACT IS NOT NULL ");
+            //sql.append("AND GP.CONTRACT IS NOT NULL ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("AND TRIM(GP.CONTRACT) IS NOT NULL AND TRIM(GP.CONTRACT) <> '' ");
+                sql.append("AND GP.CONTRACT IS NOT NULL AND LENGTH(TRIM(GP.CONTRACT)) > 0 ");
             } else {
-                sql.append("AND GP.CONTRACT <> '' ");
+                sql.append("AND GP.CONTRACT IS NOT NULL AND GP.CONTRACT <> '' ");
             }
         }
 
@@ -607,11 +607,13 @@ public class ProjectDAO extends BaseDAO {
 
             // IMPORTANT: Add the same contract filter for the count query when fromContractFindForm is true--CODE ADDED FOR TOTALCOUNT OF CONTRACT
             if (req.isFromContractFindForm()) {
-                countSqlBuilder.append("AND GP.CONTRACT IS NOT NULL ");
+                //countSqlBuilder.append("AND GP.CONTRACT IS NOT NULL ");
                 if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                    countSqlBuilder.append("AND TRIM(GP.CONTRACT) IS NOT NULL AND TRIM(GP.CONTRACT) <> '' ");
+                    //countSqlBuilder.append("AND TRIM(GP.CONTRACT) IS NOT NULL AND TRIM(GP.CONTRACT) <> '' ");
+                    countSqlBuilder.append("AND GP.CONTRACT IS NOT NULL AND LENGTH(TRIM(GP.CONTRACT)) > 0 ");
                 } else {
-                    countSqlBuilder.append("AND GP.CONTRACT <> '' ");
+                   // countSqlBuilder.append("AND GP.CONTRACT <> '' ");
+                    countSqlBuilder.append("AND GP.CONTRACT IS NOT NULL AND GP.CONTRACT <> '' ");
                 }
             }
 
@@ -867,41 +869,51 @@ public class ProjectDAO extends BaseDAO {
 
         switch (operation.toLowerCase()) {
             case "contains":
-                condition.append(field).append(" LIKE '%").append(value).append("%'");
+                //condition.append(field).append(" LIKE '%").append(value).append("%'");
+                condition.append("UPPER(").append(field).append(") LIKE UPPER('%").append(value).append("%')");
                 break;
             case "notcontains":
-                condition.append(field).append(" NOT LIKE '%").append(value).append("%'");
+                //condition.append(field).append(" NOT LIKE '%").append(value).append("%'");
+                condition.append("UPPER(").append(field).append(") NOT LIKE UPPER('%").append(value).append("%')");
                 break;
             case "startswith":
-                condition.append(field).append(" LIKE '").append(value).append("%'");
+                //condition.append(field).append(" LIKE '").append(value).append("%'");
+                condition.append("UPPER(").append(field).append(") LIKE UPPER('").append(value).append("%')");
                 break;
             case "endswith":
-                condition.append(field).append(" LIKE '%").append(value).append("'");
+                //condition.append(field).append(" LIKE '%").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") LIKE UPPER('%").append(value).append("')");
                 break;
             case "=":
             case "equals":
-                condition.append(field).append(" = '").append(value).append("'");
+                //condition.append(field).append(" = '").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") = UPPER('").append(value).append("')");
                 break;
             case "<>":
             case "!=":
             case "notequals":
-                condition.append(field).append(" <> '").append(value).append("'");
+                //condition.append(field).append(" <> '").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") <> UPPER('").append(value).append("')");
                 break;
             case ">":
             case "greaterthan":
-                condition.append(field).append(" > '").append(value).append("'");
+                //condition.append(field).append(" > '").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") > UPPER('").append(value).append("')");
                 break;
             case ">=":
             case "greaterthanorequal":
-                condition.append(field).append(" >= '").append(value).append("'");
+                //condition.append(field).append(" >= '").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") >= UPPER('").append(value).append("')");
                 break;
             case "<":
             case "lessthan":
-                condition.append(field).append(" < '").append(value).append("'");
+                //condition.append(field).append(" < '").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") < UPPER('").append(value).append("')");
                 break;
             case "<=":
             case "lessthanorequal":
-                condition.append(field).append(" <= '").append(value).append("'");
+                //condition.append(field).append(" <= '").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") <= UPPER('").append(value).append("')");
                 break;
             case "isblank":
                 condition.append("(").append(field).append(" IS NULL OR ").append(field).append(" = '')");

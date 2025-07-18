@@ -6355,7 +6355,7 @@ export class AngularDataService {
         return this.doPut<CorrectiveActionResponseDTO>('ca/get', params, hideLoadPanel);
     }
 
-    queryCAList(params: QueryRequestDTO) {
+    queryCAList(params: QueryRequestDTO): Observable<HttpResponse<CaListResponseDTO>> {
         return this.doPut<CaListResponseDTO>('ca/queryCAList', params);
     }
 
@@ -9960,7 +9960,7 @@ export class AngularDataService {
         return this.doPut<CreateUpdatePlanApprovalRequestDTO>("gd/createUpdatePlanApprovals", params);
     }
 
-    saveUpdateRouting(params: RoutingUpdateRequestDTO) {
+    saveUpdateRouting(params: RoutingUpdateRequestDTO): Observable<HttpResponse<RoutingUpdateResponseDTO>> {
         return this.doPut<RoutingUpdateResponseDTO>('createSaveRoutingData', params);
     }
 
@@ -11299,6 +11299,10 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('interface/saveOrUpdateAgentGridMaintenanceData', params);
     }
 
+    deleteAgentMaintenanceGridData(params: SaveAgentGridMaintenanceDataRequestDTO) {
+        return this.doPut<BaseDTO>('interface/deleteAgentGridMaintenanceData', params);
+    }
+
     testDbConnection(params: DbConnectionRequestDTO) {
         return this.doPut<BaseDTO>('interface/testDbConnection', params);
     }
@@ -12063,6 +12067,10 @@ export class AngularDataService {
     getOpenWorkOrdersForRoutingScreenMassUpdate(params: GetRouteOperationStepsForMassUpdateRequestDTO) {
         return this.doPut<GetOpenWorkOrdersResponseDTO>('getOpenWorkOrdersForRoutingScreenMassUpdate', params);
     }
+
+     getRoutingListWithPagination(params: RoutingListRequestDTO) {
+      return this.doPut<RoutingListResponseDTO>('getRoutingListWithPagination', params);
+  }
 
     getWoOpStepRelForWorkInstrcutionMassUpdate(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
         return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('getWoOpStepRelForWorkInstrcutionMassUpdate', params);
@@ -13605,5 +13613,13 @@ saveOrUpdateAccessControlModule(params) {
 
     getLatestManufacturingPlan(params: ManufacturingPlanRequestDTO) {
         return this.doPut<SaveUpdateManufacturingPlanResponseDTO>('gd/getLatestManufacturingPlan', params);
+    }
+
+    getLoginIdListWithPagination(params: FindFormLoginIdRequestDTO) {
+        return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdListWithPagination', params).pipe(map(response => response.body));
+    }
+    
+    findCustomElementsPagination(params: FindCustomElementsRequestDTO) {
+        return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElementsPagination', params).pipe(map(response => response.body));
     }
 }

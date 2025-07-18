@@ -139,6 +139,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.currentLetterScope.letterHighest = 'A';
         this.thisContext = this;
 		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+        this.domain.updateCaType = this.updateCaType.bind(this);
 	}
 
 	ngOnInit(): void {
@@ -154,7 +155,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.isFromCaUIConfig = true;
-			this.domain.clear();
+			this.domain.clearDomainData();
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 			this.caType = this.domain.getCaType();
 			// this.caTypeOrig = angular.copy(this.caType);
@@ -1702,10 +1703,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 					}, 0);
                 } else {
                     this.caData.caResults = data.caRecord;
-                    this.domain.setSelectedListRow( this.caData.caResults );
                     this.domain.setHeaderInfo( this.caData.caResults );
-                    this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
-                    this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
+                    this.setCurrentRecord( this.caData.caResults, true).then(response => {
                         if(response) {
                             if (this.getMenuAccessMatch('CAtsApprovals336') == 'N') {
                                 this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
@@ -2032,7 +2031,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 							}
                             this.caDataCopy = lodash.cloneDeep(this.caData);
 							// this.formatDate();
-							// this.domain.setCAList(this.caListGridData);
                             if(shouldCheckAutoDisplay) {
                                 this.checkAutoDisplayPopup(this, 'WCA', this.caType.frcDsplyCaPop);
                             }
@@ -2332,8 +2330,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 } else {
                     hideModal('#findAssigneeModel');
                     this.caData.caResults = data.caRecord;
-                    this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
-                    this.domain.setSelectedListRow(this.caData.caResults);
                     this.domain.setHeaderInfo( this.caData.caResults);
                     this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caapprovals', params );
                 }
