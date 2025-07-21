@@ -98,8 +98,10 @@ public class EmailMsgWebDAO extends BaseDAO {
         }
         try {
             ZNextId msgId = getNext("G_EMAIL_MSG_WEB", emailMsg.getBusinessUnit(), "MSG_ID");
-            emailMsg.setMsgId(msgId.getNextId());
-            session.save(emailMsg);
+            if(msgId != null && msgId.getNextId() > 0) {
+                emailMsg.setMsgId(msgId.getNextId());
+                session.save(emailMsg);
+            }
             //DDD : Following code throws exception for some reason. Just use session.save per above 
 //            StringBuilder sb = new StringBuilder();
 //            sb.append("INSERT INTO G_EMAIL_MSG_WEB \n"
