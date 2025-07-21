@@ -1731,6 +1731,15 @@ public class ReportService {
         }
     }
 
+    /**
+     * Retrieves memo text as plain HTML string with images removed for PDF reports.
+     * Filters content for PDF compatibility and strips image tags.
+     *
+     * @param moduleType TIP module type (e.g., "NC", "RI", "GT")
+     * @param businessUnit business unit context
+     * @param mtsn memo text serial number
+     * @return filtered HTML string without images, or null if mtsn is 0
+     */
     public String getPrintableTextFromMtsn(String moduleType, String businessUnit, long mtsn) {
         if(mtsn == 0) {
             return null;
@@ -1741,6 +1750,15 @@ public class ReportService {
         return utilService.removeImageTagFromHtml(text);
     }
 
+    /**
+     * Retrieves memo text as structured rich content with images and formatting preserved.
+     * Returns list of DTOs suitable for JasperReports subreports with rich text support.
+     *
+     * @param moduleType TIP module type (e.g., "NC", "RI", "GT")
+     * @param businessUnit business unit context
+     * @param mtsn memo text serial number (nullable)
+     * @return list of rich content DTOs, or null if mtsn is null/0
+     */
     public List<MemoTextForReportDTO> getPrintableMemoTextDtoFromMtsn(String moduleType, String businessUnit, Long mtsn) {
         if(isNull(mtsn) || mtsn.equals(0L)) {
             return null;

@@ -153,7 +153,7 @@
 				<textFieldExpression><![CDATA["Identification"]]></textFieldExpression>
 			</textField>
 			<subreport isUsingCache="true">
-				<reportElement positionType="Float" x="0" y="51" width="555" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
+				<reportElement positionType="Float" x="0" y="50" width="555" height="20" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIdentification}) && "A".equals($F{reportIdType}))]]></printWhenExpression>
@@ -165,7 +165,7 @@
 				<subreportExpression><![CDATA["ncIdentificationAbbrev1Subreport.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport isUsingCache="true">
-				<reportElement positionType="Float" x="0" y="51" width="555" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
+				<reportElement positionType="Float" x="0" y="50" width="555" height="20" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIdentification}) && "B".equals($F{reportIdType}))]]></printWhenExpression>

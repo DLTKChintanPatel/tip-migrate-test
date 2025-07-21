@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
@@ -47,6 +48,7 @@ public class NcMarineLocationPopup extends DomainBase {
     private String dateModifiedForReport;
 
     // non-DB field for report only
+    @JsonIgnore
     private List<MemoTextForReportDTO> commentsContent;
 
     public long getNcLocationPopupPk() {
