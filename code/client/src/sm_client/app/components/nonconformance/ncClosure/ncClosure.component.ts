@@ -1535,6 +1535,23 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     insertNcSerialCls(moveData: NcSerialClosure[]): void {
+        // Temporarily update physical quantity with new items before validation
+        for (let i = 0; i < moveData.length; i++) {
+            this.ncLineItem.physicalQty += moveData[i].quantity;
+        }
+        
+        // Use existing validation method and show error message if validation fails
+        if (this.isPhysicalQtyGreaterThanNcQty()) {
+            let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            
+            // Revert the physical quantity changes since validation failed
+            for (let i = 0; i < moveData.length; i++) {
+                this.ncLineItem.physicalQty -= moveData[i].quantity;
+            }
+            return;
+        }
+
         let ncSerialClsList = [];
         for (var i = 0; i < moveData.length; i++) {
             let element: NcSerialCls = {
