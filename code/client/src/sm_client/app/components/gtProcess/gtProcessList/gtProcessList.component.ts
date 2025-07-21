@@ -9,7 +9,7 @@ import { GtProcessDomain } from "../gtProcess.domain";
 import { GtProcessService } from "../gtProcess.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, gtCalibrationChoice, gtPmChoice, gtPmType, gtProcessChoice } from "../../common/enums-angular";
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../tipBasicComponents/grid/grid.types';
 import lodash from 'lodash';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
@@ -28,6 +28,8 @@ import { GtProcessItemDTO } from 'src/sm_client/app/common/dataservice/dto/gtPro
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import DataSource from 'devextreme/data/data_source';
+import CustomStore from 'devextreme/data/custom_store';
+import { TipPaginatedGridStateInfo } from '../../tipBasicComponents/grid/grid.types';
 import { GtProcessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessRequestDTO.model';
 import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -50,7 +52,6 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     queryArg: QueryBuilderConfig;
     gtProcessGridConfig: TipGridConfig<GtProcessItemDTO>;
     gtProcessGridHelper: GridHelper;
-    gtProcessDataSource: TipGridDataSource<GtProcessItemDTO>;
     @ViewChild(GridComponent) gtProcessDataGrid: GridComponent;
     gtStockRoomListWithDups: AcGtAccess[];
     stockRoomMap: {[key: string]: number[]};
@@ -58,6 +59,10 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     pivotDataSource: PivotGridDataSource;
     clickTimer: any;
     lastRowCLickedId: number;
+    gtProcessListGridCustomStore: CustomStore;
+    needRefreshForFormatting: boolean;
+    warningMessage: string;
+    isGridContentReadyExecuted: boolean;
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,
         public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
@@ -66,6 +71,10 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
     ngOnInit(): void {
         super.onInit();
+        
+        // Initialize pagination
+        this.domain.gridStateInfo.listQueryInitiated = false;
+        
         this.gtProcessGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GRID_CONTAINER;
         this.gtProcessGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_PROCESS_LIST_GENERIC_NAME;
 
@@ -89,23 +98,17 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.addCol.scheduledAssetsOnly = {
             "display": true,
             "label":   'SCHEDULED_ASSETS_ONLY',
-            "val":     true
+            "val":     this.domain.previousQueryScheduleAssetOnly
         };
 
         this.queryArg = {
             "queryType":    'GT_PR',
             "accessName":   '',
             "useDefault":   true,
-            // "loadFunction": this.loadGTProcessGrid,
             "autoLoad":     (!lodash.isEmpty(this.domain.gtProcessListGridData) ? false : true),
-            // "ctx":          this,
-            "addCol":       this.addCol
+            "addCol":       this.addCol,
+            "disableQuickFind": false
         };
-
-        this.domain.gtMapSource = new DataSource( {
-            "store":    this.domain.gtProcessListGridData,
-            "paginate": false
-        } );
 
         var self = this;
 
@@ -132,15 +135,38 @@ export class GtProcessListComponent extends GtProcessCommonController implements
              this.refreshData();
          }
     }
-    ngOnDestroy(): void {
+    
+     ngOnDestroy(): void {
+		if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
+			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+		}
+
         super.onDestroy();
     }
     ngAfterViewInit(): void {
         this.domain.gtProcessDataGrid = this.gtProcessDataGrid;
         this.gtProcessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gtProcessGridContainer, this.gtProcessGenericName, this.gtProcessDataGrid.getGridInstance());
-        this.gtProcessGridConfig = this.getGridConfig(this);
+        this.gtProcessGridConfig = this.getGridConfig();
+        
+        // Setup grid based on previous navigation state 
+        this.setupGrid();
+        
         if(!isNullOrUndefined(this.domain.currentGtGridResults[this.domain.currentGtRecordIndex])) {
             this.checkRecordLockStatusForRefreshingList(this.domain.currentGtGridResults[this.domain.currentGtRecordIndex].gtsn);
+        }
+    }
+
+    setupGrid(): void {
+        // Handle grid loading when coming back from different tabs 
+        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.gtProcessDataGrid);
+            this.loadGTProcessGrid({}, 'QF');
+        } else if (this.domain.isRecordRefreshing) {
+            this.refreshData();
+            this.domain.isRecordRefreshing = false;
+        } else if (this.domain.lastQuery && !this.domain.isRecordRefreshing) {
+            this.queryArg.autoLoad = false;
+            this.loadGTProcessGrid(this.domain.lastQuery, 'QF');
         }
     }
 
@@ -328,81 +354,158 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         }
     }
 
-    getGridConfig(self): TipGridConfig<GtProcessItemDTO> {
+    getGridConfig(): TipGridConfig<GtProcessItemDTO> {
         $log.info("getGridConfig");
-        let gridConfig: TipGridConfig<GtProcessItemDTO> = GridComponent.getGridDefaultConfig(this.gtProcessGridContainer); //Load default config from Grid Component
-        gridConfig.columns = self.gtProcessListService.getGtProcessListColumns( self.vari[0] );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        gridConfig.selection = {
-            "mode": 'multiple'
-        };
-        // gridConfig.paginate = false;
-        gridConfig.paging /* TODO: insted of paginate */ = {
-            "enabled": false,
-        }
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
-        let superOnContentReady = gridConfig.onContentReady;
+        let gridConfig = this.gtProcessDataGrid.getDefaultGridConfigWithPagination<GtProcessItemDTO>(this.prepareGetGridConfigParams());
+        
+        gridConfig.columns = this.gtProcessListService.getGtProcessListColumns(this.vari[0]);
+        
+        const superOnIninitialized = gridConfig.onInitialized;
+		gridConfig.onInitialized = (e) => {
+			superOnIninitialized(e);
+		}
+
+        const superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            e.component.beginUpdate();
-            superOnContentReady( e );
-            let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
-            let self = this;
-            let filter = dataGrid.getCombinedFilter();
-            $log.info( 'filter', filter );
-            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-            var lastSelectedRow = this.domain.gtSelectRow;
-            var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 && lastSelectedRow == null ) {
-                e.component.selectRowsByIndexes( [0] );
-                this.domain.gtSelectRow = e.component.getSelectedRowsData()[0];
-            }
-
-            this.domain.gtMapSource.filter( filter ? filter : null );
-            this.domain.gtMapSource.sort( sortOptions ? sortOptions : null );
-
-            this.domain.currentGtGridResults = this.domain.gtMapSource.store()._array.slice();
-
-            if ( filter || sortOptions ) {
-                this.domain.gtMapSource.load()
-                    .done( function ( items ) {
-                        $log.info( 'My filtered datasource', items );
-                        self.domain.currentGtGridResults = items;
-                        self.domain.currentGtRecordIndex = self.domain.currentGtGridResults.indexOf(self.domain.gtSelectRow);
-                    } );
-            } else {
-                this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(this.domain.gtSelectRow);
-            }
-            e.component.endUpdate();
+            $log.info('GT Process List: onContentReady called');
+            $log.info('GT Process List: domain.gridStateInfo before superOnContentReady:', this.domain.gridStateInfo);
+            superOnContentReady(e);
+            $log.info('GT Process List: domain.gridStateInfo after superOnContentReady:', this.domain.gridStateInfo);
         };
+
+        const superOnSelectionChanged = gridConfig.onSelectionChanged;
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            this.domain.allSelectedListRows = e.selectedRowsData;
+            superOnSelectionChanged(e);
+           
         };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                    clearTimeout(this.clickTimer);
-                    this.clickTimer = null;
-                    this.lastRowCLickedId = e.rowIndex;
-                    this.listGridSelect(e.data, true);
-                } else {
-                    this.clickTimer = setTimeout(() => {
-                        this.listGridSelect(e.data, false);
-                    }, 350);
-                }
-                this.lastRowCLickedId = e.rowIndex;
-            }
-        };
-        gridConfig.stateStoring = this.gtProcessGridHelper.initGridStateStoring( this.domain.getGtProcessListGridState() );
-        gridConfig.toolbar = this.gtProcessGridHelper.getToolBarConfig(gridConfig.columns);
+      
 
+        gridConfig.toolbar = this.gtProcessGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         return gridConfig;
+    }
+
+   
+    performGtProcessListQuery(paginationParams?: any, isPivotGridQuery = false): Promise<any> {
+        // Use the pagination parameters or existing query parameters from the domain
+        let params = paginationParams || this.domain.lastQuery || {};
+        
+        // Add required businessUnit parameter
+        params.businessUnit = this.userData.businessUnit;
+        
+        // Set up the same parameters as the original loadGTProcessGrid method
+        if(!this.domain.processChoices|| this.domain.processChoices.length == 0) {
+            params.radioChoice = null;
+        } else {
+            params.radioChoice = this.domain.processChoice;
+        } 
+        if (this.domain.processChoice == 'C') {
+            params.status = this.domain.calStatus;
+        }
+        if (this.domain.processChoice == 'P') {
+            params.status = this.domain.pmStatus;
+            params.strList = this.domain.pmTypes;
+        }
+        
+        params.scheduledAssetsOnly = lodash.get(this.addCol.scheduledAssetsOnly, 'val', true);
+        if(this.domain.isRecordRefreshing) {
+            params.scheduledAssetsOnly = this.domain.previousQueryScheduleAssetOnly;
+        }
+        this.domain.previousQueryScheduleAssetOnly = params.scheduledAssetsOnly;
+        
+        // Step 1: Change to firstValueFrom pattern
+        return firstValueFrom(this.gtProcessListService.queryGtProcessList(params)).then(data => {
+            $log.info("queryGtProcess", data);
+            
+            // Step 3: Fix error message handling following GT pattern
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
+                this.warningMessage = this.getVariMessage(data.message);
+                showModal('#warningMessGtList');
+                return Promise.resolve({ data: [], totalCount: 0 });
+            } else {
+                // Use data.records (actual server response property)
+                const gtProcessList = data.records ?? [];
+                this.domain.isPivotGridUpdated = isPivotGridQuery;
+                
+                if (!isPivotGridQuery && !params.exportingData) {
+                    // Process date formatting
+                    for (let item of gtProcessList) {
+                        item.pmDueDate = frmtDateToDate(item.pmDueDate);
+                        item.nextPmDate = frmtDateToDate(item.nextPmDate);
+                    }
+                    
+                    // Simplified domain updates for CustomStore compatibility
+                    this.domain.setCurrentGtGridResults(gtProcessList);
+                    this.domain.gtProcessListGridData = gtProcessList;
+                    this.domain.currentProcessChoice = this.domain.processChoice;
+                } else {
+                    // For pivot grid or export queries, only format dates
+                    for (let item of gtProcessList) {
+                        item.pmDueDate = frmtDateToDate(item.pmDueDate);
+                        item.nextPmDate = frmtDateToDate(item.nextPmDate);
+                    }
+                }
+                
+                // Simplified return structure
+                $log.info('performGtProcessListQuery returning:', gtProcessList.length, 'rows, first row:', gtProcessList[0]);
+                $log.info('First row toolNum (rowKey):', gtProcessList[0]?.toolNum);
+                return Promise.resolve({
+                    data: gtProcessList,
+                    totalCount: data.totalCount || gtProcessList.length
+                });
+            }
+        }).catch(error => {
+            // Simple error handling
+            $log.error("GT Process query error:", error);
+            return Promise.resolve({ data: [], totalCount: 0 });
+        });
+    }
+
+    prepareGetGridConfigParams(): TipGridConfigPreparationParams {
+        return {
+            "isListGrid": true,
+            "dataSource": this.gtProcessListGridCustomStore,
+            "gridContainer": this.gtProcessGridContainer,
+            "gridHelper": this.gtProcessGridHelper,
+            "performTaskAfterQueryFunc": () => {
+                $log.info('performTaskAfterQueryFunc: Called after query completion');
+                return this.buildAdditionalGridColumns();
+            },
+            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => {
+                $log.info('onHeaderSelectionChangedFunc: Called with data:', data, 'navigateToRecord:', navigateToRecord);
+                this.listGridSelect(data, navigateToRecord);
+            },
+            "isMultiSelect": true
+        } as TipGridConfigPreparationParams;
+    }
+
+    getQueryParams(): QueryBuilderQueryType {
+        // Return current query parameters or default ones
+        if (this.domain.qfQuery) {
+            return this.domain.qfQuery;
+        }
+        
+        // Default query parameters
+        let params: QueryBuilderQueryType = {};
+        if (this.domain.processChoices && this.domain.processChoices.length > 0) {
+            params.radioChoice = this.domain.processChoice;
+        }
+        if (this.domain.processChoice == 'C') {
+            params.status = this.domain.calStatus;
+        }
+        if (this.domain.processChoice == 'P') {
+            params.status = this.domain.pmStatus;
+        }
+        return params;
+    }
+
+
+    setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
+        this.gtProcessListGridCustomStore = this.gtProcessDataGrid.setupCustomStoreForQuery(
+            "toolNum", 
+            params, 
+            (params) => this.performGtProcessListQuery(params)
+        );
     }
 
     clearGtQuery(): void {
@@ -410,6 +513,12 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     queryData($event: QueryParamsType): void {
+        // Initialize grid state for new query  (set listQueryInitiated BEFORE initGridStateInfo)
+        $log.info('queryData: START - Setting listQueryInitiated to true');
+        this.domain.gridStateInfo.listQueryInitiated = true;
+        this.domain.initGridStateInfo();
+        $log.info('queryData: After initGridStateInfo - listQueryInitiated:', this.domain.gridStateInfo.listQueryInitiated);
+        $log.info('queryData: Grid state info:', this.domain.gridStateInfo);
         this.loadGTProcessGrid($event.params, $event.querySource);
     }
 
@@ -417,6 +526,10 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
+        
+        // Add required businessUnit parameter
+        params.businessUnit = this.userData.businessUnit;
+        
         if(!this.domain.processChoices|| this.domain.processChoices.length == 0) {
             params.radioChoice = null;
         } else {
@@ -434,85 +547,116 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             params.stockRoom = this.domain.gtData.stockroom;
             params.toolType = this.domain.gtData.gtype;
         }
+        
         params.scheduledAssetsOnly = lodash.get(this.addCol.scheduledAssetsOnly, 'val', true);
         if(this.domain.isRecordRefreshing) {
             params.scheduledAssetsOnly = this.domain.previousQueryScheduleAssetOnly;
         }
-        this.domain.previousQueryScheduleAssetOnly = params.scheduledAssetsOnly ;
-        this.gtProcessListService.queryGtProcessList(params).subscribe( data => {
-            $log.info("queryGtProcess", data);
-            if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                this.warningMessage = this.getVariMessage(data.message);
-                showModal('#warningMessGtList');
-            } else {
-                this.domain.gtProcessListGridData = data.records;
-                for (let item of this.domain.gtProcessListGridData) {
-                    item.pmDueDate = frmtDateToDate(item.pmDueDate);
-                    item.nextPmDate = frmtDateToDate(item.nextPmDate);
-                }
-                this.domain.currentProcessChoice = this.domain.processChoice;
-                this.domain.gtMapSource = new DataSource( {
-                    "store":    this.domain.gtProcessListGridData,
-                    "paginate": false
-                } );
-                if ( lodash.size(this.domain.gtProcessListGridData) > 0 ) {
-                    this.domain.gtSelectRow = null;
-                    this.domain.currentGtRecordIndex = 0;
-                    this.listGridSelect(this.domain.gtProcessListGridData[0], false);
-                }
-                setTimeout(() => {
-                    this.buildAdditionalGridColumns();
-                }, 100);
-            }
-        });
+        this.domain.previousQueryScheduleAssetOnly = params.scheduledAssetsOnly;
+        
+        // Extract grid filters and sorting 
+        if (this.gtProcessDataGrid && this.gtProcessDataGrid.getGridInstance() && !listNullOrEmpty(this.gtProcessDataGrid.getGridInstance().getCombinedFilter())) {
+            let loadOption = {filter: this.gtProcessDataGrid.getGridInstance().getCombinedFilter()};
+            params.loadOptions = this.gtProcessDataGrid.extractValidLoadOptionsAsPlainObject(loadOption);
+        }
+        
+        // Set up CustomStore for pagination 
+        if (params) {
+            this.setupCustomStoreForQuery(params);
+        }
+        
+        // Note: Data loading is now handled by CustomStore through performGtProcessListQuery
+       
     }
 
-    listGridSelect(rowData: any, navigateToPage: boolean): void {
-        $log.info('listGridSelect', rowData);
-        if (!lodash.isEmpty(rowData)) {
-            if (lodash.size(this.domain.currentGtGridResults) > 0) {
-                this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(rowData);
-            }
-            this.domain.gtSelectRow = rowData;
-            this.changeSelectedRow();
+    
 
-            let request: GtProcessRequestDTO = {
-                "businessUnit": this.userData.businessUnit,
-                "gtsn":         rowData.gtsn,
-            };
-            this.gtProcessListService.getgtProcessData(request)
-                .subscribe(data => {
-                    $log.info("getgtProcessData: ", data);
-                    if ( data.message ) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        showModal('#warningMessGtList');
-                    } else {
-                        this.domain.selectedGtProcessData = data;
-                        if (!lodash.isEmpty(data.gtCalRecord)) {
-                            this.domain.gtCalRecord = data.gtCalRecord;
-                            this.domain.gtCalRecord.businessUnit = this.userData.businessUnit;
-                        }
-                        // this.domain.gtCalRecord = !lodash.isEmpty(data.gtCalRecord) ? data.gtCalRecord : {};
-                        // this.domain.gtCalRecord.businessUnit = this.userData.businessUnit;
-                        this.domain.setToolCriteria(data.toolCriteria);
-                        this.domain.setOperationStatusList(data.operationStatusList);
-                        this.domain.gtToolUsageData = lodash.isEmpty(data.gtToolUsage) ? [] : data.gtToolUsage;
-                        this.domain.gtCritRequiredTools = lodash.isEmpty(data.requiredTools) ? [] : data.requiredTools;
-                        if (navigateToPage && !this.domain.isRecordRefreshing) {
-                            this.navigateToState('app.gtprocess.gtprocessident');
-                        }
-                        this.domain.isRecordRefreshing = false;
-                    }
-                });
+    // defers data loading until identification tab
+    listGridSelect(rowData: any, navigateToPage: boolean): void {
+        $log.info('listGridSelect: START - rowData:', rowData, 'navigateToPage:', navigateToPage);
+        if (!lodash.isEmpty(rowData)) {
+            // Use grid state info for index tracking instead of searching local array
+            this.domain.currentGtRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
+            $log.info('listGridSelect: GT selected row index:', this.domain.currentGtRecordIndex);
+            $log.info('listGridSelect: Grid state info:', this.domain.gridStateInfo);
+            
+            // Store the selected row data directly from grid
+            this.domain.gtSelectRow = rowData;
+            this.domain.setGtSelectRow({ ...rowData });
+            $log.info('listGridSelect: Set gtSelectRow to:', this.domain.gtSelectRow);
+            
+            // Load detailed GT process data now that we have a selected row
+            this.loadGtProcessData();
+            
+            this.changeSelectedRow();
+           // this.loadSelectedListRow({ ...rowData }, navigateToPage);
+
+            // Navigate immediately using row data - defer detailed data loading until identification tab
+            if (navigateToPage && !this.domain.isRecordRefreshing) {
+                $log.info('listGridSelect: Navigating to identification tab');
+                this.navigateToState('app.gtprocess.gtprocessident');
+            }
+            this.domain.isRecordRefreshing = false;
+            $log.info('listGridSelect: COMPLETE - Row selection finished');
+        } else {
+            $log.warn('listGridSelect: No row data provided or empty rowData');
         }
     }
 
-    changeSelectedRow (): void {
+    changeSelectedRow(shouldUpdateDatagrid: boolean = false): void {
+        // Add GT-specific business logic based on selected row status
+        let selectedRow = this.domain.getGtSelectRow();
+        $log.info('changeSelectedRow - selectedRow:', selectedRow, 'shouldUpdateDatagrid:', shouldUpdateDatagrid);
+        if (selectedRow) {
+            // Example: Disable certain operations based on GT status or process choice
+            this.updateGtProcessRestrictions(selectedRow);
+        }
+
         let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
-        dataGrid.selectRows( [ this.domain.gtSelectRow ], false );
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentGtRecordIndex, this.domain.gtSelectRow);
-                
+        if (dataGrid && shouldUpdateDatagrid) {
+            // Support multi-selection like NC - GT inherits getAllSelectedListRows from PaginatedGridDomain
+            let allSelectedListRows: any[] = this.domain.getAllSelectedListRows();
+            if (allSelectedListRows && allSelectedListRows.length > 1) {
+                // Multi-selection case
+                dataGrid.selectRows(allSelectedListRows, false);
+            } else if (selectedRow) {
+                // Single selection case
+                dataGrid.selectRows([selectedRow], false);
+            }
+            
+            // Use proper pagination-aware scrolling instead of old index approach
+            this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.selectedHeaderRowIndex);
+        }
+
+        // Update header information for selected GT record 
+        this.updateGtProcessHeaderInfo(selectedRow);   
     }
+
+    private updateGtProcessRestrictions(rowData: any): void {
+        // GT-specific business logic for enabling/disabling operations based on row data
+        // Example: Check if certain operations should be restricted based on status
+        if (rowData && this.domain.listOfPreventStatusCode?.includes(rowData.gtStatusCode)) {
+            // Handle restricted status logic
+            $log.info('GT Process has restricted status:', rowData.gtStatusCode);
+        }
+    }
+
+    private updateGtProcessHeaderInfo(rowData: any): void {
+        // Update GT-specific header information when row is selected
+        if (rowData) {
+            // Update the domain's selected row with the current row data
+            this.domain.setGtSelectRow(rowData);
+            
+            // Set the current record index for navigation
+            this.domain.setCurrentGtIndex(this.domain.currentGtRecordIndex);
+            
+            // Update any calculated fields or derived properties
+            this.updateGtProcessRestrictions(rowData);
+            
+            $log.info('GT Process header updated for tool:', rowData.toolNum);
+        }
+    }
+
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
@@ -577,5 +721,24 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
             return null;
         });
+    }
+
+    // Helper methods for GT-specific error message handling
+    isMessageTypeInfo(message: string, messageType: string): boolean {
+        return messageType === "INFO";
+    }
+
+    getVariMessage(message: string): string {
+        // Return the message as-is or apply any GT-specific formatting
+        return message;
+    }
+
+    // Get current module name for state tracking 
+    getCurrentModule(currentState: string): string {
+        // Extract module name from state (e.g., "app.gtprocess.gtprocesslist" -> "gtprocess")
+        if (currentState && currentState.includes('gtprocess')) {
+            return 'gtprocess';
+        }
+        return 'unknown';
     }
 }

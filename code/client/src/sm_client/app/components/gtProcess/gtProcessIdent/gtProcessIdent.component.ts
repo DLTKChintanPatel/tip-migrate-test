@@ -20,6 +20,7 @@ import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { isNullOrUndefined } from '../../../utils/objectUtils';
 
 
 @Component({
@@ -65,48 +66,51 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         } );
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
-            self.tipSharedService.uiRouter.stateService.go("app.gtprocess.gtprocessident",{},{"reload": "app.gtprocess.gtprocessident"});
+            $log.info('GT_PROCESS_CHANGED event received - updating UI');
+            // Data loading is now handled by common controller, just update UI
+            if (self.criticalView && self.criticalView.length > 0) {
+                // Update dataSource references to point to the new gtProcessIdent object
+                self.criticalView.forEach(element => {
+                    element.dataSource = self.domain.gtProcessIdent;
+                });
+                self.commentsView.forEach(element => {
+                    element.dataSource = self.domain.gtProcessIdent;
+                });
+                // Update views with the loaded data
+                self.updateViews(self);
+            }
         } );
 
         this.sro = true;
-
-        this.domain.gtProcessIdent = {};
-        if (self.domain.gtSelectRow) {
-            if (self.domain.gtCalRecord) {
-                self.domain.gtProcessIdent = lodash.cloneDeep(self.domain.gtCalRecord);
-            } else {
-                self.domain.gtProcessIdent.toolNum = self.domain.gtSelectRow.toolNum;
-                self.domain.gtProcessIdent.businessUnit = self.domain.gtSelectRow.businessUnit;
-                self.domain.gtProcessIdent.calDueDate = self.domain.gtSelectRow.calDueDate;
-            }
-            self.domain.gtProcessIdent.priority = self.domain.gtSelectRow.priority;
-            self.domain.gtProcessIdent.toolCriticalityCode = self.domain.gtSelectRow.toolCriticalityCode;
-            self.domain.gtProcessIdent.gtStatusCode = self.domain.gtSelectRow.gtStatusCode;
-            self.domain.gtProcessIdent.owningDepartment = self.domain.gtSelectRow.owningDepartment;
-            self.domain.gtProcessIdent.modelNum = self.domain.gtSelectRow.modelNum;
-            self.domain.gtProcessIdent.toolFamily = self.domain.gtSelectRow.toolFamily;
-            self.domain.gtProcessIdent.custodian = self.domain.gtSelectRow.custodian;
-            self.domain.gtProcessIdent.calStatus = self.domain.gtSelectRow.calStatus;
-            self.domain.gtProcessIdent.commRefNum = self.domain.gtSelectRow.commRefNum;
-            self.domain.gtProcessIdent.locationCode = self.domain.gtSelectRow.locationCode;
-            self.domain.gtProcessIdent.category = self.domain.gtSelectRow.category;
-            self.domain.gtProcessIdent.location = self.domain.gtSelectRow.location;
-            self.domain.gtProcessIdent.toolNumDesc = self.domain.gtSelectRow.toolNumDesc;
-            if (self.domain.gtProcessIdent.gtsn
-                && (self.domain.gtSelectRow.inspStatus != 'C'
-                || (self.domain.currentProcessChoice == 'P' && self.domain.gtSelectRow.inspStatus == 'C' && self.domain.gtData.gtPwadmin?.allowEditClosedPm == 'T')
-                || (self.domain.currentProcessChoice == 'C' && self.domain.gtSelectRow.inspStatus == 'C' && self.domain.gtData.gtPwadmin?.editClosedCal == 'T'))) {
-                this.sro = false;
-            }
+        
+        // Initialize gtProcessIdent to prevent undefined errors   
+        if(isNullOrUndefined(this.domain.gtProcessIdent)){
+             this.domain.gtProcessIdent = {};
         }
 
-
+        
+        // Data loading is now handled by the main container component
+        // Just update the views if we have data
+        if (this.domain.gtSelectRow) {
+            if (this.criticalView && this.criticalView.length > 0) {
+                this.updateViews(this);
+            }
+        }
     }
+
+
 
     ngAfterViewInit(): void {
         this.defaultUiFields();
+        
+        // Ensure gtProcessIdent is initialized before calling updateViews
+        if (!this.domain.gtProcessIdent) {
+            this.domain.gtProcessIdent = {};
+        }
+        
         this.updateViews(this);
     }
+
     
 
     ngOnDestroy(): void {

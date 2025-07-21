@@ -24,18 +24,13 @@
             <button id='gtProcessButton3' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordEdited || !canInitiate()" attr.title="{{vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vari[0].PREVIEW_CRITERIA}}</button>
             <button id='gtProcessButton4' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
             <button id='gtProcessButton5' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther" [disabled]="domain.viewOnlyUser"><i class="fa fa-unlock fa-lg"></i></button>
-            <button id='gtProcessButton6' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevGT()" (click)="firstGT()">
-                <i class="glyphicon glyphicon-step-backward noMargin"></i>
-            </button>
-            <button id='gtProcessButton7' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevGT()" (click)="prevGT()">
-                <i class="glyphicon glyphicon-backward noMargin"></i>
-            </button>
-            <button id='gtProcessButton8' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextGT()" (click)="nextGT()">
-                <i class="glyphicon glyphicon-forward noMargin"></i>
-            </button>
-            <button id='gtProcessButton9' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextGT()" (click)="lastGT()">
-                <i class="glyphicon glyphicon-step-forward noMargin"></i>
-            </button>
+            <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
+                [lang]="vari[0]"
+                [currentGridState]="domain.gridStateInfo"
+                [allowPrevious]="allowPrevGT()"
+                [allowNext]="allowNextGT()"
+                (onNavigation)="navigateGtRecord($event)">
+            </tip-nav-bar>
             <button id='gtProcessButton10' class="btn" title="Save" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
                 [hidden]="domain.gtSelectRow.status == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button id='gtProcessButton11' class="btn" title="Cancel" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
@@ -299,20 +294,30 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='gtProcess9' type="radio" [(ngModel)]="processReport.reportOption" 
-                                            value="listOfAllToolNumbers" name="reportOption"
-                                            (focus)="helpModalListener(vari[0].LIST_OF_SELECTED_ASSET_NUMBERS, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:7')"/>
-                                            {{vari[0].LIST_OF_SELECTED_ASSET_NUMBERS}}
+                                        <input id='gtProcess10' type="radio" [(ngModel)]="processReport.reportOption" 
+                                            value="selectedToolNumbers" name="reportOption"
+                                            (focus)="helpModalListener(vari[0].SELECTED_ASSET_NUMBERS, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:8')"/>
+                                            {{vari[0].SELECTED_ASSET_NUMBERS}}
                                     </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input id='gtProcess10' type="radio" [(ngModel)]="processReport.reportOption" 
-                                            value="selectedToolNumbers" name="reportOption"
-                                            (focus)="helpModalListener(vari[0].SELECTED_ASSET_NUMBERS, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:8')"/>
-                                            {{vari[0].SELECTED_ASSET_NUMBERS}}
+                                        <input id='gtProcess19' type="radio" [(ngModel)]="processReport.reportOption" 
+                                            value="allToolNumbers" name="reportOption"
+                                            (focus)="helpModalListener(vari[0].PRINT_All_ASSETS_IN_CURRENT_QUERY, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:8')"/>
+                                            {{vari[0].PRINT_All_ASSETS_IN_CURRENT_QUERY}}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>
+                                        <input id='gtProcess20' type="radio" [(ngModel)]="processReport.reportOption" 
+                                            value="listOfAllToolNumbers" name="reportOption"
+                                            (focus)="helpModalListener(vari[0].PRINT_LIST_OF_All_RECORDS_IN_CURRENT_QUERY, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:8')"/>
+                                            {{vari[0].PRINT_LIST_OF_All_ASSETS_IN_CURRENT_QUERY}}
                                     </label>
                                 </div>
                             </div>
