@@ -63,7 +63,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     segmentRecord: SfeSpcDataEntryUpdateRequestDTOExtendedType = {};
     segmentTypeList: { id: string; name: any; }[];
     selectedElementType: { id: string; name: any; } = {id: "", "name": ""};
-    
+    duplicates: boolean = false;
     selectedTimeLapseIndex: number;
     submitData: {invItemNumber: string};
     timeLapseRowLookUp: CustomElementDTO[];
@@ -1098,9 +1098,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             customAttributes.dropdownselection = this.segmentRecord.dropDownOptions.split(',');
             if (customAttributes.dropdownselection.length != 0) {
                 // Check for duplicate values
-                const duplicates = this.findDuplicatesInDropdownOptions(customAttributes.dropdownselection);
-                if (duplicates.length > 0) {
-                    this.warningMessage = `Warning: one or more duplicate entries exist in the "Drop Down Select Options" field. Please review`;
+                this.duplicates = this.hasDuplicatesInDropdownOptions(customAttributes.dropdownselection);
+                if (this.duplicates) {
+                    this.warningMessage = this.getVariMessage('DUPLICATE_DROPDOWN_OPTIONS_IN_DATA_SEGMENT');
                      this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             const dropdownField = document.getElementById('dataSegmentDetail7') as HTMLInputElement;
@@ -2434,20 +2434,16 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         return editCellTemplate;
     }
 
-    private findDuplicatesInDropdownOptions(array: string[]): string[] {
-        const trimmedArray = array.map(item => item.trim()).filter(item => item.length > 0);
-        const duplicates: string[] = [];
-        const seen = new Set<string>();
-        
-        for (const item of trimmedArray) {
-            if (seen.has(item)) {
-                if (!duplicates.includes(item)) {
-                    duplicates.push(item);
-                }
-            } else {
-                seen.add(item);
+    private hasDuplicatesInDropdownOptions(array: string[]): boolean {
+      const trimmedArray = array.map(item => item.trim()).filter(item => item.length > 0);
+      const seen = new Set<string>();
+ 
+      for (const item of trimmedArray) {
+          if (seen.has(item)) {
+              return true;
             }
-        }
-        return duplicates;
-    }
+          seen.add(item);
+      }
+      return false;
+  }
 }
