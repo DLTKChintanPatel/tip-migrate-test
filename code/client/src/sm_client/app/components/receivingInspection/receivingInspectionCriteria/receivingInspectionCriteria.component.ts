@@ -197,7 +197,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     @ViewChild('riMachineModal', { static: false }) riMachineModal: ElementRef;
     @ViewChild('riCustomModal', { static: false }) riCustomModal: ElementRef;
     @ViewChild('receivingInspectionCriteriaImageDiv', { static: false }) receivingInspectionCriteriaImageDiv: ElementRef;
-    @ViewChild('instructionsMemoContainer', { static: false }) instructionsMemoContainer: DxHtmlEditorComponent;
 
 
     constructor ( public receivingInspectionCriteriaService: ReceivingInspectionCriteriaService, public receivingInspectionService: ReceivingInspectionService,
@@ -1710,7 +1709,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     tryAutoExpandInstructions () {
         if (this.domain.riSetup.autoExpCritInstr == 'T') {
-            let instance : any = this.instructionsMemoContainer.instance;
+            let instance : any = this.instructionsCommentsTextEditor.instance;
             let quill:any = instance.getQuillInstance();
             if (quill.getLines().length > 13) {
                 this.expandInstructions();

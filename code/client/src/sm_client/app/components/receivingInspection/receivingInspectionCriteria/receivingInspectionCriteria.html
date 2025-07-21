@@ -125,7 +125,7 @@
         <br>
         <div class="row" [hidden]="instructionsExpanded">
             <div style='display:inline-block; margin-left:15px;'>
-                <button id='receivingInspectionCriteriaButton7' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly || domain.riPwadmin?.insertCriteria == 'F'" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
+                <button id='receivingInspectionCriteriaButton7' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly || domain.riPwadmin?.insertCriteria == 'F'" (click)="openInsertCriteria()" [attr.title]="vari[0].INSERT_CRITERIA_MOUSE_HOVER"> {{ vari[0].INSERT_CRITERIA }}</button>
                 <button id='receivingInspectionCriteriaButton8' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly || !domain.selectedCriteria || domain.selectedCriteria.measurementType != 'V' || domain.selectedCriteria.critType == 'X'" (click)="manageRows()"> {{ vari[0].MANAGE_ROWS }}</button>
                 <button id='receivingInspectionCriteriaButton9' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly" (click)="createTimeStamp()"> {{ vari[0].TIMESTAMP }}</button>
                 <button id='receivingInspectionCriteriaButton10' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly" (click)="openStandardRemarks()"> {{ vari[0].STANDARD_REMARK }}</button>

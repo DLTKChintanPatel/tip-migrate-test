@@ -20,17 +20,7 @@ export class FindFormButtonRowComponent {
     }
 
     okClicked() {
-      const gridInstance = this.findFormService.getGridInstance();
-      if (gridInstance || this.isTipTreeList) {
-        const selectedRows = gridInstance.getGridInstance().getSelectedRowsData();
-        if ((selectedRows && selectedRows.length > 0) || this.isTipTreeList) {
-          this.onOkClicked.emit();
-        } else {
-          this.onCancelClicked.emit();
-        }
-      } else {
-        this.onCancelClicked.emit();
-      }
+      this.onOkClicked.emit();
     }
 
     queryClicked() {
