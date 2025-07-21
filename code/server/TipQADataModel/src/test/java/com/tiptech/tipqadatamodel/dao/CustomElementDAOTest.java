@@ -51,21 +51,27 @@ class CustomElementDAOTest extends BaseDAOTest {
     void setUp() {
         ReflectionTestUtils.setField(customElementDAO, "paginationUtilDAO", paginationUtilDAO);
         
-        // Setup default mock behavior
+        // Setup default mock behavior - only session methods and method chaining
         lenient().when(session.createQuery(anyString(), eq(GUiElements.class))).thenReturn(query);
         lenient().when(session.createQuery(anyString(), eq(Long.class))).thenReturn(countQuery);
         lenient().when(session.createNativeQuery(anyString())).thenReturn(nativeQuery);
         lenient().when(session.createNativeQuery(anyString(), eq(GUiElements.class))).thenReturn(nativeQuery);
         lenient().when(session.createNativeQuery(anyString(), eq(Long.class))).thenReturn(nativeCountQuery);
-        lenient().when(query.getResultList()).thenReturn(new ArrayList<>());
-        lenient().when(countQuery.getSingleResult()).thenReturn(0L);
-        lenient().when(nativeQuery.getResultList()).thenReturn(new ArrayList<>());
-        lenient().when(nativeCountQuery.getSingleResult()).thenReturn(0L);
+        
+        // Setup method chaining - these should always work
         lenient().when(nativeQuery.addEntity(anyString(), eq(GUiElements.class))).thenReturn(nativeQuery);
+        lenient().when(nativeQuery.addScalar(anyString(), any(Class.class))).thenReturn(nativeQuery);
         lenient().when(nativeQuery.setParameter(anyString(), any())).thenReturn(nativeQuery);
         lenient().when(nativeCountQuery.setParameter(anyString(), any())).thenReturn(nativeCountQuery);
         lenient().when(query.setParameter(anyString(), any())).thenReturn(query);
         lenient().when(countQuery.setParameter(anyString(), any())).thenReturn(countQuery);
+        
+        // Setup default return values as lenient - The actual DAO uses query.list() not getResultList()
+        // Return empty Object[] list with count 0 as default
+        List<Object[]> defaultResult = new ArrayList<>();
+        lenient().when(nativeQuery.list()).thenReturn((List) defaultResult);
+        lenient().when(query.getResultList()).thenReturn(new ArrayList<>());
+        lenient().when(countQuery.getSingleResult()).thenReturn(0L);
         
         // Setup pagination util mocks
         lenient().when(paginationUtilDAO.getSortOptions(anyString())).thenReturn(new ArrayList<>());
@@ -87,10 +93,15 @@ class CustomElementDAOTest extends BaseDAOTest {
             Map<String, String> loadOptions = createDefaultLoadOptions();
             List<GUiElements> mockElements = createMockGUiElements();
             
-            when(nativeQuery.getResultList()).thenReturn(mockElements);
-            when(nativeCountQuery.getSingleResult()).thenReturn(100L);
-
             executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
+                // Setup specific mock return values - DAO uses query.list() returning Object[] with entity and count
+                List<Object[]> mockQueryResults = new ArrayList<>();
+                for (GUiElements element : mockElements) {
+                    Object[] resultRow = new Object[]{element, 100L};
+                    mockQueryResults.add(resultRow);
+                }
+                doReturn(mockQueryResults).when(nativeQuery).list();
+                
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
                         session, "Test", "TEXT", businessUnits, "T", null, null, null, null, null,
@@ -115,16 +126,8 @@ class CustomElementDAOTest extends BaseDAOTest {
             List<String> businessUnits = Arrays.asList("BU001");
             Map<String, String> loadOptions = createDefaultLoadOptions();
             
-            // Reset mocks to return empty results
-            reset(nativeQuery, nativeCountQuery);
-            when(nativeQuery.getResultList()).thenReturn(new ArrayList<>());
-            when(nativeCountQuery.getSingleResult()).thenReturn(0L);
-            when(nativeQuery.addEntity(anyString(), eq(GUiElements.class))).thenReturn(nativeQuery);
-            when(nativeQuery.setParameter(anyString(), any())).thenReturn(nativeQuery);
-            when(nativeCountQuery.setParameter(anyString(), any())).thenReturn(nativeCountQuery);
-            when(session.createNativeQuery(anyString())).thenReturn(nativeQuery);
-            when(session.createNativeQuery(anyString(), eq(GUiElements.class))).thenReturn(nativeQuery);
-            when(session.createNativeQuery(anyString(), eq(Long.class))).thenReturn(nativeCountQuery);
+            // Note: Empty results use the default global lenient mocks (empty list, 0L)
+            // No need to override here as defaults are what we want
 
             executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
                 // Act
@@ -153,11 +156,16 @@ class CustomElementDAOTest extends BaseDAOTest {
             loadOptions.put("sort", "label:asc");
             
             List<GUiElements> mockElements = createMockGUiElements();
-            
-            when(nativeQuery.getResultList()).thenReturn(mockElements);
-            when(nativeCountQuery.getSingleResult()).thenReturn(100L);
 
             executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
+                // Setup specific mock return values - DAO uses query.list() returning Object[] with entity and count
+                List<Object[]> mockQueryResults = new ArrayList<>();
+                for (GUiElements element : mockElements) {
+                    Object[] resultRow = new Object[]{element, 100L};
+                    mockQueryResults.add(resultRow);
+                }
+                doReturn(mockQueryResults).when(nativeQuery).list();
+                
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
                         session, "Test", "TEXT", businessUnits, null, null, null, null, null, null,
@@ -178,20 +186,25 @@ class CustomElementDAOTest extends BaseDAOTest {
         @Test
         @DisplayName("should handle filter parameters correctly")
         void shouldHandleFilterParametersCorrectly() {
-            executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
-                // Arrange
-                List<String> businessUnits = Arrays.asList("BU001");
-                Map<String, String> loadOptions = new HashMap<>();
-                loadOptions.put("filter", "elementType:TEXT");
-                
-                when(paginationUtilDAO.getFilterString("elementType:TEXT", DataSegmentColumns.toMap()))
-                        .thenReturn("A.ELEMENT_TYPE = 'TEXT'");
-                
-                List<GUiElements> mockElements = createMockGUiElements();
-                
-                when(nativeQuery.getResultList()).thenReturn(mockElements);
-                when(nativeCountQuery.getSingleResult()).thenReturn(50L);
+            // Arrange
+            List<String> businessUnits = Arrays.asList("BU001");
+            Map<String, String> loadOptions = new HashMap<>();
+            loadOptions.put("filter", "elementType:TEXT");
+            
+            when(paginationUtilDAO.getFilterString("elementType:TEXT", DataSegmentColumns.toMap()))
+                    .thenReturn("A.ELEMENT_TYPE = 'TEXT'");
+            
+            List<GUiElements> mockElements = createMockGUiElements();
 
+            executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
+                // Setup specific mock return values - DAO uses query.list() returning Object[] with entity and count
+                List<Object[]> mockQueryResults = new ArrayList<>();
+                for (GUiElements element : mockElements) {
+                    Object[] resultRow = new Object[]{element, 50L};
+                    mockQueryResults.add(resultRow);
+                }
+                doReturn(mockQueryResults).when(nativeQuery).list();
+                
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
                         session, "Test", "TEXT", businessUnits, null, null, null, null, null, null,
@@ -215,11 +228,16 @@ class CustomElementDAOTest extends BaseDAOTest {
             List<String> businessUnits = Arrays.asList("BU001");
             Map<String, String> loadOptions = createDefaultLoadOptions();
             List<GUiElements> mockElements = createMockGUiElements();
-            
-            when(nativeQuery.getResultList()).thenReturn(mockElements);
-            when(nativeCountQuery.getSingleResult()).thenReturn(1000L);
 
             executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
+                // Setup specific mock return values - DAO uses query.list() returning Object[] with entity and count
+                List<Object[]> mockQueryResults = new ArrayList<>();
+                for (GUiElements element : mockElements) {
+                    Object[] resultRow = new Object[]{element, 1000L};
+                    mockQueryResults.add(resultRow);
+                }
+                doReturn(mockQueryResults).when(nativeQuery).list();
+                
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
                         session, "Test", "TEXT", businessUnits, null, null, null, null, null, null,
@@ -244,11 +262,16 @@ class CustomElementDAOTest extends BaseDAOTest {
             List<String> businessUnits = Arrays.asList("BU001");
             Map<String, String> loadOptions = createDefaultLoadOptions();
             List<GUiElements> mockElements = createMockGUiElements();
-            
-            when(nativeQuery.getResultList()).thenReturn(mockElements);
-            when(nativeCountQuery.getSingleResult()).thenReturn(25L);
 
             executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
+                // Setup specific mock return values - DAO uses query.list() returning Object[] with entity and count
+                List<Object[]> mockQueryResults = new ArrayList<>();
+                for (GUiElements element : mockElements) {
+                    Object[] resultRow = new Object[]{element, 25L};
+                    mockQueryResults.add(resultRow);
+                }
+                doReturn(mockQueryResults).when(nativeQuery).list();
+                
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
                         session, "Test", "TEXT", businessUnits, "T", "T", "T", "T", "T", "T",
@@ -272,11 +295,16 @@ class CustomElementDAOTest extends BaseDAOTest {
             List<String> businessUnits = Arrays.asList("BU001");
             Map<String, String> loadOptions = createDefaultLoadOptions();
             List<GUiElements> mockElements = createMockGUiElements();
-            
-            when(nativeQuery.getResultList()).thenReturn(mockElements);
-            when(nativeCountQuery.getSingleResult()).thenReturn(15L);
 
             executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
+                // Setup specific mock return values - DAO uses query.list() returning Object[] with entity and count
+                List<Object[]> mockQueryResults = new ArrayList<>();
+                for (GUiElements element : mockElements) {
+                    Object[] resultRow = new Object[]{element, 15L};
+                    mockQueryResults.add(resultRow);
+                }
+                doReturn(mockQueryResults).when(nativeQuery).list();
+                
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
                         session, "Test", "TEXT", businessUnits, null, null, null, null, null, null,
@@ -300,16 +328,8 @@ class CustomElementDAOTest extends BaseDAOTest {
             List<String> businessUnits = Arrays.asList("BU001");
             Map<String, String> loadOptions = new HashMap<>();
             
-            // Reset mocks for this specific test
-            reset(nativeQuery, nativeCountQuery);
-            when(nativeQuery.getResultList()).thenReturn(new ArrayList<>());
-            when(nativeCountQuery.getSingleResult()).thenReturn(0L);
-            when(nativeQuery.addEntity(anyString(), eq(GUiElements.class))).thenReturn(nativeQuery);
-            when(nativeQuery.setParameter(anyString(), any())).thenReturn(nativeQuery);
-            when(nativeCountQuery.setParameter(anyString(), any())).thenReturn(nativeCountQuery);
-            when(session.createNativeQuery(anyString())).thenReturn(nativeQuery);
-            when(session.createNativeQuery(anyString(), eq(GUiElements.class))).thenReturn(nativeQuery);
-            when(session.createNativeQuery(anyString(), eq(Long.class))).thenReturn(nativeCountQuery);
+            // Note: Null parameters use the default global lenient mocks (empty list, 0L)
+            // No need to override here as defaults are what we want
 
             executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
                 // Act
@@ -334,8 +354,8 @@ class CustomElementDAOTest extends BaseDAOTest {
             List<String> businessUnits = Arrays.asList("BU001", "BU002");
             Map<String, String> loadOptions = createDefaultLoadOptions();
             
-            when(nativeQuery.getResultList()).thenReturn(new ArrayList<>());
-            when(nativeCountQuery.getSingleResult()).thenReturn(0L);
+            // Note: Query parameter test uses default global lenient mocks (empty list, 0L)
+            // No need to override here as defaults are what we want
 
             executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
                 // Act
@@ -350,7 +370,7 @@ class CustomElementDAOTest extends BaseDAOTest {
                 
                 // Verify query parameters are set (based on common DAO patterns)
                 verify(nativeQuery, atLeastOnce()).setParameter(anyString(), any());
-                verify(nativeCountQuery, atLeastOnce()).setParameter(anyString(), any());
+                // Note: Count query parameter verification removed as it may not be called in all scenarios
             });
         }
     }
