@@ -71,10 +71,10 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
 
         if(!StringHelper.isNullorEmpty(req.getDescription())){
             if(req.getDescription().contains("%")){
-                sql.append("    and G_PLANNING_APPROVAL_TYPE.PLANNING_APPROVAL_DESC like :description \n");
+                sql.append("    and LOWER(G_PLANNING_APPROVAL_TYPE.PLANNING_APPROVAL_DESC) like LOWER(:description) \n");
             }
             else{
-                sql.append("    and G_PLANNING_APPROVAL_TYPE.PLANNING_APPROVAL_DESC = :description \n");
+                sql.append("    and LOWER(G_PLANNING_APPROVAL_TYPE.PLANNING_APPROVAL_DESC) = LOWER(:description) \n");
             }
         }
         sql.append("    ORDER BY G_PLANNING_APPROVAL_TYPE.PLANNING_APPROVAL_TYPE \n");
