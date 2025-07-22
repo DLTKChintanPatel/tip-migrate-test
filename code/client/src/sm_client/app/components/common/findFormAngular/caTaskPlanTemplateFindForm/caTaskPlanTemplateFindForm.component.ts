@@ -184,7 +184,7 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, null);
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

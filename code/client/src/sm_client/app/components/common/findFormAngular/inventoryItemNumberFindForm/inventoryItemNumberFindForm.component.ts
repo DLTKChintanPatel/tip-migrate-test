@@ -209,7 +209,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     showFindForm(findFormQueryInventoryActiveStatus?: string, multiSelect?: boolean ) {
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.findFormQueryInventoryActiveStatus = findFormQueryInventoryActiveStatus;
         this.getInventoryStatus();
     }

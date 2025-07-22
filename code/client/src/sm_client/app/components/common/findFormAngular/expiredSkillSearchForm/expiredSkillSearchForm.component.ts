@@ -194,7 +194,7 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
     }
 
     openExpiredSkillSearchForm(skillLevel?: string, description?: string, businessUnit?: string, selectionModeMultiple?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.initialize(skillLevel, description, businessUnit);
         this.updateHeader(0);
         if ( selectionModeMultiple ) {

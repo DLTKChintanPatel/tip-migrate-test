@@ -4,6 +4,8 @@ import { showTabContent, hideTabContent, addClassToElement, removeClassFromEleme
 import { FindFormService } from './findForm.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { FindFormGridInfo } from './findForm.types';
 
 @Component({
   selector: 'find-form',
@@ -33,6 +35,7 @@ export class FindFormComponent implements AfterViewInit {
 	findFormService: FindFormService;
 	selectFirstRow: boolean = true;
 	preserveSelection: boolean = false;
+	needCleanUp: boolean = false;
 
 	private get modalContent() {
 		return $(this.findFormElement.nativeElement).find('.modal-content');
@@ -76,7 +79,7 @@ export class FindFormComponent implements AfterViewInit {
         });
 	}
 
-	ngOnDestroy(): void {
+        ngOnDestroy(): void {
 		// Clean up jQuery event handlers to prevent memory leaks
 		if (this.findFormElement && this.findFormElement.nativeElement) {
 			const modalContent = this.modalContent;
@@ -97,13 +100,24 @@ export class FindFormComponent implements AfterViewInit {
 		}
 	}
 
-	showFindForm() {
+	renderFindForm(needCleanUp: boolean = false) {
+		this.needCleanUp = needCleanUp;
 		if(this.gridOnlyFindForm) this.populateGridOnlyFindForm();
 		else this.navigateToQueryTab();
 		($(this.findFormElement.nativeElement) as any).modal('show');
 	}
 
+	showFindForm(gridInstance: GridComponent, rowSelectionKey: string) {
+		this.findFormService.setGridInstance(gridInstance);
+		this.findFormService.setSelectionKey(rowSelectionKey ?? "");
+		this.renderFindForm(true)
+	}
+
 	hideFindForm() {
+		if (this.needCleanUp) {
+			this.findFormService.removeSelectionKey();
+			this.findFormService.removeGridInstance();
+		}
 		($(this.findFormElement.nativeElement) as any).modal('hide');
 	}
 
@@ -165,55 +179,59 @@ export class FindFormComponent implements AfterViewInit {
 			}
 			this.hideQueryTab();
 			this.showListTab();
-
-			//select first row if user queries and navigates to list tab and no row is selected
-			this.selectFirstRow = !ignoreSelection;
-			const dataGrid = this.findFormService.getGridInstance();
-			const isSingleSelectionMode = dataGrid.getGridInstance().option('selection.mode') !== 'multiple';
-			const rowSelectionKey = this.findFormService.getGridInfo()?.rowSelectionKey;
-			dataGrid.getGridInstance().option("onContentReady", (e) => {
-				let keys = e.component.getSelectedRowKeys();
-				let gridData = this.findFormService.getGridInfo()?.gridData;
-				const hasGridSingleResult = !isNullOrUndefined(gridData) && gridData.length === 1;
-				if (keys.length == 0 && this.selectFirstRow && (isSingleSelectionMode || hasGridSingleResult)) {
-					GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
-					this.selectFirstRow = false;
-				}
-			});
-
-			dataGrid.getGridInstance().option("onRowClick", (e) => {
-				let dataGrid = this.findFormService.getGridInstance().getGridInstance();
-				if (dataGrid && !e.event.ctrlKey && !isSingleSelectionMode) {
-					if (!isNullOrEmpty(rowSelectionKey)) {
-						dataGrid.selectRows([ e.data[rowSelectionKey] ], false);
-					} else {
-						dataGrid.selectRows([ e.data ], false);
-					}
-				}
-			});
-
-			if(!this.preserveSelection && !ignoreSelection) {
-				// 2025-06-05: Delay clearing to allow DevExtreme state restoration to complete first
-				// This fixes timing issue where synchronous clearing interferes with asynchronous grid state restoration
-				setTimeout(() => {
-					const dataGrid = this.findFormService.getGridInstance();
-					
-					// Clear selection for new queries
-					dataGrid.getGridInstance().clearSelection();
-					
-					// 2025-06-05: Clear page state for new queries - reset to page 1
-					// This ensures new queries always start on page 1 instead of preserving previous page
-					dataGrid.getGridInstance().option('paging.pageIndex', 0);
-					
-					if (isSingleSelectionMode) {
+			if(this.needCleanUp) {
+				//select first row if user queries and navigates to list tab and no row is selected
+				this.selectFirstRow = !ignoreSelection;
+				const dataGrid = this.findFormService.getGridInstance();
+				const isSingleSelectionMode = dataGrid.getGridInstance().option('selection.mode') !== 'multiple';
+				const rowSelectionKey = this.findFormService.getSelectionKey();
+				dataGrid.getGridInstance().option("onContentReady", (e) => {
+					let keys = e.component.getSelectedRowKeys();
+					let gridData = e.component.getVisibleRows();
+					const hasGridSingleResult = !isNullOrUndefined(gridData) && gridData.length === 1;
+					if (keys.length == 0 && this.selectFirstRow && (isSingleSelectionMode || hasGridSingleResult)) {
 						GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+						this.selectFirstRow = false;
 					}
-				}, 0); // Allow DevExtreme's async state restoration to run first
-				this.preserveSelection = true;
+				});
+	
+				dataGrid.getGridInstance().option("onRowClick", (e) => {
+					let dataGrid = this.findFormService.getGridInstance().getGridInstance();
+					if (dataGrid && !e.event.ctrlKey && !isSingleSelectionMode) {
+						if (!isNullOrEmpty(rowSelectionKey)) {
+							dataGrid.selectRows([ e.data[rowSelectionKey] ], false);
+						} else {
+							dataGrid.selectRows([ e.data ], false);
+						}
+					}
+				});
+	
+				if(!this.preserveSelection && !ignoreSelection) {
+					// 2025-06-05: Delay clearing to allow DevExtreme state restoration to complete first
+					// This fixes timing issue where synchronous clearing interferes with asynchronous grid state restoration
+					setTimeout(() => {
+						const dataGrid = this.findFormService.getGridInstance();
+						
+						// Clear selection for new queries
+						dataGrid.getGridInstance().clearSelection();
+						
+						// 2025-06-05: Clear page state for new queries - reset to page 1
+						// This ensures new queries always start on page 1 instead of preserving previous page
+						dataGrid.getGridInstance().option('paging.pageIndex', 0);
+						
+						if (isSingleSelectionMode) {
+							GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+						}
+					}, 0); // Allow DevExtreme's async state restoration to run first
+					this.preserveSelection = true;
+				}
+			} else {
+				$log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
 			}
-		} else {
-			$log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
 		}
+
+			
+
 	}
 
 	navigateToAdditionalTab() {

@@ -107,7 +107,7 @@ export class PersonnelTypeFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

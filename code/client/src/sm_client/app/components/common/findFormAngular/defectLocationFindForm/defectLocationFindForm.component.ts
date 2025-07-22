@@ -113,7 +113,7 @@ export class DefectLocationFindFormComponent implements OnInit {
     }
 
     showFindForm(type?: string, multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.moduleType = type;
         this.multiSelect = multiSelect ? multiSelect : false;
     }

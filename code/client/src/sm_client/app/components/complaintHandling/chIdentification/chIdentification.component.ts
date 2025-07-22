@@ -634,6 +634,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         if (message) {
                             this.handleValidationErrors(message);
                         } else {
+                            if (this.domain.isChCreating) {
+                                this.domain.isGridUninitializedAfterRecordCreation = true;
+                            }
                             this.getChRecordInfo(data).then(() => {
                                 //Can not save cutom element data without CHSN
                                 this.saveCustomElementsData();

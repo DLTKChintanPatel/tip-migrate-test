@@ -150,7 +150,7 @@ export class CustomerFindFormComponent implements OnInit {
     showFindForm(type?: String, multiSelect?: boolean) {
         this.clearFields();
         this.loadAuxillaryData();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.moduleType = type;
     }

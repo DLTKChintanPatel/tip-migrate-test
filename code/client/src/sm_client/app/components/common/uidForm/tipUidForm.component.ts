@@ -649,7 +649,7 @@ export class TipUidFormComponent implements OnInit {
 
     // showFindForm(pageScope?: any, rows?: any, allowConfirm?: boolean, fromModule?: string, riSupplier?: any, riSiteCode?: any, isScreenViewOnly?: boolean, multiSelect?: boolean) {
     //   //  this.clearFields();
-    //     this.findFormComponent.showFindForm();
+    //     this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     //     this.multiSelect = multiSelect ? multiSelect : false;
     //     parentScope = pageScope;
     //     this.fromModule = fromModule ? fromModule :null;

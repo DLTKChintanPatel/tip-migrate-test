@@ -205,7 +205,7 @@ export class ComplaintFindFormComponent implements OnInit {
     }
 
     childFindFormClickCancel(data?: any) : void {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     openPartNumberFindForm() : void {
@@ -235,32 +235,32 @@ export class ComplaintFindFormComponent implements OnInit {
 
     partNumberClickOk(data) : void {
         this.findFormData.partNumber = data[0].partNumber;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     productClickOk(data) : void {
         this.findFormData.productGroup = data[0].productGroup;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     projectClickOk(data) : void {
         this.findFormData.project = data[0].project;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     programClickOk(data) : void {
         this.findFormData.programCode = data[0].programCode;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     customerClickOk(data) : void {
         this.findFormData.customerNumber = data[0].customer;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     showFindForm(multiSelect?: boolean) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 
