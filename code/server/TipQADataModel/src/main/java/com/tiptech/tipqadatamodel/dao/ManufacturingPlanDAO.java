@@ -470,7 +470,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        ON CM_RECORD.CM_RECORD_PK = G_MANUFACTURING_PLAN.CM_RECORD_PK \n");
     }
     
-    public List<ManufacturingPlanDTO> getManufacturingPlanForDashBoard(List<String> approvalGroup, String businessUnit, List<String> businessUnitList) {
+    public List<ManufacturingPlanDTO> getManufacturingPlanForDashBoard(String respForAppr, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
         addManufacturingPlanDTOSelectString(sql);
         sql.append("        FROM G_MANUFACTURING_PLAN");
@@ -482,17 +482,17 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        WHERE G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS != 'APPROVED'");
         sql.append("        AND G_PLAN_APPR.PLAN_ITEM IN ('PLAN HEADER', 'OPERATION CODE', 'INSTRUCTIONS', 'ROUTING')");
         sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit");
-        sql.append("        AND G_PLAN_APPR.APPROVEDBY").append(getCaseSensitiveCollation()).append("IN ( :approvalGroup )");
+        sql.append("        AND G_PLAN_APPR.APPROVEDBY").append(getCaseSensitiveCollation()).append("= :respForAppr ");
         sql.append("        AND G_PLAN_APPR.PLAN_APPROVAL_STATUS IS NULL");
         sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = 'A'");
         addManufacturingPlanDTOGroupByString(sql);
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("businessUnitList", businessUnitList);
-        query.setParameter("approvalGroup", approvalGroup);
-        
+        query.setParameter("respForAppr", respForAppr);
+
         List<Objects[]> elements = query.list();
         List<ManufacturingPlanDTO> manufacturingPlanList = new ArrayList();
         for(Object[] element : elements) {
