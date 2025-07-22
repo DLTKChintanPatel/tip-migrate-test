@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.domain.GLocationFactoryRel;
 import com.tiptech.tipqadatamodel.domain.GLocationWorkCenterRel;
 import com.tiptech.tipqadatamodel.dto.LocationFactoryRelDTO;
 import com.tiptech.tipqadatamodel.dto.LocationWorkCenterRelDTO;
+import com.tiptech.tipqadatamodel.test.BaseDAOTest;
 import org.hibernate.SessionFactory;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -18,9 +19,16 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 
 /**
  * Comprehensive unit tests for NonconformanceGeneralDAO class.
@@ -34,7 +42,7 @@ import static org.mockito.Mockito.*;
  * The get methods use CriteriaQuery to join with description tables.
  */
 @ExtendWith(MockitoExtension.class)
-class NonconformanceGeneralDAOTest {
+class NonconformanceGeneralDAOTest extends BaseDAOTest {
 
     @Mock
     private SessionFactory sessionFactory;
