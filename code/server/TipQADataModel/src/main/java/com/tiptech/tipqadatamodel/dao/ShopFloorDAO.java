@@ -152,10 +152,10 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
-        if (loadOptions.containsKey("sort")) {
+        if (applyPagination && loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
-        if (loadOptions.containsKey("filter")) {
+        if (applyPagination && loadOptions.containsKey("filter")) {
             Map<String, Map<String,String>> columnMapping = WorkOrderRecordColumns.toMap();
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
         }
@@ -349,7 +349,8 @@ public class ShopFloorDAO extends BaseDAO {
         Long takeRows = null;
         Long skipRows = null;
         String filterString = "";
-        
+        boolean shouldFetchStepSn = req.getIsFromDashboard() && req.isShowRouteOperations();
+
         String rStatus = req.getrStatus();
         String projectSql = getProjectSql(loginId, businessUnitList);
         
@@ -377,8 +378,8 @@ public class ShopFloorDAO extends BaseDAO {
 
         String finalCteName = "SFEDashboardPaginationCTE";
         CteQueryResponseDTO dashboardCteResponse = getSfeWorkOrderDashboardPaginationCTE(
-                finalCteName, filterString, req.getShowGroupOp(), req.getrStatus(), customer, loginId, 
-                businessUnitList, sortOptions, req, compositeKey, applyPagination);
+                finalCteName, filterString, req.getrStatus(), customer, loginId,
+                businessUnitList, sortOptions, req, compositeKey, applyPagination, shouldFetchStepSn);
         
         StringBuilder sb = new StringBuilder(dashboardCteResponse.getQueryString());
         
@@ -412,7 +413,6 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         List<Object[]> qlist = query.list();
-        boolean shouldFetchStepSn = req.isShowRouteOperations();
         response = convertWorkOrderListRawQueryResult(qlist, shouldFetchStepSn, req.getIsInspectionQuery(), applyPagination);
         
         totalCount = (!response.isEmpty() && response.get(0).getTotalCount() != null) ? response.get(0).getTotalCount() : 0;
@@ -425,9 +425,10 @@ public class ShopFloorDAO extends BaseDAO {
      * Helper method to build CTE structure for dashboard pagination queries with export filtering
      * Follows the same pattern as getSfeWorkOrderPaginationCTE but with dashboard query logic
      */
-    private CteQueryResponseDTO getSfeWorkOrderDashboardPaginationCTE(String cteName, String filterString, String showBatchOp,
+    private CteQueryResponseDTO getSfeWorkOrderDashboardPaginationCTE(String cteName, String filterString,
             String rStatus, String customer, String loginId, List<String> businessUnitList,
-            ArrayList<Pair<String, String>> sortOptions, QueryRequestDTO req, String compositeKey, boolean applyPagination) {
+            ArrayList<Pair<String, String>> sortOptions, QueryRequestDTO req,
+            String compositeKey, boolean applyPagination, boolean shouldFetchStepSn) {
         
         StringBuilder sb = new StringBuilder(4092);
         
@@ -462,7 +463,7 @@ public class ShopFloorDAO extends BaseDAO {
         String initialDashboardCte = "InitialDashboardCTE";
         
         // Use the unified pagination method with dashboard support
-        prepareWorkOrderPaginationListQuery(sb, true, req.getShowGroupOp(), initialDashboardCte, compositeKey, req);
+        prepareWorkOrderPaginationListQuery(sb, shouldFetchStepSn, req.getShowGroupOp(), initialDashboardCte, compositeKey, req);
         
         // Add WHERE clause and conditions inside the CTE
         addCommonQueryConditionsAndJoins(sb, rStatus, customer, projectsql);

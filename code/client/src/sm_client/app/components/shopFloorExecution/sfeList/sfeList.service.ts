@@ -524,11 +524,6 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'opcodeRevision',
-                "caption":   lang["OPERATION_CODE_REVISION"],
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'lotCode',
                 "caption":   lang["LOT_CODE"],
             },
