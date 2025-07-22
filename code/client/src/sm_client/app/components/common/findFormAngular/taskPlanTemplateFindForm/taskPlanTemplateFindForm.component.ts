@@ -205,7 +205,7 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, null);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

@@ -364,7 +364,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
         this.loadAuxillaryData();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.params = params? params : {};
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.handleParameterConditions(this.params);
     }
 

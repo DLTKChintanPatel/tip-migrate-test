@@ -243,7 +243,7 @@ export class AlternatePartFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean, partNumber?: string) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.findFormData.partNumber = partNumber;
         this.loadAuxillaryData();

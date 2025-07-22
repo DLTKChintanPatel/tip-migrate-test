@@ -216,7 +216,7 @@ export class MemoTextFindFormComponent implements OnInit {
             this.textAction = 'P';
         }
         this.copyToAttachmentDTO = copyToAttachmentDTO;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

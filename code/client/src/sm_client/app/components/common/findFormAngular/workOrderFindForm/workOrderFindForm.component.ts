@@ -414,7 +414,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
 
     showFindForm(multiSelect?: boolean, excludeWorkOrderOpSteps?: boolean, context?:string, traceMethod?:string, forcedPartNumber?:string, fromScreen?:any, findFormParams?: any) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.setup(forcedPartNumber, traceMethod);
         this.context = context;
@@ -462,11 +462,11 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
         this.findFormData.contract = data[0].contract;
         this.findFormData.project = data[0].project;
         this.findFormData.priority = data[0].priorityRating;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     projectFindFormClickCancel(data) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     openContractFindForm() {
@@ -478,11 +478,11 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
         this.findFormData.contract = data[0].contract;
         this.findFormData.project = data[0].project;
         this.findFormData.priority = data[0].priorityRating;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     contractFindFormGridClickCancel(data) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
     }
 
     selectAllOpenStatus() {
