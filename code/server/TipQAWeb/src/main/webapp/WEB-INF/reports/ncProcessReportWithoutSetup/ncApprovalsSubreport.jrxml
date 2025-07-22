@@ -3,7 +3,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncApprovalsSubreport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
-	<parameter name="ncApprovalComments" class="java.util.List"/>
+	<parameter name="ncApprovalCommentContent" class="java.util.List"/>
 	<parameter name="ncApprovalAttachments" class="java.util.List"/>
 	<queryString>
 		<![CDATA[]]>
@@ -14,9 +14,12 @@
 	<field name="approvedby" class="java.lang.String"/>
 	<field name="approvalStatus" class="java.lang.String"/>
 	<columnHeader>
-		<band height="31" splitType="Stretch">
+		<band height="36" splitType="Stretch">
 			<textField>
-				<reportElement positionType="Float" x="0" y="0" width="90" height="30" uuid="31dbd1b3-9d0f-4c56-86b3-98a465fe7b7f"/>
+				<reportElement x="0" y="0" width="80" height="35" uuid="31dbd1b3-9d0f-4c56-86b3-98a465fe7b7f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -30,7 +33,11 @@
 				<textFieldExpression><![CDATA["Revision"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="90" y="0" width="90" height="30" uuid="04c326da-00b8-4004-a7fd-c7dab6f33a0b"/>
+				<reportElement x="80" y="0" width="95" height="35" uuid="04c326da-00b8-4004-a7fd-c7dab6f33a0b">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -44,7 +51,11 @@
 				<textFieldExpression><![CDATA["Responsible for Approval"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="180" y="0" width="150" height="30" uuid="35691884-469f-417b-9a97-edab04c45af8"/>
+				<reportElement x="175" y="0" width="155" height="35" uuid="35691884-469f-417b-9a97-edab04c45af8">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -58,7 +69,9 @@
 				<textFieldExpression><![CDATA["Transaction Completed"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="330" y="0" width="140" height="30" uuid="1b2bfb86-b9a8-49a5-87a4-365ebd8f83cb"/>
+				<reportElement x="330" y="0" width="140" height="35" uuid="1b2bfb86-b9a8-49a5-87a4-365ebd8f83cb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -72,7 +85,9 @@
 				<textFieldExpression><![CDATA["Transacted By"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="470" y="0" width="85" height="30" uuid="3c1da71e-2ff9-445e-b974-4ec954bdb255"/>
+				<reportElement x="470" y="0" width="85" height="35" uuid="3c1da71e-2ff9-445e-b974-4ec954bdb255">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -86,17 +101,20 @@
 				<textFieldExpression><![CDATA["Approval Status"]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement positionType="Float" x="1" y="30" width="555" height="1" uuid="098d765c-d605-4286-a9d4-1acf12f2583e">
+				<reportElement positionType="Float" x="0" y="35" width="555" height="1" uuid="098d765c-d605-4286-a9d4-1acf12f2583e">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 			</line>
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="16" splitType="Stretch">
+		<band height="20" splitType="Stretch">
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="0" width="90" height="15" uuid="3f09c8ac-59b2-4d8c-a207-a4f2f489ab29">
+				<reportElement x="0" y="0" width="80" height="20" uuid="3f09c8ac-59b2-4d8c-a207-a4f2f489ab29">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="11"/>
@@ -104,8 +122,10 @@
 				<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="90" y="0" width="90" height="15" uuid="8374c282-54c2-4c9b-9aca-96c4d78b3f76">
+				<reportElement x="80" y="0" width="95" height="20" uuid="8374c282-54c2-4c9b-9aca-96c4d78b3f76">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="11"/>
@@ -113,8 +133,10 @@
 				<textFieldExpression><![CDATA[$F{presp}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="180" y="0" width="150" height="15" uuid="b5630336-6f35-49d5-b3e3-43ed34fc7647">
+				<reportElement x="175" y="0" width="155" height="20" uuid="b5630336-6f35-49d5-b3e3-43ed34fc7647">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="11"/>
@@ -122,7 +144,7 @@
 				<textFieldExpression><![CDATA[$F{datetimeAppr}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="330" y="0" width="140" height="15" uuid="6371736b-aa7a-4597-a2de-e33b1c746af9">
+				<reportElement x="330" y="0" width="140" height="20" uuid="6371736b-aa7a-4597-a2de-e33b1c746af9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -131,7 +153,7 @@
 				<textFieldExpression><![CDATA[$F{approvedby}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="470" y="0" width="85" height="15" uuid="509db623-c047-428e-89ef-1bfd990ba02d">
+				<reportElement x="470" y="0" width="85" height="20" uuid="509db623-c047-428e-89ef-1bfd990ba02d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -140,40 +162,35 @@
 				<textFieldExpression><![CDATA[$F{approvalStatus}]]></textFieldExpression>
 			</textField>
 		</band>
-	</detail>
-	<summary>
-		<band height="65">
+		<band height="45" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="026612a4-2e48-4fbc-af99-c18900b11291">
+				<reportElement mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="026612a4-2e48-4fbc-af99-c18900b11291">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($P{ncApprovalComments}!= null && !$P{ncApprovalComments}.isEmpty())]]></printWhenExpression>
 				</reportElement>
-				<textElement>
-					<font size="11"/>
-				</textElement>
 				<textFieldExpression><![CDATA["Approval Comments"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="15" width="555" height="15" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="15" width="555" height="30" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($P{ncApprovalComments}!= null && !$P{ncApprovalComments}.isEmpty())]]></printWhenExpression>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($P{ncApprovalCommentContent}!= null && !$P{ncApprovalCommentContent}.isEmpty())]]></printWhenExpression>
 				</reportElement>
-				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{ncApprovalComments})]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{ncApprovalCommentContent})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["../shared/MemoTextReportWithCustomFont.jasper"]]></subreportExpression>
 			</subreport>
+		</band>
+		<band height="35" splitType="Stretch">
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="30" width="555" height="15" backcolor="#F0F0F0" uuid="e1a451ce-2af8-4eb4-b4ef-df731f031bf7">
+				<reportElement mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="e1a451ce-2af8-4eb4-b4ef-df731f031bf7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement>
-					<font size="11"/>
-				</textElement>
 				<textFieldExpression><![CDATA["Attachment"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="45" width="555" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
+				<reportElement x="0" y="15" width="555" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -182,5 +199,5 @@
 				<subreportExpression><![CDATA["TextFieldListSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-	</summary>
+	</detail>
 </jasperReport>

@@ -326,7 +326,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
 				</reportElement>
-				<subreportParameter name="ncApprovalComments">
+				<subreportParameter name="ncApprovalCommentContent">
 					<subreportParameterExpression><![CDATA[$P{ncApprovalCommentContent}]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="ncApprovalAttachments">
