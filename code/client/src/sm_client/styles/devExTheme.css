@@ -20392,3 +20392,9 @@ input.dx-hidden {
   background: rgba(0,0,0,.01);
   opacity: .01;
 }
+
+/* Bug #2372777: DevExtreme dialog input fix */
+.dx-formdialog .dx-texteditor-input,
+.dx-htmleditor-add-image-popup input {
+  pointer-events: auto !important;
+}
