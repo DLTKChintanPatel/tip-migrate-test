@@ -1,0 +1,834 @@
+package com.tiptech.tipqaservices.service;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.argThat;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+import com.tiptech.tipqadatamodel.domain.IpPwadmin;
+import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpResult;
+import com.tiptech.tipqadatamodel.domain.IpSetup;
+import com.tiptech.tipqadatamodel.domain.IpType;
+import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
+import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
+import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
+import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.IPOfflineInspectDetailRequestDTO;
+import com.tiptech.tipqaservices.dto.IPOfflineInspectionListResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.NcTypeListResponseDTO;
+import jakarta.servlet.ServletContext;
+import net.sf.jasperreports.engine.JasperPrint;
+
+/**
+ * Unit tests for InspectionService#getIPInspectDetail method
+ * Based on PBI-1986522: Display IP Inspection Sequence number within SPC results with ability to open and view
+ * 
+ * Tests cover:
+ * - Request validation scenarios (both positive and negative)
+ * - Business logic validation
+ * - Edge cases and boundary conditions
+ * - Error handling and exceptions
+ */
+@ExtendWith(MockitoExtension.class)
+@DisplayName("InspectionService - getIPInspectDetail Method Tests")
+class InspectionServiceTest {
+
+    @Mock
+    private InspectionDAO inspectionDAO;
+    
+    @Mock
+    private SecurityDAO securityDAO;
+    
+    @Mock
+    private AcSecurityGroupDTO consolidatedSecurityGroup;
+    
+    @Mock
+    private ItemDAO itemDAO;
+    
+    @Mock
+    private NonconformanceDAO nonconformanceDAO;
+    
+    @Mock
+    private IpToolUsageDAO ipToolUsageDAO;
+    
+    @Mock
+    private WorkOrderDAO workOrderDAO;
+    
+    @Mock
+    private GProcessCodesDAO gProcessCodesDAO;
+    
+    @Mock
+    private BusinessUnitService businessUnitService;
+    
+    @Mock
+    private UserInfo userInfo;
+    
+    @Mock
+    private MemoService memoService;
+    
+    @Mock
+    private UserService userService;
+    
+    @Mock
+    private AttachmentsDAO attachmentsDAO;
+    
+    @Mock
+    private ReportService reportService;
+    
+    @Mock
+    private NonconformanceService nonconformanceService;
+
+    
+    @Mock
+    private UtilService utilService;
+    
+    @Mock
+    private ServletContext context;
+    
+    @InjectMocks
+    private InspectionService inspectionService;
+    
+    private IPInspectDetailRequestDTO validRequest;
+    private IPInspectRecord mockIpRecord;
+    private IpPwadmin mockIpPwadmin;
+    private IpSetup mockIpSetup;
+    private IpType mockIpType;
+    private List<String> mockBusinessUnits;
+    private List<String> mockSecurityGroups;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        setupMockData();
+        setupDefaultMockBehavior();
+    }
+
+    private void setupMockData() {
+        validRequest = new IPInspectDetailRequestDTO();
+        validRequest.setIpRecordPk(12345L);
+        validRequest.setIpsn(67890L);
+        validRequest.setBusinessUnit("TEST_BU");
+        validRequest.setLockRecord(true);
+
+        mockIpRecord = new IPInspectRecord();
+        mockIpRecord.setIpsn(67890L);
+        mockIpRecord.setBusinessUnit("TEST_BU");
+        mockIpRecord.setPartNumber("PN123456");
+        mockIpRecord.setWorkOrder("WO123456");
+        mockIpRecord.setInspStatus("O"); // Open status
+        mockIpRecord.setTypeCode("IP001");
+        mockIpRecord.setTypeRev(1L);
+        mockIpRecord.setLotQty(BigDecimal.TEN);
+        mockIpRecord.setAuditCommentsMtsn(0L);
+
+        mockIpPwadmin = new IpPwadmin();
+        mockIpPwadmin.setEditClosedInsp("F");
+
+        mockIpSetup = new IpSetup();
+        mockIpSetup.setBusinessUnit("TEST_BU");
+
+        mockIpType = new IpType();
+        mockIpType.setTypeCode("IP001");
+        mockIpType.setTypeRev(1L);
+        mockIpType.setBusinessUnit("TEST_BU");
+        mockIpType.setUseProcessToDefect("F");
+        mockIpType.setUseDefectLocRel("F");
+        mockIpType.setActivateTimeTrac("F");
+
+        mockBusinessUnits = Arrays.asList("TEST_BU", "BU002");
+        mockSecurityGroups = Arrays.asList("SEC001", "SEC002");
+    }
+
+    private void setupDefaultMockBehavior() throws Exception {
+        when(userInfo.getBusinessUnit()).thenReturn("TEST_BU");
+        when(userInfo.getSecurityGroups()).thenReturn(mockSecurityGroups);
+        when(userInfo.getRestrictCustomer()).thenReturn("F");
+        when(userInfo.getConsolidatedSecurityGroup()).thenReturn(consolidatedSecurityGroup);
+        when(userInfo.getLoginId()).thenReturn("test_user");
+        
+        when(consolidatedSecurityGroup.getAllowIpUseCriteriaStatus()).thenReturn("T");
+        
+        when(businessUnitService.getBusinessUnitList("TEST_BU")).thenReturn(mockBusinessUnits);
+        when(securityDAO.getIpPwadmin(mockSecurityGroups, "TEST_BU")).thenReturn(mockIpPwadmin);
+        when(inspectionDAO.getIpSetup("TEST_BU")).thenReturn(mockIpSetup);
+        when(inspectionDAO.getIPInspect(12345L, "F", mockBusinessUnits)).thenReturn(mockIpRecord);
+        when(inspectionDAO.getIpType("IP001", 1L, "TEST_BU")).thenReturn(mockIpType);
+    }
+
+    @Test
+    @DisplayName("Should successfully process valid request with ipRecordPk")
+    void testGetIPInspectDetail_WithValidRequestAndIpRecordPk_ShouldSucceed() throws Exception {
+        // Arrange
+        setupValidScenarioMocks();
+
+        // Act
+        IPInspectionResponseDTO result = inspectionService.getIPInspectDetail(validRequest);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getIpRec(), "IP record should not be null");
+        assertEquals(mockIpRecord.getIpsn(), result.getIpRec().getIpsn(), "IPSN should match");
+        assertEquals(mockIpPwadmin, result.getIpPwadmin(), "IP Pwadmin should match");
+        assertEquals(mockIpSetup, result.getIpSetup(), "IP Setup should match");
+        assertEquals(mockIpType, result.getIpTypeObj(), "IP Type should match");
+        
+        // Verify key interactions
+        verify(inspectionDAO).getIPInspect(12345L, "F", mockBusinessUnits);
+        verify(securityDAO).getIpPwadmin(mockSecurityGroups, "TEST_BU");
+        verify(inspectionDAO).getIpSetup("TEST_BU");
+    }
+
+    @Test
+    @DisplayName("Should successfully process valid request with ipsn only")
+    void testGetIPInspectDetail_WithIpsnOnly_ShouldRetrieveIpRecordPk() throws Exception {
+        // Arrange
+        validRequest.setIpRecordPk(null);
+        IpRecord ipRecord = new IpRecord();
+        ipRecord.setIpRecordPk(12345L);
+        
+        when(inspectionDAO.getIpRecord("TEST_BU", 67890L)).thenReturn(ipRecord);
+        setupValidScenarioMocks();
+
+        // Act
+        IPInspectionResponseDTO result = inspectionService.getIPInspectDetail(validRequest);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getIpRec(), "IP record should not be null");
+        
+        // Verify that ipRecordPk was retrieved using ipsn
+        verify(inspectionDAO).getIpRecord("TEST_BU", 67890L);
+        verify(inspectionDAO).getIPInspect(12345L, "F", mockBusinessUnits);
+    }
+
+    @Test
+    @DisplayName("Should return error when both ipRecordPk and ipsn are missing")
+    void testGetIPInspectDetail_WithBothIpRecordPkAndIpsnMissing_ShouldReturnError() throws Exception {
+        // Arrange
+        validRequest.setIpRecordPk(null);
+        validRequest.setIpsn(null);
+
+        // Act
+        IPInspectionResponseDTO result = inspectionService.getIPInspectDetail(validRequest);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals("Both ipRecordPk and ipsn missing", result.getMessage());
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType());
+        
+        // Verify no database calls were made
+        verify(inspectionDAO, never()).getIpRecord(any(), any());
+        verify(inspectionDAO, never()).getIPInspect(any(), any(), any());
+    }
+
+    @Test
+    @DisplayName("Should return error when IP Pwadmin data cannot be loaded")
+    void testGetIPInspectDetail_WhenIpPwadminCannotBeLoaded_ShouldReturnError() throws Exception {
+        // Arrange
+        when(securityDAO.getIpPwadmin(mockSecurityGroups, "TEST_BU")).thenReturn(null);
+
+        // Act
+        IPInspectionResponseDTO result = inspectionService.getIPInspectDetail(validRequest);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals("Could not load IP Pwadmin data.", result.getMessage());
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType());
+    }
+
+    @Test
+    @DisplayName("Should return error when IP record cannot be loaded")
+    void testGetIPInspectDetail_WhenIpRecordCannotBeLoaded_ShouldReturnError() throws Exception {
+        // Arrange
+        when(inspectionDAO.getIPInspect(12345L, "F", mockBusinessUnits)).thenReturn(null);
+
+        // Act
+        IPInspectionResponseDTO result = inspectionService.getIPInspectDetail(validRequest);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals("Could not load IP Record data.", result.getMessage());
+        assertEquals(EnumTypes.MESSAGE_TYPE.ERROR, result.getMessageType());
+    }
+
+    @Test
+    @DisplayName("Should populate part group and comm ref num from item master when missing")
+    void testGetIPInspectDetail_WithMissingPartGroupAndCommRefNum_ShouldPopulateFromItemMaster() throws Exception {
+        // Arrange
+        mockIpRecord.setPartGroup(null);
+        mockIpRecord.setCommRefNum(null);
+        
+        GItemMaster itemMaster = new GItemMaster();
+        itemMaster.setPartGroup("TEST_GROUP");
+        itemMaster.setCommRefNum("TEST_COMM_REF");
+        
+        when(itemDAO.getItemMaster("PN123456", mockBusinessUnits)).thenReturn(itemMaster);
+        setupValidScenarioMocks();
+
+        // Act
+        IPInspectionResponseDTO result = inspectionService.getIPInspectDetail(validRequest);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals("TEST_GROUP", result.getIpRec().getPartGroup());
+        assertEquals("TEST_COMM_REF", result.getIpRec().getCommRefNum());
+    }
+
+    @Test
+    @DisplayName("Should load memo text when audit comments MTSN is present")
+    void testGetIPInspectDetail_WithAuditCommentsMtsn_ShouldLoadMemoText() throws Exception {
+        // Arrange
+        mockIpRecord.setAuditCommentsMtsn(12345L);
+        
+        MemoResponseDTO memoResponse = new MemoResponseDTO();
+        memoResponse.setText("Test memo content");
+        
+        when(memoService.getMemoText(any(MemoRequestDTO.class), eq("TEST_BU"))).thenReturn(memoResponse);
+        setupValidScenarioMocks();
+
+        // Act
+        IPInspectionResponseDTO result = inspectionService.getIPInspectDetail(validRequest);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals("Test memo content", result.getIpRec().getComments());
+        
+        verify(memoService).getMemoText(any(MemoRequestDTO.class), eq("TEST_BU"));
+    }
+
+    @Test
+    @DisplayName("Should load all related data successfully")
+    void testGetIPInspectDetail_ShouldLoadAllRelatedData() throws Exception {
+        // Arrange
+        List<IpResult> mockIpResults = Arrays.asList(new IpResult());
+        List<IpToolUsageDTO> mockToolUsage = Arrays.asList(new IpToolUsageDTO());
+        List<GOperationStatus> mockOperationStatus = Arrays.asList(new GOperationStatus());
+        List<GSkillsToEmp> mockSkills = Arrays.asList(new GSkillsToEmp());
+        
+        when(inspectionDAO.getIpResultList("TEST_BU", 67890L)).thenReturn(mockIpResults);
+        when(ipToolUsageDAO.getIpToolUsage("TEST_BU", 67890L)).thenReturn(mockToolUsage);
+        when(inspectionDAO.getGOperationStatus(mockBusinessUnits, "T")).thenReturn(mockOperationStatus);
+        when(userService.getGSkillsToEmpList("test_user", "TEST_BU")).thenReturn(mockSkills);
+        
+        setupValidScenarioMocks();
+
+        // Act
+        IPInspectionResponseDTO result = inspectionService.getIPInspectDetail(validRequest);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getSerialList(), "Serial list should not be null");
+        assertNotNull(result.getSpecificCriteriaDTOList(), "Criteria list should not be null");
+        assertNotNull(result.getIpToolUsageData(), "Tool usage data should not be null");
+        assertNotNull(result.getgOperationStatusList(), "Operation status list should not be null");
+        assertNotNull(result.getgSkillsToEmpList(), "Skills list should not be null");
+    }
+
+    @Test
+    @DisplayName("Should load linked NC records for non-serialized items")
+    void testGetIPInspectDetail_WithNonSerializedItems_ShouldLoadLinkedNcRecords() throws Exception {
+        // Arrange
+        List<LinkedNcDTO> mockLinkedNc = Arrays.asList(new LinkedNcDTO());
+        
+        when(nonconformanceDAO.getLinkedNcRecords("TEST_BU", "IP", 67890L)).thenReturn(mockLinkedNc);
+        setupValidScenarioMocks();
+
+        // Act
+        IPInspectionResponseDTO result = inspectionService.getIPInspectDetail(validRequest);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getLinkedNcRecords(), "Linked NC records should not be null");
+        
+        verify(nonconformanceDAO).getLinkedNcRecords("TEST_BU", "IP", 67890L);
+    }
+
+    @Test
+    @DisplayName("Should handle large IPSN values")
+    void testGetIPInspectDetail_WithLargeIpsnValues_ShouldHandleCorrectly() throws Exception {
+        // Arrange
+        Long largeIpsn = Long.MAX_VALUE;
+        validRequest.setIpsn(largeIpsn);
+        mockIpRecord.setIpsn(largeIpsn);
+        
+        setupValidScenarioMocks();
+
+        // Act
+        IPInspectionResponseDTO result = inspectionService.getIPInspectDetail(validRequest);
+
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(largeIpsn, result.getIpRec().getIpsn(), "Large IPSN should be handled correctly");
+    }
+
+    @Test
+    @DisplayName("Should handle exception in business unit service")
+    void testGetIPInspectDetail_WithBusinessUnitServiceException_ShouldPropagateException() {
+        // Arrange
+        when(businessUnitService.getBusinessUnitList("TEST_BU"))
+            .thenThrow(new RuntimeException("Database connection error"));
+
+        // Act & Assert
+        Exception exception = assertThrows(Exception.class, () -> {
+            inspectionService.getIPInspectDetail(validRequest);
+        });
+        
+        assertTrue(exception.getMessage().contains("Database connection error") || 
+                  exception instanceof RuntimeException,
+                  "Should propagate or wrap the original exception");
+    }
+
+    // Helper methods for creating mock objects
+    private void setupValidScenarioMocks() throws Exception {
+        // Mock basic DAO calls that the service makes
+        when(inspectionDAO.getIpResultList(any(), any())).thenReturn(new ArrayList<>());
+        when(inspectionDAO.getDefectCodeList(any(), any(), any(), any())).thenReturn(new ArrayList<>());
+        when(inspectionDAO.getGOperationStatus(any(), any())).thenReturn(new ArrayList<>());
+        when(ipToolUsageDAO.getIpToolUsage(any(), any())).thenReturn(new ArrayList<>());
+        when(workOrderDAO.getGWorkOrder(anyString(), anyString())).thenReturn(null);
+        when(userService.getGSkillsToEmpList(any(), any())).thenReturn(new ArrayList<>());
+        when(gProcessCodesDAO.getIpRecordToProcessCode(any())).thenReturn(new ArrayList<>());
+        when(nonconformanceDAO.getLinkedNcRecords(any(), any(), any())).thenReturn(new ArrayList<>());
+        when(inspectionDAO.getIpCriteriaReqToolList(any(), any(), any(), any())).thenReturn(new ArrayList<>());
+    }
+    
+    // ============================
+    // Tests for generateRiReport method
+    // ============================
+    
+    @Test
+    @DisplayName("Should successfully generate RI report with valid parameters")
+    void testGenerateRiReport_WithValidParameters_ShouldSucceed() throws Exception {
+        // Arrange
+        Long ipsn = 67890L;
+        String businessUnit = "TEST_BU";
+        List<Long> attachmentList = new ArrayList<>(Arrays.asList(1001L, 1002L));
+        String webAppContextPath = "C:/test/webapp";
+        String expectedFilePath = webAppContextPath + "/WEB-INF/reports/ipInProcessInspectionReport/IPInProcessInspectionReport.jasper";
+        
+        IPInspectionResponseDTO mockResponse = new IPInspectionResponseDTO();
+        IPInspectRecord mockIpRecord = new IPInspectRecord();
+        mockIpRecord.setIpsn(ipsn);
+        mockIpRecord.setBusinessUnit(businessUnit);
+        mockIpRecord.setAttachmentGrp(1001L);
+        mockIpRecord.setLotResultMtsn(2001L);
+        mockResponse.setIpRec(mockIpRecord);
+        mockResponse.setSpecificCriteriaDTOList(new ArrayList<>());
+        mockResponse.setSerialList(new ArrayList<>());
+        mockResponse.setLinkedNcRecords(new ArrayList<>());
+        
+        ReportResponseDTO expectedReport = new ReportResponseDTO();
+        expectedReport.setFilename("Receiving Inspection.pdf");
+        expectedReport.setAttachment("test report content".getBytes());
+        
+        when(context.getRealPath("")).thenReturn(webAppContextPath);
+        when(inspectionService.getIPInspectDetail(any(IPInspectDetailRequestDTO.class))).thenReturn(mockResponse);
+        when(attachmentsDAO.getAttachmentList(any(AttachmentRequestDTO.class))).thenReturn(new ArrayList<>());
+        when(memoService.getMemoText(any(MemoRequestDTO.class), eq(businessUnit), eq(false)))
+            .thenReturn(new MemoResponseDTO());
+        when(utilService.removeImageTagFromHtml(any())).thenReturn("cleaned remarks");
+        when(inspectionDAO.getIpNumResultByCrit(any(), any(), any(), any(), any())).thenReturn(new ArrayList<>());
+        when(reportService.exportToPdf(any(net.sf.jasperreports.engine.JasperPrint.class), any(ReportResponseDTO.class), eq("Receiving Inspection.pdf"))).thenAnswer(invocation -> {
+            ReportResponseDTO response = invocation.getArgument(1);
+            response.setFilename("Receiving Inspection.pdf");
+            response.setAttachment("test report content".getBytes());
+            return null;
+        });
+        
+        // Act
+        ReportResponseDTO result = inspectionService.generateRiReport(ipsn, businessUnit, attachmentList);
+        
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals("Receiving Inspection.pdf", result.getFilename(), "Filename should match");
+        assertNotNull(result.getAttachment(), "Report attachment should not be null");
+        
+        // Verify interactions
+        verify(context).getRealPath("");
+        verify(attachmentsDAO, atLeastOnce()).getAttachmentList(any(AttachmentRequestDTO.class));
+    }
+    
+    @Test
+    @DisplayName("Should handle null IPSN in generateRiReport")
+    void testGenerateRiReport_WithNullIpsn_ShouldHandleGracefully() throws Exception {
+        // Arrange
+        Long ipsn = null;
+        String businessUnit = "TEST_BU";
+        List<Long> attachmentList = new ArrayList<>();
+        String webAppContextPath = "C:/test/webapp";
+        
+        when(context.getRealPath("")).thenReturn(webAppContextPath);
+        when(inspectionService.getIPInspectDetail(any(IPInspectDetailRequestDTO.class)))
+            .thenReturn(new IPInspectionResponseDTO());
+        
+        // Act
+        ReportResponseDTO result = inspectionService.generateRiReport(ipsn, businessUnit, attachmentList);
+        
+        // Assert
+        assertNotNull(result, "Result should not be null even with null IPSN");
+        
+        // Verify that the request was created with null IPSN
+        verify(inspectionService).getIPInspectDetail(argThat(req -> 
+            req.getIpsn() == null && 
+            req.getBusinessUnit().equals(businessUnit) && 
+            !req.getLockRecord()
+        ));
+    }
+    
+    @Test
+    @DisplayName("Should handle empty attachment list in generateRiReport")
+    void testGenerateRiReport_WithEmptyAttachmentList_ShouldSucceed() throws Exception {
+        // Arrange
+        Long ipsn = 67890L;
+        String businessUnit = "TEST_BU";
+        List<Long> attachmentList = new ArrayList<>();
+        String webAppContextPath = "C:/test/webapp";
+        
+        IPInspectionResponseDTO mockResponse = new IPInspectionResponseDTO();
+        IPInspectRecord mockIpRecord = new IPInspectRecord();
+        mockIpRecord.setIpsn(ipsn);
+        mockIpRecord.setBusinessUnit(businessUnit);
+        mockIpRecord.setAttachmentGrp(1001L);
+        mockResponse.setIpRec(mockIpRecord);
+        mockResponse.setSpecificCriteriaDTOList(new ArrayList<>());
+        mockResponse.setSerialList(new ArrayList<>());
+        mockResponse.setLinkedNcRecords(new ArrayList<>());
+        
+        when(context.getRealPath("")).thenReturn(webAppContextPath);
+        when(inspectionService.getIPInspectDetail(any(IPInspectDetailRequestDTO.class))).thenReturn(mockResponse);
+        when(attachmentsDAO.getAttachmentList(any(AttachmentRequestDTO.class))).thenReturn(new ArrayList<>());
+        when(inspectionDAO.getIpNumResultByCrit(any(), any(), any(), any(), any())).thenReturn(new ArrayList<>());
+        
+        // Act
+        ReportResponseDTO result = inspectionService.generateRiReport(ipsn, businessUnit, attachmentList);
+        
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertTrue(attachmentList.size() > 0, "Attachment list should be populated with IP record attachment group");
+    }
+    
+    @Test
+    @DisplayName("Should handle exception during report generation")
+    void testGenerateRiReport_WithException_ShouldPropagateException() throws Exception {
+        // Arrange
+        Long ipsn = 67890L;
+        String businessUnit = "TEST_BU";
+        List<Long> attachmentList = new ArrayList<>();
+        
+        when(context.getRealPath("")).thenThrow(new RuntimeException("Context error"));
+        
+        // Act & Assert
+        Exception exception = assertThrows(Exception.class, () -> {
+            inspectionService.generateRiReport(ipsn, businessUnit, attachmentList);
+        });
+        
+        assertTrue(exception.getMessage().contains("Context error") || 
+                  exception instanceof RuntimeException,
+                  "Should propagate or wrap the original exception");
+    }
+    
+    // ============================
+    // Tests for getIpOfflineInspectDetailList method
+    // ============================
+    
+    @Test
+    @DisplayName("Should successfully process offline inspection detail list request")
+    void testGetIpOfflineInspectDetailList_WithValidRequest_ShouldSucceed() throws Exception {
+        // Arrange
+        IPOfflineInspectDetailRequestDTO request = new IPOfflineInspectDetailRequestDTO();
+        request.setBusinessUnit("TEST_BU");
+        request.setIpRecordPkList(Arrays.asList(12345L, 12346L, 12347L));
+        request.setIpsnList(Arrays.asList(67890L, 67891L, 67892L));
+        
+        // Create mock responses for each IP inspection detail
+        IPInspectionResponseDTO mockResponse1 = new IPInspectionResponseDTO();
+        IPInspectRecord mockRecord1 = new IPInspectRecord();
+        mockRecord1.setIpsn(67890L);
+        mockResponse1.setIpRec(mockRecord1);
+        
+        IPInspectionResponseDTO mockResponse2 = new IPInspectionResponseDTO();
+        IPInspectRecord mockRecord2 = new IPInspectRecord();
+        mockRecord2.setIpsn(67891L);
+        mockResponse2.setIpRec(mockRecord2);
+        
+        IPInspectionResponseDTO mockResponse3 = new IPInspectionResponseDTO();
+        IPInspectRecord mockRecord3 = new IPInspectRecord();
+        mockRecord3.setIpsn(67892L);
+        mockResponse3.setIpRec(mockRecord3);
+        
+        // Mock NC Type response
+        NcTypeListResponseDTO ncTypesResponse = new NcTypeListResponseDTO();
+        List<NcTypeExtDTO> ncTypes = Arrays.asList(new NcTypeExtDTO(), new NcTypeExtDTO());
+        ncTypesResponse.setNcTypeList(ncTypes);
+        
+        when(inspectionService.getIPInspectDetail(any(IPInspectDetailRequestDTO.class)))
+            .thenReturn(mockResponse1, mockResponse2, mockResponse3);
+        when(nonconformanceService.getNcTypesToCreate(any(NcTypeRequestDTO.class)))
+            .thenReturn(ncTypesResponse);
+        
+        // Act
+        IPOfflineInspectionListResponseDTO result = inspectionService.getIpOfflineInspectDetailList(request);
+        
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getIpInspectionDetailList(), "IP inspection detail list should not be null");
+        assertEquals(3, result.getIpInspectionDetailList().size(), "Should return 3 inspection details");
+        assertNotNull(result.getNcTypeList(), "NC type list should not be null");
+        assertEquals(2, result.getNcTypeList().size(), "Should return 2 NC types");
+        
+        // Verify that getIPInspectDetail was called for each IPSN
+        verify(inspectionService, times(3)).getIPInspectDetail(argThat(req -> 
+            Arrays.asList(67890L, 67891L, 67892L).contains(req.getIpsn()) &&
+            Arrays.asList(12345L, 12346L, 12347L).contains(req.getIpRecordPk()) &&
+            req.getBusinessUnit().equals("TEST_BU") &&
+            !req.getLockRecord()
+        ));
+        
+        // Verify NC types request
+        verify(nonconformanceService).getNcTypesToCreate(argThat(req -> 
+            req.getModLinkFrom().equals("IP") &&
+            req.getBusinessUnit().equals("TEST_BU") &&
+            req.getTypeSrClass().equals("")
+        ));
+    }
+    
+    @Test
+    @DisplayName("Should handle empty IP record PK list")
+    void testGetIpOfflineInspectDetailList_WithEmptyIpRecordPkList_ShouldReturnEmptyList() throws Exception {
+        // Arrange
+        IPOfflineInspectDetailRequestDTO request = new IPOfflineInspectDetailRequestDTO();
+        request.setBusinessUnit("TEST_BU");
+        request.setIpRecordPkList(new ArrayList<>());
+        request.setIpsnList(Arrays.asList(67890L, 67891L));
+        
+        NcTypeListResponseDTO ncTypesResponse = new NcTypeListResponseDTO();
+        ncTypesResponse.setNcTypeList(new ArrayList<>());
+        when(nonconformanceService.getNcTypesToCreate(any(NcTypeRequestDTO.class)))
+            .thenReturn(ncTypesResponse);
+        
+        // Act
+        IPOfflineInspectionListResponseDTO result = inspectionService.getIpOfflineInspectDetailList(request);
+        
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getIpInspectionDetailList(), "IP inspection detail list should not be null");
+        assertEquals(0, result.getIpInspectionDetailList().size(), "Should return empty list when IP record PK list is empty");
+        
+        // Verify that getIPInspectDetail was not called
+        verify(inspectionService, never()).getIPInspectDetail(any(IPInspectDetailRequestDTO.class));
+    }
+    
+    @Test
+    @DisplayName("Should handle null IP record PK list")
+    void testGetIpOfflineInspectDetailList_WithNullIpRecordPkList_ShouldReturnEmptyList() throws Exception {
+        // Arrange
+        IPOfflineInspectDetailRequestDTO request = new IPOfflineInspectDetailRequestDTO();
+        request.setBusinessUnit("TEST_BU");
+        request.setIpRecordPkList(null);
+        request.setIpsnList(Arrays.asList(67890L, 67891L));
+        
+        NcTypeListResponseDTO ncTypesResponse = new NcTypeListResponseDTO();
+        ncTypesResponse.setNcTypeList(new ArrayList<>());
+        when(nonconformanceService.getNcTypesToCreate(any(NcTypeRequestDTO.class)))
+            .thenReturn(ncTypesResponse);
+        
+        // Act
+        IPOfflineInspectionListResponseDTO result = inspectionService.getIpOfflineInspectDetailList(request);
+        
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getIpInspectionDetailList(), "IP inspection detail list should not be null");
+        assertEquals(0, result.getIpInspectionDetailList().size(), "Should return empty list when IP record PK list is null");
+        
+        // Verify that getIPInspectDetail was not called
+        verify(inspectionService, never()).getIPInspectDetail(any(IPInspectDetailRequestDTO.class));
+    }
+    
+    @Test
+    @DisplayName("Should handle empty IPSN list")
+    void testGetIpOfflineInspectDetailList_WithEmptyIpsnList_ShouldReturnEmptyList() throws Exception {
+        // Arrange
+        IPOfflineInspectDetailRequestDTO request = new IPOfflineInspectDetailRequestDTO();
+        request.setBusinessUnit("TEST_BU");
+        request.setIpRecordPkList(Arrays.asList(12345L, 12346L));
+        request.setIpsnList(new ArrayList<>());
+        
+        NcTypeListResponseDTO ncTypesResponse = new NcTypeListResponseDTO();
+        ncTypesResponse.setNcTypeList(new ArrayList<>());
+        when(nonconformanceService.getNcTypesToCreate(any(NcTypeRequestDTO.class)))
+            .thenReturn(ncTypesResponse);
+        
+        // Act
+        IPOfflineInspectionListResponseDTO result = inspectionService.getIpOfflineInspectDetailList(request);
+        
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertNotNull(result.getIpInspectionDetailList(), "IP inspection detail list should not be null");
+        assertEquals(0, result.getIpInspectionDetailList().size(), "Should return empty list when IPSN list is empty");
+        
+        // Verify that getIPInspectDetail was not called
+        verify(inspectionService, never()).getIPInspectDetail(any(IPInspectDetailRequestDTO.class));
+    }
+    
+    @Test
+    @DisplayName("Should handle mismatched list sizes gracefully")
+    void testGetIpOfflineInspectDetailList_WithMismatchedListSizes_ShouldProcessMinimumSize() throws Exception {
+        // Arrange
+        IPOfflineInspectDetailRequestDTO request = new IPOfflineInspectDetailRequestDTO();
+        request.setBusinessUnit("TEST_BU");
+        request.setIpRecordPkList(Arrays.asList(12345L, 12346L, 12347L)); // 3 elements
+        request.setIpsnList(Arrays.asList(67890L, 67891L)); // 2 elements
+        
+        IPInspectionResponseDTO mockResponse1 = new IPInspectionResponseDTO();
+        IPInspectionResponseDTO mockResponse2 = new IPInspectionResponseDTO();
+        
+        NcTypeListResponseDTO ncTypesResponse = new NcTypeListResponseDTO();
+        ncTypesResponse.setNcTypeList(new ArrayList<>());
+        
+        when(inspectionService.getIPInspectDetail(any(IPInspectDetailRequestDTO.class)))
+            .thenReturn(mockResponse1, mockResponse2);
+        when(nonconformanceService.getNcTypesToCreate(any(NcTypeRequestDTO.class)))
+            .thenReturn(ncTypesResponse);
+        
+        // Act
+        IPOfflineInspectionListResponseDTO result = inspectionService.getIpOfflineInspectDetailList(request);
+        
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(2, result.getIpInspectionDetailList().size(), "Should process only the minimum list size (2)");
+        
+        // Verify that getIPInspectDetail was called exactly 2 times (size of smaller list)
+        verify(inspectionService, times(2)).getIPInspectDetail(any(IPInspectDetailRequestDTO.class));
+    }
+    
+    @Test
+    @DisplayName("Should handle exception during IP inspection detail retrieval")
+    void testGetIpOfflineInspectDetailList_WithExceptionDuringInspectionDetail_ShouldContinueProcessing() throws Exception {
+        // Arrange
+        IPOfflineInspectDetailRequestDTO request = new IPOfflineInspectDetailRequestDTO();
+        request.setBusinessUnit("TEST_BU");
+        request.setIpRecordPkList(Arrays.asList(12345L, 12346L, 12347L));
+        request.setIpsnList(Arrays.asList(67890L, 67891L, 67892L));
+        
+        IPInspectionResponseDTO mockResponse = new IPInspectionResponseDTO();
+        NcTypeListResponseDTO ncTypesResponse = new NcTypeListResponseDTO();
+        ncTypesResponse.setNcTypeList(new ArrayList<>());
+        
+        // First call succeeds, second throws exception, third succeeds
+        when(inspectionService.getIPInspectDetail(any(IPInspectDetailRequestDTO.class)))
+            .thenReturn(mockResponse)
+            .thenThrow(new RuntimeException("Database error"))
+            .thenReturn(mockResponse);
+        when(nonconformanceService.getNcTypesToCreate(any(NcTypeRequestDTO.class)))
+            .thenReturn(ncTypesResponse);
+        
+        // Act
+        IPOfflineInspectionListResponseDTO result = inspectionService.getIpOfflineInspectDetailList(request);
+        
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(2, result.getIpInspectionDetailList().size(), "Should return 2 successful results despite one exception");
+        
+        // Verify that getIPInspectDetail was called 3 times
+        verify(inspectionService, times(3)).getIPInspectDetail(any(IPInspectDetailRequestDTO.class));
+    }
+    
+    @Test
+    @DisplayName("Should handle exception during NC types retrieval")
+    void testGetIpOfflineInspectDetailList_WithExceptionDuringNcTypes_ShouldReturnResultWithoutNcTypes() throws Exception {
+        // Arrange
+        IPOfflineInspectDetailRequestDTO request = new IPOfflineInspectDetailRequestDTO();
+        request.setBusinessUnit("TEST_BU");
+        request.setIpRecordPkList(Arrays.asList(12345L));
+        request.setIpsnList(Arrays.asList(67890L));
+        
+        IPInspectionResponseDTO mockResponse = new IPInspectionResponseDTO();
+        
+        when(inspectionService.getIPInspectDetail(any(IPInspectDetailRequestDTO.class)))
+            .thenReturn(mockResponse);
+        when(nonconformanceService.getNcTypesToCreate(any(NcTypeRequestDTO.class)))
+            .thenThrow(new RuntimeException("NC service error"));
+        
+        // Act
+        IPOfflineInspectionListResponseDTO result = inspectionService.getIpOfflineInspectDetailList(request);
+        
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(1, result.getIpInspectionDetailList().size(), "Should return IP inspection details despite NC types error");
+        assertNull(result.getNcTypeList(), "NC type list should be null when exception occurs");
+        
+        // Verify that both services were called
+        verify(inspectionService).getIPInspectDetail(any(IPInspectDetailRequestDTO.class));
+        verify(nonconformanceService).getNcTypesToCreate(any(NcTypeRequestDTO.class));
+    }
+    
+    @Test
+    @DisplayName("Should handle large list processing efficiently")
+    void testGetIpOfflineInspectDetailList_WithLargeLists_ShouldProcessAll() throws Exception {
+        // Arrange
+        IPOfflineInspectDetailRequestDTO request = new IPOfflineInspectDetailRequestDTO();
+        request.setBusinessUnit("TEST_BU");
+        
+        // Create lists with 10 elements each
+        List<Long> ipRecordPkList = new ArrayList<>();
+        List<Long> ipsnList = new ArrayList<>();
+        for (int i = 0; i < 10; i++) {
+            ipRecordPkList.add(12345L + i);
+            ipsnList.add(67890L + i);
+        }
+        request.setIpRecordPkList(ipRecordPkList);
+        request.setIpsnList(ipsnList);
+        
+        IPInspectionResponseDTO mockResponse = new IPInspectionResponseDTO();
+        NcTypeListResponseDTO ncTypesResponse = new NcTypeListResponseDTO();
+        ncTypesResponse.setNcTypeList(new ArrayList<>());
+        
+        when(inspectionService.getIPInspectDetail(any(IPInspectDetailRequestDTO.class)))
+            .thenReturn(mockResponse);
+        when(nonconformanceService.getNcTypesToCreate(any(NcTypeRequestDTO.class)))
+            .thenReturn(ncTypesResponse);
+        
+        // Act
+        IPOfflineInspectionListResponseDTO result = inspectionService.getIpOfflineInspectDetailList(request);
+        
+        // Assert
+        assertNotNull(result, "Result should not be null");
+        assertEquals(10, result.getIpInspectionDetailList().size(), "Should process all 10 items");
+        
+        // Verify that getIPInspectDetail was called exactly 10 times
+        verify(inspectionService, times(10)).getIPInspectDetail(any(IPInspectDetailRequestDTO.class));
+    }
+}
