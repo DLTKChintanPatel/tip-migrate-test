@@ -2,6 +2,9 @@ package com.tiptech.tipqaweb.websocket;
 
 import com.tiptech.tipqaweb.service.RabbitMQHealthCheckService;
 import org.springframework.amqp.core.*;
+import org.springframework.amqp.rabbit.connection.Connection;
+import org.springframework.amqp.rabbit.connection.ConnectionFactory;
+import org.springframework.amqp.rabbit.connection.ConnectionListener;
 import org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 import org.springframework.amqp.support.converter.MessageConverter;
@@ -19,7 +22,11 @@ import com.tiptech.tipqaweb.service.LockNotificationSubscriber;
 import com.tiptech.tipqaweb.config.RabbitMQConfig;
 import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 
+import javax.annotation.PostConstruct;
+import javax.annotation.PreDestroy;
+
 import java.util.Map;
+import java.util.Properties;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -30,9 +37,6 @@ public class DynamicRabbitMQSubscriptionListener implements ApplicationListener<
     private static final Logger logger = LogManager.getLogger(DynamicRabbitMQSubscriptionListener.class);
 
     @Autowired(required = false)
-    private SimpleMessageListenerContainer rabbitMessageListenerContainer;
-
-    @Autowired(required = false)
     private LockNotificationSubscriber lockNotificationSubscriber;
 
     @Autowired
@@ -41,13 +45,43 @@ public class DynamicRabbitMQSubscriptionListener implements ApplicationListener<
     @Autowired(required = false)
     private AmqpAdmin amqpAdmin;
 
+    @Autowired(required = false)
+    private ConnectionFactory rabbitConnectionFactory;
+
 
     private final Set<String> subscribedChannels = ConcurrentHashMap.newKeySet();
     private final Map<String, AtomicInteger> channelSubscriptionCount = new ConcurrentHashMap<>();
     private final Map<String, String> sessionChannelMap = new ConcurrentHashMap<>();
     private final Map<String, Queue> dynamicQueues = new ConcurrentHashMap<>();
+    private final Map<String, SimpleMessageListenerContainer> dynamicContainers = new ConcurrentHashMap<>();
     private final Map<String, MessageListener> dynamicListeners = new ConcurrentHashMap<>();
     private final MessageConverter messageConverter = new Jackson2JsonMessageConverter();
+    
+    private volatile boolean isRabbitMQConnected = false;
+    private Connection rabbitConnection;
+    
+    // Connection listener to detect connection failures
+    private final ConnectionListener connectionListener = new ConnectionListener() {
+        @Override
+        public void onCreate(Connection connection) {
+            logger.info("RabbitMQ connection created");
+            isRabbitMQConnected = true;
+        }
+        
+        @Override
+        public void onClose(Connection connection) {
+            logger.warn("RabbitMQ connection closed - resetting internal state");
+            isRabbitMQConnected = false;
+            resetInternalState();
+        }
+        
+        @Override
+        public void onShutDown(com.rabbitmq.client.ShutdownSignalException signal) {
+            logger.error("RabbitMQ connection shutdown: {}", signal.getReason());
+            isRabbitMQConnected = false;
+            resetInternalState();
+        }
+    };
 
     @Override
     public void onApplicationEvent(SessionSubscribeEvent event) {
@@ -63,17 +97,30 @@ public class DynamicRabbitMQSubscriptionListener implements ApplicationListener<
             // Track session to channel mapping (needed for cleanup regardless of RabbitMQ)
             sessionChannelMap.put(sessionId, routingKey);
             
-            if (rabbitMessageListenerContainer != null && lockNotificationSubscriber != null && rabbitHealthCheckService.isRabbitMQAvailable()) {
+            if (rabbitConnectionFactory != null && lockNotificationSubscriber != null && rabbitHealthCheckService.isRabbitMQAvailable()) {
                 // RabbitMQ is configured and healthy - use RabbitMQ pub/sub
                 channelSubscriptionCount.computeIfAbsent(routingKey, k -> new AtomicInteger(0)).incrementAndGet();
                 
-                if (subscribedChannels.add(routingKey)) { // ensure we only subscribe once
-                    createDynamicQueueAndBinding(routingKey);
-                    logger.debug("Subscribed to RabbitMQ routing key: {}", routingKey);
+                if (!subscribedChannels.contains(routingKey)) { // ensure we only subscribe once
+                    if (createDynamicQueueAndBinding(routingKey, sessionId)) {
+                        // Only add to subscribedChannels if subscription was successful
+                        subscribedChannels.add(routingKey);
+                        logger.debug("Successfully subscribed to RabbitMQ routing key: {}", routingKey);
+                    } else {
+                        logger.error("Failed to subscribe to RabbitMQ routing key: {}", routingKey);
+                        // Decrement the count since we couldn't complete the subscription
+                        AtomicInteger count = channelSubscriptionCount.get(routingKey);
+                        if (count != null) {
+                            int remainingCount = count.decrementAndGet();
+                            if (remainingCount <= 0) {
+                                channelSubscriptionCount.remove(routingKey);
+                            }
+                        }
+                    }
                 }
             } else {
                 // RabbitMQ is not configured or unhealthy - WebSocket subscriptions are handled directly by Spring WebSocket
-                String reason = rabbitMessageListenerContainer == null ? "container not available" :
+                String reason = rabbitConnectionFactory == null ? "connection factory not available" :
                               lockNotificationSubscriber == null ? "subscriber not available" : "unhealthy";
                 logger.debug("RabbitMQ is {} - WebSocket subscription handled directly for: {}", reason, destination);
             }
@@ -90,7 +137,7 @@ public class DynamicRabbitMQSubscriptionListener implements ApplicationListener<
         // Get the channel this session was subscribed to
         String routingKey = sessionChannelMap.remove(sessionId);
         if (routingKey != null) {
-            if (rabbitMessageListenerContainer != null && lockNotificationSubscriber != null) {
+            if (rabbitConnectionFactory != null && lockNotificationSubscriber != null) {
                 // RabbitMQ is configured - handle RabbitMQ unsubscription (regardless of current health status)
                 AtomicInteger count = channelSubscriptionCount.get(routingKey);
                 if (count != null) {
@@ -112,31 +159,47 @@ public class DynamicRabbitMQSubscriptionListener implements ApplicationListener<
         }
     }
 
-    private void createDynamicQueueAndBinding(String routingKey) {
+    private boolean createDynamicQueueAndBinding(String routingKey, String sessionId) {
         if (amqpAdmin == null) {
             logger.warn("AmqpAdmin not available, cannot create dynamic queue for routing key: {}", routingKey);
-            return;
+            return false;
         }
+        
+        Queue queue = null;
+        Binding binding = null;
+        boolean listenerAdded = false;
         
         try {
             // Create a temporary queue for this routing key
-            String queueName = "lock-notification-" + routingKey;
-            Queue queue = new AnonymousQueue();
+            String queueName = "lock-notification-" + routingKey + "-" + sessionId;
+            queue = QueueBuilder.nonDurable(queueName)
+                    .autoDelete()
+                    .build();
             amqpAdmin.declareQueue(queue);
 
             TopicExchange exchange = new TopicExchange(RabbitMQConfig.LOCK_NOTIFICATION_EXCHANGE);
             
             // Bind the queue to the exchange with the routing key
-            Binding binding = BindingBuilder.bind(queue).to(exchange).with(routingKey);
+            binding = BindingBuilder.bind(queue).to(exchange).with(routingKey);
             amqpAdmin.declareBinding(binding);
             
-            // Create and add message listener for this queue
-            addMessageListenerToQueue(queue, routingKey);
+            // Create dedicated container for this queue
+            listenerAdded = createDedicatedContainer(queue, routingKey);
             
-            dynamicQueues.put(routingKey, queue);
-            logger.debug("Created dynamic queue {} and binding for routing key: {}", queueName, routingKey);
+            if (listenerAdded) {
+                dynamicQueues.put(routingKey, queue);
+                logger.debug("Successfully created dynamic queue {} and binding for routing key: {}", queueName, routingKey);
+                return true;
+            } else {
+                throw new RuntimeException("Failed to create dedicated container");
+            }
+            
         } catch (Exception e) {
-            logger.error("Failed to create dynamic queue and binding for routing key: {}", routingKey, e);
+            logger.error("Failed to create dynamic queue and binding for routing key: {}, attempting rollback", routingKey, e);
+            
+            // Rollback: cleanup any partially created resources
+            rollbackFailedSubscription(routingKey, queue, listenerAdded);
+            return false;
         }
     }
 
@@ -146,8 +209,8 @@ public class DynamicRabbitMQSubscriptionListener implements ApplicationListener<
         }
         
         try {
-            // Remove message listener first
-            removeMessageListenerFromQueue(routingKey);
+            // Stop and remove dedicated container first
+            stopDedicatedContainer(routingKey);
             
             // Then cleanup queue
             Queue queue = dynamicQueues.remove(routingKey);
@@ -160,14 +223,14 @@ public class DynamicRabbitMQSubscriptionListener implements ApplicationListener<
         }
     }
 
-    private void addMessageListenerToQueue(Queue queue, String routingKey) {
-        if (rabbitMessageListenerContainer == null || lockNotificationSubscriber == null) {
-            logger.warn("Cannot add message listener - container or subscriber not available for routing key: {}", routingKey);
-            return;
+    private boolean createDedicatedContainer(Queue queue, String routingKey) {
+        if (rabbitConnectionFactory == null || lockNotificationSubscriber == null) {
+            logger.warn("Cannot create dedicated container - connection factory or subscriber not available for routing key: {}", routingKey);
+            return false;
         }
         
         try {
-            // Create a message listener that will delegate to our subscriber
+            // Create a dedicated message listener for this routing key
             MessageListener messageListener = new MessageListener() {
                 @Override
                 public void onMessage(Message message) {
@@ -182,35 +245,175 @@ public class DynamicRabbitMQSubscriptionListener implements ApplicationListener<
                 }
             };
             
-            // Add listener to container
-            rabbitMessageListenerContainer.addQueueNames(queue.getName());
-            rabbitMessageListenerContainer.setMessageListener(messageListener);
-
-            if (!rabbitMessageListenerContainer.isRunning()) {
-                rabbitMessageListenerContainer.start();
-            }
+            // Create dedicated container for this queue
+            SimpleMessageListenerContainer container = new SimpleMessageListenerContainer();
+            container.setConnectionFactory(rabbitConnectionFactory);
+            container.setQueueNames(queue.getName());
+            container.setMessageListener(messageListener);
+            container.start();
             
-            // Track the listener for cleanup
+            // Track the container and listener for cleanup
+            dynamicContainers.put(routingKey, container);
             dynamicListeners.put(routingKey, messageListener);
             
-            logger.debug("Added message listener for queue {} with routing key: {}", queue.getName(), routingKey);
+            logger.debug("Successfully created dedicated container for queue {} with routing key: {}", queue.getName(), routingKey);
+            return true;
+            
         } catch (Exception e) {
-            logger.error("Failed to add message listener for routing key: {}", routingKey, e);
+            logger.error("Failed to create dedicated container for routing key: {}", routingKey, e);
+            return false;
         }
     }
 
-    private void removeMessageListenerFromQueue(String routingKey) {
+    private void stopDedicatedContainer(String routingKey) {
         try {
-            MessageListener listener = dynamicListeners.remove(routingKey);
-            if (listener != null && rabbitMessageListenerContainer != null) {
-                Queue queue = dynamicQueues.get(routingKey);
-                if (queue != null) {
-                    rabbitMessageListenerContainer.removeQueueNames(queue.getName());
-                    logger.debug("Removed message listener for routing key: {}", routingKey);
+            // Stop and remove the dedicated container
+            SimpleMessageListenerContainer container = dynamicContainers.remove(routingKey);
+            if (container != null) {
+                try {
+                    if (container.isRunning()) {
+                        container.stop();
+                    }
+                    container.destroy();
+                    logger.debug("Stopped and destroyed dedicated container for routing key: {}", routingKey);
+                } catch (Exception e) {
+                    logger.warn("Error stopping dedicated container for routing key {}: {}", routingKey, e.getMessage());
                 }
             }
+            
+            // Remove the listener reference
+            MessageListener listener = dynamicListeners.remove(routingKey);
+            if (listener != null) {
+                logger.debug("Removed message listener for routing key: {}", routingKey);
+            }
+            
         } catch (Exception e) {
-            logger.error("Failed to remove message listener for routing key: {}", routingKey, e);
+            logger.error("Failed to stop dedicated container for routing key: {}", routingKey, e);
         }
+    }
+    
+
+    private void rollbackFailedSubscription(String routingKey, Queue queue, boolean listenerAdded) {
+        logger.debug("Rolling back failed subscription for routing key: {}", routingKey);
+        
+        try {
+            // Stop dedicated container if it was created
+            if (listenerAdded) {
+                stopDedicatedContainer(routingKey);
+            }
+            
+            // Remove queue if it was created
+            if (queue != null && amqpAdmin != null) {
+                try {
+                    amqpAdmin.deleteQueue(queue.getName());
+                    logger.debug("Deleted failed queue during rollback: {}", queue.getName());
+                } catch (Exception e) {
+                    logger.warn("Failed to delete queue during rollback: {}", queue.getName(), e);
+                }
+            }
+            
+            // Remove from tracking maps
+            dynamicQueues.remove(routingKey);
+            
+        } catch (Exception e) {
+            logger.error("Error during subscription rollback for routing key: {}", routingKey, e);
+        }
+    }
+    
+    @PostConstruct
+    public void initialize() {
+        if (rabbitConnectionFactory != null) {
+            try {
+                // Add connection listener to detect connection failures
+                rabbitConnectionFactory.addConnectionListener(connectionListener);
+                logger.info("Added RabbitMQ connection listener for state management");
+            } catch (Exception e) {
+                logger.error("Failed to add RabbitMQ connection listener", e);
+            }
+        }
+    }
+    
+    @PreDestroy
+    public void cleanup() {
+        // Stop all dedicated containers first
+        int containerCount = dynamicContainers.size();
+        for (Map.Entry<String, SimpleMessageListenerContainer> entry : dynamicContainers.entrySet()) {
+            try {
+                SimpleMessageListenerContainer container = entry.getValue();
+                if (container != null && container.isRunning()) {
+                    container.stop();
+                    container.destroy();
+                }
+            } catch (Exception e) {
+                logger.warn("Error stopping container for routing key {}: {}", entry.getKey(), e.getMessage());
+            }
+        }
+        dynamicContainers.clear();
+        dynamicListeners.clear();
+        logger.info("Stopped and destroyed {} dedicated RabbitMQ containers during cleanup", containerCount);
+        
+        // Remove connection listener
+        if (rabbitConnectionFactory != null && connectionListener != null) {
+            try {
+                rabbitConnectionFactory.removeConnectionListener(connectionListener);
+                logger.info("Removed RabbitMQ connection listener");
+            } catch (Exception e) {
+                logger.error("Failed to remove RabbitMQ connection listener", e);
+            }
+        }
+    }
+    
+    /**
+     * Reset all internal tracking state when RabbitMQ connection is lost.
+     * This is necessary because when the connection closes, all non-durable queues
+     * are automatically deleted by RabbitMQ, but our internal maps still reference them.
+     */
+    private void resetInternalState() {
+        logger.info("Resetting DynamicRabbitMQSubscriptionListener internal state due to connection loss");
+        
+        // Clear all tracking collections
+        int subscribedCount = subscribedChannels.size();
+        int queueCount = dynamicQueues.size();
+        int sessionCount = sessionChannelMap.size();
+        int subscriptionCount = channelSubscriptionCount.size();
+        
+        // Stop and destroy all dedicated containers
+        int containerCount = dynamicContainers.size();
+        for (Map.Entry<String, SimpleMessageListenerContainer> entry : dynamicContainers.entrySet()) {
+            try {
+                SimpleMessageListenerContainer container = entry.getValue();
+                if (container != null && container.isRunning()) {
+                    container.stop();
+                    container.destroy();
+                }
+            } catch (Exception e) {
+                logger.warn("Error stopping container for routing key {}: {}", entry.getKey(), e.getMessage());
+            }
+        }
+        
+        subscribedChannels.clear();
+        channelSubscriptionCount.clear();
+        dynamicQueues.clear();
+        dynamicContainers.clear();
+        dynamicListeners.clear();
+        // Note: Don't clear sessionChannelMap as WebSocket sessions may still be active
+        
+        logger.info("Cleared internal state: {} subscribed channels, {} queues, {} containers, {} listeners, {} subscription counts. Kept {} session mappings.", 
+                   subscribedCount, queueCount, containerCount, dynamicListeners.size(), subscriptionCount, sessionCount);
+    }
+    
+    /**
+     * Public method to manually reset state (useful for testing or administrative purposes)
+     */
+    public void forceResetState() {
+        logger.warn("Forcing reset of DynamicRabbitMQSubscriptionListener state");
+        resetInternalState();
+    }
+    
+    /**
+     * Get current connection status
+     */
+    public boolean isConnected() {
+        return isRabbitMQConnected && rabbitHealthCheckService.isRabbitMQAvailable();
     }
 }
