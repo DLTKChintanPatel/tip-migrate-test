@@ -499,11 +499,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     async downloadReport(reportType: string): Promise<void> {
         if (this.validateRequestData(reportType)) {
             let fields = await this.prepParamsForReport(reportType);
-            this.confirmDownload().then( proceed => {
-                if (proceed) {
-                    this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields});
-                }
-            });
+            const listContainer = (fields.reportOption != "listOfAllNc") ? "ncsnList" : null;
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields, listContainer: listContainer});
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("REQUESTED_FILE_CAN_NOT_BE_GENERATED_AS_NO_RECORD_IN_HEADER"), this.enums.MESSAGE_DIALOG_BOX.OK)
         }

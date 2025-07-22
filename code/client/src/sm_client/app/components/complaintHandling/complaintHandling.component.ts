@@ -345,7 +345,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     async printProcessReport(): Promise<void> {
         if (await this.isReportRequestValid()) {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ch/getProcessReport', fields: this.processParams});
+            const listContainer = (this.processParams.reportOption != "listOfAllCh") ? "chList" : null;
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ch/getProcessReport', fields: this.processParams, listContainer: listContainer});
             hideModal("#processReport");
         }
     }

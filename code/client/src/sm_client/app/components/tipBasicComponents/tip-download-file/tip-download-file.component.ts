@@ -9,7 +9,8 @@ type FileDataTypeEssentials = { filename?: string }
 export type DownloadAttachmentHttpParams = {
   name: string,
   method: SUPPORTED_METHOD,
-  fields: any
+  fields: any,
+  listContainer?: string
 }
 
 @Component({
@@ -338,13 +339,21 @@ export class TipDownloadFileComponent implements OnInit {
    * @param afterSavingFileToDirectory Will be invoked once the files are downloaded
    * @returns 
    */
-  public downloadFileFromServer<T extends FileDataTypeEssentials>(
+  public async downloadFileFromServer<T extends FileDataTypeEssentials>(
     downloadParams: DownloadAttachmentHttpParams,
     overrideFilename?: string,
     preserveOnLogout: boolean = false,
     forEdit?: boolean,
     fileInfo?: T,
     afterSavingFileToDirectory?: (forEdit: boolean) => any) {
+    
+    if (downloadParams.listContainer) {
+      const recordCount = this.getRecordCountFromListContainer(downloadParams.fields, downloadParams.listContainer);
+      if (recordCount > 20) {
+        await this.messageDialogBoxService.show(this.vari[0].WAIT_WHILE_TIPQA_PROCESSES_REQUEST, this.enums.MESSAGE_DIALOG_BOX.OK);
+      }
+    }
+    
     if (!(window as any).showDirectoryPicker || !this.isActivated()) {
       return this.downloadFileAsLegacy(downloadParams, overrideFilename)
         .then(successful => {
@@ -357,6 +366,13 @@ export class TipDownloadFileComponent implements OnInit {
       return this.downloadFileToDirectory(downloadParams, overrideFilename, preserveOnLogout, forEdit, fileInfo, afterSavingFileToDirectory);
     }
   }
+
+  private getRecordCountFromListContainer(fields: any, listContainer: string): number {
+    if (!fields || !listContainer) return 0;
+    const recordList = fields[listContainer];
+    return Array.isArray(recordList) ? recordList.length : 0;
+  }
+
   /**
    * Previously like downloadFileAsDataFromServer (method, name, fields)
    * @param downloadParams will now contain method, name and fields

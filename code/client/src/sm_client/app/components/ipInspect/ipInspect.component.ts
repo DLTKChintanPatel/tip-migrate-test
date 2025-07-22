@@ -2043,7 +2043,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     async downloadReport(type): Promise<void> {
         if (type == 'Report' && this.isReportRequestValid()) {
             let params = await this.prepParamsForReport();
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: params});
+            const listContainer = (params.reportOption != "listOfAllIp") ? "ipsnList" : null;
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: params, listContainer: listContainer});
         }
     }
 
