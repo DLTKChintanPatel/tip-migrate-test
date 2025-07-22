@@ -11,7 +11,7 @@ import { OperationCodeService } from './operationCode.service';
 import { OperationCodeDomain } from './operationCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from './../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, MODULE_NAME } from './../../common/enums-angular';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils'
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -20,13 +20,16 @@ import { GOperationStatus } from '../../../common/dataservice/domain/gOperationS
 import { sfePwAdminResponseDTO } from '../../../common/dataservice/dto/sfePwAdminResponseDTO.model';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { map } from 'rxjs/operators';
-import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../../utils/objectUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
+import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
+import { OperationCodeCommonController } from './operationCodeCommon.controller';
 @Component({
 	selector: 'operation-code',
     templateUrl: './operationCode.html'
   })
-export class OperationCodeComponent extends  BaseComponentController implements OnInit, OnDestroy {
+export class OperationCodeComponent extends  OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeservice : OperationCodeService;
     angularDataService : AngularDataService;
     vari : any[];
@@ -56,6 +59,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     @ViewChild(GridComponent) operationCodeAuditGrid: GridComponent;
     gridHelper: GridHelper;
     stateParams: StateParams;
+    topicSubscribers: any[] = [];
+    readonly customTopicCode: string = "PLAN-UPDATE";
   
     constructor(operationCodeservice : OperationCodeService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService) {
        super("operationCode", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
@@ -68,18 +73,6 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        // if(!this.userData.menuAccessMap.SFEfrmGOperation828){
-        //     this.warningMessage = "You are not authorized to access operation Codes";
-        //     this.$state.go('error', {data: this.warningMessage });
-        // } else if(this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "E"){
-        //     this.screenViewOnly = false;
-        // } else if (this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
-        //     this.screenViewOnly = true;
-        // }
-       
-        // if (!this.vari) {
-        //     this.initLanguage($timeout);
-        // }
 
         if (this.displayDetail == null) {
             this.displayDetail = true;
@@ -130,6 +123,10 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.angularDataService.returnLanguage();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'SUBSCRIBE_PLAN_UPDATE', () => {
+            this.subscribeToParentMfgPlanForUpdate();
+        });
        
         this.isFromMfgPlan = this.uiRouter.globals.$current.name
             .includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode');
@@ -150,6 +147,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
             || this.tipSharedService.stateInfoService.getPreviousState() == 'app.operationcode')) {
             this.getSfeSetup();
         }
+
+        this.subscribeToParentMfgPlanForUpdate();
     }
 
     ngOnInit(): void {
@@ -163,6 +162,74 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.operationCodeAuditTrailListGridContainer, this.operationCodeAuditTrailListGenericName, this.operationCodeAuditGrid.getGridInstance());
        
+    }
+
+    subscribeToParentMfgPlanForUpdate (): void {
+        if (this.isFromMfgPlan 
+            && !objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) 
+        {
+            let sn: number = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            if (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "APPROVED") {
+                this.mdManufacturingPlanDomain.latestManufacturingPlan = {};
+                let topic: string = this.customTopicCode + sn + this.userData.businessUnit;
+                this.subscribeRecordToCustomTopic(topic, this.notificationService, this);
+                this.getLatestManufacturingPlan();
+            }
+            this.subscribeAndLockStatusCheckOfParentPlan(sn);
+        }
+    }
+
+    subscribeAndLockStatusCheckOfParentPlan(sn: number): void {
+        let topic = MODULE_NAME.MFG + sn + this.userData.businessUnit;
+        this.subscribeRecordToCustomTopic(topic, this.notificationService, this);
+
+        this.getRecordLockStatusbyDomain(sn, MODULE_NAME.MFG).then(isLocked => {
+            if (isLocked) {
+                this.mdManufacturingPlanDomain.lockedByOther = true;
+            } else {
+                this.mdManufacturingPlanDomain.lockedByOther = false;
+            }
+        }).catch(error => {
+            console.error('Failed to check lock status:', error);
+            // Handle error if needed
+        });
+    }
+
+    onNotificationArrived(data, topic, domain) {
+        let sn: number = 0;
+        if (this.mdManufacturingPlanDomain?.currentSelectedRecord?.planNumber > 0) {
+            sn = this.mdManufacturingPlanDomain?.currentSelectedRecord?.planNumber;
+        } 
+        let snTopic: string = this.customTopicCode + sn + this.userData.businessUnit;
+        let snTopicPlan: string = MODULE_NAME.MFG + sn + this.userData.businessUnit;
+        if (snTopic == topic) {
+            if (!isNullOrUndefined(data.additionalData)) {
+                this.mdManufacturingPlanDomain.setLatestMfgPlan(data.additionalData as ManufacturingPlanDTO);
+            } else {
+                this.getLatestManufacturingPlan();
+            }
+        } else if(snTopicPlan == topic){
+            this.mdManufacturingPlanDomain.lockedByOther = true;
+        } else {
+            super.onNotificationArrived(data, topic, domain);
+        }
+    }
+
+    getLatestManufacturingPlan() {
+        let params: ManufacturingPlanRequestDTO = {
+            planNumber: this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+            businessUnit: this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit
+        }
+        this.angularDataService.getLatestManufacturingPlan(params).pipe(map(response => response.body )).subscribe(data =>{
+            if (data.message) {
+                $log.info('Unable to fetch manufacturing latest plan');
+            } else {
+                if (data.manufacturingPlan) {
+                    this.mdManufacturingPlanDomain.setLatestMfgPlan(data.manufacturingPlan);
+                }
+            }
+        });
     }
 
     getSfeSetup() {
@@ -206,9 +273,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
             this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
         }
         this.domain.currentSelectedOperationRecord = record;
-        this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
+        this.refreshOperationCodeRecord(true);
         //this.opCodeScope.$broadcast('OPERATION_RECORD_CHANGED');
-        this.domain.dispatchEvent('OPERATION_RECORD_CHANGED');
     }
 
     // Navigation
@@ -252,6 +318,10 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     }
 
     createNewOperationCode() {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.domain.dispatchEvent("SET_SCREEN_VIEW_ONLY");
+            return;
+        }
         this.domain.isNewOperationCodeMode = true;
 
         //oopCodeScope and state.go??
@@ -264,6 +334,10 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     }
 
     triggerDelete() {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.domain.dispatchEvent("SET_SCREEN_VIEW_ONLY");
+            return;
+        }
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         showModal('#operationCodeDeleteWarningModel');
         //angular.element("#operationCodeDeleteWarningModel").modal("show");
@@ -282,6 +356,10 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     }
 
     openCopyOperationModal() {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.domain.dispatchEvent("SET_SCREEN_VIEW_ONLY");
+            return;
+        }
         if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode) {
             this.newOperationCode = "";
             this.newOperationCodeDesc = "";
@@ -429,6 +507,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         || this.domain.currentSelectedOperationRecord.commonOperation == "T"
         || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
         || (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'))
+        || (this.isFromMfgPlan && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus());
         ;
     }
 
@@ -442,6 +521,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         || (objectIsEmpty(this.mdManufacturingPlanDomain) ? false : objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord) ? false : this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW")
         || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
         || (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'))
+        || (this.isFromMfgPlan && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus());
         ;
     }
 
@@ -460,12 +540,13 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         this.displayDetail = !this.displayDetail;
     }
 
-    viewOnlyCheckForMfgPlan() {
+    viewOnlyCheckForMfgPlan(): boolean {
         return this.isFromMfgPlan
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
-        || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I');
+        || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I')
+        || (!objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus());
     }
 
     openAuditTrailModal () {

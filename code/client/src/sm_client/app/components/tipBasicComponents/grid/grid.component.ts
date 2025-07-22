@@ -264,8 +264,8 @@ export class GridComponent implements OnInit, OnChanges {
 		});
 		return config;
 	}
-
 	getDefaultGridConfigWithPagination <T> (params: TipGridConfigPreparationParams): TipGridConfig<T> {
+
 		const {  dataSource, gridContainer, gridHelper, isListGrid, isMultiSelect } = params;
 		this.isListGrid = isListGrid;
 		if (params.onHeaderSelectionChangedFunc) {
@@ -416,7 +416,10 @@ export class GridComponent implements OnInit, OnChanges {
 						)
 					);
 					this.selectGridPageRows(currentPageSelectedRows, selectedRows.length > 1, false, false);
-					this.performTaskAfterQueryFunc();
+					
+					if (this.performTaskAfterQueryFunc) {
+						this.performTaskAfterQueryFunc();
+					}
 				}, 1000);
 			}
 		} else if (this.currentGridState.listQueryInitiated) {
@@ -424,14 +427,19 @@ export class GridComponent implements OnInit, OnChanges {
 				this.currentGridState.listQueryInitiated = false;
 
 				setTimeout(() => {
-					const row: TipPaginatedGridRowMetaData = {
-						rowKey: this.currentGridState.pageData.get(0)[0][this.currentGridState.rowKeyProperty],
-						rowIndex: 0,
-						pageIndex: 0,
-						rowData: this.currentGridState.pageData.get(0)[0]
+					const pageData = this.currentGridState.pageData.get(0);
+					if (pageData && pageData.length > 0 && pageData[0]) {
+						const row: TipPaginatedGridRowMetaData = {
+							rowKey: pageData[0][this.currentGridState.rowKeyProperty],
+							rowIndex: 0,
+							pageIndex: 0,
+							rowData: pageData[0]
+						}
+						this.selectGridPageRows([row], false, false, true);
 					}
-					this.selectGridPageRows([row], false, false, true);
-					this.performTaskAfterQueryFunc();
+					if (this.performTaskAfterQueryFunc) {
+						this.performTaskAfterQueryFunc();
+					}
 				}, 1000);
 			} else {				
 				e.component.pageIndex(0);
@@ -827,10 +835,11 @@ export class GridComponent implements OnInit, OnChanges {
                 optionValue = GridHelper.processSortSelectors(optionValue);
             }
 
-            if (i === 'filter' && Array.isArray(optionValue)) {
+			if (i === 'filter' && Array.isArray(optionValue)) {
                 optionValue = GridHelper.replaceFilterSelectors(optionValue);
                 optionValue = GridHelper.handleNotEqualOperation(optionValue);
                 optionValue = GridHelper.addMissingAndOperator(optionValue);
+                optionValue = GridHelper.processDateObjectsInFilter(optionValue);
             }
 
 			if (i in loadOptions && !isNullOrEmptyZeroAsNotNull(optionValue)) {

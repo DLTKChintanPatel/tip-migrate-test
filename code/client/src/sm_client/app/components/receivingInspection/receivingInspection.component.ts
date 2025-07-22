@@ -353,11 +353,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     allowPrev() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited ; 
     }
 
     allowNext() {
-        return !this.domain.recordIsEdited && this.domain.currentRIIndex != this.domain.currentReceivingInspectionGridResults.length - 1 && this.domain.currentReceivingInspectionGridResults.length;
+        return !this.domain.recordIsEdited ; 
     }
 
     allowLast() {
@@ -1700,12 +1700,28 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openSourceCreateModal() {
-        this.findFormLoaded.tipsourcecreate = true;
+        // Force component unload/reload to ensure fresh state
+        this.sourceCreateModal.componentLoaded = false;
+        this.findFormLoaded.tipsourcecreate = false;
+        
+        // Allow DOM to update before reloading
         setTimeout(() => {
-        this.sourceCreateModal.loadComponent().then(element => {
-            element.openSourceCreateModal();
-            })
+            this.findFormLoaded.tipsourcecreate = true;
+            this.sourceCreateModal.componentLoaded = true;
+            
+            // Additional timeout to ensure component initialization completes
+            setTimeout(() => {
+                this.sourceCreateModal.loadComponent().then(element => {
+                    element.openSourceCreateModal();
+                });
+            }, 50);
         }, 0);
+    }
+
+    closeSourceCreateModal() {
+        // Properly cleanup the source create modal component
+        this.sourceCreateModal.componentLoaded = false;
+        this.findFormLoaded.tipsourcecreate = false;
     }
 
     siCreateCallback(siData) {
@@ -1715,6 +1731,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             this.domain.receivingInspectionListData = [ siData ];
         }
         this.domain.currentRIIndex = this.domain.currentRIIndex || this.domain.currentRIIndex === 0 ? this.domain.currentRIIndex + 1 : 0;
+        
+        // Properly cleanup the source create modal after SI creation
+        this.closeSourceCreateModal();
+        
         this.domain.dispatchEvent('ADD_SI_RECORD', siData);
     }
 
@@ -1781,7 +1801,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     async downloadReport() {
-        if (this.validateRequestData()) {
+        if (await this.validateReportRequestData()) {
             const reportParams = await this.prepParamsForReport();
             if (reportParams.risnList && reportParams.risnList.length > 0) {
                 this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: reportParams});
@@ -1835,19 +1855,46 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         if (params.reportOption == "selectedCurRi") {
             params.risnList = [];
             params.risnList.push(this.domain.currentSelectedRI.risn);
-        } else if (params.reportOption == "selectedRi") {
-            let selectedRows = this.domain.getAllSelectedListRows();
-            params.risnList = selectedRows.map(item => item.risn);
-        } else if (params.reportOption == "allRiInCurQuery") {
-            // Load all records in current query for download
-            if (this.domain.lastQuery) {
-                await this.loadListForRiReportDownload(this.domain.lastQuery, undefined, true);
-                params.risnList = this.domain.riListForDownload.map(item => item.risn);
-            }
-        } else {
-            params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
-        }
+        } 
         return params;
+    }
+
+    async validateReportRequestData(): Promise<boolean> {
+        const reportOption = this.processReport.reportOption;
+        const isPrintCurrentRecord = reportOption == "selectedCurRi";
+        const isPrintSelectedRecords = reportOption == "selectedRi";
+        const isPrintAllRecords = 
+            reportOption == "allRiInCurQuery" || 
+            reportOption == "listOfAllRi";
+        const noCurrentRecord = !this.domain.currentSelectedRI?.risn;
+        const selectedRows = this.domain.getAllSelectedListRows();
+        const noSelectedRows = !selectedRows?.length;
+        const noGridData = !this.domain.gridStateInfo?.totalCount;
+
+        if ((noCurrentRecord && isPrintCurrentRecord) || (noSelectedRows && isPrintSelectedRecords)) {
+            this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (noGridData && isPrintAllRecords) {
+            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if(isPrintCurrentRecord){
+            return true;
+        }
+
+        await this.loadListForRiReportDownload(this.domain.lastQuery, undefined, true);
+        if (isPrintSelectedRecords) {
+            this.domain.riListForDownload = this.domain.getAllSelectedListRows().filter(row =>
+                this.domain.riListForDownload.some(ch => ch[this.domain.getKeyName()] == row[this.domain.getKeyName()]));
+            if (!this.domain.riListForDownload?.length) {
+                this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        }
+
+        this.processReport.risnList = [...new Set(this.domain.riListForDownload.map(ri => ri.risn))];
+
+
+        return true;
     }
 
     async emailReport() {

@@ -4163,7 +4163,11 @@ public class ReceivingInspectionService {
                 case "B":
                 case "U":
                     kQualityIndex = minQualityIndex.min(maxQualityIndex);
-                    fValue = stdDev.divide(specMax.subtract(specMin),6, RoundingMode.HALF_UP);
+                    if (!isNull(specMax) && !isNull(specMin)) {
+                        fValue = stdDev.divide(specMax.subtract(specMin), 6, RoundingMode.HALF_UP);
+                    } else {
+                        fValue = BigDecimal.ZERO;
+                    }
                     break;
                 default:
                     break;
@@ -6756,7 +6760,7 @@ public class ReceivingInspectionService {
                 riMaster.setLotsSkipped(0L);
                 riMaster.setLastInspection(now);
     //            riMaster.setQualLotsCompl(0L);  DDD: Commented per JMW's message "Lots skipped resets for NC as well as a prompted skip. Qual lots only resets via NC"
-                session.save(riMaster);
+               session.save(riMaster);
             } else if(req.isCompleteInspection()){
                 if("T".equals(riSetup.getSkipactive()) &&
                         "R".equals(riRecord.getInspOrigin()) &&
@@ -6773,7 +6777,7 @@ public class ReceivingInspectionService {
             }
         }
 
-        // first receipt?
+        // first receipt
         if("T".equals(riSetup.getFirstReceipt()) && "F".equals(riRecord.getIitype())) {
             // we are first receipt and we handle first receipt, get master record
             riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "F");
@@ -8770,8 +8774,9 @@ public class ReceivingInspectionService {
         List<String> critCodeList = request.getRiCriteriaReqToolDTOList().stream()
                 .map(RiCriteriaReqToolDTO::getCritCode)
                 .collect(Collectors.toList());
+        // Set critSn = 0 if critType is "I" (for common criteria)
         List<Long> critSnList = request.getRiCriteriaReqToolDTOList().stream()
-                .map(RiCriteriaReqToolDTO::getCritSn)
+                .map(tool -> !"I".equals(tool.getCritType()) ? tool.getCritSn() : 0L)
                 .collect(Collectors.toList());
         List<Long> critRevList = request.getRiCriteriaReqToolDTOList().stream()
                 .map(RiCriteriaReqToolDTO::getCritRev)
@@ -8779,8 +8784,10 @@ public class ReceivingInspectionService {
         List<RiCritRequiredTools> results = riCriteriaDAO.getRiMultiCriteriaReqToolList(critCodeList, critRevList, critSnList, request.getBusinessUnit());
         List<RiCritRequiredTools> filteredList = new ArrayList<>();
         for(RiCriteriaReqToolDTO tool: request.getRiCriteriaReqToolDTOList()) {
+            // Use the same logic for fetching required tools / Assets: critSn = 0 if critType is "I"
+            Long effectiveCritSn = !"I".equals(tool.getCritType()) ? tool.getCritSn() : 0L;
             List<RiCritRequiredTools> res = results.stream().filter(requiredTool ->
-                            requiredTool.getCritCode().equals(tool.getCritCode()) && requiredTool.getCritSn() == tool.getCritSn()
+                            requiredTool.getCritCode().equals(tool.getCritCode()) && requiredTool.getCritSn() == effectiveCritSn
                             && requiredTool.getCritRev() == tool.getCritRev()).collect(Collectors.toList());
             if (res != null && res.size() > 0){
                 filteredList.addAll(res);

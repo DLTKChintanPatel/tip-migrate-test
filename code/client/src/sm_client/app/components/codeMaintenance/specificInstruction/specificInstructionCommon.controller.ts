@@ -7,7 +7,7 @@ import { MdManufacturingPlanDomain } from "../../masterData/mdManufacturingPlan/
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import lodash from "lodash";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { isNullOrEmpty, isNullOrUndefined} from "../../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty} from "../../../utils/objectUtils";
 import { map } from "rxjs/operators";
 import { SpecificInstructionListService } from "./specificInstructionList/specificInstructionList.service";
 import DataSource from "devextreme/data/data_source";
@@ -308,10 +308,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
             this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
         }
         this.domain.currentSelectedSpecificInstructionRecord = record;
-        this.domain.dispatchEvent("SPECIFIC_INSTRUCTION_RECORD_CHANGED");
-        if (this.domain.syncOperationStepSelection) {
-            this.selectOperationStepBasedOnSelectedInstructionRecord();
-        }
+        this.refreshInstructionRecord(true);
     }
 
     selectOperationStepBasedOnSelectedInstructionRecord() {
@@ -360,9 +357,9 @@ export class SpecificInstructionCommonController extends BaseComponentController
         return true;
     }
 
-    refreshInstructionRecord() {
+    refreshInstructionRecord(isInstructionChanged: boolean = false) {
         let params = {
-            "rStatus":       "A",
+            "rStatus":       this.domain.currentSelectedSpecificInstructionRecord.RStatus,
             "businessUnit":  this.userData.businessUnit,
             "queryLbu":      this.domain.usingChildren,
             "specInstSn":    this.domain.currentSelectedSpecificInstructionRecord.specInstSn
@@ -383,9 +380,63 @@ export class SpecificInstructionCommonController extends BaseComponentController
                     if ( rowIndex > -1 ) {
                         this.domain.currentSpecificInstructionGridResults[rowIndex] = this.domain.currentSelectedSpecificInstructionRecord;
                     }
+                }
+                if (isInstructionChanged) {
+                    if (this.domain.syncOperationStepSelection) {
+                        this.selectOperationStepBasedOnSelectedInstructionRecord();
+                    }
+                    this.domain.dispatchEvent("SPECIFIC_INSTRUCTION_RECORD_CHANGED");
+                } else {
                     this.domain.dispatchEvent('RECORD_REFRESHED');
                 }
             }
         });
+    }
+
+    hasPlanRevisionOrApprovalStatusChanged(): boolean {
+        if (!this.isFromMfgPlan ||  !this.mdManufacturingPlanDomain.isMfgPlanUpdated()) {
+            return false;
+        }
+        const latestPlan = this.mdManufacturingPlanDomain.latestManufacturingPlan;
+        const currentRecord = this.mdManufacturingPlanDomain.currentSelectedRecord;
+
+        if (isObjectNullOrEmpty(latestPlan)) {
+            return false;
+        }
+        let higherOreLower = 'higher';
+        if (latestPlan.planRevision !== currentRecord.planRevision) {
+            higherOreLower = latestPlan.planRevision > currentRecord.planRevision? 'higher': 'lower';
+            this.showMismatchWarning(
+                "MFG_PLAN_SAVED_PLAN_REVISION_MISMATCH_MESSAGE",
+                latestPlan.planRevision.toString(),
+                higherOreLower
+            );
+            this.mdManufacturingPlanDomain.setDisableUpdatedPlanStatus(true);
+            return true;
+        }
+
+        if (latestPlan.planApprovalStatus !== currentRecord.planApprovalStatus) {
+            this.showMismatchWarning(
+                "MFG_PLAN_SAVED_PLAN_APPROVAL_STATUS_MISMATCH_MESSAGE",
+                latestPlan.planApprovalStatus
+            );
+            this.mdManufacturingPlanDomain.setDisableUpdatedPlanStatus(true);
+            return true;
+        }
+
+        return false;
+    }
+
+
+
+    private showMismatchWarning(messageKey: string, planRevisionOrStatus: string, higherOreLower: string = 'higher'): void {
+        const rawMessage = this.getVariMessage(messageKey);
+        this.warningMessage = rawMessage.replace("%1%", planRevisionOrStatus);
+        this.warningMessage = this.warningMessage.replace("%2%", higherOreLower);
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    viewOnlyCheckForMfgPlan(): boolean {
+        return this.isFromMfgPlan && !objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus();
     }
 }   
