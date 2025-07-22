@@ -1164,7 +1164,7 @@ public class NonconformanceListService {
         // Determine query type based on operation template
         // Check negated operations first to avoid conflicts
         if (isDoesNotContainOperation(opTemplate)) {
-            // 6. Does not contain - negated optimized infix search
+            // Does not contain - negated optimized infix search
             if (isOracle) {
                 sql.append("(" + colName + " IS NULL OR INSTR(" + colName + ", ")
                   .append(StringHelper.stringToSQLString(searchValue))
@@ -1175,7 +1175,7 @@ public class NonconformanceListService {
                   .append(", " + colName + ") = 0)");
             }
         } else if (isDoesNotStartWithOperation(opTemplate)) {
-            // 5. Does not start with - negated optimized prefix search
+            // Does not start with - negated optimized prefix search
             if (isOracle) {
                 sql.append("(" + colName + " IS NULL OR DBMS_LOB.COMPARE(SUBSTR(")
                   .append(colName)
@@ -1192,7 +1192,7 @@ public class NonconformanceListService {
                   .append(")");
             }
         } else if (isDoesNotEndWithOperation(opTemplate)) {
-            // 7. Does not end with - negated optimized suffix search
+            // Does not end with - negated optimized suffix search
             if (isOracle) {
                 sql.append("(" + colName + " IS NULL OR DBMS_LOB.COMPARE(SUBSTR(")
                   .append(colName)
@@ -1211,7 +1211,7 @@ public class NonconformanceListService {
                   .append(")");
             }
         } else if (isEqualOperation(opTemplate)) {
-            // 1. Equal
+            // Equal
             if (isOracle) {
                 // Oracle CLOB comparison using DBMS_LOB.COMPARE
                 sql.append("(" + colName + " IS NOT NULL AND DBMS_LOB.COMPARE(")
@@ -1227,7 +1227,7 @@ public class NonconformanceListService {
             }
 
         } else if (isStartsWithOperation(opTemplate)) {
-            // 2. Starts with - optimized prefix search
+            // Starts with - optimized prefix search
             if (isOracle) {
                 // Oracle CLOB starts with using DBMS_LOB.COMPARE
                 sql.append("(" + colName + " IS NOT NULL AND DBMS_LOB.COMPARE(SUBSTR(")
@@ -1245,7 +1245,7 @@ public class NonconformanceListService {
                   .append(")");
             }
         } else if (isContainsOperation(opTemplate)) {
-            // 3. Contains - optimized infix search
+            // Contains - optimized infix search
             if (isOracle) {
                 sql.append("(" + colName + " IS NOT NULL AND INSTR(" + colName + ", ")
                   .append(StringHelper.stringToSQLString(searchValue))
@@ -1256,7 +1256,7 @@ public class NonconformanceListService {
                   .append(", " + colName + ") > 0)");
             }
         } else if (isEndsWithOperation(opTemplate)) {
-            // 4. Ends with - optimized suffix search
+            // Ends with - optimized suffix search
             if (isOracle) {
                 // Oracle CLOB ends with using DBMS_LOB.COMPARE and LENGTH
                 sql.append("(" + colName + " IS NOT NULL AND DBMS_LOB.COMPARE(SUBSTR(")
@@ -1276,7 +1276,7 @@ public class NonconformanceListService {
                   .append(")");
             }
         } else if (isContainedInListOperation(opTemplate, curr)) {
-            // 8. Contained in List - handle multiple values
+            // Contained in List - handle multiple values
             sql.append("(" + colName + " IS NOT NULL AND (");
             for (int i = 0; i < curr.getValues().size(); i++) {
                 if (i > 0) {
@@ -1295,14 +1295,14 @@ public class NonconformanceListService {
             }
             sql.append("))");
         } else if (isBlankOperation(opTemplate)) {
-            // 9. Which is blank - check for null or empty
+            // Which is blank - check for null or empty
             if (isOracle) {
                 sql.append("(" + colName + " IS NULL OR LENGTH(" + colName + ") = 0)");
             } else {
                 sql.append("(" + colName + " IS NULL OR " + colName + " = '')");
             }
         } else if (isNotBlankOperation(opTemplate)) {
-            // 10. Which is not blank - check for not null and not empty
+            // Which is not blank - check for not null and not empty
             if (isOracle) {
                 sql.append("(" + colName + " IS NOT NULL AND LENGTH(" + colName + ") > 0)");
             } else {
