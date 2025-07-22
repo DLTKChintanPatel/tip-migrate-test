@@ -262,8 +262,8 @@ public class UserService {
 //        }
 
         if(userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice() == false) {
-            Long numberOfDeviceUserAlreadySignedIn = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId(), sessionId);
-            if(numberOfDeviceUserAlreadySignedIn > 0) {
+            GAudit gAudit = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId(), sessionId);
+            if(!isNull(gAudit) && !gAudit.getSessionName().equals(sessionId)) {
                 userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 userLoginResponseDTO.setLoginId(loginId);
                 userLoginResponseDTO.setMessage("You are already Logged in. If you proceed and login again your existing session will be closed and any unsaved changes will be lost. Are you sure you want to continue and login again?");
