@@ -83,10 +83,25 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
     }
 
     readyForApproval() {
+        this.enableDisableBasedOnPlanCode();
         this.critRecord.completedBy = this.userData.loginId;
         this.critRecord.isCompletedByModified = "T";
         this.codeMaintenanceFormViewComponent.valueChanged()
         this.saveRecord();
+    }
+
+    enableDisableBasedOnPlanCode() {
+        if (this.critRecord.planCode == "%" || this.critRecord.planCode == "F") {
+            this.inspectionLevelDisable = true;
+        } else if (this.critRecord.planCode == "Z14") {
+            if (this.domain.ipSetup.lockoutZCritInspLevel == "T") {
+                this.inspectionLevelDisable = true;
+            } else {
+                this.inspectionLevelDisable = false;
+            }
+        } else {
+            this.inspectionLevelDisable = false;
+        }
     }
 
     markAsApproved() {

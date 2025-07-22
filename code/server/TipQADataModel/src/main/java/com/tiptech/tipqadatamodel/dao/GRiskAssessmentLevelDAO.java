@@ -70,9 +70,9 @@ public class GRiskAssessmentLevelDAO extends BaseDAO {
         }
         if (!isNullorEmpty(req.getRiskAssessmentDescription())) {
             if(req.getRiskAssessmentDescription().contains("%") || req.getRiskAssessmentDescription().contains("_")) {
-                conditions.add(new QueryCondition(ConditionType.LIKE, "riskAssessmentDescription", req.getRiskAssessmentDescription()));
+                conditions.add(new QueryCondition(ConditionType.ILIKE, "riskAssessmentDescription", req.getRiskAssessmentDescription()));
             } else {
-                conditions.add(new QueryCondition(ConditionType.EQ, "riskAssessmentDescription", req.getRiskAssessmentDescription()));
+                conditions.add(new QueryCondition(ConditionType.IEQ, "riskAssessmentDescription", req.getRiskAssessmentDescription()));
             }
         }
         if ("I".equals(req.getRStatus())) {

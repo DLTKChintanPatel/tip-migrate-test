@@ -120,6 +120,46 @@ public class SpcSetupDAO extends BaseDAO {
         spcSetup.setRevisionDate(revisionDate);
         spcWecoSetup.setSpcsetupSn(spcsetupSn);
         spcWecoSetup.setRevisionDate(revisionDate);
+        // Set default values for required WECO fields if they are null
+        if (spcWecoSetup.getActivateControlRules() == null) {
+            spcWecoSetup.setActivateControlRules("F");
+        }
+        if (spcWecoSetup.getWeco1OutsideZoneA() == null) {
+            spcWecoSetup.setWeco1OutsideZoneA("F");
+        }
+        if (spcWecoSetup.getWeco2Of3SuccInZoneA() == null) {
+            spcWecoSetup.setWeco2Of3SuccInZoneA("F");
+        }
+        if (spcWecoSetup.getWeco4Of5SuccInZoneB() == null) {
+            spcWecoSetup.setWeco4Of5SuccInZoneB("F");
+        }
+        if (spcWecoSetup.getWeco8SuccInZoneC() == null) {
+            spcWecoSetup.setWeco8SuccInZoneC("F");
+        }
+        if (spcWecoSetup.getWeco9SuccInZoneC() == null) {
+            spcWecoSetup.setWeco9SuccInZoneC("F");
+        }
+        if (spcWecoSetup.getWeco6ConsTrend() == null) {
+            spcWecoSetup.setWeco6ConsTrend("F");
+        }
+        if (spcWecoSetup.getWeco14ConsAlt() == null) {
+            spcWecoSetup.setWeco14ConsAlt("F");
+        }
+        if (spcWecoSetup.getWeco8ConsNotInZoneC() == null) {
+            spcWecoSetup.setWeco8ConsNotInZoneC("F");
+        }
+        if (spcWecoSetup.getWeco15ConsInZoneC() == null) {
+            spcWecoSetup.setWeco15ConsInZoneC("F");
+        }
+        if (spcWecoSetup.getSendRiViolationEmail() == null) {
+            spcWecoSetup.setSendRiViolationEmail("F");
+        }
+        if (spcWecoSetup.getSendIpViolationEmail() == null) {
+            spcWecoSetup.setSendIpViolationEmail("F");
+        }
+        if (spcWecoSetup.getSendShopViolationEmail() == null) {
+            spcWecoSetup.setSendShopViolationEmail("F");
+        }
         session.save(spcSetup);
         session.save(spcWecoSetup);
         spcSetupDTOs = listSpcSetups(businessUnits, spcsetupSn);

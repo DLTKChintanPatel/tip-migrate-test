@@ -61,6 +61,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.performPostNavigationOperationOnMfgPlan(self);
             this.getSpecificInstructionForPlan("Approvals");
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
@@ -94,9 +95,10 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
         this.domain.accessType = this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType;
         if (this.domain.currentSelectedSpecificInstructionRecord.RStatus == "I"
         || this.domain.currentSelectedSpecificInstructionRecord.businessUnit != this.userData.businessUnit
-        || this.domain.accessType == "V" || !this.domain.accessType || !this.canEditSpecInst() || this.screenIsViewOnly) {
+        || this.domain.accessType == "V" || !this.domain.accessType || !this.canEditSpecInst() || this.screenIsViewOnly || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
-        }
+        };
+
     }
 
     setPlanApprovalType(specInst) {

@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, EventEmitter, Input, Output, ViewChild} from '@angular/core';
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -15,14 +15,13 @@ import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldo
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 import { firstValueFrom } from 'rxjs';
 import CustomStore from 'devextreme/data/custom_store';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
 @Component({
   selector: 'tip-login-id-find-form',
   templateUrl: './loginIdFindForm.html'
 })
 
-export class LoginIdFindFormComponent extends BaseComponentController implements OnInit, AfterViewInit {
+export class LoginIdFindFormComponent extends BaseComponentController implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<LoginIdFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter();
@@ -41,6 +40,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     supervisorFixed: boolean;
     forceCloseOperationWhenNoData: boolean;
     isExporting: boolean;
+    findFormLoaded: boolean = true;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
 	    super("loginIdFindForm", angularDataService, uiRouter, null, tipSharedService);
@@ -50,10 +50,6 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 	}
-
-    ngOnInit(): void {
-        //this.prepareGridInfo()
-    }
 
     ngAfterViewInit(): void {
         this.prepareGridInfo();
@@ -168,21 +164,25 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
 
     clickOK() {
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
-        this.findFormComponent.hideFindForm();
+        this.hideFindForm();
     }
 
     clickCancel() {
         this.onCancelClicked.emit();
-        this.findFormComponent.hideFindForm();
+        this.hideFindForm();
     }
 
     clearFields() {
         this.findFormData = {};
         this.gridInfo.gridData = [];
+        this.findFormLoaded = true;
     }
 
     showFindForm(params?: any, multiSelect?: boolean) {
         this.clearFields();
+        setTimeout(() => {
+            this.prepareGridInfo();
+        });
         if (params) {
             this.additionalParams = params;
             if (params.includeInternalContact) {
@@ -248,6 +248,11 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
 			});
 		});
 	}
+
+    hideFindForm(): void {
+        this.findFormComponent.hideFindForm();
+        this.findFormLoaded = false;
+    }
 }
 
 type FindFormDataType = {

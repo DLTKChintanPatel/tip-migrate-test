@@ -211,6 +211,7 @@
             <security:concurrency-control max-sessions="100" expired-url="/views/home.html"/>
         </security:session-management> -->
         <security:custom-filter ref="samlExtensionUrlForwardingFilter" before="FIRST"></security:custom-filter>
+        <security:custom-filter ref="loginIdValidationFilter" after="SECURITY_CONTEXT_FILTER"/>
         <security:custom-filter ref="metadataFilter" before="SAML2_AUTHENTICATION_FILTER" />
         <security:saml2-login
                 relying-party-registration-repository-ref="customRelyingPartyRegistration"
@@ -238,6 +239,9 @@
     
     <!-- Cache Control Filter bean -->
     <bean id="cacheControlFilter" class="com.tiptech.tipqaweb.security.CacheControlFilter" />
+    
+    <!-- LoginId Validation Filter bean - Security fix for TFS #2407068 -->
+    <bean id="loginIdValidationFilter" class="com.tiptech.tipqaweb.security.LoginIdValidationFilter" />
     <bean id="customResponseAuthenticationConverter" class="com.tiptech.tipqaweb.security.CustomResponseAuthenticationConverter" />
     <bean id="customAssertionValidator" class="com.tiptech.tipqaweb.security.CustomAssertionValidator" />
 

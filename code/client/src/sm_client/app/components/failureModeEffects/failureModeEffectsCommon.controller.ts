@@ -5,7 +5,7 @@ import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLock
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { firstValueFrom } from "../../utils/observableUtils";
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain, FmeData } from "./failureModeEffects.domain";
 import { FailureModeEffectsService } from "./failureModeEffects.service";
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
@@ -15,6 +15,7 @@ import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEm
 import { SupplierDefaultContactRequestDTO } from '../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { FmeCustomDataGetRequestDTO } from '../../common/dataservice/dto/fmeCustomDataGetRequestDTO.model';
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from '../../common/dataservice/dto/memoResponseDTO.model';
 import { EnableCustomDataCaptureRequestDTO } from '../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
 import { FmeCustomDataSaveRequestDTO } from '../../common/dataservice/dto/fmeCustomDataSaveRequestDTO.model';
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -38,6 +39,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     BROADCAST_MESSAGES: any;
     messageDialogBoxService: MessageDialogBoxService;
     customElementData: any;
+    customElementMemoUpdating: boolean;
     adminDrawerView: TipQaUiElement[];
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
@@ -939,7 +941,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb: FmeCustomData[] ) {
+    assignCustomDataToElement(dataFromDb: FmeCustomData[], validationOnly?: boolean, moduleName?: string, isfromOtherModule?: boolean): any {
+        let customElementData = this.customElementData;
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key of this.lookUpUIElementById.keys() ) {
@@ -949,42 +952,79 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
+                                customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
                             case 'radiogroup':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        element.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
-                                    });
+                                    if (validationOnly) {
+                                        customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                    } else {
+                                        this.customElementMemoUpdating = true;
+                                        if (isfromOtherModule) {
+                                            this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
+                                                element.memoTextOriginal = "";
+                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                                this.customElementMemoUpdating = false;
+                                            });
+                                        } else {
+                                            this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                                customElementData[ dataFromDb[i].elementId ] = data.text;
+                                                element.memoTextOriginal = "";
+                                                this.customElementMemoUpdating = false;
+                                            });
+                                        }
+                                        element.textMtsn = dataFromDb[i].textMtsn;
+                                    }
                                 } else {
-                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                    customElementData[ dataFromDb[i].elementId ] = "";
+                                    element.memoTextOriginal = "";
                                 }
-                                if ( dataFromDb[i].attachmentGrp ) {
+                                if (dataFromDb[i].attachmentGrp && element.attachmentSettings) {
+                                    if ( !validationOnly ) {
+                                        if (isfromOtherModule) {
+                                            this.copyAttachmentFromSourceModuleToDestModule(moduleName as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                                "FME", this.userData.businessUnit).then(data => {
+                                                element.attachmentSettings.attachmentGrp = data;
+                                            });
+                                        } else {
+                                            element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        }
+                                    }
+                                } else if(element.attachmentSettings) {
                                     element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
+                            case 'datetimewithstamp':
+                                customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
-                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
+                                customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
+                                customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
                                 break;
                             default:
                                 break;
+                        }
+                    } else if(typeof element.elementId == "number" && customElementData[element.elementId] && !dataFromDb.find(item => item.elementId === element.elementId)) {
+                        customElementData[element.elementId] = null;
+                        if(element.attachmentSettings) {
+                            element.attachmentSettings.attachmentGrp = 0;
                         }
                     }
                 }
             }
         }
+
+        return customElementData;
     }
 
     getMemoTextByMtsn( mtsn: number ) {
@@ -1000,6 +1040,23 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             }
         } );
     }
+
+    // Return memotext for mtsn from other modules
+    getMemoTextByMtsnFromOtheModule(mtsn: number, moduleName: string): Promise<MemoResponseDTO> {
+        let params: MemoRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   moduleName,
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return firstValueFrom(this.failureModeEffectsService.getMemoText( params )).then( data => {
+            if ( data ) {
+                return data;
+            }
+        } );
+    }
+
+    
 
     updateRecordsToElementsRelation() {
         let elementSpecData: ElementSpecificDataDTO[] = [];

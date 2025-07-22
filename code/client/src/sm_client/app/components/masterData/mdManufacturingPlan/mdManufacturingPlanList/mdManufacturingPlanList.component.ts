@@ -96,7 +96,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             self.updateGridRow();
         });
-        
+        this.domain.lockedSn = 0;
+        this.domain.lockedByOther = false;
     }
 
     ngOnDestroy(): void {
@@ -220,7 +221,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                     self.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(self.domain.currentSelectedRecord);
                     dataGrid.selectRows(this.domain.currentSelectedRecord, false);
                 }
-
+                this.domain.setDisableUpdatedPlanStatus(false);
                 this.mapSource.filter(newFilter ? newFilter : null);
                 this.mapSource.sort(newSortOptions ? newSortOptions : null);
 
@@ -246,6 +247,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
 
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.setDisableUpdatedPlanStatus(false);
                 if (gridDoubleClick(e)) {
                     //this.clearDomainFlags();
                     this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');

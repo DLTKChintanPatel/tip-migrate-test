@@ -27,16 +27,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import static java.util.Objects.isNull;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.util.Pair;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -56,42 +54,42 @@ public class GRouteCodeDAO extends BaseDAO{
     PaginationUtilDAO paginationUtilDAO;
 
     private static enum RouteCodeListColumns {
-        routeCode(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "ROUTE_CODE")),
-        routeDesc(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "ROUTE_DESC")),
-        routeRev(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "ROUTE_REV")),
-        rStatus(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "R_STATUS")),
-        whoModified(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "WHO_MODIFIED")),
-        dateModified(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "DATE_MODIFIED")),
-        businessUnit(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "BUSINESS_UNIT")),
-        ncsn(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "NCSN")),
-        ncNumber(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "NCNUMBER")),
-        ncLetter(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "NC_LETTER")),
-        lineNumber(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "LINE_NUMBER")),
-        origRouteCode(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "ORIG_ROUTE_CODE")),
-        workOrder(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "WORK_ORDER")),
-        mrpRouteRev(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "MRP_ROUTE_REV")),
-        supersedePrev(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "SUPERSEDE_PREV")),
-        hostMrpType(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "HOST_MRP_TYPE")),
-        hostOrganization(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "HOST_ORGANIZATION")),
-        hostLastImportDate(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "HOST_LAST_IMPORT_DATE")),
-        routeType(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "ROUTE_TYPE")),
-        routeReleased(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "ROUTE_RELEASED")),
-        routeNumber(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "ROUTE_NUMBER")),
-        routingSequenceId(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "ROUTING_SEQUENCE_ID")),
-        alternate(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "ALTERNATE")),
-        gRouteCodePk(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "G_ROUTE_CODE_PK")),
-        planNumber(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "PLAN_NUMBER")),
-        planRevision(Map.of("dbName", "G_ROUTE_CODE", "columnName1", "PLAN_REVISION")),
+        routeCode(Map.of("dbName", "rc", "columnName1", "ROUTE_CODE")),
+        routeDesc(Map.of("dbName", "rc", "columnName1", "ROUTE_DESC")),
+        routeRev(Map.of("dbName", "rc", "columnName1", "ROUTE_REV")),
+        rStatus(Map.of("dbName", "rc", "columnName1", "R_STATUS")),
+        whoModified(Map.of("dbName", "rc", "columnName1", "WHO_MODIFIED")),
+        dateModified(Map.of("dbName", "rc", "columnName1", "DATE_MODIFIED")),
+        businessUnit(Map.of("dbName", "rc", "columnName1", "BUSINESS_UNIT")),
+        ncsn(Map.of("dbName", "rc", "columnName1", "NCSN")),
+        ncNumber(Map.of("dbName", "rc", "columnName1", "NCNUMBER")),
+        ncLetter(Map.of("dbName", "rc", "columnName1", "NC_LETTER")),
+        lineNumber(Map.of("dbName", "rc", "columnName1", "LINE_NUMBER")),
+        origRouteCode(Map.of("dbName", "rc", "columnName1", "ORIG_ROUTE_CODE")),
+        workOrder(Map.of("dbName", "rc", "columnName1", "WORK_ORDER")),
+        mrpRouteRev(Map.of("dbName", "rc", "columnName1", "MRP_ROUTE_REV")),
+        supersedePrev(Map.of("dbName", "rc", "columnName1", "SUPERSEDE_PREV")),
+        hostMrpType(Map.of("dbName", "rc", "columnName1", "HOST_MRP_TYPE")),
+        hostOrganization(Map.of("dbName", "rc", "columnName1", "HOST_ORGANIZATION")),
+        hostLastImportDate(Map.of("dbName", "rc", "columnName1", "HOST_LAST_IMPORT_DATE")),
+        routeType(Map.of("dbName", "rc", "columnName1", "ROUTE_TYPE")),
+        routeReleased(Map.of("dbName", "rc", "columnName1", "ROUTE_RELEASED")),
+        routeNumber(Map.of("dbName", "rc", "columnName1", "ROUTE_NUMBER")),
+        routingSequenceId(Map.of("dbName", "rc", "columnName1", "ROUTING_SEQUENCE_ID")),
+        alternate(Map.of("dbName", "rc", "columnName1", "ALTERNATE")),
+        grouteCodePk(Map.of("dbName", "rc", "columnName1", "G_ROUTE_CODE_PK")),
+        planNumber(Map.of("dbName", "rc", "columnName1", "PLAN_NUMBER")),
+        planRevision(Map.of("dbName", "rc", "columnName1", "PLAN_REVISION")),
         partNumber(Map.of("dbName", "G_MANUFACTURING_PLAN", "columnName1", "PART_NUMBER")),
         partRevision(Map.of("dbName", "G_MANUFACTURING_PLAN", "columnName1", "PART_REVISION")),
 
         // Operation Step related columns with table prefix 'op'
-        operationCode(Map.of("dbName", "G_ROUTE_OPERATION_STEPS", "columnName1", "OPERATION_CODE", "tableAlias", "op")),
-        workCenter(Map.of("dbName", "G_ROUTE_OPERATION_STEPS", "columnName1", "WORK_CENTER", "tableAlias", "op")),
-        departmentCode(Map.of("dbName", "G_ROUTE_OPERATION_STEPS", "columnName1", "DEPT_CODE", "tableAlias", "op")),
-        processCode(Map.of("dbName", "G_ROUTE_OPERATION_STEPS", "columnName1", "PROCESS_CODE", "tableAlias", "op")),
-        toolNumber(Map.of("dbName", "G_ROUTE_OPERATION_STEPS", "columnName1", "TOOL_NUM", "tableAlias", "op")),
-        skillLevel(Map.of("dbName", "G_ROUTE_OPERATION_STEPS", "columnName1", "SKILL_LEVEL", "tableAlias", "op")),
+        operationCode(Map.of("dbName", "op", "columnName1", "OPERATION_CODE", "tableAlias", "op")),
+        workCenter(Map.of("dbName", "op", "columnName1", "WORK_CENTER", "tableAlias", "op")),
+        departmentCode(Map.of("dbName", "op", "columnName1", "DEPT_CODE", "tableAlias", "op")),
+        processCode(Map.of("dbName", "op", "columnName1", "PROCESS_CODE", "tableAlias", "op")),
+        toolNumber(Map.of("dbName", "op", "columnName1", "TOOL_NUM", "tableAlias", "op")),
+        skillLevel(Map.of("dbName", "op", "columnName1", "SKILL_LEVEL", "tableAlias", "op")),
 
         // Work Center related columns
         workCenterDesc(Map.of("dbName", "G_WORK_CENTER", "columnName1", "WC_DESC"));
@@ -114,7 +112,18 @@ public class GRouteCodeDAO extends BaseDAO{
             }
             return null;
         }
+
+        public static Map<String, Map<String, String>> toMap() {
+            return Arrays.stream(values())
+                    .collect(Collectors.toMap(
+                            Enum::name,
+                            GRouteCodeDAO.RouteCodeListColumns::getRouteCodeListColumnIndicator
+                    ));
+        }
     }
+
+
+
     
     public List<Object> getRouteCodeList (List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
@@ -505,13 +514,19 @@ public class GRouteCodeDAO extends BaseDAO{
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
 
+//        if(loadOptions.containsKey("filter")){
+//            try{
+//                JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
+//                filterString = parseFilterOptionsToSqlString(rootNode);
+//            }catch (IOException e){
+//                e.printStackTrace();
+//            }
+//        }
+
         if(loadOptions.containsKey("filter")){
-            try{
-                JsonNode rootNode = objectMapper.readTree(loadOptions.get("filter"));
-                filterString = parseFilterOptionsToSqlString(rootNode);
-            }catch (IOException e){
-                e.printStackTrace();
-            }
+            String filterOptions = loadOptions.get("filter");
+            Map<String, Map<String,String>> columnMapping = GRouteCodeDAO.RouteCodeListColumns.toMap();
+            filterString = paginationUtilDAO.getFilterString(filterOptions, columnMapping);
         }
 
         if (loadOptions.containsKey("take")) {
@@ -779,6 +794,12 @@ public class GRouteCodeDAO extends BaseDAO{
                 sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
             }
         }
+        else {
+          sql.append(" OFFSET :skipRows ROWS ");
+            if(takeRows > 0) {
+                 sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
+              }
+         }
 
         logger.debug(sql.toString());
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -887,12 +908,18 @@ public class GRouteCodeDAO extends BaseDAO{
             query.setParameter("partRevision", req.getPartRevision());
         }
 
-        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
-            query.setParameter("skipRows", skipRows);
+//        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+//            query.setParameter("skipRows", skipRows);
+//            if(takeRows > 0) {
+//                query.setParameter("takeRows", takeRows);
+//            }
+//        }
+
+        query.setParameter("skipRows", skipRows);
             if(takeRows > 0) {
-                query.setParameter("takeRows", takeRows);
-            }
-        }
+              query.setParameter("takeRows", takeRows);
+           }
+
 
         List<Object[]> queryResponseList = query.list();
         List<RoutingListDTO> response = new ArrayList<>();
@@ -1528,9 +1555,18 @@ public class GRouteCodeDAO extends BaseDAO{
         List<GRouteOperationSteps> RouteStepList = queryList(GRouteOperationSteps.class, conditions, session);
         return RouteStepList;
     }
-    
+
     public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber,
-            long planNumber, long planRevision, String mrpRouteRev, String alternate ){
+                                   long planNumber, long planRevision, String mrpRouteRev, String alternate) {
+        return getRouteCode(routeCode, businessUnitList, routingSequenceId, routeNumber, planNumber, planRevision,
+                mrpRouteRev, alternate, "A");
+    }
+
+    public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber,
+                                   long planNumber, long planRevision, String mrpRouteRev, String alternate, String rStatus) {
+        if (StringHelper.isNullorEmpty(rStatus)) {
+            rStatus = "A";
+        }
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
@@ -1538,7 +1574,7 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         if (!StringHelper.isNullorEmpty(mrpRouteRev)) {
