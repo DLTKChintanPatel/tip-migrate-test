@@ -162,8 +162,7 @@ public class LoggedInUsersService {
         }
     }
 
-    public Long getGAuditRecordsByLoginId(String loginId, String sessionId) throws Throwable {
-        List<GAudit> gAudits = loggedInUsersDAO.getGAuditRecordsByLoginId(loginId);
-        return gAudits.stream().filter(gAudit -> !sessionId.equals(gAudit.getSessionName())).count();
+    public GAudit getGAuditRecordsByLoginId(String loginId, String sessionId) throws Throwable {
+         return loggedInUsersDAO.getGAuditRecordsByLoginId(loginId);
     }
 }
