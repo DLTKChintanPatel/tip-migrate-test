@@ -19,7 +19,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="100" splitType="Stretch">
+		<band height="60" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="30" height="20" uuid="19aff142-4498-4c92-85ea-f97faeacccae">
@@ -200,8 +200,11 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{remedialActionCode}]]></textFieldExpression>
 			</textField>
+		</band>
+		<band height="50" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="60" width="555" height="20" backcolor="#A1A1A1" uuid="93a17253-ed94-4afe-adbf-7021d94f1159">
+				<reportElement mode="Opaque" x="0" y="0" width="555" height="20" backcolor="#A1A1A1" uuid="93a17253-ed94-4afe-adbf-7021d94f1159">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -211,10 +214,11 @@
 				<text><![CDATA[Comments]]></text>
 			</staticText>
 			<subreport>
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="80" width="555" height="20" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="20" width="555" height="30" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{commentsContent}!= null && !$F{commentsContent}.isEmpty())]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{commentsContent})]]></dataSourceExpression>
