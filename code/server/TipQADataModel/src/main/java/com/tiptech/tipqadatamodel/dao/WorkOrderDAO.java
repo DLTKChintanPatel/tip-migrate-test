@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.enums.ShopFloorWorkOrderRouteColumns;
 import com.tiptech.tipqadatamodel.enums.WorkOrderRecordColumns;
 import com.tiptech.tipqadatamodel.util.*;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -1385,7 +1386,7 @@ public class WorkOrderDAO extends BaseDAO {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
         if (loadOptions.containsKey("filter")) {
-            Map<String, Map<String,String>> columnMapping = WorkOrderRecordColumns.toMap();
+            Map<String, Map<String,String>> columnMapping = ShopFloorWorkOrderRouteColumns.toMap();
             filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
         }
         if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
@@ -1419,7 +1420,7 @@ public class WorkOrderDAO extends BaseDAO {
             for (int i = 0; i< sortOptions.size(); i++) {
                 String sortSelector = sortOptions.get(i).getLeft();
                 String sortOrder = sortOptions.get(i).getRight();
-                Map<String, String> columnInfo = WorkOrderRecordColumns.getMappedColumn(sortSelector);
+                Map<String, String> columnInfo = ShopFloorWorkOrderRouteColumns.getMappedColumn(sortSelector);
                 if (columnInfo == null) {
                     columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
                 }
@@ -5637,12 +5638,11 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     /**
-     * Adjusts the filterString to replace G_WORK_ORDERS table references with the specified alias
-     * for columns that exist in the getQueryStringWorkOrder method.
-     * This method uses the same centralized column list as getQueryStringWorkOrder.
+     * Adjusts filter strings to use proper table aliases instead of hardcoded table names.
+     * This method replaces table.column references with alias.column references to work with CTE structures.
      * This fixes "multi-part identifier could not be bound" errors when using CTEs.
      *
-     * @param aliasName The alias name to replace G_WORK_ORDERS with (e.g., "WO")
+     * @param aliasName The alias name to replace table names with (e.g., "WO")
      * @param filterString The original filter string containing table.column references
      * @return The adjusted filter string with correct table aliases
      */
@@ -5651,20 +5651,21 @@ public class WorkOrderDAO extends BaseDAO {
             return filterString;
         }
 
-        // Use the same centralized column list as getQueryStringWorkOrder
+        // Get the list of work order columns
         List<String> workOrderColumns = getWorkOrderColumnNames();
         
         String adjustedFilterString = filterString;
 
-        // Replace G_WORK_ORDERS.COLUMN_NAME with aliasName.COLUMN_NAME for each work order column
+        // Replace table.column with alias.column if column exists in getWorkOrderColumnNames
         for (String column : workOrderColumns) {
-            String originalReference = "G_WORK_ORDERS." + column;
-            String newReference = aliasName + "." + column;
-
-            // Case-insensitive replacement to handle different case variations
+            // Find any table.column pattern and replace table with alias
+            String pattern = "\\b\\w+\\." + column + "\\b";
+            String replacement = aliasName + "." + column;
+            
+            // Case-insensitive replacement
             adjustedFilterString = adjustedFilterString.replaceAll(
-                    "(?i)" + originalReference.replace(".", "\\."),
-                    newReference
+                    "(?i)" + pattern,
+                    replacement
             );
         }
 
