@@ -486,8 +486,9 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     downloadReport() {
         hideModal('#processReport');
-        this.tipDownloadFileComponent
-            .downloadFileFromServer({method: "PUT", name: 'apq/apqProcessReport', fields: this.prepParamsForReport()});
+        const reportParams = this.prepParamsForReport();
+        const listContainer = (reportParams.reportOption != "listOfAllApq") ? "apqsnList" : null;
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'apq/apqProcessReport', fields: reportParams, listContainer: listContainer});
     }
 
     prepParamsForReport() {

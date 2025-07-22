@@ -644,7 +644,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     async downloadProcessReport() {
         const params = await this.prepParamsForReport();
-        this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: params});
+        const listContainer = (params.reportOption != "listOfAllAm") ? "amsnList" : null;
+        this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: params, listContainer: listContainer});
     }
 
     printRelAttachDisable() {

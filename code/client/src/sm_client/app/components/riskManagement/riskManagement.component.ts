@@ -447,8 +447,9 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
 
     downloadReport(): void {
         hideModal('#processReport');
-        this.tipDownloadFileComponent
-            .downloadFileFromServer({method: "PUT", name: 'rsk/rskProcessReport', fields: this.prepParamsForReport()});
+        const reportParams = this.prepParamsForReport();
+        const listContainer = (reportParams.reportOption != "listOfAllRsk") ? "rsksnList" : null;
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'rsk/rskProcessReport', fields: reportParams, listContainer: listContainer});
     }
 
     prepParamsForReport(): RskReportRequestDTO {

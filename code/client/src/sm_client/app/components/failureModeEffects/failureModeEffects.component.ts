@@ -495,8 +495,9 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     downloadReport () {
         hideModal('#processReport');
-        this.tipDownloadFileComponent
-            .downloadFileFromServer({method: "PUT", name: 'fme/fmeProcessReport', fields: this.prepParamsForReport()});
+        const reportParams = this.prepParamsForReport();
+        const listContainer = (reportParams.reportOption != "listOfAllFme") ? "fmesnList" : null;
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'fme/fmeProcessReport', fields: reportParams, listContainer: listContainer});
     }
 
     prepParamsForReport() {

@@ -782,8 +782,9 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
  
     downloadReport(): void {
         hideModal('#processReport');
-        this.tipDownloadFileComponent
-            .downloadFileFromServer({method: "PUT", name: 'cm/cmProcessReport', fields: this.prepParamsForReport()});
+        const reportParams = this.prepParamsForReport();
+        const listContainer = (reportParams.reportOption != "listOfAllCm") ? "cmsnList" : null;
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'cm/cmProcessReport', fields: reportParams, listContainer: listContainer});
     }
 
     prepParamsForReport() : CmReportRequestDTO {
