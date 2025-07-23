@@ -12,7 +12,7 @@
 	<parameter name="companyDetails" class="java.lang.String"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
 	<parameter name="ncNumber" class="java.lang.String"/>
-	<parameter name="ncApprovalComments" class="java.lang.String"/>
+	<parameter name="ncApprovalCommentContent" class="java.util.List"/>
 	<parameter name="ncApprovalAttachments" class="java.util.List"/>
 	<parameter name="headerDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="ncIdentificationDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
@@ -31,17 +31,24 @@
 	</queryString>
 	<group name="ReportContents" isReprintHeaderOnEachPage="true">
 		<groupHeader>
-			<band height="310">
+			<band height="280" splitType="Immediate">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="10" width="556" height="15" backcolor="#A1A1A1" uuid="976b4df6-cb55-4713-af68-69f112596315"/>
+					<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#A1A1A1" uuid="976b4df6-cb55-4713-af68-69f112596315">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA["Identification"]]></textFieldExpression>
 				</textField>
 				<subreport>
-					<reportElement positionType="Float" x="1" y="25" width="552" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
+					<reportElement positionType="Float" x="0" y="15" width="555" height="20" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<subreportParameter name="ncIdentificationDataSource">
 						<subreportParameterExpression><![CDATA[$P{ncIdentificationDataSource}]]></subreportParameterExpression>
@@ -50,8 +57,10 @@
 					<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
 				</subreport>
 				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="1" y="50" width="555" height="15" backcolor="#A1A1A1" uuid="13ddce11-4549-4654-90a7-2e11d451d8ad">
+					<reportElement positionType="Float" mode="Opaque" x="0" y="35" width="555" height="15" backcolor="#A1A1A1" uuid="13ddce11-4549-4654-90a7-2e11d451d8ad">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 						<printWhenExpression><![CDATA[new Boolean($P{ncCreatePredispDataSource} != null)]]></printWhenExpression>
 					</reportElement>
 					<textElement textAlignment="Center">
@@ -60,9 +69,11 @@
 					<textFieldExpression><![CDATA["Create / Predisposition"]]></textFieldExpression>
 				</textField>
 				<subreport overflowType="Stretch">
-					<reportElement positionType="Float" x="1" y="65" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
+					<reportElement positionType="Float" x="0" y="50" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					</reportElement>
 					<subreportParameter name="descriptionLabel1">
 						<subreportParameterExpression><![CDATA["Nonconformance Description"]]></subreportParameterExpression>
@@ -80,9 +91,10 @@
 					<subreportExpression><![CDATA["ncTabsSubreport.jasper"]]></subreportExpression>
 				</subreport>
 				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="88" width="555" height="15" backcolor="#A1A1A1" uuid="b5d9c911-edb5-4e8c-8a97-a8caa13877ef">
+					<reportElement positionType="Float" mode="Opaque" x="0" y="70" width="555" height="15" backcolor="#A1A1A1" uuid="b5d9c911-edb5-4e8c-8a97-a8caa13877ef">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 						<printWhenExpression><![CDATA[new Boolean($P{ncDispositionDataSource} != null)]]></printWhenExpression>
 					</reportElement>
 					<textElement textAlignment="Center">
@@ -91,9 +103,10 @@
 					<textFieldExpression><![CDATA["Disposition"]]></textFieldExpression>
 				</textField>
 				<subreport>
-					<reportElement positionType="Float" x="0" y="103" width="555" height="20" uuid="07b0e8d3-455a-4b3d-9c20-fc416c95f56f">
+					<reportElement positionType="Float" x="0" y="85" width="555" height="20" uuid="07b0e8d3-455a-4b3d-9c20-fc416c95f56f">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					</reportElement>
 					<subreportParameter name="descriptionLabel1">
 						<subreportParameterExpression><![CDATA["Disposition Instructions"]]></subreportParameterExpression>
@@ -111,9 +124,10 @@
 					<subreportExpression><![CDATA["ncTabsSubreport.jasper"]]></subreportExpression>
 				</subreport>
 				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="123" width="555" height="15" backcolor="#A1A1A1" uuid="0c4f12ee-a186-4548-8437-b833aa6eb79d">
+					<reportElement positionType="Float" mode="Opaque" x="0" y="105" width="555" height="15" backcolor="#A1A1A1" uuid="0c4f12ee-a186-4548-8437-b833aa6eb79d">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
@@ -121,9 +135,13 @@
 					<textFieldExpression><![CDATA["Approvals"]]></textFieldExpression>
 				</textField>
 				<subreport>
-					<reportElement positionType="Float" x="0" y="138" width="556" height="22" uuid="9c6975a4-b216-47aa-99a2-30034a4c25a4"/>
-					<subreportParameter name="ncApprovalComments">
-						<subreportParameterExpression><![CDATA[$P{ncApprovalComments}]]></subreportParameterExpression>
+					<reportElement positionType="Float" x="0" y="120" width="555" height="20" uuid="9c6975a4-b216-47aa-99a2-30034a4c25a4">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<subreportParameter name="ncApprovalCommentContent">
+						<subreportParameterExpression><![CDATA[$P{ncApprovalCommentContent}]]></subreportParameterExpression>
 					</subreportParameter>
 					<subreportParameter name="ncApprovalAttachments">
 						<subreportParameterExpression><![CDATA[$P{ncApprovalAttachments}]]></subreportParameterExpression>
@@ -132,9 +150,10 @@
 					<subreportExpression><![CDATA["ncApprovalsSubreport.jasper"]]></subreportExpression>
 				</subreport>
 				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="160" width="555" height="15" backcolor="#A1A1A1" uuid="b3555626-a97d-4f3e-b5b7-04f6b292fbd0">
+					<reportElement positionType="Float" mode="Opaque" x="0" y="140" width="555" height="15" backcolor="#A1A1A1" uuid="b3555626-a97d-4f3e-b5b7-04f6b292fbd0">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
@@ -142,8 +161,9 @@
 					<textFieldExpression><![CDATA["Cause / Corrective Action"]]></textFieldExpression>
 				</textField>
 				<subreport>
-					<reportElement positionType="Float" x="0" y="175" width="555" height="20" uuid="e6d67448-e412-4f4e-8b36-ebfd6c24eb4e">
+					<reportElement positionType="Float" x="0" y="155" width="555" height="20" uuid="e6d67448-e412-4f4e-8b36-ebfd6c24eb4e">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					</reportElement>
 					<subreportParameter name="descriptionLabel1">
 						<subreportParameterExpression><![CDATA["Cause Comments"]]></subreportParameterExpression>
@@ -164,8 +184,9 @@
 					<subreportExpression><![CDATA["ncTabsSubreport.jasper"]]></subreportExpression>
 				</subreport>
 				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="195" width="555" height="15" backcolor="#A1A1A1" uuid="7e09c448-81d3-40d9-9b6d-51033cc6e59a">
+					<reportElement positionType="Float" mode="Opaque" x="0" y="175" width="555" height="15" backcolor="#A1A1A1" uuid="7e09c448-81d3-40d9-9b6d-51033cc6e59a">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
@@ -173,8 +194,9 @@
 					<textFieldExpression><![CDATA["Closure"]]></textFieldExpression>
 				</textField>
 				<subreport>
-					<reportElement positionType="Float" x="0" y="210" width="555" height="20" uuid="c80d5c3a-08c9-4e84-abb1-46fd44c6be4e">
+					<reportElement positionType="Float" x="0" y="190" width="555" height="20" uuid="c80d5c3a-08c9-4e84-abb1-46fd44c6be4e">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					</reportElement>
 					<subreportParameter name="descriptionLabel1">
 						<subreportParameterExpression><![CDATA["Closure Comments"]]></subreportParameterExpression>
@@ -186,8 +208,9 @@
 					<subreportExpression><![CDATA["ncTabsSubreport.jasper"]]></subreportExpression>
 				</subreport>
 				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="230" width="555" height="15" backcolor="#A1A1A1" uuid="200a48d1-4405-42fd-a0d4-339aa7dfe924">
+					<reportElement positionType="Float" mode="Opaque" x="0" y="210" width="555" height="15" backcolor="#A1A1A1" uuid="200a48d1-4405-42fd-a0d4-339aa7dfe924">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
@@ -195,16 +218,18 @@
 					<textFieldExpression><![CDATA["Action History"]]></textFieldExpression>
 				</textField>
 				<subreport>
-					<reportElement positionType="Float" x="0" y="245" width="555" height="20" uuid="235a6e84-254a-4fe0-b794-b4af259b021a">
+					<reportElement positionType="Float" x="0" y="225" width="555" height="20" uuid="235a6e84-254a-4fe0-b794-b4af259b021a">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					</reportElement>
 					<dataSourceExpression><![CDATA[$P{ncActionHistoryDataSource}]]></dataSourceExpression>
 					<subreportExpression><![CDATA["actionHistorySubreport.jasper"]]></subreportExpression>
 				</subreport>
 				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="270" width="555" height="15" backcolor="#A1A1A1" uuid="6a721669-6d7c-47e9-8b44-dd6740417230">
+					<reportElement positionType="Float" mode="Opaque" x="0" y="245" width="555" height="15" backcolor="#A1A1A1" uuid="6a721669-6d7c-47e9-8b44-dd6740417230">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
@@ -212,8 +237,9 @@
 					<textFieldExpression><![CDATA["Task Plan Details"]]></textFieldExpression>
 				</textField>
 				<subreport>
-					<reportElement positionType="Float" x="0" y="285" width="555" height="20" uuid="63983dfb-a32e-4fee-898b-1fd2ef72f061">
+					<reportElement positionType="Float" x="0" y="260" width="555" height="20" uuid="63983dfb-a32e-4fee-898b-1fd2ef72f061">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					</reportElement>
 					<dataSourceExpression><![CDATA[$P{ncTaskPlanDataSource}]]></dataSourceExpression>
 					<subreportExpression><![CDATA["ncTaskPlanDetails.jasper"]]></subreportExpression>
@@ -231,7 +257,10 @@
 				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
 			</image>
 			<textField>
-				<reportElement positionType="Float" mode="Transparent" x="180" y="0" width="327" height="20" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<reportElement positionType="Float" mode="Transparent" x="180" y="0" width="375" height="30" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement>
 					<font size="13" isBold="true"/>
 				</textElement>
@@ -240,12 +269,15 @@
 		</band>
 	</title>
 	<pageHeader>
-		<band height="23" splitType="Immediate">
+		<band height="25" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<frame>
 				<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="aa9b7b94-ae73-425c-8ea3-036c522f2f4e"/>
 				<subreport>
-					<reportElement positionType="Float" mode="Transparent" x="1" y="1" width="554" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
+					<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="555" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					</reportElement>
 					<subreportParameter name="headerDataSource">
 						<subreportParameterExpression><![CDATA[$P{headerDataSource}]]></subreportParameterExpression>
@@ -257,23 +289,34 @@
 		</band>
 	</pageHeader>
 	<pageFooter>
-		<band height="32">
+		<band height="20">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField>
-				<reportElement x="446" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<reportElement x="360" y="0" width="143" height="20" uuid="2f366461-4ef3-470c-a0c7-681585624ed3">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="503" y="13" width="52" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<reportElement x="503" y="0" width="52" height="20" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Left">
 					<font size="11"/>
 				</textElement>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="0" y="13" width="190" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="0" y="0" width="250" height="20" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement>
 					<font size="11"/>
 				</textElement>

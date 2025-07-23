@@ -11,8 +11,8 @@
 		<![CDATA[]]>
 	</queryString>
 	<field name="letter" class="java.lang.String"/>
-	<field name="descriptionText1" class="java.lang.String"/>
-	<field name="descriptionText2" class="java.lang.String"/>
+	<field name="causeDescriptionContent" class="java.util.List"/>
+	<field name="correctiveActionDescriptionContent" class="java.util.List"/>
 	<field name="attachmentNames1" class="java.util.List"/>
 	<field name="attachmentNames2" class="java.util.List"/>
 	<field name="loginid" class="java.lang.String"/>
@@ -64,7 +64,9 @@
 				<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="57" height="15" backcolor="#CCCCCC" uuid="fda82184-10a3-49b2-9293-ac0b8299dfc5"/>
+				<reportElement mode="Opaque" x="0" y="0" width="35" height="15" backcolor="#CCCCCC" uuid="fda82184-10a3-49b2-9293-ac0b8299dfc5">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
@@ -144,27 +146,29 @@
 				<subreportExpression><![CDATA["ncDataSegmentSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="31">
-			<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null && !$F{descriptionText1}.trim().isEmpty())]]></printWhenExpression>
+		<band height="30">
+			<printWhenExpression><![CDATA[new Boolean($F{causeDescriptionContent}!= null && !$F{causeDescriptionContent}.isEmpty())]]></printWhenExpression>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="d534ef36-c22d-4c9f-89e4-94010f474710">
-					<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{causeDescriptionContent}!= null && !$F{causeDescriptionContent}.isEmpty())]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Cause Comments"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight">
-				<reportElement positionType="Float" x="0" y="15" width="555" height="15" uuid="7dd8fc34-402e-409b-9887-e100eb5e4e40">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{descriptionText1} != null)]]></printWhenExpression>
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="15" width="555" height="15" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{causeDescriptionContent}!= null && !$F{causeDescriptionContent}.isEmpty())]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$F{descriptionText1}]]></textFieldExpression>
-			</textField>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{causeDescriptionContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithCustomFont.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
-		<band height="31">
+		<band height="30">
 			<printWhenExpression><![CDATA[new Boolean($F{attachmentNames1} != null)]]></printWhenExpression>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="15" width="555" height="15" uuid="5f59d6b0-cb29-40a7-abc4-86c5f7ef4089">
@@ -185,25 +189,27 @@
 			</staticText>
 		</band>
 		<band height="30">
-			<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null && !$F{descriptionText2}.trim().isEmpty())]]></printWhenExpression>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement key="" positionType="Float" x="0" y="15" width="555" height="15" uuid="3118fe32-761a-48d0-87b1-1e15b7793579">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null)]]></printWhenExpression>
-				</reportElement>
-				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$F{descriptionText2}]]></textFieldExpression>
-			</textField>
+			<printWhenExpression><![CDATA[new Boolean($F{correctiveActionDescriptionContent}!= null && !$F{correctiveActionDescriptionContent}.isEmpty())]]></printWhenExpression>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="e00db370-015a-455c-8a62-fbb48fe71fe8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{correctiveActionDescriptionContent}!= null && !$F{correctiveActionDescriptionContent}.isEmpty())]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Corrective Action Comments]]></text>
 			</staticText>
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="15" width="555" height="15" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{correctiveActionDescriptionContent}!= null && !$F{correctiveActionDescriptionContent}.isEmpty())]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{correctiveActionDescriptionContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithCustomFont.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 		<band height="34">
 			<printWhenExpression><![CDATA[new Boolean($F{attachmentNames2} != null)]]></printWhenExpression>
@@ -227,11 +233,14 @@
 				<text><![CDATA[Investigation Attachment]]></text>
 			</staticText>
 		</band>
-		<band height="50">
+		<band height="35" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[new Boolean ($F{ncCaPopupDataList} != null)]]></printWhenExpression>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="8" y="0" width="539" height="15" backcolor="#CCCCCC" uuid="27016034-a188-45be-b172-27292728480c">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#CCCCCC" uuid="27016034-a188-45be-b172-27292728480c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
@@ -239,7 +248,11 @@
 				<textFieldExpression><![CDATA["NC CORRECTIVE ACTION POPUP (1)"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement x="14" y="20" width="524" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb"/>
+				<reportElement x="0" y="15" width="555" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncCaPopupDataList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncCaPopup.jasper"]]></subreportExpression>
 			</subreport>
@@ -267,11 +280,13 @@
 				<subreportExpression><![CDATA["ncMarineLocationPopup.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="50">
+		<band height="40" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{popupId} != null && $F{popupId}.intValue() == 46]]></printWhenExpression>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="550" height="15" backcolor="#CCCCCC" uuid="27016034-a188-45be-b172-27292728480c">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="20" backcolor="#CCCCCC" uuid="27016034-a188-45be-b172-27292728480c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
@@ -279,7 +294,9 @@
 				<textFieldExpression><![CDATA["NC Conclusion Popup"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement x="0" y="20" width="550" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb"/>
+				<reportElement x="0" y="20" width="555" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncConclusionPopupList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncConclusionPopupSubReport.jasper"]]></subreportExpression>
 			</subreport>
@@ -308,9 +325,12 @@
 				<subreportExpression><![CDATA["ncClosurePop4.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="50">
+		<band height="20" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement x="0" y="0" width="538" height="20" uuid="43c4d8c0-72b8-496f-8fb7-54d789785699"/>
+				<reportElement x="0" y="0" width="555" height="20" uuid="43c4d8c0-72b8-496f-8fb7-54d789785699">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncGenPopup1List})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncGenPopup1.jasper"]]></subreportExpression>
 			</subreport>
@@ -341,11 +361,13 @@
 				<subreportExpression><![CDATA["ncCustInterfacePopup.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="50">
+		<band height="35" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{popupId} != null && $F{popupId}.intValue() == 79]]></printWhenExpression>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="550" height="15" backcolor="#CCCCCC" uuid="27016034-a188-45be-b172-27292728480c">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#CCCCCC" uuid="27016034-a188-45be-b172-27292728480c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
@@ -353,7 +375,10 @@
 				<textFieldExpression><![CDATA["NC Customer Interface Popup (2)"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement x="0" y="20" width="550" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb"/>
+				<reportElement x="0" y="15" width="555" height="20" uuid="cab64f31-96f6-42ee-a7e1-c0a10af64bfb">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncCustInterfacePopup2List})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncCustInterfacePopup2SubReport.jasper"]]></subreportExpression>
 			</subreport>
