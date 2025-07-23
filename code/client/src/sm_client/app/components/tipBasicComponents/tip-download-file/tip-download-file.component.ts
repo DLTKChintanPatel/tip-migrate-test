@@ -355,13 +355,11 @@ export class TipDownloadFileComponent implements OnInit {
     }
     
     if (!(window as any).showDirectoryPicker || !this.isActivated()) {
-      return this.downloadFileAsLegacy(downloadParams, overrideFilename)
-        .then(successful => {
-          if (successful && afterSavingFileToDirectory) {
-            afterSavingFileToDirectory(false);
-          }
-          return successful;
-        });
+      const successful = await this.downloadFileAsLegacy(downloadParams, overrideFilename);
+      if (successful && afterSavingFileToDirectory) {
+        afterSavingFileToDirectory(false);
+      }
+      return successful;
     } else {
       return this.downloadFileToDirectory(downloadParams, overrideFilename, preserveOnLogout, forEdit, fileInfo, afterSavingFileToDirectory);
     }
