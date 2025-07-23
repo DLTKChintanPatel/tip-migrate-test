@@ -1,3 +1,4 @@
+import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -43,6 +44,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         this.auditTrailModal.componentSetter(element);
     }
     processReport: ProcessReportOption;
+    smListForReport: SupplierListResultDTO[];
 
     constructor( public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: SupplierMasterService) {
@@ -221,13 +223,13 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     async downloadReport(): Promise<void> {
-        if (this.validateRequestData()) {
-            const params = await this.prepParamsForReport();
+        if (await this.isReportRequestValid()) {
+            const params = this.prepParamsForReport();
             this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'supplierMasterReport', fields: params});
         }
     }
 
-    validateRequestData(): boolean {
+    async isReportRequestValid(): Promise<boolean> {
         const reportOption = this.processReport.reportOption;
         const isPrintCurrentRecord = reportOption == reportOptionEnum.SELECTED_CUR_SM;
         const isPrintSelectedRecords = reportOption == reportOptionEnum.ALL_SELECTED_SM;
@@ -247,45 +249,54 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
             this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
+        
+        if (isPrintCurrentRecord) {
+            return true;
+        }
+
+        this.smListForReport = await this.loadListForReportDownload();
+        if (reportOption == reportOptionEnum.ALL_SELECTED_SM) {
+            this.smListForReport = this.domain.getAllSelectedListRows().filter(row =>
+                this.smListForReport.some(s => s[this.domain.getKeyName()] == row[this.domain.getKeyName()]));
+            if (!this.smListForReport?.length) {
+                this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        }
 
         return true;
     }
 
-    async prepParamsForReport(): Promise<GVendorRequestDTO> {
+    prepParamsForReport(): GVendorRequestDTO {
         let params: GVendorRequestDTO = {
             ...this.processReport,
             'businessUnit': this.userData.businessUnit
         };
         params.vnumber = this.domain.currentSupplier.supplier;
-        if (params.reportOption == reportOptionEnum.ALL_SM_IN_CQ) {
-            const supplierList = await this.loadListForReportDownload();
-            params.vnumberList = [...new Set(supplierList.map(s => s.supplier))];
+        if (params.reportOption == reportOptionEnum.ALL_SM_IN_CQ || params.reportOption == reportOptionEnum.ALL_SELECTED_SM) {
+            params.vnumberList = [...new Set(this.smListForReport.map(s => s.supplier))];
         } else if (params.reportOption == reportOptionEnum.LIST_OF_ALL_SM) {
-            const supplierList = await this.loadListForReportDownload();
-            const smDetailList = [...new Set(supplierList.map(s => ({
-                supplier:       s.supplier,
-                supplierName:   s.supplierName,
-                supplierStatus: s.supplierStatus,
-                siteCode:       s.siteCode,
-                quality3Month:  s.quality3Month,
-                delivery3Month: s.delivery3Month,
-                lastReceipt:    s.lastReceipt
-            })))];
+            const smDetailList = lodash.uniqBy(
+                this.smListForReport.map(s => ({
+                    supplier:       s.supplier,
+                    supplierName:   s.supplierName,
+                    supplierStatus: s.supplierStatus,
+                    siteCode:       s.siteCode,
+                    quality3Month:  s.quality3Month,
+                    delivery3Month: s.delivery3Month,
+                    lastReceipt:    s.lastReceipt
+                })),
+                item => JSON.stringify(item)
+            );
             params.smListJson = JSON.stringify(smDetailList);
-        } else if (params.reportOption == reportOptionEnum.ALL_SELECTED_SM) {
-            const selectedRows = this.domain.getAllSelectedListRows();
-            params.vnumberList = [...new Set(selectedRows.map(s => s.supplier))];
         } else {
-            params.vnumberList = [];
-            if (this.domain.currentSupplier.supplier) {
-                params.vnumberList.push(this.domain.currentSupplier.supplier);
-            }
+            params.vnumberList = [this.domain.currentSupplier.supplier];
         }
         return params;
     }
     
     async loadListForReportDownload(): Promise<SupplierListResultDTO[]> {
-        const params = {...this.domain.query, exportingData: true};
+        const params = {...this.domain.lastQuery, exportingData: true};
         const data = await firstValueFrom(this.supplierMasterService.getSupplierListData(params as QueryRequestDTO));
         if (data.message) {
             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

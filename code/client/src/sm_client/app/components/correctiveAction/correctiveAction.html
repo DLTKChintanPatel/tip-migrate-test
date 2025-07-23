@@ -50,14 +50,16 @@
                     class="fa fa-lock fa-lg"></i></button>
             <button id='correctiveActionButton3' class="btn" title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
                 [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
-            <button id='correctiveActionButton4' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
-                    class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button id='correctiveActionButton5' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
-                    class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button id='correctiveActionButton6' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
-                    class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button id='correctiveActionButton7' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
-                    class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+            <tip-nav-bar 
+                *ngIf = "!hidden()"
+                [lang]= "vari[0]"
+                [currentGridState] = "domain.gridStateInfo"
+                [allowPrevious] = "!isEditingRecord()"
+                [allowNext] = "!isEditingRecord()"
+                (onNavigation) = "navigationClicked($event)"
+            ></tip-nav-bar>
+
             <button id='correctiveActionButton8' class="btn" title="New" [disabled]="!canCreateCorrectiveAction()"
                  (click)="createCorrectiveAction()"><i
                     class="glyphicon glyphicon-plus noMargin"></i></button>
@@ -335,30 +337,38 @@
                             <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='correctiveAction1' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCurCa"
-                                    (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:0')" />
-                                    <label>{{vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION}}</label>
+                                    <label>
+                                        <input id='correctiveAction1' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCurCa"
+                                            (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:0')" />
+                                        {{vari[0].PRINT_CURRENT_RECORD}}
+                                    </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='correctiveAction2' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="listOfAllCa"
-                                    (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
-                                    <label>{{vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
+                                    <label>
+                                        <input id='correctiveAction2' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCa"
+                                            (focus)="helpModalListener(vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:3')" />
+                                        {{vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS}}
+                                    </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='correctiveAction3' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="allCaInCq"
-                                    (focus)="helpModalListener(vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
-                                    <label>{{vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
+                                    <label>
+                                        <input id='correctiveAction3' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="allCaInCq"
+                                            (focus)="helpModalListener(vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
+                                        {{vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}
+                                    </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input id='correctiveAction4' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="selectedCa"
-                                    (focus)="helpModalListener(vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:3')" />
-                                    <label>{{vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS}}</label>
+                                    <label>
+                                        <input id='correctiveAction4' type="radio" (change)="caReportOptionChanged()" [(ngModel)]="processReport.reportOption" value="listOfAllCa"
+                                            (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
+                                        {{vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}
+                                    </label>
                                 </div>
                             </div>
                         </fieldset>

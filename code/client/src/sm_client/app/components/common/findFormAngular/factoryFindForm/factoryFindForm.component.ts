@@ -9,6 +9,7 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { GFactoryCode } from 'src/sm_client/app/common/dataservice/domain/gFactoryCode.model';
 import { FindFormFactoryCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormFactoryCodeRequestDTO.model';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
   selector: 'tip-factory-find-form',
@@ -135,7 +136,10 @@ export class FactoryFindFormComponent implements OnInit {
     }
 
     clickFactoryOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        let selectedRows: any[] = this.findFormGridComponent.getSelectedRows();
+        if(!listNullOrEmpty(selectedRows)) {
+            this.onOkClicked.emit(selectedRows);
+        }
         this.findFormComponent.hideFindForm();
     }
 

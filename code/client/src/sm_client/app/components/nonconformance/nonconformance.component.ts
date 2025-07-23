@@ -70,8 +70,8 @@ import { TaskPlanDataDTO } from '../../common/dataservice/dto/taskPlanDataDTO.mo
 import { NcSerialDisp } from '../../common/dataservice/domain/ncSerialDisp.model';
 import { NcSQMListDTO } from '../../common/dataservice/dto/ncSQMListDTO.model';
 import { NcTypeListModal, NcTypeListParams } from '../common/ncTypeListModal/ncTypeListModal.component';
-import { NclineD } from '../../common/dataservice/domain/nclineD.model';
-import { Ncline } from '../../common/dataservice/domain/ncline.model';
+import { NcTypeRecResponseDTO } from '../../common/dataservice/dto/ncTypeRecResponseDTO.model';
+import { NcTypeExtDTO } from '../../common/dataservice/dto/ncTypeExtDTO.model';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -244,9 +244,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.domain.tipPopupComponent.componentSetter(element);
     }
 
-    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
     @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
-        this.ncTypeListModal.componentSetter(element);
+        this.domain.ncTypeListModal.componentSetter(element);
     }
 
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -3476,7 +3475,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     showNcTypeListModal(): void {
-        this.ncTypeListModal.loadComponent().then(element => {
+        this.domain.ncTypeListModalOkClick = (selectedRows) => this.ncTypeSelectOkClick(selectedRows);
+        this.domain.ncTypeListModal.loadComponent().then(element => {
             let ncTypeListModalParams: NcTypeListParams = {
                 "modLinkFrom": "NC",
                 "typeSrClass": this.domain.isShopFloorNc ? "P" : "",
@@ -3486,5 +3486,39 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
             element.showModal(ncTypeListModalParams);
         });
+    }
+    ncTypeSelectOkClick(selectedRows: NcTypeRecResponseDTO[]): void {
+        let pass = true;
+
+        if (!listNullOrEmpty(selectedRows)) {
+            if (this.domain.getNcData().ncRecord?.ncsn) {
+                this.unlockNc(this.domain.getNcData().ncsn);
+            }
+            let ncType: NcTypeExtDTO = selectedRows[0];
+            this.domain.setSelectedListRow(null);
+            this.domain.clearSelectedData();
+
+            this.domain.isNcCreating = true;
+            this.domain.isNcCreateInit = true;
+            if (this.domain.getPwAdmin().allowViewWdPriorToWcl == 'F') {
+                $('#ncDisposition').hide();
+            }
+
+            // WR-II-35481-0174.04, WR-II-35481-0174.05
+            if (this.domain.isShopFloorNc) {
+                if (ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
+                    pass = false;
+                    this.domain.isNcCreating = false;
+                    this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NC_REQUIRES_SERIAL_NUMBERS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            }
+            if (pass) {
+                this.domain.setNcType(ncType);
+                this.domain.ncTypeObject = ncType;
+                this.clearSelectedLetterAndLine();
+                this.navigateToIdentification(null, true);
+            }
+        }
     }
 }

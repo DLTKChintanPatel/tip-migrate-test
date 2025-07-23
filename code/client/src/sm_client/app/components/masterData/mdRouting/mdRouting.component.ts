@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MdRoutingService } from './mdRouting.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
@@ -98,6 +97,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
     ngOnDestroy(): void {
         super.onDestroy();
+        this.domain.clear();
     }
 
     ngOnInit(): void {
@@ -121,6 +121,34 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         }
     }
 
+   navigationClicked(data): void {
+        this.selectGridRow(data)
+    }
+
+    selectGridRow(data): void {
+        if (data.index > -1) {
+            this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
+        }
+    }
+
+    isHidden() {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdrouting.mdroutingquery' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdrouting.mdroutinglist') {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    setRecord(routingRecord: any, navigateToRecord = false): void {
+        if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+            this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
+        }
+        this.domain.recordEdited = false;
+        this.getRouteCodeData(routingRecord, navigateToRecord);
+    }
+
+ 
+
     getRouteCodeData(routeData, onClick?) {
         if ( routeData ) {
             let params = {
@@ -128,12 +156,12 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                 "routeCode":         routeData.routeCode,
                 "alternate":         routeData.alternate,
                 "routingSequenceId": routeData.routingSequenceId,
-                "routeRev":          routeData.routeRev,
                 "routeNumber":       routeData.routeNumber,
                 "planNumber":        routeData.planNumber,
                 "planRevision":      routeData.planRevision,
                 "rStatus":           this.domain.active ? "A" : "I",
-                "mrpRouteRev":       routeData.mrpRouteRev
+                "mrpRouteRev":       routeData.mrpRouteRev,
+                "ignoreRouteRev":    true
             };
             this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
                 .subscribe(data => {
@@ -148,11 +176,13 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                         } else {
                             this.domain.screenIsViewOnly = false;
                         }
-                        // this.setScreenViewOnly(this.domain.routingData.routeCode);
+                        this.domain.isRouteReadOnly = !!this.domain.routingData?.routeCode?.planNumber;
                         if (onClick) {
                             this.navigateToRouteTab();
                         } else {
-                            this.domain.dispatchEvent('ROUTING_CHANGED');
+                            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('mdroutinglist')) {
+                                this.domain.dispatchEvent("ROUTING_CHANGED");
+                            }
                         }
                     }
                 });
@@ -181,71 +211,24 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutingroute');
     }
 
-    //navigation
-    prevRecord() {
-        this.domain.selectedRoutingIndex--;
-        this.setRecord();
-    }
-
-    nextRecord() {
-        this.domain.selectedRoutingIndex++;
-        this.setRecord();
-    }
-
-    firstRecord() {
-        this.domain.selectedRoutingIndex = 0;
-        this.setRecord();
-    }
-
-    lastRecord() {
-        this.domain.selectedRoutingIndex = this.domain.gridDataResults.length - 1;
-        this.setRecord();
-    }
-
-    setRecord(): void {
-        if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
-            this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
-        }
-        this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
-        this.getRouteCodeData(this.domain.selectedRouting);
-    }
-
-    allowFirst() {
-        let result = (this.domain.selectedRoutingIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
-    }
-
     allowPrev() {
-        let result = (this.domain.selectedRoutingIndex > 0 ? true : false);
-        if (this.domain.recordEdited == true) {
-            result = false;
-        }
-        return result;
+       return !this.domain.recordEdited
     }
 
     allowNext() {
-        let result = false;
-        if ( this.domain.gridDataResults ) {
-            result = (this.domain.selectedRoutingIndex < (this.domain.gridDataResults.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
-        }
-        return result;
+        return !this.domain.recordEdited
     }
 
-    allowLast() {
-        let result = false;
-        if ( this.domain.gridDataResults ) {
-            result = (this.domain.selectedRoutingIndex < (this.domain.gridDataResults.length - 1) ? true : false);
-            if (this.domain.recordEdited == true) {
-                result = false;
-            }
+    //Hide navigation on list tab
+    isNavigationHidden(): boolean {
+        const currentState = this.tipSharedService.stateInfoService.getCurrentState();
+        // Hide navigation on list, query, and initial routing state
+        if (currentState === 'app.masterdata.mdrouting.mdroutinglist' || 
+            currentState === 'app.masterdata.mdrouting.mdroutingquery' ||
+            currentState === 'app.masterdata.mdrouting') {
+            return true;
         }
-        return result;
+        return false;
     }
 
     allowCreate() {
@@ -295,7 +278,6 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         if (this.validateNewRouteCodeData()) {
             this.domain.newRecord = true;
             this.domain.recordEdited = true;
-            this.domain.selectedRouting = {};
             this.copyRoute.routeRev = 1;
             this.copyRoute.whoModified = this.userData.loginId;
             this.copyRoute.routingSequenceId = 0;
@@ -356,29 +338,17 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                         showModal("#generalRoutingWarningModal");
                     }
                 } else {
-                    let routeCode = data.routeCode;
-                    if (this.domain.newRecord) {
-                        this.domain.routingList.push(routeCode);
-                        this.domain.gridDataResults.push(routeCode);
-                        this.domain.selectedRoutingIndex = this.domain.gridDataResults.length - 1;
-                    } else {
-                        let index = this.domain.routingList.indexOf(this.domain.selectedRouting);
-                        if (index != -1) {
-                            this.domain.routingList.splice(index, 1, routeCode);
-                        }
-                        this.domain.gridDataResults[this.domain.selectedRoutingIndex] = routeCode;
-                    }
-                    this.domain.selectedRouting = routeCode;
+                    this.domain.routingData = data;
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false;
                     hideModal("#copyRouteCodeModal");
-                    this.domain.dispatchEvent('ROUTING_CHANGED_AND_GRID_UPDATED');
+                    const currentState = this.tipSharedService.stateInfoService.getCurrentState();
+                    this.uiRouter.stateService.go(currentState, {}, {"reload": currentState});
                 }
             } );
     }
 
     createRouting() {
-        this.domain.selectedRouting = null;
         this.domain.routingData = {};
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
@@ -396,7 +366,6 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             "routeNumber":        1,
             "planApprovalStatus": "APPROVED"
         };
-        // this.setScreenViewOnly(this.domain.routingData.routeCode);
         this.domain.dispatchEvent("ROUTING_CREATE");
     }
 
@@ -432,15 +401,16 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     }
 
     deleteRouting() {
+        const routeData = this.domain.routingData.routeCode;
         let params = {
             "businessUnit":      this.userData.businessUnit,
-            "routeCode":         this.domain.selectedRouting.routeCode,
-            "routeRev":          this.domain.selectedRouting.routeRev,
-            "alternate":         this.domain.selectedRouting.alternate,
-            "routingSequenceId": this.domain.selectedRouting.routingSequenceId,
-            "planNumber":        this.domain.selectedRouting.planNumber,
-            "planRevision":      this.domain.selectedRouting.planRevision,
-            "mrpRouteRev":       this.domain.selectedRouting.mrpRouteRev
+            "routeCode":         routeData.routeCode,
+            "routeRev":          routeData.routeRev,
+            "alternate":         routeData.alternate,
+            "routingSequenceId": routeData.routingSequenceId,
+            "planNumber":        routeData.planNumber,
+            "planRevision":      routeData.planRevision,
+            "mrpRouteRev":       routeData.mrpRouteRev
         };
         this.angularDataService.deleteRoutingData(params).pipe(map(response => response.body ))
             .subscribe(data => {
@@ -449,7 +419,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                     this.warningMessage = data.message;
                     showModal('#generalRoutingWarningModal');
                 } else {
-                    this.removeFromGrid();
+                    this.onRecordDeleteOrReactivate();
                 }
             });
     }
@@ -459,9 +429,6 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.warningMessage = this.vari[0].REACTIVATE_ROUTING;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                if (this.domain.selectedRouting.grouteCodePk > 0) {
-                    this.lockRecord(this.domain.selectedRouting.grouteCodePk, this.domain);
-                }
                 this.reactivateRouting();
             } 
         });
@@ -470,53 +437,32 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     reactivateRouting() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "routeCode":    this.domain.selectedRouting,
+            "routeCode":    this.domain.routingData?.routeCode,
         };
         //marker
         this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body ))
             .subscribe( data => {
-                $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal('#generalRoutingWarningModal');
-                    //angular.element('#generalRoutingWarningModal').modal('show');
                 } else {
-                    this.removeFromGrid();
-                }
-                if (this.domain.selectedRouting.grouteCodePk > 0) {
-                    this.lockRecord(this.domain.selectedRouting.grouteCodePk, this.domain);
+                    this.onRecordDeleteOrReactivate();
                 }
             });
     }
 
-    removeFromGrid() {
-        let index = this.domain.routingList.indexOf(this.domain.selectedRouting);
-        if (index != -1) {
-            this.domain.routingList.splice(index, 1);
-        }
-        if (this.domain.gridDataResults.length > 0) {
-            this.domain.gridDataResults.splice(this.domain.selectedRoutingIndex, 1);
-            if (this.domain.selectedRoutingIndex > 0) {
-                this.domain.selectedRoutingIndex--;
-            } else {
-                this.domain.routingData = {};
-                this.domain.routingData.routeCode = {};
-            }
-            this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
-        }
-        if (this.uiRouter.globals && this.uiRouter.globals.current && this.uiRouter.globals.current.name?.includes("app.masterdata.mdrouting.mdroutinglist")) {
-           // this.Scope.$broadcast('ROUTING_CHANGED_AND_GRID_UPDATED');
-            this.domain.dispatchEvent('ROUTING_CHANGED_AND_GRID_UPDATED');
-        } else {
-            this.navigateToListTab();
-        }
+    onRecordDeleteOrReactivate() {
+        this.domain.setDeletionPerformed(true, this.domain.routingData?.routeCode?.grouteCodePk);
+        this.domain.routingData = {};
+        this.domain.routingData.routeCode = {};
+        this.navigateToListTab();
+        this.domain.dispatchEvent('ROUTING_REFRESH');
     }
 
     cancelRouting() {
         this.domain.recordEdited = false;
         this.domain.newRecord = false;
-        this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
-        this.getRouteCodeData(this.domain.selectedRouting);
+        this.getRouteCodeData(this.domain.routingData?.routeCode);
         hideModal("#copyRouteCodeModal");
         if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
             this.unlockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
@@ -538,7 +484,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             this.historyOpStepsGridConfig = this.getHistoryOpStepsGridConfig(this);
         }
 
-        const routeData = this.domain.selectedRouting;
+        const routeData = this.domain.routingData.routeCode;
         let params = {
             "businessUnit":      this.userData.businessUnit,
             "routeCode":         routeData.routeCode,

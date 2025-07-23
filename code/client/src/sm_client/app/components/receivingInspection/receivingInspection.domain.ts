@@ -116,6 +116,8 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     qfQuery: QueryBuilderQueryType;
     userData: any;
     tipEmailReportComponent: TipEmailReportComponent;
+    riListForDownload: ReceivingInspectionRecordDTO[];
+    updateRiSetup: () => void;
 
     // non-traceable Result
     RINonTraceableResultData: ExtendedLinkedNcDTO[];
@@ -505,6 +507,10 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
 
     getAllSelectedListRows(): any[] {
         return super.getAllSelectedListRows();
+    }
+
+    getKeyName(): string {
+        return "risn";
     }
 }
 

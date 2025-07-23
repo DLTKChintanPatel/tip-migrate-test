@@ -8,7 +8,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../utils/htmlComponentUtils';
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DepartmentFindFormComponent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { WorkCenterFindFormComponent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
@@ -129,27 +129,30 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             self.domain.isRouteReadOnly = (self.domain.routingData.routeCode &&
                 self.domain.routingData.routeCode.planNumber &&
                 self.domain.routingData.routeCode.planNumber > 0) || false;
-                if (this.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+            if (this.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
                 self.domain.screenIsViewOnly = true;
-                } else {
+            } else {
                 self.domain.screenIsViewOnly = false;
-                }
-                self.opStepListGridData = self.domain.routingData.operationSteps;
-                self.fillOpCodeDesc();
-                let dataGrid = this.opStepGridListComponent.getGridInstance();
-                self.updateColumnEditOption(self, dataGrid);
-                if (self.opStepListGridData.length > 0) {
-                    self.selectedStepIndex = 0;
-                    self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-                    self.opRecordedEdited = false;
-                    dataGrid.selectRows(self.selectedStep, false );
-                }
+            }
+            self.opStepListGridData = self.domain.routingData.operationSteps;
+            self.fillOpCodeDesc();
+            let dataGrid = this.opStepGridListComponent.getGridInstance();
+            self.updateColumnEditOption(self, dataGrid);
+            if (self.opStepListGridData.length > 0) {
+                self.selectedStepIndex = 0;
+                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                 self.opRecordedEdited = false;
-                self.lockStatusCheck(self.domain.routingData.routeCode.grouteCodePk, self.notificationService, self.domain);
+                dataGrid.selectRows(self.selectedStep, false);
+            }
+            self.opRecordedEdited = false;
+            self.lockStatusCheck(self.domain.routingData.routeCode.grouteCodePk, self.notificationService, self.domain);
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
             this.domain.screenIsViewOnly = true;
+            this.domain.isRouteReadOnly = true;
+            let dataGrid = this.opStepGridListComponent.getGridInstance();
+            this.updateColumnEditOption(this, dataGrid);
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
@@ -415,15 +418,6 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                         this.warningMessage = data.message;
                         showModal("#generalRoutingOpWarningModal");
                     } else {
-                        if (this.domain.newRecord == true) {
-                            this.domain.routingList.push(data.routeCode);
-                            this.domain.selectedRouting = data.routeCode;
-                            this.domain.selectedRoutingIndex = (this.domain.routingList.length - 1);
-                        } else {
-                            this.domain.routingList[this.domain.selectedRoutingIndex] = data.routeCode;
-                            this.domain.selectedRouting = data.routeCode;
-                        }
-
                         this.domain.routingData = data;
                         this.opStepListGridData = data.operationSteps;
                         this.domain.newRecord = false;

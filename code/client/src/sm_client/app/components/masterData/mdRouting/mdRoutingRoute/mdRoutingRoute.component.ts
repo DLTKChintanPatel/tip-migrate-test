@@ -9,7 +9,7 @@ import { AngularDataService } from "../../../../common/dataservice/angularDataSe
 import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../../../utils/dateUtils";
 import { hideModal, showModal } from "../../../../utils/htmlComponentUtils";
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
+import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { MdRoutingDomain } from "../mdRouting.domain";
 import { MassUpdateWorkOrderComponent } from "../mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.component";
 import { MdRoutingRouteService } from "./mdRoutingRoute.service";
@@ -45,7 +45,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             this.isBUOracleERPIntegrated = data;
         }); 
         if ( this.domain.routingData ) {
-            this.routeCode = this.domain.routingData.routeCode;
+            this.routeCode = lodash.cloneDeep(this.domain.routingData.routeCode);
             if (this.routeCode) {
                 this.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
             }
@@ -79,17 +79,17 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             self.domain.routingData.routeCode.planNumber &&
             self.domain.routingData.routeCode.planNumber > 0;
             if (self.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
-            self.domain.screenIsViewOnly = true;
+                self.domain.screenIsViewOnly = true;
             } else {
-            self.domain.screenIsViewOnly = false;
+                self.domain.screenIsViewOnly = false;
             }
-            self.routeCode = self.domain.routingData.routeCode;
+            self.routeCode = lodash.cloneDeep(self.domain.routingData.routeCode);
             self.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
             self.lockStatusCheck(self.domain.routingData.routeCode.grouteCodePk, self.notificationService, self.domain);
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
-            self.routeCode = self.domain.routingData.routeCode;
+            self.routeCode = lodash.cloneDeep(self.domain.routingData.routeCode);
             self.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
         });
 
@@ -202,15 +202,6 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
                         showModal("#generalRoutingRouteWarningModal");
                     }
                 } else {
-                    //data.data.routeCode.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(data.data.routeCode.dateModified);
-                    if ( this.domain.newRecord == true ) {
-                        this.domain.routingList.push( data.routeCode );
-                        this.domain.selectedRouting = data.routeCode;
-                        this.domain.selectedRoutingIndex = ( this.domain.routingList.length - 1 );
-                    } else {
-                        this.domain.routingList[this.domain.selectedRoutingIndex] = data.routeCode;
-                        this.domain.selectedRouting = data.routeCode;
-                    }
                     this.domain.routingData = data;
                     this.routeCode = data.routeCode;
                     this.domain.newRecord = false;
@@ -236,10 +227,6 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
                     this.warningMessage = this.getVariMessage(data.message);
                     showModal("#generalRoutingRouteWarningModal");
                 } else {
-                    this.domain.routingList.push( data.routeCode );
-                    this.domain.selectedRouting = data.routeCode;
-                    this.domain.selectedRoutingIndex = ( this.domain.routingList.length - 1 );
-
                     this.domain.routingData = data;
                     this.routeCode = data.routeCode;
                     this.domain.newRecord = false;

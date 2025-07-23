@@ -18,36 +18,34 @@
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" attr.title="{{vari[0].ROUTING}}">{{vari[0].ROUTING}}</label>
         </div>
         <div class="col-md-6">
-            <div class="pull-right">
-                <button id='mdRoutingButton1' class="btn btn-md btn-primary" [disabled]="!allowCopy() || domain.screenIsViewOnly" (click)="openCopyRouting()" >{{vari[0].COPY_ROUTING}}</button>
+            <div class="pull-right" id="navBar">
+
+               
+             <button id='mdRoutingButton1' class="btn btn-md btn-primary" [disabled]="!allowCopy() || domain.screenIsViewOnly" (click)="openCopyRouting()" >{{vari[0].COPY_ROUTING}}</button>
                 <button id='lockRecordBtn' 
                 class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" 
                 [hidden]="domain.lockedSn == 0 && !domain.lockedByOther || domain.accessType != 'E'" 
-                [disabled] = "isNullOrEmpty(domain.selectedRouting)">
+                [disabled] = "isNullOrEmpty(domain.routingData?.routeCode)">
                     <i class="fa fa-lock fa-lg"></i>
             </button>
             <button id='lockRecordBtn' 
                 class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
                 [hidden]="(domain.lockedSn != 0 || domain.lockedByOther) && domain.accessType == 'E'" 
-                [disabled] = "isNullOrEmpty(domain.selectedRouting)">
+                [disabled] = "isNullOrEmpty(domain.routingData?.routeCode)">
                     <i class="fa fa-unlock fa-lg"></i>
             </button> 
-                <button id='mdRoutingButton2' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
-                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                </button>
-                <button id='mdRoutingButton3' class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
-                    <i class="glyphicon glyphicon-backward noMargin"></i>
-                </button>
-                <button id='mdRoutingButton4' class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
-                    <i class="glyphicon glyphicon-forward noMargin"></i>
-                </button>
-                <button id='mdRoutingButton5' class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowLast()" (click)="lastRecord()">
-                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                </button>
+               
+                 <tip-nav-bar *ngIf = "!isHidden()"
+                [lang]= "vari[0]"
+                [currentGridState] = "domain.gridStateInfo" 
+                [allowPrevious] = "allowPrev()"
+                [allowNext] = "allowNext()"
+                (onNavigation) = "navigationClicked($event)"
+                 ></tip-nav-bar>
                 <button id='mdRoutingButton6' class="btn" attr.title="{{vari[0].NEW}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!allowCreate()" (click)="createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='mdRoutingButton7' class="btn" attr.title="{{vari[0].DELETE}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.selectedRouting || !allowDelete() || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="requestDelete()">
+                <button id='mdRoutingButton7' class="btn" attr.title="{{vari[0].DELETE}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="isNullOrEmpty(domain.routingData?.routeCode) || !allowDelete() || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="requestDelete()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button id='mdRoutingButton8' class="btn" attr.title="{{vari[0].SAVE}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.recordEdited == true" (click)="requestSave()">
@@ -59,7 +57,7 @@
                 <button id='mdRoutingButton10' class="btn btn-primary" attr.title="{{vari[0].REACTIVATE}}" [disabled] = 'domain.screenIsViewOnly' [hidden]="domain.routingData?.routeCode?.rstatus != 'I' || domain.routingData?.routeCode?.planNumber != 0" (click)="reactivateRoutingInit()">
                     {{vari[0].REACTIVATE}}
                 </button>
-                <button id='mdRoutingButton11' class="btn" attr.title="{{vari[0].AUDIT_HISTORY}}" [disabled]="!domain.selectedRouting" (click)="openAuditHistory()">
+                <button id='mdRoutingButton11' class="btn" attr.title="{{vari[0].AUDIT_HISTORY}}" [disabled]="isNullOrEmpty(domain.routingData?.routeCode)" (click)="openAuditHistory()">
                     <i class="fa fa-history noMargin"></i>
                 </button>
             </div>

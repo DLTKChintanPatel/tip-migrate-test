@@ -169,6 +169,14 @@ class BaseComponentController {
     }
 
     beforeTransitionStart(transition: Transition) {
+        // Update StateInfoService before cleanup to ensure component constructors see correct state
+        let stateInfo = {
+            currentState: transition.to().name,
+            previousState: transition.from().name,
+            currentStateParams: transition.targetState().params()
+        };
+        this.tipSharedService.stateInfoService.setTransitionInfo(stateInfo);
+        
         let stateTransitionInfo: StateTransitionInfo = {
             goingToState: transition.to().name,
             leavingState: transition.from().name,
@@ -2133,8 +2141,8 @@ class BaseComponentController {
         });
     }
 
-    subscribeRecord(sn: number, notificationService: NotificationService, domain: any): void {
-        this.manageSubscription(domain.recordLockModuleCode + sn + this.userData.businessUnit, this, domain.topicSubscribers, notificationService);
+    subscribeRecordToCustomTopic(topic: string, notificationService: NotificationService, self: any): void {
+        this.manageSubscription(topic, self, self.topicSubscribers, notificationService);
     }
 
     unsubscribeRecord(sn: number, notificationService: NotificationService, domain: any): void {
@@ -2191,6 +2199,24 @@ class BaseComponentController {
 
             return null;
         });
+    }
+
+    getRecordLockStatusbyDomain(sn: number, recordLockModuleCode: string): Promise<boolean> {
+        const params: RecordLockingRequestDTO = {
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            lockSN: sn,
+            moduleCode: recordLockModuleCode
+        };
+
+        return firstValueFrom(
+            this.angularDataService.recordLockStatus(params).pipe(
+                map(result => {
+                    const data = result.body;
+                    return !!(data?.isLocked && data.lockedBy != this.userData.loginId);
+                })
+            )
+        );
     }
 
     updateLockStatus(lockSn: number, lockByOther: boolean, domain: any) {
