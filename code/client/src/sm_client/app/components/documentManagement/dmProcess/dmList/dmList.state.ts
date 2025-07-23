@@ -5,5 +5,5 @@ export const dmListState: Ng2StateDeclaration = {
     name: "app.documentmanagement.dmprocess.dmlist",
     url: "/dmlist",
     component: DmList,
-    params:   { "data": null }
+    params:   { "data": null, "dmsn": null }
 };
