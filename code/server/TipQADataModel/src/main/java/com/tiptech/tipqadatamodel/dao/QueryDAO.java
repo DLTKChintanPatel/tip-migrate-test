@@ -208,7 +208,12 @@ public class QueryDAO extends BaseDAO {
         }
         QueryDAO.businessUnit = businessUnit;
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sb = new StringBuilder( 1024 );
+        
+        // Check if custom data filtering is needed
+        List<String> customDataOmissionList = Arrays.asList("SFE_WO_ROUTE", "MANUFAC_PLAN", "SFE_WO", "SFE_TI", "AC", "TM", "TM_PM", "TM_PTS", "TM_CLS", "TM_CTP", "SM", "IM_VIEW_ALLOC", "SI", "SPC", "SFE_DS_EXP");
+        boolean needsCustomDataFilter = !customDataOmissionList.contains(queryType);
+        
+        StringBuilder sb = new StringBuilder( 2048 );
         sb.append( "SELECT Q_FIELD.ID, \n" );
         sb.append( "Q_FIELD.DISPLAY_KEY, \n" );
         sb.append( "COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) GROUPING_KEY, \n" );
@@ -219,13 +224,60 @@ public class QueryDAO extends BaseDAO {
         sb.append( "Q_FIELD.DB_FIELD \n" );
         sb.append( "FROM Q_FIELD \n" );
         sb.append( "INNER JOIN Q_TYPE_FIELDS ON Q_TYPE_FIELDS.Q_FIELD_ID = Q_FIELD.ID \n" );
+        
+        if (needsCustomDataFilter) {
+            // Determine custom data table name
+            String customDataTable;
+            switch(queryType) {
+                case "GT_PR": case "GT_MS": case "GT_AT":
+                    customDataTable = "GT_CUSTOM_DATA";
+                    break; case "SN_TC": customDataTable = "SN_CUSTOM_DATA";
+                    break; case "RI_M": customDataTable = "RI_CUSTOM_DATA";
+                    break; case "TCM": case "TCM_VIEW_TRANS": case "TCM_HOST_INV": customDataTable = "TRACEABLE_CUSTOM_DATA";
+                    break; default: customDataTable = queryType + "_CUSTOM_DATA";
+            }
+            
+            // Add LEFT JOIN with custom data table using database-specific syntax
+            sb.append( "LEFT JOIN " + customDataTable + " CD ON \n" );
+            sb.append( "    (COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) = 'CUSTOM_GROUP' \n" );
+            
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                // Oracle syntax for extracting element ID from DB_FIELD (third part after splitting by dots)
+                // Use REGEXP_LIKE to validate numeric format and handle conversion safely
+                String elementIdExtraction = "SUBSTR(Q_FIELD.DB_FIELD, INSTR(Q_FIELD.DB_FIELD, '.', 1, 2) + 1)";
+                sb.append( "     AND LENGTH(Q_FIELD.DB_FIELD) - LENGTH(REPLACE(Q_FIELD.DB_FIELD, '.', '')) = 2 \n" );  // Ensure exactly 2 dots (3 parts)
+                sb.append( "     AND REGEXP_LIKE(" + elementIdExtraction + ", '^[0-9]+$') \n" );  // Ensure third part is numeric
+                sb.append( "     AND CD.ELEMENT_ID = CAST(" + elementIdExtraction + " AS NUMBER) \n" );
+            } else {
+                // SQL Server syntax for extracting element ID from DB_FIELD (third part after splitting by dots)
+                // Use TRY_CAST to handle non-numeric values gracefully, and check for valid 3-part format
+                sb.append( "     AND LEN(Q_FIELD.DB_FIELD) - LEN(REPLACE(Q_FIELD.DB_FIELD, '.', '')) = 2 \n" );  // Ensure exactly 2 dots (3 parts)
+                sb.append( "     AND CD.ELEMENT_ID = TRY_CAST(PARSENAME(Q_FIELD.DB_FIELD, 1) AS INT) \n" );
+                sb.append( "     AND TRY_CAST(PARSENAME(Q_FIELD.DB_FIELD, 1) AS INT) IS NOT NULL \n" );  // Ensure the third part is numeric
+            }
+            
+            sb.append( "     AND CD.BUSINESS_UNIT = :businessUnit) \n" );
+        }
+        
         sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
+        
+        if (needsCustomDataFilter) {
+            // Include records that are either not CUSTOM_GROUP or have matching custom data
+            sb.append( "  AND (COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) != 'CUSTOM_GROUP' \n" );
+            sb.append( "       OR CD.ELEMENT_ID IS NOT NULL) \n" );
+        }
+        
         sb.append( "ORDER BY Q_TYPE_FIELDS.Q_ORDER" );
-        //logger.debug( sb.toString() );
+        
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "qtype", queryType );
+        if (needsCustomDataFilter) {
+            query.setParameter("businessUnit", businessUnit);
+        }
+        
         List<Object[]> qlist = query.list();
         response = new ArrayList<>();
+        
         for ( Object item[] : qlist ) {
             QFieldDTO dto = new QFieldDTO();
             dto.setId( ( (BigDecimal) item[0] ).longValue() );
@@ -240,36 +292,7 @@ public class QueryDAO extends BaseDAO {
                 response.add(dto);
             }
         }
-        // Filter Custom Data By Business Unit
-        List<String> customDataOmissionList = Arrays.asList("SFE_WO_ROUTE", "MANUFAC_PLAN", "SFE_WO", "SFE_TI", "AC", "TM", "TM_PM", "TM_PTS", "TM_CLS", "TM_CTP", "SM", "IM_VIEW_ALLOC", "SI", "SPC", "SFE_DS_EXP");
-        if(!customDataOmissionList.contains(queryType)) {
-            String customDataTable;
-            switch(queryType) {
-                case "GT_PR": case "GT_MS": case "GT_AT":
-                    customDataTable = "GT_CUSTOM_DATA";
-                    break; case "SN_TC": customDataTable = "SN_CUSTOM_DATA";
-                    break; case "RI_M": customDataTable = "RI_CUSTOM_DATA";
-                    break; case "TCM": case "TCM_VIEW_TRANS": case "TCM_HOST_INV": customDataTable = "TRACEABLE_CUSTOM_DATA";
-                    break; default: customDataTable = queryType + "_CUSTOM_DATA";
-            }
-            sb = new StringBuilder(1024);
-            sb.append("SELECT DISTINCT ELEMENT_ID FROM " + customDataTable + "\n");
-            sb.append("WHERE BUSINESS_UNIT = :businessUnit");
-            NativeQuery query2 = session.createNativeQuery( sb.toString() );
-            query2.setParameter("businessUnit", businessUnit);
-            List<BigDecimal> cdElementList = query2.list();
-            // Filter this better...
-            for(Iterator<QFieldDTO> iter = response.iterator(); iter.hasNext();) {
-                QFieldDTO o = iter.next();
-                if(o.getGroupingKey() != null && o.getGroupingKey().equals("CUSTOM_GROUP")) {
-                    String[] dbField = o.getDbField().split("\\.");
-                    BigDecimal toSearch = BigDecimal.valueOf(Integer.parseInt(dbField[2]));
-                    if (!cdElementList.contains(toSearch)) {
-                        iter.remove();
-                    }
-                }
-            }
-        }
+        
         QueryDAO.fieldMap.put( queryType, response );
         return response;
     }
