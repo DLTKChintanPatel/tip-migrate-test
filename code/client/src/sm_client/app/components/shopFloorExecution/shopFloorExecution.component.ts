@@ -2935,6 +2935,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         $(e.rowElement).addClass('tip-light-red-background');
                     }
                 }
+                // For newly added operation steps with transferred NCs, only color the operation status cell, not the whole row
+                if (e.data.ncFlagCount > 0 && !this.isInStepsToColorGroups(e.data.stepOrder, e.data.stepOrderSub)) {
+                    // Only color the operation status cell for newly added steps with NCs
+                    $(e.rowElement).find('[aria-describedby*="operationStatus"]').addClass('tip-light-red-background');
+                }
                 if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED'
                     && this.domain.selectedWorkOrderData.holdStepOrder == e.data.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub == e.data.stepOrderSub) {
                     $(e.rowElement).addClass('tip-yellow-background');
@@ -12661,6 +12666,19 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getOpStepKey(opStep: ShopFloorWorkOrderStep): string {
         return opStep.operationCode + " " + opStep.stepOrder + " " + opStep.stepOrderSub;
+    }
+
+    /**
+     * Checks if a step is in the stepsToColorGroups (original NC steps).
+     * Used to determine if newly added steps with transferred NCs should get light red background.
+     */
+    isInStepsToColorGroups(stepOrder: number, stepOrderSub: number): boolean {
+        if (isNullOrEmpty(this.domain.stepsToColorGroups)) {
+            return false;
+        }
+        return this.domain.stepsToColorGroups.findIndex(row => 
+            row.stepOrder === stepOrder && row.stepOrderSub === stepOrderSub
+        ) > -1;
     }
 
     isOrderCloseVerificationButtonHidden(): boolean {
