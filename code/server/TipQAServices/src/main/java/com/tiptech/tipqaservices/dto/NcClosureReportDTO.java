@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcWorkCenterPopup;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsPopup1ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
@@ -37,7 +38,7 @@ public class NcClosureReportDTO {
     private Date dateRev;
     private long revision;
     private BigDecimal quantity;
-    private String closCom;
+    private List<MemoTextForReportDTO> closureCommentContent;
     private String attachment;
     private String traceableItemsAlloc;
     private String revisedBy;
@@ -106,12 +107,12 @@ public class NcClosureReportDTO {
         this.quantity = quantity;
     }
 
-    public String getClosCom() {
-        return closCom;
+    public List<MemoTextForReportDTO> getClosureCommentContent() {
+        return closureCommentContent;
     }
 
-    public void setClosCom(String closCom) {
-        this.closCom = closCom;
+    public void setClosureCommentContent(List<MemoTextForReportDTO> closureCommentContent) {
+        this.closureCommentContent = closureCommentContent;
     }
 
     public String getAttachment() {
