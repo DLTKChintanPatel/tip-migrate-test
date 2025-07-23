@@ -28,6 +28,7 @@ public class RecordLockStatusDTO extends BaseDTO {
     private boolean isLocked;
     private String lockValue;
     private String lockedInOtherSession;
+    private String topic;
 
     private Object additionalInfo;
 
@@ -124,5 +125,13 @@ public class RecordLockStatusDTO extends BaseDTO {
 
     public void setAdditionalInfo(Object additionalInfo) {
         this.additionalInfo = additionalInfo;
+    }
+
+    public String getTopic() {
+        return topic;
+    }
+
+    public void setTopic(String topic) {
+        this.topic = topic;
     }
 }

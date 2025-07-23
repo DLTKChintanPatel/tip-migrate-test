@@ -53,19 +53,8 @@ public class RabbitMQConfig {
     }
 
     @Bean
-    public RabbitTemplate rabbitTemplate() {
-        RabbitTemplate template = new RabbitTemplate(rabbitConnectionFactory());
-        template.setMessageConverter(new Jackson2JsonMessageConverter());
-        return template;
-    }
-
-    @Bean
     public AmqpAdmin amqpAdmin() {
         return new RabbitAdmin(rabbitConnectionFactory());
     }
 
-    @Bean
-    public TopicExchange lockNotificationExchange() {
-        return new TopicExchange(LOCK_NOTIFICATION_EXCHANGE, true, false);
-    }
 }
