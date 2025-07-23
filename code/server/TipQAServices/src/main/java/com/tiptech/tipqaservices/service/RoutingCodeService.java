@@ -46,6 +46,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
@@ -108,6 +109,34 @@ public class RoutingCodeService {
        response.setRouteList(routingList);
        return response;
    }
+
+    public RoutingListResponseDTO getRoutingListWithPagination(RoutingListRequestDTO req){
+        RoutingListResponseDTO response = new RoutingListResponseDTO();
+        List<String> businessUnitList;
+        if(req.getQueryLbu()) {
+            businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits( req.getBusinessUnit() );
+        } else {
+            businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+        }
+
+        String loginId = userInfo.getLoginId();
+        Map<Long, List<RoutingListDTO>> resultMap = routeCodeDAO.getRouteCodeQueryWithPagination(req, businessUnitList, loginId);
+        
+        Long totalCount = 0L;
+        List<RoutingListDTO> routingList = new ArrayList<>();
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<RoutingListDTO>> entry = resultMap.entrySet().iterator().next();
+            
+            totalCount = entry.getKey();
+            routingList = entry.getValue();
+        }
+        
+        response.setRouteList(routingList);
+        if(req.getRequireTotalCount() != null && req.getRequireTotalCount()) {
+            response.setTotalCount(totalCount);
+        }
+        return response;
+    }
    
     public RoutingAuditListResponseDTO getRoutingAuditList(RoutingListRequestDTO req){
        RoutingAuditListResponseDTO response = new RoutingAuditListResponseDTO();
@@ -137,7 +166,8 @@ public class RoutingCodeService {
                    req.getPlanNumber(),
                    req.getPlanRevision(),
                    req.getMrpRouteRev(),
-                   req.getAlternate());
+                   req.getAlternate(),
+                   req.getrStatus());
        }
        response.setRouteCode(gRouteCode);
        if(gRouteCode != null) {

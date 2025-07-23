@@ -11,6 +11,7 @@ import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { ColumnMappingUtil } from './columnMappingUtil.util';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
+import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 
 export class GridHelper extends TipDxListHelper{
   
@@ -483,5 +484,23 @@ export class GridHelper extends TipDxListHelper{
             return selectedRows || [];
         }
         return [];
+    }
+
+    static processDateObjectsInFilter(filterArray: any[]): any[] {
+        if (!Array.isArray(filterArray)) {
+            return filterArray;
+        }
+
+        for (let i = 0; i < filterArray.length; i++) {
+            if (Array.isArray(filterArray[i])) {
+                // Recursively process nested filter arrays
+                filterArray[i] = this.processDateObjectsInFilter(filterArray[i]);
+            } else if (filterArray[i] instanceof Date) {
+                // Convert Date object to date-only string without timezone using existing utility
+                filterArray[i] = dateToFrmtDateYyyyMmDd(filterArray[i]);
+            }
+        }
+
+        return filterArray;
     }
 }

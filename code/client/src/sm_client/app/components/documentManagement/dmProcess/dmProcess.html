@@ -52,7 +52,7 @@
                             [currentGridState] = "domain.gridStateInfo"
                             [allowPrevious] = "allowPrev()"
                             [allowNext] = "allowNext()"
-                            (onNavigation) = "navigateNcRecord($event)"
+                            (onNavigation) = "navigateDmRecord($event)"
                         ></tip-nav-bar>
                             <button id='dmProcessButton8' class="btn" title="CREATE" (click)="findDmTypeCodes()" [disabled]="allowCreate()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button id='dmProcessButton9' class="btn" title="Save" (click)="saveData()" [disabled]="domain.saveDataDisable"><i class="glyphicon glyphicon-ok noMargin"></i></button>

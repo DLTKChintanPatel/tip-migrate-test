@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import jakarta.persistence.criteria.CriteriaDelete;
 import org.apache.commons.collections4.ListUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -820,6 +821,10 @@ public class BaseDAO {
         return isMSSQLDatabase() ? " WITH (NOLOCK)\n" : "\n";
     }
 
+    public String getCurrentDateSQLFunction() {
+        return isMSSQLDatabase() ? " GETDATE() " : " SYSDATE ";
+    }
+
     public boolean isMSSQLDatabase() {
         return ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
     }
@@ -1060,6 +1065,19 @@ public class BaseDAO {
         matcher.appendTail(result);
 
         return result.toString();
+    }
+
+    public static QueryCondition buildNullSafeEQCondition(String fieldName, String value) {
+        if (!StringHelper.isNullorEmpty(value)) {
+            return new QueryCondition(ConditionType.EQ, fieldName, value);
+        } else {
+            if (value == null || ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                return new QueryCondition(ConditionType.NULL, fieldName, null);
+            } else {
+                // Non-Oracle and empty string (""), treat as EQ
+                return new QueryCondition(ConditionType.EQ, fieldName, value);
+            }
+        }
     }
 
 }

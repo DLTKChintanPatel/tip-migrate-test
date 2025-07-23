@@ -140,6 +140,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgOperationCodeForReportDTO;
 import com.tiptech.tipqaservices.dto.MfgOperationSkillDefectForReportDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
@@ -6070,9 +6071,14 @@ public class ManufacturingPlanService {
             hasLockedRecords |= appendLockedRecords(lockMessage, "Specific Instruction", snList, "SN", businessUnitList);
         }
         if (hasLockedRecords) {
+            String message = "";
+            if(request.getActionItem().equals("CANCEL_PLAN_REVISION")) {
+                message = PropertyUtil.getString("MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_REVISION_UPDATE");
+            } else if(request.getActionItem().equals("READY_FOR_APPROVAL")){
+                message = PropertyUtil.getString("MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_APPPROVAL_STATUS_UPDATE");
+            }
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            responseDTO.setMessage("One or more Plan Associated Records are in a locked state by another user so the Revision cannot be cancelled.\n\n"
-                    + lockMessage);
+            responseDTO.setMessage( message + lockMessage);
         }
         return responseDTO;
     }
@@ -6244,6 +6250,17 @@ public class ManufacturingPlanService {
             }
         }
         return new ArrayList<>(followingInspectionSteps);
+    }
+
+    public RecordLockStatusDTO getRecordLockStatusForPlanUpdate(long planNumber, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        ManufacturingPlanDTO manufacturingPlanDTO = manufacturingPlanDAO.getLatestManufacturingPlan(planNumber, businessUnit, businessUnitList);
+        RecordLockStatusDTO recordLockStatus = new RecordLockStatusDTO();
+        recordLockStatus.setLockedBy(this.userInfo.getLoginId());
+        recordLockStatus.setLockSn(planNumber);
+        recordLockStatus.setModuleCode("PLAN-UPDATE");
+        recordLockStatus.setAdditionalInfo(manufacturingPlanDTO);
+        return recordLockStatus;
     }
 }
 

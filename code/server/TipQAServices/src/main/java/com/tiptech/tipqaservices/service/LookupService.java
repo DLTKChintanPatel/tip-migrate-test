@@ -808,9 +808,10 @@ public class LookupService {
             if (loadOptions.containsKey("take")) {
                 take = Integer.parseInt(loadOptions.get("take"));
             }
-            if (loadOptions.containsKey("requireTotalCount")) {
-                requireTotalCount = Boolean.parseBoolean(loadOptions.get("requireTotalCount"));
-            }
+//            if (loadOptions.containsKey("requireTotalCount")) {
+//                requireTotalCount = Boolean.parseBoolean(loadOptions.get("requireTotalCount"));
+//            }
+            requireTotalCount = req.getRequireTotalCount();
         }
         req.setSkipRows((long) skip);
         req.setTakeRows((long) take);
@@ -878,6 +879,32 @@ public class LookupService {
                 .filter(e -> loginIdSet.add(e.getLoginId()))
                 .collect(Collectors.toList());
         response.setLoginIdList(distinctLoginId);
+        return response;
+    }
+
+    public FindFormLoginIdResponseDTO getLoginIdListWithPagination(FindFormLoginIdRequestDTO req) {
+        FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
+        List<String> businessUnits = new ArrayList();
+        if(req.isIncludeMBURecord()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits.add(req.getBusinessUnit());
+        }
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        boolean activeBySiteCode = businessUnitRecord != null && "T".equals(businessUnitRecord.getActivateSupplierBySiteCode());
+        Map<Long, List<FindFormLoginIdDTO>> resultMap = userDAO.getLoginIdListWithPagination(req, businessUnits, activeBySiteCode, req.getLoadOptions(), req.getExportingData());
+        List<FindFormLoginIdDTO> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<FindFormLoginIdDTO>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
+        }
+        Set<String> loginIdSet = new HashSet<>();
+        response.setLoginIdList(resultList);
+        if(req.getRequireTotalCount() != null) {
+            response.setTotalCount(totalCount);
+        }
         return response;
     }
 

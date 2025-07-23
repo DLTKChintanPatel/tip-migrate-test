@@ -18,6 +18,7 @@ import { QueryBuilderQueryType } from '../query-builder/query-builder.types';
 import CustomStore from 'devextreme/data/custom_store';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { LoadResultObject } from 'devextreme/common/data';
 
 
 export type TipGridDxTemplates = {
@@ -50,6 +51,7 @@ export class GridComponent implements OnInit, OnChanges {
 	onHeaderSelectionChangedFunc?: Function;
 	performTaskAfterQueryFunc?: Function;
 	selectionOnGoing: boolean = false;
+	isListGrid: boolean;
 	readonly messageDialogBoxService = inject(MessageDialogBoxService);
 	
 
@@ -265,6 +267,7 @@ export class GridComponent implements OnInit, OnChanges {
 
 	getDefaultGridConfigWithPagination <T> (params: TipGridConfigPreparationParams): TipGridConfig<T> {
 		const {  dataSource, gridContainer, gridHelper, isListGrid, isMultiSelect } = params;
+		this.isListGrid = isListGrid;
 		if (params.onHeaderSelectionChangedFunc) {
 			this.onHeaderSelectionChangedFunc = params.onHeaderSelectionChangedFunc;
 		}
@@ -413,6 +416,7 @@ export class GridComponent implements OnInit, OnChanges {
 						)
 					);
 					this.selectGridPageRows(currentPageSelectedRows, selectedRows.length > 1, false, false);
+					this.performTaskAfterQueryFunc();
 				}, 1000);
 			}
 		} else if (this.currentGridState.listQueryInitiated) {
@@ -420,13 +424,16 @@ export class GridComponent implements OnInit, OnChanges {
 				this.currentGridState.listQueryInitiated = false;
 
 				setTimeout(() => {
-					const row: TipPaginatedGridRowMetaData = {
-						rowKey: this.currentGridState.pageData.get(0)[0][this.currentGridState.rowKeyProperty],
-						rowIndex: 0,
-						pageIndex: 0,
-						rowData: this.currentGridState.pageData.get(0)[0]
+					const pageData = this.currentGridState.pageData.get(0);
+					if (pageData && pageData.length > 0 && pageData[0]) {
+						const row: TipPaginatedGridRowMetaData = {
+							rowKey: pageData[0][this.currentGridState.rowKeyProperty],
+							rowIndex: 0,
+							pageIndex: 0,
+							rowData: pageData[0]
+						}
+						this.selectGridPageRows([row], false, false, true);
 					}
-					this.selectGridPageRows([row], false, false, true);
 					this.performTaskAfterQueryFunc();
 				}, 1000);
 			} else {				
@@ -692,7 +699,10 @@ export class GridComponent implements OnInit, OnChanges {
 
 	getCurrentPageRowIndexesByRowKeys(keys: any[]): number[] {
 		const grid = this.getGridInstance();
-		return keys.map(key => grid.getRowIndexByKey(key));
+		const visibleDataRows = grid.getVisibleRows()?.filter(r => r.rowType === 'data') || [];
+		return keys
+			.map(searchKey => visibleDataRows.findIndex(r => r.key === searchKey))
+			.filter(index => index !== -1);
 	}
 
 	setLoadIndicatorAfterPause(): void {
@@ -780,10 +790,8 @@ export class GridComponent implements OnInit, OnChanges {
                     params.exportingData = !!this.isExporting;
                     params.requireTotalCount = true;
                     return queryFunc(params).then((response => {
-						if (this.isExporting && !response?.totalCount) {
-							this.shouldCancelExporting = true;
-							this.messageDialogBoxService.show("RECORD_SELECTION_REQUIRED_TO_EXPORT", MESSAGE_DIALOG_BOX.OK);
-						}
+						const shouldUpdateGridState = !params.exportingData && !!params.loadOptions?.take && this.isListGrid;
+						this.doCommonTasksAfterQuery(response, shouldUpdateGridState);
 						return response;
 					}))
                 }
@@ -822,10 +830,11 @@ export class GridComponent implements OnInit, OnChanges {
                 optionValue = GridHelper.processSortSelectors(optionValue);
             }
 
-            if (i === 'filter' && Array.isArray(optionValue)) {
+			if (i === 'filter' && Array.isArray(optionValue)) {
                 optionValue = GridHelper.replaceFilterSelectors(optionValue);
                 optionValue = GridHelper.handleNotEqualOperation(optionValue);
                 optionValue = GridHelper.addMissingAndOperator(optionValue);
+                optionValue = GridHelper.processDateObjectsInFilter(optionValue);
             }
 
 			if (i in loadOptions && !isNullOrEmptyZeroAsNotNull(optionValue)) {
@@ -840,6 +849,38 @@ export class GridComponent implements OnInit, OnChanges {
 		});
 
 		return plainObject;
+	}
+
+	doCommonTasksAfterQuery(response: LoadResultObject, shouldUpdateGridState: boolean): void {
+		if (this.isExporting && !response?.totalCount) {
+			this.shouldCancelExporting = true;
+			this.messageDialogBoxService.show("RECORD_SELECTION_REQUIRED_TO_EXPORT", MESSAGE_DIALOG_BOX.OK);
+		} else if (shouldUpdateGridState) {
+			const currentPageIndex = this.getGridInstance().pageIndex();
+			this.setPageData(currentPageIndex, response.data);
+			this.updateSelectedRowIndex(currentPageIndex);
+		}
+	}
+
+	setPageData(currentPageIndex: number, responseData: any): void {
+		if (!Array.isArray(responseData)) {
+			console.warn('Invalid responseData: expected an array');
+			return;
+		}
+		
+		let adjustedData = responseData;
+		const datagrid = this.getGridInstance();
+		// If grouping is applied, there may be an extra record at the beginning and/or at the end.
+		if (datagrid && isGridInGroupMode(datagrid)) {
+			const pageSize = datagrid.pageSize();
+			// if currentPageIndex is not 0, then there is an extra record at the begining
+			const fromIndex = (currentPageIndex === 0) ? 0 : 1;
+			const toIndex = fromIndex + pageSize;
+			adjustedData = responseData.slice(fromIndex, toIndex);
+		}
+
+		// Save the adjusted (cleaned) page data
+		this.currentGridState.pageData.set(currentPageIndex, adjustedData);
 	}
 
 	getGridFooterInfoText(selectedCount) {

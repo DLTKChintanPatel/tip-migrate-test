@@ -44,6 +44,8 @@ import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
+import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'fme-identification',
@@ -70,6 +72,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     originalPONumber: string;
     originalPOLineNumber: number;
     originalReleaseNumber: number;
+    loadedPn: string;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -154,6 +157,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.isFromUIConfig = true;
             this.domain.clear();
             this.fmeRecord = {};
+            this.loadedPn = "";
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
         }
 
@@ -227,6 +231,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.enableDisableField();
             if (this.isFromUIConfig) {
                 this.fmeRecord = {};
+                this.loadedPn = "";
                 uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
                 this.uiConfigSetup();
             } else {
@@ -260,6 +265,11 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     getFmeRecordForIdentification() {
         this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord() ? this.domain.getFmeRecord() : {});
+        if(this.fmeRecord){
+            this.loadedPn = this.fmeRecord.fmePn;
+        } else {
+            this.loadedPn = "";
+        }
     }
 
     getCombinedArrayOfAllSection() {
@@ -553,6 +563,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 this.saveDataCompleted(data.fmeData, data.fmeListRow, fmeRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord());
+                this.loadedPn = this.fmeRecord.fmePn;
                 if (this.dmWhereUsedDataChanged) {
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "FME", this.fmeRecord.fmesn, 
                     this.fmeRecord.fmesn, this.fmeRecord.fmePn);
@@ -721,14 +732,16 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent) {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0]) {
-            this.partInfoFromItemMaster(selectedRows[0]);
+            if(this.loadedPn !== selectedRows[0].partNumber){
+                this.loadPartNumberDetails(selectedRows[0].partNumber);
+            }
         }
         this.partNumberChanged();
         this.focusId = "fmePn";
         this.doFocus();
     }
 
-    partInfoFromItemMaster(rec) {
+    partInfoFromItemMaster(rec, flowableCustomElements?: ImCustomData[]) {
         if (this.fmeRecord) {
             this.isPrevDrawNumSameToCurDrawNum(this.fmeRecord.fmeDrawNum, rec.drawingNumber);
             this.fmeRecord.fmePn = rec.partNumber;
@@ -743,7 +756,22 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.fmeRecord.fmeDrawNum = rec.drawingNumber;
             this.fmeRecord.planner = rec.partPlanner;
             this.fmeRecord.fmeBuyer = rec.partBuyer;
+            this.loadedPn = rec.partNumber;
+        } else {
+            this.loadedPn = "";
         }
+        if (!listNullOrEmpty(flowableCustomElements)) {
+            this.flowItemMasterCustomDataToFmeRec(flowableCustomElements);
+        }
+    }
+
+    flowItemMasterCustomDataToFmeRec(flowableCustomElementsData: ImCustomData[]): void {
+        // Filter custom elements based on configured elements for this FME type (similar to NC implementation)
+        let filteredCustomElements = flowableCustomElementsData.filter(customElement => {
+            // Check if the custom element's elementId exists in the current UI layout
+            return this.lookUpUIElementById && this.lookUpUIElementById.has(customElement.elementId);
+        });
+        this.assignCustomDataToElement(filteredCustomElements, false, "G", true);
     }
 
     isPrevDrawNumSameToCurDrawNum(prevFmeDrawNum: string, curFmeDrawNum: string) {
@@ -883,12 +911,13 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     loadPartNumberDetails(partNumber: string) {
         if (partNumber) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   partNumber,
-                "businessUnit": this.userData.businessUnit
+                "partNumber":                  partNumber,
+                "businessUnit":                this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             this.fmeIdentificationService.getItemMaster(params).subscribe(data => {
                 if (data.itemMaster) {
-                    this.partInfoFromItemMaster(data.itemMaster);
+                    this.partInfoFromItemMaster(data.itemMaster, data.flowableCustomElements);
                 }
             });
         }
@@ -911,26 +940,29 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         }
     }
 
-    lookupPartNumber () {
-        if (this.fmeRecord && this.fmeRecord.fmePn) {
-            let params: ItemMasterRequestDTO = {
-                "partNumber":   this.fmeRecord.fmePn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.fmeIdentificationService.getItemMaster(params)
-                .subscribe(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else  if (data.itemMaster) {
-                        this.partInfoFromItemMaster(data.itemMaster);
-                    } else {
-                        //Clear the part number associated fields when there is no valid pn record for the corresponding part number input
-                        this.partInfoFromItemMaster({});
-                    }
-                    this.dataModified();
-                });
-        } else {
-            this.partInfoFromItemMaster({});
+    lookupPartNumber() {
+        if (this.loadedPn !== this.fmeRecord.fmePn) {
+            if (this.fmeRecord && this.fmeRecord.fmePn) {
+                let params: ItemMasterRequestDTO = {
+                    "partNumber": this.fmeRecord.fmePn,
+                    "businessUnit": this.userData.businessUnit,
+                    "fetchFlowableCustomElements": true
+                };
+                this.fmeIdentificationService.getItemMaster(params)
+                    .subscribe(data => {
+                        if (data.message) {
+                            this.showWarningMessage(data.message);
+                        } else if (data.itemMaster) {
+                            this.partInfoFromItemMaster(data.itemMaster, data.flowableCustomElements);
+                        } else {
+                            this.loadedPn = this.fmeRecord.fmPn;
+                        }
+                        this.dataModified();
+                    });
+            } else {
+                this.partInfoFromItemMaster({});
+                this.loadedPn = "";
+            }
         }
     }
 
