@@ -358,8 +358,6 @@
                     <systemPropertyVariables>
                         <junit.jupiter.execution.parallel.enabled>true</junit.jupiter.execution.parallel.enabled>
                         <junit.jupiter.execution.parallel.mode.default>concurrent</junit.jupiter.execution.parallel.mode.default>
-                        <!-- Use test-specific log4j configuration for unit tests -->
-                        <log4j2.configurationFile>log4j2-test.xml</log4j2.configurationFile>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>
