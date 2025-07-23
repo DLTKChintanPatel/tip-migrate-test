@@ -1279,33 +1279,30 @@ public class ShopFloorDAO extends BaseDAO {
             currentDate = "SYSDATE";
         }
 
-        StringBuilder sql = new StringBuilder(4096);
-        sql.append("With  ");
-        CteQueryResponseDTO businessUnitsCte = paginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
-        sql.append(businessUnitsCte.getQueryString() + ",");
+        CteQueryResponseDTO businessUnitsCte = PaginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
         CteQueryResponseDTO countryCodesByLoginIdCte = PaginationUtilDAO.getCountryCodeByLoginIdCTE("CountryCodesByLoginId", lockString);
-        sql.append(countryCodesByLoginIdCte.getQueryString() + ",");
         CteQueryResponseDTO itemMasterCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "IP_RECORD", "PART_NUMBER", false, businessUnitsCte.getCteName());
-        sql.append(itemMasterCte.getQueryString() + ",");
-        CteQueryResponseDTO securityGroupCte = paginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
-        sql.append(securityGroupCte.getQueryString() + ",");
-        CteQueryResponseDTO exportControlActiveCte = paginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
-        sql.append(exportControlActiveCte.getQueryString() + ",");
-        CteQueryResponseDTO exportLicenseCte = paginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
-        sql.append(exportLicenseCte.getQueryString() + ",");
-
+        CteQueryResponseDTO securityGroupCte = PaginationUtilDAO.getSecurityGroupInfoCTE("SecurityGroupInfo", lockString);
+        CteQueryResponseDTO exportControlActiveCte = PaginationUtilDAO.getExportControlActiveCTE("ExportControlActive", lockString);
+        CteQueryResponseDTO exportLicenseCte = PaginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
         CteQueryResponseDTO initialTraceableItemListCTE = getBaseTraceableItemCTE("TraceableItemCTE", busUnit, loginId, customer, qOptions, filterString);
-        sql.append(initialTraceableItemListCTE.getQueryString() + ",");
-
         CteQueryResponseDTO exportUnrestrictedTraceableItemListCte = getTraceableItemListAfterFilteringExportUnrestrictedCTE(lockString, initialTraceableItemListCTE.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
                 securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
 
-        sql.append(exportUnrestrictedTraceableItemListCte.getQueryString() + "\n");
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append("With  ");
+        sql.append(businessUnitsCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        sql.append(countryCodesByLoginIdCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        sql.append(itemMasterCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        sql.append(securityGroupCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        sql.append(exportControlActiveCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        sql.append(exportLicenseCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        sql.append(initialTraceableItemListCTE.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+        sql.append(exportUnrestrictedTraceableItemListCte.getQueryString() + NEW_LINE_SEPARATOR);
 
         final String queryAlias = "PR";
         sql.append(paginationUtilDAO.getPaginatedResultsQueryString(exportUnrestrictedTraceableItemListCte.getCteName(), queryAlias));
 
-        //sb.append( "ORDER BY SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE DESC, G_WORK_ORDERS.SCH_COMPLETE_DATE ASC, G_WORK_ORDERS.WORK_ORDER ASC \n" );
         if (isListNullOrEmpty(sortOptions)) {
             sql.append(" ORDER BY " + queryAlias + ".G_WORK_ORDERS_PK DESC \n");
         } else {
