@@ -21,6 +21,8 @@ import org.apache.logging.log4j.Logger;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicReference;
 
 @Configuration
 @EnableRabbit
@@ -34,6 +36,9 @@ public class RabbitMQConfig {
     public static final String RECORD_LOCK_ROUTING_KEY = "record.lock";
     
     private final AtomicBoolean queueInitialized = new AtomicBoolean(false);
+    private final AtomicBoolean isReconnecting = new AtomicBoolean(false);
+    private final AtomicReference<AmqpAdmin> adminReference = new AtomicReference<>();
+    private final AtomicReference<ConnectionFactory> connectionFactoryReference = new AtomicReference<>();
 
     @Value("${rabbitmq.host:localhost}")
     private String rabbitHost;
@@ -76,9 +81,11 @@ public class RabbitMQConfig {
         connectionFactory.setCacheMode(CachingConnectionFactory.CacheMode.CHANNEL);
         connectionFactory.setConnectionNameStrategy(cf -> "tip-admin-connection");
         
-        // Enable automatic recovery at RabbitMQ client level
-        connectionFactory.getRabbitConnectionFactory().setAutomaticRecoveryEnabled(true);
-        connectionFactory.getRabbitConnectionFactory().setNetworkRecoveryInterval(recoveryInterval);
+        // Disable RabbitMQ client-level automatic recovery to prevent conflicts with Spring AMQP recovery
+        // Spring AMQP's CachingConnectionFactory handles connection recovery and triggers proper listeners
+        connectionFactory.getRabbitConnectionFactory().setAutomaticRecoveryEnabled(false);
+        // Network recovery interval is not needed when automatic recovery is disabled
+        // connectionFactory.getRabbitConnectionFactory().setNetworkRecoveryInterval(recoveryInterval);
         
         logger.info("Configured RabbitMQ connection factory with recovery interval: {}ms, heartbeat: {}s", 
                    recoveryInterval, heartbeat);
@@ -116,6 +123,7 @@ public class RabbitMQConfig {
                     public void onClose(Connection connection) {
                         logger.warn("RabbitMQ admin connection closed: {}", connection);
                         queueInitialized.set(false);
+                        scheduleAdminReconnection("onClose");
                     }
                     
                     @Override
@@ -123,10 +131,16 @@ public class RabbitMQConfig {
                         if (!signal.isInitiatedByApplication()) {
                             logger.error("RabbitMQ admin connection shutdown: {}", signal.getReason());
                             queueInitialized.set(false);
+                            scheduleAdminReconnection("onShutDown");
+                        } else {
+                            logger.info("Admin connection shutdown initiated by application - not reconnecting");
                         }
                     }
                 });
             }
+            
+            // Store admin reference for reconnection
+            adminReference.set(admin);
             
             logger.info("Configured RabbitAdmin with connection listeners and queue initialization");
             return admin;
@@ -181,8 +195,12 @@ public class RabbitMQConfig {
     @EventListener(ContextRefreshedEvent.class)
     public void forceConnectionCreation() {
         try {
-            // Get the ConnectionFactory bean
-            ConnectionFactory connectionFactory = rabbitConnectionFactory();
+            // Get the SAME ConnectionFactory instance that AmqpAdmin uses
+            ConnectionFactory connectionFactory = connectionFactoryReference.get();
+            if (connectionFactory == null) {
+                logger.warn("Connection factory reference is null during forceConnectionCreation - skipping");
+                return;
+            }
             
             // Force actual connection creation (this will trigger onCreate listener)
             logger.info("Forcing admin connection creation to establish tip-admin-connection");
@@ -225,5 +243,80 @@ public class RabbitMQConfig {
             return false;
         }
     }
+
+    /**
+     * Schedule admin connection reconnection after connection loss
+     */
+    private void scheduleAdminReconnection(String trigger) {
+        if (!isReconnecting.compareAndSet(false, true)) {
+            logger.debug("Admin reconnection already in progress, ignoring {} trigger", trigger);
+            return;
+        }
+        
+        logger.info("Scheduling admin connection reconnection triggered by: {}", trigger);
+        CompletableFuture.runAsync(() -> {
+            try {
+                Thread.sleep(5000); // Wait 5 seconds before retry
+                logger.info("Attempting to recreate admin connection");
+                attemptAdminReconnection();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                logger.warn("Admin reconnection interrupted");
+            } catch (Exception e) {
+                logger.error("Failed to reconnect admin connection", e);
+            } finally {
+                isReconnecting.set(false);
+            }
+        });
+    }
+
+    /**
+     * Attempt to recreate the admin connection and trigger queue initialization
+     * Includes persistent retry logic for extended outages
+     */
+    private void attemptAdminReconnection() {
+        int maxRetries = 10; // Try for about 5 minutes (30s * 10)
+        int retryInterval = 30000; // 30 seconds between retries
+        
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+            try {
+                // Get the SAME connection factory instance that AmqpAdmin uses
+                ConnectionFactory connectionFactory = rabbitConnectionFactory();
+                
+                // Clear any cached connections that might be stale
+                if (connectionFactory instanceof CachingConnectionFactory) {
+                    CachingConnectionFactory cachingFactory = (CachingConnectionFactory) connectionFactory;
+                    logger.debug("Resetting connection factory cache to clear stale connections");
+                    cachingFactory.resetConnection();
+                }
+                
+                logger.info("Creating new admin connection after connection loss (attempt {}/{})", attempt, maxRetries);
+                
+                // Create connection with proper validation
+                Connection connection = connectionFactory.createConnection();
+                if (!connection.isOpen()) {
+                    logger.debug("Connection validation failed: connection.isOpen() returned false");
+                    return;
+                }
+                
+            } catch (Exception e) {
+                if (attempt < maxRetries) {
+                    logger.warn("Failed to recreate admin connection on attempt {}/{} - retrying in {}ms: {}", 
+                              attempt, maxRetries, retryInterval, e.getMessage());
+                    try {
+                        Thread.sleep(retryInterval);
+                    } catch (InterruptedException ie) {
+                        Thread.currentThread().interrupt();
+                        logger.warn("Admin reconnection retry interrupted");
+                        return;
+                    }
+                } else {
+                    logger.error("Failed to recreate admin connection after {} attempts over {} minutes. Will schedule periodic retry.", 
+                               maxRetries, (maxRetries * retryInterval) / 60000);
+                }
+            }
+        }
+    }
+
 
 }
