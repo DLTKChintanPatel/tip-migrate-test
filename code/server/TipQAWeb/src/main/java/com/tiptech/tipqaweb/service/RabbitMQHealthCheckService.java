@@ -1,6 +1,8 @@
 package com.tiptech.tipqaweb.service;
 
+import org.springframework.amqp.core.AmqpAdmin;
 import org.springframework.amqp.rabbit.connection.CachingConnectionFactory;
+import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -12,6 +14,7 @@ import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Properties;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -22,10 +25,11 @@ public class RabbitMQHealthCheckService {
     private static final Logger logger = LogManager.getLogger(RabbitMQHealthCheckService.class);
     
     @Autowired(required = false)
-    private PushNotificationService pushNotificationService;
+    private AmqpAdmin amqpAdmin;
+
     
-    // Dedicated connection factory for health checks
-    private CachingConnectionFactory healthCheckConnectionFactory;
+    @Autowired(required = false)
+    private ConnectionFactory sharedConnectionFactory;
 
     @Value("${rabbitmq.healthcheck.interval:30000}")
     private long healthCheckInterval;
@@ -39,17 +43,6 @@ public class RabbitMQHealthCheckService {
     @Value("${rabbitmq.healthcheck.email.cooldown:3600000}")
     private long emailCooldownMs; // 1 hour default
     
-    @Value("${spring.rabbitmq.host:localhost}")
-    private String rabbitmqHost;
-    
-    @Value("${spring.rabbitmq.port:5672}")
-    private int rabbitmqPort;
-    
-    @Value("${spring.rabbitmq.username:guest}")
-    private String rabbitmqUsername;
-    
-    @Value("${spring.rabbitmq.password:guest}")
-    private String rabbitmqPassword;
 
     private final AtomicBoolean rabbitAvailable = new AtomicBoolean(false);
     private final AtomicBoolean initialized = new AtomicBoolean(false);
@@ -59,16 +52,13 @@ public class RabbitMQHealthCheckService {
 
     @PostConstruct
     public void init() {
-        // Create dedicated health check connection factory with named connection
-        initializeHealthCheckConnectionFactory();
-        
-        if (healthCheckConnectionFactory == null) {
-            logger.warn("RabbitMQ health check disabled - failed to create health check connection factory");
+        if (sharedConnectionFactory == null) {
+            logger.warn("RabbitMQ health check disabled - shared connection factory not available");
             initialized.set(true);
             return;
         }
         
-        logger.info("RabbitMQ health check service initialized with interval: {}ms", healthCheckInterval);
+        logger.info("RabbitMQ health check service initialized with shared connection factory, interval: {}ms", healthCheckInterval);
         // Perform initial health check
         checkRabbitMQHealth();
         initialized.set(true);
@@ -76,7 +66,7 @@ public class RabbitMQHealthCheckService {
 
     @Scheduled(fixedDelayString = "${rabbitmq.healthcheck.interval:30000}")
     public void scheduledHealthCheck() {
-        if (healthCheckConnectionFactory == null) {
+        if (sharedConnectionFactory == null) {
             return;
         }
         checkRabbitMQHealth();
@@ -84,43 +74,56 @@ public class RabbitMQHealthCheckService {
 
     private void checkRabbitMQHealth() {
         try {
-            // Check RabbitMQ connectivity using dedicated health check connection factory
-            var connection = healthCheckConnectionFactory.createConnection();
-            boolean isHealthy = connection.isOpen();
-            connection.close();
-            
-            boolean previousState = rabbitAvailable.get();
-            rabbitAvailable.set(isHealthy);
-            
-            if (isHealthy && !previousState) {
-                logger.info("RabbitMQ connection restored - health check passed");
-                consecutiveFailures = 0; // Reset failure counter on recovery
-                sendRecoveryEmail();
-            } else if (!isHealthy && previousState) {
-                logger.warn("RabbitMQ connection lost - health check failed");
-                handleHealthCheckFailure("RabbitMQ connection not open");
-            } else if (isHealthy) {
-                logger.debug("RabbitMQ health check passed");
-                consecutiveFailures = 0; // Reset failure counter
-            } else {
-                logger.warn("RabbitMQ health check failed - connection not open");
-                handleHealthCheckFailure("RabbitMQ connection not open");
+            // Check RabbitMQ connectivity using shared connection factory
+            // Use try-with-resources to ensure connection is properly closed
+            try (var connection = sharedConnectionFactory.createConnection()) {
+                boolean isHealthy = connection.isOpen();
+                
+                boolean previousState = rabbitAvailable.get();
+                rabbitAvailable.set(isHealthy);
+                
+                if (isHealthy && !previousState) {
+                    logger.info("RabbitMQ connection restored - health check passed");
+                    consecutiveFailures = 0; // Reset failure counter on recovery
+                    sendRecoveryEmail();
+                } else if (!isHealthy && previousState) {
+                    logger.warn("RabbitMQ connection lost - health check failed");
+                    handleHealthCheckFailure("RabbitMQ connection not open");
+                } else if (isHealthy) {
+                    logger.debug("RabbitMQ health check passed");
+                    consecutiveFailures = 0; // Reset failure counter
+                } else {
+                    logger.warn("RabbitMQ health check failed - connection not open");
+                    handleHealthCheckFailure("RabbitMQ connection not open");
+                }
+                
             }
-            
-        } catch (Exception e) {
+        } catch (org.springframework.amqp.AmqpConnectException e) {
+            logger.debug("RabbitMQ health check failed - connection unavailable: {}", e.getMessage());
             boolean previousState = rabbitAvailable.get();
             rabbitAvailable.set(false);
             
             if (previousState) {
-                logger.error("RabbitMQ connection lost - health check failed", e);
+                logger.error("RabbitMQ connection lost - connection exception");
                 handleHealthCheckFailure("RabbitMQ connection exception: " + e.getMessage());
             } else {
-                logger.debug("RabbitMQ still unavailable - health check failed: {}", e.getMessage());
+                logger.debug("RabbitMQ still unavailable - health check failed");
+                handleHealthCheckFailure("RabbitMQ connection exception: " + e.getMessage());
+            }
+        } catch (Exception e) {
+            logger.warn("RabbitMQ health check failed with unexpected exception: {}", e.getMessage());
+            boolean previousState = rabbitAvailable.get();
+            rabbitAvailable.set(false);
+            
+            if (previousState) {
+                logger.error("RabbitMQ connection lost - unexpected exception");
+                handleHealthCheckFailure("RabbitMQ connection exception: " + e.getMessage());
+            } else {
+                logger.debug("RabbitMQ still unavailable - health check failed");
                 handleHealthCheckFailure("RabbitMQ connection exception: " + e.getMessage());
             }
         }
     }
-
 
     public boolean isInitialized() {
         return initialized.get();
@@ -137,7 +140,7 @@ public class RabbitMQHealthCheckService {
     }
 
     private void sendFailureEmail(String failureReason) {
-        if (!emailNotificationEnabled || pushNotificationService == null) {
+        if (!emailNotificationEnabled) {
             logger.debug("Email notification disabled or service not available");
             return;
         }
@@ -171,7 +174,7 @@ public class RabbitMQHealthCheckService {
     }
 
     private void sendRecoveryEmail() {
-        if (!emailNotificationEnabled || pushNotificationService == null || lastEmailSent.get() == null) {
+        if (!emailNotificationEnabled || lastEmailSent.get() == null) {
             return;
         }
 
@@ -231,47 +234,4 @@ public class RabbitMQHealthCheckService {
         // In production, integrate with your email system
     }
 
-    
-    private void initializeHealthCheckConnectionFactory() {
-        try {
-            // Validate RabbitMQ configuration
-            if (rabbitmqHost == null || rabbitmqHost.trim().isEmpty()) {
-                logger.warn("RabbitMQ host not configured - health check disabled");
-                healthCheckConnectionFactory = null;
-                return;
-            }
-            
-            // Create dedicated connection factory for health checks
-            healthCheckConnectionFactory = new CachingConnectionFactory();
-            healthCheckConnectionFactory.setHost(rabbitmqHost);
-            healthCheckConnectionFactory.setPort(rabbitmqPort);
-            healthCheckConnectionFactory.setUsername(rabbitmqUsername);
-            healthCheckConnectionFactory.setPassword(rabbitmqPassword);
-            
-            // Set connection name strategy for health check connections
-            healthCheckConnectionFactory.setConnectionNameStrategy(cf -> "rabbitmq-health-check");
-            
-            // Optimize for health check usage (short-lived connections)
-            healthCheckConnectionFactory.setChannelCacheSize(1);
-            healthCheckConnectionFactory.setCacheMode(CachingConnectionFactory.CacheMode.CHANNEL);
-            
-            logger.info("Initialized dedicated health check connection factory with connection name: 'rabbitmq-health-check'");
-            
-        } catch (Exception e) {
-            logger.error("Failed to initialize health check connection factory", e);
-            healthCheckConnectionFactory = null;
-        }
-    }
-    
-    @PreDestroy
-    public void cleanup() {
-        if (healthCheckConnectionFactory != null) {
-            try {
-                healthCheckConnectionFactory.destroy();
-                logger.info("Health check connection factory destroyed");
-            } catch (Exception e) {
-                logger.error("Error destroying health check connection factory", e);
-            }
-        }
-    }
 }

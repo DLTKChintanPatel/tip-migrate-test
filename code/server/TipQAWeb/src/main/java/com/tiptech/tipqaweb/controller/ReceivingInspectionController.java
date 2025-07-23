@@ -119,7 +119,7 @@ import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
 import com.tiptech.tipqaservices.service.UserInfo;
-import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.RecordLockPublisher;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -147,7 +147,7 @@ public class ReceivingInspectionController {
     final static Logger logger = LogManager.getLogger(ReceivingInspectionController.class);
 
     @Autowired
-    private PushNotificationService pushNotificationService;
+    private RecordLockPublisher recordLockPublisher;
 
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
@@ -1248,7 +1248,7 @@ public class ReceivingInspectionController {
                 if (req != null && req.validate()) {
                     RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getRisn(), "RI", userInfo.getLoginId(), req.getBusinessUnit(), false);
                     if (lockRes.isSuccess()) {
-                        pushNotificationService.publish("RI" + req.getRisn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                        recordLockPublisher.publishLockMessage("RI" + req.getRisn() + req.getBusinessUnit(), lockRes.getLockStatus());
                     } else {
                         response = new RIIdentificationRecordDTO();
                         response.setMessage("UNABLE_TO_GET_LOCK");

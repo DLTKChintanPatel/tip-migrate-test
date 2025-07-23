@@ -131,7 +131,7 @@ import com.tiptech.tipqaservices.service.GageAndToolService;
 import com.tiptech.tipqaservices.service.GtReportService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.SaveGtTransactionInTransferInRequestDTO;
-import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.RecordLockPublisher;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -174,7 +174,7 @@ public class GageAndToolController {
     private RecordLockingService recordLockingService;
 
     @Autowired
-    private PushNotificationService pushNotificationService;
+    private RecordLockPublisher recordLockPublisher;
 
     @Autowired
     private HttpSession httpSession;
@@ -1839,7 +1839,7 @@ public class GageAndToolController {
                 if (aRequest != null && aRequest.validate()) {
                     response = recordLockingService.lockRecordWithValue(0, "GT", aRequest.getLoginId(), aRequest.getLockValue(), aRequest.getBusinessUnit(), false);
                     if (response.isSuccess()) {
-                        pushNotificationService.publish("GT" + aRequest.getLockValue() + aRequest.getBusinessUnit(), response.getLockStatus());
+                        recordLockPublisher.publishLockMessage("GT" + aRequest.getLockValue() + aRequest.getBusinessUnit(), response.getLockStatus());
                     }
                 }
             }else{

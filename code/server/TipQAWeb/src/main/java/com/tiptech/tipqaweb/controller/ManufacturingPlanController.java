@@ -67,7 +67,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import com.tiptech.tipqaservices.service.ManufacturingPlanService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.WorkOrderService;
-import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.RecordLockPublisher;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -101,7 +101,7 @@ public class ManufacturingPlanController {
     private UserInfo userInfo;
 
     @Autowired
-    private PushNotificationService pushNotificationService;
+    private RecordLockPublisher recordLockPublisher;
     
     @Autowired
     private ManufacturingPlanService manufacturingPlanService;
@@ -463,7 +463,7 @@ public class ManufacturingPlanController {
                     RecordLockStatusDTO recordLockStatus = manufacturingPlanService.getRecordLockStatusForPlanUpdate(request.getPlanNumber(), request.getBusinessUnit());
                     ManufacturingPlanDTO manufacturingPlanDTO = (ManufacturingPlanDTO) recordLockStatus.getAdditionalInfo();
                     if(manufacturingPlanDTO.getPlanApprovalStatus().equals("NEW")) {
-                        pushNotificationService.publish("PLAN-UPDATE" + request.getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
+                        recordLockPublisher.publishLockMessage("PLAN-UPDATE" + request.getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
                     }
                 }
             }else{
@@ -557,7 +557,7 @@ public class ManufacturingPlanController {
                     RecordLockStatusDTO recordLockStatus = manufacturingPlanService.getRecordLockStatusForPlanUpdate(request.getManufacturingPlan().getPlanNumber(), request.getBusinessUnit());
                     ManufacturingPlanDTO manufacturingPlanDTO = (ManufacturingPlanDTO) recordLockStatus.getAdditionalInfo();
                     if(manufacturingPlanDTO.getPlanApprovalStatus().equals("APPROVED")) {
-                        pushNotificationService.publish("PLAN-UPDATE" + request.getManufacturingPlan().getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
+                        recordLockPublisher.publishLockMessage("PLAN-UPDATE" + request.getManufacturingPlan().getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
                     }
                 }
             }else{
@@ -786,7 +786,7 @@ public class ManufacturingPlanController {
                         RecordLockStatusDTO recordLockStatus = manufacturingPlanService.getRecordLockStatusForPlanUpdate(request.getPlanNumber(), request.getBusinessUnit());
                         ManufacturingPlanDTO manufacturingPlanDTO = (ManufacturingPlanDTO) recordLockStatus.getAdditionalInfo();
                         if(!manufacturingPlanDTO.getPlanApprovalStatus().equals("NEW")) {
-                            pushNotificationService.publish("PLAN-UPDATE" + request.getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
+                            recordLockPublisher.publishLockMessage("PLAN-UPDATE" + request.getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
                         }
                     } else {
                         response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
@@ -825,7 +825,7 @@ public class ManufacturingPlanController {
                         RecordLockStatusDTO recordLockStatus = manufacturingPlanService.getRecordLockStatusForPlanUpdate(request.getPlanNumber(), request.getBusinessUnit());
                         ManufacturingPlanDTO manufacturingPlanDTO = (ManufacturingPlanDTO) recordLockStatus.getAdditionalInfo();
                         if(manufacturingPlanDTO.getPlanApprovalStatus().equals("NEW")) {
-                            pushNotificationService.publish("PLAN-UPDATE" + request.getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
+                            recordLockPublisher.publishLockMessage("PLAN-UPDATE" + request.getPlanNumber() + request.getBusinessUnit(), recordLockStatus);
                         }
                     }
                 }
@@ -1012,7 +1012,7 @@ public class ManufacturingPlanController {
             payload.setUpdatedSteps(clonedUpdatedSteps);
         }
         logger.info("Payload is :" + payload);
-        pushNotificationService.publish(businessUnit, payload);
+        recordLockPublisher.publishLockMessage(businessUnit, payload);
     }
 
     @RequestMapping(value = "gd/getPlanAssociatedLockedRecordsStatus", method = RequestMethod.PUT)

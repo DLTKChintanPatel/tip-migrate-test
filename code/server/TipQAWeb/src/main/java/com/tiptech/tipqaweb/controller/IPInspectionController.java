@@ -112,7 +112,7 @@ import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.RecordLockPublisher;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -154,7 +154,7 @@ public class IPInspectionController {
     private ProcessCodeService processCodeService;
 
     @Autowired
-    private PushNotificationService pushNotificationService;
+    private RecordLockPublisher recordLockPublisher;
 
     @Autowired
     private ServletContext context;
@@ -435,7 +435,7 @@ public class IPInspectionController {
                 if (req != null && req.validate()) {
                     RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit(), false);
                     if (lockRes.isSuccess()) {
-                        pushNotificationService.publish("IP" + req.getIpsn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                        recordLockPublisher.publishLockMessage("IP" + req.getIpsn() + req.getBusinessUnit(), lockRes.getLockStatus());
                     } else {
                         response = new BaseDTO();
                         response.setMessage("UNABLE_TO_GET_LOCK");
@@ -1287,7 +1287,7 @@ public class IPInspectionController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess()) {
-                    pushNotificationService.publish("IP" + req.getIpsn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                    recordLockPublisher.publishLockMessage("IP" + req.getIpsn() + req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new BaseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");

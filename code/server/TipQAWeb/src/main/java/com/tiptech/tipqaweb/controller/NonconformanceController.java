@@ -66,7 +66,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
-import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.RecordLockPublisher;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -130,7 +130,7 @@ public class NonconformanceController {
     private NcPopupService ncPopupService;
 
     @Autowired
-    private PushNotificationService pushNotificationService;
+    private RecordLockPublisher recordLockPublisher;
 
     @Autowired
     private HttpSession httpSession;
@@ -395,7 +395,7 @@ public class NonconformanceController {
                 if (aRequest != null && aRequest.validate()) {
                     response = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
                     if (response.isSuccess()) {
-                        pushNotificationService.publish("NC" + aRequest.getNcsn() + aRequest.getBusinessUnit(), response.getLockStatus());
+                        recordLockPublisher.publishLockMessage("NC" + aRequest.getNcsn() + aRequest.getBusinessUnit(), response.getLockStatus());
                     }
                 }
             }else{
@@ -743,7 +743,7 @@ public class NonconformanceController {
                 if (req != null && req.validate()) {
                     RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit(), false);
                     if (lockRes.isSuccess()) {
-                        pushNotificationService.publish("NC" + req.getNcsn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                        recordLockPublisher.publishLockMessage("NC" + req.getNcsn() + req.getBusinessUnit(), lockRes.getLockStatus());
                     } else {
                         response = new NcReverseResponseDTO();
                         response.setMessage("UNABLE_TO_GET_LOCK");

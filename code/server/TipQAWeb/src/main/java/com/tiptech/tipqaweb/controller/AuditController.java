@@ -120,7 +120,7 @@ import com.tiptech.tipqaservices.service.PartGroupService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.RecordLockPublisher;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -172,7 +172,7 @@ public class AuditController {
     private PartGroupService partGroupService;
     
     @Autowired
-    private PushNotificationService pushNotificationService;
+    private RecordLockPublisher recordLockPublisher;
 
     @Autowired
     ServletContext context;
@@ -1544,7 +1544,7 @@ public class AuditController {
                 if (req != null && req.validate()) {
                     RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getAmsn(), "AM", req.getLoginId(), req.getBusinessUnit(), false);
                     if (lockRes.isSuccess()) {
-                        pushNotificationService.publish("AM" + req.getAmsn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                        recordLockPublisher.publishLockMessage("AM" + req.getAmsn() + req.getBusinessUnit(), lockRes.getLockStatus());
                     } else {
                         response = new AmReverseAuditResponseDTO();
                         response.setMessage("UNABLE_TO_GET_LOCK");

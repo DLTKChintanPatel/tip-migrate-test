@@ -146,7 +146,7 @@ import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.UserInfo;
-import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.RecordLockPublisher;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -187,7 +187,7 @@ public class ShopFloorController {
     private ShopFloorService shopFloorService;
 
     @Autowired
-    private PushNotificationService pushNotificationService;
+    private RecordLockPublisher recordLockPublisher;
 
     @Autowired
     private UserInfo userInfo;
@@ -1492,7 +1492,7 @@ public class ShopFloorController {
                         payload.setHoldStepOrderSub(r.getHoldStepOrderSub());
                     }
                     payload.setAuthorInfo(userInfo);
-                    pushNotificationService.publish(businessUnit, payload);
+                    recordLockPublisher.publishLockMessage(businessUnit, payload);
                 }
             }
         } catch (Exception e) {
@@ -1543,7 +1543,7 @@ public class ShopFloorController {
                                 .map(n -> n.toString())
                                 .collect(Collectors.joining(", "))
                         );
-                        pushNotificationService.publish(businessUnit, payload);
+                        recordLockPublisher.publishLockMessage(businessUnit, payload);
                     }
                 }
             }else{
@@ -2115,7 +2115,7 @@ public class ShopFloorController {
                 if (request != null && request.validate()) {
                     response = recordLockingService.lockRecord(request.getSfeBatchRecordsPk(), request.getModuleCode(), request.getLoginId(), request.getBusinessUnit(), false);
                     if (response.isSuccess()) {
-                        pushNotificationService.publish("SNB" + request.getSfeBatchRecordsPk() + request.getBusinessUnit(), response.getLockStatus());
+                        recordLockPublisher.publishLockMessage("SNB" + request.getSfeBatchRecordsPk() + request.getBusinessUnit(), response.getLockStatus());
                     }
                 }
             }else{

@@ -18,7 +18,7 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderUpdateNotificationDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.UserInfo;
-import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.RecordLockPublisher;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,7 +42,7 @@ public class SpecificInstructionController {
     private ShopFloorService shopFloorService;
     
     @Autowired
-    private PushNotificationService pushNotificationService;
+    private RecordLockPublisher recordLockPublisher;
 
     @Autowired
     private UserInfo userInfo;
@@ -95,7 +95,7 @@ public class SpecificInstructionController {
                     payload.setAuthorInfo(userInfo);
                     payload.setOperationStep(step);
                     payload.setBusinessUnit(request.getSnSpecificInstruction().getBusinessUnit());
-                    pushNotificationService.publish(businessUnit, payload);
+                    recordLockPublisher.publishLockMessage(businessUnit, payload);
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");

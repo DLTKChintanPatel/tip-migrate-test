@@ -103,7 +103,7 @@ import com.tiptech.tipqaservices.service.DMDocumentService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.RecordLockPublisher;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -173,7 +173,7 @@ public class DMDocumentController {
     ServletContext context;
 
     @Autowired
-    private PushNotificationService pushNotificationService;
+    private RecordLockPublisher recordLockPublisher;
 
     @Autowired
     private HttpSession httpSession;
@@ -1036,7 +1036,7 @@ public class DMDocumentController {
                 if (req != null && req.validate()) {
                     RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getDmsn(), "DM", userInfo.getLoginId(), req.getBusinessUnit(), false);
                     if (lockRes.isSuccess()) {
-                        pushNotificationService.publish("DM" + req.getDmsn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                        recordLockPublisher.publishLockMessage("DM" + req.getDmsn() + req.getBusinessUnit(), lockRes.getLockStatus());
                     } else {
                         response = new DmDocumentNextStatusResponseDTO();
                         response.setMessage("UNABLE_TO_GET_LOCK");
@@ -1406,7 +1406,7 @@ public class DMDocumentController {
             if (aRequest != null && aRequest.validate()) {
                 response = recordLockingService.lockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
                 if(response.isSuccess()) {
-                    pushNotificationService.publish("DM"+aRequest.getDmsn()+aRequest.getBusinessUnit(), response.getLockStatus());
+                    recordLockPublisher.publishLockMessage("DM"+aRequest.getDmsn()+aRequest.getBusinessUnit(), response.getLockStatus());
                 }
             }
         } catch (Exception e) {

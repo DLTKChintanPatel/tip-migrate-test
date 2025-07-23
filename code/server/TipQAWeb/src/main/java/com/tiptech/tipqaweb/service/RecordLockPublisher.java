@@ -1,11 +1,12 @@
 package com.tiptech.tipqaweb.service;
 
-import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
+import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.connection.CachingConnectionFactory;
 import org.springframework.amqp.rabbit.connection.Connection;
 import org.springframework.amqp.rabbit.connection.ConnectionListener;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -25,6 +26,9 @@ public class RecordLockPublisher {
     private CachingConnectionFactory publisherConnectionFactory;
     private final AtomicBoolean isPublisherConnected = new AtomicBoolean(false);
     private final AtomicBoolean isReconnecting = new AtomicBoolean(false);
+
+    @Autowired
+    private PushNotificationService pushNotificationService;
     
     @Value("${spring.rabbitmq.host:localhost}")
     private String rabbitmqHost;
@@ -108,8 +112,8 @@ public class RecordLockPublisher {
             
             // Create RabbitTemplate after successful connection test
             publisherTemplate = new RabbitTemplate(publisherConnectionFactory);
-            publisherTemplate.setExchange(RecordLockQueueManager.RECORD_LOCK_EXCHANGE);
-            publisherTemplate.setRoutingKey(RecordLockQueueManager.RECORD_LOCK_ROUTING_KEY);
+            publisherTemplate.setExchange(com.tiptech.tipqaweb.config.RabbitMQConfig.RECORD_LOCK_EXCHANGE);
+            publisherTemplate.setRoutingKey(com.tiptech.tipqaweb.config.RabbitMQConfig.RECORD_LOCK_ROUTING_KEY);
             publisherTemplate.setMessageConverter(new Jackson2JsonMessageConverter());
             
             // Enable publisher confirms for reliability
@@ -127,18 +131,27 @@ public class RecordLockPublisher {
         }
     }
     
-    public void publishLockMessage(String topic, RecordLockStatusDTO lockMessage) {
+    public void publishLockMessage(String topic, Object lockMessage) {
         if (!isPublisherConnected.get()) {
-            logger.warn("Publisher not connected - cannot publish message: {}", lockMessage);
+            logger.warn("Publisher not connected - cannot publish message to rabbitmq: {}", lockMessage);
+            try {
+                pushNotificationService.publish(topic, lockMessage);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
             return;
         }
         
         try {
-            lockMessage.setTopic(topic);
-            publisherTemplate.convertAndSend(lockMessage);
-            logger.debug("Published record lock message: {}", lockMessage);
+            // Send message with topic in header
+            publisherTemplate.convertAndSend(lockMessage, message -> {
+                MessageProperties props = message.getMessageProperties();
+                props.setHeader("topic", topic);
+                return message;
+            });
+            logger.debug("Published record lock message with topic '{}': {}", topic, lockMessage);
         } catch (Exception e) {
-            logger.error("Failed to publish record lock message: {}", lockMessage, e);
+            logger.error("Failed to publish record lock message with topic '{}': {}", topic, lockMessage, e);
         }
     }
     

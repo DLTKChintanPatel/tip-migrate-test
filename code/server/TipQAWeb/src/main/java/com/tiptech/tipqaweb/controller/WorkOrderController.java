@@ -68,7 +68,7 @@ import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.WorkOrderService;
-import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.RecordLockPublisher;
 import java.io.IOException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -117,7 +117,7 @@ public class WorkOrderController {
     private UserInfo userInfo;
     
     @Autowired
-    private PushNotificationService pushNotificationService;
+    private RecordLockPublisher recordLockPublisher;
 
     @Autowired
     private HttpSession httpSession;
@@ -328,7 +328,7 @@ public class WorkOrderController {
                         payload.setAuthorInfo(userInfo);
                         payload.setWorkOrderRevision(r.getWorkOrderRevision());
                         payload.setStepOrderChangeNotification(true);
-                        pushNotificationService.publish(businessUnit, payload);
+                        recordLockPublisher.publishLockMessage(businessUnit, payload);
                     }
 
                 } else {
@@ -898,7 +898,7 @@ public class WorkOrderController {
                 payload.setChangeEventNum(response.getWorkOrder().getChangeEventNum());
                 payload.setHoldStepOrder(response.getWorkOrder().getHoldStepOrder());
                 payload.setHoldStepOrderSub(response.getWorkOrder().getHoldStepOrderSub());
-                pushNotificationService.publish(req.getBusinessUnit(), payload);
+                recordLockPublisher.publishLockMessage(req.getBusinessUnit(), payload);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1080,7 +1080,7 @@ public class WorkOrderController {
                     payload.setChangeEventNum(workOrders.getChangeEventNum());
                     payload.setHoldStepOrder(workOrders.getHoldStepOrder());
                     payload.setHoldStepOrderSub(workOrders.getHoldStepOrderSub());
-                    pushNotificationService.publish(workOrders.getBusinessUnit(), payload);
+                    recordLockPublisher.publishLockMessage(workOrders.getBusinessUnit(), payload);
                 }
             }
         } catch (Exception e) {

@@ -133,7 +133,7 @@ import com.tiptech.tipqaservices.service.CorrectiveActionReportService;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.RecordLockPublisher;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -193,7 +193,7 @@ public class CorrectiveActionController {
     private ApprovalGroupService approvalGroupService;
     
     @Autowired
-    private PushNotificationService pushNotificationService;
+    private RecordLockPublisher recordLockPublisher;
 
     @Autowired
     private HttpSession httpSession;
@@ -604,7 +604,7 @@ public class CorrectiveActionController {
                 if (req != null && req.validate()) {
                     RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit(), false);
                     if (lockRes.isSuccess()) {
-                        pushNotificationService.publish("CA" + req.getCasn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                        recordLockPublisher.publishLockMessage("CA" + req.getCasn() + req.getBusinessUnit(), lockRes.getLockStatus());
                     } else {
                         response = new CaProcessResponseDTO();
                         response.setMessage("UNABLE_TO_GET_LOCK");
@@ -779,7 +779,7 @@ public class CorrectiveActionController {
                 if (aRequest != null && aRequest.validate()) {
                     response = recordLockingService.lockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
                     if (response.isSuccess()) {
-                        pushNotificationService.publish("CA" + aRequest.getLockSN() + aRequest.getBusinessUnit(), response.getLockStatus());
+                        recordLockPublisher.publishLockMessage("CA" + aRequest.getLockSN() + aRequest.getBusinessUnit(), response.getLockStatus());
                     }
                 }
             }else{
@@ -1776,7 +1776,7 @@ public class CorrectiveActionController {
                 if (req != null && req.validate()) {
                     RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit(), false);
                     if (lockRes.isSuccess()) {
-                        pushNotificationService.publish("CA" + req.getCasn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                        recordLockPublisher.publishLockMessage("CA" + req.getCasn() + req.getBusinessUnit(), lockRes.getLockStatus());
                     } else {
                         response = new BaseDTO();
                         response.setMessage("UNABLE_TO_GET_LOCK");
