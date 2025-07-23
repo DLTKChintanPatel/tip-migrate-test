@@ -12331,6 +12331,7 @@ SQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_CONNECTION_URL=Dangerous characters f
 SQL_SECURITY_EMPTY_OR_NULL_SERVICE_URL_PROVIDED=Empty or null service URL provided
 SQL_SECURITY_INVALID_SERVICE_URL_FORMAT=URL must start with 'http://' or 'https://' but starts with '%1%'
 SQL_SECURITY_INVALID_SERVICE_URL_PATTERN_FOR_TYPE=Expected pattern for %1% service but got: %2%
+
 SQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_SERVICE_URL=Dangerous characters found in service URL: %1%
 PRINT_SELECTED_IN_PROCESS_INSPECTIONS=Print Selected In-Process Inspection(s)
 PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY=Print All In-Process Inspections in Current Query
@@ -12341,3 +12342,7 @@ PRINT_LIST_OF_RECEIVING_INSPECTIONS_IN_QUERY=Print List of Receiving Inspections
 PRINT_SELECTED_RECEIVING_INSPECTIONS=Print Selected Receiving Inspection(s)
 IP_PROCESS=IP ProcessSQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_SERVICE_URL=Dangerous characters found in service URL: %1%MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_APPPROVAL_STATUS_UPDATE=One or more Plan Associated Records are in a locked state by another user so the Revision cannot Marked as Ready for Approval.\n\nSYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE=The %1% is a system generated code. Unable to remove record.
 INSERT_CRITERIA_MOUSE_HOVER=Manage Inserted Criteria
+
+SQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_SERVICE_URL=Dangerous characters found in service URL: %1%MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_APPPROVAL_STATUS_UPDATE=One or more Plan Associated Records are in a locked state by another user so the Revision cannot Marked as Ready for Approval.\n\nSYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE=The %1% is a system generated code. Unable to remove record.
+PRINT_All_ASSETS_IN_CURRENT_QUERY=Print All Assets in Current Query
+PRINT_LIST_OF_All_ASSETS_IN_CURRENT_QUERY=Print List of All Assets in Current Query

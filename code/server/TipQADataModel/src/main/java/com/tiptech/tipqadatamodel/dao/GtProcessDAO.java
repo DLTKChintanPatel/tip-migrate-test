@@ -19,6 +19,10 @@ import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dao.DynamicColumnManager;
+import com.tiptech.tipqadatamodel.enums.GtProcessColumns;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
@@ -39,9 +43,11 @@ import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static java.util.Objects.isNull;
 
 /**
@@ -56,6 +62,9 @@ public class GtProcessDAO extends BaseDAO {
     
     @Autowired
     private GtMasterDAO gtMasterDAO;
+    
+    @Autowired
+    private PaginationUtilDAO paginationUtilDAO;
     
     public List<GtProcessItemDTO> queryGtProcessList(List<String> buList, QueryOptionsDTO qOptions,
                                                      String statusOptions, String inspStatus, String inspType,
@@ -624,7 +633,7 @@ public class GtProcessDAO extends BaseDAO {
     }
 
     public List<GtCalRecord> getGtCalRecordList(List<String> toolNum, List<Long> gtsn, String businessUnit){
-        if (!isNull(gtsn)) {
+        if (!isNull(gtsn) && gtsn.size() > 0) {
             List<QueryCondition> conditions = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
             conditions.add(new QueryCondition(ConditionType.IN, "gtsn", gtsn));
@@ -643,5 +652,370 @@ public class GtProcessDAO extends BaseDAO {
             }
             return response;
         }
+    }
+    
+    public Map<Long, List<GtProcessItemDTO>> getGtProcessListForPagination(
+            List<String> buList, QueryOptionsDTO qOptions, String statusOptions, String inspStatus, 
+            String inspType, Boolean scheduledAssetsOnly, 
+            Map<String, String> loadOptions, Boolean exportingData, String rStatus) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Map<Long, List<GtProcessItemDTO>> resultMap = new HashMap<>();
+        List<GtProcessItemDTO> records = new ArrayList<>();
+        
+        // Extract pagination parameters
+        Long skipRows = 0L;
+        Long takeRows = 0L;
+        if (loadOptions != null && loadOptions.containsKey("skip")) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+        if (loadOptions != null && loadOptions.containsKey("take")) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        
+        // Handle sorting following NC pattern
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions != null && loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+        
+        // Handle filtering following NC pattern
+        String filterString = "";
+        if (loadOptions != null && loadOptions.containsKey("filter")) {
+            Map<String, Map<String,String>> columnMapping = GtProcessColumns.toMap();
+            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+        }
+        
+        List<SelectDTO> selects = qOptions.getSelects();
+        
+        // Update enum with custom fields like NC does
+        if (selects != null && selects.size() > 0) {
+            paginationUtilDAO.updateEnumWithCustomFields(selects);
+        }
+        
+        StringBuilder sql = new StringBuilder(8192);
+        
+        // Build main query with pagination support using CTE pattern
+        sql.append("WITH GT_PROCESS_PAGINATED AS ( ");
+        
+        // Use existing gtMasterSelect method (already includes SELECT DISTINCT)
+        gtMasterDAO.gtMasterSelect(sql);
+        sql.append(", \n");
+        sql.append("GT_CAL_RECORD.GTSN, \n");
+        sql.append("GT_CAL_RECORD.START_DATE, \n");
+        sql.append("GT_CAL_RECORD.COMPLETE_DATE, \n");
+        
+        // Add the conditional CAL_DUE_DATE logic from existing method
+        if(!StringHelper.isNullorEmpty(inspStatus) && "W".equals(inspStatus)) {
+            sql.append("GT_MASTER.CAL_DUE_DATE AS CR_CAL_DUE_DATE, \n");
+        } else {
+            sql.append("GT_CAL_RECORD.CAL_DUE_DATE AS CR_CAL_DUE_DATE, \n");
+        }
+        
+        sql.append("GT_CAL_RECORD.NEXT_CAL_DATE, \n");
+        sql.append("GT_CAL_RECORD.END_LOGINID, \n");
+        sql.append("GT_CAL_RECORD.V_NUMBER AS CR_V_NUMBER, \n");
+        sql.append("GT_CAL_RECORD.SITE_CODE AS CR_SITE_CODE, \n");
+        sql.append("GT_CAL_RECORD.CAL_COMPLETE, \n");
+        sql.append("GT_CAL_RECORD.PM_COMPLETE AS CR_PM_COMPLETE, \n");
+        sql.append("GT_CAL_RECORD.CERTIFICATE_NUM AS CR_CERTIFICATE_NUM, \n");
+        sql.append("GT_CAL_RECORD.CALIBRATION_COST AS CR_CALIBRATION_COST, \n");
+        sql.append("GT_CAL_RECORD.CAL_ADJ_REQ, \n");
+        sql.append("GT_CAL_RECORD.NCSN, \n");
+        sql.append("GT_CAL_RECORD.CAL_PASS_FAIL, \n");
+        sql.append("GT_CAL_RECORD.CAL_RECORD_MTSN, \n");
+        sql.append("GT_CAL_RECORD.ATTACHMENT_GRP AS REMARK_GRP, \n");
+        sql.append("GT_CAL_RECORD.STARTED_BY AS CAL_AUTHOR, \n");
+        sql.append("GT_CAL_RECORD.WHO_MODIFIED AS CAL_WHO_MODIFIED, \n");
+        sql.append("GT_CAL_RECORD.DATE_MODIFIED AS CAL_DATE_MODIFIED, \n");
+        sql.append("GT_CAL_RECORD.TEMPERATURE, \n");
+        sql.append("GT_CAL_RECORD.HUMIDITY, \n");
+        sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM, \n");
+        sql.append("G_VENDOR.V_NAME ");
+        
+        // Add PM fields conditionally like existing method
+        if(("P".equals(inspType) && ("W".equals(inspStatus) || "S".equals(inspStatus))) || "C".equals(inspType)) {
+            sql.append(", GT_PREVENT_MAINTENANCE.PM_TYPE, ");
+            sql.append("GT_PREVENT_MAINTENANCE.LAST_PM_DATE, ");
+            sql.append("GT_PREVENT_MAINTENANCE.NEXT_PM_DATE, ");
+            sql.append("GT_PREVENT_MAINTENANCE.PM_DUE_DATE, ");
+            sql.append("GT_PREVENT_MAINTENANCE.PM_STATUS AS PM_PM_STATUS, ");
+            sql.append("GT_PREVENT_MAINTENANCE.PM_COMPLETE, ");
+            sql.append("GT_PREVENT_MAINTENANCE.INTERVAL_TYPE, ");
+            sql.append("GT_PREVENT_MAINTENANCE.PM_INTERVAL_FREQUENCY, ");
+            sql.append("GT_PREVENT_MAINTENANCE.MAINTAINED_INT_OR_EXT, ");
+            sql.append("GT_PREVENT_MAINTENANCE.COMM_REF_NUM AS CR_COMM_REF_NUM, ");
+            sql.append("GT_PREVENT_MAINTENANCE.GT_PM_SN ");
+        } else if (inspType != null) {
+            sql.append(", GT_PREVENT_MAINTENANCE_HIST.PM_TYPE, ");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.LAST_PM_DATE, ");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.NEXT_PM_DATE, ");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_DUE_DATE, ");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_STATUS AS PM_PM_STATUS, ");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_COMPLETE, ");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.INTERVAL_TYPE, ");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_INTERVAL_FREQUENCY, ");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.MAINTAINED_INT_OR_EXT, ");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.COMM_REF_NUM AS CR_COMM_REF_NUM, ");
+            sql.append("GT_PREVENT_MAINTENANCE_HIST.GT_PM_SN ");
+        }
+        
+        // Add custom select fields
+        for(SelectDTO s : selects) {
+            sql.append(", ");
+            sql.append(s.getDbField());
+            sql.append(" AS ");
+            sql.append(s.getSelectAs());
+        }
+        
+        sql.append(" FROM GT_MASTER ");
+        
+        // Copy all the JOIN logic from existing queryGtProcessList method
+        sql.append("LEFT JOIN GT_CAL_RECORD ON (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) ");
+        sql.append("AND (GT_MASTER.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT) ");
+        
+        if("W".equals(inspStatus)) {
+            sql.append("AND (GT_CAL_RECORD.GTSN = 0) ");
+        }
+        
+        sql.append("LEFT JOIN GT_PREVENT_MAINTENANCE ON (GT_MASTER.TOOL_NUM = GT_PREVENT_MAINTENANCE.TOOL_NUM) ");
+        sql.append("AND (GT_MASTER.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE.BUSINESS_UNIT) ");
+        
+        if("C".equals(inspType)) {
+            sql.append("AND (1 = 2) ");
+        } else if(!"W".equals(inspStatus)) {
+            sql.append("AND (GT_CAL_RECORD.GTSN = GT_PREVENT_MAINTENANCE.GTSN) ");
+        }
+        
+        sql.append("LEFT JOIN G_VENDOR ON (GT_CAL_RECORD.V_NUMBER = G_VENDOR.V_NUMBER) ");
+        sql.append("AND (G_VENDOR.BUSINESS_UNIT IN ( :buList )) ");
+        
+        // Add joins from qOptions
+        for(String join : qOptions.getJoins()) {
+            sql.append(join);
+            sql.append(" ");
+        }
+        
+        // Copy WHERE logic from existing method
+        sql.append("WHERE GT_MASTER.BUSINESS_UNIT = :busUnit ");
+        sql.append("AND GT_MASTER.R_STATUS = :rStatus ");
+        
+        // Add scheduled assets filter
+        if (Boolean.TRUE.equals(scheduledAssetsOnly)) {
+            if ("C".equals(inspType)) {
+                if(!StringHelper.isNullorEmpty(inspStatus) && "W".equals(inspStatus)) {
+                    sql.append("AND GT_MASTER.CAL_DUE_DATE IS NOT NULL ");
+                } else {
+                    sql.append("AND GT_CAL_RECORD.CAL_DUE_DATE IS NOT NULL ");
+                }
+            } else {
+                sql.append("AND GT_PREVENT_MAINTENANCE.PM_DUE_DATE IS NOT NULL ");
+            }
+        }
+        
+        // Add status options
+        if(StringUtils.isNotEmpty(statusOptions)) {
+            sql.append(statusOptions);
+        }
+        
+        // Add criteria from qOptions
+        for(String crit : qOptions.getCriteria()) {
+            sql.append(crit);
+            sql.append(" ");
+        }
+        
+        // Add filter string if present
+        if (!StringHelper.isNullorEmpty(filterString)) {
+            sql.append(" AND (").append(filterString).append(") ");
+        }
+        
+        sql.append(") ");
+        
+        // Final SELECT with total count using window function
+        sql.append("SELECT GT_PROCESS_PAGINATED.*, COUNT(*) OVER () AS TotalCount ");
+        sql.append("FROM GT_PROCESS_PAGINATED ");
+        
+        // Add sorting following NC pattern
+        if (isListNullOrEmpty(sortOptions)) {
+            sql.append("ORDER BY TOOL_NUM ");
+        } else {
+            for (int i = 0; i < sortOptions.size(); i++) {
+                String sortSelector = sortOptions.get(i).getLeft();
+                String sortOrder = sortOptions.get(i).getRight();
+                Map<String, String> columnInfo = GtProcessColumns.getMappedColumn(sortSelector);
+                if (columnInfo == null) {
+                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                }
+                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "GT_PROCESS_PAGINATED", i == 0));
+                sql.append(" ");
+            }
+        }
+        
+        // Add pagination if not exporting
+        if (exportingData == null || !exportingData) {
+            sql.append(" OFFSET :skipRows ROWS ");
+            if (takeRows > 0) {
+                sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
+            }
+        }
+        
+        logger.debug("getGtProcessListForPagination: " + sql.toString());
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        // Set parameters
+        query.setParameter("busUnit", buList.get(0));
+        query.setParameter("rStatus", rStatus);
+        query.setParameterList("buList", buList);
+        
+        // Set pagination parameters
+        if (exportingData == null || !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if (takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+        
+        // Set other parameters from qOptions
+        Map<String, List> vars = qOptions.getLists();
+        for(String key : vars.keySet()) {
+            query.setParameterList(key, vars.get(key));
+        }
+        Map<String, Date> dates = qOptions.getDates();
+        for(String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+        
+        List<Object[]> queryResponse = query.list();
+        Long totalCount = 0L;
+        
+        // Process results using existing logic from queryGtProcessList
+        for(Object[] item : queryResponse) {
+            GtProcessItemDTO dto = new GtProcessItemDTO();
+            int idx = gtMasterDAO.masterLoad(item, 0, dto);
+            idx++;
+            dto.setGtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+            idx++;
+            dto.setStartDate(item[idx] != null ? (Date)item[idx] : null);
+            idx++;
+            dto.setCompleteDate(item[idx] != null ? (Date)item[idx] : null);
+            idx++;
+            dto.setCrCalDueDate(item[idx] != null ? (Date)item[idx] : null);
+            idx++;
+            dto.setNextCalDate(item[idx] != null ? (Date)item[idx] : null);
+            idx++;
+            dto.setEndLoginid((String)item[idx]);
+            idx++;
+            dto.setvNumber((String)item[idx]);
+            idx++;
+            dto.setCrSiteCode((String)item[idx]);
+            idx++;
+            dto.setCalComplete((String)item[idx]);
+            idx++;
+            dto.setCrPmComplete((String)item[idx]);
+            idx++;
+            dto.setCrCertificateNum((String)item[idx]);
+            idx++;
+            dto.setCrCalibrationCost(item[idx] != null ? (BigDecimal)item[idx] : null);
+            idx++;
+            dto.setCalAdjReq((String)item[idx]);
+            idx++;
+            dto.setNcsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+            idx++;
+            dto.setCalPassFail((String)item[idx]);
+            idx++;
+            dto.setCalRecordMtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+            idx++;
+            dto.setRemarkGrp(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+            idx++;
+            dto.setCalAuthor((String)item[idx]);
+            idx++;
+            dto.setCalWhoModified((String)item[idx]);
+            idx++;
+            dto.setCalDateModified(item[idx] != null ? (Date)item[idx] : null);
+            idx++;
+            dto.setTemperature(item[idx] != null ? (BigDecimal)item[idx] : null);
+            idx++;
+            dto.setHumidity(item[idx] != null ? (BigDecimal)item[idx] : null);
+            idx++;
+            dto.setCalCommRefNum((String)item[idx]);
+            idx++;
+            dto.setvName((String)item[idx]);
+            idx++;
+            
+            // Handle PM fields like existing method
+            if(item.length > 145) {
+                dto.setPmType((String) item[idx]);
+                idx++;
+                dto.setLastPmDate(item[idx] != null ? (Date) item[idx] : null);
+                idx++;
+                dto.setNextPmDate(item[idx] != null ? (Date) item[idx] : null);
+                idx++;
+                dto.setPmDueDate(item[idx] != null ? (Date) item[idx] : null);
+                idx++;
+                dto.setPmStatus((String) item[idx]);
+                idx++;
+                dto.setPmComplete((String) item[idx]);
+                idx++;
+                dto.setIntervalType((String) item[idx]);
+                idx++;
+                dto.setPmIntervalFrequency(item[idx] != null ? (BigDecimal) item[idx] : null);
+                idx++;
+                dto.setMaintainedIntOrExt((String) item[idx]);
+                idx++;
+                dto.setCrCommRefNum((String) item[idx]);
+                idx++;
+                dto.setGtPmSn(item[idx] != null ? ((BigDecimal) item[idx]).longValue() : null);
+
+                // Handle additional fields
+                List<CustomDataDTO> addFields = new ArrayList<>();
+                if (selects != null && selects.size() > 0) {
+                    for (SelectDTO s : selects) {
+                        idx++;
+                        CustomDataDTO data = new CustomDataDTO();
+                        data.setName(s.getSelectAs());
+                        data.setDisplayName(s.getDisplayKey());
+                        data.setCustomValue(item[idx]);
+                        addFields.add(data);
+                    }
+                }
+                dto.setAdditionalFields(addFields);
+                
+                // Get total count from last column (before the TotalCount column we added)
+                int totalCountIdx = item.length - 1;
+                if (totalCount == 0L && item[totalCountIdx] != null) {
+                    Object countValue = item[totalCountIdx];
+                    if (countValue instanceof BigDecimal) {
+                        totalCount = ((BigDecimal)countValue).longValue();
+                    } else if (countValue instanceof Integer) {
+                        totalCount = ((Integer)countValue).longValue();
+                    } else if (countValue instanceof Long) {
+                        totalCount = (Long)countValue;
+                    } else {
+                        totalCount = Long.valueOf(countValue.toString());
+                    }
+                }
+            } else {
+                // Get total count for simpler case
+                int totalCountIdx = item.length - 1;
+                if (totalCount == 0L && item[totalCountIdx] != null) {
+                    Object countValue = item[totalCountIdx];
+                    if (countValue instanceof BigDecimal) {
+                        totalCount = ((BigDecimal)countValue).longValue();
+                    } else if (countValue instanceof Integer) {
+                        totalCount = ((Integer)countValue).longValue();
+                    } else if (countValue instanceof Long) {
+                        totalCount = (Long)countValue;
+                    } else {
+                        totalCount = Long.valueOf(countValue.toString());
+                    }
+                }
+            }
+            
+            records.add(dto);
+        }
+        
+        resultMap.put(totalCount, records);
+        return resultMap;
     }
 }

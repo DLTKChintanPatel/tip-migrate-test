@@ -745,7 +745,8 @@ export class DashboardService {
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
-                                    "queryType": "dashboard"
+                                    "queryType": "dashboard",
+                                    "respForAppr": options.data.loginid
                                 };
                                 let navigateToState = 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist';
                                 params["menuAccessMap"] = 'SFEfrmManufacturingPlan822';
@@ -1906,7 +1907,8 @@ export class DashboardService {
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
-                                    "queryType": "dashboard"
+                                    "queryType": "dashboard",
+                                    "respForAppr": options.data.approvalGroup
                                 };
                                 let navigateToState = 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist';
                                 params["menuAccessMap"] = 'SFEfrmManufacturingPlan822';

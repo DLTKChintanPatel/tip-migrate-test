@@ -19,6 +19,7 @@ import { QueryParamsType } from '../../../tipBasicComponents/query-builder/query
 import { MdManufacturingPlanComponent } from '../mdManufacturingPlan.component';
 import DataSource from 'devextreme/data/data_source';
 import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommon.controller';
+import { MfgPlanforDashboardRequestDTO } from 'src/sm_client/app/common/dataservice/dto/MfgPlanforDashboardRequestDTO.model';
 @Component({
 	selector: 'md-manufacturing-plan-list',
     templateUrl: './mdManufacturingPlanList.html'
@@ -127,8 +128,9 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     }
 
     qeueryFromDashboard() {
-        let params = {
-            "businessUnit": this.userData.businessUnit
+        let params: MfgPlanforDashboardRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "respForAppr": this.stateParams.data.params.respForAppr
         };
         this.mdManufacturingPlanListService.getManufacturingPlanForDashboard(params).subscribe(res => {
             if (res.message) {
