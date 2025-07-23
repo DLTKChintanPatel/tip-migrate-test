@@ -2694,6 +2694,11 @@ public class NonconformanceService {
             long ncPkTemp = 0;
             BigDecimal previousNcQtyNc = BigDecimal.ZERO;
             String wasNcNonserial = null;
+            // Store original hold operation codes for preserving during updates
+            String originalHoldOperationCode = null;
+            Long originalHoldStepOrder = null;
+            Long originalHoldStepOrderSub = null;
+
             if(req.isIsNcCreating()){
                 ncRecord = new Nonconform();
             } else if(req.isIsNcUpdating()){
@@ -2707,6 +2712,12 @@ public class NonconformanceService {
                     previousResp = ncRecord.getNcWhoResp();
                     previousStatus = ncRecord.getNcStatus();
                     ncPkTemp = ncRecord.getNonconformPk();
+
+                    // Store original hold operation codes before BeanUtils.copyProperties overwrites them
+                    // This preserves the original step where NC was created for red shading
+                    originalHoldOperationCode = ncRecord.getHoldOperationCode();
+                    originalHoldStepOrder = ncRecord.getHoldStepOrder();
+                    originalHoldStepOrderSub = ncRecord.getHoldStepOrderSub();
                     previousNcQtyNc = ncRecord.getNcQtyNc();
                     request.setRevision(ncRecord.getRevision()+1);
                 }
@@ -2756,6 +2767,14 @@ public class NonconformanceService {
                 }
 
                 this.initializeOrUpdateNc(req, ncRecord, ncType);
+
+                // Restore original hold operation codes during NC updates to preserve original step for red shading
+                if(req.isIsNcUpdating() && !isNullorEmpty(originalHoldOperationCode)) {
+                    ncRecord.setHoldOperationCode(originalHoldOperationCode);
+                    ncRecord.setHoldStepOrder(originalHoldStepOrder);
+                    ncRecord.setHoldStepOrderSub(originalHoldStepOrderSub);
+                }
+
                 if(ncPkTemp != 0){
                     ncRecord.setNonconformPk(ncPkTemp);
                 }
@@ -6156,10 +6175,16 @@ public class NonconformanceService {
             scrapQty = scrapQty.add(BigDecimal.valueOf( destroyedSerials.size() ));
         }
 
+        // Move variable declarations here so they're available for NCR quantity calculation
+        String modLinkFrom = (!isNullorEmpty(ncRecord.getModLinkFrom())) ? ncRecord.getModLinkFrom() : "";
+        String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
+        long stepOrder = (ncRecord.getStepOrder() != null) ? ncRecord.getStepOrder() : 0L;
+        long stepOrderSub = (ncRecord.getStepOrderSub() != null) ? ncRecord.getStepOrderSub() : 0L;
+
+        List<NcSerialMaster> serialMaster = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         if("T".equals(ncRecord.getNcSerials())) {
             List<NcSerialMaster> mrbSerialMaster = nonconformanceDAO.getSerialByTransactSn(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), mrbTransactSn);
             //Serial
-            List<NcSerialMaster> serialMaster = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
             List<String> serials = serialMaster.stream().map(serialR -> serialR.getSn()).collect(Collectors.toList());
             if(!mrbSerialMaster.isEmpty() && serials != null && !serials.isEmpty()) {
                 Map<String, NcSerialMaster> mrbSerialMasterBySerial = mrbSerialMaster.stream().collect(Collectors.toMap(NcSerialMaster::getSn, Function.identity()));
@@ -6189,10 +6214,6 @@ public class NonconformanceService {
             qtyNcr = qtyNcr.subtract(ncRecord.getNcQtyNc());
         }
 
-        String modLinkFrom = (!isNullorEmpty(ncRecord.getModLinkFrom())) ? ncRecord.getModLinkFrom() : "";
-        String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
-        long stepOrder = (ncRecord.getStepOrder() != null) ? ncRecord.getStepOrder().longValue() : 0L;
-        long stepOrderSub = (ncRecord.getStepOrderSub() != null) ? ncRecord.getStepOrderSub().longValue() : 0L;
         if (("".equals(modLinkFrom) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) //Splitting code for better visibility
                 && ((!scrapQty.equals(BigDecimal.ZERO)) || (!qtyNcr.equals(BigDecimal.ZERO))) // previously it was just checking scrapQty. But as we also updating qtyNcr, so if any of them not Zero then proceed
                 && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
@@ -8517,21 +8538,28 @@ public class NonconformanceService {
 //            }
 //        }
 
+        // Create a map to store serials for each closure letter
+        Map<String, List<SerialDTO>> closureLetterSerialsMap = new HashMap<>();
+
+        // First, add all IP serials to the serialList
         for (SerialDTO ipSerial : ipResponse.getSerialList()) {
-            //Add all ip serial numbers to serialList -- This will give us correct calculation when updating ip
             SerialNumberSaveDTO temp = new SerialNumberSaveDTO(ipSerial.getSerialNum(),
                     ipSerial.getMrpStatus(), ipSerial.getIpTransactSn(), ipSerial.getLotCode(),
                     ipSerial.getHeatCode(), ipSerial.getDateCode(), ipSerial.getIpTransactPk());
-            temp.setQuantity(ipSerial.getQuantity()); // To preserve IP Serial record's quantity when closing IP Linked NC
+            temp.setQuantity(ipSerial.getQuantity());
 
-            //Find all matching serial numbers that exist in NC
+            //Find all matching serial numbers that exist in NC and update their disposition
             for (NcSerialDataDTO serial : ncSerialClsList) {
-                NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit(), buList);
                 if (checkIfNcSerialMatchWithIpTransact(serial, ipSerial)) {
+                    NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serial.getNcLetter(), serial.getLineNumber(), serial.getBusinessUnit(), buList);
                     temp.setMrpStatus(lineD.getMrpDisCode());
+                    // Create the key for the map using NC letter and line number
+                    String key = serial.getNcLetter() + "_" + serial.getLineNumber();
+                    // Add to map
+                    closureLetterSerialsMap.computeIfAbsent(key, k -> new ArrayList<>()).add(ipSerial);
+                    break;
                 }
             }
-            // Add Serial to List
             serialList.add(temp);
         }
 
@@ -8541,13 +8569,19 @@ public class NonconformanceService {
         List<NclineCls> ncClsList = nonconformanceLineDAO.getOrderedNCLineClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
         //List<NcLineDataDTO> nclineDList = nonconformanceLineDAO.getOrderedNCLineDispositions(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
         for(NclineCls tempLine : ncClsList) {
+            String tempLineKey = tempLine.getNcLetter() + "_" + tempLine.getLineNumber();
             if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
                 NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit(), buList);
                 if(lineD != null && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
                     switch( lineD.getMrpDisCode() ) {
                         case "A": //Accept
-                            ipResponse.getIpRec().setQtyAccepted(ipResponse.getIpRec().getQtyAccepted() != null ? ipResponse.getIpRec().getQtyAccepted().add(tempLine.getPhysicalQty()):tempLine.getPhysicalQty());
+                            if(!serialList.isEmpty()) {
+                                ipResponse.getIpRec().setQtyAccepted(ipResponse.getIpRec().getQtyAccepted() != null ? ipResponse.getIpRec().getQtyAccepted().add(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size())) : new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
+                                ncrQty = ncrQty.subtract(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
+                            } else {
+                                ipResponse.getIpRec().setQtyAccepted(ipResponse.getIpRec().getQtyAccepted() != null ? ipResponse.getIpRec().getQtyAccepted().add(tempLine.getPhysicalQty()) : tempLine.getPhysicalQty());
                             ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
+                            }
                             break;
                         case "D": //Destroyed
                             break;
@@ -8558,14 +8592,76 @@ public class NonconformanceService {
                         case "R": //RTV
                             break;
                         case "S": //Scrap
-                            ipResponse.getIpRec().setQtyScrap(ipResponse.getIpRec().getQtyScrap() != null ? ipResponse.getIpRec().getQtyScrap().add(tempLine.getPhysicalQty()):tempLine.getPhysicalQty());
+                            if(!serialList.isEmpty()) {
+                                ipResponse.getIpRec().setQtyScrap(ipResponse.getIpRec().getQtyScrap() != null ? ipResponse.getIpRec().getQtyScrap().add(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size())) : new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
+                                ncrQty = ncrQty.subtract(new BigDecimal(closureLetterSerialsMap.get(tempLineKey).size()));
+                            } else {
+                                ipResponse.getIpRec().setQtyScrap(ipResponse.getIpRec().getQtyScrap() != null ? ipResponse.getIpRec().getQtyScrap().add(tempLine.getPhysicalQty()) : tempLine.getPhysicalQty());
                             ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
+                            }
                             break;
                         case "T": //Temporary
                             break;
                         default:
                             break;
         }
+                }
+            }
+        }
+
+        // Only add additional NC serials under specific conditions:
+        // NC record's modLinkSn != IP record AND Op Code + Step Order + Step Order Sub != IP record
+        boolean shouldAddAdditionalSerials = false;
+
+        // Check if NC was moved from original operation step
+        if (nonconformRec.getModLinkSn() != null && ipResponse.getIpRec() != null && 
+            ipResponse.getSerialList() != null && !ipResponse.getSerialList().isEmpty() &&
+            ncSerialClsList != null && !ncSerialClsList.isEmpty()) {
+            // Get the original operation step info from the NC record
+            String ncOperationCode = nonconformRec.getHoldOperationCode();
+            Long ncStepOrder = nonconformRec.getHoldStepOrder();
+            Long ncStepOrderSub = nonconformRec.getHoldStepOrderSub();
+
+            // Get the current IP record operation step info
+            String ipOperationCode = ipResponse.getIpRec().getOperationCode();
+            Long ipStepOrder = ipResponse.getIpRec().getStepOrder();
+            Long ipStepOrderSub = ipResponse.getIpRec().getStepOrderSub();
+
+            // Condition: Check if NC operation step is different from IP operation step
+            if (ncOperationCode != null && ncStepOrder != null && ncStepOrderSub != null) {
+                if (!ncOperationCode.equals(ipOperationCode) || !ncStepOrder.equals(ipStepOrder) || !ncStepOrderSub.equals(ipStepOrderSub)) {
+                    shouldAddAdditionalSerials = true;
+                }
+            }
+        }
+
+        // Only add additional NC serials if conditions are met
+        if (shouldAddAdditionalSerials) {
+            for (NcSerialDataDTO ncSerial : ncSerialClsList) {
+                boolean foundInIpSerials = false;
+
+                // Check if this NC serial is already included via IP serials
+                for (SerialDTO ipSerial : ipResponse.getSerialList()) {
+                    if (checkIfNcSerialMatchWithIpTransact(ncSerial, ipSerial)) {
+                        foundInIpSerials = true;
+                        break;
+                    }
+                }
+
+                // If not found in IP serials, add it to serialList
+                if (!foundInIpSerials) {
+                    NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), ncSerial.getNcLetter(), ncSerial.getLineNumber(), nonconformRec.getBusinessUnit(), buList);
+
+                    // Use the constructor with 3 parameters and set additional properties manually
+                    long ipTransactSn = ncSerial.getModLinkTransactSn() != null ? ncSerial.getModLinkTransactSn() : 0L;
+                    SerialNumberSaveDTO temp = new SerialNumberSaveDTO(ncSerial.getSn(),
+                            lineD.getMrpDisCode(), ipTransactSn);
+                    temp.setLotCode(ncSerial.getLotCode());
+                    temp.setHeatCode(ncSerial.getHeatCode());
+                    temp.setDateCode(ncSerial.getDateCode());
+                    temp.setQuantity(ncSerial.getQuantity());
+
+                    serialList.add(temp);
                 }
             }
         }
@@ -8598,6 +8694,7 @@ public class NonconformanceService {
                 );
         inspectionRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
         inspectionRequest.setIpCompletingFromLinkedNcClosing(true);
+        inspectionRequest.setNcsn(nonconformRec.getNcsn());
         SaveInspectionRowRequestDTO inspectionResponse = inspectionService.saveInspectionRow(inspectionRequest, isFromInterface);
         if(inspectionRequest.isIsCompleting()) {
             createSpcSessionAfterCompletingIpFromNc(ipResponse);
@@ -8607,6 +8704,10 @@ public class NonconformanceService {
             ipRecord = inspectionDAO.getIpRecord(inspectionRequest.getBusinessUnit(), inspectionRequest.getIpsn() );
             if ("T".equals(ipType.getCreateSnTransRecord())) {
                 for ( SerialNumberSaveDTO serialNumberSaveDTO : inspectionRequest.getSerialNumbers() ) {
+                    // Skip processing if ipTransactSn is null or 0L
+                    if (serialNumberSaveDTO.getIpTransactSn() == 0L) {
+                        continue;
+                    }
                     IpTransact ipTransact = transactionDAO.getIpTransact(inspectionRequest.getBusinessUnit(), serialNumberSaveDTO.getIpTransactSn() );
                     SnTransHist snTransHist = snProcDAO.getRecentSNTransactionFromHistSerialized(ipRecord.getWorkOrder(), ipRecord.getOperationCode(), ipRecord.getStepOrder(),
                             ipRecord.getStepOrderSub(), ipTransact.getSerialNum(), ipRecord.getBusinessUnit());
