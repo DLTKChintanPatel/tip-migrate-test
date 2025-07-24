@@ -267,6 +267,8 @@ public class PaginationUtilDAO extends BaseDAO {
             } else {
                 filterValue = filterValueNode.asText();
             }
+        } else if (filterValueNode.isBoolean()) {
+            filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
         } else if (dateUtils.isValidDate(filterValueNode.asText())) {
             // Handle date values
             String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
