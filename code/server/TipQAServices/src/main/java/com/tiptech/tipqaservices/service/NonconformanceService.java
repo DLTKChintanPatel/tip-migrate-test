@@ -8504,6 +8504,26 @@ public class NonconformanceService {
                 );
     }
 
+    private boolean checkIfNcSerialMatchWithSnTransCurr(NcSerialDataDTO ncSerial, SnTransCurr snTransCurr) {
+        // Check if serial number matches
+        if (ncSerial.getSn() != null && ncSerial.getSn().equals(snTransCurr.getSerialnum())) {
+            return true;
+        }
+
+        // For non-serialized parts, check lot code, date code, and heat code
+        if (ncSerial.getSn() == null && 
+            (ncSerial.getLotCode() != null || ncSerial.getDateCode() != null || ncSerial.getHeatCode() != null)) {
+
+            boolean lotCodeMatches = (ncSerial.getLotCode() == null || ncSerial.getLotCode().equals(snTransCurr.getLotCode()));
+            boolean dateCodeMatches = (ncSerial.getDateCode() == null || ncSerial.getDateCode().equals(snTransCurr.getDateCode()));
+            boolean heatCodeMatches = (ncSerial.getHeatCode() == null || ncSerial.getHeatCode().equals(snTransCurr.getHeatCode()));
+
+            return lotCodeMatches && dateCodeMatches && heatCodeMatches;
+        }
+
+        return false;
+    }
+
     private String doIpModLinkClose(Nonconform nonconformRec, boolean isFromInterface, NcProcessToNextStatusResponseDTO res) throws Exception{
         String response = new String();
         List<String> buList = businessUnitService.getBusinessUnitList(nonconformRec.getBusinessUnit());
@@ -9613,8 +9633,43 @@ public class NonconformanceService {
         BigDecimal scrapQty = BigDecimal.ZERO;
         //need to update per disposition code
         List<NclineCls> ncClsList = nonconformanceLineDAO.getOrderedNCLineClosures(ncRec.getNcsn(), ncRec.getBusinessUnit());
+        List<NcSerialDataDTO> ncSerialClsList = nonconformanceLineDAO.getOrderedNCSerialClosures(ncRec.getNcsn(), ncRec.getBusinessUnit());
+
+        // Get SnTransCurr records for this NC using workOrder, businessUnit and ncsn
+        List<SnTransCurr> snTransCurrList = snProcDAO.getSNTransCurrRecordsForNC(ncRec.getWorkOrder(), ncRec.getBusinessUnit(), ncRec.getNcsn());
+
+        // Create a map to store serials for each closure letter (only for S-type operation steps)
+        Map<String, List<String>> closureLetterSerialsMap = new HashMap<>();
+
+        // Create a list to store newly added serials that don't match with any SnTransCurr record
+        List<String> newlyAddedSerials = new ArrayList<>();
+
+        // Populate closureLetterSerialsMap using nested loop system
+        if (ncSerialClsList != null && !ncSerialClsList.isEmpty() && snTransCurrList != null && !snTransCurrList.isEmpty()) {
+            // Outer loop: iterate through NC serial closures
+            for (NcSerialDataDTO serial : ncSerialClsList) {
+                boolean foundMatch = false;
+                // Inner loop: iterate through SnTransCurr records
+                for (SnTransCurr snTransCurr : snTransCurrList) {
+                    // Check if both serials match (now passing individual objects)
+                    if (checkIfNcSerialMatchWithSnTransCurr(serial, snTransCurr)) {
+                        // Create the key for the map using NC letter and line number
+                        String key = serial.getNcLetter() + "_" + serial.getLineNumber();
+                        // Add to map - only including serials that match with specific SnTransCurr records
+                        closureLetterSerialsMap.computeIfAbsent(key, k -> new ArrayList<>()).add(serial.getSn());
+                        foundMatch = true;
+                        break; // Exit inner loop once match is found
+                    }
+                }
+                // Only add to newlyAddedSerials if no match was found with any SnTransCurr record
+                if (!foundMatch && !newlyAddedSerials.contains(serial.getSn())) {
+                    newlyAddedSerials.add(serial.getSn());
+                }
+            }
+        }
 
         for(NclineCls tempLine : ncClsList) {
+            String tempLineKey = tempLine.getNcLetter() + "_" + tempLine.getLineNumber();
             if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
                 NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(ncRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit(), businessUnitList);
                 if(lineD != null){
@@ -9633,8 +9688,11 @@ public class NonconformanceService {
                                             snHist.setDefectQty(0L);
                                             snProcService.writeSnTestInspectRecord(snHist, isFromInterface);
                                         }
-                                        ncrQty = ncrQty.subtract(BigDecimal.ONE);
-                                        accQty = accQty.add(BigDecimal.ONE);
+                                        if (closureLetterSerialsMap.containsKey(tempLineKey) && 
+                                            closureLetterSerialsMap.get(tempLineKey).contains(serialRec.getSn())) {
+                                            ncrQty = ncrQty.subtract(BigDecimal.ONE);
+                                            accQty = accQty.add(BigDecimal.ONE);
+                                        }
                                     }
                                 }
                             } else {
@@ -9670,8 +9728,11 @@ public class NonconformanceService {
                                     //check for other open NC's
                                     List<Nonconform> openNcList = nonconformanceDAO.getRemainingOpenNcPerSerial(ncRec.getNcsn(), serialRec.getSn(), ncRec.getBusinessUnit());
                                     if(openNcList == null || openNcList.size() == 0) {
-                                        ncrQty = ncrQty.subtract(BigDecimal.ONE);
-                                        scrapQty = scrapQty.add(BigDecimal.ONE);
+                                        if (closureLetterSerialsMap.containsKey(tempLineKey) &&
+                                                closureLetterSerialsMap.get(tempLineKey).contains(serialRec.getSn())) {
+                                            ncrQty = ncrQty.subtract(BigDecimal.ONE);
+                                            scrapQty = scrapQty.add(BigDecimal.ONE);
+                                        }
                                     }
                                 }
                             } else {
@@ -9688,9 +9749,11 @@ public class NonconformanceService {
             }
         }
 
-        // update w/o
-        woCloseUtilService.updateWOAndWOOperationStepRecords(ncRec.getWorkOrder(), ncRec.getBusinessUnit(), "", ncRec.getOperationCode(),
-                ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), isFromInterface, false );
+        // update w/o using method that accepts separated serial counts
+        woCloseUtilService.updateWOAndWOOperationStepRecordsWithSeparatedCounts(ncRec.getWorkOrder(), ncRec.getBusinessUnit(),
+                "", snTransCurrList.get(0).getLastOperation(), snTransCurrList.get(0).getStepOrder(),
+                snTransCurrList.get(0).getStepOrderSub(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(),
+                dateUtils.getCurrentUTCDate(), isFromInterface, false, ncRec.getNcsn(), newlyAddedSerials.size());
 
         return response;
     }
