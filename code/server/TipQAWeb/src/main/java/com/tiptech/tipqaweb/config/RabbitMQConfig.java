@@ -37,8 +37,6 @@ public class RabbitMQConfig {
     
     private final AtomicBoolean queueInitialized = new AtomicBoolean(false);
     private final AtomicBoolean isReconnecting = new AtomicBoolean(false);
-    private final AtomicReference<AmqpAdmin> adminReference = new AtomicReference<>();
-    private final AtomicReference<ConnectionFactory> connectionFactoryReference = new AtomicReference<>();
 
     @Value("${rabbitmq.host:localhost}")
     private String rabbitHost;
@@ -138,9 +136,7 @@ public class RabbitMQConfig {
                     }
                 });
             }
-            
-            // Store admin reference for reconnection
-            adminReference.set(admin);
+
             
             logger.info("Configured RabbitAdmin with connection listeners and queue initialization");
             return admin;
@@ -196,7 +192,7 @@ public class RabbitMQConfig {
     public void forceConnectionCreation() {
         try {
             // Get the SAME ConnectionFactory instance that AmqpAdmin uses
-            ConnectionFactory connectionFactory = connectionFactoryReference.get();
+            ConnectionFactory connectionFactory = rabbitConnectionFactory();
             if (connectionFactory == null) {
                 logger.warn("Connection factory reference is null during forceConnectionCreation - skipping");
                 return;
@@ -282,6 +278,10 @@ public class RabbitMQConfig {
             try {
                 // Get the SAME connection factory instance that AmqpAdmin uses
                 ConnectionFactory connectionFactory = rabbitConnectionFactory();
+                if (connectionFactory == null) {
+                    logger.error("Connection factory reference is null - cannot attempt reconnection");
+                    return;
+                }
                 
                 // Clear any cached connections that might be stale
                 if (connectionFactory instanceof CachingConnectionFactory) {
