@@ -1478,7 +1478,7 @@ public class QueryService {
         return response;
     }
 
-//    TODO: OLD CODE: will be removed after testing.
+//    TODO: OLD CODE: will be removed after the ticket is resolved
 //    public String queryNOP(String relation) {
 //        // Previously this function was succeding for AND relation and preventing success for OR relation
 //        // This created discrepancy when querying on the same field with different relation.

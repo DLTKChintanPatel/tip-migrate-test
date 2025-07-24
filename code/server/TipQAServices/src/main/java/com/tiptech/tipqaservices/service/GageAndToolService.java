@@ -10,8 +10,6 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
-import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import com.tiptech.tipqadatamodel.util.PaginationTestUtil;
 import com.tiptech.tipqadatamodel.enums.PostProcessingFieldMapping;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
@@ -906,7 +904,7 @@ public class GageAndToolService {
         return optMap;
     }
 
-//    TODO: Old Code: will be removed after testing.
+//    TODO: Old Code: will be removed after the ticket is resolved
 //    public GtAssetTransactionsResponseDTO queryAssetTrans(QueryRequestDTO req) throws Throwable {
 //        GtAssetTransactionsResponseDTO response = new GtAssetTransactionsResponseDTO();
 //
@@ -976,8 +974,7 @@ public class GageAndToolService {
 //        // The query result list now holds data from all transaction tables. This means if a query field is absent on a table,
 //        // we get all records that matches the current business unit and other join conditions.
 //        // Post processing based on the query field is required in such cases to properly show the query result.
-//        String executedSql = gtTransactionsDAO.getUnifiedTransactionSql(optMap, sb.toString());
-//        List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(req, interim, qOptions, executedSql, buList, optMap);
+//        List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(interim, qOptions);
 //        if (max > 0 && postProcssedResult.size() > max) {
 //            postProcssedResult.subList(max, postProcssedResult.size()).clear();
 //        }
@@ -1017,10 +1014,9 @@ public class GageAndToolService {
         return response;
     }
 
-//    TODO: Old Code: will be removed after testing.
-//    Post process GT Asset Transaction Query for query fields not common to all transaction tables.
-//    public List<GtTransRecordDTO> postProcessQueryAssetTrans(QueryRequestDTO req, List<GtTransRecordDTO> preprocessedResults, QueryOptionsDTO qOptions, String executedSql, List<String> buList, Map<String, QueryOptionsDTO> optMap) throws Throwable {
-//
+//    TODO: Old Code: will be removed after the ticket is resolved
+//    //Post process GT Asset Transaction Query for query fields not common to all transaction tables.
+//    public List<GtTransRecordDTO> postProcessQueryAssetTrans(List<GtTransRecordDTO> preprocessedResults, QueryOptionsDTO qOptions) throws Throwable {
 //        int queryCnt = 0;
 //        int commonQueryCnt = 0; // Queries on common fields to all transaction tables; so the necessary filtering is already applied.
 //        List<GtTransRecordDTO> processedResult = new ArrayList<>();
@@ -1040,21 +1036,11 @@ public class GageAndToolService {
 //            }
 //        }
 //
-//        List<GtTransRecordDTO> preprocessedResultsUnified = gtTransactionsDAO.executeCustomSql(executedSql, buList, optMap);
-//        boolean isUnifiedIdentical = PaginationTestUtil.areListsIdentical(preprocessedResults, preprocessedResultsUnified);
-//        com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> paginatedPreprocessedResults = gtTransactionsDAO.queryAssetTransactionsPaginated(req, executedSql, buList, optMap);
-//        boolean isPaginatedUnifiedIdentical = PaginationTestUtil.areListsIdentical(preprocessedResults, paginatedPreprocessedResults.getRight());
-//
 //        if (queryCnt == 0) {
 //            processedResult.addAll(preprocessedResults);
 //            return preprocessedResults;
 //        }
 //
-//        // FIX: Check if there's OR relation in special requests
-//        if (EnumTypes.QUERY_RELATION.OR.getValue().equals(queryRelation)) {
-//            // If fixed logic is applied, return preprocessed results without post-processing
-//            // Individual table queries now handle OR logic correctly with queryNOP fix
-//        }
 //        for (GtTransRecordDTO record : preprocessedResults) {
 //            int conditionPassedCnt = 0;
 //            for (PostProcessQuerySpecificDTO postProcessRequest : postProcessRequestList) {
@@ -1071,13 +1057,6 @@ public class GageAndToolService {
 //            }
 //        }
 //
-//        // Create unified query with criteria for post-processing
-//        String executedPostSql = buildUnifiedQueryWithPostProcessingCriteria(executedSql, specialRequests, qOptions);
-//
-//        List<GtTransRecordDTO> postProcessedResult = gtTransactionsDAO.executeCustomSql(executedPostSql, buList, optMap);
-//        boolean isPostProcessIdentical = PaginationTestUtil.areListsIdentical(processedResult, postProcessedResult);
-//        com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> paginatedpostProcessedResult = gtTransactionsDAO.queryAssetTransactionsPaginated(req, executedPostSql, buList, optMap);
-//        boolean isPaginatedPostProcessIdentical = PaginationTestUtil.areListsIdentical(processedResult, paginatedpostProcessedResult.getRight());
 //        return processedResult;
 //    }
 
