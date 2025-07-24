@@ -162,8 +162,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         // Add additional validation parameters based on whether it's identification save or initiation
         params = {
             ...params,
-            ...this.inspectParamsForValidation(validateRiIdentification ? this.domain.modifiedRiIdentRec.riRecord 
-                                : this.inspectionParams, validateRiIdentification)};
+            ...this.inspectParamsForValidation(
+                    validateRiIdentification ? this.domain.modifiedRiIdentRec.riRecord : this.inspectionParams,
+                    validateRiIdentification
+                )
+        };
         
         // Call the API to validate
         this.riInitiationService.validateInitialization(params).subscribe(data => {
