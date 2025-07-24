@@ -6,10 +6,13 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button id='assetTransactionButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button id='assetTransactionButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button id='assetTransactionButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button id='assetTransactionButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <tip-nav-bar *ngIf="!isNavigationButtonHidden()"
+                    [lang]="vari[0]"
+                    [currentGridState]="domain.gridStateInfo"
+                    [allowPrevious]="allowPrev()"
+                    [allowNext]="allowNext()"
+                    (onNavigation)="setDataOnNavigation($event)">
+                </tip-nav-bar>
                 <!-- <button id='assetTransactionButton5' class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly" [hidden]="domain.currentSelectedRecord.status == 'I'"
                     (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button> -->
                 <button id='assetTransactionButton6' class="btn" title="Delete" [disabled]="isDeleteDisabled()" [hidden]="domain.currentSelectedRecord.status == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>

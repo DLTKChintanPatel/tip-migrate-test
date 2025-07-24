@@ -752,7 +752,8 @@ public class GtTransactionsDAO extends BaseDAO {
           .append(", NULL AS GT_TRANS_USE_PK")                   // 66
           .append(", NULL AS TRANS_USE_IN_MTSN")                 // 67
           .append(", NULL AS TRANS_USE_OUT_MTSN")                // 68
-          .append(", 'C' AS TRANS_TYPE \n");                      // 69
+          .append(", 'C' AS TRANS_TYPE")                         // 69
+          .append(", CONCAT('C|', GT_CUST_TRANS.GT_CUST_TRANS_PK) AS COMPOSITE_KEY \n");  // 70
         
         // Add additional selects from all QueryOptionsDTO objects
         sb.append(getSelectsQuery(allSelects));
@@ -818,7 +819,8 @@ public class GtTransactionsDAO extends BaseDAO {
           .append(", NULL AS GT_TRANS_USE_PK")                   // 66
           .append(", NULL AS TRANS_USE_IN_MTSN")                 // 67
           .append(", NULL AS TRANS_USE_OUT_MTSN")                // 68
-          .append(", 'E' AS TRANS_TYPE \n");                      // 69
+          .append(", 'E' AS TRANS_TYPE")                         // 69
+          .append(", CONCAT('E|', GT_TOOL_USE.GT_TOOL_USE_PK) AS COMPOSITE_KEY \n");  // 70
         
         // Add additional selects from all QueryOptionsDTO objects
         sb.append(getSelectsQuery(allSelects));
@@ -884,7 +886,8 @@ public class GtTransactionsDAO extends BaseDAO {
           .append(", NULL AS GT_TRANS_USE_PK")                   // 66
           .append(", NULL AS TRANS_USE_IN_MTSN")                 // 67
           .append(", NULL AS TRANS_USE_OUT_MTSN")                // 68
-          .append(", 'S' AS TRANS_TYPE \n");                      // 69
+          .append(", 'S' AS TRANS_TYPE")                         // 69
+          .append(", CONCAT('S|', GT_VEND_USE.GT_VEND_USE_PK) AS COMPOSITE_KEY \n");  // 70
         
         // Add additional selects from all QueryOptionsDTO objects
         sb.append(getSelectsQuery(allSelects));
@@ -951,7 +954,8 @@ public class GtTransactionsDAO extends BaseDAO {
           .append(", GT_TRANS_USE.GT_TRANS_USE_PK")              // 66
           .append(", GT_TRANS_USE.TRANS_USE_IN_MTSN")            // 67
           .append(", GT_TRANS_USE.TRANS_USE_OUT_MTSN")           // 68
-          .append(", 'T' AS TRANS_TYPE \n");                      // 69
+          .append(", 'T' AS TRANS_TYPE")                         // 69
+          .append(", CONCAT('T|', GT_TRANS_USE.GT_TRANS_USE_PK) AS COMPOSITE_KEY \n");  // 70
         
         // Add additional selects from all QueryOptionsDTO objects
         sb.append(getSelectsQuery(allSelects));
@@ -1044,13 +1048,18 @@ public class GtTransactionsDAO extends BaseDAO {
                     dto.setOutMtsn(row[67] != null ? ((BigDecimal)row[67]).longValue() : 0);
                 }
                 
+                // Set composite key (field #70)
+                if (row[69] != null) {
+                    dto.setCompositeKey((String) row[69]);
+                }
+                
                 // Set additional fields to match individual DAO methods behavior
-                // Use the collected selects from all QueryOptionsDTO objects
-                List<CustomDataDTO> addFields = getAdditionalFields(row, 69, allSelects, dto.getBusinessUnit());
+                // Use the collected selects from all QueryOptionsDTO objects  
+                List<CustomDataDTO> addFields = getAdditionalFields(row, 70, allSelects, dto.getBusinessUnit());
                 dto.setAdditionalFields(addFields);
                 
                 dtoList.add(dto);
-                int index = addFields.size() + 69;
+                int index = addFields.size() + 70; // Updated from 69 to 70 due to COMPOSITE_KEY addition
                 if(row.length > index) {
                     totalCount = ((Number) row[index]).longValue();
                 }
