@@ -95,7 +95,6 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.domain.currentRecord = this.getNewRecord();
             if (this.domain.tmPwadmin.personnelAccess == 1 && !isNullOrEmpty(this.userData.deptResp)) {
                 this.domain.currentRecord.deptNum = this.userData.deptResp;
             }
