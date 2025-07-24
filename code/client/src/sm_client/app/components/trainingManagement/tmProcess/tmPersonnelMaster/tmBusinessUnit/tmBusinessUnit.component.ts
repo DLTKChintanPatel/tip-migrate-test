@@ -99,7 +99,6 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 this.domain.currentRecord.deptNum = this.userData.deptResp;
             }
             this.tmBusinessUnitListData = [];
-            this.domain.currentSelectedRecord = this.domain.currentRecord;
             this.domain.recordEdited = true;
             this.populateRevisionInfo();
         });
