@@ -11,6 +11,7 @@ import { assetTransactionState } from "./assetTransaction.state";
 import { AssetTransactionFormViewModule } from "./assetTransactionFormView/assetTransactionFormView.module";
 import { AssetTransactionGridviewModule } from "./assetTransactionGridview/assetTransactionGridview.module";
 import { AssetTransactionQueryModule } from "./assetTransactionQuery/assetTransactionQuery.module";
+import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
     imports: [
@@ -22,6 +23,7 @@ import { AssetTransactionQueryModule } from "./assetTransactionQuery/assetTransa
       AssetTransactionQueryModule,
       AssetTransactionGridviewModule,
       AssetTransactionFormViewModule,
+      TipNavigationBarModule,
       UIRouterModule.forChild({
         states: [
             assetTransactionState

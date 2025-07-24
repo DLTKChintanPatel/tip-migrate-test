@@ -88,7 +88,8 @@ public enum AssetTransactionGridColumns {
     toolUseOutMtsn (Map.of("dbName", "unified_query", "columnName1", "TOOL_USE_OUT_MTSN")),
     gtVendUsePk (Map.of("dbName", "unified_query", "columnName1", "GT_VEND_USE_PK")),
     vendUseMtsn (Map.of("dbName", "unified_query", "columnName1", "VEND_USE_MTSN")),
-    transType (Map.of("dbName", "unified_query", "columnName1", "TRANS_TYPE"));
+    transType (Map.of("dbName", "unified_query", "columnName1", "TRANS_TYPE")),
+    compositeKey (Map.of("dbName", "unified_query", "columnName1", "COMPOSITE_KEY"));
 
     private final Map<String, String> assetTransactionGridColumnIndicator;
 

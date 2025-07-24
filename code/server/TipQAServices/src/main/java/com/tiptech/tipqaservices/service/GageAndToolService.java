@@ -1009,9 +1009,10 @@ public class GageAndToolService {
             buList.add(userInfo.getMasterBusinessUnit());
         }
 
-        List<GtTransRecordDTO> postProcssedResult = postProcessQueryAssetTrans(req, qOptions, buList, sb.toString());
+        com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> postProcssedResult = postProcessQueryAssetTrans(req, qOptions, buList, sb.toString());
 
-        response.setRecords(postProcssedResult);
+        response.setRecords(postProcssedResult.getRight());
+        response.setTotalCount(postProcssedResult.getLeft());
 
         return response;
     }
@@ -1081,7 +1082,7 @@ public class GageAndToolService {
 //    }
 
     // Post process GT Asset Transaction Query for query fields not common to all transaction tables.
-    public List<GtTransRecordDTO> postProcessQueryAssetTrans(QueryRequestDTO req, QueryOptionsDTO qOptions, List<String> buList, String additionalConditions) throws Throwable {
+    public com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> postProcessQueryAssetTrans(QueryRequestDTO req, QueryOptionsDTO qOptions, List<String> buList, String additionalConditions) throws Throwable {
 
         boolean isPostCriteriaExist = false;
         List<QuerySpecificDTO> specialRequests = qOptions.getSpecialRequests();
@@ -1102,13 +1103,13 @@ public class GageAndToolService {
 
         if (!isPostCriteriaExist || EnumTypes.QUERY_RELATION.OR.getValue().equals(queryRelation)) {
             com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> preprocessedResults = gtTransactionsDAO.queryAssetTransactionsPaginated(req, executedSql, buList, optMap);
-            return preprocessedResults.getRight();
+            return preprocessedResults;
         }
 
         // Create unified query with criteria for post-processing
         String executedPostSql = buildUnifiedQueryWithPostProcessingCriteria(executedSql, specialRequests, qOptions);
         com.tiptech.tipqadatamodel.util.Pair<Long, List<GtTransRecordDTO>> processedResult = gtTransactionsDAO.queryAssetTransactionsPaginated(req, executedPostSql, buList, optMap);
-        return processedResult.getRight();
+        return processedResult;
     }
 
     // Identify table specific query field for post processing GT Asset Transaction query. The field name is left null if it is a common query field.

@@ -13,13 +13,23 @@
         <div style="clear: both;"></div>
     </div>
     <div class="row">
-        <div class='col-xs-12'>
+        <!-- <div class='col-xs-12'>
             <tip-grid #routingListGridComponent
             [gridContainer]="gridListContainer" 
             [gridConfig]="gridListConfig"
             [gridHelper]="routingListGridHelper"
             [stateGenericName]="gridListGenericName"
             [results]="routingListGridData"
+            [lang]= "vari[0]"></tip-grid>     
+        </div> -->
+        <div class='col-xs-12'>
+            <tip-grid #routingListGridComponent
+            [gridContainer]="gridListContainer" 
+            [gridConfig]="gridListConfig"
+            [gridHelper]="routingListGridHelper"
+            [stateGenericName]="gridListGenericName"
+            [results]="routingListGridCustomStore"
+            [currentGridState]="domain.gridStateInfo"
             [lang]= "vari[0]"></tip-grid>     
         </div>
     </div>

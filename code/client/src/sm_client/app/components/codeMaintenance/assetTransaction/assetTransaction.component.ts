@@ -8,15 +8,18 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { frmtDateToDate } from '../../../utils/dateUtils';
 import { showModal } from '../../../utils/htmlComponentUtils';
-import BaseComponentController from '../../baseComponent.controller';
+import { AssetTransactionCommonController } from './assetTransactionCommon.controller';
 import { AssetTransactionDomain } from './assetTransaction.domain';
 import { AssetTransactionService } from './assetTransaction.service';
+import { TipNavigationEvent } from '../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+import lodash from 'lodash';
+
 
 @Component({
 	selector: 'asset-transaction',
     templateUrl: './assetTransaction.html'
 })
-export class AssetTransactionComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class AssetTransactionComponent extends AssetTransactionCommonController implements OnInit, OnDestroy {
     domain: AssetTransactionDomain;
     angularDataService: AngularDataService;
     assetTransactionService: AssetTransactionService;
@@ -93,7 +96,8 @@ export class AssetTransactionComponent extends BaseComponentController implement
                 if (data) {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        showModal('#warningMessAssetTransactionFormView');
+                        //showModal('#warningMessAssetTransactionFormView');
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         if (index != -1) {
@@ -107,6 +111,9 @@ export class AssetTransactionComponent extends BaseComponentController implement
                         data.gtTransRecord.contractDate = frmtDateToDate(data.gtTransRecord.contractDate);
                         this.domain.currentGridResults[this.domain.currentRecordIndex] = data.gtTransRecord;
                         this.domain.currentSelectedRecord = data.gtTransRecord;
+                        // this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.selectedHeaderRowPageIndex)[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
+                        // this.domain.gridStateInfo.selectedHeaderRow.rowData = this.domain.currentSelectedRecord;
+                        this.domain.updateSelectedHeaderRowData(data.gtTransRecord);
                         //this.domain.viewOnly = true;
                         this.domain.saveCancel();
                         this.domain.dispatchEvent('RECORD_CHANGED');
@@ -248,17 +255,12 @@ export class AssetTransactionComponent extends BaseComponentController implement
         }
     }
 
-    setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.domain.dispatchEvent('RECORD_CHANGED');
-    }
-
     allowPrev() {
-        return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true : false;
+        return this.domain.saveDataDisable;
     }
 
     allowNext() {
-        return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
+        return this.domain.saveDataDisable;
     }
 
     isDeleteDisabled() {
@@ -271,18 +273,6 @@ export class AssetTransactionComponent extends BaseComponentController implement
 
     isReactivateDisabled() {
         return this.domain.viewOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
-    }
-
-    navToListTab() {
-        this.uiRouter.stateService.go('app.assettransaction.assettransactiongridview');
-    }
-
-    navToQueryTab() {
-        this.uiRouter.stateService.go('app.assettransaction.assettransactionquery');
-    }
-
-    navToFormViewTab() {
-        this.uiRouter.stateService.go('app.assettransaction.assettransactionformview');
     }
 
     convertCheckbox(value) {
@@ -309,6 +299,15 @@ export class AssetTransactionComponent extends BaseComponentController implement
 
     disabledSaveCancelButton() {
         return !this.domain.recordEdited || this.domain.viewOnly || (this.domain.newRecord == false && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
+    }
+    
+    isNavigationButtonHidden(): boolean {
+        return this.tipSharedService.stateInfoService.getCurrentState() == "app.assettransaction.assettransactiongridview";
+    }
+
+    setDataOnNavigation(data: TipNavigationEvent): void {
+        const assetTransactionrecord = this.domain.getListGridHeaderPageResults()[data.index];
+        this.setRecord(assetTransactionrecord);
     }
 }
 

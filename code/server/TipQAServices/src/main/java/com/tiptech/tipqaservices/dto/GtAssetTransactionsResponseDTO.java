@@ -17,6 +17,7 @@ import java.util.List;
 public class GtAssetTransactionsResponseDTO extends BaseDTO {
 
     private List<GtTransRecordDTO> records;
+    private long totalCount;
 
     public GtAssetTransactionsResponseDTO() {
     }
@@ -27,6 +28,14 @@ public class GtAssetTransactionsResponseDTO extends BaseDTO {
 
     public void setRecords(List<GtTransRecordDTO> records) {
         this.records = records;
+    }
+
+    public long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(long totalCount) {
+        this.totalCount = totalCount;
     }
 
 }

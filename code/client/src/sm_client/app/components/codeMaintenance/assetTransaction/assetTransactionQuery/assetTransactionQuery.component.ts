@@ -27,11 +27,12 @@ import { SupplierFindFormComponent } from '../../../common/findFormAngular/suppl
 import { ProgramFindFormComponent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
 import { CustomerFindFormComponent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { StockRoomFindFormComponent } from '../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { AssetTransactionCommonController } from '../assetTransactionCommon.controller';
 @Component({
 	selector: 'asset-transaction-query',
     templateUrl: './assetTransactionQuery.html'
 })
-export class AssetTransactionQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class AssetTransactionQueryComponent extends AssetTransactionCommonController implements OnInit, OnDestroy {
     fromState: StateParams;
     assetTransactionQueryService: AssetTransactionQueryService;
     assetTransactionService: AssetTransactionService;
@@ -165,7 +166,8 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
                     showModal('#warningMessAssetTransactionQuery');
                    // angular.element('#warningMessAssetTransactionQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gtCustTransResposesList;
+                    $log.info('Asset Transaction Query - Total Count:', data.totalCount);
+                    this.domain.originalGridData = data.records;
                     for (let item of this.domain.originalGridData) {
                         item.outDate = frmtDateToDate(item.outDate);
                         item.inDate = frmtDateToDate(item.inDate);
@@ -452,6 +454,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         else if (this.domain.queryData.chkInStkRoom != undefined && this.flag_chkInStkRoom == true)
             this.domain.queryData.chkInStkRoom = res[0].loginId;
     }
+    
     listAssetTransaction( params ) {
         return this.angularDataService.listAssetTransaction(params).pipe(map(response => response.body ));
     }
