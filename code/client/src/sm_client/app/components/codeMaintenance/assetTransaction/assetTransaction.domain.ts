@@ -15,7 +15,6 @@ const AP = new WeakMap();
     providedIn: 'root',
 })
 export class AssetTransactionDomain extends PaginatedGridDomain<GtTransRecordDTO, AssetInstructionEventTypes> implements DomainInterface{
-    mapSource: DataSource;
     active: boolean;
     queryData: any;
     recordEdited: boolean;
@@ -34,15 +33,12 @@ export class AssetTransactionDomain extends PaginatedGridDomain<GtTransRecordDTO
     constructor () {
         super();
         AP.set( this, {} );
-        this.mapSource = new DataSource({});
         this.active = true;
         this.queryData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
-        this.originalGridData = [];
         this.currentSelectedRecord = {};
-        this.currentGridResults = [];
     }
 
     createRecord() {

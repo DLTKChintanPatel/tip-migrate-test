@@ -97,17 +97,11 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                        if (index != -1) {
-                            this.domain.originalGridData.splice(index, 1, data.gtTransRecord);
-                        }
-                        this.domain.originalGridData.push(data.gtTransRecord);
                         data.gtTransRecord.outDate = frmtDateToDate(data.gtTransRecord.outDate);
                         data.gtTransRecord.inDate = frmtDateToDate(data.gtTransRecord.inDate);
                         data.gtTransRecord.dueDate = frmtDateToDate(data.gtTransRecord.dueDate);
                         data.gtTransRecord.contractAuthDate = frmtDateToDate(data.gtTransRecord.contractAuthDate);
                         data.gtTransRecord.contractDate = frmtDateToDate(data.gtTransRecord.contractDate);
-                        this.domain.currentGridResults[this.domain.currentRecordIndex] = data.gtTransRecord;
                         this.domain.currentSelectedRecord = data.gtTransRecord;
                         this.domain.updateSelectedHeaderRowData(data.gtTransRecord);
                         //this.domain.viewOnly = true;

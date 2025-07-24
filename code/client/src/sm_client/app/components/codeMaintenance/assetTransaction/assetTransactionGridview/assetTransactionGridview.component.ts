@@ -40,7 +40,6 @@ export class AssetTransactionGridviewComponent extends AssetTransactionCommonCon
     gridListGenericName: string;
     gridListConfig: TipGridConfig<GtTransRecordDTO>;
     queryArg: any;
-    routingListGridData: any[];
     angularDataService: AngularDataService;
     assetTransactionComponent: AssetTransactionComponent;
     routingListGridHelper: GridHelper;
@@ -71,16 +70,6 @@ export class AssetTransactionGridviewComponent extends AssetTransactionCommonCon
         };
 
         let self = this;
-
-        this.routingListGridData = [];
-        if (this.domain.originalGridData) {
-            this.routingListGridData = this.domain.originalGridData;
-        }
-
-        this.domain.mapSource = new DataSource({
-            "store":    this.domain.originalGridData,
-            "paginate": false
-        });
 
         this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
             $log.info("Broadcast for prep_querybuilder");
@@ -133,14 +122,14 @@ export class AssetTransactionGridviewComponent extends AssetTransactionCommonCon
     }
 
 	buildAdditionalGridColumns() {
-		if(listNullOrEmpty(this.domain.originalGridData)) {
+		if(listNullOrEmpty(this.domain.getListGridCurrentPageResults())) {
 			return;
 		}
 
         setTimeout(() => {
 			let dataGrid = this.routingListGridComponent.getGridInstance();
 			let columns = this.getListGridColumns(this.vari[0]);
-			GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.originalGridData, columns, []);
+			GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
 		}, 10);
     }
 
