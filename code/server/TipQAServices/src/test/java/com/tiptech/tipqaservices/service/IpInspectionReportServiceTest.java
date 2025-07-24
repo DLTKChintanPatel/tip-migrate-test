@@ -23,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.tiptech.tipqaservices.test.BaseServiceTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -67,7 +68,7 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 @DisplayName("IpInspectionReportService - fillDataSourceAndParametersForIpReport Method Tests")
-class IpInspectionReportServiceTest {
+class IpInspectionReportServiceTest extends BaseServiceTest {
     
     @Mock
     private InspectionDAO inspectionDAO;
