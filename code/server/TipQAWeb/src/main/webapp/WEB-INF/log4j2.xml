@@ -310,27 +310,6 @@
             <DefaultRolloverStrategy max="15"/>
         </RollingFile>
 
-        <!-- Log file for Unit Testing -->
-        <RollingFile name="UnitTestRollingFile" fileName="${sys:catalina.home}/TipQA/logs/unit-tests.log"
-                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/unit-tests-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
-            <Policies>
-                <TimeBasedTriggeringPolicy/>
-                <SizeBasedTriggeringPolicy size="10 MB"/>
-            </Policies>
-            <DefaultRolloverStrategy fileIndex="min" max="10"/>
-        </RollingFile>
-
-        <!-- Log file for Unit Test Database Errors -->
-        <RollingFile name="UnitTestDbRollingFile" fileName="${sys:catalina.home}/TipQA/logs/unit-test-db-errors.log"
-                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/unit-test-db-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
-            <Policies>
-                <TimeBasedTriggeringPolicy/>
-                <SizeBasedTriggeringPolicy size="5 MB"/>
-            </Policies>
-            <DefaultRolloverStrategy fileIndex="min" max="5"/>
-        </RollingFile>
 
     </Appenders>
     <Loggers>
@@ -2311,41 +2290,6 @@
             <AppenderRef ref="SnRollingFile"/>
         </Logger>
 
-        <!-- Unit Test Loggers -->
-        <Logger name="com.tiptech.tipqadatamodel.dao" level="DEBUG" additivity="false">
-            <AppenderRef ref="UnitTestRollingFile" level="INFO"/>
-            <AppenderRef ref="UnitTestDbRollingFile" level="ERROR"/>
-        </Logger>
-
-        <Logger name="com.tiptech.tipqaservices.service" level="DEBUG" additivity="false">
-            <AppenderRef ref="UnitTestRollingFile" level="INFO"/>
-        </Logger>
-
-        <Logger name="com.tiptech.tipqaweb.controller" level="DEBUG" additivity="false">
-            <AppenderRef ref="UnitTestRollingFile" level="INFO"/>
-        </Logger>
-
-        <!-- Unit Test Hibernate/SQL Logging for Database Issues -->
-        <Logger name="org.hibernate" level="WARN" additivity="false">
-            <AppenderRef ref="UnitTestDbRollingFile" level="WARN"/>
-        </Logger>
-
-        <Logger name="org.hibernate.SQL" level="ERROR" additivity="false">
-            <AppenderRef ref="UnitTestDbRollingFile"/>
-        </Logger>
-
-        <Logger name="org.hibernate.type.descriptor.sql" level="ERROR" additivity="false">
-            <AppenderRef ref="UnitTestDbRollingFile"/>
-        </Logger>
-
-        <!-- JUnit and Mockito Framework Logging -->
-        <Logger name="org.junit" level="WARN" additivity="false">
-            <AppenderRef ref="UnitTestRollingFile"/>
-        </Logger>
-
-        <Logger name="org.mockito" level="WARN" additivity="false">
-            <AppenderRef ref="UnitTestRollingFile"/>
-        </Logger>
 
         <Logger name="com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO" level="ERROR">
             <AppenderRef ref="SnRollingFile"/>
