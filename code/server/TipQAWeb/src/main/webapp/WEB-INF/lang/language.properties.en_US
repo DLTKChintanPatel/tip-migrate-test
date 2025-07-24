@@ -12339,4 +12339,6 @@ PRINT_SELECTED_CORRECTIVE_ACTIONS = Print selected Corrective Action(s)
 PRINT_ALL_RECEIVING_INSPECTIONS_IN_QUERY=Print All Receiving Inspections in Current Query
 PRINT_LIST_OF_RECEIVING_INSPECTIONS_IN_QUERY=Print List of Receiving Inspections in Current Query
 PRINT_SELECTED_RECEIVING_INSPECTIONS=Print Selected Receiving Inspection(s)
+DUPLICATE_DROPDOWN_OPTIONS_IN_DATA_SEGMENT = Warning: one or more duplicate entries exist in the "Drop Down Select Options" field. Please review
 IP_PROCESS=IP ProcessSQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_SERVICE_URL=Dangerous characters found in service URL: %1%MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_APPPROVAL_STATUS_UPDATE=One or more Plan Associated Records are in a locked state by another user so the Revision cannot Marked as Ready for Approval.\n\nSYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE=The %1% is a system generated code. Unable to remove record.
+
