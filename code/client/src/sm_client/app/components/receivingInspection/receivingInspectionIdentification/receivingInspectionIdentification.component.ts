@@ -152,6 +152,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     ngOnInit(): void {
+        super.onInit();
+        
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
         this.domain.sessionSn = this.stateParams.sessionSn != null ? this.stateParams.sessionSn : null;
@@ -2543,9 +2545,19 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.riTraceabilityModal.unloadComponent();
     }
 
+    /**
+     * Determines if user can add or remove traceability data.
+     * FIXED: Previous implementation had catch-22 logic requiring existing transaction data
+     * to add transaction data, and incorrectly checked 'isSerialized' instead of traceability.
+     * Simplified to match canAddOrRemoveSerial() - allows adding first traceability entry
+     * when "Traceable Source Inspection" checkbox is checked.
+     */
     canAddOrRemoveTraceability() {
-        //nontraceable button should always be avaliable
-        return (!this.domain.isScreenReadOnly && !this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" && ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') && this.domain.currentSelectedRI.inspStatus != "C" ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true));
+      return (!this.domain.isScreenReadOnly &&
+              !this.domain.lockedByOther &&
+              this.domain.modifiedRiIdentRec.riRecord &&
+              this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" &&
+              this.domain.currentSelectedRI.inspStatus != "C");
     }
 
     canAddOrRemoveSerial() {

@@ -1099,9 +1099,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.PERCENT_QTY \n"); // 113
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES, \n"); // 114
+                sql.append(",  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); // 114
             } else {
-                sql.append("  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES, \n"); // 114
+                sql.append(",  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); // 114
             }
         }
 

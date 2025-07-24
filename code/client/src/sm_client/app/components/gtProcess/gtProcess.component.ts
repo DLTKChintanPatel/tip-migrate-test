@@ -13,6 +13,7 @@ import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-fil
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 import { NotificationService } from '../../common/notification/notification.service';
 import { objectIsEmpty } from '../../utils/objectUtils';
 
@@ -49,6 +50,41 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
         this.domain.tipEmailReportComponent = this.tipEmailReportComponent;
     }
 
+    // Navigation handler (REQUIRED for tip-nav-bar onNavigation event) 
+    navigateGtRecord(event: TipNavigationEvent): void {
+        this.selectGtGridRow(event);
+    }
+
+    selectGtGridRow(event: TipNavigationEvent): void {
+        if (event.index > -1) {
+            this.domain.currentGtRecordIndex = event.index;
+            this.setRecord(this.domain.getListGridHeaderPageResults()[event.index]);
+        }
+    }
+
+    setRecord(record: any): void {
+        if (record) {
+            this.domain.gtSelectRow = record;
+            this.updateGtProcessData();
+        }
+    }
+
+    // Navigation button visibility (REQUIRED for tip-nav-bar *ngIf) 
+    areNavigationButtonsHidden(): boolean {
+        return this.tipSharedService.stateInfoService.getCurrentState() == 'app.gtprocess.gtprocesslist';
+    }
+
+    // Update existing method or add if missing
+    updateGtProcessData(): void {
+        // Implement logic to update GT process data when record changes
+        // This should include any tab-specific data loading, validation, etc.
+        if (this.domain.gtSelectRow) {
+            // Load detailed data using the common controller method
+            this.loadGtProcessData();
+            // Note: The GT_PROCESS_CHANGED event is dispatched from loadGtProcessData()
+        }
+    }
+
     activate () {
         $log.info( "GtProcessStateController activate" );
         super.activate();
@@ -60,5 +96,10 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
 
     isReverseEnabled() {
         return !objectIsEmpty(this.domain.gtSelectRow) && !this.domain.recordEdited && this.domain.gtSelectRow.inspStatus != 'W' && !this.domain.viewOnlyUser;
+    }
+
+   
+    isEditingRecord(): boolean {
+        return this.domain.recordEdited || false;
     }
 }

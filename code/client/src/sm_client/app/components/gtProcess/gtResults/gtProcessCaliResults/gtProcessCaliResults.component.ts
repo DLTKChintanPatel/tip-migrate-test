@@ -1631,7 +1631,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     //     });
     // }
 
-    prepParamsForReport(): GtCalResultRequestDTO {
+    prepParamsForReportLable(): GtCalResultRequestDTO {
         return {
             "gtsn": this.domain.gtSelectRow.gtsn,
             "businessUnit": this.userData.businessUnit,
@@ -1715,7 +1715,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let params: DownloadAttachmentHttpParams = {
             name: 'gt/getLabel',
             method: 'POST',
-            fields: this.prepParamsForReport()
+            fields: this.prepParamsForReportLable()
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
     }

@@ -1339,6 +1339,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     if (element) {
                         element.localizationService = this.ncTypeSetupDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
+						element.dataSource = {};
                     }
                 });
         }

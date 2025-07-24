@@ -1582,12 +1582,48 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
     }
 
+
     updateRiRecordLocally(transactList, hasSerial) {
+        // Check if this is a source inspection
+        const isSourceInspection = this.domain.currentSelectedRI?.inspOrigin === 'S';
+        
         if (hasSerial) {
+            // Always update isLotSerial based on current transaction list
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (transactList.length) ? 'T' : 'F';
-            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (transactList.length) ? 'T' : 'F';
+            
+            // Handle isSerialized differently for source vs regular inspections
+            if (isSourceInspection) {
+                // For source inspections: preserve original serialized state
+                // Only set to 'T' if we have serials AND the original was serialized
+                // Never set to 'F' for source inspections
+                if (this.domain.currentSelectedRI.isSerialized === 'T') {
+                    this.domain.modifiedRiIdentRec.riRecord.isSerialized = 'T';
+                }
+                // If original was 'F', allow it to be set to 'T' if serials are added
+                else if (transactList.length > 0) {
+                    this.domain.modifiedRiIdentRec.riRecord.isSerialized = 'T';
+                }
+                // If original was 'F' and no serials, keep it 'F' (don't change)
+            } else {
+                // For regular inspections: maintain dynamic behavior
+                this.domain.modifiedRiIdentRec.riRecord.isSerialized = (transactList.length) ? 'T' : 'F';
+            }
         } else {
-            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (transactList.length) ? 'T' : 'F';
+            // Handle lot control (traceability)
+            if (isSourceInspection) {
+                // For source inspections: preserve original lot controlled state
+                if (this.domain.currentSelectedRI.isLotControlled === 'T') {
+                    this.domain.modifiedRiIdentRec.riRecord.isLotControlled = 'T';
+                }
+                // If original was 'F', allow it to be set to 'T' if traceability is added
+                else if (transactList.length > 0) {
+                    this.domain.modifiedRiIdentRec.riRecord.isLotControlled = 'T';
+                }
+                // If original was 'F' and no traceability, keep it 'F' (don't change)
+            } else {
+                // For regular inspections: maintain dynamic behavior
+                this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (transactList.length) ? 'T' : 'F';
+            }
         }
     }
 

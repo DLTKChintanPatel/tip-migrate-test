@@ -167,28 +167,50 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
     subscribeToParentMfgPlanForUpdate (): void {
         if (this.isFromMfgPlan 
             && !objectIsEmpty(this.mdManufacturingPlanDomain)
-            && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
-            && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "NEW")) 
+            && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) 
         {
-            if (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "NEW") {
+            let sn: number = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            if (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "APPROVED") {
                 this.mdManufacturingPlanDomain.latestManufacturingPlan = {};
-                let sn: number = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
                 let topic: string = this.customTopicCode + sn + this.userData.businessUnit;
                 this.subscribeRecordToCustomTopic(topic, this.notificationService, this);
                 this.getLatestManufacturingPlan();
             }
+            this.subscribeAndLockStatusCheckOfParentPlan(sn);
         }
     }
 
+    subscribeAndLockStatusCheckOfParentPlan(sn: number): void {
+        let topic = MODULE_NAME.MFG + sn + this.userData.businessUnit;
+        this.subscribeRecordToCustomTopic(topic, this.notificationService, this);
+
+        this.getRecordLockStatusbyDomain(sn, MODULE_NAME.MFG).then(isLocked => {
+            if (isLocked) {
+                this.mdManufacturingPlanDomain.lockedByOther = true;
+            } else {
+                this.mdManufacturingPlanDomain.lockedByOther = false;
+            }
+        }).catch(error => {
+            console.error('Failed to check lock status:', error);
+            // Handle error if needed
+        });
+    }
+
     onNotificationArrived(data, topic, domain) {
-        let sn: number = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+        let sn: number = 0;
+        if (this.mdManufacturingPlanDomain?.currentSelectedRecord?.planNumber > 0) {
+            sn = this.mdManufacturingPlanDomain?.currentSelectedRecord?.planNumber;
+        } 
         let snTopic: string = this.customTopicCode + sn + this.userData.businessUnit;
+        let snTopicPlan: string = MODULE_NAME.MFG + sn + this.userData.businessUnit;
         if (snTopic == topic) {
             if (!isNullOrUndefined(data.additionalData)) {
                 this.mdManufacturingPlanDomain.setLatestMfgPlan(data.additionalData as ManufacturingPlanDTO);
             } else {
                 this.getLatestManufacturingPlan();
             }
+        } else if(snTopicPlan == topic){
+            this.mdManufacturingPlanDomain.lockedByOther = true;
         } else {
             super.onNotificationArrived(data, topic, domain);
         }
@@ -251,9 +273,8 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
             this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
         }
         this.domain.currentSelectedOperationRecord = record;
-        this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
+        this.refreshOperationCodeRecord(true);
         //this.opCodeScope.$broadcast('OPERATION_RECORD_CHANGED');
-        this.domain.dispatchEvent('OPERATION_RECORD_CHANGED');
     }
 
     // Navigation
