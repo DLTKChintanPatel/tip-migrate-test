@@ -119,15 +119,6 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
     }
 
-	getNewRecord(): TmPersonnelDTO {
-			return {
-				"businessUnit":   this.userData.businessUnit,
-				"RStatus":        "A",
-				"validDl":        "F",
-				"devPlanCreated": "F",
-			};
-		}
-
     triggerDelete() {
         this.warningMessage = this.getVariMessage('DELETE_RECORD_CONFIRM');
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
