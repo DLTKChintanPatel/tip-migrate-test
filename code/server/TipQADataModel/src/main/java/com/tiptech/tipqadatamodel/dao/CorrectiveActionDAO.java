@@ -112,6 +112,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.function.BinaryOperator;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
@@ -618,7 +619,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     @Transactional
     public Map<Long, List<CAListResultDTO>> queryCaListPagination(List<String> suppliers, String customer, String businessUnit, List<String> buList,
                                                             List<String> caTypes, QueryOptionsDTO qOptions, int limit, Map<String,
-            Set<String>> supplierSiteCodeMap, String loginId, boolean isSupplierRestricted, boolean siteCodeActivated, Map<String, String> loadOptions, Boolean exportingData, Boolean hasRestrictedSupplier){
+            Set<String>> supplierSiteCodeMap, String loginId, boolean isSupplierRestricted, boolean siteCodeActivated, Map<String, String> loadOptions, Boolean exportingData, Boolean hasRestrictedSupplier, Boolean showLine){
 
         // Generate composite key expression for pagination
         String compositeKeyExpression = getCompositeKeyExpression();
@@ -673,7 +674,12 @@ public class CorrectiveActionDAO extends BaseDAO {
                     customer, isSupplierRestricted, supplierSiteCodeMap, loginId, siteCodeActivated, filterString, compositeKeyExpression);
             CteQueryResponseDTO caListResultsCte = initialCaListCte;
 
-            CteQueryResponseDTO exportUnrestrictedCaListCte = getCaListAfterFilteringExportUnrestrictedCTE(lockString, caListResultsCte.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
+            String duplicateFilteredCteName = "CaListAfterFilteringDuplicates";
+            String duplicateFilterSql = getCaAdditionalFilterApplier().apply(caListResultsCte.getCteName(), duplicateFilteredCteName);
+            CteQueryResponseDTO duplicateFilterCte = new CteQueryResponseDTO(duplicateFilterSql, duplicateFilteredCteName);
+
+
+            CteQueryResponseDTO exportUnrestrictedCaListCte = getCaListAfterFilteringExportUnrestrictedCTE(lockString, duplicateFilterCte.getCteName(), itemMasterCte.getCteName(), exportControlActiveCte.getCteName(),
                     securityGroupCte.getCteName(), countryCodesByLoginIdCte.getCteName(), exportLicenseCte.getCteName());
 
             CteQueryResponseDTO finalCaListCte = exportUnrestrictedCaListCte;
@@ -696,6 +702,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(exportControlActiveCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(securityGroupCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(initialCaListCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
+            sql.append(duplicateFilterCte.getQueryString() + COMMA_DELIMITER + NEW_LINE_SEPARATOR);
             sql.append(exportUnrestrictedCaListCte.getQueryString() + NEW_LINE_SEPARATOR);
 
             if (applyCauseCodeFiltering) {
@@ -736,6 +743,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             query.setParameterList("caTypes", caTypes);
             query.setParameter("businessUnit", businessUnit);
             query.setParameterList("buList", buList);
+            query.setParameter("showLine", (showLine == null || !showLine) ? "F" : "T" );
             Map<String, List> vars = qOptions.getLists();
             for ( String key : vars.keySet() ) {
                 query.setParameterList(key, vars.get(key));
@@ -952,6 +960,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             }
         }
         ca.setAdditionalFields(addFields);
+
+        i++; // New field(rn) added just now to check for duplicate records.
         if(!isNull(item[i])){
             ca.setTotalCount(((Number) item[i]).longValue());
         }
@@ -4884,5 +4894,26 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append(") \n");
 
         return new CteQueryResponseDTO(sql.toString(), cteName);
+    }
+
+    public BinaryOperator<String> getCaAdditionalFilterApplier() {
+        return (currentCteName, newCteName) -> String.format("""
+        
+        %s AS (
+            SELECT RankedQuery.* FROM (
+                SELECT alias.*,
+                    CASE
+                    WHEN 'T' = :showLine THEN 1
+                    ELSE
+                        ROW_NUMBER() OVER (
+                            PARTITION BY alias.CASN
+                            ORDER BY alias.CASN
+                        )
+                    END rn
+                FROM %s alias
+            ) RankedQuery
+            WHERE RankedQuery.rn = 1
+        )
+        """, newCteName, currentCteName);
     }
 }

@@ -1195,7 +1195,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                         }
                         super.ncDataWasSaved();
-                        this.getNcRecordInfoAfterDescrpCreation(data.ncnumber, data.ncsn);
+                        this.getNcRecordInfoAfterDescrpCreation(data.ncnumber, data.ncsn).then(() => {;
+                            this.saveCustomElementsData(null, null, null,this.domain.ncData.revision);
+                        });
                         resolve();
                     }
                 });

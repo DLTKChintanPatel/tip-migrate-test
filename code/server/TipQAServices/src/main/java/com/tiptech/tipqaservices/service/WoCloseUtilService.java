@@ -2,10 +2,12 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderCompleteResponse;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -39,6 +41,9 @@ public class WoCloseUtilService {
     @Autowired
     private GSerialAssignDAO serialAssignDAO;
 
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
+
     public String updateWOAndWOOperationStepRecords(
             String workOrder,
             String businessUnit,
@@ -49,6 +54,40 @@ public class WoCloseUtilService {
             boolean updateQty,
             BigDecimal inspectionQty, BigDecimal scrapQty, BigDecimal ncrQty,
             String whoModified, Date modifiedDate, boolean isFromInterface, boolean isVoidingNC) throws Exception {
+        return this.updateWOAndWOOperationStepRecords(workOrder, businessUnit, masterBusinessUnit, operationCode,
+                stepOrder, subStepOrder, updateQty, inspectionQty, scrapQty, ncrQty, 
+                inspectionQty, scrapQty, ncrQty, whoModified, modifiedDate,
+                isFromInterface, isVoidingNC, null, BigDecimal.ZERO);
+    }
+
+    public String updateWOAndWOOperationStepRecords(
+            String workOrder,
+            String businessUnit,
+            String masterBusinessUnit,
+            String operationCode,
+            long stepOrder,
+            long subStepOrder,
+            boolean updateQty,
+            BigDecimal inspectionQty, BigDecimal scrapQty, BigDecimal ncrQty,
+            String whoModified, Date modifiedDate, boolean isFromInterface, boolean isVoidingNC, Long ncsn) throws Exception {
+        return updateWOAndWOOperationStepRecords(workOrder, businessUnit, masterBusinessUnit, operationCode,
+                stepOrder, subStepOrder, updateQty, inspectionQty, scrapQty, ncrQty, 
+                inspectionQty, scrapQty, ncrQty, whoModified, modifiedDate, isFromInterface, isVoidingNC, ncsn,
+                BigDecimal.ZERO);
+    }
+
+    public String updateWOAndWOOperationStepRecords(
+            String workOrder,
+            String businessUnit,
+            String masterBusinessUnit,
+            String operationCode,
+            long stepOrder,
+            long subStepOrder,
+            boolean updateQty,
+            BigDecimal operationStepInspectionQty, BigDecimal operationStepScrapQty, BigDecimal operationStepNcrQty,
+            BigDecimal totalInspectionQty, BigDecimal totalScrapQty, BigDecimal totalNcrQty,
+            String whoModified, Date modifiedDate, boolean isFromInterface, boolean isVoidingNC, Long ncsn,
+            BigDecimal newlyAddedSerialsQty) throws Exception {
 
         String woCloseVerificationMsg = null;
         if (StringHelper.isNullorEmpty(workOrder)
@@ -77,7 +116,7 @@ public class WoCloseUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, scrapQty, gWorkOrderOperationSteps.getStepQty(), ncrQty, gWorkOrderOperationSteps, isFromInterface, isVoidingNC);
+                woCloseVerificationMsg = updateQtyAndStatusInWOOperationSteps(updateQty, operationStepInspectionQty, operationStepScrapQty, gWorkOrderOperationSteps.getStepQty(), operationStepNcrQty, gWorkOrderOperationSteps, totalInspectionQty, totalScrapQty, totalNcrQty, isFromInterface, isVoidingNC, ncsn, newlyAddedSerialsQty);
             }
         }
         return woCloseVerificationMsg;
@@ -90,14 +129,25 @@ public class WoCloseUtilService {
             BigDecimal orderQty,
             BigDecimal ncrQty,
             GWorkOrderOperationSteps gWorkOrderOperationSteps,
-            boolean isFromInterface, boolean isVoidingNC) throws Exception {
+            BigDecimal totalInspQty,
+            BigDecimal totalScrapQty,
+            BigDecimal totalNcrQty,
+            boolean isFromInterface, boolean isVoidingNC, Long ncsn,
+            BigDecimal newlyAddedSerialsQty) throws Exception {
         String woCloseVerificationMsg = null;
         if (updateQty) {
             BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
-            if (gWorkOrderOperationSteps.getQtyAccepted() != null) {
-                gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(qtyInspected));
-            } else {
-                gWorkOrderOperationSteps.setQtyAccepted(qtyInspected);
+
+            // Only update accepted quantity for inspection-type operations (S or I types)
+            // N-type operations (manufacturing) should not update accepted quantities
+            String operationType = gWorkOrderOperationSteps.getLaunchExternalType().toUpperCase();
+
+            if (("S".equals(operationType) || "I".equals(operationType)) && !qtyInspected.equals(BigDecimal.ZERO)) {
+                if (gWorkOrderOperationSteps.getQtyAccepted() != null) {
+                    gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(qtyInspected));
+                } else {
+                    gWorkOrderOperationSteps.setQtyAccepted(qtyInspected);
+                }
             }
             BigDecimal qtyScrapped = ((scrapQty != null) ? scrapQty : BigDecimal.ZERO);
             if (gWorkOrderOperationSteps.getQtyScrap()!= null) {
@@ -107,13 +157,71 @@ public class WoCloseUtilService {
             }
             BigDecimal qtyNcr = ((ncrQty != null) ? ncrQty : BigDecimal.ZERO);
             if (gWorkOrderOperationSteps.getQtyNcr()!= null && !isVoidingNC) {
-                gWorkOrderOperationSteps.setQtyNcr(gWorkOrderOperationSteps.getQtyNcr().add(qtyNcr));
+                BigDecimal newNcrQty = gWorkOrderOperationSteps.getQtyNcr().add(qtyNcr);
+                // When NC is closed, ensure NCR quantity doesn't become negative - set to 0 instead
+                if (newNcrQty.compareTo(BigDecimal.ZERO) < 0) {
+                    gWorkOrderOperationSteps.setQtyNcr(BigDecimal.ZERO);
+                } else {
+                    gWorkOrderOperationSteps.setQtyNcr(newNcrQty);
+                }
             } else {
                 gWorkOrderOperationSteps.setQtyNcr(qtyNcr);
             }
         }
 
-        String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface);
+        // Update the original operation step's NCR quantity to 0 if NC was moved to a different operation step
+        if (ncsn != null && ncsn > 0) {
+
+            String currentOperationCode = gWorkOrderOperationSteps.getOperationCode();
+            long currentStepOrder = gWorkOrderOperationSteps.getStepOrder();
+            long currentStepOrderSub = gWorkOrderOperationSteps.getStepOrderSub();
+
+            // Get NC record using ncsn and businessUnit
+            Nonconform ncRecord = nonconformanceDAO.getNonconformance(ncsn, gWorkOrderOperationSteps.getBusinessUnit());
+
+            if (ncRecord != null) {
+
+                // Only process if it's different from the current operation step
+                if (!currentOperationCode.equals(ncRecord.getOperationCode()) || 
+                    currentStepOrder != ncRecord.getStepOrder() ||
+                    currentStepOrderSub != ncRecord.getStepOrderSub()) {
+
+                    // Get the original operation step using NC record properties
+                    GWorkOrderOperationSteps originatingStep = workOrderDAO.getGWorkOrderOperationStep(
+                        ncRecord.getWorkOrder(),
+                        ncRecord.getOperationCode(),
+                        String.valueOf(ncRecord.getStepOrder()),
+                        String.valueOf(ncRecord.getStepOrderSub()),
+                        gWorkOrderOperationSteps.getBusinessUnit(),
+                        ""
+                    );
+
+                    if (originatingStep != null && originatingStep.getQtyNcr() != null && originatingStep.getQtyNcr().compareTo(BigDecimal.ZERO) > 0) {
+                        // Set the original operation step's NCR quantity to zero
+                        originatingStep.setQtyNcr(BigDecimal.ZERO);
+
+                        // Process the originating operation step completion
+                        processOperationStepCompletion(originatingStep, orderQty, isFromInterface, null, null, null, BigDecimal.ZERO);
+                    }
+                }
+            }
+        }
+
+        // Process the current operation step completion using total quantities for status determination
+        woCloseVerificationMsg = processOperationStepCompletion(gWorkOrderOperationSteps, orderQty, isFromInterface, totalInspQty, totalScrapQty, totalNcrQty, newlyAddedSerialsQty);
+        return woCloseVerificationMsg;
+    }
+
+    private String processOperationStepCompletion(GWorkOrderOperationSteps gWorkOrderOperationSteps, BigDecimal orderQty, boolean isFromInterface, BigDecimal totalInspQty, BigDecimal totalScrapQty, BigDecimal totalNcrQty, BigDecimal newlyAddedSerialsQty) throws Exception {
+        String woCloseVerificationMsg = null;
+        String newStatus;
+        if (totalInspQty != null || totalScrapQty != null || totalNcrQty != null) {
+            // Use total quantities for status determination when provided
+            newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface, totalInspQty, totalScrapQty, newlyAddedSerialsQty);
+        } else {
+            // Use operation step's current quantities for status determination  
+            newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface, null, null, BigDecimal.ZERO);
+        }
         Boolean shouldSendEmail = false;
         GWorkOrders wo = null;
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
@@ -144,7 +252,7 @@ public class WoCloseUtilService {
         return woCloseVerificationMsg;
     }
 
-    private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty, boolean isFromInterface) throws Exception {
+    private String getNewOperationStatus(GWorkOrderOperationSteps operationStep, BigDecimal orderQty, boolean isFromInterface, BigDecimal totalInspQty, BigDecimal totalScrapQty, BigDecimal newlyAddedSerialsQty) throws Exception {
         String response = "S";
         List<GSerialAssign> gSerialAssignList = serialAssignDAO.getGSerialAssignRecords(operationStep.getWorkOrder(), operationStep.getBusinessUnit());
         BigDecimal scrapQtyCount = BigDecimal.ZERO;
@@ -157,13 +265,24 @@ public class WoCloseUtilService {
         }
         //Use scrap qty within all operation in work order, not just one operation step
         BigDecimal qtyAcceptedAndQtyScrappedCount;
-        if (operationStep.getQtyAccepted() == null) {
-            qtyAcceptedAndQtyScrappedCount = scrapQtyCount;
-        } else if (operationStep.getQtyScrap() == null){
-            qtyAcceptedAndQtyScrappedCount = operationStep.getQtyAccepted();
+        if (totalInspQty != null && totalScrapQty != null) {
+            // Use total quantities for status determination when provided
+            BigDecimal totalAcceptedQty = (totalInspQty != null) ? totalInspQty : BigDecimal.ZERO;
+            BigDecimal totalScrapQtyForStatus = (totalScrapQty != null) ? totalScrapQty : BigDecimal.ZERO;
+            qtyAcceptedAndQtyScrappedCount = totalAcceptedQty.add(totalScrapQtyForStatus);
         } else {
-            qtyAcceptedAndQtyScrappedCount = operationStep.getQtyAccepted().add(scrapQtyCount);
+            // Use operation step's current quantities
+            if (operationStep.getQtyAccepted() == null) {
+                qtyAcceptedAndQtyScrappedCount = scrapQtyCount;
+            } else if (operationStep.getQtyScrap() == null){
+                qtyAcceptedAndQtyScrappedCount = operationStep.getQtyAccepted();
+            } else {
+                qtyAcceptedAndQtyScrappedCount = operationStep.getQtyAccepted().add(scrapQtyCount);
+            }
         }
+
+        qtyAcceptedAndQtyScrappedCount = newlyAddedSerialsQty.equals(BigDecimal.ZERO)? qtyAcceptedAndQtyScrappedCount :
+                qtyAcceptedAndQtyScrappedCount.add(newlyAddedSerialsQty);
 
         if(("T".equals(operationStep.getOpControlManufacturing()) &&
                 (orderQty != null && operationStep.getQtyMfg() != null && orderQty.compareTo(operationStep.getQtyMfg().add(scrapQtyCount)) == 0) &&
@@ -180,5 +299,25 @@ public class WoCloseUtilService {
             response = "C";
         }
         return response;
+    }
+
+    public String updateWOAndWOOperationStepRecordsWithSeparatedCounts(
+            String workOrder,
+            String businessUnit,
+            String masterBusinessUnit,
+            String operationCode,
+            long stepOrder,
+            long subStepOrder,
+            boolean updateQty,
+            BigDecimal operationStepInspectionQty, BigDecimal operationStepScrapQty, BigDecimal operationStepNcrQty,
+            String whoModified, Date modifiedDate, boolean isFromInterface, boolean isVoidingNC, Long ncsn,
+            int newlyAddedSerialsCount) throws Exception {
+
+        // Call the existing overloaded method with separated quantities
+        BigDecimal newlyAddedSerialsQty = BigDecimal.valueOf(newlyAddedSerialsCount);
+        return updateWOAndWOOperationStepRecords(workOrder, businessUnit, masterBusinessUnit, operationCode,
+                stepOrder, subStepOrder, updateQty, operationStepInspectionQty, operationStepScrapQty, operationStepNcrQty,
+                operationStepInspectionQty, operationStepScrapQty, operationStepNcrQty, whoModified, modifiedDate, isFromInterface, isVoidingNC, ncsn,
+                newlyAddedSerialsQty);
     }
 }

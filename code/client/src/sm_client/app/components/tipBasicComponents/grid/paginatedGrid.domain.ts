@@ -36,7 +36,7 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 	}
 
 	shouldPerformOpenQueryOnGridLoad() {
-		return this.isGridUninitializedAfterRecordCreation && listNullOrEmpty(this.getAllSelectedListRows())
+		return this.isGridUninitializedAfterRecordCreation && listNullOrEmpty(this.getAllSelectedListRows());
 	}
 
 	setSelectedHeaderRowIndex(index: number): void {

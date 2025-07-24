@@ -1979,6 +1979,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.domain.isDoneButtonClicked = true
         if (this.domain.externalDomain) {
             this.domain.externalDomain.preventOpStepSelectionChangeDueToLinkedNCInProgress = false;
+            // Dispatch UPDATE_OP_STATUS event to refresh operation grid in SFE
+            // This ensures the ncFlagCount values are updated after NC operations
+            if (this.domain.isShopFloorNc && this.domain.externalDomain.dispatchEvent) {
+                this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
+            }
         }
         let ncRec = this.domain.getNcData();
         if (this.domain.fromPartSerialModal) {
@@ -2017,6 +2022,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom != "NC" && objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
             let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus, "isHistoryModalOpen": this.domain.isHistoryModalOpen };
             let stateToGo = this.domain.stateToReturn;
+
+            // Trigger grid refresh when returning to SFE from NC completion
+            if (this.domain.isShopFloorNc && this.domain.externalDomain && this.domain.externalDomain.dispatchEvent) {
+                this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
+            }
+
             this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
             this.domain.stateToReturn = null;
             this.domain.previousStateToReturn = null;

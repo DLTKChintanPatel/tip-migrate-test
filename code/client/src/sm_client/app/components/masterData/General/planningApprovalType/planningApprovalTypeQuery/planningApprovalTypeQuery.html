@@ -27,6 +27,7 @@
                             <label class="wrap-lablel"
                                 ng-attr-title="{{vari[0].APPROVAL_GROUP}}">{{vari[0].APPROVAL_GROUP}}</label>
                             <input id='planningApprovalTypeQuery3' type="text" class="form-control" [(ngModel)]="domain.queryModel.approvalGroup"
+                                (input)="domain.queryModel.approvalGroup = $event.target.value.toUpperCase()"
                                 (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Approval_Group', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:2')">
                         </div>
                     </div>

@@ -114,6 +114,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
     createNewSegment() {
         this.domain.createRecord();
+		this.domain.currentRecord = this.getNewRecord();
         this.navToFormViewTab();
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
     }
