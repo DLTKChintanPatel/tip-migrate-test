@@ -17,17 +17,6 @@
             <img src="images/icons/black_icons/receiving_inspection_black.png" title="{{vari[0].RECEIVING_INSPECTION}}">
         </span>
     </div>
-    
-    <!-- <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].RECEIVER_NUMBER}}">{{vari[0].RECEIVER_NUMBER}}
-        : &nbsp;</div>
-    <div class="blue-text" style="max-width: 30em; display: inline-block;" attr.title="{{domain.currentSelectedRI.receiverNum}}">{{domain.currentSelectedRI.receiverNum}}</div>
-    <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-    <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].QUANTITY_RECEIVED}}">{{vari[0].QUANTITY_RECEIVED}} :
-        &nbsp;</div>
-    <div class="blue-text" style="max-width: 4em; display: inline-block;" attr.title="{{domain.currentSelectedRI.lotQty}}">{{domain.currentSelectedRI.lotQty}}</div>
-    <div class="hidden-xs" style="display: inline-block;">
-        <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
-    </div> -->
 
     <div id="purchasingDetail" style="margin-left:5px">
         <button id='receivingInspectionButton1' class="btn btn-primary" type="button" (click)="openPurchasingDetail()" attr.title="{{vari[0].PURCHASING_DETAIL}}" [disabled]="!canViewPurchasingDetails()">{{vari[0].PURCHASING_DETAIL}}</button>
@@ -54,13 +43,6 @@
         </button>
         <button id='receivingInspectionButton7' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
         <button id='receivingInspectionButton8' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
-        
-        <!--
-        <button id='receivingInspectionButton9' class="btn" title="Beginning" [disabled]="!allowFirst()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button id='receivingInspectionButton10' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button id='receivingInspectionButton11' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button id='receivingInspectionButton12' class="btn" title="End" [disabled]="!allowLast()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        -->
 
          <tip-nav-bar 
             *ngIf = "!hidden()"
@@ -71,14 +53,14 @@
             (onNavigation) = "navigationClicked($event)"
         ></tip-nav-bar>
 
-        <button id='receivingInspectionButton13' class="btn" title="Save" [disabled]="!canSave()" (click)="showEditClosedCommentModalAndInitiateAndSaveChanges()"><i
-                class="glyphicon glyphicon-ok noMargin"></i></button>
-        <button id='receivingInspectionButton14' class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()"><i
-                class="glyphicon glyphicon-remove noMargin"></i></button>
+        <button id='receivingInspectionButton13' class="btn" title="Save" [disabled]="!canSave()" (click)="showEditClosedCommentModalAndInitiateAndSaveChanges()">
+            <i class="glyphicon glyphicon-ok noMargin"></i>
+        </button>
+        <button id='receivingInspectionButton14' class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()">
+            <i class="glyphicon glyphicon-remove noMargin"></i>
+        </button>
         <button id='receivingInspectionButton15' class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-        <button class="btn btn-sm btn-primary" type="button" name="button" 
-                (click)="onDoneClick()" 
-                *ngIf="canClickDone()">
+        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" *ngIf="canClickDone()">
             {{vari[0].DONE}}
         </button>
     </div>

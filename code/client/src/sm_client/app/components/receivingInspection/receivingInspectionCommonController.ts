@@ -29,7 +29,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
-   //$q: any;
     partNumberMRUValues:any;
     validMatchingSiWithReceiver: boolean;
     selectSIDeferResolve: any;
@@ -87,17 +86,12 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         }
 
         this.userData = this.angularDataService.getUser().getUserData(); this.receivingInspectionService = receivingInspectionService;
-
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
 
         if (!this.domain.riPwadmin) {
             this.getRiPwadmin();
         }
 
-        let self = this;
-        // $scope.$on('UPDATE_LANG', function (event, arg) {
-        //     this.vari = this.angularDataService.returnLanguage();
-        // });
         this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
             this.vari = this.angularDataService.returnLanguage();
         });
@@ -133,80 +127,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         this.validateUnAuthorizedAccess("RIfrmRIInspect2");
         this.domain.onBusinessUnitUpdated(this.userData);
     }
-
-
-    // checkAssignTraceCodesActive() {
-    //     return this.$q((resolve, reject) => {
-    //         if (this.domain.riSetup.allowAutoGenTraceCode == 'T') {
-    //             if (this.domain.modifiedRiIdentRec.riRecord.programCode) {
-    //                 let params = {
-    //                     "programCode": this.domain.modifiedRiIdentRec.riRecord.programCode,
-    //                     "businessUnit": this.userData.businessUnit
-    //                 };
-    //                 this.angularDataService.getProgramCode(params).then(result => result.data).then(data => {
-    //                     if (data.programRecord) {
-    //                         if (data.programRecord.useAutogenTraceInRi == 'T') {
-    //                             resolve(true);
-    //                         } else {
-    //                             resolve(false);
-    //                         }
-    //                     } else {
-    //                         resolve(false);
-    //                     }
-    //                 })
-    //             } else {
-    //                 resolve(true);
-    //             }
-    //         } else {
-    //             resolve(false);
-    //         }
-    //     });
-    // }
-
-    // assignTraceCodes (transactList) {
-    //     return this.checkAssignTraceCodesActive().then(active => {
-    //         if (active) {
-    //             if (this.domain.riSetup.traceCodeMethod == 'L') {
-    //                 let current = 1;
-    //                 for (let item of transactList) {
-    //                     item.traceCode = this.userData.businessUnit + this.domain.modifiedRiIdentRec.riRecord.receiverNum + `000${current}`.slice(-3);
-    //                     current++;
-    //                 }
-    //             } else {
-    //                 let current = this.domain.riSetup.lastShortValueUsed;
-    //                 if (!/^[A-Z]*$/.test(current)) {
-    //                     current = 'AAAAA';
-    //                 }
-    //                 current = this.convertLettersToNumber();
-    //                 for (let item of transactList) {
-    //                     item.traceCode = `AAAAA${this.convertNumberToLetters(current)}`.slice(-5);
-    //                     current++;
-    //                 }
-    //             }
-    //         }
-    //     });
-    // }
-
-    // convertLettersToNumber (letters) {
-    //     let current = 0;
-    //     for (let letter of letters) {
-    //         current = (current * 26) + (letter.charCodeAt() - 'A'.charCodeAt());
-    //     }
-    //     return current;
-    // }
-
-    // convertNumberToLetters (number) {
-    //     let letters = '';
-    //     while (number > 0) {
-    //         let digit = number % 26;
-    //         letters = String.fromCharCode(digit + 'A'.charCodeAt()) + 'A';
-    //         number = Math.floor(number / 26);
-    //     }
-    //     while (letters.length < 5) {
-    //         letters = 'A' + letters;
-    //     }
-    //     return letters;
-    // }
 
     reinspectRecord() {
         this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
@@ -670,38 +590,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         return customElementDataDTO;
     }
 
-    /**Save screen to custom elements relation in database */
-    // updateRecordsToElementsRelation ( ) {
-    //     let elementIds = {};
-    //     for ( let element in this.domain.lookUpUIElementById) {
-    //         if( this.domain.lookUpUIElementById[element].isCustomElement ) {
-    //             elementIds[this.domain.lookUpUIElementById[element].elementId] = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
-    //         }
-    //     }
-    //     if ( this.hasCustomElement && this.isCustomElementUpdated ) {
-    //         let params = {
-    //             "enableDataCapture": true,
-    //             "moduleFk":          this.domain.riSetup.riSetupPk,
-    //             "moduleRev":         this.domain.riSetup.risetupSn,
-    //             "moduleName":        "RI",
-    //             "loginId":           this.userData.loginId,
-    //             "elementIds":        elementIds,
-    //             "screenName":        this.name,
-    //             "businessUnit":      this.userData.businessUnit
-    //         };
-    //         this.complainthandlingservice.updateRecordsToElementsRelation( params ).then( data => {
-    //             let message = data.message;
-    //             if ( message ) {
-    //                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-    //                 this.displayErrorMessage( this.warningMessage );
-    //             } else {
-    //                 //
-    //                 this.isCustomElementUpdated = false;
-    //             }
-    //         } );
-    //     }
-    // }
-
     updateRecordsToElementsRelation() {
         let elementSpecData = [];
         for (let element of this.domain.lookUpUIElementById.keys()) {
@@ -762,7 +650,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
 
         return firstValueFrom(this.receivingInspectionService.getSiPwAdmin(params))
             .then(data => {
-                $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.tipSharedService.uiRouter.stateService.go('error', {
                         "data": this.getVariMessage(data.message)
@@ -972,8 +859,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                $log.info("leavingState=", transitionInfo.leavingState);
                 if(!this.domain.isInitiationStarted || this.checkStateToSaveModifiedData(transitionInfo.goingToState, true)) {
                     if (this.checkStateToSaveModifiedData(transitionInfo.leavingState, false)) {
                         doLogout = false;
@@ -998,7 +883,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 break;
             }
             case "tip:logout":
-                $log.info("unloadHandler");
                 doLogout = false;
                 break;
         }
@@ -1123,7 +1007,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
     }
 
     // Transaction Validation part
-
     handleTransactListValidation(message, serialOnly?: any) {
         return new Promise((resolve, reject) => {
             let errors;
@@ -1273,8 +1156,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         }
     }
 
-
-
     validateRequestData() {
         let isValid = true;
         if (!this.userData.businessUnit) {
@@ -1283,43 +1164,9 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         return isValid;
     }
 
-    // constructDownloadForm(reportType) {
-    //     this.API_BASE_URL = this.angularDataService.API_BASE_URL;
-    //     let url = this.API_BASE_URL + "ri/get" + reportType;
-    //     let form = document.createElement("form");
-    //     form.method = "POST";
-    //     form.action = url;
-    //     form.encoding = "application/x-www-form-urlencoded";
-
-    //     let allowPrint = this.addFieldsToDownloadForm(form);
-
-    //     document.body.appendChild(form);
-
-    //     return {
-    //         form,
-    //         allowPrint
-    //     };
-    // }
-
     emailReport() {
         this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: this.prepParamsForReport()});
     }
-
-    // addFieldsToDownloadForm(form) {
-    //     let params = this.prepParamsForReport();
-
-    //     Object.keys(params).forEach(function (key) {
-    //         let value = params[key];
-
-    //         let hiddenField = document.createElement("input");
-    //         hiddenField.setAttribute("type", "hidden");
-    //         hiddenField.setAttribute("name", key);
-    //         hiddenField.setAttribute("value", value);
-
-    //         form.appendChild(hiddenField);
-    //     });
-    //     return params && params.risnList && params.risnList.length;
-    // }
 
     prepParamsForReport() {
         let params = {
@@ -1337,7 +1184,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         }
         return params;
     }
-
 
     validateAssociatedSubTierSuppliers() {
         let partStatusRequestDTO = {
@@ -1491,9 +1337,8 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             "businessUnit": this.userData.businessUnit
         };
         this.receivingInspectionService.getRiPwAdmin(params).subscribe(data => {
-            data = data;
             if (data.message) {
-                let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let message = this.getVariMessage(data.message);
                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.riPwadmin = data.riPwadmin;
@@ -1639,11 +1484,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
 
     
     saveChanges() {
-        console.log('🔧 [DEBUG] saveChanges() called', {
-            isInitiationCompleting: this.domain.isInitiationCompleting,
-            isIdentificationTabEdited: this.domain.isIdentificationTabEdited,
-            timestamp: new Date().toISOString()
-        });
         let Promises = [];
         let preventCancelChanges = false;
         // this.domain.isResultsTabEdited removed. Saves on this tab will be processed by the dipatched event regardless.
@@ -1715,9 +1555,9 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 this.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
             } 
         });
-    } 
-        // Validation part
+    }
 
+    // Validation part
     handleValidationErrors(message, isFromRiIdentificationSave?: any, lookUpValidation?: boolean) {
         let errors;
         let isJson = true;
@@ -1733,7 +1573,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 this.warningMessage = message;
             }
             this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
-            //angular.element('#riinspwarningmodal').modal('show');
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
                 if(res.OK){
                     this.warningClickOk();

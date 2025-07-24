@@ -50,7 +50,7 @@ import { RICriteriaRequestDTO } from '../../common/dataservice/dto/rICriteriaReq
 import { ReceivingInspectionListService } from './receivingInspectionList/receivingInspectionList.service';
 import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { isNullOrUndefined } from '../../utils/objectUtils';
-import { map } from 'rxjs/operators';
+
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -73,7 +73,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     keyDataModifiedRow: any;
     keyDataSavedRow: any;
     keyDataGridConfig: TipGridConfig<RiTransactDTO>;
-    thisContext: any;
+    thisContext: ReceivingInspection;
     receivingInspectionModifyKeyResultRowData: any[];
     documentReversalAskComments: boolean;
     documentReversalCommentModel: string;
@@ -449,25 +449,21 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openInitiationModal() {
-        this.lockRiRecord(this.domain.currentSelectedRI.risn).then(data => {
+        this.lockRiRecord(this.domain.currentSelectedRI.risn).then(lockRecordResult => {
             if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
                 if (this.tipShardService.stateInfoService.getCurrentState().includes('receivinginspectionlist')) {
-                    let params: any = {};
+                    let params: RIIdentificationRequestDTO = {};
                     params.risn = this.domain.currentSelectedRI.risn;
                     params.businessUnit = this.userData.businessUnit;
-                    this.receivingInspectionService.getRIIdent(params).subscribe(result => {
-                        $log.info("getRIIdent results: ", result);
-                        let data = result;
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
+                    this.receivingInspectionService.getRIIdent(params).subscribe(identificationData => {
+                        if (identificationData.message) {
+                            this.warningMessage = this.getVariMessage(identificationData.message);
                             this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            let riRecord = data.riRecord;
-                            // riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
-                            // riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
+                            let riRecord = identificationData.riRecord;
                             riRecord.dateInsp = riRecord.dateInsp ? riRecord.dateInsp : null;
                             riRecord.dateCreated = riRecord.dateCreated ? riRecord.dateCreated : null;
-                            this.domain.riIdentRec = data;
+                            this.domain.riIdentRec = identificationData;
                             if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
                                 // this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                             }
@@ -484,7 +480,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.domain.riInitiationModal.loadComponent().then((element)=>{
                     element.openRIInitiationModal();
                 })
-            } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+            } else if (objectIsEmpty(lockRecordResult) || (lockRecordResult.isLocked && lockRecordResult.lockedBy != this.userData.loginId)) {
                 this.tipShardService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
