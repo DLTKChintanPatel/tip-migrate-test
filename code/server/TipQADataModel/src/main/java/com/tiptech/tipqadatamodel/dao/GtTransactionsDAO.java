@@ -177,7 +177,7 @@ public class GtTransactionsDAO extends BaseDAO {
         return i;
     }
 
-    //TODO: Old Code: will be removed after testing.
+    //TODO: Old Code: will be removed after the ticket is resolved
     public List<GtTransRecordDTO> queryGtToolUse(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -281,7 +281,7 @@ public class GtTransactionsDAO extends BaseDAO {
         return records;
     }
 
-    //TODO: Old Code: will be removed after testing.
+    //TODO: Old Code: will be removed after the ticket is resolved
     public List<GtTransRecordDTO> queryGtTransUse(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -367,7 +367,7 @@ public class GtTransactionsDAO extends BaseDAO {
         return records;
     }
 
-    //TODO: Old Code: will be removed after testing.
+    //TODO: Old Code: will be removed after the ticket is resolved
     public List<GtTransRecordDTO> queryGtCustTrans(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -480,7 +480,7 @@ public class GtTransactionsDAO extends BaseDAO {
         return records;
     }
 
-    //TODO: Old Code: will be removed after testing.
+    //TODO: Old Code: will be removed after the ticket is resolved
     public List<GtTransRecordDTO> queryGtVendUse(List<String> buList, QueryOptionsDTO qOptions, String extras, int limit) {
         Session session = sessionFactory.getCurrentSession();
 
