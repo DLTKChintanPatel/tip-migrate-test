@@ -263,6 +263,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
 
     setRecord(record: TmPersonnelDTO) {
         this.domain.currentSelectedRecord = record;
+		this.domain.currentRecord = record;
         this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
     }
