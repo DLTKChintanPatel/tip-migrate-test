@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import com.tiptech.tipqaservices.test.BaseServiceTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -81,7 +82,7 @@ import jakarta.servlet.ServletContext;
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 @DisplayName("InspectionService - getIPInspectDetail Method Tests")
-class InspectionServiceTest {
+class InspectionServiceTest extends BaseServiceTest {
 
     @Mock
     private InspectionDAO inspectionDAO;

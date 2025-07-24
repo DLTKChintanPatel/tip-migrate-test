@@ -2,6 +2,7 @@
 package com.tiptech.tipqaweb.controller;
 
 // JUnit 4 imports for legacy tests
+import com.tiptech.tipqaweb.test.BaseControllerTest;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -40,7 +41,7 @@ import jakarta.servlet.http.HttpSession;
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
 @Ignore  // Keeping existing ignore for legacy JUnit 4 tests - httpSession NullPointerException fixed
-public class IPInspectionControllerTest {
+public class IPInspectionControllerTest extends BaseControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="Mockito mocks for getIPInspectDetail tests">
     @Mock
