@@ -626,49 +626,6 @@ public class GtTransactionsDAO extends BaseDAO {
         return addFields;
     }
 
-    //TODO: Will be removed after testing
-    public List<GtTransRecordDTO> executeCustomSql(String customSql, List<String> buList, Map<String, QueryOptionsDTO> optMap) {
-        try {
-            NativeQuery query = sessionFactory.getCurrentSession().createNativeQuery(customSql);
-
-            // Bind parameters following the same pattern as other methods
-            query.setParameter("busUnit", buList.get(0));
-            if(customSql.indexOf("buList") > 0) {
-                query.setParameterList("buList", buList);
-            }
-
-            // Set parameters from all optMap entries
-            for (Map.Entry<String, QueryOptionsDTO> entry : optMap.entrySet()) {
-                QueryOptionsDTO qOptions = entry.getValue();
-                Map<String, List> vars = qOptions.getLists();
-                for(String key : vars.keySet()) {
-                    query.setParameterList(key, vars.get(key));
-                }
-                Map<String, Date> dates = qOptions.getDates();
-                for(String key : dates.keySet()) {
-                    query.setParameter(key, dates.get(key));
-                }
-            }
-
-            @SuppressWarnings("unchecked")
-            List<Object[]> results = query.getResultList();
-
-            // Collect all selects from optMap
-            List<SelectDTO> allSelects = new ArrayList<>();
-            for (QueryOptionsDTO qOpt : optMap.values()) {
-                if (qOpt.getSelects() != null) {
-                    allSelects.addAll(qOpt.getSelects());
-                }
-            }
-
-            return convertToGtTransRecordDTO(results, allSelects).getRight();
-
-        } catch (Exception e) {
-            logger.error("Failed to execute custom SQL query: " + customSql, e);
-            return new ArrayList<>();
-        }
-    }
-
     public String getUnifiedTransactionSql(Map<String, QueryOptionsDTO> optMap, String additionalConditions) {
         if (optMap.isEmpty()) {
             return "";
