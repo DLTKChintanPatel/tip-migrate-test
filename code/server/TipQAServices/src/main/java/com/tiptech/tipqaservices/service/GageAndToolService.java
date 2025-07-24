@@ -6646,8 +6646,8 @@ public class GageAndToolService {
      * Build unified query with post-processing criteria
      */
     private String buildUnifiedQueryWithPostProcessingCriteria(String executedSql, List<QuerySpecificDTO> specialRequests, QueryOptionsDTO qOptions) {
-        StringBuilder executedPostSql2Builder = new StringBuilder();
-        executedPostSql2Builder.append(executedSql);
+        StringBuilder executedPostSqlBuilder = new StringBuilder();
+        executedPostSqlBuilder.append(executedSql);
 
         // Generate criteria for post-processing fields using existing queryService logic with UNION aliases
         int specIdx = -1;
@@ -6663,24 +6663,24 @@ public class GageAndToolService {
                     String generatedCriteria = generateCriteriaForUnifiedQuery(queryOption, qOptions, specIdx, today, firstPostProcessingCriteria);
                     if (!isNull(generatedCriteria)) {
                         if (!hasAnyCriteria) {
-                            executedPostSql2Builder.append(" AND (");
+                            executedPostSqlBuilder.append(" AND (");
                             hasAnyCriteria = true;
                         }
-                        executedPostSql2Builder.append(generatedCriteria);
-                        executedPostSql2Builder.append("\n");
+                        executedPostSqlBuilder.append(generatedCriteria);
+                        executedPostSqlBuilder.append("\n");
                         firstPostProcessingCriteria = false;
                     }
                 }
             } catch (Throwable e) {
-                // Handle exception if needed
+                // Catch exception
             }
         }
 
         if (hasAnyCriteria) {
-            executedPostSql2Builder.append(")");
+            executedPostSqlBuilder.append(")");
         }
 
-        return executedPostSql2Builder.toString();
+        return executedPostSqlBuilder.toString();
     }
 
     /**
