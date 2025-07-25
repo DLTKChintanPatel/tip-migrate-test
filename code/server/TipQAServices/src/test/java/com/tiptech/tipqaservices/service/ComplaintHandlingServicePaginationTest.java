@@ -8,7 +8,6 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
-import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.test.BaseServiceTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -423,10 +422,16 @@ class ComplaintHandlingServicePaginationTest extends BaseServiceTest {
             when(userInfo.getBusinessUnit()).thenReturn("");  // Use empty string instead of null to avoid NPE
             when(userInfo.getLoginId()).thenReturn(null);
 
-            complaintHandlingService.queryListCh(testQueryRequest);
+            ChListResponseDTO result = complaintHandlingService.queryListCh(testQueryRequest);
 
+            // Verify DAO was called with invalid user information
             verify(complaintHandlingDAO).queryChList(anyList(), anyString(), anyList(), any(), 
                 any(), eq(""), anyString(), eq(null));
+            
+            // Assert that the response is properly handled even with invalid user info
+            assertThat(result).isNotNull();
+            assertThat(result.getChList()).isNotNull();
+            assertThat(result.getTotalCount()).isGreaterThanOrEqualTo(0);
         }
 
         @Test
