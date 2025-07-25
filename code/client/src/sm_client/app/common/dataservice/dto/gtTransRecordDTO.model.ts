@@ -64,4 +64,5 @@ export interface GtTransRecordDTO {
     contractAuthDate?: any;
     contractDate?: any;
 	additionalFields?: CustomDataDTO[];
+	compositeKey?: string;
 }

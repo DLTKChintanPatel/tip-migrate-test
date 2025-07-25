@@ -5,41 +5,46 @@ import { StateParams, UIRouter } from '@uirouter/core';
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { frmtDateToDate } from '../../../../utils/dateUtils';
-import { showModal, hideModal } from '../../../../utils/htmlComponentUtils';
-import BaseComponentController from '../../../baseComponent.controller';
+import { showModal } from '../../../../utils/htmlComponentUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { QueryParamsType } from '../../../tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderQueryType, QueryParamsType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import { AssetTransactionComponent } from '../assetTransaction.component';
 import { AssetTransactionDomain } from '../assetTransaction.domain';
 import { AssetTransactionService } from '../assetTransaction.service';
 import { AssetTransactionGridviewService } from './assetTransactionGridview.service';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { CustomStore, LoadResultObject } from 'devextreme/common/data';
+import { GtTransRecordDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model';
+import { AssetTransactionCommonController } from '../assetTransactionCommon.controller';
+import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { firstValueFrom } from 'rxjs';
+import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
 	selector: 'asset-transaction-grid-view',
     templateUrl: './assetTransactionGridview.html'
 })
-export class AssetTransactionGridviewComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class AssetTransactionGridviewComponent extends AssetTransactionCommonController implements OnInit, OnDestroy {
     fromState: StateParams;
     assetTransactionGridViewService: AssetTransactionGridviewService;
     assetTransactionservice: AssetTransactionService;
     domain: AssetTransactionDomain;
     gridListContainer: string;
     gridListGenericName: string;
-    gridListConfig: TipGridConfig<any>;
+    gridListConfig: TipGridConfig<GtTransRecordDTO>;
     queryArg: any;
-    routingListGridData: any[];
     angularDataService: AngularDataService;
     assetTransactionComponent: AssetTransactionComponent;
     routingListGridHelper: GridHelper;
+    routingListGridCustomStore: CustomStore;
+    shouldNavigateToFormViewTab: boolean = false;
     @ViewChild('routingListGridComponent') routingListGridComponent: GridComponent;
    
     constructor(assetTransactionGridviewService: AssetTransactionGridviewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
@@ -66,24 +71,6 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
 
         let self = this;
 
-        this.routingListGridData = [];
-        if (this.domain.originalGridData) {
-            this.routingListGridData = this.domain.originalGridData;
-        }
-
-        this.domain.mapSource = new DataSource({
-            "store":    this.domain.originalGridData,
-            "paginate": false
-        });
-
-        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            self.updateGridRow();
-        });
-
-        this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
-            self.updateGridRow();
-        });
-
         this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
             $log.info("Broadcast for prep_querybuilder");
             this.domain.dispatchEvent('PREP_QUERYBUILDER', self.queryArg);
@@ -92,90 +79,29 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
     }
 
     ngOnDestroy(): void {
+        if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
+			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+		}
         super.onDestroy();
     }
   
     ngOnInit(): void {
         super.onInit();
-    
+        this.domain.gridStateInfo.listQueryInitiated = false;
     }
   
     ngAfterViewInit(): void{
         this.routingListGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.routingListGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs(this);
+        this.loadListGridBasedOnPreviousActions();
 		this.buildAdditionalGridColumns();
     }
 
-    updateGridRow() {
-        let dataGrid = this.routingListGridComponent.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
-            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex,
-                this.domain.currentSelectedRecord);
-            });
-    }
-
     getListGridConfigs(self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
+        let gridConfig = this.routingListGridComponent.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.getListGridColumns(this.vari[0]);
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        // gridConfig.scrolling.columnRenderingMode = 'virtual';
-        // gridConfig.scrolling.rowRenderingMode = 'virtual';
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            superOnContentReady( e );
-            var keys = e.component.getSelectedRowKeys();
-            if (self.domain.originalGridData.length > 0) {
-                let filter = e.component.getCombinedFilter();
-                $log.info('filter', e.component);
-                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-                if (keys.length == 0 && objectIsEmpty(self.domain.currentSelectedRecord)) {
-                    e.component.selectRowsByIndexes([0]);
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else {
-                    setTimeout(()=> {
-                       self.updateGridRow();
-                    }, 500)
-                }
-
-                self.domain.mapSource.filter(filter ? filter : null);
-                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
-
-                if (filter || sortOptions) {
-                    self.domain.mapSource.load().done(items => {
-                        self.domain.currentGridResults = items;
-                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
-                    });
-                } else {
-                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
-                }
-            }
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
-                    self.navToFormViewTab();
-                } else {
-                    this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
-                }
-            }
-        };
-        gridConfig.stateStoring = this.routingListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.routingListGridHelper.getToolBarConfig(gridConfig.columns);
-    
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         return gridConfig;
     }
 
@@ -183,53 +109,27 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
+        if (!listNullOrEmpty(this.getGridInstance()?.getCombinedFilter())) {
+            let loadoption = {filter: this.getGridInstance().getCombinedFilter()};
+            params.loadOptions = this.routingListGridComponent.extractValidLoadOptionsAsPlainObject(loadoption);
+        }
+        this.domain.qfQuery = params;
         if (params && this.userData && this.userData.gtData) {
             params.type = this.userData.gtData.gtype;
             params.skippable = this.userData.gtData.stockRoom;
-            //this.assetTransactionGridViewService.queryGtAssetTrans(params).then(data => {
-            this.angularDataService.queryGtAssetTrans(params).pipe(map(response => response.body )).subscribe(result => {
-                $log.info("queryGtAssetTrans result: ", result);
-                let data = result;
-                if (data.message && data.messageType != "INFO") {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    showModal('#warningAssetTransList');
-                } else {
-                    if (data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        showModal('#warningAssetTransList');
-                    }
-                    this.domain.originalGridData = data.records;
-                    for (let item of this.domain.originalGridData) {
-                        item.outDate = frmtDateToDate(item.outDate);
-                        item.inDate = frmtDateToDate(item.inDate);
-                        item.dueDate = frmtDateToDate(item.dueDate);
-                        item.contractAuthDate = frmtDateToDate(item.contractAuthDate);
-                        item.contractDate = frmtDateToDate(item.contractDate);
-                    }
-                    this.domain.currentRecordIndex = null;
-                    this.domain.currentSelectedRecord = {};
-                    this.routingListGridData = this.domain.originalGridData;
-                    this.domain.currentGridResults = lodash.cloneDeep(this.domain.originalGridData);
-                    this.domain.mapSource = new DataSource({
-                        "store":    this.domain.originalGridData,
-                        "paginate": false
-                    });
-
-					this.buildAdditionalGridColumns();
-                }
-            });
+            this.setupCustomStoreForQuery(params);
         }
     }
 
 	buildAdditionalGridColumns() {
-		if(listNullOrEmpty(this.domain.originalGridData)) {
+		if(listNullOrEmpty(this.domain.getListGridCurrentPageResults())) {
 			return;
 		}
 
         setTimeout(() => {
 			let dataGrid = this.routingListGridComponent.getGridInstance();
 			let columns = this.getListGridColumns(this.vari[0]);
-			GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.originalGridData, columns, []);
+			GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
 		}, 10);
     }
 
@@ -515,11 +415,95 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
     }
 
     queryData(queryParams: QueryParamsType) {
+        this.domain.gridStateInfo.listQueryInitiated = true;
+        this.domain.initGridStateInfo();
         this.loadGTAssetTransData(queryParams.params);
     }
 
-    listAssetTransaction( params ) {
-        return this.angularDataService.listAssetTransaction(params).pipe(map(response => response.body ));
+     loadListGridBasedOnPreviousActions(): void {
+        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.routingListGridComponent);
+            this.loadGTAssetTransData();
+        } else if (!isObjectNullOrEmpty(this.domain.qfQuery)) {
+            this.queryArg.autoLoad = false;
+            this.loadGTAssetTransData(this.domain.qfQuery);
+        }
+    }
+
+     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
+        return {
+            "isListGrid": true,
+            "dataSource": this.routingListGridCustomStore,
+            "gridContainer": this.gridListContainer,
+            "gridHelper": this.routingListGridHelper,
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
+            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "isMultiSelect": true
+        };
+    }
+
+    listGridSelect(rowData: GtTransRecordDTO, navigateToPage: boolean): void {
+        this.setRecord(rowData);
+        navigateToPage ||= this.shouldNavigateToFormViewTab;
+        this.shouldNavigateToFormViewTab = false;
+        GridHelper.scrollToSelectedListRowStandard(this.getGridInstance(), rowData[this.domain.getKeyName()]);
+        if (navigateToPage) {
+            this.navToFormViewTab();
+        }
+    }
+    
+    refreshData(): void {
+        if (this.domain.qfQuery) {
+            this.queryArg.autoLoad = false;
+            this.loadGTAssetTransData(this.domain.qfQuery);
+        }
+    }
+
+    setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
+        this.routingListGridCustomStore = this.routingListGridComponent.setupCustomStoreForQuery(
+            this.domain.getKeyName(), 
+            params, 
+            (params) => this.performAssetTransactionListQuery(params)
+        );
+    }
+
+    performAssetTransactionListQuery(params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
+       return firstValueFrom(this.queryGtAssetTrans(params as QueryRequestDTO))
+            .then((data) => {
+                let assetTransactionGridData: GtTransRecordDTO[] = [];
+                if (data.message && data.messageType != "INFO") {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    showModal('#warningAssetTransList');
+                } else {
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        showModal('#warningAssetTransList');
+                    }
+                    $log.info('Asset Transaction Grid - Total Count:', data.totalCount);
+                    assetTransactionGridData = data.records;
+                    for (let item of assetTransactionGridData) {
+                        item.outDate = frmtDateToDate(item.outDate);
+                        item.inDate = frmtDateToDate(item.inDate);
+                        item.dueDate = frmtDateToDate(item.dueDate);
+                        item.contractAuthDate = frmtDateToDate(item.contractAuthDate);
+                        item.contractDate = frmtDateToDate(item.contractDate);
+                    }
+                }
+                return Promise.resolve({
+                    "data": assetTransactionGridData ?? [],
+                    "totalCount": data.totalCount ?? 0
+                })
+            }).catch(err => {
+                console.error(err);
+                return Promise.resolve({
+                    "data": [],
+                    "totalCount": 0
+                });
+            });
+    }
+
+    getGridInstance(): dxDataGrid {
+        return this.routingListGridComponent?.getGridInstance();
     }
 }
 

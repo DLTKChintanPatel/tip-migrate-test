@@ -3508,14 +3508,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     updateQuantityBasedOnGrid (): void {
-        if ( this.serialAssignGridData && (this.chRecord.chSerials === 'T' || this.chRecord.chLotControlled === 'T') ) {
-            if (this.serialAssignGridData.length > 0) {
-                this.chProductComplaint.product.lineQty = this.serialAssignGridData.length;
-            } else {
-                this.chProductComplaint.product.lineQty = 0;
-            }
-            // this.updateViews();
+        if (this.chRecord.chQtyCh > 0 && (!this.serialAssignGridData || this.serialAssignGridData.length === 0)) {
+            this.chProductComplaint.product.lineQty = this.chRecord.chQtyCh;
+        } else if (this.serialAssignGridData && this.serialAssignGridData.length > 0) {
+            this.chProductComplaint.product.lineQty = this.serialAssignGridData.length;
         }
+        // this.updateViews();
     }
 
     getLoginIdGridConfig (): TipGridConfig<GApprGroupsToLoginRel> {
