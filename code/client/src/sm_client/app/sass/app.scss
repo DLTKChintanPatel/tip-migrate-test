@@ -5596,3 +5596,19 @@ ngx-dropzone-label {
   display: block;
 }
 
+// Login button red styling for consistent appearance across all login instances
+#appButton1.btn-primary, #appButton2.btn-primary, 
+#loginButton .btn-primary {
+  background-color: #FF0000 !important;
+  color: white !important;
+  border: 1px solid #FF0000 !important;
+}
+
+#appButton1.btn-primary:hover, #appButton1.btn-primary:focus,
+#appButton2.btn-primary:hover, #appButton2.btn-primary:focus,
+#loginButton .btn-primary:hover, #loginButton .btn-primary:focus {
+  background-color: #CC0000 !important;
+  color: white !important;
+  border: 1px solid #CC0000 !important;
+}
+
