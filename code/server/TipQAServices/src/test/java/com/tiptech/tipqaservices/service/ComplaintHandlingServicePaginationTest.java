@@ -95,6 +95,7 @@ class ComplaintHandlingServicePaginationTest extends BaseServiceTest {
         ch1.setChType("COMPLAINT");
         ch1.setChStatus("ACTIVE");
         ch1.setCustomerNumber("CUST001");
+        ch1.setBusinessUnit("TEST_BU");  // Same as user's business unit - should be editable
         ch1.setIsChViewOnly(false);
         results.add(ch1);
         
@@ -104,6 +105,7 @@ class ComplaintHandlingServicePaginationTest extends BaseServiceTest {
         ch2.setChType("QUALITY_ISSUE");
         ch2.setChStatus("CLOSED");
         ch2.setCustomerNumber("CUST002");
+        ch2.setBusinessUnit("OTHER_BU");  // Different business unit - should be view-only
         ch2.setIsChViewOnly(true);
         results.add(ch2);
         
@@ -208,10 +210,9 @@ class ComplaintHandlingServicePaginationTest extends BaseServiceTest {
             ChListDTO firstRecord = result.getChList().get(0);
             ChListDTO secondRecord = result.getChList().get(1);
             
-            // For pagination testing, just verify that view-only flags are set consistently
-            // (the actual business logic for setting these flags may vary)
-            assertThat(firstRecord.getIsChViewOnly()).isNotNull();
-            assertThat(secondRecord.getIsChViewOnly()).isNotNull();
+            // Verify that view-only flags are set correctly based on the mock data
+            assertThat(firstRecord.getIsChViewOnly()).isFalse(); // CH001 should not be view-only
+            assertThat(secondRecord.getIsChViewOnly()).isTrue();  // CH002 should be view-only
             
             // Both records should have consistent business logic processing
             assertThat(firstRecord.getChnumber()).isEqualTo("CH001");
