@@ -206,6 +206,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.QIFValidator;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -1957,13 +1958,15 @@ public class ReceivingInspectionService {
         }
     }
 
-    private String getVendorMrpErrorMessage(RiSetup riSetup) {
+    private String getVendorMrpErrorMessage(RiSetup riSetup, String vStatus) {
         StringBuilder sb = new StringBuilder(121);
-        if(riSetup.getDfltContact1() != null && riSetup.getDfltContact1().length() > 0) {
+        sb.append(PropertyUtil.getString("SUPPLIER_STATUS_PREVENT").replace("%1%", vStatus));
+        if(riSetup.getDfltContact1() != null && !riSetup.getDfltContact1().isEmpty()) {
+            sb.append((" "));
             sb.append(riSetup.getDfltContact1());
         }
-        if(riSetup.getDfltContact2() != null && riSetup.getDfltContact2().length() > 0) {
-            sb.append((sb.length() > 0 ? " " : ""));
+        if(riSetup.getDfltContact2() != null && !riSetup.getDfltContact2().isEmpty()) {
+            sb.append((" "));
             sb.append(riSetup.getDfltContact2());
         }
         return sb.toString();
@@ -2148,149 +2151,45 @@ public class ReceivingInspectionService {
     }
 
     private String validateInitialization(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster) throws Exception {
-        ResultAndMessage resultPair;
-        Map<String, String[]> fails = new HashMap();
+        Map<String, String[]> fails = new HashMap<>();
         List<String> warningsAccepted = req.getUserAcceptedWarnings();
-
         String businessUnit = riRecord.getBusinessUnit();
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
-
         List<String> buList = new ArrayList<>();
         buList.add(businessUnit);
         if(gBusinessUnit.getParentBu() != null) {
             buList.add(gBusinessUnit.getParentBu());
         }
 
-        ValidationType validationType = ValidationType.Off;
-
-        if(!"O".equals(riRecord.getIitype()) || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiSup()))) {
-            validationType = ValidationType.fromString(riSetup.getSupplierValidate());
-            String supplier = !isNullorEmpty(req.getSupplier()) ? req.getSupplier() : riRecord.getSupplier();
-            resultPair = validationService.validateSupplier(session, supplier, businessUnit, validationType);
-            addThisFailure(fails, resultPair, validationType, "supplier", warningsAccepted);
-
-            if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
-                validationType = ValidationType.fromString(riSetup.getSupplierValidate());
-                String siteCode = !isNullorEmpty(req.getSiteCode()) ? req.getSiteCode() : riRecord.getSiteCode();
-                resultPair = validationService.validateSupplierSite(
-                        session, siteCode, businessUnit, validationType, riRecord.getSupplier());
-                addThisFailure(fails, resultPair, validationType, "siteCode", warningsAccepted);
-            }
+        // Determine which validations to run based on validation step
+        String validationStep = req.getValidationStep();
+        switch (validationStep) {
+            case "Initiate":
+                // Supplier Status validation only
+                this.performSupplierStatusValidation(riSetup, riRecord, fails, warningsAccepted);
+                break;
+            case "InspectionParam":
+                // "Set Inspection Parameters" modal validation
+                this.validateSupplierSiteCode(session, req, riSetup, riRecord, gBusinessUnit.getActivateSupplierBySiteCode(), fails, warningsAccepted);
+                this.performInspectionParameterModalValidation(session, riSetup, riRecord, req, itemMaster, buList, fails, warningsAccepted);
+                break;
+            case "Identification":
+            default:
+                // Remaining validations + supplier (as failsafe)
+                this.performSupplierStatusValidation(riSetup, riRecord, fails, warningsAccepted);
+                this.validateSupplierSiteCode(session, req, riSetup, riRecord, gBusinessUnit.getActivateSupplierBySiteCode(), fails, warningsAccepted);
+                this.performRiIdentificationValidations(session, riSetup, riRecord, req, buList, fails, warningsAccepted);
+                break;
         }
 
-        if(!"O".equals(riRecord.getIitype())
-                || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiMan()))) {
-            validationType = ValidationType.fromString(riSetup.getManufactrValidate());
-            String manufacturer =
-                    !isNullorEmpty(req.getManufacturer()) ? req.getManufacturer() : riRecord.getManufacturer();
-            resultPair = validationService.validateManufacturer(session, manufacturer, buList, validationType);
-            addThisFailure(fails, resultPair, validationType, "manufacturer", warningsAccepted);
+        String tempMessage = "";
+        if(!fails.isEmpty()) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
         }
+        return tempMessage.trim();
+    }
 
-        if(!"O".equals(riRecord.getIitype())
-                || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiLoc()))) {
-            validationType = ValidationType.fromString(riSetup.getLocationValidate());
-            resultPair = validationService.validateLocation(
-                    session, req.getLocation(), businessUnit, validationType,
-                    EnumTypes.MODULE_NAME.RI, "F", null);
-            addThisFailure(fails, resultPair, validationType, "location", warningsAccepted);
-        }
-
-        if(!"O".equals(riRecord.getIitype())
-                || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiFac()))) {
-            validationType = ValidationType.fromString(riSetup.getFactoryValidate());
-            resultPair = validationService.validateFactory(session, req.getFactoryCode(), businessUnit, validationType,
-                    EnumTypes.MODULE_NAME.RI);
-            addThisFailure(fails, resultPair, validationType, "factoryCode", warningsAccepted);
-        }
-
-        if(!"O".equals(riRecord.getIitype())
-                || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiProgram()))) {
-            validationType = ValidationType.fromString(riSetup.getProgramValidate());
-            resultPair = validationService.validateProgram(session, req.getProgramCode(), businessUnit, validationType, "F", null, riSetup.getUseProjectToProgram(), riRecord.getWdsProject());
-            addThisFailure(fails, resultPair, validationType, "programCode", warningsAccepted);
-        }
-
-        if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiProj())) {
-            validationType = ValidationType.fromString(riSetup.getProjectValidate());
-            resultPair = validationService.validateProject(session, req.getWdsProject(), businessUnit, validationType, "F", null);
-            addThisFailure(fails, resultPair, validationType, "wdsProject", warningsAccepted);
-        }
-
-        if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiPoNumber())) {
-            validationType = ValidationType.fromString(riSetup.getPoNumberValidate());
-            String usePoLine = ("O".equals(riRecord.getIitype()) && "F".equals(riSetup.getReqPoLineNumSi())) ? "F" : "T";
-            resultPair = validationService.validatePO(
-                    session, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum(), businessUnit,
-                    usePoLine, validationType, false);
-            addThisFailure(fails, resultPair, validationType, "poNumber", warningsAccepted);
-        }
-
-        if(req.isValidateRiIdentification()) {
-            if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiContract())) {
-                validationType = ValidationType.fromString(riSetup.getContractValidate());
-                resultPair = validationService.validateContract(session, req.getContract(), businessUnit, buList, validationType);
-                addThisFailure(fails, resultPair, validationType, "contract", warningsAccepted);
-            }
-
-            if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiPartFamily())) {
-                validationType = ValidationType.fromString(riSetup.getPartFamilyValidate());
-                resultPair = validationService.validatePartFamily(session, req.getPartFamily(), buList, validationType);
-                addThisFailure(fails, resultPair, validationType, "partFamily", warningsAccepted);
-            }
-
-            if(!"O".equals(riRecord.getIitype())) {
-                validationType = ValidationType.fromString(riSetup.getWarehouseValidate());
-                resultPair = validationService.validateWarehouse(session, req.getWarehouse(), buList, validationType);
-                addThisFailure(fails, resultPair, validationType, "warehouse", warningsAccepted);
-            }
-
-            if (isEligibleForValidation(riRecord, riSetup.getAppliesToSiPartCritCode())) {
-                validationType = ValidationType.fromString(riSetup.getPartCritCodeValidate());
-                resultPair = validationService.validatePartCriticality(req.getPartCriticalityCode(), businessUnit, validationType);
-                addThisFailure(fails, resultPair, validationType, "partCriticalityCode", warningsAccepted);
-            }
-
-            if (isEligibleForValidation(riRecord, riSetup.getAppliesToSiPartGroup())) {
-                validationType = ValidationType.fromString(riSetup.getPartGroupValidate());
-                resultPair = validationService.validatePartGroup(req.getPartGroup(), buList, validationType);
-                addThisFailure(fails, resultPair, validationType,"partGroup", warningsAccepted);
-            }
-        }
-
-        if(!"O".equals(riRecord.getIitype())) {
-            String temp = riSetup.getCheckPartRev();
-            resultPair = null;
-            switch(temp) {
-                case "N":
-                    validationType = ValidationType.Off;
-                    break;
-                case "M":
-                    validationType = ValidationType.Lookup;
-                    resultPair = validationService.validatePartRev(
-                            session, riRecord.getPartNumber(), req.getPartRevision(), buList, validationType);
-                    break;
-                case "P":
-                    validationType = ValidationType.Validation;
-                    resultPair = validationService.validatePartRev(
-                            session, riRecord.getPartNumber(), req.getPartRevision(), buList, validationType);
-                    break;
-                default:
-                    validationType = ValidationType.Off;
-                    break;
-            }
-            if(resultPair != null) {
-                addThisFailure(fails, resultPair, validationType, "partRevision", warningsAccepted);
-            }
-        }
-
-        validationType = ValidationType.Validation;
-        resultPair = validationService.validatePart(riRecord.getPartNumber(), riRecord.getBusinessUnit(), validationType);
-        if(!isNull(resultPair) && !resultPair.isSuccessful) {
-            resultPair.setMessage("ENTER_VALID_PART_NUMBER");
-            addThisFailure(fails, resultPair, validationType, "partNumber", warningsAccepted);
-        }
-
+    private void performSupplierStatusValidation(RiSetup riSetup, RiRecord riRecord, Map<String, String[]> fails, List<String> warningsAccepted) {
         Set<String> warnSet = new HashSet<>();
         if(StringUtils.isNotEmpty(riSetup.getSrStatusNotify())) {
             warnSet.add(riSetup.getSrStatusNotify());
@@ -2313,61 +2212,183 @@ public class ReceivingInspectionService {
             errSet.add(riSetup.getSrStatusPrevent3());
         }
 
-        if((warnSet.size() > 0 || errSet.size() > 0)) {
-                FindSupplierRequestDTO supReqDTO = new FindSupplierRequestDTO();
-                supReqDTO.setBusinessUnit(riRecord.getBusinessUnit());
-                supReqDTO.setSupplier(riRecord.getSupplier());
-                supReqDTO.setSiteCode(riRecord.getSiteCode());
-                FindSupplierResponseDTO suppResp = lookupService.findSupplierList(supReqDTO);
+        if((!warnSet.isEmpty() || !errSet.isEmpty())) {
+            FindSupplierRequestDTO supReqDTO = new FindSupplierRequestDTO();
+            supReqDTO.setBusinessUnit(riRecord.getBusinessUnit());
+            supReqDTO.setSupplier(riRecord.getSupplier());
+            supReqDTO.setSiteCode(riRecord.getSiteCode());
+            FindSupplierResponseDTO suppResp = lookupService.findSupplierList(supReqDTO);
 
             if(suppResp != null && suppResp.getgVendorDataList() != null && !suppResp.getgVendorDataList().isEmpty()) {
                 String vStatus = suppResp.getgVendorDataList().get(0).getvStatus();
+                ResultAndMessage resultPair;
 
                 if(errSet.contains(vStatus)) {
                     resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);
-                    resultPair.setMessage(getVendorMrpErrorMessage(riSetup));
+                    resultPair.setMessage(getVendorMrpErrorMessage(riSetup, vStatus));
                     addThisFailure(fails, resultPair, ValidationType.Validation, "supplier", warningsAccepted);
                 } else if(warnSet.contains(vStatus)) {
                     resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);
-                    resultPair.setMessage("SUPPLIER_STATUS_WARN");
+                    resultPair.setMessage(PropertyUtil.getString("SUPPLIER_STATUS_WARN").replace("%1%", vStatus));
                     addThisFailure(fails, resultPair, ValidationType.Lookup, vStatus, warningsAccepted);
                 }
             }
         }
+    }
 
-        // validate trace by if needed
-        if(!"O".equals(riRecord.getIitype())
-                && !"N".equals(riSetup.getInvokeTraceControl())
-                && !isNull(itemMaster)) { //Do not check traceability for Source Inspection
+    private void validateSupplierSiteCode(Session session, RICriteriaRequestDTO req, RiSetup riSetup, RiRecord riRecord,
+                                          String activateSupplierBySiteCode, Map<String, String[]> fails, List<String> warningsAccepted) {
+        if(!"O".equals(riRecord.getIitype()) || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiSup()))) {
+            ValidationType validationType = ValidationType.fromString(riSetup.getSupplierValidate());
+            String supplier = !isNullorEmpty(req.getSupplier()) ? req.getSupplier() : riRecord.getSupplier();
+            ResultAndMessage resultPair = validationService.validateSupplier(session, supplier, riRecord.getBusinessUnit(), validationType);
+            addThisFailure(fails, resultPair, validationType, "supplier", warningsAccepted);
+            if("T".equals(activateSupplierBySiteCode)) {
+                validationType = ValidationType.fromString(riSetup.getSupplierValidate());
+                String siteCode = !isNullorEmpty(req.getSiteCode()) ? req.getSiteCode() : riRecord.getSiteCode();
+                resultPair = validationService.validateSupplierSite(session, siteCode, riRecord.getBusinessUnit(), validationType, riRecord.getSupplier());
+                addThisFailure(fails, resultPair, validationType, "siteCode", warningsAccepted);
+            }
+        }
+    }
 
+    private void performInspectionParameterModalValidation(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req,
+                                                           GItemMaster itemMaster, List<String> buList, Map<String, String[]> fails,
+                                                           List<String> warningsAccepted) throws Exception {
+        ResultAndMessage resultPair;
+        ValidationType validationType;
+        String businessUnit = riRecord.getBusinessUnit();
+
+        if(!"O".equals(riRecord.getIitype()) || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiMan()))) {
+            validationType = ValidationType.fromString(riSetup.getManufactrValidate());
+            String manufacturer = !isNullorEmpty(req.getManufacturer()) ? req.getManufacturer() : riRecord.getManufacturer();
+            resultPair = validationService.validateManufacturer(session, manufacturer, buList, validationType);
+            addThisFailure(fails, resultPair, validationType, "manufacturer", warningsAccepted);
+        }
+
+        if(!"O".equals(riRecord.getIitype()) || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiLoc()))) {
+            validationType = ValidationType.fromString(riSetup.getLocationValidate());
+            resultPair = validationService.validateLocation(session, req.getLocation(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI, "F", null);
+            addThisFailure(fails, resultPair, validationType, "location", warningsAccepted);
+        }
+
+        if(!"O".equals(riRecord.getIitype()) || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiFac()))) {
+            validationType = ValidationType.fromString(riSetup.getFactoryValidate());
+            resultPair = validationService.validateFactory(session, req.getFactoryCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.RI);
+            addThisFailure(fails, resultPair, validationType, "factoryCode", warningsAccepted);
+        }
+
+        if(!"O".equals(riRecord.getIitype()) || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiProgram()))) {
+            validationType = ValidationType.fromString(riSetup.getProgramValidate());
+            resultPair = validationService.validateProgram(session, req.getProgramCode(), businessUnit, validationType, "F", null, riSetup.getUseProjectToProgram(), riRecord.getWdsProject());
+            addThisFailure(fails, resultPair, validationType, "programCode", warningsAccepted);
+        }
+
+        if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiProj())) {
+            validationType = ValidationType.fromString(riSetup.getProjectValidate());
+            resultPair = validationService.validateProject(session, req.getWdsProject(), businessUnit, validationType, "F", null);
+            addThisFailure(fails, resultPair, validationType, "wdsProject", warningsAccepted);
+        }
+
+        if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiPoNumber())) {
+            validationType = ValidationType.fromString(riSetup.getPoNumberValidate());
+            String usePoLine = ("O".equals(riRecord.getIitype()) && "F".equals(riSetup.getReqPoLineNumSi())) ? "F" : "T";
+            resultPair = validationService.validatePO(session, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum(), businessUnit, usePoLine, validationType, false);
+            addThisFailure(fails, resultPair, validationType, "poNumber", warningsAccepted);
+        }
+
+        // Part revision validation
+        if(!"O".equals(riRecord.getIitype())) {
+            String temp = riSetup.getCheckPartRev();
+            resultPair = null;
+            switch(temp) {
+                case "M":
+                    validationType = ValidationType.Lookup;
+                    resultPair = validationService.validatePartRev(session, riRecord.getPartNumber(), req.getPartRevision(), buList, validationType);
+                    break;
+                case "P":
+                    validationType = ValidationType.Validation;
+                    resultPair = validationService.validatePartRev(session, riRecord.getPartNumber(), req.getPartRevision(), buList, validationType);
+                    break;
+                case "N":
+                default:
+                    validationType = ValidationType.Off;
+                    break;
+            }
+            if(resultPair != null) {
+                addThisFailure(fails, resultPair, validationType, "partRevision", warningsAccepted);
+            }
+        }
+
+        validationType = ValidationType.Validation;
+        resultPair = validationService.validatePart(riRecord.getPartNumber(), riRecord.getBusinessUnit(), validationType);
+        if(!isNull(resultPair) && !resultPair.isSuccessful) {
+            resultPair.setMessage("ENTER_VALID_PART_NUMBER");
+            addThisFailure(fails, resultPair, validationType, "partNumber", warningsAccepted);
+        }
+
+        // Traceability validation
+        if(!"O".equals(riRecord.getIitype()) && !"N".equals(riSetup.getInvokeTraceControl()) && !isNull(itemMaster)) {
             String fkey = validateByPartTrace(
                     req.getSerialList(),
-                    getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(),
-                            itemMaster), riRecord.getLotQty(), "S".equals(riRecord.getInspOrigin()),
-                                    "T".equals(riRecord.getIsSerialized()), "T".equals(riRecord.getIsLotControlled()));
+                    getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), itemMaster),
+                    riRecord.getLotQty(),
+                    "S".equals(riRecord.getInspOrigin()),
+                    "T".equals(riRecord.getIsSerialized()),
+                    "T".equals(riRecord.getIsLotControlled())
+            );
 
-            if(fkey.length() > 0) {
+            if(!fkey.isEmpty()) {
                 resultPair = new ResultAndMessage();
                 resultPair.setIsSuccessful(false);
                 if("M".equals(riSetup.getInvokeTraceControl())) {
                     resultPair.setMessage("TRACE_MISSING_WARN");
-                    addThisFailure(fails, resultPair, ValidationType.Lookup, fkey.toString(), warningsAccepted);
+                    addThisFailure(fails, resultPair, ValidationType.Lookup, fkey, warningsAccepted);
                 } else {
                     resultPair.setMessage("TRACEABLE_REQUIRED");
-                    addThisFailure(fails, resultPair, ValidationType.Validation, fkey.toString(), warningsAccepted);
+                    addThisFailure(fails, resultPair, ValidationType.Validation, fkey, warningsAccepted);
                 }
             }
         }
+    }
 
-        String tempMessage = "";
-        if(fails.size() > 0) {
-            tempMessage = new ObjectMapper().writeValueAsString(fails);
+    private void performRiIdentificationValidations(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req,
+                                                    List<String> buList, Map<String, String[]> fails, List<String> warningsAccepted) {
+        ResultAndMessage resultPair;
+        ValidationType validationType;
+        String businessUnit = riRecord.getBusinessUnit();
+
+        if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiContract())) {
+            validationType = ValidationType.fromString(riSetup.getContractValidate());
+            resultPair = validationService.validateContract(session, req.getContract(), businessUnit, buList, validationType);
+            addThisFailure(fails, resultPair, validationType, "contract", warningsAccepted);
         }
 
-        return tempMessage.trim();
+        if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiPartFamily())) {
+            validationType = ValidationType.fromString(riSetup.getPartFamilyValidate());
+            resultPair = validationService.validatePartFamily(session, req.getPartFamily(), buList, validationType);
+            addThisFailure(fails, resultPair, validationType, "partFamily", warningsAccepted);
+        }
 
+        if(!"O".equals(riRecord.getIitype())) {
+            validationType = ValidationType.fromString(riSetup.getWarehouseValidate());
+            resultPair = validationService.validateWarehouse(session, req.getWarehouse(), buList, validationType);
+            addThisFailure(fails, resultPair, validationType, "warehouse", warningsAccepted);
+        }
+
+        if (isEligibleForValidation(riRecord, riSetup.getAppliesToSiPartCritCode())) {
+            validationType = ValidationType.fromString(riSetup.getPartCritCodeValidate());
+            resultPair = validationService.validatePartCriticality(req.getPartCriticalityCode(), businessUnit, validationType);
+            addThisFailure(fails, resultPair, validationType, "partCriticalityCode", warningsAccepted);
+        }
+
+        if (isEligibleForValidation(riRecord, riSetup.getAppliesToSiPartGroup())) {
+            validationType = ValidationType.fromString(riSetup.getPartGroupValidate());
+            resultPair = validationService.validatePartGroup(req.getPartGroup(), buList, validationType);
+            addThisFailure(fails, resultPair, validationType,"partGroup", warningsAccepted);
+        }
     }
 
     private List<String> getSerialList(List<RiTransact> inList) {
@@ -4285,11 +4306,9 @@ public class ReceivingInspectionService {
     }
 
     private void addThisFailure(Map<String, String[]> fails, ResultAndMessage resultPair, ValidationType validationType, String name, List<String> warningsAccepted) {
-
         boolean fail = !resultPair.isSuccessful;
-
         if(validationType == ValidationType.Lookup) {
-            fail = fail && (isNull(warningsAccepted) || (warningsAccepted != null && !warningsAccepted.contains(name)));
+            fail = fail && (isNull(warningsAccepted) || !warningsAccepted.contains(name));
         }
 
         String[] pair = {validationType.getText(), resultPair.getMessage()};

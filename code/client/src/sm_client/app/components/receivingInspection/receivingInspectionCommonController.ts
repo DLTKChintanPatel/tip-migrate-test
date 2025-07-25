@@ -1558,7 +1558,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
     }
 
     // Validation part
-    handleValidationErrors(message, isFromRiIdentificationSave?: any, lookUpValidation?: boolean) {
+    handleValidationErrors(message: string, isFromRiIdentificationSave?: boolean, lookUpValidation?: boolean) {
         let errors;
         let isJson = true;
         try {
@@ -1567,16 +1567,10 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             isJson = false;
         }
         if (message.indexOf("exception") >= 0 || !isJson) {
-            if (this.vari[0][message]) {
-                this.warningMessage = this.vari[0][message];
-            } else {
-                this.warningMessage = message;
-            }
+            this.warningMessage = this.getVariMessage(message);
             this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
-                if(res.OK){
-                    this.warningClickOk();
-                }
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.warningClickOk();
             });
         } else {
             this.domain.focusId = "";
@@ -1587,7 +1581,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             let str = "";
             let errorMsg = "";
             let ekey = "";
-            let dkey = "";
+            let displayLabelID = "";
 
             Object.keys(errors).forEach(key => {
                 let valType = errors[key][0];
@@ -1595,16 +1589,16 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                     this.validData = false;
                     this.domain.drawRedBorderRiIdent[key] = true;
                     ekey = errors[key][1];
-                    str = this.vari[0][ekey];
-                    dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
+                    str = this.getVariMessage(ekey);
+                    displayLabelID = this.domain.displayLabelID[key] ?? key;
                     if (str) {
-                        if (this.vari[0][dkey]) {
-                            errorMsg += (str.replace("%1%", this.vari[0][dkey]) + '\n');
+                        if (this.vari[0][displayLabelID]) {
+                            errorMsg += (str.replace("%1%", this.vari[0][displayLabelID]) + '\n');
                         } else {
-                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => this.vari[0][part]).join(', ')) + '\n');
+                            errorMsg += (str.replace("%1%", displayLabelID.split(', ').map(part => this.vari[0][part]).join(', ')) + '\n');
                         }
                     } else {
-                        errorMsg += `${ekey}\n`.replace("%1%", this.vari[0][dkey]);
+                        errorMsg += `${ekey}\n`.replace("%1%", this.vari[0][displayLabelID]);
                     }
                     if (this.domain.focusId == "") {
                         this.domain.focusId = key;
@@ -1621,12 +1615,8 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
                 this.domain.isInitiationCompleting = this.domain.isInitiationCompleting ? false : this.domain.isInitiationCompleting;
-                // angular.element('#riinspwarningmodal').modal('show');
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
-                    if(res == this.enums.MESSAGE_DIALOG_BOX.OK){
-                        this.warningClickOk();
-                        //this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
-                    }
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.warningClickOk();
                 });
             } else {
                 // If there are Warnings, user must accept them to continue
