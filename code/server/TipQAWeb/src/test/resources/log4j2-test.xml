@@ -1,58 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Configuration status="WARN" name="TipQA-Test" packages="" monitorInterval="120">
+<Configuration status="WARN">
     <Appenders>
+        <!-- Console appender for tests -->
         <Console name="Console" target="SYSTEM_OUT">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
         </Console>
-        <!-- Test-specific file appenders with valid paths -->
-        <RollingFile name="RollingFile" fileName="target/test-logs/app.log"
-                     filePattern="target/test-logs/app-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
-            <Policies>
-               <TimeBasedTriggeringPolicy />
-               <SizeBasedTriggeringPolicy size="20 MB"/> 
-            </Policies>
-            <DefaultRolloverStrategy max="20"/>
-        </RollingFile>
-        <RollingFile name="HibernateRollingFile" fileName="target/test-logs/dberrors.log"
-                     filePattern="target/test-logs/db-%d{MM-dd-yyyy}-%i.log.gz">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
-            <Policies>
-               <TimeBasedTriggeringPolicy />
-               <SizeBasedTriggeringPolicy size="5 MB"/> 
-            </Policies>
-            <DefaultRolloverStrategy max="15"/>
-        </RollingFile>
+        
+        <!-- File appender that works in test environment -->
+        <File name="FileAppender" fileName="target/test-logs/app.log">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+        </File>
     </Appenders>
+    
     <Loggers>
-        <Logger name="org.hibernate" level="error" additivity="false">
-            <AppenderRef ref="HibernateRollingFile" />
-        </Logger>
-
-        <!-- Log SQL statements -->
-        <Logger name="org.hibernate.SQL" level="error" additivity="false">
-            <AppenderRef ref="HibernateRollingFile" />
-        </Logger>
-
-        <!-- Log JDBC bind parameters -->
-        <Logger name="org.hibernate.type.descriptor.sql" level="error" additivity="false">
-            <AppenderRef ref="HibernateRollingFile" />
+        <!-- Set your application log level -->
+        <Logger name="com.tiptech" level="INFO" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="FileAppender"/>
         </Logger>
         
-        <!-- Reduce test noise by setting higher log levels for common frameworks -->
-        <Logger name="org.springframework" level="warn" additivity="false">
-            <AppenderRef ref="Console" />
-        </Logger>
-        
-        <Logger name="org.apache.http" level="warn" additivity="false">
-            <AppenderRef ref="Console" />
-        </Logger>
-        
-        <!-- Root logger with WARN level to reduce test output noise -->
+        <!-- Root logger -->
         <Root level="WARN">
-            <AppenderRef ref="Console" level="WARN"/>
-            <AppenderRef ref="RollingFile" level="ERROR"/>
-            <AppenderRef ref="HibernateRollingFile" level="ERROR"/>
+            <AppenderRef ref="Console"/>
         </Root>
     </Loggers>
 </Configuration>
