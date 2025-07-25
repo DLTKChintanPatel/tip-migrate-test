@@ -2974,12 +2974,26 @@ public class InspectionService {
             logger.debug( "IPRecord saved successfully :" + ipRecord );
 
             BigDecimal inspectionQtyToAddOrRemove = BigDecimal.ZERO;
+            BigDecimal additionalNcSerialNumberCount = BigDecimal.ZERO; // Count of NC serial numbers not associated with I-type operation step
             BigDecimal inspectionQtyToScrap = BigDecimal.ZERO;
             BigDecimal acceptedMrbQty = BigDecimal.ZERO;
             BigDecimal ncrQtyToReduce = BigDecimal.ZERO;
             boolean donotExceedWoQty = false;
             if ( isSerializedInspection ) {
                 for ( SerialNumberSaveDTO serialNumberSaveDTO : req.getSerialNumbers() ) {
+                    boolean isAdditionalNcSerial = (serialNumberSaveDTO.getIpTransactSn() == 0L);
+
+                    // Count only additional NC serials (not associated with I-type operation step)
+                    if (isAdditionalNcSerial) {
+                        BigDecimal serialQtyForAdditional = !isNull(serialNumberSaveDTO.getQuantity()) ? serialNumberSaveDTO.getQuantity() : BigDecimal.ONE;
+                        additionalNcSerialNumberCount = additionalNcSerialNumberCount.add(serialQtyForAdditional);
+                    }
+
+                    // Skip additional NC serials for acceptedQty calculation
+                    if (isAdditionalNcSerial) {
+                        continue;
+                    }
+
                     //     BigDecimal acceptedQty = new BigDecimal(BigInteger.ZERO);
                     //    BigDecimal tempQtyDifference = (ipRecord.getQtyAccepted().subtract(saveInspectionRowRequestDTO.getQtyAccepted())).abs();
                     //    if(ipRecord.getQtyAccepted().compareTo(saveInspectionRowRequestDTO.getQtyAccepted()) == -1){
@@ -3101,7 +3115,9 @@ public class InspectionService {
                         ncrQtyToReduce,
                         donotExceedWoQty,
                         isFromInterface,
-                        scrapSerialCount); //In Proficy's case, we are sending accepted quantity alone
+                        scrapSerialCount, //In Proficy's case, we are sending accepted quantity alone
+                        additionalNcSerialNumberCount, // Additional NC serial number count
+                        req.getNcsn());
                 response.setWoCloseVerificationMsg(wocvMsg);
                 // Reverting the state of IP - if WOCV fails for an SFE Inspection Step
                 boolean isFromSFE = true;

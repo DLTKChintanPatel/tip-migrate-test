@@ -621,10 +621,24 @@ public class WorkOrderService {
                     continue nextNc;
                 }
 
+                // Count NC for current operation step (target of transfer)
                 if(!isNullorEmpty(nc.getOperationCode())
                         && nc.getOperationCode().equals(item.getOperationCode())
                         && nc.getStepOrder() == item.getStepOrder()
-                        && nc.getStepOrderSub() == item.getStepOrderSub() && holdOpCheck) {
+                        && nc.getStepOrderSub() == item.getStepOrderSub()) {
+                    operationCnt++;
+                }
+                
+                // Also count NC for hold operation step (original step where NC was created)
+                // This ensures both original and target steps show red Operation Status cells
+                if(!isNullorEmpty(nc.getHoldOperationCode())
+                        && nc.getHoldOperationCode().equals(item.getOperationCode())
+                        && nc.getHoldStepOrder() != null && nc.getHoldStepOrder() == item.getStepOrder()
+                        && nc.getHoldStepOrderSub() != null && nc.getHoldStepOrderSub() == item.getStepOrderSub()
+                        && !(nc.getOperationCode().equals(item.getOperationCode()) 
+                             && nc.getStepOrder() == item.getStepOrder() 
+                             && nc.getStepOrderSub() == item.getStepOrderSub())) {
+                    // Only count if this is different from the current operation step to avoid double counting
                     operationCnt++;
                 }
             } // end of loop over non-conformances

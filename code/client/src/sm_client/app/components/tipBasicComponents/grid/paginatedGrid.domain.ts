@@ -104,4 +104,11 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 
 		return rowData;
 	}
+
+	updateSelectedHeaderRowData(record: any) {
+		if(this.getListGridHeaderPageResults().length > this.gridStateInfo.selectedHeaderRowIndex) {
+			this.getListGridHeaderPageResults()[this.gridStateInfo.selectedHeaderRowIndex] = record;
+        	this.gridStateInfo.selectedHeaderRow.rowData = record;
+		}
+	}
 }

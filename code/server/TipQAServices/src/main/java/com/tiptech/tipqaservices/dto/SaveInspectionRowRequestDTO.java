@@ -62,6 +62,7 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private boolean fromSFE;
     private boolean allOpStepsCompleted;
     private String editClosedComment;
+    private Long ncsn;
 
     public SaveInspectionRowRequestDTO(long ipsn, boolean isCompleting, String inspStatus, BigDecimal qtyAccepted, BigDecimal qtyRejected,
                                        BigDecimal qtyMrb, String hostOrderNumber, List<SerialNumberSaveDTO> serialNumbers, String inspBy, boolean remarksUpdated,
@@ -470,5 +471,13 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
 
     public void setEditClosedComment(String editClosedComment) {
         this.editClosedComment = editClosedComment;
+    }
+
+    public Long getNcsn() {
+        return ncsn;
+    }
+
+    public void setNcsn(Long ncsn) {
+        this.ncsn = ncsn;
     }
 }
