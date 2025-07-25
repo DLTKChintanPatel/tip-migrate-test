@@ -54,8 +54,8 @@ class CustomDataCaptureControllerTest extends BaseControllerTest {
         // Setup default session attributes
         Map<String, MenuItemDTO> menuAccessMap = new HashMap<>();
         MenuItemDTO menuItem = new MenuItemDTO();
-        menuItem.setViewOnlyAccess(true);
-        menuItem.setEditAccess(true);
+        menuItem.setAccessType("EDIT"); // Use appropriate access type instead of boolean methods
+        menuItem.setMenuItem("MDfrmDataSegments953");
         menuAccessMap.put("MDfrmDataSegments953", menuItem);
         
         lenient().when(httpSession.getAttribute("menuAccessMap")).thenReturn(menuAccessMap);
