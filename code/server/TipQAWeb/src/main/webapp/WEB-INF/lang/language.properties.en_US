@@ -12346,3 +12346,4 @@ INSERT_CRITERIA_MOUSE_HOVER=Manage Inserted Criteria
 SQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_SERVICE_URL=Dangerous characters found in service URL: %1%MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_APPPROVAL_STATUS_UPDATE=One or more Plan Associated Records are in a locked state by another user so the Revision cannot Marked as Ready for Approval.\n\nSYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE=The %1% is a system generated code. Unable to remove record.
 PRINT_All_ASSETS_IN_CURRENT_QUERY=Print All Assets in Current Query
 PRINT_LIST_OF_All_ASSETS_IN_CURRENT_QUERY=Print List of All Assets in Current Query
+SUPPLIER_STATUS_PREVENT=The Supplier MRP Status is currently %1%. Inspection is not allowed.
