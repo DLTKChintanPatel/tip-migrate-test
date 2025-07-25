@@ -50,8 +50,32 @@ body {
     float: right;
     margin-top: 30px;
     border-radius: 50px !important;
-    color: #245871;
+    background-color: #FF0000 !important;
+    color: white !important;
     font-weight: 600;
+    border: 1px solid #FF0000 !important;
+}
+
+.login-button:hover, .login-button:focus {
+    background-color: #CC0000 !important;
+    color: white !important;
+    border: 1px solid #CC0000 !important;
+}
+
+/* Styles for login buttons with btn-primary class in app.html */
+#appButton1.btn-primary, #appButton2.btn-primary, 
+#loginButton .btn-primary {
+    background-color: #FF0000 !important;
+    color: white !important;
+    border: 1px solid #FF0000 !important;
+}
+
+#appButton1.btn-primary:hover, #appButton1.btn-primary:focus,
+#appButton2.btn-primary:hover, #appButton2.btn-primary:focus,
+#loginButton .btn-primary:hover, #loginButton .btn-primary:focus {
+    background-color: #CC0000 !important;
+    color: white !important;
+    border: 1px solid #CC0000 !important;
 }
 
 .dmViewer-style {  
