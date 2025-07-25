@@ -1,11 +1,17 @@
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.*;
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.domain.DmWhereUsed;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentManagementRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmWhereUsedChangeRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.*;
+import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
+import com.tiptech.tipqaservices.dto.DmWhereUsedResponseDTO;
 import com.tiptech.tipqaservices.test.BaseServiceTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -19,11 +25,24 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
 
-import static org.assertj.core.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.Mockito.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.lenient;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("DMDocumentService DM Where Used Tests")
@@ -93,6 +112,9 @@ class DMDocumentServiceTest extends BaseServiceTest {
             assertThat(result.getDmWhereUsedList().get(0).getBusinessUnit()).isEqualTo(businessUnit);
             assertThat(result.getDmWhereUsedList().get(0).getModuleType()).isEqualTo("SN");
             assertThat(result.getDmWhereUsedList().get(1).getModuleType()).isEqualTo("AM");
+            // Check if the Dmsn and BusinessUnit are correct for the 2nd row (1st index)
+            assertThat(result.getDmWhereUsedList().get(1).getDmsn()).isEqualTo(dmsn);
+            assertThat(result.getDmWhereUsedList().get(1).getBusinessUnit()).isEqualTo(businessUnit);
             
             verify(dmDocumentDAO).getDmWhereUsedList(businessUnit, dmsn);
         }
@@ -115,6 +137,37 @@ class DMDocumentServiceTest extends BaseServiceTest {
             // Assert
             assertThat(result).isNotNull();
             assertThat(result.getDmWhereUsedList()).isEmpty();
+            
+            verify(dmDocumentDAO).getDmWhereUsedList(businessUnit, dmsn);
+        }
+        
+        @Test
+        @DisplayName("should return where used list for valid request with populated data")
+        void shouldReturnWhereUsedListForValidRequestWithPopulatedData() {
+            // Arrange
+            String businessUnit = getTestBusinessUnit();
+            long dmsn = 54321L;
+            DmDocumentManagementRequestDTO request = new DmDocumentManagementRequestDTO();
+            request.setBusinessUnit(businessUnit);
+            request.setDmsn(dmsn);
+            
+            List<DmWhereUsed> validDataList = Arrays.asList(
+                createTestDmWhereUsed(1L, dmsn, 200L, 300L, "CA", businessUnit),
+                createTestDmWhereUsed(2L, dmsn, 201L, 301L, "CH", businessUnit)
+            );
+            
+            when(dmDocumentDAO.getDmWhereUsedList(businessUnit, dmsn)).thenReturn(validDataList);
+            
+            // Act
+            DmWhereUsedResponseDTO result = dmDocumentService.getDmWhereUsedList(request);
+            
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getDmWhereUsedList()).hasSize(2);
+            assertThat(result.getDmWhereUsedList().get(0).getDmsn()).isEqualTo(dmsn);
+            assertThat(result.getDmWhereUsedList().get(0).getBusinessUnit()).isEqualTo(businessUnit);
+            assertThat(result.getDmWhereUsedList().get(0).getModuleType()).isEqualTo("CA");
+            assertThat(result.getDmWhereUsedList().get(1).getModuleType()).isEqualTo("CH");
             
             verify(dmDocumentDAO).getDmWhereUsedList(businessUnit, dmsn);
         }
@@ -269,6 +322,14 @@ class DMDocumentServiceTest extends BaseServiceTest {
                 assertThat(dmWhereUsed.getDateRevised()).isEqualTo(currentDate);
                 assertThat(dmWhereUsed.getRevisedBy()).isEqualTo("test_user");
             }
+            
+            // Verify that the results are being populated with correct data
+            assertThat(whereUsedList.get(0).getDmsn()).isEqualTo(12345L);
+            assertThat(whereUsedList.get(0).getBusinessUnit()).isEqualTo(getTestBusinessUnit());
+            assertThat(whereUsedList.get(0).getModuleType()).isEqualTo("SN");
+            assertThat(whereUsedList.get(1).getDmsn()).isEqualTo(12345L);
+            assertThat(whereUsedList.get(1).getBusinessUnit()).isEqualTo(getTestBusinessUnit());
+            assertThat(whereUsedList.get(1).getModuleType()).isEqualTo("SN");
         }
         
         @Test
