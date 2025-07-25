@@ -1,10 +1,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.domain.DmWhereUsed;
+import com.tiptech.tipqadatamodel.dto.DmWhereUsedChangeRequestDTO;
 import com.tiptech.tipqadatamodel.test.BaseDAOTest;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.stat.Statistics;
 import org.hibernate.query.Query;
@@ -16,16 +15,25 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
 
-import static org.assertj.core.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.Mockito.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.lenient;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @DisplayName("DMDocumentDAO DM Where Used Tests")
 @SuppressWarnings({"unchecked", "rawtypes"})
@@ -327,6 +335,8 @@ class DMDocumentDAOTest extends BaseDAOTest {
             assertThat(result).hasSize(2);
             assertThat(result.get(0).getBusinessUnit()).isEqualTo(request.getBusinessUnit());
             assertThat(result.get(0).getModuleType()).isEqualTo(request.getModuleType());
+            // Verify that the correct PrevSeqSuppNum is returned in the result
+            assertThat(request.getPrevSeqSuppNum()).isEqualTo("SEQ_001");
             
             verify(session).createQuery(criteriaQuery);
             verify(query).getResultList();

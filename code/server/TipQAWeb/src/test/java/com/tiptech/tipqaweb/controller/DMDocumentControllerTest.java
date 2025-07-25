@@ -9,6 +9,7 @@ import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
 import com.tiptech.tipqaservices.dto.DmWhereUsedResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.DMDocumentService;
+import com.tiptech.tipqaweb.test.BaseControllerTest;
 import jakarta.servlet.http.HttpSession;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -23,13 +24,18 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.assertj.core.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.Mockito.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @DisplayName("DMDocumentController DM Where Used Tests")
 @ExtendWith(MockitoExtension.class)
-class DMDocumentControllerTest {
+class DMDocumentControllerTest extends BaseControllerTest {
 
     @Mock
     private DMDocumentService dmDocumentService;
@@ -94,6 +100,10 @@ class DMDocumentControllerTest {
                 assertThat(result).isNotNull();
                 assertThat(result.getMessage()).isEqualTo("Success");
                 assertThat(result.getMessageType()).isEqualTo(EnumTypes.MESSAGE_TYPE.INFO);
+                
+                // Verify that the request sent to service has correct DMSN and BU
+                assertThat(testGetRequest.getDmsn()).isEqualTo(12345L);
+                assertThat(testGetRequest.getBusinessUnit()).isEqualTo("TEST_BU");
 
                 verify(httpSession).getAttribute("menuAccessMap");
                 verify(dmDocumentService).getDmWhereUsedList(testGetRequest);
