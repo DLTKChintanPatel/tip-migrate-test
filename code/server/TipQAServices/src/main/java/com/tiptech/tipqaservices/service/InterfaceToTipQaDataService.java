@@ -4918,6 +4918,8 @@ public class InterfaceToTipQaDataService {
         String uniqueIdentifier = "";
 
         try {
+            SrValidStatus srUnapporovedStatus = getUnapprovedVendorStatusForAddressChangedVendorSite(businessUnit);
+            String unapprovedSupStatus = !isNull(srUnapporovedStatus) ? srUnapporovedStatus.getSupplierStatus() : "U";
             if (gBusinessUnit == null || isNullorEmpty(gBusinessUnit.getSrCategoryDefault())) {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Unable to start vendor agent due to incorrect setup. The business unit does not have a default " +
@@ -4958,7 +4960,7 @@ public class InterfaceToTipQaDataService {
                             gVendor.setAppliesToFracas("F");
                             gVendor.setFromHost("T");
                             gVendor.setToolMfgOnly("F");
-                            gVendor.setSupplierStatus("U");
+                            gVendor.setSupplierStatus(unapprovedSupStatus);
                             gVendor.setSubtierType("P");
 
                         } else {
@@ -5030,7 +5032,6 @@ public class InterfaceToTipQaDataService {
                     List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
                     Map<String, Boolean> siteCodeExistForSupplier = new HashMap<>();
                     boolean modSupStatChng = "T".equals(gBusinessUnit.getModSupStatChng());
-                    SrValidStatus srUnapporovedStatus = getUnapprovedVendorStatusForAddressChangedVendorSite(businessUnit);
                     
                     for (StgVendorSites stgSites : stgVendorSites) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -5224,7 +5225,7 @@ public class InterfaceToTipQaDataService {
         if (updatesrStatChng) {
             if("F".equals(ASBSC)) {
                 gVendor.setVStatus("U");
-                gVendor.setSupplierStatus("U");
+                gVendor.setSupplierStatus(srValidStatus.getSupplierStatus());
             }
             gVendorDAO.updateSmRecord(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentUTCDate());
         }
