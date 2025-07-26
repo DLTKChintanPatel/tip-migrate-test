@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bootstrap Integration Test</title>
+    <link href="code/client/src/sm_client/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Our custom login button styles */
+        .login-button {
+            width: 20%;
+            float: right;
+            margin-top: 30px;
+            border-radius: 50px !important;
+            background-color: #DC143C !important;
+            color: white;
+            font-weight: 600;
+        }
+
+        .login-button:hover, .login-button:focus {
+            background-color: #B22222 !important;
+            color: white;
+        }
+
+        .login-wrapper .signin-btn {
+            display: block;
+            width: 447px;
+            height: 47px;
+            line-height: 47px;
+            font-size: 18px;
+            background: #DC143C;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 30px;
+        }
+
+        .login-wrapper .signin-btn:hover, .login-wrapper .signin-btn:focus {
+            background: #B22222;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .test-container {
+            margin: 20px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Bootstrap Integration Test</h1>
+        
+        <h2>Test 1: Bootstrap button with custom class (like in the HTML)</h2>
+        <button class="btn login-button" type="button">Login Button (.btn + .login-button)</button>
+        
+        <h2>Test 2: Custom signin button</h2>
+        <div class="login-wrapper">
+            <a class="signin-btn" href="#">Sign In (.signin-btn)</a>
+        </div>
+        
+        <h2>Test 3: Regular Bootstrap buttons for comparison</h2>
+        <button class="btn btn-primary">Primary Button</button>
+        <button class="btn btn-danger">Danger Button</button>
+        <button class="btn btn-default">Default Button</button>
+        
+        <h2>CSS Specificity Analysis</h2>
+        <p><strong>Bootstrap .btn:</strong> Class selector (0,0,1,0)</p>
+        <p><strong>Our .login-button:</strong> Class selector (0,0,1,0) + !important</p>
+        <p><strong>Combined .btn.login-button:</strong> Two class selectors (0,0,2,0) + !important</p>
+        <p><strong>Result:</strong> ✅ Our styles will override Bootstrap due to higher specificity and !important</p>
+    </div>
+</body>
+</html>
