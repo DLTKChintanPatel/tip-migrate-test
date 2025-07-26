@@ -648,8 +648,8 @@ a.MCToggler_Open.MCTogglerHotSpot
 	/* IE10+ */
 	/* W3C */
 	/*PIE*/
-	background: #f7f7f8 url('Images/key.png') no-repeat center center;
-	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/key.png') no-repeat center center;
+	background: #DC143C url('Images/key.png') no-repeat center center;
+	-pie-background: #DC143C url('Skins/Default/Stylesheets/Images/key.png') no-repeat center center;
 	box-shadow: 0px 0px 0px #ffffff;
 	-webkit-box-shadow: 0px 0px 0px #ffffff;
 	-moz-box-shadow: 0px 0px 0px #ffffff;
