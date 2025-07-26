@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Login Button Test</title>
+    <link href="./code/client/src/sm_client/assets/login/css/style.css" rel="stylesheet" type="text/css" />
+    <style>
+        body {
+            background: linear-gradient(107.56deg, #001930 58.85%, #04325B 100%);
+            padding: 50px;
+            font-family: 'Roboto', sans-serif;
+        }
+        .test-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .button-test {
+            margin-bottom: 20px;
+        }
+        .label {
+            color: white;
+            margin-bottom: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h2>Green Login Button Test</h2>
+        
+        <div class="button-test">
+            <span class="label">Normal State:</span>
+            <button class="btn login-button" type="button">Login</button>
+        </div>
+        
+        <div class="button-test">
+            <span class="label">Disabled State:</span>
+            <button class="btn login-button" type="button" disabled>Login</button>
+        </div>
+        
+        <div class="button-test">
+            <span class="label">Focus/Hover Test:</span>
+            <button class="btn login-button" type="button">Hover/Focus Me</button>
+        </div>
+        
+    </div>
+    
+    <script>
+        // Test button functionality
+        document.querySelectorAll('.login-button').forEach(button => {
+            if (!button.disabled) {
+                button.addEventListener('click', function() {
+                    alert('Button clicked! Green styling working correctly.');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
