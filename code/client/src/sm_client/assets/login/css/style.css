@@ -50,8 +50,50 @@ body {
     float: right;
     margin-top: 30px;
     border-radius: 50px !important;
-    color: #245871;
+    background-color: #28a745 !important;
+    border: 1px solid #28a745 !important;
+    color: white !important;
     font-weight: 600;
+    padding: 10px 20px;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background-color: #218838 !important;
+    border-color: #1e7e34 !important;
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.login-button:focus {
+    outline: none !important;
+    background-color: #218838 !important;
+    border-color: #1e7e34 !important;
+    color: white !important;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.25);
+}
+
+.login-button:active {
+    background-color: #1e7e34 !important;
+    border-color: #1c7430 !important;
+    color: white !important;
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(40, 167, 69, 0.3);
+}
+
+.login-button:disabled {
+    background-color: #6c757d !important;
+    border-color: #6c757d !important;
+    color: white !important;
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+    box-shadow: none;
 }
 
 .dmViewer-style {  
@@ -101,4 +143,40 @@ body {
     position: absolute;
     margin-top: -63px;
     margin-left: 30px;
+}
+
+/* Responsive design for login button */
+@media (max-width: 768px) {
+    .login-button {
+        width: 100% !important;
+        margin-top: 20px;
+        font-size: 14px;
+        padding: 12px 24px;
+    }
+    
+    .login-form {
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-button {
+        width: 100% !important;
+        margin-top: 15px;
+        font-size: 13px;
+        padding: 10px 20px;
+        letter-spacing: 0.3px;
+    }
+    
+    .workflow-title {
+        font-size: 60px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .login-button {
+        width: 25%;
+        font-size: 18px;
+        padding: 12px 24px;
+    }
 }
