@@ -10,12 +10,12 @@ body {
 
 @font-face {
     font-family: 'Roboto';
-    src: url('../../../fonts/Roboto/Roboto-Regular.woff2') format('woff2'),
+    src: url('../../../fonts/Roboto/Roboto-Regular.woff2') format('woff2');
 }
   
 @font-face {
     font-family: 'Roboto Slab';
-    src: url('../../../fonts/Roboto_Slab/RobotoSlab-Regular.woff2') format('woff2'),
+    src: url('../../../fonts/Roboto_Slab/RobotoSlab-Regular.woff2') format('woff2');
 }
 
 .login-style {

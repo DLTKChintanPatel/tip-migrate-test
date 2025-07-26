@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconform, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, GProcessCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -64,6 +64,9 @@ import { NcTracePopupDetailInfoDTO } from "src/sm_client/app/common/dataservice/
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { RichTextEditorService } from "src/sm_client/app/utils/editor/rich-text-editor.service";
+import { EditorUsagePattern } from "src/sm_client/app/utils/editor/rich-text-editor.types";
+import { SubSink } from "src/sm_client/app/utils/subscription-management/subsink";
 import { NcCaCoLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCaCoLetterRequestDTO.model";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { NcTraceableHistObj } from "src/sm_client/app/common/dataservice/dto/ncTraceableHistObj.model";
@@ -96,8 +99,14 @@ interface NcSerialDiscrepancy extends NcSerialMaster {
 @Component({
     selector: 'nc-discrepancy',
     templateUrl: './ncDiscrepancy.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcDiscrepancyComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // Subscription management
+    private subs = new SubSink();
+    protected componentDestroyed = false;
+    // Track timeouts for cleanup
+    private timeouts: number[] = [];
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
@@ -299,10 +308,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     ncLineItemCauseCodesList: GCauseCodesExtended[];
     forceNavigate: boolean;
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
+	constructor(
+        public domain: NonconformanceDomain, 
+        public tipSharedService: TipSharedService,
+        public notificationService: NotificationService, 
+        public ncTypeSetupDomain: NcTypeSetupDomain,
         public nonconformanceService: NonconformanceService,
-        private ncDiscrepancyService: NcDiscrepancyService) {
+        private ncDiscrepancyService: NcDiscrepancyService,
+        private cdr: ChangeDetectorRef,
+        private richTextEditorService: RichTextEditorService
+    ) {
 		super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
@@ -332,6 +347,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	}
 
 	ngOnInit(): void {
+        // Reset component destroyed flag on init
+        this.componentDestroyed = false;
+        
 		super.onInit();
         this.isFromNcUIConfig = false;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
@@ -435,7 +453,26 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	}
 
 	ngOnDestroy(): void {
-		super.onDestroy();
+        try {
+            // Mark component as destroyed to prevent race conditions in async callbacks
+            this.componentDestroyed = true;
+
+            // Unsubscribe from all subscriptions at once
+            if (this.subs) {
+                this.subs.unsubscribe();
+            }
+            
+            // Clear all tracked timeouts
+            this.timeouts.forEach(timeoutId => {
+                clearTimeout(timeoutId);
+            });
+            this.timeouts = [];
+        } catch (error) {
+            console.error("Error during ngOnDestroy cleanup in ncDiscrepancy component:", error);
+        } finally {
+            // Always call parent onDestroy
+            super.onDestroy();
+        }
 	}
 
 	ngAfterViewInit(): void {
@@ -503,13 +540,19 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
             this.activate();
         }
-        setTimeout(() => {
+        const timeoutId1 = setTimeout(() => {
+            // Check if component is destroyed before executing
+            if (this.componentDestroyed) return;
+            
             this.dataLoading = false;
             if(isFromChildNc) {
                 this.domain.childNcNotSaved = false;
                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
             }
         }, 250);
+        
+        // Track timeout for cleanup
+        this.timeouts.push(timeoutId1);
     }
 
     handleChildNcCreation(): void {
@@ -1556,7 +1599,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 }
             }
         } else {
-            setTimeout(() => this.enableDisableFields());
+            const timeoutId2 = setTimeout(() => {
+                // Check if component is destroyed before executing
+                if (this.componentDestroyed) return;
+                this.enableDisableFields();
+            });
+            // Track timeout for cleanup
+            this.timeouts.push(timeoutId2);
         }
         if (this.ncRecord) {
             if(this.domain.readOnlyForSupplierRestrictedUser) {
@@ -1645,7 +1694,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "siteCode":     isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
-            this.ncDiscrepancyService.getSupplierDefaultContacts(params).subscribe(data =>{
+            this.subs.add(this.ncDiscrepancyService.getSupplierDefaultContacts(params).subscribe(data => {
+                // Check if component is destroyed before processing
+                if (this.componentDestroyed) return;
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show("VIEW_PERSON_APPR_GRP", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.doFocus();
@@ -1659,7 +1710,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         }
                     }
                 }
-            });
+            }));
         }
     }
 
@@ -1996,7 +2047,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     "referenceDesignator": this.ncLineItem.referenceDesignator,
                     "businessUnit":        this.ncRecord.businessUnit
                 };
-                this.tipSharedService.angularDataService.getTraceableBOMDrilldown(params).pipe(map(response => response.body)).subscribe(result => {
+                this.subs.add(this.tipSharedService.angularDataService.getTraceableBOMDrilldown(params).pipe(map(response => response.body)).subscribe(result => {
+                    // Check if component is destroyed before processing
+                    if (this.componentDestroyed) return;
                     let data = result;
                     if (data.message) {
                         this.focusId = null;
@@ -2031,7 +2084,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             resolve("");
                         }
                     }
-                });
+                }));
             } else {
                 resolve("");
             }
@@ -2066,8 +2119,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     "ncsn":         this.ncRecord.ncsn,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.ncDiscrepancyService.validateSerialAllotment(params)
-                    .subscribe(data =>{
+                this.subs.add(this.ncDiscrepancyService.validateSerialAllotment(params)
+                    .subscribe(data => {
+                        // Check if component is destroyed before processing
+                        if (this.componentDestroyed) return;
                         if (data.message) {
                             let message = this.vari[0].SERIAL_NUMBER_AVAILABLE_AND_NOT_ALLOCATED;
                             message = message.replace("%1%", data.avaliableSerialNums);
@@ -2077,7 +2132,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         } else {
                             resolve("");
                         }
-                    });
+                    }));
             } else {
                 resolve("");
             }
@@ -2200,9 +2255,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                         if (!notUpdateViews) {
                                             this.updateViews();
                                         }
-                                        setTimeout(() => {
+                                        const timeoutId3 = setTimeout(() => {
+                                            // Check if component is destroyed before executing
+                                            if (this.componentDestroyed) return;
                                             this.dataLoading = false;
                                         }, 250);
+                                        // Track timeout for cleanup
+                                        this.timeouts.push(timeoutId3);
                                         if (!this.processClick) {
                                             this.checkFromState();
                                         }
@@ -2332,8 +2391,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if (this.domain.isShopFloorNc) {
+                // Check if component is destroyed before proceeding with async operations
+                if (this.hasOwnProperty('componentDestroyed') && this.componentDestroyed) return;
+                
                 if (ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
                     pass = false;
+                    // Check again before showing dialog to prevent race conditions
+                    if (this.hasOwnProperty('componentDestroyed') && this.componentDestroyed) return;
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_REQUIRES_SERIAL_NUMBERS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -2792,7 +2856,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.disableCaGenerate();
             });
         } else {
-            setTimeout(() => this.checkModifyNcline(), 0);
+            const timeoutId4 = setTimeout(() => {
+                // Check if component is destroyed before executing
+                if (this.componentDestroyed) return;
+                this.checkModifyNcline();
+            }, 0);
+            // Track timeout for cleanup
+            this.timeouts.push(timeoutId4);
         }
     }
 
@@ -3508,9 +3578,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     if (!notUpdateViews) {
                         this.updateViews();
                     }
-                    setTimeout(() => {
+                    const timeoutId5 = setTimeout(() => {
+                        // Check if component is destroyed before executing
+                        if (this.componentDestroyed) return;
                         this.dataLoading = false;
                     }, 250);
+                    // Track timeout for cleanup
+                    this.timeouts.push(timeoutId5);
                 });
         } else {
             this.updateViews();
@@ -3760,9 +3834,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                 }
-                setTimeout(() => {
+                const timeoutId6 = setTimeout(() => {
+                    // Check if component is destroyed before executing
+                    if (this.componentDestroyed) return;
                     this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
                 }, 100);
+                // Track timeout for cleanup
+                this.timeouts.push(timeoutId6);
             });
         }
     }
@@ -4397,15 +4475,18 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     setEditorConfigForStandardDisp(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.standardDispCommentsComponent, editorConfig);
+        // Using optimized RichTextEditorService for better performance
+        this.richTextEditorService.configureEditor(this.standardDispCommentsComponent, {
+            usagePattern: EditorUsagePattern.READ_ONLY,
+            height: 250,
+            // Skip sanitization during typing for better performance
+            skipSanitizationDuringTyping: true,
+            onContentReady: (e) => {
+                let instance = e.component;
+                let quillInstance = instance.getQuillInstance();
+                removeFontOnPasteFromHtml(quillInstance);
+            }
+        });
     }
 
     openWcaComments(): void {
@@ -4489,27 +4570,43 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     setEditorConfigCa(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = false;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.caCommentsComponent, editorConfig);
+        // Using optimized RichTextEditorService for better performance
+        this.richTextEditorService.configureEditor(this.caCommentsComponent, {
+            usagePattern: EditorUsagePattern.FULL_EDITING,
+            height: 250,
+            // Skip sanitization during typing for better performance
+            skipSanitizationDuringTyping: true,
+            onContentReady: (e) => {
+                let instance = e.component;
+                let quillInstance = instance.getQuillInstance();
+                removeFontOnPasteFromHtml(quillInstance);
+            },
+            // Add optimized debounced content change handling
+            onContentChanged: (content) => {
+                this.caCommentsModel = content;
+                // Mark as modified but don't call non-existent method
+            }
+        });
     }
 
     setEditorConfigCo(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = false;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.causeCommentsComponent, editorConfig);
+        // Using optimized RichTextEditorService for better performance
+        this.richTextEditorService.configureEditor(this.causeCommentsComponent, {
+            usagePattern: EditorUsagePattern.FULL_EDITING,
+            height: 250,
+            // Skip sanitization during typing for better performance
+            skipSanitizationDuringTyping: true,
+            onContentReady: (e) => {
+                let instance = e.component;
+                let quillInstance = instance.getQuillInstance();
+                removeFontOnPasteFromHtml(quillInstance);
+            },
+            // Add optimized debounced content change handling
+            onContentChanged: (content) => {
+                this.causeCommentsModel = content;
+                // Mark as modified but don't call non-existent method
+            }
+        });
     }
 
     disableCaGenerate(): void {
@@ -5418,15 +5515,18 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     setEditorConfigForTemplateSelect(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.templateSelectCommentsComponent, editorConfig);
+        // Using optimized RichTextEditorService for better performance
+        this.richTextEditorService.configureEditor(this.templateSelectCommentsComponent, {
+            usagePattern: EditorUsagePattern.READ_ONLY,
+            height: 250,
+            // Skip sanitization during typing for better performance
+            skipSanitizationDuringTyping: true,
+            onContentReady: (e) => {
+                let instance = e.component;
+                let quillInstance = instance.getQuillInstance();
+                removeFontOnPasteFromHtml(quillInstance);
+            }
+        });
     }
 
     loadNcTaskTemplateCodeMemoText(rows: NcTaskPlanTemplateLower[]): void {
