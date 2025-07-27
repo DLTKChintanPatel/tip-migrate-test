@@ -100,10 +100,18 @@ body {
     height: 47px;
     line-height: 47px;
     font-size: 18px;
-    background: #e13b2b;
+    background: #28a745;
     color: white;
     text-decoration: none;
     margin-bottom: 30px;
+}
+
+.login-wrapper .signin-btn:hover,
+.login-wrapper .signin-btn:focus,
+.login-wrapper .signin-btn:active {
+    background: #c32e20;
+    color: white;
+    text-decoration: none;
 }
 
 .login-wrapper .forgot-link {

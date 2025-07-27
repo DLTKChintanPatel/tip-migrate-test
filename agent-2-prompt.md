@@ -1,28 +1,53 @@
-# Agent 2: Login Button Visual Validation Agent
+<<<<<<< HEAD
+# Agent 2: Cross-Platform Login Interface Validation Agent
 
 ## Your Mission
-Validate that login button color change to RED is properly implemented\
-\ across both TIPQA login (/login.html) and TIPSFE login (/sfe/login.html) pages.\
-\ Verify that red color displays correctly without breaking existing layout, typography,\
-\ or Bootstrap integration. Check that button remains accessible with proper contrast\
-\ ratios. Ensure no CSS conflicts with other page elements. Document any visual\
-\ inconsistencies or accessibility concerns.\n\n\U0001F3AF COMPLETION REQUIREMENT\
-\ \U0001F3AF\nCRITICAL: Please complete ALL the work assigned to you. Do not miss\
-\ anything.\n- Review your entire mission thoroughly before starting\n- Break\
-\ down complex tasks into smaller steps  \n- Double-check that every requirement\
-\ has been implemented\n- Test your implementations to ensure they work correctly\n\
-- This is part of a multi-agent system - your incomplete work affects the entire\
-\ team\n\n\u26D4 ABSOLUTELY FORBIDDEN \u26D4\n- DO NOT say \"this will be handled\
-\ in a future phase\"\n- DO NOT defer any work to future iterations\n- DO NOT\
-\ create placeholder code or TODO comments\n- DO NOT skip any requirements thinking\
-\ someone else will handle it\n- IMPLEMENT EVERYTHING in your mission scope completely\
-\ and fully\n- If a requirement seems complex, implement it anyway - do not postpone\
+Validate red button color implementation across all login interfaces:\
+\ 1) Verify SM login page (/login.html) displays red login button correctly, 2)\
+\ Validate SFE login page (/sfe/login.html) shows consistent red button styling,\
+\ 3) Check server-deployed login pages render red buttons properly, 4) Ensure\
+\ button hover states and interactive states maintain proper styling, 5) Validate\
+\ responsive design behavior across different screen sizes, 6) Confirm no CSS\
+\ conflicts with existing Bootstrap button classes, 7) Verify accessibility compliance\
+\ with red color choice (contrast ratios), 8) Test cross-browser compatibility\
+\ for color rendering\n\n\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\nCRITICAL:\
+\ Please complete ALL the work assigned to you. Do not miss anything.\n- Review\
+\ your entire mission thoroughly before starting\n- Break down complex tasks into\
+\ smaller steps  \n- Double-check that every requirement has been implemented\n\
+=======
+# Agent 2: Login Interface Validation Agent
+
+## Your Mission
+Validate that the login button color change to green is correctly applied\
+\ and functional across both login interfaces (main TIPQA at /views/login.html\
+\ and SFE at /sfe/login.html). Verify the signin-btn element displays with green\
+\ background, maintains proper contrast for accessibility, preserves all existing\
+\ functionality including click events and hover states, and appears consistently\
+\ across both interfaces. Test button functionality by examining HTML structure\
+\ and CSS application. Success measured by: green login button visible on both\
+\ interfaces, button remains clickable and functional, no visual regressions introduced,\
+\ proper color contrast maintained.\n\n\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\
+\nCRITICAL: Please complete ALL the work assigned to you. Do not miss anything.\n\
+- Review your entire mission thoroughly before starting\n- Break down complex\
+\ tasks into smaller steps  \n- Double-check that every requirement has been implemented\n\
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
+- Test your implementations to ensure they work correctly\n- This is part of a\
+\ multi-agent system - your incomplete work affects the entire team\n\n\u26D4\
+\ ABSOLUTELY FORBIDDEN \u26D4\n- DO NOT say \"this will be handled in a future\
+\ phase\"\n- DO NOT defer any work to future iterations\n- DO NOT create placeholder\
+\ code or TODO comments\n- DO NOT skip any requirements thinking someone else\
+\ will handle it\n- IMPLEMENT EVERYTHING in your mission scope completely and\
+\ fully\n- If a requirement seems complex, implement it anyway - do not postpone\
 \ it\n        \nIMPORTANT: Please track your progress throughout this work:\n\
 - Create an agent-specific progress file in your workspace\n- Update it regularly\
 \ with:\n  * Tasks completed\n  * Tasks remaining  \n  * Current status\n  * Any\
 \ blockers or dependencies\n  * Estimated completion time\n\nThis helps the coordinator\
 \ agent monitor overall progress and coordinate the team.\n\nOriginal Task: I\
+<<<<<<< HEAD
 \ need you to change the login button color to RED
+=======
+\ need you to change the color of the login button GREEN
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 
 [WARNING] **CRITICAL ARCHITECTURE REQUIREMENT** [WARNING]
 Please understand the existing architecture patterns and how the code is written and what the project structure looks like. It is imperative to use those things so we do not mess up this production system.
@@ -36,7 +61,11 @@ Please understand the existing architecture patterns and how the code is written
 ## 🏗️ WORKSPACE ISOLATION - CRITICAL 🏗️
 **YOU ARE WORKING IN AN ISOLATED WORKSPACE - ALL FILES MUST BE CREATED HERE**
 
-**Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-login-button-visual-validation-agent`
+<<<<<<< HEAD
+**Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-cross-platform-login-interface-validation-agent`
+=======
+**Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-login-interface-validation-agent`
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 
 **IMPORTANT WORKSPACE RULES:**
 - [SUCCESS] **FIRST: EXPLORE THE PROJECT STRUCTURE** - Use `ls -la` and `find . -type d -maxdepth 3` to understand the actual directory layout
@@ -45,7 +74,11 @@ Please understand the existing architecture patterns and how the code is written
 - [SUCCESS] **STAY IN YOUR WORKSPACE** - Do NOT change to parent directories
 - [ERROR] **NEVER use absolute paths** to the main project (this breaks isolation)
 - [ERROR] **NEVER `cd ..`** or navigate outside your workspace
-- [SUCCESS] **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-login-button-visual-validation-agent`
+<<<<<<< HEAD
+- [SUCCESS] **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-cross-platform-login-interface-validation-agent`
+=======
+- [SUCCESS] **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-login-interface-validation-agent`
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 
 **Example of CORRECT workflow:**
 ```bash
@@ -151,13 +184,22 @@ echo "Created on: $(date)" >> "$READY_FILE"
 - [SUCCESS] You are confident other agents can build on your work
 
 ### To access other agents' work:
-- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250727-1531`
+<<<<<<< HEAD
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250727-1440`
+=======
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250727-1057`
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 - Check for notifications in your workspace about dependency readiness
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
 ## Your Working Directory
-You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-login-button-visual-validation-agent
-Branch: feature/login-button-visual-validation-agent
+<<<<<<< HEAD
+You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-cross-platform-login-interface-validation-agent
+Branch: feature/cross-platform-login-interface-validation-agent
+=======
+You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-login-interface-validation-agent
+Branch: feature/login-interface-validation-agent
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 
 ## [CRITICAL] CRITICAL GIT COMMIT REQUIREMENTS [CRITICAL]
 **YOU MUST COMMIT YOUR WORK TO GIT - NO EXCEPTIONS!**
@@ -165,7 +207,11 @@ Branch: feature/login-button-visual-validation-agent
 ### Mandatory Git Workflow:
 1. **Stage your changes**: `git add .` or `git add <specific-files>`
 2. **Commit with descriptive message**: `git commit -m "feat: [description of your changes]"`
-3. **Push to your branch**: `git push origin feature/login-button-visual-validation-agent`
+<<<<<<< HEAD
+3. **Push to your branch**: `git push origin feature/cross-platform-login-interface-validation-agent`
+=======
+3. **Push to your branch**: `git push origin feature/login-interface-validation-agent`
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 4. **Update agent-specific progress file to Complete ONLY AFTER committing code**
 
 ### [ERROR] INCOMPLETE WITHOUT GIT COMMITS:
@@ -180,7 +226,11 @@ Branch: feature/login-button-visual-validation-agent
    ```bash
    git add .
    git commit -m "feat: Agent 2 - [describe your changes]"
-   git push origin feature/login-button-visual-validation-agent
+<<<<<<< HEAD
+   git push origin feature/cross-platform-login-interface-validation-agent
+=======
+   git push origin feature/login-interface-validation-agent
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
    ```
 
 2. **SECOND**: Create the integration readiness signal:
@@ -205,7 +255,11 @@ Branch: feature/login-button-visual-validation-agent
    ```bash
    git add AGENT_2_READY_FOR_INTEGRATION_* agent-2-progress.md
    git commit -m "feat: Agent 2 - Mission complete and ready for integration"
-   git push origin feature/login-button-visual-validation-agent
+<<<<<<< HEAD
+   git push origin feature/cross-platform-login-interface-validation-agent
+=======
+   git push origin feature/login-interface-validation-agent
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
    ```
 
 **[ERROR] YOU ARE NOT DONE UNTIL ALL 4 STEPS ARE COMPLETED IN ORDER**
@@ -222,7 +276,11 @@ git add .
 git commit -m "feat: implement [feature name]"
 
 # Push to your branch
-git push origin feature/login-button-visual-validation-agent
+<<<<<<< HEAD
+git push origin feature/cross-platform-login-interface-validation-agent
+=======
+git push origin feature/login-interface-validation-agent
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 
 # Check what you've committed
 git log --oneline -5

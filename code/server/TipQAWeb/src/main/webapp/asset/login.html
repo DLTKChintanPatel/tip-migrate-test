@@ -43,6 +43,26 @@ body {
 	background: #eee !important;	
 }
 
+/* Override Bootstrap primary button for login - make it red */
+.btn-primary {
+	background-color: #e13b2b !important;
+	border-color: #e13b2b !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary.focus {
+	background-color: #c63022 !important;
+	border-color: #c63022 !important;
+}
+
+.btn-primary:active,
+.btn-primary.active,
+.open > .dropdown-toggle.btn-primary {
+	background-color: #c63022 !important;
+	border-color: #c63022 !important;
+}
+
 </style>
 <link rel="stylesheet" href="styles/bootstrap.css">
 <script src="scripts/jquery.js"></script>
@@ -120,7 +140,7 @@ $(document)
             <br/>
             <div class="wrapper">
             <span class="group-btn">    
-            <input type="button" id="login" name="login" value="Login" class="btn btn-primary btn-md"/> 
+            <input type="button" id="login" name="login" value="Login" class="btn btn-danger btn-md"/> 
             </span><div id ="loader" class="loader"></div><div id ="error" class="error"></div>
             </div>
         </div>
