@@ -24,7 +24,7 @@ import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMe
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AuditIdentificationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model';
 import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
@@ -176,6 +176,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     clickNo: Function;
     clickYes: Function;
     pfCodeToStatus: Map<string, string>;
+    standartTextAppliesTo: string;
 
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -669,8 +670,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "helpdoc_key":            "INSTRUCTIONS"
             }, {
                 "id":                      "resultText",
-                "elementType":             "attachmentbarWithTextarea",
+                "elementType":             "attachmentbarWithTextareaAndButton",
                 "displayLabelID":          "RESULT",
+                "displayButtonID":         "STANDARD_TEXT",
+                "ngClickEvent":            this.insertMemoText.bind(this),
                 "isVisible":               true,
                 "isReadOnly":              true,
                 "dataSource":              this.uiDataSource,
@@ -2917,18 +2920,23 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     //Audit Objective/ memo Text
-    insertMemoText() {
+    insertMemoText(event?: Event, element?: TipQaUiElement) {
         if (this.isFromAmUIConfig) {
             return;
         }
         let copyToAttachmentDTO = {
-            "moduleType":    this.auditorsRemarksAttachSettings.moduleType,
+            "moduleType":    element.id == 'auditorsRemarks' ? this.auditorsRemarksAttachSettings.moduleType : this.resultAttachSettings.moduleType,
             "rStatus":       "A",
-            "businessUnit":  this.auditorsRemarksAttachSettings.businessUnit,
-            "attachmentGrp": this.auditorsRemarksAttachSettings.attachmentGrp
+            "businessUnit":  element.id == 'auditorsRemarks' ? this.auditorsRemarksAttachSettings.businessUnit : this.resultAttachSettings.businessUnit,
+            "attachmentGrp": element.id == 'auditorsRemarks' ? this.auditorsRemarksAttachSettings.attachmentGrp : this.resultAttachSettings.attachmentGrp
         };
+        this.standartTextAppliesTo = element.id == 'auditorsRemarks' ? 'appliesToAmResult' : 'appliesToAmCriteria';
+        this.openStandardTextFindForm(copyToAttachmentDTO);
+    }
+
+    openStandardTextFindForm(copyToAttachmentDTO: any) {
         this.standardTextFindForm.loadComponent().then(component => {
-            component.showFindForm(false, copyToAttachmentDTO, "appliesToAmResult")
+            component.showFindForm(false, copyToAttachmentDTO, this.standartTextAppliesTo)
         });
     }
 
@@ -2936,14 +2944,18 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         let memo = selectedRows.memoText;
         let attachmentGrp = selectedRows.attachmentGrp;
         let attachmentGrpUpdated = selectedRows.attachmentGrpUpdated;
-        if ( this.uiDataSource.auditorsRemarks ) {
-            this.uiDataSource.auditorsRemarks = this.uiDataSource.auditorsRemarks + "\n" + memo;
+        if (this.standartTextAppliesTo == 'appliesToAmResult') {
+            this.uiDataSource.auditorsRemarks = !isNullOrEmptyString(this.uiDataSource.auditorsRemarks) ? this.uiDataSource.auditorsRemarks + "\n" + memo : memo;
+            if (attachmentGrpUpdated) {
+                this.auditorsRemarksAttachSettings.attachmentGrp = attachmentGrp;
+            }
         } else {
-            this.uiDataSource.auditorsRemarks = memo;
+            this.uiDataSource.resultText = !isNullOrEmptyString(this.uiDataSource.resultText) ? this.uiDataSource.resultText + "\n" + memo : memo;
+            if (attachmentGrpUpdated) {
+                this.saveResultAttachments(attachmentGrp);
+            }
         }
-        if (attachmentGrpUpdated) {
-            this.auditorsRemarksAttachSettings.attachmentGrp = attachmentGrp;
-        }
+
         this.recChanged();
     }
 

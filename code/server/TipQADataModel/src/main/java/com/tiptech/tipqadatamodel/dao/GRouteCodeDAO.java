@@ -290,12 +290,7 @@ public class GRouteCodeDAO extends BaseDAO{
         try { 
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            if(isNew){
-                session.save(gRouteCode);
-            }
-            else{
-                session.update(gRouteCode);
-            }
+            saveOrUpdateRouteCodeCommon(session, gRouteCode, isNew);
             tx.commit();
             session.close(); 
             isSuccess = true;
@@ -308,6 +303,26 @@ public class GRouteCodeDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+
+    public Boolean saveOrUpdateRouteCodeInCurrentTransaction(GRouteCode gRouteCode, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        Boolean isSuccess = false;
+        try {
+            saveOrUpdateRouteCodeCommon(session, gRouteCode, isNew);
+            isSuccess = true;
+        } catch (Exception e) {
+            throw e;
+        }
+        return isSuccess;
+    }
+
+    public void saveOrUpdateRouteCodeCommon(Session session, GRouteCode gRouteCode, boolean isNew) {
+        if(isNew){
+            session.save(gRouteCode);
+        } else{
+            session.update(gRouteCode);
+        }
     }
     
     public Boolean saveOrUpdateRouteCodeOpStep(GRouteOperationSteps operationStep, boolean isNew) {
@@ -774,9 +789,12 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
+        if (routeRev != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+        }
+
         if (mrpRouteRev != null) {
             conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
         } else {
@@ -814,7 +832,9 @@ public class GRouteCodeDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
-        conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+        if (routeRev != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));

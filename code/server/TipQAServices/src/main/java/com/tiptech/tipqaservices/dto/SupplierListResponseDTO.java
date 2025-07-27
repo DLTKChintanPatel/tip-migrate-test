@@ -18,6 +18,7 @@ public class SupplierListResponseDTO extends BaseDTO {
     List<SupplierListResultDTO> supplierListResponseDTO;
     String businessUnit;
     String activateSupplierBySiteCode;
+    private long totalCount;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -42,5 +43,12 @@ public class SupplierListResponseDTO extends BaseDTO {
     public void setSupplierListResponseDTO(List<SupplierListResultDTO> supplierListResponseDTO) {
         this.supplierListResponseDTO = supplierListResponseDTO;
     }
-    
+
+    public long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(long totalCount) {
+        this.totalCount = totalCount;
+    }
 }

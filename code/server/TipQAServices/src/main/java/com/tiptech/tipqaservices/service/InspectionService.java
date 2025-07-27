@@ -736,9 +736,11 @@ public class InspectionService {
             }
             if(!measureValues.isEmpty()){
                 BigDecimal standardDeviation = commonCodeMaintService.calculateStdDeviation(measureValues);
+                BigDecimal avarage = commonCodeMaintService.calculateAverage(measureValues);
                 for(InspectionCriteriaDTO record: separateList){
                     if(!isNull(record.getMeasure())) {
                         record.setStddev(standardDeviation);
+                        record.setMean(avarage);
                         calculateFvalueAndKQualityIndexForIp(record, sumMeasures, measureValues.size());
                     }
                 }
@@ -7724,14 +7726,11 @@ public class InspectionService {
             AttachmentManager attachMgr = new AttachmentManager();
             JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList);
             ReportResponseDTO responsePdf = new ReportResponseDTO();
-            reportService.exportToPdfCustomFont(jasperPrint, responsePdf,
-                    rec.getName() + "_" + "As9102Report.pdf", "Source Han Sans");
+            reportService.exportToPdf(jasperPrint, responsePdf, rec.getName() + "_As9102Report.pdf");
             reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
         }
 
-        ReportResponseDTO response = reportService.triplesToReportResponse(tempName, zipName, reports);
-
-        return response;
+        return reportService.triplesToReportResponse(tempName, zipName, reports);
     }
 
     public IpMasterRelationQueryResultDTO getIpMaster (IpMasterRelationQueryDTO request) {

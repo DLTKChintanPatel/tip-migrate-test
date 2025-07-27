@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+import org.springframework.beans.BeanUtils;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -36,10 +37,17 @@ public class RiSampLevel implements Serializable {
     private long riMasterPk;
     //Non Db Field
     private String riSampleType;
-    private String isEdited; 
+    private String isEdited;
+    protected String partRevision;
 
     public RiSampLevel() {
         this.riSampLevelId = new RiSampLevelId();
+    }
+
+    public RiSampLevel(RiSampLevel riSampLevel, String partRevision) {
+        this.riSampLevelId = new RiSampLevelId();
+        BeanUtils.copyProperties(riSampLevel, this);
+        this.partRevision = partRevision;
     }
 
     public RiSampLevelId getRiSampLevelId() {
@@ -191,7 +199,12 @@ public class RiSampLevel implements Serializable {
     public void setIsEdited(String isEdited) {
         this.isEdited = isEdited;
     }
-    
-    
 
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
 }

@@ -12,9 +12,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GtStdUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtStdUsedRequestDTO.model';
 import { GtStdUsedRequestListDTO } from 'src/sm_client/app/common/dataservice/dto/gtStdUsedRequestListDTO.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { GridComponent, gridSaveEditData } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -127,12 +126,6 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     ngAfterViewInit(): void {
         this.gridStandardListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridStandardListContainer, this.gridListGenericName, this.gridStandardListGridComponent.getGridInstance());
         this.gridStandardListConfig = this.getListGridConfigs();
-    }
-
-    disSaveCancleBtn() {
-        if (!this.relationDataEdited) {
-            return true;
-        }
     }
 
     dataModified() {
@@ -637,5 +630,13 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             this.gridCanEdit = !this.tabViewOnly;
             this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
         }
+    }
+
+    isSaveAndCancelButtonDisabled(): boolean {
+        return this.relationDataEdited || this.tabViewOnly || this.domain.isGtMasterRecReadOnly || !this.useAsStandardToolNum;
+    }
+
+    isAddAndDeleteButtonDisabled(): boolean {
+        return this.tabViewOnly || !this.relationDataEdited || !this.relationDataEdited;
     }
 }

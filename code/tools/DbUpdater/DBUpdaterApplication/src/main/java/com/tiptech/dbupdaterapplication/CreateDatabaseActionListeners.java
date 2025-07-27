@@ -2,6 +2,7 @@
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.dbupdaterapplication.entities.TimeZoneSelectModal;
+import com.tiptech.dbupdaterapplication.util.SqlSecurityUtil;
 import com.tiptech.tipqadatamodel.domain.DomainBase;
 import org.hibernate.SessionFactory;
 import org.w3c.dom.Document;
@@ -226,6 +227,18 @@ public class CreateDatabaseActionListeners implements ActionListener {
                         JOptionPane.WARNING_MESSAGE);
                 return;
             }
+            
+            try {
+                SqlSecurityUtil.validateAndSanitizeDatabaseName(databaseName);
+                SqlSecurityUtil.validateUsername(username);
+                SqlSecurityUtil.validatePassword(password);
+            } catch (IllegalArgumentException e) {
+                JOptionPane.showMessageDialog(createNewDatabaseGUI,
+                        "Validation Error: " + e.getMessage(),
+                        "Invalid Input",
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
 
             if("mssql".equalsIgnoreCase(databaseType)) {
                 userSql = userSqlForMsSql(username, password);
@@ -356,36 +369,47 @@ public class CreateDatabaseActionListeners implements ActionListener {
     }
 
     private String userSqlForMsSql(String username, String password) {
+        SqlSecurityUtil.validateUsername(username);
+        SqlSecurityUtil.validatePassword(password);
+        
         StringBuilder userSQL = new StringBuilder(1024);
         userSQL.append("CREATE LOGIN ");
-        userSQL.append(username);
+        userSQL.append(SqlSecurityUtil.escapeSqlIdentifier(username));
         userSQL.append(" WITH PASSWORD = '");
-        userSQL.append(password);
+        userSQL.append(SqlSecurityUtil.escapeSqlString(password));
         userSQL.append("'");
         userSQL.append(", CHECK_EXPIRATION=OFF, CHECK_POLICY=OFF");
         userSQL.append("\n\n");
         userSQL.append("CREATE USER ");
-        userSQL.append(username);
+        userSQL.append(SqlSecurityUtil.escapeSqlIdentifier(username));
         userSQL.append(" FOR LOGIN ");
-        userSQL.append(username);
+        userSQL.append(SqlSecurityUtil.escapeSqlIdentifier(username));
         userSQL.append("\n\nEXEC sp_addrolemember N'db_owner', N'");
-        userSQL.append(username);
+        userSQL.append(SqlSecurityUtil.escapeSqlString(username));
         userSQL.append("'");
         return  userSQL.toString();
     }
 
     private String userSqlForOracle(String username, String password) {
+        SqlSecurityUtil.validateUsername(username);
+        SqlSecurityUtil.validatePassword(password);
+
         StringBuilder sql = new StringBuilder(1024);
         sql.append("CREATE USER ");
-        sql.append(username);
+        sql.append(SqlSecurityUtil.escapeOracleIdentifier(username));
         sql.append(" IDENTIFIED BY \"");
-        sql.append(password);
+        sql.append(SqlSecurityUtil.escapeOracleString(password));
         sql.append("\"");
         sql.append(" profile DEFAULT ");
         sql.append(" account unlock ");
         System.out.println(sql.toString());
         return  sql.toString();
     }
+
+
+
+
+
 
     private void showError(String errorMessage) {
         JOptionPane.showMessageDialog(createNewDatabaseGUI,

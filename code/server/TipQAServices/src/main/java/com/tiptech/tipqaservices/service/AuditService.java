@@ -183,8 +183,6 @@ import com.tiptech.tipqaservices.dto.CriteriaDetailsResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
 import com.tiptech.tipqaservices.dto.DmWhereUsedRequestDTO;
-import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
-import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.GOperationStatusDTO;
 import com.tiptech.tipqaservices.dto.GetAmCommodityCodeToCommonCritListRequestDTO;
@@ -199,8 +197,6 @@ import com.tiptech.tipqaservices.dto.GetCommodityCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCommodityCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
-import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
@@ -520,18 +516,6 @@ public class AuditService {
             response.setAmAuditToProcTabDTO(procCodeTabDataList);
         }
 
-        LocationCodeRequestDTO locationCodeRequestDTO = new LocationCodeRequestDTO();
-        locationCodeRequestDTO.setAppliesToAm("T");
-        locationCodeRequestDTO.setBusinessUnit(req.getBusinessUnit());
-        LocationCodeResponseListDTO locationResponseDTO = locationServiceService.getLocationCodesBasedOnModule(locationCodeRequestDTO);
-        response.setLocationCodesList(locationResponseDTO.getLocationCodesStringList());
-
-        FactoryCodeListRequestDTO fdactoryCodeRequestDTO = new FactoryCodeListRequestDTO();
-        fdactoryCodeRequestDTO.setAppliesToAm("T");
-        fdactoryCodeRequestDTO.setBusinessUnit(req.getBusinessUnit());
-        FactoryCodeListResponseDTO factoryResponseDTO = factoryService.getFactoryCodesBasedOnModule(fdactoryCodeRequestDTO);
-        response.setFactoryCodesList(factoryResponseDTO.getFactoryCodesStringList());
-
         BaseRequestDTO baseRequestDTO = new BaseRequestDTO();
         baseRequestDTO.setrStatus("A");
         baseRequestDTO.setBusinessUnit(req.getBusinessUnit());
@@ -601,7 +585,12 @@ public class AuditService {
             if(isNullorEmpty(request.getMessage())){
                 BeanUtils.copyProperties(request.getAmRecord(), amRecord, PropertyHelper.getNullPropertyNames(request.getAmRecord()));
                 List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
-                AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
+                // If audit is being created, use latest revision; otherwise keep existing revision
+                Long auditTypeRev = request.isIsAuditCreating() ? 0L : amRecord.getAuditTypeRev();
+                AmType amType = auditDAO.getAmType(amRecord.getAuditType(), auditTypeRev, businessUnits);
+                if(amType != null && amType.getTypeRev() != amRecord.getAuditTypeRev()){
+                    amRecord.setAuditTypeRev(amType.getTypeRev());
+                }
                 String  validationResp = this.isValidated(amRecord, amType, businessUnits, req.isUserAcceptedAllWarnings());
 
                 if(validationResp.isEmpty()){
@@ -3115,7 +3104,9 @@ public class AuditService {
     public CreateOrUpdateAuditRequestDTO auditInitiate(AuditInitiateRequestDTO request) throws Exception {
         CreateOrUpdateAuditRequestDTO response = new CreateOrUpdateAuditRequestDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        AmType amType = auditDAO.getAmType(request.getAuditType(), request.getTypeRev(), businessUnits);
+        //When Initiating Audit Record We need to get the latest revision of AM Type
+        AmType amType = auditDAO.getAmType(request.getAuditType(), 0, businessUnits);
+
 
         String validationResponse = validateInitiation(request, amType);
         if (!isNullorEmpty(validationResponse)) {
@@ -3137,6 +3128,11 @@ public class AuditService {
         }
 
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
+        // Update to latest audit type revision when initiating the audit
+        if(amRecord.getAuditTypeRev() != amType.getTypeRev()){
+            amRecord.setAuditTypeRev(amType.getTypeRev());
+            // This ensures that when an audit transitions from W to S, it uses the latest type revision
+        }
         for (AmResult amResult: amResultCriteriaList) {
             amResult.setResultAttachmentGrp(attachmentsService.copyDmTemplates(amResult.getAttachmentGrpTemplate(),
                     "AM", "AM", amResult.getOrigBusinessUnit(), amResult.getBusinessUnit()));

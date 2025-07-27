@@ -96,9 +96,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     massReverseEnable: boolean;
     pwAdminLoaded: Promise<boolean>;
 	ncListGridCustomStore: CustomStore;
-	isExporting: boolean = false;
-    lastSelectedRow: any;	
-	selectionUpdated: boolean = false;
     isGridContentReadyExecuted: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
     needRefreshForFormatting: boolean;
 
@@ -193,7 +190,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		this.domain.previousState = fromState;
 
 		this.domain.gridStateInfo.listQueryInitiated  = false;
-		this.selectionUpdated = false;
 		this.domain.isPivotGridUpdated = false;
 
         if (this.tipSharedService.uiRouter.globals.params.data) {
@@ -213,6 +209,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 let ncTypeRevision = this.domain.ncData.ncTypeRev;
                 this.changeSelectedRow(true);
                 this.loadNCTypeObject(ncTypeCode, ncTypeRevision);
+                this.setReadOnlyFlagForSupplierRestrictedUser();
                 this.cdr.markForCheck();
             });
         });
@@ -576,6 +573,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     // Run UI updates inside zone to ensure proper change detection
                     this.zone.run(() => {
                         this.onSelectionChangedProcess(e);
+                        this.setReadOnlyFlagForSupplierRestrictedUser();
                         this.cdr.markForCheck();
                     });
                 });

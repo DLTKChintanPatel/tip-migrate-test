@@ -2,19 +2,25 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig,TipGridConfigPreparationParams } from "../../../tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WOListService } from "./woList.service";
 import $log from 'hlog';
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePriority.model";
 import lodash from "lodash";
 import { MassUpdateOrSaveSfePriorityRequsetDTO } from "src/sm_client/app/common/dataservice/dto/massUpdateOrSaveSfePriorityRequsetDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
-
+import CustomStore from "devextreme/data/custom_store";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder/query-builder.types";
+import { WOQueryService } from "../woQuery/woQuery.service";
+import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
+import { WorkOrderQueryResponseDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResponseDTO.model";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 
 @Component({
@@ -37,37 +43,82 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     priorityAndPrioritySeqMap: Map<string,string>;
     woRowData: WorkOrderQueryResultMod;
     firstLoad: boolean;
+    customStore: CustomStore;
 
     @ViewChild("woListGrid") woListGridComponent: GridComponent;
    
-    constructor(private woListService: WOListService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
+    constructor(private woQueryService: WOQueryService,private woListService: WOListService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
         super('workOrderList', domain, tipSharedService);
     }
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
         this.subscribeToEventQueueService(this.domain,"WO_RECORD_CHANGED", () => {
-            this.changeSelectedRow();
+            this.changeSelectedRow(true);
         })
 
         this.subscribeToEventQueueService(this.domain,"WORK_ORDER_CHANGED", () => {
-            this.updateGridRow();
+            this.changeSelectedRow();
+        })
+        this.subscribeToEventQueueService(this.domain,"RELOAD_WO_LIST", () => {
+            this.loadData();
         })
     }
     ngAfterViewInit(): void {
 
-       this.woListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woListGridContainer, this.woListGridGenericName,
-                                this.woListGridComponent.getGridInstance());
+       this.woListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woListGridContainer, this.woListGridGenericName,this.woListGridComponent.getGridInstance());
        if ( this.vari ) { 
-        this.woListGridConfig = this.listGetGridConfig(  );
+        this.woListGridConfig = this.listGetGridConfig();
         } else {   
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.angularDataService.returnLanguage();
-                this.woListGridConfig = this.listGetGridConfig( );
+                this.woListGridConfig = this.listGetGridConfig();
             })
-        }       
+        }
+        if (!isNullOrEmpty(this.domain.query.businessUnit) || !isNullOrUndefined(this.domain.query.businessUnit)) {
+            this.setupGrid(); 
+        }
+    }
+    setupGrid() {
+      this.domain.recordEdited = false;
+      this.loadData();
+    }
+    loadData() {
+    let params: WorkOrderQueryRequestDTO = {};
+	if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+			params = { RStatus: 'A', businessUnit: this.userData.businessUnit };
+			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.woListGridComponent);
+    }
+    else {
+			params = this.prepareParamsForQuery();
+            if (!params.loadOptions) {
+              params.loadOptions = {};
+            }
+
+			if(!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
+				params.loadOptions = {...params.loadOptions, ...this.domain.gridStateInfo.loadOptions};
+			} 
+            if (this.woListGridComponent && this.woListGridComponent.getGridInstance() && !listNullOrEmpty(this.woListGridComponent.getGridInstance().getCombinedFilter())) {
+                let loadoption = {filter: this.woListGridComponent.getGridInstance().getCombinedFilter()};
+                params.loadOptions = this.woListGridComponent.extractValidLoadOptionsAsPlainObject(loadoption);
+            }
+		}
+        this.woListGridData = [];
+        this.domain.isPivotGridUpdated = false;
+        if (params) {
+            this.setupCustomStoreForQuery(params);
+        } 
+    }
+    prepareParamsForQuery() {
+        let params: WorkOrderQueryRequestDTO = {
+            ...this.domain.query
+        };
+        return params;
     }
     ngOnDestroy(): void {
+    if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
+		this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+	}
         super.onDestroy();
     }
 
@@ -77,17 +128,6 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         this.woListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.WO_LIST_GRID_CONTAINER;
         this.woListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.WO_LIST_GRID_GENERIC_NAME;
         this.woListgridCanEdit = this.gridCanEdit;
-
-
-        if (this.domain.getCurrentGridResults()) {
-            this.woListGridData = this.domain.getCurrentGridResults();
-            this.mapSource = new DataSource( {
-                "store":    this.woListGridData,
-                "paginate": false
-            } );
-        } else {
-            this.woListGridData = [];
-        }
       
     }
 
@@ -95,124 +135,129 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         let dataGrid = this.woListGridComponent.getGridInstance();
         dataGrid.selectRows([this.domain.selectedListRow], false );
     }
-
+    prepareGetGridConfigParams(): TipGridConfigPreparationParams {
+		return {
+			"isListGrid": true,
+			"dataSource": this.customStore,
+			"gridContainer": this.woListGridContainer,
+			"gridHelper": this.woListGridHelper,
+			"isMultiSelect": this.domain.fromSfeWoPriorty,
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
+			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+		} as TipGridConfigPreparationParams;
+	}
+    setupCustomStoreForQuery(params: QueryBuilderQueryType) {      
+      this.customStore = this.woListGridComponent.setupCustomStoreForQuery("workOrder", params,
+          (queryParams) => this.performQuery(queryParams));
+    }
     listGetGridConfig ( ): TipGridConfig<WorkOrderQueryResultMod> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.woListGridContainer); //Load default config from Grid Component
+        let gridConfig = this.woListGridComponent.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams()); //Load default config from Grid Component
         gridConfig.columns = this.woListService.getListGridColumns( this.vari[0], this.domain.isBUOracleERPIntegrated );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
-        };
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'virtual',
-        };
-        gridConfig.paging = {
-            "enabled": false,
-            "pageSize": 10
-        };
-
-        if (this.domain.fromSfeWoPriorty) {
-            gridConfig.selection = {
-                "mode": "multiple"
-            };
-        }
 
         gridConfig.height = 500;
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
-                let dataGrid = this.woListGridComponent.getGridInstance();
-                dataGrid.beginUpdate();
-                let lastSelectedRow = this.domain.getSelectedListRow();
-                let keys = dataGrid.getSelectedRowKeys();
-                if(this.firstLoad) {
-                    this.firstLoad = false;
-                    if(lodash.size(this.domain.getCurrentGridResults()) > 0) {
-                        if(lodash.size(keys) === 0  && lodash.isEqual(lastSelectedRow, {})) {
-                            e.component.selectRowsByIndexes([0]);
-                            this.domain.setSelectedListRow(this.domain.getCurrentGridResults()[0]);
-                            this.domain.currentWoRecordIndex = 0;
-                        } 
-                        else if (!lodash.isEqual(lastSelectedRow, {})) {
-                            this.changeSelectedRow();
-                        }
-                    }
-                }  else if (keys.length == 0 && lodash.size(this.domain.getCurrentGridResults()) > 0) {
-                    if (lodash.isEqual(lastSelectedRow, {})) {
-                       lastSelectedRow = this.domain.getCurrentGridResults()[0];
-                    }
-                    this.domain.currentWoRecordIndex = this.domain.getCurrentGridResults().findIndex((data) => data.gworkOrdersPk === lastSelectedRow.gworkOrdersPk);
-                    if (this.domain.currentWoRecordIndex < 0) {
-                        this.domain.currentWoRecordIndex = 0;
-                    }
-                    this.changeSelectedRow();
-                }
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                this.mapSource.filter( filter ? filter : null );
-                this.mapSource.sort( sortOptions ? sortOptions : null );
-
-                let gridData = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
-                this.domain.setCurrentGridResults(gridData);
-                
-                if ( filter || sortOptions ) {
-                    this.mapSource.load()
-                        .then( ( items ) => {
-                            $log.info( 'My filtered datasource', items );
-                            if(lodash.size(items) > 0 ) {
-                                this.domain.setCurrentGridResults( items );
-                                this.domain.currentWoRecordIndex = this.domain.getCurrentGridResults().findIndex((data) => data.gworkOrdersPk === this.domain.getSelectedListRow().gworkOrdersPk);
-                                if (this.domain.currentWoRecordIndex < 0) {
-                                    this.domain.currentWoRecordIndex = 0;
-                                }
-                                let record = this.domain.getCurrentGridResults()[this.domain.currentWoRecordIndex];
-                                this.domain.setSelectedListRow(record ? record : {});
-                                this.changeSelectedRow();
-                            } else {
-                                this.domain.currentWoRecordIndex = -1;
-                                this.domain.setSelectedListRow({});
-                            }
-                        
-                        } );
-                }
-                dataGrid.endUpdate();
         };
-
-        gridConfig.onRowClick = ( e ) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
-                    this.tipSharedService.uiRouter.stateService.go('app.masterdata.mdworkorder.workorder');
-                } else {
-                    this.domain.currentWoRecordIndex = this.domain.currentGridResults.findIndex((row) => row.gworkOrdersPk == e.data.gworkOrdersPk);
-                    this.domain.setSelectedListRow(e.data);
-                    this.changeSelectedRow();
-                }
-            }
+        const superOnSelectionChanged = gridConfig.onSelectionChanged;
+        gridConfig.onSelectionChanged = (e) => {
+             superOnSelectionChanged(e);
+           
+        } 
+        const superOnIninitialized = gridConfig.onInitialized;
+        gridConfig.onInitialized = (e) => {
+            superOnIninitialized(e);
+               
         };
    
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
-
-        gridConfig.stateStoring = this.woListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.woListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
-
-    changeSelectedRow (): void {
+        performQuery(params?: QueryBuilderQueryType) {
+            if (params) {
+                this.domain.query = lodash.cloneDeep(params);
+            }
+        return firstValueFrom(this.woQueryService.getWOQueryResultWithPagination(params))
+          .then((data) => {
+            if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
+              let warningMessage = this.getVariMessage(data.message);
+              this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+              return Promise.resolve({
+                  "data": [],
+                  "totalCount": 0
+              });
+          } else {
+                const datagrid = this.woListGridComponent.getGridInstance();
+                this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.workOrderQueryResult ? data.workOrderQueryResult : []);
+                this.woListGridComponent.updateSelectedRowIndex(datagrid.pageIndex());
+                data.workOrderQueryResult.forEach( (elem) => {
+                this.convertDates(elem);
+                } ); 
+                this.domain.setOriginalGridData(data.workOrderQueryResult);
+                this.domain.setCurrentGridResults(lodash.cloneDeep(data.workOrderQueryResult));
+                this.woListGridData = this.domain.getCurrentGridResults();
+                this.domain.setIsWoUpdating(false);
+                this.domain.setIsWoCreating(false);
+                this.domain.active = true;            
+                this.domain.currentWorkOrderData = {};
+          }
+            return Promise.resolve({
+                "data": data.workOrderQueryResult || [],
+                 "totalCount": data.totalCount || (data.workOrderQueryResult ? data.workOrderQueryResult.length : 0)
+            });
+          })
+          .catch(err => {
+              console.error(err);
+              return Promise.resolve({
+                  "data": [],
+                  "totalCount": 0
+              });
+          });
+        }
+    listGridSelect(rowData: WorkOrderQueryResultMod, navigateToPage: boolean): void {
+  
+        this.domain.currentWoRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
+          console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.selectedListRow);
+          this.domain.setSelectedListRow({ ...rowData });
+          console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.selectedListRow);
+          this.changeSelectedRow(false, navigateToPage);
+      }
+    changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage?): void {
         let dataGrid = this.woListGridComponent.getGridInstance();
-        setTimeout(() => {
-            dataGrid.selectRows( [this.domain.getSelectedListRow()], false )
-            GridHelper.scrollToSelectedListRowAndPage(this.woListGridComponent.getGridInstance(), this.domain.currentWoRecordIndex, this.domain.getSelectedListRow());
-        })
-       
+		const allSelectedListRows = this.domain.getAllSelectedListRows();
+        if (dataGrid && shouldUpdateDatagrid) {
+            if (allSelectedListRows && allSelectedListRows.length > 1) {
+                dataGrid.selectRows(allSelectedListRows, false);
+            } else {
+                dataGrid.selectRows([this.domain.getSelectedListRow()], false);
+            }
+            this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
+        }
+        let woRecord = this.domain.getSelectedListRow();
+        if (!isNullOrUndefined(woRecord)) {
+            this.domain.setSelectedListRow(woRecord);
+            if(!isNullOrUndefined(navigateToPage) && navigateToPage){
+                this.navigateToDetailPage();
+            }
+        }
+
+    }
+    navigateToDetailPage() : void {
+        this.navToTab('app.masterdata.mdworkorder.workorder');
+    }
+    navToTab(url: string, reload?: boolean): void {
+        if (reload) {
+            this.uiRouter.stateService.go(url, {}, {reload:url});
+        } else {
+            this.uiRouter.stateService.go(url);
+        }
+
     }
 
     isMassUpdateDisabled(): boolean {
@@ -321,6 +366,14 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
 
     updatePrioritySeq(): void {
         this.prioritySequence = this.priorityAndPrioritySeqMap[this.sfeWoPriority];
+    }
+    buildAdditionalGridColumns() {
+        let dataGrid = this.woListGridComponent.getGridInstance();
+        let columns = this.woListService.getListGridColumns(this.vari[0],this.domain.isBUOracleERPIntegrated);
+
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
+        additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
+        return additionalColumns;
     }
 
   

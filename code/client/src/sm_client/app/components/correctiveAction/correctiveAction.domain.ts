@@ -191,7 +191,8 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         this.clearMemoText();
         this.showDetailed = false;
         this.popupCodeSetupData = null;
-    }
+        this.processEnabled = false;
+    } 
 
     clearMemoText () {
         this.memoMap = new Map();

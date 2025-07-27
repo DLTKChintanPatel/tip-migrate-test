@@ -56,5 +56,11 @@ public class CloneDataRequestDTO extends BaseDTO {
     public void setStartingTableName(String startingTableName) {
         this.startingTableName = startingTableName;
     }
+
+    public void upperCaseFieldName() {
+        if (this.fieldName != null) {
+            this.fieldName = this.fieldName.toUpperCase();
+        }
+    }
            
 }

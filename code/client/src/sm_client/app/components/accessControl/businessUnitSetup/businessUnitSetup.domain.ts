@@ -105,7 +105,6 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
     createNewRecord (record: BusinessUnitDTOExt) {
         //set old record to go back to if cancel instead of create
         this.originalRecord = lodash.cloneDeep(this.currentBuRecord);
-
         this.currentBuRecord = {
             //GBusinessUnitPk: 0,
             "businessUnit":                record.businessUnit,
@@ -290,6 +289,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
         this.deleteDisable = true;
         this.newGtType = record.gtType;
         this.newGtTypeBusUnit = record.gtTypeBusUnit;
+        this.dispatchEvent('RECORD_CHANGED');
     }
 
     isDataModified () {
