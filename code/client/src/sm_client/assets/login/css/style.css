@@ -50,8 +50,38 @@ body {
     float: right;
     margin-top: 30px;
     border-radius: 50px !important;
-    color: #FF0000;
+    background-color: #DC3545 !important;
+    color: white !important;
+    border: 1px solid #DC3545 !important;
     font-weight: 600;
+}
+
+.login-button:hover,
+.login-button:focus {
+    background-color: #C82333 !important;
+    border-color: #BD2130 !important;
+    color: white !important;
+}
+
+.signin-btn {
+    background-color: #DC3545 !important;
+    color: white !important;
+    border: 1px solid #DC3545 !important;
+    padding: 12px 24px;
+    border-radius: 50px !important;
+    text-decoration: none !important;
+    display: inline-block;
+    font-weight: 600;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.signin-btn:hover,
+.signin-btn:focus {
+    background-color: #C82333 !important;
+    border-color: #BD2130 !important;
+    color: white !important;
+    text-decoration: none !important;
 }
 
 .dmViewer-style {  
