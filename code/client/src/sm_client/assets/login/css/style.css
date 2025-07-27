@@ -50,8 +50,17 @@ body {
     float: right;
     margin-top: 30px;
     border-radius: 50px !important;
-    color: #245871;
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+    color: white !important;
     font-weight: 600;
+}
+
+.login-button:hover,
+.login-button:focus {
+    background-color: #218838 !important;
+    border-color: #1e7e34 !important;
+    color: white !important;
 }
 
 .dmViewer-style {  
