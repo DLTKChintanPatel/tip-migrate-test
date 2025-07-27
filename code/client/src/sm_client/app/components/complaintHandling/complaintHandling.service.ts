@@ -5,7 +5,6 @@ import { GSubscriptionIdent } from "../../common/dataservice/domain/gSubscriptio
 import { BusinessUnitOnlyRequestDTO } from "../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
 import { ChCustomDataGetRequestDTO } from "../../common/dataservice/dto/chCustomDataGetRequestDTO.model";
 import { ChCustomDataSaveRequestDTO } from "../../common/dataservice/dto/chCustomDataSaveRequestDTO.model";
-import { ChProductComplaintListDTO } from "../../common/dataservice/dto/chProductComplaintListDTO.model";
 import { ChRecordGetRequestDTO } from "../../common/dataservice/dto/chRecordGetRequestDTO.model";
 import { ChReverseRequestDTO } from "../../common/dataservice/dto/chReverseRequestDTO.model";
 import { ChSerialProductDTO } from "../../common/dataservice/dto/chSerialProductDTO.model";
@@ -117,10 +116,6 @@ export class ComplaintHandlingService {
 
     reassignCh(params: ReassignChRequestDTO) {
         return this.angularDataService.reassignCh(params).pipe(map(response => response.body));
-    }
-
-    saveChProductComplaint(params: ChProductComplaintListDTO) {
-        return this.angularDataService.saveChProductComplaint(params).pipe(map(response => response.body));
     }
 
     getAllocatedBasedOnLetterForEvaluation(params: ChSerialProductDTO) {

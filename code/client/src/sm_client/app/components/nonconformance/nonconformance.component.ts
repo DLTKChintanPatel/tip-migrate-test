@@ -2464,30 +2464,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         });
     }
 
-    createLinkedCaCallback(caRecord: any, selectedLetters: any): Promise<void> {
-        for (let j = 0; j < this.domain.ncData.nclines.length; j++) {
-            for (let i = 0; i < selectedLetters.length; i++) {
-                if (this.domain.ncData.nclines[j].ncLetter == selectedLetters[i].ncLetter) {
-                    this.domain.ncData.nclines[j].canumber = caRecord.canumber;
-                }
-            }
-        }
-        let params_C: NclineListDTO = {
-            "ncLineList":   this.domain.ncData.nclines,
-            "ncsn":         this.domain.ncData.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
-        };
-        return firstValueFrom(this.nonconformanceService.saveNcDiscrepancy(params_C))
-            .then(data2 => {
-                if (data2.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data2.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', {"casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()});
-                }
-            });
-    }
-
     createCa(): void {
         let propertyMapObj = {
             "caPn":                 "ncPn",
