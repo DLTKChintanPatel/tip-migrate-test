@@ -7,7 +7,7 @@
                     (click)="addSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='acSecurityGroupApprovalRelButton2' class="btn btn-sm" attr.title="{{vari[0].DELETE}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || relationDataEdited == true  || domain.viewOnly || disableDeleteButton)"
+                <button id='acSecurityGroupApprovalRelButton2' class="btn btn-sm" attr.title="{{vari[0].DELETE}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || relationDataEdited == true || domain.viewOnly || disableDeleteButton || !selectedRelation || secGrpToApprRelationGridData.length === 0)"
                     (click)="deleteSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>

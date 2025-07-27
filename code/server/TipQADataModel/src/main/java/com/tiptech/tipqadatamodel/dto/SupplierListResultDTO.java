@@ -10,6 +10,9 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -95,6 +98,10 @@ public class SupplierListResultDTO {
     private List<CustomDataDTO> additionalFields;
     private String calibrationSupplier;
     private String suppressEscalationEmail;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date hostLastImportDate;
+    private String compositeKey;
 
     public String getSupplier() {
         return supplier;
@@ -594,4 +601,16 @@ public class SupplierListResultDTO {
     public String getSuppressEscalationEmail() { return suppressEscalationEmail; }
 
     public void setSuppressEscalationEmail(String suppressEscalationEmail) { this.suppressEscalationEmail = suppressEscalationEmail; }
+
+    public Date getHostLastImportDate() { return hostLastImportDate; }
+
+    public void setHostLastImportDate(Date hostLastImportDate) { this.hostLastImportDate = hostLastImportDate; }
+
+    public String getCompositeKey() {
+        return compositeKey;
+    }
+
+    public void setCompositeKey(String compositeKey) {
+        this.compositeKey = compositeKey;
+    }
 }

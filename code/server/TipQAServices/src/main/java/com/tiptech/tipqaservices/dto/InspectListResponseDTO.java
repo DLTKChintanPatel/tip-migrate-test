@@ -16,6 +16,7 @@ import java.util.List;
 public class InspectListResponseDTO extends BaseDTO {
 
     private List<IPInspectRecord> records;
+    private Long totalCount;
 
     public InspectListResponseDTO () {
     }
@@ -28,4 +29,11 @@ public class InspectListResponseDTO extends BaseDTO {
         this.records = records;
     }
 
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
+    }
 }

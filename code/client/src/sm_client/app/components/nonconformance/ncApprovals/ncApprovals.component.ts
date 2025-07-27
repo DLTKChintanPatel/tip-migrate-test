@@ -173,7 +173,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		// Use subs.add to ensure proper cleanup
         this.subs.add(
             this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                // Check if component is destroyed before processing
+                if (this.componentDestroyed) return;
+                
+                this.ncRecordChangedEvent();
             })
         );
 		
@@ -370,6 +373,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.setIsStatusViewOnly(true);
         }
         if ((this.ncRecord.ncStatus != "WA") || (this.ncData.recordAlreadyLocked)) {
+            this.setIsStatusViewOnly(true);
+        }
+        if (this.domain.readOnlyForSupplierRestrictedUser) {
             this.setIsStatusViewOnly(true);
         }
     }

@@ -33,6 +33,7 @@ import { UpdatePersonnelToSkillRecordsRequestDTO } from 'src/sm_client/app/commo
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 
 @Component({
     selector: 'tm-class',
@@ -52,6 +53,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     courseTemplateFindForm = new LazyLoadedChildHelper<CourseTemplateFindFormComponent>();
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    messageDialogBoxService: MessageDialogBoxService;
     
     @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(e: SkillLevelFindFormComponent) {
         this.skillLevelFindForm.componentSetter(e);
@@ -70,8 +72,9 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     @ViewChild("instructorCommentsContainer") instructorCommentsContainer: DxHtmlEditorComponent;
     @ViewChild("instructorCommentsAttachment") instructorCommentsAttachment: TipAttachmentBarComponent;
     
-    constructor(public tmClassService: TmClassService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
+    constructor(public tmClassService: TmClassService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
         super('tmClass', tmClassSchedulingDomain, tmClassSchedulingService, tipSharedService);
+        this.messageDialogBoxService = messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -89,7 +92,9 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
-            this.saveData(this.record);
+            if(this.validateDates(this.record.plannedStartDate, this.record.plannedEndDate, '#plannedStartDateId')) {
+                this.saveData(this.record);
+            }
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
@@ -105,8 +110,10 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     ngAfterViewInit(): void {
         this.loadData();
-        this.setEditorConfigForClassPurpose();
-        this.setEditorConfigForRemarks();
+        setTimeout(() => {
+            this.setEditorConfigForClassPurpose();
+            this.setEditorConfigForRemarks();
+        }, 100);
         this.initializeAttachmentSetting();
         this.loadAttachmentsAndMemoText();
     }
@@ -705,5 +712,15 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
                  }, 100);
             }
         });
+    }
+
+    validateDates(dateFrom, dateTo, focusId) {
+        if (this.validateDateRange(dateFrom, dateTo) < 0) {
+            this.messageDialogBoxService.show(this.vari[0].PLANNED_END_DATE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_PLANNED_START_DATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $(focusId).trigger('focus');
+            });
+            return false;
+        }
+        return true;
     }
 }

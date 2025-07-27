@@ -54,6 +54,11 @@ body {
     font-weight: 600;
 }
 
+.login-button:hover, .login-button:focus {
+    background-color: #B22222 !important;
+    color: white;
+}
+
 .dmViewer-style {  
     float: right;
     margin-top: 10px;

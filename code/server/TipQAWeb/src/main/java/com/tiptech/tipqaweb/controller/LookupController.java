@@ -73,7 +73,6 @@ import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
@@ -164,7 +163,6 @@ import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 /**
  *
@@ -370,7 +368,6 @@ public class LookupController {
                 throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
-            //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new GetContractListRequestDTO();
             response.setMessage(e.getMessage());
@@ -410,28 +407,6 @@ public class LookupController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new LocationCodeResponseListDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "/find/getFactoryCodesBasedOnModule", method = RequestMethod.PUT)
-    public FactoryCodeListResponseDTO getFactoryCodesListBasedOnModule(@RequestBody FactoryCodeListRequestDTO req) {
-        FactoryCodeListResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"AMfrmAmType472", "AMfrmAMAudit384"};
-        try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (req != null && req.validate()) {
-                    response = factoryService.getFactoryCodesBasedOnModule(req);
-                }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
-        } catch (Exception e) {
-            logger.error("Exception Occured : " + e.getMessage(), e);
-            response = new FactoryCodeListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -568,6 +543,22 @@ public class LookupController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/find/getProjectCodesPerModuleWithPagination", method = RequestMethod.PUT)
+    public FindFormProjectListResponseDTO getProjectCodesPerModuleWithPagination(@RequestBody FindFormProjectListRequestDTO req) {
+        FindFormProjectListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getProjectCodesPerModuleWithPagination(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormProjectListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/find/getPoNumberPerModule", method = RequestMethod.PUT)
     public FindFormPoListResponseDTO getPoNumberPerModule(@RequestBody FindFormPoListRequestDTO req) {
@@ -576,6 +567,23 @@ public class LookupController {
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getPoNumberPerModule(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormPoListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getPoNumberPerModuleWithPagination", method = RequestMethod.PUT)
+    public FindFormPoListResponseDTO getPoNumberPerModuleWithPagination(@RequestBody FindFormPoListRequestDTO req) {
+        FindFormPoListResponseDTO response = null;
+        //this end-point is being called from tip-po-number-find-form with pagination
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getPoNumberPerModuleWithPagination(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -793,6 +801,23 @@ public class LookupController {
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getReceiverList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormReceiverResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/getReceiverListWithPagination", method = RequestMethod.PUT)
+    public FindFormReceiverResponseDTO getReceiverListWithPagination(@RequestBody FindFormReceiverRequestDTO req) {
+        FindFormReceiverResponseDTO response = null;
+        //this end-point is being called from tip-receiver-find-form
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getReceiverListWithPagination(req);
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);

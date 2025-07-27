@@ -17,6 +17,8 @@ public class FindFormReceiverResponseDTO extends BaseDTO{
     
     private List<RiRecord> receiverList;
 
+    private long totalCount;
+
     public List<RiRecord> getReceiverList() {
         return receiverList;
     }
@@ -24,5 +26,9 @@ public class FindFormReceiverResponseDTO extends BaseDTO{
     public void setReceiverList(List<RiRecord> receiverList) {
         this.receiverList = receiverList;
     }
+
+    public long getTotalCount() { return totalCount; }
+
+    public void setTotalCount(long totalCount) { this.totalCount = totalCount; }
     
 }

@@ -29,12 +29,24 @@ public class NotificationTemplateController {
 
     @Autowired
     private HttpSession httpSession;
-    
+
+    /*
+    * This API is called from the following areas:
+    * AM/APQ/CA/CH/CM/DM/FME/GT/NC/RSK/SN/TCM Notification Template
+    * Notification find forms (AM/APQ/CA/CH/CM/DM/FME/GT/NC/RSK Type, SN/TCM Parameter, Interface Agents>Options, Business Unit>Interface>General, Conditional Formatting Modal)
+    * */
     @RequestMapping(value = "/notificationTemplate/getNotificationTemplates", method = RequestMethod.PUT)
     public @ResponseBody GetNotificationTemplateResponseDTO getNotificationTemplates(@RequestBody GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"APQfrmApqType1080", "DMfrmDmType651", "CAfrmCaType416", "FMEfrmFmeType", "NCfrmNcType372", "RSKfrmRskType1124", "MDfrmPlanningApprovalType953"};
+        String[] menuAccessMapValues = {
+                "AMfrmAmType472", "AMfrmNotificationTemplate472", "APQfrmApqType1080", "APQfrmNotificationTemplate1080",
+                "DMfrmDmType651", "DMfrmNotificationTemplate651", "CAfrmCaType416", "CAfrmNotificationTemplate416",
+                "CHfrmChType506", "CHfrmNotificationTemplate506", "FMEfrmFmeType", "FMEfrmNotificationTemplate1111",
+                "GTfrmGtType475", "GTfrmNotificationTemplate475", "MDfrmPlanningApprovalType953", "NCfrmNcType372",
+                "NCfrmNotificationTemplate372", "RSKfrmRskType1124", "RSKfrmNotificationTemplate1124",
+                "SNfrmNotificationTemplate482", "TCMfrmNotificationTemplate1010"
+        };
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {

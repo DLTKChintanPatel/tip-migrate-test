@@ -283,23 +283,25 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     getPwAdmin(): Promise<boolean> {
-        if (this.objectIsEmpty(this.domain.getPwAdmin())) {
-            let params: pwAdminRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": this.userData.businessUnit
-            };
-
-            return firstValueFrom(this.nonconformanceService.getNcPwAdmin(params))
-                .then(data => {
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.setPwAdmin(data.ncPwAdmin);
-                        this.getCAPwAdmin();
-                    }
-                    return true;
-                });
+        if (!objectIsEmpty(this.domain.getPwAdmin())) {
+            return Promise.resolve(true);
         }
+        let params: pwAdminRequestDTO = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        return firstValueFrom(this.nonconformanceService.getNcPwAdmin(params))
+            .then(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.setPwAdmin(data.ncPwAdmin);
+                    this.getCAPwAdmin();
+                }
+                return true;
+            });
+        
     }
 
     getCAPwAdmin(): void {
@@ -2617,5 +2619,28 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     updateUiElementDataSource(): void {
         uiLayoutUtils.bindDataSourceToAllUiElements(this.combinedArrayOfAllSection, this);
+    }
+
+    setReadOnlyFlagForSupplierRestrictedUser(): Promise<void> {
+        this.domain.readOnlyForSupplierRestrictedUser = false;
+        return new Promise((resolve, reject) => {
+            if (this.domain.ncData.ncRecord && this.userData.restrictSupplier) {
+                this.isValidUserForSupplierSite(this.domain.ncData.ncRecord.ncSupplier, this.domain.ncData.ncRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode,
+                    this.domain.ncData.ncRecord.ncWhoResp, this.userData.businessUnit, this.enums.MODULE_NAME.NC, this.userData.loginId).then(isValid => {
+                    if (!isValid) {
+                        this.domain.readOnlyForSupplierRestrictedUser = true;
+                    }
+                    resolve();
+                });
+            } else {
+                resolve();
+            }
+        });
+    }
+
+    ncRecordChangedEvent(): void {
+        this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
     }
 }

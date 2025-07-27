@@ -457,9 +457,6 @@ public class SourceInspectionService {
             if ( siRecord.getIsSerialized() == null ) {
                 siRecord.setIsSerialized("F");
             }
-            if ("T".equals(siConfig.getIgnorePartRev())) {
-                siRecord.setPartRevision(siConfig.getSubstPartRev());
-            }
 
             boolean isSuccess = riRecordDAO.createSIRecord(siRecord);
             if (isSuccess) {
@@ -1407,11 +1404,10 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setCopiedOffline("F");
             siInitiateResponseDTO.setMrpStatus("O");
             siInitiateResponseDTO.setDateInsp(dateUtils.getCurrentUTCDate());
-
             List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(businessUnits, siInitiateRequestDTO.getSupplier(), siInitiateRequestDTO.getSiteCode(),
                     siInitiateRequestDTO.getPartNumber(), !isNull(siInitiateRequestDTO.getPoLine()) ? siInitiateRequestDTO.getPoLine() : 0,
                     siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPartRevision(),
-                    riSetup.getIgnorePartRev(), siInitiateRequestDTO.getIsCriteriaCert());
+                    riSetup.getIgnorePartRev(), riSetup.getSubstPartRev(), siInitiateRequestDTO.getIsCriteriaCert());
 
             siCriteriaDTOList = filterSpecificCriteria(ipCriteriaList, siInitiateResponseDTO.getLotQty(), riSetup, siInitiateRequestDTO.getBusinessUnit());
 

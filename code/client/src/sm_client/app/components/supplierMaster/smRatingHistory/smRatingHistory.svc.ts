@@ -35,7 +35,13 @@ export class SmRatingHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'riActivity',
-                "caption":   lang['RI_ACTIVITY'],
+                "caption":   lang['DELIVERY_ACTIVITY'],
+                "minWidth":  100
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'riQualityActivity',
+                "caption":   lang['QUALITY_ACTIVITY'],
                 "minWidth":  100
             },
             {

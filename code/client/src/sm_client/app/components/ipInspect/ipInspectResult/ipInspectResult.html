@@ -707,8 +707,8 @@
                     <div class="col-sm-4 pull-right"> 
                         <label>{{vari[0].FAI_COMPLETE}}</label>
                     </div>
-                    <div class="col-sm-3"> 
-                        <input id='faiComplete' type="checkbox" [(ngModel)]="faiComplete"
+                    <div class="col-sm-3 pull-right"> 
+                        <input id='faiComplete' type="checkbox" [(ngModel)]="faiComplete" style="margin-right: 0px;" class="pull-right"
                         (focus)="helpModalListener(vari[0].FAI_COMPLETE, 'FAI_COMPLETE', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:12')" />
                     </div>
                 </div>
@@ -717,7 +717,7 @@
                     <div class="col-sm-4 pull-right"> 
                         <label>{{vari[0].PART_TYPE}}</label>
                     </div>
-                    <div class="col-sm-3"> 
+                    <div class="col-sm-8"> 
                         <select id='ipInspectResultDropdown1'  [(ngModel)]="faiPartType" class="form-control" 
                         (focus)="helpModalListener(vari[0].PART_TYPE, 'Part_Type', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:13')" >
                             <option *ngFor="let temp of faiPartTypes" [value]="temp.id">{{temp.name}}</option>
@@ -729,7 +729,7 @@
                     <div class="col-sm-4 pull-right"> 
                         <label>{{vari[0].FAI_TYPE}}</label>
                     </div>
-                    <div class="col-sm-3"> 
+                    <div class="col-sm-8"> 
                         <select id='ipInspectResultDropdown2'  [(ngModel)]="faiFaiType" class="form-control"
                         (focus)="helpModalListener(vari[0].FAI_TYPE, 'FAI_Type', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:14')" >
                             <option *ngFor="let temp of faiFaiTypes" [value]="temp.id">{{temp.name}}</option>
