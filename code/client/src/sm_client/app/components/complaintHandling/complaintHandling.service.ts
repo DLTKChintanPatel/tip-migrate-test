@@ -30,6 +30,8 @@ import { ComplaintHandlingDTO } from "../../common/dataservice/dto/complaintHand
 import { ChListResponseDTO } from "../../common/dataservice/dto/chListResponseDTO.model";
 import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
 import { ChTypeReportListsResponseDTO } from "../../common/dataservice/dto/chTypeReportListsResponseDTO.model";
+import { CorrectiveActionRequestDTO } from "../../common/dataservice/dto/correctiveActionRequestDTO.model";
+import { Correct } from "../../common/dataservice/domain/correct.model";
 
 @Injectable({
     providedIn: "root"
@@ -148,6 +150,10 @@ export class ComplaintHandlingService {
     
     queryChList(params: QueryRequestDTO): Observable<ChListResponseDTO> {
         return this.angularDataService.queryChList(params).pipe(map(response => response.body));
+    }
+    
+    getCorrectRecord(params: CorrectiveActionRequestDTO, hideLoadPanel?: boolean): Observable<Correct> {
+        return this.angularDataService.getCorrectRecord(params, hideLoadPanel).pipe(map(response => response.body));
     }
 
     getChTypeListGridColumns ( lang: Map<string, string> ): TipGridColumn[] {
