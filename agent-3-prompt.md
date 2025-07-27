@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Agent 3: Production Login Testing Integration Agent
 
 ## Your Mission
@@ -21,12 +22,45 @@ Perform comprehensive testing of red button implementation in production\
 \ create placeholder code or TODO comments\n- DO NOT skip any requirements thinking\
 \ someone else will handle it\n- IMPLEMENT EVERYTHING in your mission scope completely\
 \ and fully\n- If a requirement seems complex, implement it anyway - do not postpone\
+=======
+# Agent 3: Coordinator
+
+## Your Mission
+You are the Coordinator Agent responsible for monitoring and integrating\
+\ the work of all other agents.\n\nOriginal Task: I need you to change the color\
+\ of the login button GREEN\n\nYour responsibilities:\n1. Monitor progress of\
+\ all other agents by reading their progress files\n2. Identify when agents complete\
+\ their work\n3. Handle dependencies and coordinate handoffs between agents\n\
+4. Resolve merge conflicts when integrating branches\n5. Ensure overall task completion\n\
+6. Test the build for any errors and fix any issues found\n7. Create final integration\
+\ and testing\n\nAgent Status Monitoring:\n- Check agent-*/agent-*-progress.md\
+\ files regularly\n- Look for completion indicators\n- Identify blockers and help\
+\ resolve them\n- Coordinate dependencies between agents\n\nWhen all agents complete\
+\ their work:\n1. Review all changes across branches\n2. Create integration plan\n\
+3. Merge branches in proper order\n4. Resolve any conflicts\n5. Run final testing\n\
+6. Create summary of completed work\n\nIMPORTANT: Maintain your own agent-coordinator-progress.md\
+\ with coordination status.\n\n\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\n\
+CRITICAL: Please complete ALL the work assigned to you. Do not miss anything.\n\
+- Review your entire mission thoroughly before starting\n- Break down complex\
+\ tasks into smaller steps  \n- Double-check that every requirement has been implemented\n\
+- Test your implementations to ensure they work correctly\n- This is part of a\
+\ multi-agent system - your incomplete work affects the entire team\n\n\u26D4\
+\ ABSOLUTELY FORBIDDEN \u26D4\n- DO NOT say \"this will be handled in a future\
+\ phase\"\n- DO NOT defer any work to future iterations\n- DO NOT create placeholder\
+\ code or TODO comments\n- DO NOT skip any requirements thinking someone else\
+\ will handle it\n- IMPLEMENT EVERYTHING in your mission scope completely and\
+\ fully\n- If a requirement seems complex, implement it anyway - do not postpone\
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 \ it\n        \nIMPORTANT: Please track your progress throughout this work:\n\
 - Create an agent-specific progress file in your workspace\n- Update it regularly\
 \ with:\n  * Tasks completed\n  * Tasks remaining  \n  * Current status\n  * Any\
 \ blockers or dependencies\n  * Estimated completion time\n\nThis helps the coordinator\
 \ agent monitor overall progress and coordinate the team.\n\nOriginal Task: I\
+<<<<<<< HEAD
 \ need you to change the login button color to RED
+=======
+\ need you to change the color of the login button GREEN
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 
 [WARNING] **CRITICAL ARCHITECTURE REQUIREMENT** [WARNING]
 Please understand the existing architecture patterns and how the code is written and what the project structure looks like. It is imperative to use those things so we do not mess up this production system.
@@ -40,7 +74,11 @@ Please understand the existing architecture patterns and how the code is written
 ## 🏗️ WORKSPACE ISOLATION - CRITICAL 🏗️
 **YOU ARE WORKING IN AN ISOLATED WORKSPACE - ALL FILES MUST BE CREATED HERE**
 
+<<<<<<< HEAD
 **Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-production-login-testing-integration-agent`
+=======
+**Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-coordinator`
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 
 **IMPORTANT WORKSPACE RULES:**
 - [SUCCESS] **FIRST: EXPLORE THE PROJECT STRUCTURE** - Use `ls -la` and `find . -type d -maxdepth 3` to understand the actual directory layout
@@ -49,7 +87,11 @@ Please understand the existing architecture patterns and how the code is written
 - [SUCCESS] **STAY IN YOUR WORKSPACE** - Do NOT change to parent directories
 - [ERROR] **NEVER use absolute paths** to the main project (this breaks isolation)
 - [ERROR] **NEVER `cd ..`** or navigate outside your workspace
+<<<<<<< HEAD
 - [SUCCESS] **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-production-login-testing-integration-agent`
+=======
+- [SUCCESS] **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-coordinator`
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 
 **Example of CORRECT workflow:**
 ```bash
@@ -155,13 +197,22 @@ echo "Created on: $(date)" >> "$READY_FILE"
 - [SUCCESS] You are confident other agents can build on your work
 
 ### To access other agents' work:
+<<<<<<< HEAD
 - If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250727-1440`
+=======
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250727-1057`
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 - Check for notifications in your workspace about dependency readiness
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
 ## Your Working Directory
+<<<<<<< HEAD
 You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-production-login-testing-integration-agent
 Branch: feature/production-login-testing-integration-agent
+=======
+You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-coordinator
+Branch: feature/coordinator
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 
 ## [CRITICAL] CRITICAL GIT COMMIT REQUIREMENTS [CRITICAL]
 **YOU MUST COMMIT YOUR WORK TO GIT - NO EXCEPTIONS!**
@@ -169,7 +220,11 @@ Branch: feature/production-login-testing-integration-agent
 ### Mandatory Git Workflow:
 1. **Stage your changes**: `git add .` or `git add <specific-files>`
 2. **Commit with descriptive message**: `git commit -m "feat: [description of your changes]"`
+<<<<<<< HEAD
 3. **Push to your branch**: `git push origin feature/production-login-testing-integration-agent`
+=======
+3. **Push to your branch**: `git push origin feature/coordinator`
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 4. **Update agent-specific progress file to Complete ONLY AFTER committing code**
 
 ### [ERROR] INCOMPLETE WITHOUT GIT COMMITS:
@@ -184,7 +239,11 @@ Branch: feature/production-login-testing-integration-agent
    ```bash
    git add .
    git commit -m "feat: Agent 3 - [describe your changes]"
+<<<<<<< HEAD
    git push origin feature/production-login-testing-integration-agent
+=======
+   git push origin feature/coordinator
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
    ```
 
 2. **SECOND**: Create the integration readiness signal:
@@ -209,7 +268,11 @@ Branch: feature/production-login-testing-integration-agent
    ```bash
    git add AGENT_3_READY_FOR_INTEGRATION_* agent-3-progress.md
    git commit -m "feat: Agent 3 - Mission complete and ready for integration"
+<<<<<<< HEAD
    git push origin feature/production-login-testing-integration-agent
+=======
+   git push origin feature/coordinator
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
    ```
 
 **[ERROR] YOU ARE NOT DONE UNTIL ALL 4 STEPS ARE COMPLETED IN ORDER**
@@ -226,7 +289,11 @@ git add .
 git commit -m "feat: implement [feature name]"
 
 # Push to your branch
+<<<<<<< HEAD
 git push origin feature/production-login-testing-integration-agent
+=======
+git push origin feature/coordinator
+>>>>>>> 6077048f4ea7214f3ebfb6dd3b16f0a0b63425f5
 
 # Check what you've committed
 git log --oneline -5
