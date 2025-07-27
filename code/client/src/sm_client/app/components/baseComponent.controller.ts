@@ -6,6 +6,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Transition, UIRouter } from '@uirouter/core';
+import { Directive } from '@angular/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
 import {environment} from "../../../environments/environment";
@@ -35,6 +36,7 @@ import { TraceableElementDTO } from '../common/dataservice/dto/traceableElementD
 import { UserData } from '../common/user/user';
 import { RecordLockStatusDTO } from '../common/dataservice/dto/recordLockStatusDTO.model';
 import { generateRecordLockInfoMessage } from '../utils/recordLockUtils';
+import { SubSink } from '../utils/subscription-management/subsink';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -48,6 +50,7 @@ export type MemoModuleName = "AC"|"AM"|"CA"|"CH"|"DM"|"G"|"GT"|"IP"|"NC"|"RI"|"S
 const USER = new WeakMap();
 const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 
+@Directive()
 class BaseComponentController {
     vari:any;
     userData: UserData;
@@ -72,6 +75,18 @@ class BaseComponentController {
     deregisterTransitionOnStart?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     private eventQueueServiceSubscriptions: Subscription[];
+    /**
+     * SubSink instance for managing RxJS subscriptions
+     * Used for consistent subscription cleanup in onDestroy
+     */
+    protected subSink = new SubSink();
+    
+    /**
+     * Flag to track component destruction state
+     * Used to prevent race conditions in async operations
+     */
+    protected componentDestroyed = false;
+    
     supplierRestrictionObj: SupplierRestrictionObj;
     lookUpMap: any;
     workOrderStatusList: any;
@@ -147,9 +162,28 @@ class BaseComponentController {
     subscribeToEventQueueService<T,R>(eventQueueService: EventQueueService<T,R>, eventType: T,
             next?: (value: AppEvent<T,R>) => void, error?: (error: any) => void, complete?: () => void) {
         const subscription = eventQueueService.on(eventType).subscribe(next, error, complete);
+        
+        // Track subscription in both places for backward compatibility
         this.eventQueueServiceSubscriptions.push(subscription);
+        this.subSink.add(subscription);
+        
         return subscription;
     }
+    
+    /**
+     * Adds subscription to the SubSink for automatic cleanup in onDestroy
+     * 
+     * @param subscription The subscription to add
+     * @returns The same subscription for chaining
+     */
+    protected addSubscription(subscription: Subscription): Subscription {
+        if (subscription) {
+            this.subSink.add(subscription);
+        }
+        return subscription;
+    }
+    
+    
 
     onInit(): void {
         this.registerDefaultTransitionStart();
@@ -159,7 +193,18 @@ class BaseComponentController {
     }
 
     onDestroy(): void {
-        this.deregisterAllEvents();
+        // Set destruction flag to prevent race conditions
+        this.componentDestroyed = true;
+        
+        try {
+            // Clean up all subscriptions using SubSink
+            this.subSink.unsubscribe();
+            
+            // Legacy cleanup for backward compatibility
+            this.deregisterAllEvents();
+        } catch (error) {
+            console.error('Error in onDestroy:', error);
+        }
     }
 
     registerDefaultTransitionStart() {

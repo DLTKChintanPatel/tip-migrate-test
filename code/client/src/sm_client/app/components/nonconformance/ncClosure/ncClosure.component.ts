@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, NgZone, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -57,8 +57,11 @@ interface NcSerialClosure extends NcSerialMaster {
 @Component({
     selector: 'nc-closure',
     templateUrl: './ncClosure.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcClosureComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // Flag to track component destruction state
+    protected componentDestroyed = false;
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
@@ -143,7 +146,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
         public nonconformanceService: NonconformanceService,
-        private ncClosureService: NcClosureService) {
+        private ncClosureService: NcClosureService,
+        private ngZone: NgZone,
+        private cdr: ChangeDetectorRef) {
 		super('ncClosure', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.ncLineItem = {};
@@ -177,45 +182,65 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
 
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.ncRecordChangedEvent();
+            if (!this.componentDestroyed) {
+                this.ncRecordChangedEvent();
+            }
         });
 
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
-            //Called from UI config tab of NC Type Setup
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            if (!this.componentDestroyed) {
+                //Called from UI config tab of NC Type Setup
+                this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            }
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            if (!this.componentDestroyed) {
+                this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            }
         });
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
-            this.process();
+            if (!this.componentDestroyed) {
+                this.process();
+            }
         });
 
 		this.subscribeToEventQueueService(this.domain, "NC_MODIFY_KEY_DATA_UPDATED", () => {
-            this.getAllocatedBasedOnLetter();
+            if (!this.componentDestroyed) {
+                this.getAllocatedBasedOnLetter();
+            }
         });
 
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
-            this.saveConfiguration();
+            if (!this.componentDestroyed) {
+                this.saveConfiguration();
+            }
         });
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
-            this.saveData(false, true);
+            if (!this.componentDestroyed) {
+                this.saveData(false, true);
+            }
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
-            this.setLanguageFromUiConfiguration();
+            if (!this.componentDestroyed) {
+                this.setLanguageFromUiConfiguration();
+            }
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
-            // sending true so that locked record does not get unlocked
-            this.setScreenViewOnly(true);
+            if (!this.componentDestroyed) {
+                // sending true so that locked record does not get unlocked
+                this.setScreenViewOnly(true);
+            }
         });
 
         this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_OK_CLICKED", () => {
-            this.popupDataOkclicked();
+            if (!this.componentDestroyed) {
+                this.popupDataOkclicked();
+            }
         });
 
         if (this.stateParams.reverse) {
@@ -223,12 +248,27 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            if (!this.componentDestroyed) {
+                this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            }
         });
     }
 
     ngOnDestroy(): void {
+        this.componentDestroyed = true;
         super.onDestroy();
+    }
+    
+    /**
+     * Helper method to safely trigger change detection
+     * Checks if component is destroyed first to prevent errors
+     */
+    protected markForCheck(): void {
+        if (!this.componentDestroyed) {
+            // Use markForCheck which is less aggressive and more efficient
+            // with OnPush change detection strategy
+            this.cdr.markForCheck();
+        }
     }
 
     ngAfterViewInit(): void {
@@ -263,36 +303,84 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         // No need to check where it came from, ncList always loads current record
         this.dataLoading = true;
         this.isScreenViewOnly = false;
+        
+        // Initialize essential data immediately to avoid delays
         this.ncData = this.domain.getNcData();
         this.ncDataCopy = lodash.cloneDeep(this.ncData);
         this.ncRecord = this.ncData.ncRecord;
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwAdmin();
-        if (this.userData.restrictSupplier) {
-            this.getDefaultContacts();
-        }
-        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
-            this.activate();
-        }
-        setTimeout(() => {
-            this.dataLoading = false;
-        }, 250);
+        
+        // Trigger initial UI update
+        this.markForCheck();
+        
+        // Create a promise chain for sequential operations
+        Promise.resolve()
+            .then(() => {
+                // Load user-specific data
+                if (this.userData.restrictSupplier && !this.componentDestroyed) {
+                    return this.getDefaultContacts();
+                }
+                return Promise.resolve();
+            })
+            .then(() => {
+                // Activate component if we have a record
+                if (!this.componentDestroyed && ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig)) {
+                    this.activate();
+                }
+                
+                // Turn off loading immediately after data loading
+                if (!this.componentDestroyed) {
+                    this.dataLoading = false;
+                    this.markForCheck();
+                }
+            })
+            .catch(error => {
+                console.error('Error in loadData:', error);
+                if (!this.componentDestroyed) {
+                    this.dataLoading = false;
+                    this.markForCheck();
+                    
+                    // Notify user of critical error
+                    console.error('Failed to load data:', error);
+                    this.warningMessage = 'Failed to load data: ' + (error.message || 'Unknown error');
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
     }
 
     activate(): void {
-        super.activate();
-        this.initAttachmentBars();
-        this.initUISortingOptions();
-        this.loadNCClosureData();
-        this.checkIfTaskPlanExist();
-        if (this.domain.failedLinkedRecMessage) {
-            this.handleValidationErrors(this.domain.failedLinkedRecMessage);
-            this.domain.failedLinkedRecMessage = "";
-        }
-
-        if (this.validationMessageFromTaskPlan != null) {
-            this.warningMessage = this.getVariMessage(this.validationMessageFromTaskPlan);
-            this.tipSharedService.messageDialogBoxService.show(this.validationMessageFromTaskPlan, this.enums.MESSAGE_DIALOG_BOX.OK);
+        // Only proceed if component isn't destroyed
+        if (this.componentDestroyed) return;
+        
+        try {
+            // Initialize basic UI elements
+            super.activate();
+            this.initAttachmentBars();
+            
+            // Initialize UI options and data
+            this.initUISortingOptions();
+            this.loadNCClosureData();
+            
+            // Perform additional checks
+            this.checkIfTaskPlanExist();
+            if (this.domain.failedLinkedRecMessage) {
+                this.handleValidationErrors(this.domain.failedLinkedRecMessage);
+                this.domain.failedLinkedRecMessage = "";
+            }
+    
+            if (this.validationMessageFromTaskPlan != null) {
+                this.warningMessage = this.getVariMessage(this.validationMessageFromTaskPlan);
+                this.tipSharedService.messageDialogBoxService.show(this.validationMessageFromTaskPlan, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+            
+            // Trigger a single UI update at the end for better performance
+            this.markForCheck();
+        } catch (error) {
+            console.error('Error during activation:', error);
+            this.warningMessage = 'Failed to activate component: ' + (error.message || 'Unknown error');
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.markForCheck();
         }
     }
 
@@ -576,43 +664,96 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     loadNCClosureData(): void {
+        // Force immediate UI update before binding data
+        if (!this.componentDestroyed) {
+            this.cdr.detectChanges();
+        }
+        
+        // Bind data to screen
         this.bindDataToScreen();
+        
+        // Force immediate UI update after data binding
+        if (!this.componentDestroyed) {
+            this.cdr.detectChanges();
+        }
     }
 
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
     bindDataToScreen(): void {
-        if (!this.isFromNcUIConfig && this.ncRecord) {
-            this.sortLines();
-            if (this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T') {
-                this.loadSerialAssignGridWithData();
-            }
-            this.updateWithNcRecord(this.ncRecord);
-            if (!listNullOrEmpty(this.ncData.nclinesCls)) {
-                let currentNumber = 0;
-                if (currentNumber > -1) {
-                    this.ncLineItem = this.getNCLineCls(currentNumber);
-                    this.currentLetterScope.currentNumber = currentNumber;
-                } else {
-                    if (this.domain.currentSelectedLetter) {
-                        currentNumber = this.getCurrentSelectedLetterIndex();
-                    }
-                    this.ncLineItem = this.getNCLineCls(currentNumber);
-                    this.currentLetterScope.currentNumber = currentNumber;
+        try {
+            if (!this.isFromNcUIConfig && this.ncRecord) {
+                // 1. Sort lines first
+                this.sortLines();
+                
+                // Force UI update after sorting
+                if (!this.componentDestroyed) {
+                    this.cdr.detectChanges();
                 }
-                this.currentLetterScope.highestLine = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].letterAndLine;
-                this.currentLetterScope.lineNumber = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].lineNumber;
-                this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
-                this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
-                this.getAllocatedBasedOnLetter();
-                this.updateViews();
-            } else {
-                this.ncLineItem = {};
-                this.currentLetterScope.highestLine = 'A1';
-                this.currentLetterScope.lineNumber = 0;
+                
+                // 2. Load serial data if needed
+                if (this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T') {
+                    this.loadSerialAssignGridWithData();
+                    
+                    // Force UI update after loading serial data
+                    if (!this.componentDestroyed) {
+                        this.cdr.detectChanges();
+                    }
+                }
+                
+                // 3. Update with record data
+                this.updateWithNcRecord(this.ncRecord);
+                
+                if (!listNullOrEmpty(this.ncData.nclinesCls)) {
+                    let currentNumber = 0;
+                    if (currentNumber > -1) {
+                        this.ncLineItem = this.getNCLineCls(currentNumber);
+                        this.currentLetterScope.currentNumber = currentNumber;
+                    } else {
+                        if (this.domain.currentSelectedLetter) {
+                            currentNumber = this.getCurrentSelectedLetterIndex();
+                        }
+                        this.ncLineItem = this.getNCLineCls(currentNumber);
+                        this.currentLetterScope.currentNumber = currentNumber;
+                    }
+                    
+                    // Set high-level properties
+                    this.currentLetterScope.highestLine = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].letterAndLine;
+                    this.currentLetterScope.lineNumber = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].lineNumber;
+                    this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
+                    this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+                    
+                    // Force UI update after setting properties
+                    if (!this.componentDestroyed) {
+                        this.cdr.detectChanges();
+                    }
+                    
+                    // Get allocated based on letter
+                    this.getAllocatedBasedOnLetter();
+                    
+                    // Update views (applies UI settings, memo text, etc.)
+                    this.updateViews();
+                } else {
+                    this.ncLineItem = {};
+                    this.currentLetterScope.highestLine = 'A1';
+                    this.currentLetterScope.lineNumber = 0;
+                    
+                    // Force UI update after setting default properties
+                    if (!this.componentDestroyed) {
+                        this.cdr.detectChanges();
+                    }
+                }
+            }
+            
+            // Final UI layout initialization
+            this.loadUILayoutClosure();
+        } catch (error) {
+            console.error('Error in bindDataToScreen:', error);
+        } finally {
+            // Ensure UI updates even if there are errors
+            if (!this.componentDestroyed) {
+                this.cdr.detectChanges();
             }
         }
-        // this.formatDate();
-        this.loadUILayoutClosure();
     }
 
     sortLines(): void {
@@ -818,9 +959,18 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                                     this.openPopup67();
                                 }
                             }
-                            setTimeout(() => {
-                                this.dataLoading = false;
-                            }, 250);
+                            // Add a tiny delay to ensure data binding completes
+                            // HIGH: Added component destruction check before timeout executes to fix race condition
+                            if (!this.componentDestroyed) {
+                                setTimeout(() => {
+                                    // Check again inside callback as component could be destroyed during the timeout
+                                    if (!this.componentDestroyed) {
+                                        this.dataLoading = false;
+                                        // Force UI update
+                                        this.cdr.detectChanges();
+                                    }
+                                }, 10);
+                            }
                             if(shouldCheckAutoDisplay){
                                 this.checkAutoDisplayPopup();
                             }
@@ -1092,15 +1242,31 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     updateViews(): Promise<void> {
-        this.ncLineItem.lineQty = this.getLineQtyFromNcLineD(this.ncLineItem.letterAndLine);
-        this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
-        // this.formatDate();
-        this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.ncDescAttachmentSettings.attachmentGrp = this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter);
-        return this.loadMemoTextForLetter().then(() => {
-            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.standardView, this.NCDrawerView, this.popupView);
-            this.updateUiElementDataSource();
-        });
+        try {
+            this.ncLineItem.lineQty = this.getLineQtyFromNcLineD(this.ncLineItem.letterAndLine);
+            this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
+            // this.formatDate();
+            this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
+            this.ncDescAttachmentSettings.attachmentGrp = this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter);
+            
+            return this.loadMemoTextForLetter().then(() => {
+                this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.standardView, this.NCDrawerView, this.popupView);
+                this.updateUiElementDataSource();
+                
+                // Ensure UI updates after view is refreshed
+                this.markForCheck();
+                return Promise.resolve();
+            }).catch(err => {
+                console.error('Error in updateViews:', err);
+                // Still mark for detection even on error
+                this.markForCheck();
+                return Promise.reject(err);
+            });
+        } catch (err) {
+            console.error('Error in updateViews:', err);
+            this.markForCheck();
+            return Promise.reject(err);
+        }
     }
 
     updateMemosTextForLetter(): void {
@@ -1179,8 +1345,18 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayoutClosure(): void {
+        // Apply default UI fields first
         this.defaultUiFields();
+        
+        // Force immediate UI update after default fields setup
+        if (!this.componentDestroyed) {
+            this.cdr.detectChanges();
+        }
+        
+        // Load custom elements
         let loadCustomElementPromise = this.loadCustomElements();
+        
+        // Continue processing after custom elements are loaded
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
@@ -1282,9 +1458,21 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 if (this.stateParams.autoDisplayPopup84 && !isNullOrEmpty(this.ncLineItem.ncLetter)) {
                     this.openPopup84(this.isScreenViewOnly, this.ncRecord, (this.ncType.frcCmpltClsPop === 'T') ? true : false, this.ncLineItem.ncLetter);
                 }
-                // this.updateViews();
+                // Final UI updates before completing initialization
                 this.drawAsterisks();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                
+                // Force immediate final UI update
+                if (!this.componentDestroyed) {
+                    this.cdr.detectChanges();
+                    
+                    // Also schedule a followup update to catch any pending UI changes
+                    setTimeout(() => {
+                        if (!this.componentDestroyed) {
+                            this.cdr.detectChanges();
+                        }
+                    }, 50);
+                }
             });
         });
     }
@@ -1390,8 +1578,15 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     loadSerialAssignGridWithData(): void {
-        this.serialAssignGridConfig = this.getSerialAssignGridConfig();
-        this.serialAssignGridData = [];
+        try {
+            this.serialAssignGridConfig = this.getSerialAssignGridConfig();
+            this.serialAssignGridData = [];
+        } catch (error) {
+            console.error('Error in loadSerialAssignGridWithData:', error);
+        } finally {
+            // Ensure UI updates properly
+            this.markForCheck();
+        }
     }
 
     /* Trace grid */
