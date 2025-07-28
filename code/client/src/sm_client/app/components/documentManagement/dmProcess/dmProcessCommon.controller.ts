@@ -1083,7 +1083,7 @@ export class DmProcessCommonController extends BaseComponentController {
             if (this.domain.viewOnlyMethod) {
                 this.domain.viewOnlyMethod();
             }
-           
+            this.setScreenReadOnly();
             let message = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
@@ -1099,6 +1099,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     if (this.domain.viewOnlyMethod) {
                         this.domain.viewOnlyMethod();
                     }
+                    this.setScreenReadOnly();
                     this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
@@ -1173,8 +1174,9 @@ export class DmProcessCommonController extends BaseComponentController {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.isLocked && this.domain.lockedByOther ) {
-                    this.domain.setScreenViewOnly(true);
+                    this.domain.setScreenViewOnly(false);
                     if (data.lockedBy != this.userData.loginId) {
+                        this.domain.setScreenViewOnly(true);
                         let warningMessage = generateRecordLockInfoMessage(this.vari, data);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -1199,6 +1201,10 @@ export class DmProcessCommonController extends BaseComponentController {
         } else {
             return Promise.resolve(null);
         }
+    }
+
+    setScreenReadOnly() {
+        this.domain.dispatchEvent('SET_SCREEN_VIEW_ONLY');
     }
 }
 
