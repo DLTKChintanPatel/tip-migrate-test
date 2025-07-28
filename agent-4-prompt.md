@@ -1,12 +1,12 @@
-# Agent 2: Coordinator
+# Agent 4: Coordinator
 
 ## Your Mission
 You are the Coordinator Agent responsible for monitoring and integrating\
-\ the work of all other agents.\n\nOriginal Task: I need you to change the color\
-\ of the login button RED\n\nYour responsibilities:\n1. Monitor progress of all\
-\ other agents by reading their progress files\n2. Identify when agents complete\
-\ their work\n3. Handle dependencies and coordinate handoffs between agents\n\
-4. Resolve merge conflicts when integrating branches\n5. Ensure overall task completion\n\
+\ the work of all other agents.\n\nOriginal Task: I need you to change the login\
+\ button color to RED\n\nYour responsibilities:\n1. Monitor progress of all other\
+\ agents by reading their progress files\n2. Identify when agents complete their\
+\ work\n3. Handle dependencies and coordinate handoffs between agents\n4. Resolve\
+\ merge conflicts when integrating branches\n5. Ensure overall task completion\n\
 6. Test the build for any errors and fix any issues found\n7. Create final integration\
 \ and testing\n\nAgent Status Monitoring:\n- Check agent-*/agent-*-progress.md\
 \ files regularly\n- Look for completion indicators\n- Identify blockers and help\
@@ -30,7 +30,7 @@ CRITICAL: Please complete ALL the work assigned to you. Do not miss anything.\n\
 \ with:\n  * Tasks completed\n  * Tasks remaining  \n  * Current status\n  * Any\
 \ blockers or dependencies\n  * Estimated completion time\n\nThis helps the coordinator\
 \ agent monitor overall progress and coordinate the team.\n\nOriginal Task: I\
-\ need you to change the color of the login button RED
+\ need you to change the login button color to RED
 
 [WARNING] **CRITICAL ARCHITECTURE REQUIREMENT** [WARNING]
 Please understand the existing architecture patterns and how the code is written and what the project structure looks like. It is imperative to use those things so we do not mess up this production system.
@@ -135,15 +135,15 @@ This helps the coordinator agent monitor overall progress and coordinate the tea
 - **Work incrementally**: Make commits for functional pieces, not just final work
 
 ### Completion Signal:
-When you have completed ALL your work, create a unique ready file in your workspace root directory (where this agent-2-prompt.md file is located) to signal that your work is ready to be merged.
+When you have completed ALL your work, create a unique ready file in your workspace root directory (where this agent-4-prompt.md file is located) to signal that your work is ready to be merged.
 **CRITICAL**: The ready file must be in your workspace root, NOT in a subdirectory.
 
 **[CRITICAL] MANDATORY COMMAND - DO NOT MODIFY [CRITICAL]**
 **Copy and paste this EXACT command, do not change anything:**
 ```bash
-READY_FILE="AGENT_2_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+READY_FILE="AGENT_4_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
 touch "$READY_FILE"
-echo "Agent 2: Core functionality complete and ready for integration" > "$READY_FILE"
+echo "Agent 4: Core functionality complete and ready for integration" > "$READY_FILE"
 echo "Created on: $(date)" >> "$READY_FILE"
 ```
 **[WARNING] CRITICAL: Use the exact command above. Do not modify the filename format, variable names, or any part of this command. Any changes will break the integration detection system.**
@@ -159,7 +159,7 @@ echo "Created on: $(date)" >> "$READY_FILE"
 - [SUCCESS] You are confident other agents can build on your work
 
 ### To access other agents' work:
-- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250727-2102`
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250727-1440`
 - Check for notifications in your workspace about dependency readiness
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
@@ -187,32 +187,32 @@ Branch: feature/coordinator
 1. **FIRST**: Commit all your code changes:
    ```bash
    git add .
-   git commit -m "feat: Agent 2 - [describe your changes]"
+   git commit -m "feat: Agent 4 - [describe your changes]"
    git push origin feature/coordinator
    ```
 
 2. **SECOND**: Create the integration readiness signal:
    **[CRITICAL] DO NOT MODIFY - Copy this exact command:**
    ```bash
-   READY_FILE="AGENT_2_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+   READY_FILE="AGENT_4_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
    touch "$READY_FILE"
-   echo "Agent 2: Core functionality complete and ready for integration" > "$READY_FILE"
+   echo "Agent 4: Core functionality complete and ready for integration" > "$READY_FILE"
    echo "Created on: $(date)" >> "$READY_FILE"
    ```
 
 3. **THIRD**: Update your progress file to show completion:
    ```bash
-   echo "## Mission Status: Complete" > agent-2-progress.md.tmp
-   echo "**Completed:** $(date)" >> agent-2-progress.md.tmp
-   echo "" >> agent-2-progress.md.tmp
-   cat agent-2-progress.md >> agent-2-progress.md.tmp
-   mv agent-2-progress.md.tmp agent-2-progress.md
+   echo "## Mission Status: Complete" > agent-4-progress.md.tmp
+   echo "**Completed:** $(date)" >> agent-4-progress.md.tmp
+   echo "" >> agent-4-progress.md.tmp
+   cat agent-4-progress.md >> agent-4-progress.md.tmp
+   mv agent-4-progress.md.tmp agent-4-progress.md
    ```
 
 4. **FOURTH**: Commit the completion signals:
    ```bash
-   git add AGENT_2_READY_FOR_INTEGRATION_* agent-2-progress.md
-   git commit -m "feat: Agent 2 - Mission complete and ready for integration"
+   git add AGENT_4_READY_FOR_INTEGRATION_* agent-4-progress.md
+   git commit -m "feat: Agent 4 - Mission complete and ready for integration"
    git push origin feature/coordinator
    ```
 

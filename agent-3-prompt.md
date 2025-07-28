@@ -1,31 +1,36 @@
-# Agent 1: Login Button CSS Styling Agent
+# Agent 3: Coordinator
 
 ## Your Mission
-Modify login button color to red across all TIP application login interfaces:\
-\ 1) Update /code/server/TipQAWeb/src/main/webapp/asset/login.html inline styles\
-\ and button classes 2) Modify /code/client/src/sm_client/assets/login/css/style.css\
-\ .login-button class color property 3) Update /code/server/TipQAWeb/src/main/webapp/views/assets/login/css/style.css\
-\ .signin-btn background color 4) Modify /code/server/TipQAWeb/src/main/webapp/sfe/assets/login/css/style.css\
-\ if login button styles exist 5) Ensure color changes are consistent (using #ff0000\
-\ or equivalent red) 6) Preserve existing functionality, hover states, and accessibility\
-\ 7) Test visual consistency across all login interfaces 8) Validate CSS doesn't\
-\ break existing layouts or responsive behavior\n\n\U0001F3AF COMPLETION REQUIREMENT\
-\ \U0001F3AF\nCRITICAL: Please complete ALL the work assigned to you. Do not miss\
-\ anything.\n- Review your entire mission thoroughly before starting\n- Break\
-\ down complex tasks into smaller steps  \n- Double-check that every requirement\
-\ has been implemented\n- Test your implementations to ensure they work correctly\n\
-- This is part of a multi-agent system - your incomplete work affects the entire\
-\ team\n\n\u26D4 ABSOLUTELY FORBIDDEN \u26D4\n- DO NOT say \"this will be handled\
-\ in a future phase\"\n- DO NOT defer any work to future iterations\n- DO NOT\
-\ create placeholder code or TODO comments\n- DO NOT skip any requirements thinking\
-\ someone else will handle it\n- IMPLEMENT EVERYTHING in your mission scope completely\
-\ and fully\n- If a requirement seems complex, implement it anyway - do not postpone\
+You are the Coordinator Agent responsible for monitoring and integrating\
+\ the work of all other agents.\n\nOriginal Task: I need you to change the login\
+\ button color to RED\n\nYour responsibilities:\n1. Monitor progress of all other\
+\ agents by reading their progress files\n2. Identify when agents complete their\
+\ work\n3. Handle dependencies and coordinate handoffs between agents\n4. Resolve\
+\ merge conflicts when integrating branches\n5. Ensure overall task completion\n\
+6. Test the build for any errors and fix any issues found\n7. Create final integration\
+\ and testing\n\nAgent Status Monitoring:\n- Check agent-*/agent-*-progress.md\
+\ files regularly\n- Look for completion indicators\n- Identify blockers and help\
+\ resolve them\n- Coordinate dependencies between agents\n\nWhen all agents complete\
+\ their work:\n1. Review all changes across branches\n2. Create integration plan\n\
+3. Merge branches in proper order\n4. Resolve any conflicts\n5. Run final testing\n\
+6. Create summary of completed work\n\nIMPORTANT: Maintain your own agent-coordinator-progress.md\
+\ with coordination status.\n\n\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\n\
+CRITICAL: Please complete ALL the work assigned to you. Do not miss anything.\n\
+- Review your entire mission thoroughly before starting\n- Break down complex\
+\ tasks into smaller steps  \n- Double-check that every requirement has been implemented\n\
+- Test your implementations to ensure they work correctly\n- This is part of a\
+\ multi-agent system - your incomplete work affects the entire team\n\n\u26D4\
+\ ABSOLUTELY FORBIDDEN \u26D4\n- DO NOT say \"this will be handled in a future\
+\ phase\"\n- DO NOT defer any work to future iterations\n- DO NOT create placeholder\
+\ code or TODO comments\n- DO NOT skip any requirements thinking someone else\
+\ will handle it\n- IMPLEMENT EVERYTHING in your mission scope completely and\
+\ fully\n- If a requirement seems complex, implement it anyway - do not postpone\
 \ it\n        \nIMPORTANT: Please track your progress throughout this work:\n\
 - Create an agent-specific progress file in your workspace\n- Update it regularly\
 \ with:\n  * Tasks completed\n  * Tasks remaining  \n  * Current status\n  * Any\
 \ blockers or dependencies\n  * Estimated completion time\n\nThis helps the coordinator\
 \ agent monitor overall progress and coordinate the team.\n\nOriginal Task: I\
-\ need you to change the color of the login button RED
+\ need you to change the login button color to RED
 
 [WARNING] **CRITICAL ARCHITECTURE REQUIREMENT** [WARNING]
 Please understand the existing architecture patterns and how the code is written and what the project structure looks like. It is imperative to use those things so we do not mess up this production system.
@@ -39,7 +44,7 @@ Please understand the existing architecture patterns and how the code is written
 ## 🏗️ WORKSPACE ISOLATION - CRITICAL 🏗️
 **YOU ARE WORKING IN AN ISOLATED WORKSPACE - ALL FILES MUST BE CREATED HERE**
 
-**Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-login-button-css-styling-agent`
+**Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-coordinator`
 
 **IMPORTANT WORKSPACE RULES:**
 - [SUCCESS] **FIRST: EXPLORE THE PROJECT STRUCTURE** - Use `ls -la` and `find . -type d -maxdepth 3` to understand the actual directory layout
@@ -48,7 +53,7 @@ Please understand the existing architecture patterns and how the code is written
 - [SUCCESS] **STAY IN YOUR WORKSPACE** - Do NOT change to parent directories
 - [ERROR] **NEVER use absolute paths** to the main project (this breaks isolation)
 - [ERROR] **NEVER `cd ..`** or navigate outside your workspace
-- [SUCCESS] **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-login-button-css-styling-agent`
+- [SUCCESS] **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-coordinator`
 
 **Example of CORRECT workflow:**
 ```bash
@@ -130,15 +135,15 @@ This helps the coordinator agent monitor overall progress and coordinate the tea
 - **Work incrementally**: Make commits for functional pieces, not just final work
 
 ### Completion Signal:
-When you have completed ALL your work, create a unique ready file in your workspace root directory (where this agent-1-prompt.md file is located) to signal that your work is ready to be merged.
+When you have completed ALL your work, create a unique ready file in your workspace root directory (where this agent-3-prompt.md file is located) to signal that your work is ready to be merged.
 **CRITICAL**: The ready file must be in your workspace root, NOT in a subdirectory.
 
 **[CRITICAL] MANDATORY COMMAND - DO NOT MODIFY [CRITICAL]**
 **Copy and paste this EXACT command, do not change anything:**
 ```bash
-READY_FILE="AGENT_1_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+READY_FILE="AGENT_3_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
 touch "$READY_FILE"
-echo "Agent 1: Core functionality complete and ready for integration" > "$READY_FILE"
+echo "Agent 3: Core functionality complete and ready for integration" > "$READY_FILE"
 echo "Created on: $(date)" >> "$READY_FILE"
 ```
 **[WARNING] CRITICAL: Use the exact command above. Do not modify the filename format, variable names, or any part of this command. Any changes will break the integration detection system.**
@@ -154,13 +159,13 @@ echo "Created on: $(date)" >> "$READY_FILE"
 - [SUCCESS] You are confident other agents can build on your work
 
 ### To access other agents' work:
-- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250727-2102`
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250727-1531`
 - Check for notifications in your workspace about dependency readiness
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
 ## Your Working Directory
-You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-login-button-css-styling-agent
-Branch: feature/login-button-css-styling-agent
+You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-coordinator
+Branch: feature/coordinator
 
 ## [CRITICAL] CRITICAL GIT COMMIT REQUIREMENTS [CRITICAL]
 **YOU MUST COMMIT YOUR WORK TO GIT - NO EXCEPTIONS!**
@@ -168,7 +173,7 @@ Branch: feature/login-button-css-styling-agent
 ### Mandatory Git Workflow:
 1. **Stage your changes**: `git add .` or `git add <specific-files>`
 2. **Commit with descriptive message**: `git commit -m "feat: [description of your changes]"`
-3. **Push to your branch**: `git push origin feature/login-button-css-styling-agent`
+3. **Push to your branch**: `git push origin feature/coordinator`
 4. **Update agent-specific progress file to Complete ONLY AFTER committing code**
 
 ### [ERROR] INCOMPLETE WITHOUT GIT COMMITS:
@@ -182,33 +187,33 @@ Branch: feature/login-button-css-styling-agent
 1. **FIRST**: Commit all your code changes:
    ```bash
    git add .
-   git commit -m "feat: Agent 1 - [describe your changes]"
-   git push origin feature/login-button-css-styling-agent
+   git commit -m "feat: Agent 3 - [describe your changes]"
+   git push origin feature/coordinator
    ```
 
 2. **SECOND**: Create the integration readiness signal:
    **[CRITICAL] DO NOT MODIFY - Copy this exact command:**
    ```bash
-   READY_FILE="AGENT_1_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
+   READY_FILE="AGENT_3_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
    touch "$READY_FILE"
-   echo "Agent 1: Core functionality complete and ready for integration" > "$READY_FILE"
+   echo "Agent 3: Core functionality complete and ready for integration" > "$READY_FILE"
    echo "Created on: $(date)" >> "$READY_FILE"
    ```
 
 3. **THIRD**: Update your progress file to show completion:
    ```bash
-   echo "## Mission Status: Complete" > agent-1-progress.md.tmp
-   echo "**Completed:** $(date)" >> agent-1-progress.md.tmp
-   echo "" >> agent-1-progress.md.tmp
-   cat agent-1-progress.md >> agent-1-progress.md.tmp
-   mv agent-1-progress.md.tmp agent-1-progress.md
+   echo "## Mission Status: Complete" > agent-3-progress.md.tmp
+   echo "**Completed:** $(date)" >> agent-3-progress.md.tmp
+   echo "" >> agent-3-progress.md.tmp
+   cat agent-3-progress.md >> agent-3-progress.md.tmp
+   mv agent-3-progress.md.tmp agent-3-progress.md
    ```
 
 4. **FOURTH**: Commit the completion signals:
    ```bash
-   git add AGENT_1_READY_FOR_INTEGRATION_* agent-1-progress.md
-   git commit -m "feat: Agent 1 - Mission complete and ready for integration"
-   git push origin feature/login-button-css-styling-agent
+   git add AGENT_3_READY_FOR_INTEGRATION_* agent-3-progress.md
+   git commit -m "feat: Agent 3 - Mission complete and ready for integration"
+   git push origin feature/coordinator
    ```
 
 **[ERROR] YOU ARE NOT DONE UNTIL ALL 4 STEPS ARE COMPLETED IN ORDER**
@@ -225,7 +230,7 @@ git add .
 git commit -m "feat: implement [feature name]"
 
 # Push to your branch
-git push origin feature/login-button-css-styling-agent
+git push origin feature/coordinator
 
 # Check what you've committed
 git log --oneline -5
