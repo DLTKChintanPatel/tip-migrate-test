@@ -11,4 +11,5 @@ export interface TraceableElementDTO {
     modLinkTransactSn?: number;
     modLinkFrom?: string;
     receiverNum?: string;
+    isSerialNumberTraceable?: boolean;
 }
