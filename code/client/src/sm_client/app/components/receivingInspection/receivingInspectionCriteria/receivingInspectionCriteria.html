@@ -24,8 +24,8 @@
         </div>
         <div style="display: flex; justify-content: center;" [hidden]="instructionsExpanded">
             <div>
-                <button id='receivingInspectionCriteriaButton1' class="btn" title="{{vari[0].EXPAND}}" (click)="expandRiInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
-                <button id='receivingInspectionCriteriaButton2' class="btn" title="{{vari[0].SHOW_ALL}}" (click)="shrinkRiInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                <button id='receivingInspectionCriteriaButton1' class="btn" title="{{vari[0].SHOW_ALL}}" (click)="shrinkRiInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                <button id='receivingInspectionCriteriaButton2' class="btn" title="{{vari[0].EXPAND}}" (click)="expandRiInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
             </div>
         </div>
         <div class="row" [hidden]="!showInspectionText">
