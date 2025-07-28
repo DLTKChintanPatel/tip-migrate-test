@@ -674,6 +674,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     }
 
     cancelSI() {
+        hideModal('#siCreate');
         this.clearModelFields();
         // Notify parent component to cleanup modal state
         if (this.parentScope && this.parentScope.closeSourceCreateModal) {
