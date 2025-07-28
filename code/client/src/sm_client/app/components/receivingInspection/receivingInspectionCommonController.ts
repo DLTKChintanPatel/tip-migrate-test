@@ -26,6 +26,7 @@ import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locatio
 import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFactoryRelDTO.model';
 import { prepareSingularMessage } from '../../utils/tipUtils';
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
+import { listNullOrEmpty } from '../../utils/listUtils';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -1637,14 +1638,30 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
     showNextWarningMessageForLookUp() {
         if (this.domain.savedDataConfirmMsgs.length > 0) {
             this.domain.focusId = this.domain.savedDataConfirmMsgs[0][0];
+            this.confirmMessage = "";
             let notFoundFieldLabels: string[] = [];
             this.domain.savedDataConfirmMsgs.forEach(field => {
-                let key = field[0];
-                let dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
-                let label = this.generateMessageUsingMultipleKeys(dkey);
-                notFoundFieldLabels.push(label);
+                const key = field[0];
+                const errorKey = field[1];
+                if(errorKey === "YES_NO_VARIABLE") {
+                    const displayLabelID = this.domain.displayLabelID[key] ?? key;
+                    let label = this.generateMessageUsingMultipleKeys(displayLabelID);
+                    notFoundFieldLabels.push(label);
+                } else {
+                    if(!isNullOrEmptyString(this.confirmMessage)) {
+                        this.confirmMessage += "\n";
+                    }
+                    this.confirmMessage += this.getVariMessage(errorKey);
+                }
             });
-            this.confirmMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+            if(!listNullOrEmpty(notFoundFieldLabels)) {
+                if(!isNullOrEmptyString(this.confirmMessage)) {
+                    this.confirmMessage += "\n";
+                }
+                this.confirmMessage += prepareSingularMessage(notFoundFieldLabels, this.vari);
+            } else {
+                this.confirmMessage += (" " + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE"));
+            }
             this.tipSharedService.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (this.domain.modifiedRiIdentRec.userAcceptedWarnings) {
@@ -1660,7 +1677,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 }
             });
         } else {
-        //angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";
             if (this.performNextStep) {
                 if (objectIsEmpty(this.domain.performNextStepParams)) {

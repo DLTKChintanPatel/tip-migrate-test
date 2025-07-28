@@ -103,7 +103,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     customElementData: any;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     displayLabelID: any;
-    savedDataConfirmMsgs: any;
+    savedDataConfirmMsgs: string[][];
     suffixFocusId: string;
     readOnlyRiRecord:boolean;
     startMs:any;

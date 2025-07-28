@@ -50,6 +50,7 @@ import { RICriteriaRequestDTO } from '../../common/dataservice/dto/rICriteriaReq
 import { ReceivingInspectionListService } from './receivingInspectionList/receivingInspectionList.service';
 import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { isNullOrUndefined } from '../../utils/objectUtils';
+import { RiSkipLotRequestDTO } from '../../common/dataservice/dto/riSkipLotRequestDTO.model';
 
 @Component({
     selector: 'receiving-inspection',
@@ -913,7 +914,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     doSkipLot(params, useCashedParam = true) {
-        let params_ = {
+        let params_: RiSkipLotRequestDTO = {
             ...this.domain.initiationData
         };
         if (!useCashedParam) {
@@ -1985,13 +1986,15 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     validateSupplierThenInitiate(inspReq: boolean = true): void {
         this.domain.riInitiationModal.loadComponent().then((element) => {
-            element.validateSupplierOnInitiateAttempt().then(isValid => {
-                if (isValid) {
-                    this.domain.requireRiInspection = inspReq ? "T" : "F";
-                    this.openInitiationModal();
-                }
-                // If not valid, user already saw error message, just don't open "Set Inspection Parameters" modal
-            });
+            return element.validateSupplierOnInitiateAttempt();
+        }).then(isValid => {
+            if (isValid) {
+                this.domain.requireRiInspection = inspReq ? "T" : "F";
+                this.openInitiationModal();
+            }
+            // If not valid, user already saw error message, just don't open "Set Inspection Parameters" modal
+        }).catch(error => {
+            $log.error('Supplier status validation failed:', error);
         });
     }
 
