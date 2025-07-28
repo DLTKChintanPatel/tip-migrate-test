@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -270,23 +271,26 @@ public class PaginationUtilDAO extends BaseDAO {
         } else if (filterValueNode.isBoolean()) {
             filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
         } else if (dateUtils.isValidDate(filterValueNode.asText())) {
-            // Handle date values
+            // Handle date values - dates are already validated so no escaping needed
             String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
             filterValue = isMSSQLDatabase() ? "'" + value + "'" :
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
+            // Handle user input
+            String userInput = filterValueNode.asText();
             if ("contains".equals(operator) || "notcontains".equals(operator)) {
-                filterValue = "'%" + filterValueNode.asText() + "%'";
+                filterValue = "'%" + userInput + "%'";
             } else if ("startswith".equals(operator)) {
-                filterValue = "'" + filterValueNode.asText() + "%'";
+                filterValue = "'" + userInput + "%'";
             } else if ("endswith".equals(operator)) {
-                filterValue = "'%" + filterValueNode.asText() + "'";
+                filterValue = "'%" + userInput + "'";
             } else {
-                filterValue = "'" + filterValueNode.asText() + "'";
+                filterValue = "'" + userInput + "'";
             }
         }
         return filterValue;
     }
+
 
     private Pair<String, List<String>> getTableAndColumnsNameForFiltering(final Map<String, String> mappedColumn) {
         String tableName = "";
