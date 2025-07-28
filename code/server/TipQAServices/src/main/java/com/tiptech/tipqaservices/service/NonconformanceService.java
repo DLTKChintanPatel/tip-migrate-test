@@ -594,7 +594,7 @@ public class NonconformanceService {
         List<NcLineDTO> nclines = getNclineDTOs(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
         List<TraceableElementDTO> traceableElements = getTraceableElements(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
         List<NcSerialCreateDTO> serialCreates = getSerialCreates(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
-
+        traceableElements.forEach(element -> element.setSerialNumberTraceable(!isNullorEmpty(element.getSerialNumber())));
         syncSerials(nclines, traceableElements, serialCreates);
 
         ncResponse.setStepOrder((nonconformance.getStepOrder() != null) ? nonconformance.getStepOrder().toString() : "");       //Long to string.
@@ -671,7 +671,7 @@ public class NonconformanceService {
             copyProperties(master, element, getNullPropertyNames(master));
             element.setSerialNumber(master.getSn());
             element.setTransactSn(master.getNcTransactSn());
-
+            element.setSerialNumberTraceable(!isNullorEmpty(element.getSerialNumber()));
             traceableElements.add(element);
         }
 
@@ -798,6 +798,7 @@ public class NonconformanceService {
         }
         ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), "", null,
                 ncResponse.getNcTypeObject()));
+        aRequest.getTraceableElements().forEach(element -> element.setSerialNumberTraceable(!isNullorEmpty(element.getSerialNumber())));
         ncResponse.setSerialMaster(aRequest.getTraceableElements());
         ncResponse.setSerialCreate(getSerialCreateRecords(ncResponse.getNcline(), ncResponse.getSerialMaster())); //TODO lgh: reevaluate
         ncResponse.setLotControlled(false);
@@ -3790,7 +3791,7 @@ public class NonconformanceService {
             List<NcLineDTO> nclineDTOs = getNclineDTOs(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
             List<TraceableElementDTO> traceableElements = getTraceableElements(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
             List<NcSerialCreateDTO> serialCreates = getSerialCreates(ncResponse.getNcsn(), ncResponse.getBusinessUnit());
-
+            traceableElements.forEach(element -> element.setSerialNumberTraceable(!isNullorEmpty(element.getSerialNumber())));
             syncSerials(nclineDTOs, traceableElements, serialCreates);
 
             ncResponse.setNcline(nclineDTOs);
