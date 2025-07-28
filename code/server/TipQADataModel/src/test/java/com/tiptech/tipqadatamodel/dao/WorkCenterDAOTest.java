@@ -17,6 +17,7 @@ import org.hibernate.query.criteria.JpaPath;
 import org.hibernate.query.criteria.JpaPredicate;
 import org.hibernate.query.criteria.JpaOrder;
 import org.hibernate.query.criteria.JpaInPredicate;
+import org.hibernate.query.criteria.JpaFunction;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -86,6 +87,10 @@ class WorkCenterDAOTest extends BaseDAOTest {
     @Mock
     private JpaPath<Object> mockPath;
     
+    @SuppressWarnings("unchecked")
+    @Mock
+    private JpaFunction<String> mockLowerFunction;
+    
     @Mock
     private JpaOrder mockOrder;
     
@@ -132,6 +137,9 @@ class WorkCenterDAOTest extends BaseDAOTest {
         lenient().doReturn(inClause).when(criteriaBuilder).in(any(JpaPath.class));
         lenient().doReturn(inClause).when(inClause).value(any());
         lenient().doReturn(mockPredicate).when(criteriaBuilder).equal(any(JpaPath.class), any());
+        lenient().doReturn(mockPredicate).when(criteriaBuilder).equal(any(JpaFunction.class), any());
+        lenient().doReturn(mockLowerFunction).when(criteriaBuilder).lower(any(JpaPath.class));
+        lenient().doReturn(mockPredicate).when(criteriaBuilder).like(any(JpaFunction.class), anyString());
         lenient().doReturn(mockPredicate).when(criteriaBuilder).like(any(JpaPath.class), anyString());
         lenient().doReturn(mockPredicate).when(criteriaBuilder).and(any(JpaPredicate[].class));
         lenient().doReturn(mockPredicate).when(criteriaBuilder).and(any(Predicate[].class));
@@ -258,8 +266,9 @@ class WorkCenterDAOTest extends BaseDAOTest {
         assertEquals("Work Center 1", result.get(0).getWcDesc(), "Returned work center should match the requested description");
         
         // Verify exact description filtering was applied
-        verify(criteriaBuilder, times(1)).equal(workCenterRoot.get("wcDesc"), "Work Center 1");
-        verify(criteriaBuilder, never()).like(any(), eq("Work Center 1"));
+        verify(criteriaBuilder, times(1)).equal(any(JpaFunction.class), eq("work center 1"));
+        verify(criteriaBuilder, times(1)).lower(workCenterRoot.get("wcDesc"));
+        verify(criteriaBuilder, never()).like(any(), eq("work center 1"));
     }
 
     @Test
@@ -277,8 +286,9 @@ class WorkCenterDAOTest extends BaseDAOTest {
         assertEquals(2, result.size(), "Should return 2 work centers matching 'Work Center%' pattern");
         
         // Verify LIKE filtering was applied for wildcard description
-        verify(criteriaBuilder, times(1)).like(workCenterRoot.get("wcDesc"), "Work Center%");
-        verify(criteriaBuilder, never()).equal(any(), eq("Work Center%"));
+        verify(criteriaBuilder, times(1)).like(any(JpaFunction.class), eq("work center%"));
+        verify(criteriaBuilder, times(1)).lower(workCenterRoot.get("wcDesc"));
+        verify(criteriaBuilder, never()).equal(any(), eq("work center%"));
     }
 
     @Test
@@ -423,7 +433,8 @@ class WorkCenterDAOTest extends BaseDAOTest {
         
         // Verify all filtering criteria were applied
         verify(criteriaBuilder, times(1)).equal(workCenterRoot.get("workCenter"), "WC001");
-        verify(criteriaBuilder, times(1)).equal(workCenterRoot.get("wcDesc"), "Work Center 1");
+        verify(criteriaBuilder, times(1)).equal(any(JpaFunction.class), eq("work center 1"));
+        verify(criteriaBuilder, times(1)).lower(workCenterRoot.get("wcDesc"));
         verify(criteriaBuilder, times(1)).equal(workCenterRoot.get("RStatus"), "A");
         verify(criteriaBuilder, times(1)).equal(locationWorkCenterRelRoot.get("locateCode"), "LOC001");
         
@@ -452,7 +463,8 @@ class WorkCenterDAOTest extends BaseDAOTest {
         
         // Verify mixed filtering: LIKE for wildcard, exact for non-wildcard
         verify(criteriaBuilder, times(1)).like(workCenterRoot.get("workCenter"), "WC%");
-        verify(criteriaBuilder, times(1)).equal(workCenterRoot.get("wcDesc"), "Work Center 1");
+        verify(criteriaBuilder, times(1)).equal(any(JpaFunction.class), eq("work center 1"));
+        verify(criteriaBuilder, times(1)).lower(workCenterRoot.get("wcDesc"));
     }
 
     // ============================================================================================
