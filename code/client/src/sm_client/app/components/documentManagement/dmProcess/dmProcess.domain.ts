@@ -21,7 +21,7 @@ import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/sup
 import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
-export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM" | "RECORD_REFRESHED";
+export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM" | "RECORD_REFRESHED" | "SET_SCREEN_VIEW_ONLY";
 
 
 @Injectable({
