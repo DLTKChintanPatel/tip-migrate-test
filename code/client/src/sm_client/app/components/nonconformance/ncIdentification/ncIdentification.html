@@ -10,8 +10,8 @@
                 <button id='ncIdentificationButton3' class="btn btn-sm btn-primary" type="button" name="button" 
                     [disabled]="isStatusViewOnly || isFromNcUIConfig || ncRecord?.ncRev != 'A' || !canEditThisStatus || assocWoCount > 1 || associatedReceiversGridData.length > 1 " 
                     (click)="openNcTypeChangeModal()">{{vari[0].CHANGE_TYPE}}</button>
-                <button id='ncIdentificationButton4' class="btn btn-sm btn-primary" (click)="releaseHoldNc()"  *ngIf="(ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (ncIsOnHold )">{{vari[0].RELEASE_HOLD}}</button>
-                <button id='ncIdentificationButton5' class="btn btn-sm btn-primary" (click)="holdNc()" *ngIf="(ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (!ncIsOnHold)" 
+                <button id='ncIdentificationButton4' class="btn btn-sm btn-primary" (click)="releaseHoldNc()"  *ngIf="(ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (ncIsOnHold )">{{vari[0].RELEASE_HOLD}}</button>
+                <button id='ncIdentificationButton5' class="btn btn-sm btn-primary" (click)="holdNc()" *ngIf="(ncPwAdmin?.allowUserHoldNc == 'T' ? true : false) && (!ncIsOnHold)" 
                     [disabled]="!domain.userHasEditAccess || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || !ncRecord?.ncsn > 0">{{vari[0].HOLD_NC}}</button>
                 <label attr.title="{{vari[0].ON_HOLD}}">{{vari[0].ON_HOLD}}</label>
                 <input id='ncIdentification1' type="checkbox" class="sqm-checkbox" [(ngModel)]="ncIsOnHold" [disabled]="true"
@@ -25,7 +25,7 @@
                 <div class="pull-right">
                     <button id='ncIdentificationButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData?.isWebAdmin" [disabled]="ncTypeSetupDomain?.screenIsViewOnly"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                    <button id='ncIdentificationButton7' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!(ncPwAdmin.allowPhysicalAccountProcess=='T') || !(ncType?.physicalAccountability=='T')"
+                    <button id='ncIdentificationButton7' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!(ncPwAdmin?.allowPhysicalAccountProcess=='T') || !(ncType?.physicalAccountability=='T')"
                         (click)="openPhysicalAccountability()" [disabled]="!domain.userHasEditAccess || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
                 </div>
             </div>
@@ -885,7 +885,6 @@
 <tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
 <tip-work-order-find-form
     [lang]="vari[0]"
-    [associatedWorkOrders]="associatedWorkOrders"
     *ngIf="workOrderFindForm.componentLoaded"
     (onOkClicked)="selectWorkOrderFind($event)"
 ></tip-work-order-find-form>

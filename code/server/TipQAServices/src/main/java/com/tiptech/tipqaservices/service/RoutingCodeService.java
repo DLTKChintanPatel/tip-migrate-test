@@ -125,16 +125,26 @@ public class RoutingCodeService {
            gRouteCode = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(),
                    businessUnitList, req.getrStatus(), req.getPlanNumber(), req.getPlanRevision(), req.getMrpRouteRev(), req.getAlternate());
        }
-       else{
+       else if(!req.getIgnoreRouteRev()){
            gRouteCode = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), 
                    businessUnitList, req.getrStatus(), req.getRouteNumber(), req.getMrpRouteRev(), req.getAlternate());
+       }
+       else {
+           gRouteCode = routeCodeDAO.getRouteCode(
+                   req.getRouteCode(),
+                   businessUnitList, req.getRoutingSequenceId(),
+                   req.getRouteNumber(),
+                   req.getPlanNumber(),
+                   req.getPlanRevision(),
+                   req.getMrpRouteRev(),
+                   req.getAlternate());
        }
        response.setRouteCode(gRouteCode);
        if(gRouteCode != null) {
            List<String> buForRoutings = new ArrayList<>();
            buForRoutings.add(gRouteCode.getBusinessUnit());
-           List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, gRouteCode.getRouteNumber(),
-                   req.getPlanNumber(), req.getPlanRevision(), gRouteCode.getMrpRouteRev(), gRouteCode.getAlternate(), req.getLaunchExternalTypeList());
+           List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), gRouteCode.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, gRouteCode.getRouteNumber(),
+                   gRouteCode.getPlanNumber(), gRouteCode.getPlanRevision(), gRouteCode.getMrpRouteRev(), gRouteCode.getAlternate(), req.getLaunchExternalTypeList());
 
            sortOperationStepsBasedOnStepOrderAndStepOrderSub(operationSteps);
            for(GRouteOperationSteps opstep : operationSteps){

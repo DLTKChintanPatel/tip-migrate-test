@@ -21,6 +21,8 @@ import { SupplierDefaultContactRequestDTO } from './../../../common/dataservice/
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { Observable } from "rxjs";
 import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model";
+import { AuditIdentificationResponseDTO } from "src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model";
+import { LocationFactoryRelListResponseDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelListResponseDTO.model";
 
 @Injectable({
     providedIn: 'root'
@@ -34,7 +36,7 @@ export class AuditIdentificationService {
         );
     }
 
-    getAuditIdentificationData(params: AuditIdentificationRequestDTO) {
+    getAuditIdentificationData(params: AuditIdentificationRequestDTO): Observable<AuditIdentificationResponseDTO> {
         return this.angularDataService.getAuditIdentificationData(params).pipe(
             map(res => res.body)
         );
@@ -144,7 +146,7 @@ export class AuditIdentificationService {
         return this.angularDataService.validateDocumentReassignmentUser(request);
     }
 
-    getLocationFactoryRelList(params: LocationCodeListRequestDTO){
+    getLocationFactoryRelList(params: LocationCodeListRequestDTO): Observable<LocationFactoryRelListResponseDTO> {
         return this.angularDataService.getLocationFactoryRelList(params).pipe(map(result => result.body));
     }
 

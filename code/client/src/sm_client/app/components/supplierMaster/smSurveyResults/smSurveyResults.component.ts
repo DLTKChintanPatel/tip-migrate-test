@@ -11,7 +11,7 @@ import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
@@ -30,6 +30,7 @@ import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachme
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 
 @Component({
     templateUrl: './smSurveyResults.html',
@@ -68,6 +69,10 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
+    }
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
+            this.loginIdFindForm.componentSetter(e);
     }
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
@@ -313,6 +318,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     updateSMSurveyResults(): void {
         console.log('updateSMSurveyResults');
         this.updateCustomElementValidations();
+        this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.surveyByValidate = this.lookUpUIElementById.get('surveyBy').validationType;
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
         let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
         let auditResultsView = uiLayoutUtils.getViewWithoutDataSources(this.auditResultsView, true);
@@ -332,6 +338,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     uiConfigSetup(): void {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
+        this.setTypeCodes();
     }
 
     activateTypeCodeSetup(): void {
@@ -370,18 +377,22 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             },
             {
                 "id":                      "surveyBy",
-                "elementType":             "mixedcaseinput",
+                "elementType":             "mixedcasesearchableinput",
                 "displayLabelID":          "SURVEY_BY",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "maxlength":               80,
-                "dataSource":          this.smRecord,
+                "dataSource":              this.smRecord,
                 "bindValue":               "surveyBy",
                 "isDrilldown":             true,
-                "drilldownClickEvent": this.drilldownSurveyBy.bind(this),
-                "ngChangeEvent":       this.dataModified.bind(this),
+                "drilldownClickEvent":     this.drilldownSurveyBy.bind(this),
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngClickEvent":            this.openLoginIdFindForm.bind(this),
+                "isLookupIconVisible":     this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
+                "isNullIconVisible":       this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
+                "isValidationIconVisible": this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin,
                 "helpdoc_key":             "SURVEY_BY"
             },
             {
@@ -572,7 +583,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         this.setupAttachBars(this.commentsAttachSettings);
     }
 
-    saveData(): void {
+    saveData(acceptWarning?: boolean): void {
         if (!this.validateRequiredField()) {
             this.drawRedBorders();
             return;
@@ -589,17 +600,23 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             smRecordParams.businessUnit = this.domain.getSupplierBusinessUnit();
             smRecordParams.manageSupplierBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false;
             smRecordParams.defaultBusinessUnitSiteCode = this.userData.businessUnitObj.defaultSiteCode;
+            smRecordParams.srCategory = this.domain.srSetup.srCategory;
+            smRecordParams.acceptWarning = acceptWarning;
             this.smSurveyResultsService.saveSurveyRecord(smRecordParams)
                 .subscribe(data => {
                     $log.info('survey Received: ', data);
                     let message = data.message;
                     if (message) {
-                        if (message.indexOf("exception") >= 0) {
-                            this.warningMessage = message;
+                        if (data.validationFailed) {
+                            this.handleValidationErrors(data.message);
                         } else {
-                            this.warningMessage = this.vari[0][message];
-                        }
-                        this.showWarningMessage(this.warningMessage);
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            this.showWarningMessage(this.warningMessage);
+                        }             
                     } else {
                         this.updateDmWhereUsedList();
                         this.saveCustomElementsData(data.smRecord, false).then(() => {
@@ -702,6 +719,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 this.assingViewDataSources(this.criticalView, this.adminDrawerView, this.auditResultsView);
                 let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView, this.auditResultsView ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.enableDisableField();
                 if (this.isSmViewOnly) {
                     this.setScreenViewOnly();
                 }
@@ -712,7 +730,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 }
                 this.loadCustomElementsData(this.smRecord, false);
                 this.updateViews();
-                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             });
         });
@@ -920,6 +937,92 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         this.commentsAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, "Survey Results Comments", this.domain.currentSupplier.supplier);
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
+
+    openLoginIdFindForm(): void {
+        this.loginIdFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData: LoginIdFindFormEvent): void {
+            if (selectedRowsData && selectedRowsData.length > 0) {
+                this.smRecord.surveyBy = selectedRowsData[0].loginId;
+                this.dataModified();
+            }
+    }
+
+    handleValidationErrors(message: string): Record<string, string> {
+        let errorAndWarningMessageObj: Record<string, string> = super.handleValidationErrors(message);
+        let errorMessage: string = errorAndWarningMessageObj['errorMessage'];
+        let warningMessage: string = errorAndWarningMessageObj['warningMessage'];
+
+        this.isUserAcceptedWarning(errorMessage, warningMessage).then(accept => {
+            if (accept) {
+                this.saveData(accept);
+            }
+        });
+        return errorAndWarningMessageObj;
+    }
+
+    /** Disable and enable field based on SM type */
+    enableDisableField(): void {
+        let smType: any = this.domain.srSetup;
+        if (smType) {
+            this.setElementState("surveyBy", "F", smType.surveyByValidate, "F");
+        }
+    }
+
+    /** Set element state based on SM type */
+    setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string): void {
+        if (readOnlyValue == 'T' || this.isSmViewOnly) {
+            this.lookUpUIElementById.get(element).isReadOnly = true;
+            if(this.lookUpUIElementById.get(element).attachmentSettings){
+                this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly = true;
+            }
+        }
+        
+        this.lookUpUIElementById.get(element).validationType = validateValue;
+        this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById.get(element).isViewOnlyUser = this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V";
+
+        //If field is disabled then move that field to side drawer instead of hiding it completely
+        if (validateValue == 'D') {
+            let alreadyHidden = false;
+            for (let i = 0; i < this.adminDrawerView.length; i++) {
+                let hiddenElement = this.adminDrawerView[i];
+                if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
+                    alreadyHidden = true;
+                    this.lookUpUIElementById.get(element).isVisible = true;
+                }
+            }
+            if (!alreadyHidden) {
+                //Field is on screen, then move field to side drawer
+                let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
+                this.lookUpUIElementById.delete(element)
+                elmentToMove.isVisible = true;
+                elmentToMove.isValidationIconDisabled = true;
+                this.criticalView = this.criticalView.filter((el) => {
+                    return el.id != element;
+                });
+                this.auditResultsView = this.auditResultsView.filter((el) => {
+                    return el.id != element;
+                });
+                this.adminDrawerView.push(elmentToMove);
+                this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
+            }
+        }
+    }
+
+    setTypeCodes(): void {
+        if (this.lookUpUIElementById) {
+            this.lookUpUIElementById.get("surveyBy").validationType = this.supplierCategoryDomain.srCategorySpecificData.supplierCategory.surveyByValidate;
+        }
+    }
+
 
     cleanup( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
         $log.info("cleanup eventType =" + eventType);

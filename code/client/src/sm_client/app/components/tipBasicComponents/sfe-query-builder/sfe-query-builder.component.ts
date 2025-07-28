@@ -119,9 +119,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         this.dropdownSettings = {
             scrollableHeight: '150px',
             scrollable:       true,
-            showCheckAll:     false,
+            showCheckAll:     true,
             showUncheckAll:   false,
-            checkBoxes:       true
+            allowSearchFilter: true,
+            idField:          'acIdSecGrpPk',
+            textField:        'label'
         };
         this.vari = this.angularDataService.returnLanguage();
         this.currentQuery = {};
@@ -710,6 +712,14 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 this.getUserSavedQueries(0);
             });
         } else {
+            // Validate that security groups are selected if this is a public query
+            if (this.currentQuery.savePublic == "T" && 
+                this.allowedSecurityGroups.length > 1 && 
+                (!this.selectedSecurityGroups || this.selectedSecurityGroups.length == 0)) {
+                this.tipSharedService.messageDialogBoxService.show("Please select at least one security group.", this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+
             let params: QuerySaveRequestDTO = {
                 id:                qId,
                 name:              this.currentQuery.name,
@@ -1367,6 +1377,13 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             if (this.allowedSecurityGroups.length > 1) {
                 this.selectedSecurityGroups = [];
             }
+        } else if (this.currentQuery.savePublic == "T") {
+            // When switching to public and user has multiple security groups
+            // Initialize with all security groups selected
+            if (this.allowedSecurityGroups.length > 1 && 
+                (this.selectedSecurityGroups.length === 0 || !this.selectedSecurityGroups)) {
+                this.selectedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
+            }
         }
     }
 
@@ -1383,7 +1400,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         return [];
     }
 
-    prepareSecGrpsForDbSave() {
+     prepareSecGrpsForDbSave() {
         if (this.selectedSecurityGroups) {
             return this.selectedSecurityGroups.map(secGrp => secGrp.acIdSecGrpPk);
         }

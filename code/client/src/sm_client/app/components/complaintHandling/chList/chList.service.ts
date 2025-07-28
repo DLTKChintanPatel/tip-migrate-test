@@ -1,7 +1,5 @@
 import { Injectable } from "@angular/core";
-import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -9,10 +7,6 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 })
 export class ChListService {
     constructor(private angularDataService: AngularDataService) {
-    }
-
-    queryChList(params: QueryRequestDTO) {
-        return this.angularDataService.queryChList(params).pipe(map(response => response.body));
     }
 
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -51,13 +45,7 @@ export class ChListService {
                 "alignment": 'center',
                 "dataField": 'chAuthor',
                 "dataType":  'string',
-                "caption":   lang["AUTHOR"],
-                // cellTemplate: (container, options) => {
-                //     if(options.data.chInspector) {
-                //         container.append(`${options.data.chInspector} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAuthor(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "caption":   lang["AUTHOR"]
             },
             {
                 "alignment": 'center',
@@ -99,13 +87,7 @@ export class ChListService {
                 "alignment": 'center',
                 "dataField": 'chWhoResp',
                 "dataType":  'string',
-                "caption":   lang["ASSIGNED_TO"],
-                // cellTemplate: (container, options) => {
-                //     if(options.data.chWhoResp) {
-                //         container.append(`${options.data.chWhoResp} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "caption":   lang["ASSIGNED_TO"]
             },
             {
                 "alignment": 'center',
@@ -117,13 +99,7 @@ export class ChListService {
                 "alignment": 'center',
                 "dataField": 'chDeptResp',
                 "dataType":  'string',
-                "caption":   lang["DEPARTMENT"],
-                // cellTemplate: (container, options) => {
-                //     if(options.data.chWhoResp) {
-                //         container.append(`${options.data.chWhoResp} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "caption":   lang["DEPARTMENT"]
             },
             {
                 "alignment": 'center',

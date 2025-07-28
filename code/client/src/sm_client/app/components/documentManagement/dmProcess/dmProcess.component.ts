@@ -49,6 +49,7 @@ import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/l
 import { copyLinkToClipboard } from "src/sm_client/app/utils/clipboardUtils";
 import { dmParentDocumentState } from "./dmEvaluation/dmParentDocument/dmParentDocument.state";
 import { ClipboardLinkParamsType } from "src/sm_client/app/utils/utilTypes";
+import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html'
@@ -88,6 +89,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     @ViewChild(DmSubscriptionComponent) set dmSubscriptionComponentInit(element: DmSubscriptionComponent) {
         this.dmSubscriptionComponent.componentSetter(element);
     }
+
+    @ViewChild('dmNavBar') dmNavBar: TipNavigationBarComponent;
 
     focusId: string = "";
     dmProcessValid: any = {};
@@ -202,6 +205,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.dmTypeListGridData = [];
         let params: DmTypeListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
+            "allowQueryLbu":"F",
         };
 
         this.dmProcessService.getDmTypeDocumentList(params).subscribe(data =>{
@@ -297,7 +301,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.domain.obsoleteDis = this.domain.dmData.dmRecord.dmStatus == "OBS" ? true : false;
                 this.documentObsoletedClickRestore();
                 if (this.domain.getPwadmin().alwObsoleteDocPrint != "T") {
-                    this.firstRecord();
+                    this.dmNavBar.firstRecord();
                     let data = {
                         "params": this.domain.lastQuery
                     };
@@ -420,7 +424,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             this.createDm.docRev = this.createDm.docRev.toUpperCase();
             hideModal('#DmRevisionSelect');
             this.selectFiles();
-            this.domain.dmCreating = false;
         } else {
             this.warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
             this.showWarningMessage("DM_REVISION_NOT_FORMATTED_CORRECTLY");
@@ -838,48 +841,35 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
                     this.dmProcessService.saveOrUpdateDmDocument(params).subscribe(data => {
                         $log.info("saveOrUpdateDmDocument response: ", data);
-                        let layOutParams: LoadLayoutRequestDTO = {
-                            "loginId":      this.userData.loginId,
-                            "screenName":   "dmParentDocument",
-                            "typeCode":     this.createDm.dmTypeCode,
-                            "typeRev":      1,
-                            "businessUnit": this.userData.businessUnit
-                        };
-                        super.loadUILayout(layOutParams).then(result => {
-                            let validateOwnerAuthor = this.validateOwnerAuthorBasedOnValueAndAdminDrawer(result, params);
-                            if (data.message && data.message != "AUTO_PROCESS") {
-                                if (data.validationFailed){
-                                    this.handleValidationErrors(data.message, data.validationFailed, validateOwnerAuthor);
-                                    this.domain.dmData.attachedDocuments = this.attachedDocuments;
-                                } else {
-                                    this.showWarningMessage(data.message);
-                                }
-                            } else if (validateOwnerAuthor.length != 0) {
-                                this.handleValidationErrors('{}', true, validateOwnerAuthor);
+                        if (data.message && data.message != "AUTO_PROCESS") {
+                            if (data.validationFailed){
+                                this.handleValidationErrors(data.message, data.validationFailed);
                                 this.domain.dmData.attachedDocuments = this.attachedDocuments;
-                            } else if (data.dmDocument) {
-                                if (!this.domain.dmData.dmRecord.dmsn) {
-                                    this.domain.dmResults.push(data.dmDocument);
-                                    this.domain.getCurrentGridResults().push(data.dmDocument);
-                                    this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
-                                    this.domain.selectedListRow = data.dmDocument;
-                                }
-                                this.domain.dmData.dmRecord = data.dmDocument;
-                                this.domain.dmData.keyword = data.dmDocumentToKeywordList ;
-                                this.domain.createNewDisable = false;
-                                this.domain.deleteDisable = false;
-                                this.domain.saveDataDisable = true;
-                                this.domain.makeDmCopy();
-                                if (data.message && data.message === "AUTO_PROCESS") {
-                                    this.processDm();
-                                }
-                            }
-                            if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
-                                this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
                             } else {
-                                this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                                this.showWarningMessage(data.message);
                             }
-                        });
+                        } else if (data.dmDocument) {
+                            if (!this.domain.dmData.dmRecord.dmsn) {
+                                this.domain.dmResults.push(data.dmDocument);
+                                this.domain.getCurrentGridResults().push(data.dmDocument);
+                                this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
+                                this.domain.selectedListRow = data.dmDocument;
+                            }
+                            this.domain.dmData.dmRecord = data.dmDocument;
+                            this.domain.dmData.keyword = data.dmDocumentToKeywordList ;
+                            this.domain.createNewDisable = false;
+                            this.domain.deleteDisable = false;
+                            this.domain.saveDataDisable = true;
+                            this.domain.makeDmCopy();
+                            if (data.message && data.message === "AUTO_PROCESS") {
+                                this.processDm();
+                            }
+                        }
+                        if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
+                            this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                        } else {
+                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                        }
                     });
                 }
             });
@@ -891,31 +881,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
             }
         }
-    }
-
-    validateOwnerAuthorBasedOnValueAndAdminDrawer(result: any, dmRequest: DmDocumentManagementRequestDTO): string[] {
-        let validateOwnerAuthor: string[] = [];
-        if (result && lodash.isString(result.layoutObject)) {
-            let uiLayoutObj = JSON.parse(result.layoutObject);
-            if (uiLayoutObj && uiLayoutObj.adminDrawerView) {
-                let isAuthoreInAdminDrawer = uiLayoutObj.adminDrawerView.find(element => element.id == 'docAuthor');
-                let isOwnerInAdminDrawer = uiLayoutObj.adminDrawerView.find(element => element.id == 'owner');
-                if (isAuthoreInAdminDrawer === undefined && isNullOrEmpty(dmRequest.docAuthor)) {
-                    validateOwnerAuthor.push("Author");
-                }
-                if (isOwnerInAdminDrawer === undefined && isNullOrEmpty(dmRequest.owner)) {
-                    validateOwnerAuthor.push("Owner");
-                }
-            }
-        }else{
-            if (isNullOrEmpty(dmRequest.docAuthor)) {
-                validateOwnerAuthor.push("Author");
-            }
-            if (isNullOrEmpty(dmRequest.owner)) {
-                validateOwnerAuthor.push("Owner");
-            }
-        }
-        return validateOwnerAuthor;
     }
 
     getDmAttachGridConfig(): TipGridConfig<AttachmentUploadDTO> {
@@ -1319,38 +1284,13 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         return disable;
     }
 
-    // isEditingRecord () {
-    //     return (this.domain.dmResults && (this.domain.dmCreating));
-    // }
-
     allowPrev(): boolean {
-        return (this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex > 0);
+        return this.domain.saveDataDisable;
     }
 
     allowNext(): boolean {
-        return (this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex < (this.domain.getCurrentGridResults().length - 1));
+        return this.domain.saveDataDisable;
     }
-
-    prevRecord(): void {
-        this.domain.currentDmRecordIndex--;
-        this.selectDMGridRow(this.domain.currentDmRecordIndex);
-    }
-
-    nextRecord(): void {
-        this.domain.currentDmRecordIndex++;
-        this.selectDMGridRow(this.domain.currentDmRecordIndex);
-    }
-
-    firstRecord(): void {
-        this.domain.currentDmRecordIndex = 0;
-        this.selectDMGridRow(this.domain.currentDmRecordIndex);
-    }
-
-    lastRecord(): void {
-        this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
-        this.selectDMGridRow(this.domain.currentDmRecordIndex);
-    }
-
     selectDMGridRow(index: number): void {
         this.domain.currentDmRecordIndex = index;
         this.listGridSelect(this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex], false, true);
@@ -1812,4 +1752,22 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 );
             });
     }
+
+    hidden(): boolean {
+       return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.documentmanagement.dmprocess.dmlist';
+	}
+
+    navigateNcRecord(data): void {
+        this.selectNcGridRow(data)
+    }
+
+    selectNcGridRow(data): void {
+        if (data.index > -1) {
+            this.unlockDm();
+            this.domain.currentDmRecordIndex = data.index;
+            this.domain.selectedListRow = null;
+            this.listGridSelect(this.domain.getListGridHeaderPageResults()[data.index]);
+        }
+    }
+
 }

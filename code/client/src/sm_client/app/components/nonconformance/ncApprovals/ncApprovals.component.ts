@@ -109,7 +109,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.ncRecordChangedEvent();
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
@@ -256,6 +256,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.setIsStatusViewOnly(true);
         }
         if ((this.ncRecord.ncStatus != "WA") || (this.ncData.recordAlreadyLocked)) {
+            this.setIsStatusViewOnly(true);
+        }
+        if (this.domain.readOnlyForSupplierRestrictedUser) {
             this.setIsStatusViewOnly(true);
         }
     }

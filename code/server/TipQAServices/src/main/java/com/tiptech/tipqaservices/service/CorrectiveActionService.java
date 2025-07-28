@@ -1673,6 +1673,7 @@ public class CorrectiveActionService extends BaseDAO {
         List<CalineDDTO> calineDListResponse = new ArrayList<>();
         List<CalineDDTO> calineDList = req.getCaLineDList();
         List<CalineD> calineDListFromDb = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
+
         if (!isNull(calineDListFromDb)) {
             calineDListFromDb.forEach((calineDFromDb) -> {
                 boolean found = false;
@@ -1683,8 +1684,12 @@ public class CorrectiveActionService extends BaseDAO {
                     try {
                         correctiveActionDAO.deleteCaLetter(calineDFromDb);
                         CalineCls calineCls = correctiveActionDAO.getCalineClsByLetterA(calineDFromDb.getCasn(),calineDFromDb.getBusinessUnit(),calineDFromDb.getCaLetter());
+                        CalineCaCo calineCaCo = correctiveActionDAO.getCalineCaCoByLetterA(calineDFromDb.getCasn(), calineDFromDb.getBusinessUnit(), calineDFromDb.getCaLetter());
                         if(!isNull(calineCls)){
                             correctiveActionDAO.deleteClsLetter(calineCls);
+                        }
+                        if(!isNull(calineCaCo)){
+                            correctiveActionDAO.deleteCaCoLetter(calineCaCo);
                         }
                         
                     } catch (Exception ex) {
@@ -1925,13 +1930,29 @@ public class CorrectiveActionService extends BaseDAO {
             }
             if (!canSave) {
                 calineCaCoRespList.add(calineCaCoUpdate);
-            }
-            if (!canSave) {
                 continue;
             }
+            String shouldUpdateRevisionInfo = "F";
 
-            calineCaCoUpdate.setRevisedDate(dateUtils.getCurrentUTCDate());
-            calineCaCoUpdate.setRevisedBy(req.getLoginId());
+            if (isNew) {
+                shouldUpdateRevisionInfo = "T";
+            } else if (calineCaCo.getIsCurrentlyBeingModified() != null) {
+                shouldUpdateRevisionInfo = calineCaCo.getIsCurrentlyBeingModified();
+            } else {
+                if(canSave){
+                    shouldUpdateRevisionInfo = "T";
+                }
+                else{
+                    shouldUpdateRevisionInfo = "F";
+                }
+            }
+            if ("T".equals(shouldUpdateRevisionInfo)) {
+                calineCaCoUpdate.setRevisedDate(dateUtils.getCurrentUTCDate());
+                calineCaCoUpdate.setRevisedBy(req.getLoginId());
+            } else if (!isNew) {
+                calineCaCoUpdate.setRevisedDate(fetchedCalineCaCo.getRevisedDate());
+                calineCaCoUpdate.setRevisedBy(fetchedCalineCaCo.getRevisedBy());
+            }
             if (isNew) {
                 calineCaCoUpdate.setRevision(1);
                 this.updateCalineCaCoMemoText(calineCaCoUpdate);

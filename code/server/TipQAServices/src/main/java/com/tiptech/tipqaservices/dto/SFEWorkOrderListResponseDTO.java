@@ -20,6 +20,8 @@ import java.util.Map;
  */
 public class SFEWorkOrderListResponseDTO extends BaseDTO {
 
+
+    private long totalCount;
     private List<SFEWorkOrderDTO> list;
     private Map<String, CustomDataFieldDTO> customDataFields;
     private List<WorkOrderOperationStepBatchDTO> workOrderBatchs;
@@ -59,5 +61,13 @@ public class SFEWorkOrderListResponseDTO extends BaseDTO {
 
     public void setSfeMaterialAllocationList(List<SfeMaterialAllocationDTO> allocationList) {
         this.sfeMaterialAllocationList = allocationList;
+    }
+
+    public long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(long totalCount) {
+        this.totalCount = totalCount;
     }
 }
