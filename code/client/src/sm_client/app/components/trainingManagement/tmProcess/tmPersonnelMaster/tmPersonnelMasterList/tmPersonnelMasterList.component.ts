@@ -104,6 +104,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
             this.queryData();
         } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
+            this.queryArg.autoLoad = false;
             this.queryData(this.domain.lastQuery);
         }
     }
@@ -184,6 +185,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
 
     refreshList() {
         if (this.domain.lastQuery) {
+            this.queryArg.autoLoad = false;
             this.queryData(this.domain.lastQuery);
         }
     }
