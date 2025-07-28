@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.math.BigDecimal;
 
 /**
@@ -24,6 +26,7 @@ public class TraceableElementDTO {
     private long modLinkTransactSn;
     private String modLinkFrom;
     private String receiverNum; 
+    @JsonProperty("isSerialNumberTraceable")
     private boolean isSerialNumberTraceable;
 
     public String getBusinessUnit() {
