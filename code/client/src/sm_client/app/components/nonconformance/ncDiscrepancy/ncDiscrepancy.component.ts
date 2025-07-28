@@ -472,7 +472,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates;
         });
         this.ncData.nclines = sortByLetter(this.ncData.nclines, item => item.ncLetter);
-        this.ncRecord = this.ncData.ncRecord;
+        this.ncRecord = this.ncData.ncRecord ?? {};
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwAdmin();
         this.oldCaValues.clear();
@@ -496,9 +496,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
-        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
-            this.activate();
-        }
+        this.activate();
         setTimeout(() => {
             this.dataLoading = false;
             if(isFromChildNc) {
