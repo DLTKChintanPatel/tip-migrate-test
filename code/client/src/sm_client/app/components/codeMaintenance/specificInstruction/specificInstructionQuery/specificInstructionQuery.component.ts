@@ -21,6 +21,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
 	selector: 'specific-instruction-query',
@@ -44,8 +45,8 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
     findFormParams: any;
 
-    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService){
-        super("specificinstructionquery", angularDataService, specificInstructionDomain,uiRouter, tipSharedService, mdManufactruingPlanDomain, specificInstructionListService);
+    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService){
+        super("specificinstructionquery", angularDataService, specificInstructionDomain,uiRouter, tipSharedService, mdManufactruingPlanDomain, specificInstructionListService, notificationService);
             super.activate();
             this.specificInstructionQueryService = specificInstructionQueryService;
             this.angularDataService = angularDataService;
@@ -200,7 +201,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
                     }
                 } else if (this.domain.specificInstructionGridData.length > 1 || (this.domain.specificInstructionGridData.length == 0 && !fromOperationScreen)) {
                     if (this.domain.specificInstructionGridData.length > 1) {
-                        this.setRecord(this.domain.specificInstructionGridData[0]);
+                        this.setRecord(this.domain.specificInstructionGridData[0], true);
                     }
                     if (this.isInMfgPlanSpecificInstruction()) {
                         this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');

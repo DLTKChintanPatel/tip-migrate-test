@@ -2038,7 +2038,7 @@ public class TCMInventoryMasterService {
         return response;
     }
     public ReportResponseDTO generateMultipleInventoryLabelInSingleReport(String compiledReportFilePath, List<TcmLabelDTO> request){
-        List<JasperPrint> reportListToPrint = new ArrayList();
+        List<JasperPrint> reportListToPrint = new ArrayList<>();
         for(TcmLabelDTO inventoryItem : request){
             try {
                 JasperPrint jasperPrint = this.fillTcmLabel(compiledReportFilePath, inventoryItem);
@@ -2132,7 +2132,7 @@ public class TCMInventoryMasterService {
                     transactionSN = tcmInventory.getTransactionSn().toString();
                 }
 
-                if(tcmInventory != null && tcmInventory.getDateReceiverCompleted() != null) {
+                if(tcmInventory.getDateReceiverCompleted() != null) {
                     df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
                     dateReceiverCompleted = df.format(getTimeZoneConvertedDate(tcmInventory.getDateReceiverCompleted()));
                 }
@@ -2165,10 +2165,10 @@ public class TCMInventoryMasterService {
         }
         else {
             if(isNullorEmpty(request.getSiteCode()) || request.getSiteCode().equals(userInfo.getDefaultSiteCode())){
-                label.setManufacturer(request.getSupplier());
+                label.setManufacturer(request.getSupplierName());
             }
             else {
-                label.setManufacturer(request.getSupplier() + "-" + request.getSiteCode());
+                label.setManufacturer(request.getSupplierName() + " - " + request.getSiteCode());
             }
         }
         label.setPartNumber(isNullorEmpty(request.getPartNumber()) ? "-" : request.getPartNumber());
@@ -2177,8 +2177,8 @@ public class TCMInventoryMasterService {
         Date materialExpirationDate = null;
         Date inventoryDate = null;
         try {
-            materialExpirationDate = isNullorEmpty(request.getMaterialExpirationDate()) == true ? null : new SimpleDateFormat("MM/dd/yyyy").parse(request.getMaterialExpirationDate());
-            inventoryDate = isNullorEmpty(request.getDateOfInventory()) == true ? null : new SimpleDateFormat("MM/dd/yyyy HH:mm").parse(request.getDateOfInventory());
+            materialExpirationDate = isNullorEmpty(request.getMaterialExpirationDate()) ? null : new SimpleDateFormat("MM/dd/yyyy").parse(request.getMaterialExpirationDate());
+            inventoryDate = isNullorEmpty(request.getDateOfInventory()) ? null : new SimpleDateFormat("MM/dd/yyyy HH:mm").parse(request.getDateOfInventory());
         } catch (ParseException e) {
             e.printStackTrace();
         }
@@ -2240,7 +2240,7 @@ public class TCMInventoryMasterService {
 
         JRBeanCollectionDataSource ncLabelDataSource = new JRBeanCollectionDataSource(labelContents);
 
-        Map parameters = new HashMap();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("labelData", ncLabelDataSource);
 
         long start = System.currentTimeMillis();
@@ -2260,9 +2260,9 @@ public class TCMInventoryMasterService {
 
         if(!isNull(req.getManufactureDate())) {
             inventory.setManufactureDate(req.getManufactureDate());
-            if (!isNullorEmpty(inventory.getPartNumber())) {
+            if (!isNullorEmpty(inventory.getPartNumber()) && !isNull(req.getManufactureDateToCalculateShelfExpDate()) && isNull(req.getNewShelfLifeExpirationDate())) {
                 TCMInventoryPartResponseDTO partData = tcmInventoryDAO.getAdditionalPartData(new TCMInventoryPartDataDTO(inventory.getPartNumber(), inventory.getSupplier()), buList);
-                calculateExpirationDates(inventory, partData);
+                calculateExpirationDates(req.getManufactureDateToCalculateShelfExpDate(), inventory, partData);
             }
         }
 
@@ -2308,9 +2308,9 @@ public class TCMInventoryMasterService {
         }
     }
 
-    private void calculateExpirationDates(TcmInventory inventory, TCMInventoryPartResponseDTO partData) {
+    private void calculateExpirationDates(Date manufactureDateForShelfExpCalc, TcmInventory inventory, TCMInventoryPartResponseDTO partData) {
         Calendar manufactureDate = Calendar.getInstance();
-        manufactureDate.setTime(inventory.getManufactureDate());
+        manufactureDate.setTime(manufactureDateForShelfExpCalc);
         if(!isNull(partData.getShelfLife())) {
             Calendar shelfLifeExpDate = (Calendar) manufactureDate.clone();
             shelfLifeExpDate.add(Calendar.DAY_OF_MONTH, (int)partData.getShelfLife());
@@ -2382,6 +2382,8 @@ public class TCMInventoryMasterService {
         respObj.setRequalificationPerformed(inventory.getRequalificationPerformed());
         respObj.setPreReleaseNumber(inventory.getPreReleaseNumber());
         respObj.setRemainingContainerQty(inventory.getRemainingContainerQty());
+        respObj.setDateOfInvManRecShi(inventory.getManufactureDate());
+        respObj.setShelfLifeCalcDateType(inventory.getShelfLifeCalcDateType());
     }
 
     public TCMInventoryMassUpdateResponseDTO massRequalificationInventory(TCMInventoryMassUpdateRequestDTO req) throws Throwable {

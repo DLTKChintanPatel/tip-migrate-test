@@ -309,7 +309,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                     if ( rowIndex > -1 ) {
                         this.domain.ncTypeListGridData.splice( rowIndex, 1 );
                     }
-                    this.domain.ncType = null;
+					this.domain.ncTypeListGridData = [];
                     this.uiRouter.stateService.go( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
                 }
             }

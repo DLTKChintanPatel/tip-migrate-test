@@ -1,8 +1,13 @@
 // LINT_TAG 3570CE128B6B4D9733315BCA19857E4CB5B734BD80D64DD40F1705E74D664E2D
 'use strict';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
+import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/createUpdateDeleteNcTypeToDispCodeRequestDTO.model';
+import { FindFormDispositionCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDispositionCodeRequestDTO.model';
+import { FindFormDispositionResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDispositionResponseDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
@@ -18,7 +23,7 @@ export class NcTypeSetupDispCodeRelationService implements RelationTabServiceInt
             .pipe(map(response => response.body));
     }
 
-    updateSaveRelationRecord(params) {
+    updateSaveRelationRecord(params: CreateUpdateDeleteNcTypeToDispCodeRequestDTO): Observable<BaseDTO> {
         return this.angularDataService.createUpdateDeleteNcTypeToDispCodeList(params)
             .pipe(map(response => response.body));
     }
@@ -28,7 +33,7 @@ export class NcTypeSetupDispCodeRelationService implements RelationTabServiceInt
             .pipe(map(response => response.body));
     }
 
-    findDispositionCodeList(params) {
+    findDispositionCodeList(params: FindFormDispositionCodeRequestDTO): Observable<FindFormDispositionResponseDTO> {
         return this.angularDataService.findDispositionCodeList(params);
     }
 

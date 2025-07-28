@@ -48,6 +48,8 @@ public class VendorSurveyCreateOrUpdateRequestDTO {
     private String comments;
     private boolean manageSupplierBySiteCode;
     private String defaultBusinessUnitSiteCode;
+    private String srCategory;
+    private boolean acceptWarning;
 
     public VendorSurveyCreateOrUpdateRequestDTO() {
     }
@@ -250,6 +252,22 @@ public class VendorSurveyCreateOrUpdateRequestDTO {
 
     public void setDefaultBusinessUnitSiteCode(String defaultBusinessUnitSiteCode) {
         this.defaultBusinessUnitSiteCode = defaultBusinessUnitSiteCode;
+    }
+
+    public String getSrCategory() {
+        return srCategory;
+    }
+
+    public void setSrCategory(String srCategory) {
+        this.srCategory = srCategory;
+    }
+
+    public boolean isAcceptWarning() {
+        return acceptWarning;
+    }
+
+    public void setAcceptWarning(boolean acceptWarning) {
+        this.acceptWarning = acceptWarning;
     }
 
     public boolean validate() throws Exception {

@@ -763,7 +763,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "helpdoc_key":             "OPERATION_CODE"
+                "helpdoc_key":             "OPERATION_CODE",
+                "maxlength":                15,
             },
             {
                 "id":                "currentOperation",
@@ -776,7 +777,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "currentOperation",
                 "ngChangeEvent":       this.valChanged.bind(this),
-                "helpdoc_key":       "CURRENT_OPERATION"
+                "helpdoc_key":       "CURRENT_OPERATION",
+                "maxlength":               20
             },
             {
                 "id":                "currentOperDesc",
@@ -1721,6 +1723,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
             this.domain.inspectDetails.ipRec.location = selectedRows[0].locateCode;
             this.locationCodeOrFactoryCodeChanged();
+            this.valChanged();
         }
     }
 
@@ -1736,6 +1739,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].factoryCode) {
             this.domain.inspectDetails.ipRec.factoryCode = selectedRows[0].factoryCode;
             this.locationCodeOrFactoryCodeChanged();
+            this.valChanged();
         }
     }
 
