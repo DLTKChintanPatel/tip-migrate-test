@@ -80,9 +80,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element)
     }
-    @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
-        this.domain.tipSfeClockComponent.componentSetter(element);
-    }
 
     sortableOptionsGeneralView: TipUiSortableOptions;
     sortableOptionsPopupView: TipUiSortableOptions;
@@ -271,9 +268,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts();
         }
-        if ((this.ncRecord && this.ncRecord.ncsn) || this.isFromNcUIConfig) {
-            this.activate();
-        }
+        this.activate();
         setTimeout(() => {
             this.dataLoading = false;
         }, 250);
