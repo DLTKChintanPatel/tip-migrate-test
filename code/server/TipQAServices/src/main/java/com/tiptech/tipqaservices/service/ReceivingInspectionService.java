@@ -1960,13 +1960,15 @@ public class ReceivingInspectionService {
 
     private String getVendorMrpErrorMessage(RiSetup riSetup, String vStatus) {
         StringBuilder sb = new StringBuilder(121);
-        sb.append(PropertyUtil.getString("SUPPLIER_STATUS_PREVENT").replace("%1%", vStatus));
+        sb.append(PropertyUtil.getString("SUPPLIER_STATUS_IS_CURRENTLY_X").replace("%1%", vStatus))
+                .append(" ")
+                .append(PropertyUtil.getString("INSPECTION_IS_NOT_ALLOWED"));
         if(riSetup.getDfltContact1() != null && !riSetup.getDfltContact1().isEmpty()) {
-            sb.append((" "));
+            sb.append(("\n"));
             sb.append(riSetup.getDfltContact1());
         }
         if(riSetup.getDfltContact2() != null && !riSetup.getDfltContact2().isEmpty()) {
-            sb.append((" "));
+            sb.append(("\n"));
             sb.append(riSetup.getDfltContact2());
         }
         return sb.toString();
@@ -2165,20 +2167,19 @@ public class ReceivingInspectionService {
         String validationStep = req.getValidationStep();
         switch (validationStep) {
             case "Initiate":
-                // Supplier Status validation only
                 this.performSupplierStatusValidation(riSetup, riRecord, fails, warningsAccepted);
                 break;
             case "InspectionParam":
                 // "Set Inspection Parameters" modal validation
-                this.validateSupplierSiteCode(session, req, riSetup, riRecord, gBusinessUnit.getActivateSupplierBySiteCode(), fails, warningsAccepted);
-                this.performInspectionParameterModalValidation(session, riSetup, riRecord, req, itemMaster, buList, fails, warningsAccepted);
+                this.performInspectionParameterModalValidation(riSetup, riRecord, req, itemMaster, fails, warningsAccepted);
                 break;
             case "Identification":
-            default:
-                // Remaining validations + supplier (as failsafe)
-                this.performSupplierStatusValidation(riSetup, riRecord, fails, warningsAccepted);
+                // Remaining validations
                 this.validateSupplierSiteCode(session, req, riSetup, riRecord, gBusinessUnit.getActivateSupplierBySiteCode(), fails, warningsAccepted);
+                this.performSupplierStatusValidation(riSetup, riRecord, fails, warningsAccepted);
                 this.performRiIdentificationValidations(session, riSetup, riRecord, req, buList, fails, warningsAccepted);
+                break;
+            default:
                 break;
         }
 
@@ -2231,7 +2232,7 @@ public class ReceivingInspectionService {
                 } else if(warnSet.contains(vStatus)) {
                     resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);
-                    resultPair.setMessage(PropertyUtil.getString("SUPPLIER_STATUS_WARN").replace("%1%", vStatus));
+                    resultPair.setMessage(PropertyUtil.getString("SUPPLIER_STATUS_IS_CURRENTLY_X").replace("%1%", vStatus));
                     addThisFailure(fails, resultPair, ValidationType.Lookup, vStatus, warningsAccepted);
                 }
             }
@@ -2254,12 +2255,72 @@ public class ReceivingInspectionService {
         }
     }
 
-    private void performInspectionParameterModalValidation(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req,
-                                                           GItemMaster itemMaster, List<String> buList, Map<String, String[]> fails,
-                                                           List<String> warningsAccepted) throws Exception {
+    private void performInspectionParameterModalValidation(RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req, GItemMaster itemMaster,
+                                                           Map<String, String[]> fails, List<String> warningsAccepted) {
+        // this should only validate traceability
+        // https://tfs.deltek.com/tfs/Deltek/TIP/_workitems/edit/2367594/#2293798
+        // https://tfs.deltek.com/tfs/Deltek/TIP/_workitems/edit/2387812#2372864
+
+        // Traceability validation
+        if(!"O".equals(riRecord.getIitype()) && !"N".equals(riSetup.getInvokeTraceControl()) && !isNull(itemMaster)) {
+            String fkey = validateByPartTrace(
+                    req.getSerialList(),
+                    getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), itemMaster),
+                    riRecord.getLotQty(),
+                    "S".equals(riRecord.getInspOrigin()),
+                    "T".equals(riRecord.getIsSerialized()),
+                    "T".equals(riRecord.getIsLotControlled())
+            );
+
+            if(!fkey.isEmpty()) {
+                ResultAndMessage resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful(false);
+                if("M".equals(riSetup.getInvokeTraceControl())) {
+                    resultPair.setMessage("TRACE_MISSING_WARN");
+                    addThisFailure(fails, resultPair, ValidationType.Lookup, fkey, warningsAccepted);
+                } else {
+                    resultPair.setMessage("TRACEABLE_REQUIRED");
+                    addThisFailure(fails, resultPair, ValidationType.Validation, fkey, warningsAccepted);
+                }
+            }
+        }
+    }
+
+    private void performRiIdentificationValidations(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req,
+                                                    List<String> buList, Map<String, String[]> fails, List<String> warningsAccepted) throws SQLException {
         ResultAndMessage resultPair;
         ValidationType validationType;
         String businessUnit = riRecord.getBusinessUnit();
+
+        if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiContract())) {
+            validationType = ValidationType.fromString(riSetup.getContractValidate());
+            resultPair = validationService.validateContract(session, req.getContract(), businessUnit, buList, validationType);
+            addThisFailure(fails, resultPair, validationType, "contract", warningsAccepted);
+        }
+
+        if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiPartFamily())) {
+            validationType = ValidationType.fromString(riSetup.getPartFamilyValidate());
+            resultPair = validationService.validatePartFamily(session, req.getPartFamily(), buList, validationType);
+            addThisFailure(fails, resultPair, validationType, "partFamily", warningsAccepted);
+        }
+
+        if(!"O".equals(riRecord.getIitype())) {
+            validationType = ValidationType.fromString(riSetup.getWarehouseValidate());
+            resultPair = validationService.validateWarehouse(session, req.getWarehouse(), buList, validationType);
+            addThisFailure(fails, resultPair, validationType, "warehouse", warningsAccepted);
+        }
+
+        if (isEligibleForValidation(riRecord, riSetup.getAppliesToSiPartCritCode())) {
+            validationType = ValidationType.fromString(riSetup.getPartCritCodeValidate());
+            resultPair = validationService.validatePartCriticality(req.getPartCriticalityCode(), businessUnit, validationType);
+            addThisFailure(fails, resultPair, validationType, "partCriticalityCode", warningsAccepted);
+        }
+
+        if (isEligibleForValidation(riRecord, riSetup.getAppliesToSiPartGroup())) {
+            validationType = ValidationType.fromString(riSetup.getPartGroupValidate());
+            resultPair = validationService.validatePartGroup(req.getPartGroup(), buList, validationType);
+            addThisFailure(fails, resultPair, validationType,"partGroup", warningsAccepted);
+        }
 
         if(!"O".equals(riRecord.getIitype()) || ("O".equals(riRecord.getIitype()) && "T".equals(riSetup.getAppliesToSiMan()))) {
             validationType = ValidationType.fromString(riSetup.getManufactrValidate());
@@ -2299,6 +2360,13 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, "poNumber", warningsAccepted);
         }
 
+        validationType = ValidationType.Validation;
+        resultPair = validationService.validatePart(riRecord.getPartNumber(), riRecord.getBusinessUnit(), validationType);
+        if(!isNull(resultPair) && !resultPair.isSuccessful) {
+            resultPair.setMessage("ENTER_VALID_PART_NUMBER");
+            addThisFailure(fails, resultPair, validationType, "partNumber", warningsAccepted);
+        }
+
         // Part revision validation
         if(!"O".equals(riRecord.getIitype())) {
             String temp = riSetup.getCheckPartRev();
@@ -2320,74 +2388,6 @@ public class ReceivingInspectionService {
             if(resultPair != null) {
                 addThisFailure(fails, resultPair, validationType, "partRevision", warningsAccepted);
             }
-        }
-
-        validationType = ValidationType.Validation;
-        resultPair = validationService.validatePart(riRecord.getPartNumber(), riRecord.getBusinessUnit(), validationType);
-        if(!isNull(resultPair) && !resultPair.isSuccessful) {
-            resultPair.setMessage("ENTER_VALID_PART_NUMBER");
-            addThisFailure(fails, resultPair, validationType, "partNumber", warningsAccepted);
-        }
-
-        // Traceability validation
-        if(!"O".equals(riRecord.getIitype()) && !"N".equals(riSetup.getInvokeTraceControl()) && !isNull(itemMaster)) {
-            String fkey = validateByPartTrace(
-                    req.getSerialList(),
-                    getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), itemMaster),
-                    riRecord.getLotQty(),
-                    "S".equals(riRecord.getInspOrigin()),
-                    "T".equals(riRecord.getIsSerialized()),
-                    "T".equals(riRecord.getIsLotControlled())
-            );
-
-            if(!fkey.isEmpty()) {
-                resultPair = new ResultAndMessage();
-                resultPair.setIsSuccessful(false);
-                if("M".equals(riSetup.getInvokeTraceControl())) {
-                    resultPair.setMessage("TRACE_MISSING_WARN");
-                    addThisFailure(fails, resultPair, ValidationType.Lookup, fkey, warningsAccepted);
-                } else {
-                    resultPair.setMessage("TRACEABLE_REQUIRED");
-                    addThisFailure(fails, resultPair, ValidationType.Validation, fkey, warningsAccepted);
-                }
-            }
-        }
-    }
-
-    private void performRiIdentificationValidations(Session session, RiSetup riSetup, RiRecord riRecord, RICriteriaRequestDTO req,
-                                                    List<String> buList, Map<String, String[]> fails, List<String> warningsAccepted) {
-        ResultAndMessage resultPair;
-        ValidationType validationType;
-        String businessUnit = riRecord.getBusinessUnit();
-
-        if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiContract())) {
-            validationType = ValidationType.fromString(riSetup.getContractValidate());
-            resultPair = validationService.validateContract(session, req.getContract(), businessUnit, buList, validationType);
-            addThisFailure(fails, resultPair, validationType, "contract", warningsAccepted);
-        }
-
-        if(!"O".equals(riRecord.getIitype()) || "T".equals(riSetup.getAppliesToSiPartFamily())) {
-            validationType = ValidationType.fromString(riSetup.getPartFamilyValidate());
-            resultPair = validationService.validatePartFamily(session, req.getPartFamily(), buList, validationType);
-            addThisFailure(fails, resultPair, validationType, "partFamily", warningsAccepted);
-        }
-
-        if(!"O".equals(riRecord.getIitype())) {
-            validationType = ValidationType.fromString(riSetup.getWarehouseValidate());
-            resultPair = validationService.validateWarehouse(session, req.getWarehouse(), buList, validationType);
-            addThisFailure(fails, resultPair, validationType, "warehouse", warningsAccepted);
-        }
-
-        if (isEligibleForValidation(riRecord, riSetup.getAppliesToSiPartCritCode())) {
-            validationType = ValidationType.fromString(riSetup.getPartCritCodeValidate());
-            resultPair = validationService.validatePartCriticality(req.getPartCriticalityCode(), businessUnit, validationType);
-            addThisFailure(fails, resultPair, validationType, "partCriticalityCode", warningsAccepted);
-        }
-
-        if (isEligibleForValidation(riRecord, riSetup.getAppliesToSiPartGroup())) {
-            validationType = ValidationType.fromString(riSetup.getPartGroupValidate());
-            resultPair = validationService.validatePartGroup(req.getPartGroup(), buList, validationType);
-            addThisFailure(fails, resultPair, validationType,"partGroup", warningsAccepted);
         }
     }
 
