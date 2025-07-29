@@ -119,3 +119,11 @@ code/server/.scannerwork/*
 code/client/.scannerwork/*
 code/tools/DbUpdater/DBUpdaterApplication/.scannerwork/*
 code/client/src/sm_client/devextreme-license.ts
+
+# Autonomous Claude Crew - Agent State Files
+agent-*-progress.md
+agent-*-prompt.md
+AGENT_*_READY_FOR_INTEGRATION_*
+.agent-state/
+*_merged_to_integration
+
