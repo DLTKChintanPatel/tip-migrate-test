@@ -8458,7 +8458,6 @@ public class CommonCodeMaintService {
 
         }
         response.setGtransactLogList(gttranslist);
-        System.out.println("" + response.getGtransactLogList());
 
         return response;
 

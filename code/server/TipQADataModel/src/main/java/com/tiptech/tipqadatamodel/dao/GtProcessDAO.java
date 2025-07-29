@@ -663,6 +663,9 @@ public class GtProcessDAO extends BaseDAO {
         Map<Long, List<GtProcessItemDTO>> resultMap = new HashMap<>();
         List<GtProcessItemDTO> records = new ArrayList<>();
         
+        // Clear any previous filter parameters for this thread
+        paginationUtilDAO.clearParameterBindingFilterParameters();
+        
         // Extract pagination parameters
         Long skipRows = 0L;
         Long takeRows = 0L;
@@ -682,24 +685,8 @@ public class GtProcessDAO extends BaseDAO {
         // Handle filtering following NC pattern
         String filterString = "";
         if (loadOptions != null && loadOptions.containsKey("filter")) {
-            System.out.println("=== GT PROCESS FILTER DEBUG START ===");
-            System.out.println("Filter loadOptions: " + loadOptions.get("filter"));
-            
             Map<String, Map<String,String>> columnMapping = GtProcessColumns.toMap();
-            System.out.println("Available column mappings: " + columnMapping.keySet());
-            
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
-            System.out.println("Generated filterString: " + filterString);
-            
-            // Check for any # placeholders that weren't resolved  
-            if (filterString.contains("#")) {
-                System.out.println("WARNING: Found unresolved placeholder(s) in filter: " + filterString);
-                System.out.println("This indicates column mapping failed for some fields");
-            }
-            
-            System.out.println("Final filterString: " + filterString);
-            
-            System.out.println("=== GT PROCESS FILTER DEBUG END ===");
+            filterString = paginationUtilDAO.getFilterStringWithParameterBinding(loadOptions.get("filter"), columnMapping, "GT_PROCESS");
         }
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -859,30 +846,23 @@ public class GtProcessDAO extends BaseDAO {
                 String sortSelector = sortOptions.get(i).getLeft();
                 String sortOrder = sortOptions.get(i).getRight();
                 
-                System.out.println("=== SORT DEBUG: Processing sort field: '" + sortSelector + "' ===");
-                
                 // Handle dynamic mappings based on process choice context
                 String actualSortSelector = sortSelector;
                 if ("inspStatus".equalsIgnoreCase(sortSelector)) {
                     // inspStatus maps to calStatus (C=Calibration) or pmStatus (P=Preventive Maintenance)
                     actualSortSelector = "P".equals(inspType) ? "pmStatus" : "calStatus";
-                    System.out.println("SORT DEBUG: Mapped inspStatus to: " + actualSortSelector);
                 } else if ("procedureCodeToDisplay".equalsIgnoreCase(sortSelector)) {
                     // procedureCodeToDisplay maps to crCommRefNum (P=PM) or commRefNum (C=Calibration)
                     actualSortSelector = "P".equals(inspType) ? "crCommRefNum" : "commRefNum";
-                    System.out.println("SORT DEBUG: Mapped procedureCodeToDisplay to: " + actualSortSelector);
                 }
                 
                 Map<String, String> columnInfo = GtProcessColumns.getMappedColumn(actualSortSelector);
-                System.out.println("SORT DEBUG: Column mapping for '" + actualSortSelector + "': " + columnInfo);
                 
                 if (columnInfo == null) {
                     columnInfo = DynamicColumnManager.getDynamicColumnProperties(actualSortSelector);
-                    System.out.println("SORT DEBUG: Dynamic column mapping: " + columnInfo);
                 }
                 
                 String sortQueryString = paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "GT_PROCESS_PAGINATED", i == 0);
-                System.out.println("SORT DEBUG: Generated sort query: " + sortQueryString);
                 
                 sql.append(sortQueryString);
                 sql.append(" ");
@@ -924,7 +904,17 @@ public class GtProcessDAO extends BaseDAO {
             query.setParameter(key, dates.get(key));
         }
         
+        // Bind filter parameters collected during parameter binding query building
+        Map<String, Object> filterParams = paginationUtilDAO.getParameterBindingFilterParameters();
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
+        
         List<Object[]> queryResponse = query.list();
+        
+        // Clear filter parameters after binding to prevent memory leaks
+        paginationUtilDAO.clearParameterBindingFilterParameters();
+        
         Long totalCount = 0L;
         
         // Process results using existing logic from queryGtProcessList
