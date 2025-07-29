@@ -270,6 +270,9 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     }
 
     updatePivotDataSource(): void {
+        if (isObjectNullOrEmpty(this.domain.lastQuery)) {
+            return;
+        }
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 
         this.performDmListQuery(params, true).then((data) => {

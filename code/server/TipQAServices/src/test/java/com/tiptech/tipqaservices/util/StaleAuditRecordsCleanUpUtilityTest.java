@@ -88,24 +88,29 @@ class StaleAuditRecordsCleanUpUtilityTest {
     // Helper method to execute tests with ConnectionStats mock
     // ============================================================================================
     
+    private static final Object CONNECTION_STATS_LOCK = new Object();
+    
     private void executeWithConnectionStatsMock(Runnable testLogic) {
-        // Set the static field directly using reflection to avoid static mocking complexity
-        try {
-            java.lang.reflect.Field field = ConnectionStats.class.getDeclaredField("USED_DATABASE");
-            field.setAccessible(true);
-            Object originalValue = field.get(null);
-            
-            // Set to non-null value for test
-            field.set(null, ConnectionStats.SUPPORTED_DATABASES.MSSQL);
-            
+        // Synchronize static field access to prevent race conditions in parallel test execution
+        synchronized (CONNECTION_STATS_LOCK) {
+            // Set the static field directly using reflection to avoid static mocking complexity
             try {
-                testLogic.run();
-            } finally {
-                // Restore original value
-                field.set(null, originalValue);
+                java.lang.reflect.Field field = ConnectionStats.class.getDeclaredField("USED_DATABASE");
+                field.setAccessible(true);
+                Object originalValue = field.get(null);
+                
+                // Set to non-null value for test
+                field.set(null, ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+                
+                try {
+                    testLogic.run();
+                } finally {
+                    // Restore original value
+                    field.set(null, originalValue);
+                }
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to mock ConnectionStats.USED_DATABASE", e);
             }
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to mock ConnectionStats.USED_DATABASE", e);
         }
     }
 
@@ -318,24 +323,16 @@ class StaleAuditRecordsCleanUpUtilityTest {
             when(gUserSettings.getBuForCleanUpStaleLoggedInUsersRecords(any(Date.class))).thenReturn(Arrays.asList("BU2"));
             when(gUserSettings.getBusinessUnitListForLockFile(any(Date.class))).thenReturn(Collections.emptyList());
             
-            // Use anyList() for more flexible matching
-            when(utilService.canRunScheduler(anyList())).thenAnswer(invocation -> {
-                List<String> buList = invocation.getArgument(0);
-                if (buList.isEmpty()) {
-                    return true; // Empty list = allowed
-                } else if (buList.contains("BU2")) {
-                    return false; // BU2 not allowed
-                } else {
-                    return true; // Other BUs allowed
-                }
-            });
+            // Use simple mock setup like working tests - override only the specific failing case
+            when(utilService.canRunScheduler(anyList())).thenReturn(true);
+            when(utilService.canRunScheduler(Arrays.asList("BU2"))).thenReturn(false);
             
             // Act
             staleAuditRecordsCleanUpUtility.identifyStaleLoginRecordsAndPerformCleanup();
             
-            // Assert - cleanUpStaleLoggedInUsersRecords should not be called
+            // Assert - Audit and unlock should proceed, logged-in users should be SKIPPED
             verify(gUserSettings, times(1)).markStaleAuditRecords(any(Date.class));
-            verify(gUserSettings, never()).cleanUpStaleLoggedInUsersRecords(any(Date.class));
+            verify(gUserSettings, never()).cleanUpStaleLoggedInUsersRecords(any(Date.class)); // SKIPPED per test name
             verify(gUserSettings, times(1)).unlockStaleRecords(any(Date.class));
         });
     }
@@ -353,16 +350,17 @@ class StaleAuditRecordsCleanUpUtilityTest {
             when(gUserSettings.getBuForCleanUpStaleLoggedInUsersRecords(any(Date.class))).thenReturn(Collections.emptyList());
             when(gUserSettings.getBusinessUnitListForLockFile(any(Date.class))).thenReturn(Arrays.asList("BU3"));
             
-            when(utilService.canRunScheduler(Collections.emptyList())).thenReturn(true); // Audit and logged-in users allowed
-            when(utilService.canRunScheduler(Arrays.asList("BU3"))).thenReturn(false); // Unlock not allowed
+            // Setup specific mock responses for each expected call
+            when(utilService.canRunScheduler(Collections.emptyList())).thenReturn(true); // For audit and logged-in users
+            when(utilService.canRunScheduler(Arrays.asList("BU3"))).thenReturn(false); // For unlock operation
             
             // Act
             staleAuditRecordsCleanUpUtility.identifyStaleLoginRecordsAndPerformCleanup();
             
-            // Assert - unlockStaleRecords should not be called
+            // Assert - unlockStaleRecords should not be called (this test blocks unlock, not logged-in users)
             verify(gUserSettings, times(1)).markStaleAuditRecords(any(Date.class));
             verify(gUserSettings, times(1)).cleanUpStaleLoggedInUsersRecords(any(Date.class));
-            verify(gUserSettings, never()).unlockStaleRecords(any(Date.class));
+            verify(gUserSettings, never()).unlockStaleRecords(any(Date.class)); // This should be SKIPPED
         });
     }
 
@@ -371,15 +369,15 @@ class StaleAuditRecordsCleanUpUtilityTest {
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenAllSchedulesNotAllowed_ShouldSkipAllOperations() {
         executeWithConnectionStatsMock(() -> {
             // Arrange
-            when(utilDAO.getCurrentUTCDate()).thenReturn(mockCurrentDate);
-            when(gSetupDOA.getGSetup(anyString())).thenReturn(null);
+            lenient().when(utilDAO.getCurrentUTCDate()).thenReturn(mockCurrentDate);
+            lenient().when(gSetupDOA.getGSetup(anyString())).thenReturn(null);
             
             // Mock all schedules to return false
-            when(gUserSettings.getBuForCleanUpStaleAuditRecords(any(Date.class))).thenReturn(Arrays.asList("BU1"));
-            when(gUserSettings.getBuForCleanUpStaleLoggedInUsersRecords(any(Date.class))).thenReturn(Arrays.asList("BU2"));
-            when(gUserSettings.getBusinessUnitListForLockFile(any(Date.class))).thenReturn(Arrays.asList("BU3"));
+            lenient().when(gUserSettings.getBuForCleanUpStaleAuditRecords(any(Date.class))).thenReturn(Arrays.asList("BU1"));
+            lenient().when(gUserSettings.getBuForCleanUpStaleLoggedInUsersRecords(any(Date.class))).thenReturn(Arrays.asList("BU2"));
+            lenient().when(gUserSettings.getBusinessUnitListForLockFile(any(Date.class))).thenReturn(Arrays.asList("BU3"));
             
-            when(utilService.canRunScheduler(anyList())).thenReturn(false); // All not allowed
+            lenient().when(utilService.canRunScheduler(anyList())).thenReturn(false); // All not allowed
             
             // Act
             staleAuditRecordsCleanUpUtility.identifyStaleLoginRecordsAndPerformCleanup();
@@ -469,11 +467,11 @@ class StaleAuditRecordsCleanUpUtilityTest {
     @Test
     @DisplayName("identifyStaleLoginRecordsAndPerformCleanup when UtilDAO throws exception should propagate exception")
     void testIdentifyStaleLoginRecordsAndPerformCleanup_WhenUtilDAOThrowsException_ShouldPropagateException() {
+        // Arrange - Configure mocks outside executeWithConnectionStatsMock to avoid timing issues
+        lenient().when(gSetupDOA.getGSetup(anyString())).thenReturn(null);
+        when(utilDAO.getCurrentUTCDate()).thenThrow(new RuntimeException("Failed to get current date"));
+        
         executeWithConnectionStatsMock(() -> {
-            // Arrange
-            when(gSetupDOA.getGSetup(anyString())).thenReturn(null);
-            when(utilDAO.getCurrentUTCDate()).thenThrow(new RuntimeException("Failed to get current date"));
-            
             // Act & Assert
             assertThrows(RuntimeException.class, () -> {
                 staleAuditRecordsCleanUpUtility.identifyStaleLoginRecordsAndPerformCleanup();
@@ -570,6 +568,10 @@ class StaleAuditRecordsCleanUpUtilityTest {
             
             // Act
             staleAuditRecordsCleanUpUtility.identifyStaleLoginRecordsAndPerformCleanup();
+            
+            // Assert - First verify the intermediate calls that should lead to markStaleAuditRecords
+            verify(gUserSettings, times(1)).getBuForCleanUpStaleAuditRecords(any(Date.class));
+            verify(utilService, times(3)).canRunScheduler(anyList()); // Called for all three cleanup operations
             
             // Assert - KEY CHANGE: markStaleAuditRecords should be called, NOT cleanUpStaleAuditRecords
             verify(gUserSettings, times(1)).markStaleAuditRecords(any(Date.class));

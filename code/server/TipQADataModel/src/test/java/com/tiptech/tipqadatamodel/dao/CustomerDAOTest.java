@@ -188,8 +188,8 @@ class CustomerDAOTest extends BaseDAOTest {
             assertThat(result).isEmpty();
             // Verify method is called with the malicious input
             verify(customerDAO).getCustomerList(
-                argThat(req -> "'; DROP TABLE G_CUSTOMER; --".equals(req.getCustomerName())),
-                anyList()
+                eq(request),
+                eq(Arrays.asList("TEST_BU"))
             );
         }
 
