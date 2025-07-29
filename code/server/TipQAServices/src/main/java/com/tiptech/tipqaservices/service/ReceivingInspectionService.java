@@ -2275,13 +2275,17 @@ public class ReceivingInspectionService {
             if(!fkey.isEmpty()) {
                 ResultAndMessage resultPair = new ResultAndMessage();
                 resultPair.setIsSuccessful(false);
+                String errorKey;
+                ValidationType validationType;
                 if("M".equals(riSetup.getInvokeTraceControl())) {
-                    resultPair.setMessage("TRACE_MISSING_WARN");
-                    addThisFailure(fails, resultPair, ValidationType.Lookup, fkey, warningsAccepted);
+                    errorKey = "TRACE_MISSING_WARN";
+                    validationType = ValidationType.Lookup;
                 } else {
-                    resultPair.setMessage("TRACEABLE_REQUIRED");
-                    addThisFailure(fails, resultPair, ValidationType.Validation, fkey, warningsAccepted);
+                    errorKey = "TRACEABLE_REQUIRED";
+                    validationType = ValidationType.Validation;
                 }
+                resultPair.setMessage(PropertyUtil.getString(errorKey).replace("%1%", PropertyUtil.getString(fkey)));
+                addThisFailure(fails, resultPair, validationType, fkey, warningsAccepted);
             }
         }
     }

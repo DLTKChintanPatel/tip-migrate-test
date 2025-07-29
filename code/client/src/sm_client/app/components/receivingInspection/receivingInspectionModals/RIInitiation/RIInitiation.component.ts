@@ -246,7 +246,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     validateInspectionAndIdentificationParameters(validationStep: "InspectionParam" | "Identification"): void {
         this.performNextStep = null;
         this.domain.initiationData = lodash.cloneDeep(this.inspectionParams);
-        const isValidatingIdentification = validationStep === "Identification";
         const params = this.buildInspectionParamAndIdentificationValidationParams(validationStep);
         const serialList = params.serialList;
 
@@ -255,22 +254,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             if (data.message) {
                 this.domain.suffixFocusId = 'Initiation';
                 this.valueChanged();
-                
-                if (isValidatingIdentification) {
-                    // Only handle validation errors if we're validating the identification tab
-                    // This skips displaying field validation errors during the initiation modal
-                    this.handleValidationErrors(data.message, false, true);
-                } else {
-                    // For Set Inspection Parameters, only handle traceability validation errors
-                    const traceabilityKeywords = ["Serial", "Traceability", "Lot Code", "Date Code", "Heat Code"];
-                    const hasTraceabilityFaliure = traceabilityKeywords.some(keyword => data.message.includes(keyword));
-                    if (hasTraceabilityFaliure) {
-                        this.handleValidationErrors(data.message, false, true);
-                    } else {
-                        // If not a traceability error, proceed anyway
-                        this.handleSnSaveAndCriteriaLoad(serialList);
-                    }
-                }
+                this.handleValidationErrors(data.message, false, true);
             } else if (this.domain.isInitiationCompleting) {
                 this.performNextStep = this.saveInitializationData;
                 this.saveInitializationData();

@@ -1659,8 +1659,9 @@ import { listNullOrEmpty } from '../../utils/listUtils';
                     this.confirmMessage += "\n";
                 }
                 this.confirmMessage += prepareSingularMessage(notFoundFieldLabels, this.vari);
-            } else {
-                this.confirmMessage += (" " + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE"));
+            } 
+            if(!this.confirmMessage.includes(this.getVariMessage("DO_YOU_WISH_TO_CONTINUE"))) {
+                this.confirmMessage += ("\n" + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE"));
             }
             this.tipSharedService.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
