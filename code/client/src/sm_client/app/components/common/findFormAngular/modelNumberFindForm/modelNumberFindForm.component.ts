@@ -96,8 +96,8 @@ export class ModelNumberFindFormComponent implements OnInit {
     }
 
     modelNumberGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     modelNumberGridClickCancel() {

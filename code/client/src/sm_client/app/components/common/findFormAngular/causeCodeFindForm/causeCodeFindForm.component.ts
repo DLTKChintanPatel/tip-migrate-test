@@ -119,8 +119,8 @@ export class CauseCodeFindFormComponent implements OnInit {
     }
 
     causeCodeGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     causeCodeGridClickCancel() {

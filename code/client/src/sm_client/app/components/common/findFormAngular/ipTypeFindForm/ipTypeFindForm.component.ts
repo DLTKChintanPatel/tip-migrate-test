@@ -99,13 +99,13 @@ export class IpTypeFindFormComponent implements OnInit {
     }
 
     clickOK(): void {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     clickCancel(): void {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
     }
 
     clearFields(): void {

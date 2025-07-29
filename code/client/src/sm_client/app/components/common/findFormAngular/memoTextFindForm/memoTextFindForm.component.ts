@@ -171,9 +171,8 @@ export class MemoTextFindFormComponent implements OnInit {
             attachmentGrp: await this.copyAttachments(),
             textAction: this.textAction,
         }
-
-        this.onOkClicked.emit(response);
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(response);
     }
     
     async copyAttachments(): Promise<number> {

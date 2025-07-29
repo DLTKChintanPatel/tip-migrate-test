@@ -90,8 +90,8 @@ export class StockRoomLocFindFormComponent implements OnInit {
     }
 
     clickStockRoomLocationOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     stockRoomLocationGridClickCancel() {

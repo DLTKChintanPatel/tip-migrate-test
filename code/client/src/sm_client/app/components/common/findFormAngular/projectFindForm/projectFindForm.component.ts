@@ -177,26 +177,26 @@ export class ProjectFindFormComponent implements AfterViewInit {
       }
 
     clickProjectOkFunction() {
-          this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
-          this.findFormComponent.hideFindForm();
+        this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
       }
 
     projectGridClickCancel() {
-          this.onCancelClicked.emit();
-          this.findFormComponent.hideFindForm();
+        this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
       }
 
     clickOK() {
         let selectedRows: any[] = this.findFormGridComponent.getSelectedRows();
+        this.findFormComponent.hideFindForm();
         if(!listNullOrEmpty(selectedRows)) {
             this.onOkClicked.emit(selectedRows);
         }
-        this.findFormComponent.hideFindForm();
     }
 
     clickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
     }
 
     clearFields() {

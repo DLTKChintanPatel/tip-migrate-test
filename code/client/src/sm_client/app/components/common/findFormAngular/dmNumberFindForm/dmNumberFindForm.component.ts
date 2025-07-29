@@ -135,8 +135,8 @@ export class DmNumberFindFormComponent implements OnInit {
     }
 
     dmNumberGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     dmNumberGridClickCancel() {

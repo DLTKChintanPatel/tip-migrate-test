@@ -88,8 +88,8 @@ export class ExportClassificationFindFormComponent implements OnInit {
     }
 
     exportClassificationFindFormGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     exportClassificationGridClickCancel() {

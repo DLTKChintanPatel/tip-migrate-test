@@ -88,8 +88,8 @@ export class PreventionControlFindFormComponent implements OnInit {
     }
 
     preventionControlGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     preventionControlGridClickCancel() {

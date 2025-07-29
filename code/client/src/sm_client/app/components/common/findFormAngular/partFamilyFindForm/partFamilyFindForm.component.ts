@@ -89,8 +89,8 @@ export class PartFamilyFindFormComponent implements OnInit {
     }
 
     partFamilyGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     partFamilyGridClickCancel() {

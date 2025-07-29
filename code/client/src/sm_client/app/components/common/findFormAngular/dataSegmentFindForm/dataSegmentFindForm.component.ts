@@ -330,10 +330,10 @@ export class DataSegmentFindFormComponent implements OnInit {
 
     dataSegmentGridClickOK() {
         let selectedRows: any[] = this.findFormGridComponent.getSelectedRows();
+        this.findFormComponent.hideFindForm();
         if(!listNullOrEmpty(selectedRows)) {
             this.onOkClicked.emit(selectedRows);
         }
-        this.findFormComponent.hideFindForm();
     }
 
     dataSegmentGridClickCancel() {

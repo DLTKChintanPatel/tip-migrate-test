@@ -140,8 +140,8 @@ export class CourseTemplateFindFormComponent implements OnInit {
     }
 
     courseTemplateGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     courseTemplateGridClickCancel() {

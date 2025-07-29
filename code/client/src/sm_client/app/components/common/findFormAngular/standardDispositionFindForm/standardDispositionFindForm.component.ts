@@ -124,8 +124,8 @@ export class StandardDispositionFindFormComponent implements OnInit {
 
         let rowdata = this.findFormGridComponent.getSelectedRows();
         rowdata['memoText'] = this.memoText;
-        this.onOkClicked.emit(rowdata);
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(rowdata);
     }
 
     clickCancel() {
