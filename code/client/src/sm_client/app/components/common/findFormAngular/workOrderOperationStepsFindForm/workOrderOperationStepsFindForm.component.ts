@@ -101,8 +101,8 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
     }
 
     workOrderOperationStepsGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     workOrderOperationStepsGridClickCancel() {

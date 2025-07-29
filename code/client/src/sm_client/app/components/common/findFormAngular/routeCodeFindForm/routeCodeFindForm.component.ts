@@ -298,10 +298,10 @@ export class RouteCodeFindFormComponent implements OnInit {
 
     routeCodeGridClickOK() {
         // Ensure we're getting the selection from the list grid (first grid), not the relation grid
+        this.findFormComponent.hideFindForm();
         if (this.findFormListGridComponent) {
             this.onOkClicked.emit(this.findFormListGridComponent.getSelectedRows());
         }
-        this.findFormComponent.hideFindForm();
     }
 
     routeCodeGridClickCancel() {

@@ -98,8 +98,8 @@ export class WorkShiftFindFormComponent implements OnInit {
     }
 
     workShiftGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     workShiftGridClickCancel() {

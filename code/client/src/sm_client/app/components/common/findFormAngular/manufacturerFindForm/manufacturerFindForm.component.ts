@@ -187,8 +187,8 @@ export class ManufacturerFindFormComponent implements OnInit {
     }
 
     manufacturerGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     manufacturerGridClickCancel() {

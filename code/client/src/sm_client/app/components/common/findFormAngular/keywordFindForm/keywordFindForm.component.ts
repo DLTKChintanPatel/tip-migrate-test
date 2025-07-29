@@ -99,8 +99,8 @@ export class KeywordFindFormComponent implements OnInit {
     }
 
     clickKeywordOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     keywordGridClickCancel() {

@@ -296,8 +296,8 @@ export class NonconformanceFindFormComponent implements OnInit {
     }
 
     nonconformanceGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     nonconformanceGridClickCancel() {
