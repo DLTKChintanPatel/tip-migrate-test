@@ -171,7 +171,6 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 					element.deptNum = lodash.toUpper(element.deptNum);
 				});
 				this.shouldNavigateToIdentificationAfterQuery &&= (!listNullOrEmpty(data.personnelToSkillRelList.length) && data.personnelToSkillRelList.length == 1);
-				this.tmPersonnelToSkillRelationListGrid.setPageData(0, data.personnelToSkillRelList);
 				this.domain.modifiedCritRecord = null;
 			}
 
