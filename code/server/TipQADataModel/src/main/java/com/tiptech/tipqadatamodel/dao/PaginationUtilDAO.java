@@ -522,10 +522,13 @@ public class PaginationUtilDAO extends BaseDAO {
             if ("procedureCodeToDisplay".equals(fieldName)) {
                 logger.info("Processing procedureCodeToDisplay filter with value: " + value);
                 
-                // procedureCodeToDisplay maps to both PM and Calibration COMM_REF_NUM fields
-                // We need to search in both places since the user doesn't know which context applies
-                String pmCommRefFilter = generateSimpleLikeFilter("GT_PREVENT_MAINTENANCE.COMM_REF_NUM", operator, value);
-                String calCommRefFilter = generateSimpleLikeFilter("GT_MASTER.COMM_REF_NUM", operator, value);
+                // Use parameter binding to avoid Hibernate brace interpretation issues
+                String paramName1 = addParameterToCurrentThread(value, operator);
+                String paramName2 = addParameterToCurrentThread(value, operator);
+                
+                // Generate parameter-based filter conditions
+                String pmCommRefFilter = generateParameterBasedLikeFilter("GT_PREVENT_MAINTENANCE.COMM_REF_NUM", operator, paramName1);
+                String calCommRefFilter = generateParameterBasedLikeFilter("GT_MASTER.COMM_REF_NUM", operator, paramName2);
                 
                 // Return OR condition to search both fields
                 return "(" + pmCommRefFilter + " OR " + calCommRefFilter + ")";
@@ -535,12 +538,57 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     /**
+     * Add parameter to ThreadLocal storage and return parameter name
+     */
+    private String addParameterToCurrentThread(String value, String operator) {
+        Map<String, Object> parameters = parameterBindingFilterParameters.get();
+        Integer counter = parameterBindingCounter.get();
+        
+        String paramName = "param" + (counter + 1);
+        parameterBindingCounter.set(counter + 1);
+        
+        // Format value based on operator
+        String paramValue;
+        switch (operator.toLowerCase()) {
+            case "contains":
+                paramValue = "%" + value + "%";
+                break;
+            case "startswith":
+                paramValue = value + "%";
+                break;
+            case "endswith":
+                paramValue = "%" + value;
+                break;
+            default:
+                paramValue = value;
+                break;
+        }
+        
+        parameters.put(paramName, paramValue);
+        return paramName;
+    }
+
+    /**
+     * Generate parameter-based LIKE filter
+     */
+    private String generateParameterBasedLikeFilter(String columnName, String operator, String paramName) {
+        switch (operator.toLowerCase()) {
+            case "=":
+                return "LOWER(" + columnName + ") = LOWER(:" + paramName + ")";
+            default:
+                return "LOWER(" + columnName + ") LIKE LOWER(:" + paramName + ")";
+        }
+    }
+
+    /**
      * Generate LIKE filter for a specific column (simple version without parameter binding for special cases)
      * Note: This is safe because the columnName is hardcoded and value is properly escaped
      */
     private String generateSimpleLikeFilter(String columnName, String operator, String value) {
-        // Escape single quotes in value to prevent SQL injection
-        String escapedValue = value.replace("'", "''");
+        // Escape single quotes and Hibernate brace characters to prevent SQL injection and parsing errors
+        String escapedValue = value.replace("'", "''")
+                                   .replace("{", "\\{")
+                                   .replace("}", "\\}");
         
         switch (operator.toLowerCase()) {
             case "contains":
