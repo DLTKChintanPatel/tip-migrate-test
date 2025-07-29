@@ -50,8 +50,25 @@ body {
     float: right;
     margin-top: 30px;
     border-radius: 50px !important;
-    color: #245871;
+    background-color: #28a745 !important;
+    color: white !important;
     font-weight: 600;
+    border: 2px solid #28a745 !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.login-button:hover, .login-button:focus {
+    background-color: #218838 !important;
+    border-color: #1e7e34 !important;
+    color: white !important;
+    outline: 3px solid rgba(40, 167, 69, 0.25);
+    outline-offset: 2px;
+}
+
+.login-button:active {
+    background-color: #1e7e34 !important;
+    border-color: #1c7430 !important;
+    color: white !important;
 }
 
 .dmViewer-style {  
