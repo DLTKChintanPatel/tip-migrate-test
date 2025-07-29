@@ -52,7 +52,7 @@ public enum GtProcessColumns {
     calPassFail(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "CAL_PASS_FAIL")),
     calRecordMtsn(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "CAL_RECORD_MTSN")),
     remarkGrp(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "ATTACHMENT_GRP")),
-    calAuthor(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "CAL_AUTHOR")),
+    calAuthor(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "STARTED_BY", "aliasName1", "CAL_AUTHOR")),
     calWhoModified(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "WHO_MODIFIED")),
     calDateModified(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "DATE_MODIFIED")),
     temperature(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "TEMPERATURE")),
