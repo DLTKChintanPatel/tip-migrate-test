@@ -45,7 +45,7 @@
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button id='mdManufacturingPlanButton7' class="btn" attr.title="{{vari[0].DELETE}}"
-                    [disabled]="isRecordChanged() || !(userData.menuAccessMap.SFEfrmManufacturingPlan822 && userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType == 'E')"
+                    [disabled]="isRecordChanged() || !(userData.menuAccessMap.SFEfrmManufacturingPlan822 && userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType == 'E') || isRecordLocked()"
                     [hidden]="domain.currentSelectedRecord?.rStatus == 'I'" (click)="openDeleteConfirmModal()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>

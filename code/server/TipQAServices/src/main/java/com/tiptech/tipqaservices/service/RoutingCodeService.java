@@ -166,7 +166,8 @@ public class RoutingCodeService {
                    req.getPlanNumber(),
                    req.getPlanRevision(),
                    req.getMrpRouteRev(),
-                   req.getAlternate());
+                   req.getAlternate(),
+                   req.getrStatus());
        }
        response.setRouteCode(gRouteCode);
        if(gRouteCode != null) {

@@ -27,8 +27,7 @@ import { RiMassReassignRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
-import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { storeState } from 'src/sm_client/app/utils/tipUtils';
+import { isNullOrEmptyString, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import CustomStore from 'devextreme/data/custom_store';
 import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -97,6 +96,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     ngOnInit(): void {
+        super.onInit();
+        
         if (this.tipSharedService.uiRouter.globals.params.data) {
             this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
             $log.info("passedQuery: ", this.passedQuery);
@@ -244,18 +245,49 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         return true;
     }
 
-    addListItem (item) {
+    addListItem(item) {
         this.mapSource = new DataSource({
-            "store":    this.domain.receivingInspectionListData,
+            "store": this.domain.receivingInspectionListData,
             "paginate": false
         });
-        this.domain.currentSelectedRI = item.payload ?? {};
-        this.dataGrid.getGridInstance().refresh();
-        setTimeout(() => {
-            this.domain.currentRIIndex = this.domain.currentReceivingInspectionGridResults.indexOf(this.domain.currentSelectedRI);
+
+        // Check conditions for performing open query
+        const hasNoFilters = !this.dataGrid?.getGridInstance()?.getCombinedFilter() ||
+            listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter());
+
+        const shouldPerformOpenQuery = (!this.domain.lastQuery || this.isEmptyObject(this.domain.lastQuery)) && hasNoFilters;
+
+        if (shouldPerformOpenQuery) {
+            // Set up open query for "Waiting Source Inspection"
+            this.domain.queryCheckBoxData.waitingSourceInspection = true;
+            this.domain.queryCheckBoxData.waitingInspection = false;
+            this.domain.queryCheckBoxData.startedInspection = false;
+            this.domain.queryCheckBoxData.completedInspection = false;
+            this.domain.queryCheckBoxData.startedSourceInspection = false;
+            this.domain.queryCheckBoxData.completedSourceInspection = false;
+
+            // Create query parameters for "Waiting Source Inspection"
+            const openQueryParams = {
+                waitingSourceInspection: true,
+                waitingInspection: false,
+                startedInspection: false,
+                completedInspection: false,
+                startedSourceInspection: false,
+                completedSourceInspection: false,
+                queryType: 'RI',
+                conditions: "{}",
+                businessUnit: this.userData.businessUnit
+            };
+
+            this.handleQuery({ "params": openQueryParams, "querySource": null });
+
+        } else {
+            // Don't query and don't populate header with created SI record
+            // Just update the current selection and refresh the grid
+            this.dataGrid.getGridInstance().refresh();
             this.changeSelectedRow();
             this.initializeRiIdentificationFields();
-        }, 0);
+        }
     }
 
     refreshList() {
@@ -904,6 +936,9 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     updatePivotDataSource() {
+        if (isObjectNullOrEmpty(this.domain.lastQuery)) {
+            return;
+        }
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 
 		this.performRiListQuery(params, true).then((data) => {

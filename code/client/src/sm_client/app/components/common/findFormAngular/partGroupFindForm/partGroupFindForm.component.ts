@@ -8,6 +8,7 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
   selector: 'tip-part-group-find-form',
@@ -92,7 +93,10 @@ export class PartGroupFindFormComponent implements OnInit {
     }
 
     partGroupGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        let selectedRows: any[] = this.findFormGridComponent.getSelectedRows();
+        if(!listNullOrEmpty(selectedRows)) {
+            this.onOkClicked.emit(selectedRows);
+        }
         this.findFormComponent.hideFindForm();
     }
 
