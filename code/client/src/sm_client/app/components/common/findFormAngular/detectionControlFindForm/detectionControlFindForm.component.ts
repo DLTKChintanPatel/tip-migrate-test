@@ -90,8 +90,8 @@ export class DetectionControlFindFormComponent implements OnInit {
     }
 
     detectionControlGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     detectionControlGridClickCancel() {

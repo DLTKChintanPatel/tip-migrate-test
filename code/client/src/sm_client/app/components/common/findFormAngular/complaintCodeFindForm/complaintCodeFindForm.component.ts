@@ -92,8 +92,8 @@ export class ComplaintCodeFindFormComponent implements OnInit {
     }
 
     complaintGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     complaintGridClickCancel() {

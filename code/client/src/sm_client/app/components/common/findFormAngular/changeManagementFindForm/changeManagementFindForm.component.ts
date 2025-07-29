@@ -116,8 +116,8 @@ export class ChangeManagementFindFormComponent implements OnInit {
     }
 
     changeManagementGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     changeManagementGridClickCancel() {

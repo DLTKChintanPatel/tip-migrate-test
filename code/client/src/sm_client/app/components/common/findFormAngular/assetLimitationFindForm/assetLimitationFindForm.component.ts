@@ -91,8 +91,8 @@ export class AssetLimitationFindFormComponent implements OnInit {
     }
 
     assetLimitationGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     assetLimitationGridClickCancel() {

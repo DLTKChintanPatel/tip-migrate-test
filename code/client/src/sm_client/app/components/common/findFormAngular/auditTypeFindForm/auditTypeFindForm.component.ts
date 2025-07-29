@@ -114,8 +114,8 @@ export class AuditTypeFindFormComponent implements OnInit {
     }
 
     auditTypeGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     auditTypeGridClickCancel() {

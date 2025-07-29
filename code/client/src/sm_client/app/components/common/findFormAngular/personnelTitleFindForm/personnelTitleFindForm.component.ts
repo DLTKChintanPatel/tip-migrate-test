@@ -92,8 +92,8 @@ export class PersonnelTitleFindFormComponent implements OnInit {
     }
 
     personnelTitleGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     personnelTitleGridClickCancel() {

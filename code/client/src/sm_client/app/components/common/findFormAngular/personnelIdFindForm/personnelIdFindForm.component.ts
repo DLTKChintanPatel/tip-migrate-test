@@ -166,8 +166,8 @@ export class PersonnelIdFindFormComponent implements OnInit {
     }
 
     personnelIdGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     personnelIdGridClickCancel() {

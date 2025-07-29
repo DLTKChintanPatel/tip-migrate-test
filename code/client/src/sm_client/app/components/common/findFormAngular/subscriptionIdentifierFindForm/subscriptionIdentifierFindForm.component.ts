@@ -96,8 +96,8 @@ export class SubscriptionIdentifierFindFormComponent implements OnInit {
     }
 
     subscriptionIdentifierGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     subscriptionIdentifierGridClickCancel() {

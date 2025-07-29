@@ -424,8 +424,8 @@ export class OperationFindFormComponent implements OnInit {
                 data.planNumber == row.planNumber &&
                 data.planRevision == row.planRevision &&
                 data.businessUnit == row.businessUnit));
+                this.findFormComponent.hideFindForm();
         this.onOkClicked.emit(selectedRows);
-        this.findFormComponent.hideFindForm();
     }
 
     clickCancel() {
