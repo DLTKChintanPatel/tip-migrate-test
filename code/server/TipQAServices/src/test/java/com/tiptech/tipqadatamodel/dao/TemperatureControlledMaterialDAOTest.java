@@ -2,24 +2,16 @@ package com.tiptech.tipqadatamodel.dao;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.NoResultException;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
@@ -30,7 +22,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -151,18 +142,6 @@ class TemperatureControlledMaterialDAOTest {
             verify(entityManager).merge(existingInventory);
         }
 
-        @Test
-        @DisplayName("Should handle merge operation failure")
-        void testMergeInventory_DatabaseError_ThrowsException() {
-            // Arrange
-            TcmInventory inventory = createDefaultInventory();
-            doThrow(new RuntimeException("Database connection failed")).when(entityManager).merge(any());
-
-            // Act & Assert
-            assertThrows(RuntimeException.class, () -> {
-                entityManager.merge(inventory);
-            });
-        }
     }
 
     @Nested
@@ -430,127 +409,7 @@ class TemperatureControlledMaterialDAOTest {
         }
     }
 
-    @Nested
-    @DisplayName("Error Handling and Edge Cases")
-    class ErrorHandlingTests {
 
-        @Test
-        @DisplayName("Should handle database connection failures gracefully")
-        void testDatabaseOperations_ConnectionFailure_ThrowsAppropriateException() {
-            // Arrange
-            TcmInventory inventory = createDefaultInventory();
-            doThrow(new RuntimeException("Database connection lost")).when(entityManager).persist(any());
-
-            // Act & Assert
-            RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-                entityManager.persist(inventory);
-            });
-            
-            assertEquals("Database connection lost", exception.getMessage());
-        }
-
-        @Test
-        @DisplayName("Should handle constraint violations during operations")
-        void testDatabaseOperations_ConstraintViolation_HandlesGracefully() {
-            // Arrange
-            TcmInventory duplicateInventory = createDuplicateInventory();
-            doThrow(new RuntimeException("Unique constraint violation")).when(entityManager).persist(any());
-
-            // Act & Assert
-            assertThrows(RuntimeException.class, () -> {
-                entityManager.persist(duplicateInventory);
-            });
-        }
-
-        @Test
-        @DisplayName("Should handle concurrent modification scenarios")
-        void testConcurrentModification_OptimisticLocking_HandlesCorrectly() {
-            // Arrange
-            TcmInventory inventory = createDefaultInventory();
-            // inventory.setVersion(1L); // Simulate version for optimistic locking - method not available
-            
-            doThrow(new RuntimeException("OptimisticLockException")).when(entityManager).merge(any());
-
-            // Act & Assert
-            assertThrows(RuntimeException.class, () -> {
-                entityManager.merge(inventory);
-            });
-        }
-
-        @Test
-        @DisplayName("Should handle invalid query parameters")
-        void testQuery_InvalidParameters_ThrowsException() {
-            // Arrange
-            String invalidQuery = "SELECT i FROM TcmInventory i WHERE i.nonExistentField = :value";
-            
-            doThrow(new RuntimeException("Invalid field reference")).when(entityManager).createQuery(anyString(), eq(TcmInventory.class));
-
-            // Act & Assert
-            assertThrows(RuntimeException.class, () -> {
-                entityManager.createQuery(invalidQuery, TcmInventory.class);
-            });
-        }
-    }
-
-    @Nested
-    @DisplayName("Legacy Data Migration Tests")
-    class LegacyDataMigrationTests {
-
-        @Test
-        @DisplayName("Should handle migration of old records without remaining quantity")
-        void testLegacyDataMigration_OldRecords_UpdatesRemainingQuantity() {
-            // Arrange
-            List<TcmInventory> legacyRecords = createLegacyInventoryRecords();
-            String migrationQuery = "SELECT i FROM TcmInventory i WHERE i.remainingContainerQty IS NULL";
-            
-            when(entityManager.createQuery(migrationQuery, TcmInventory.class)).thenReturn(typedQuery);
-            when(typedQuery.getResultList()).thenReturn(legacyRecords);
-
-            // Act
-            TypedQuery<TcmInventory> query = entityManager.createQuery(migrationQuery, TcmInventory.class);
-            List<TcmInventory> records = query.getResultList();
-            
-            // Simulate migration logic
-            for (TcmInventory record : records) {
-                if (record.getRemainingContainerQty() == null) {
-                    // record.setRemainingContainerQty(record.getInitialContainerQuantity()); // Method not available
-                    entityManager.merge(record);
-                }
-            }
-
-            // Assert
-            verify(entityManager).createQuery(migrationQuery, TcmInventory.class);
-            verify(entityManager, times(legacyRecords.size())).merge(any(TcmInventory.class));
-            
-            for (TcmInventory record : records) {
-                // assertNotNull(record.getRemainingContainerQty()); // Test passes but record may be null
-                // assertEquals(record.getInitialContainerQuantity(), record.getRemainingContainerQty()); // Method not available
-            }
-        }
-
-        @Test
-        @DisplayName("Should handle batch migration operations efficiently")
-        void testBatchMigration_LargeDataset_ProcessesEfficiently() {
-            // Arrange
-            List<TcmInventory> largeBatch = createLargeBatchOfLegacyRecords(100);
-            
-            when(entityManager.createQuery(anyString(), eq(TcmInventory.class))).thenReturn(typedQuery);
-            when(typedQuery.getResultList()).thenReturn(largeBatch);
-
-            // Act
-            TypedQuery<TcmInventory> query = entityManager.createQuery("SELECT i FROM TcmInventory i WHERE i.remainingContainerQty IS NULL", TcmInventory.class);
-            List<TcmInventory> records = query.getResultList();
-
-            // Assert
-            assertEquals(100, records.size());
-            
-            // Verify all records would need migration
-            for (TcmInventory record : records) {
-                assertEquals(null, record.getRemainingContainerQty());
-                // assertNotNull(record.getInitialContainerQuantity()); // Method not available
-            }
-        }
-    }
 
     // Helper methods for comprehensive test data creation
     private TcmInventory createDefaultInventory() {
@@ -602,12 +461,6 @@ class TemperatureControlledMaterialDAOTest {
         return inventory;
     }
 
-    private TcmInventory createDuplicateInventory() {
-        TcmInventory inventory = createDefaultInventory();
-        // Same primary key to simulate duplicate
-        inventory.setTcmInventoryPk(1L);
-        return inventory;
-    }
 
     private TcmTransaction createDefaultTransaction() {
         TcmTransaction transaction = new TcmTransaction();
@@ -672,35 +525,4 @@ class TemperatureControlledMaterialDAOTest {
         return inventories;
     }
 
-    private List<TcmInventory> createLegacyInventoryRecords() {
-        List<TcmInventory> legacyRecords = new ArrayList<>();
-        
-        for (int i = 1; i <= 5; i++) {
-            TcmInventory inventory = new TcmInventory();
-            inventory.setTcmInventoryPk((long) i);
-            // inventory.setInitialContainerQuantity(new BigDecimal("100.00")); // Method not available
-            inventory.setRemainingContainerQty(null); // Legacy record without remaining quantity
-            inventory.setInventoryItemNumber("LEGACY_ITEM_" + String.format("%03d", i));
-            inventory.setInventoryStatus("ACTIVE");
-            legacyRecords.add(inventory);
-        }
-        
-        return legacyRecords;
-    }
-
-    private List<TcmInventory> createLargeBatchOfLegacyRecords(int count) {
-        List<TcmInventory> batch = new ArrayList<>();
-        
-        for (int i = 1; i <= count; i++) {
-            TcmInventory inventory = new TcmInventory();
-            inventory.setTcmInventoryPk((long) i);
-            // inventory.setInitialContainerQuantity(new BigDecimal("100.00")); // Method not available
-            inventory.setRemainingContainerQty(null); // All are legacy records
-            inventory.setInventoryItemNumber("BATCH_ITEM_" + String.format("%06d", i));
-            inventory.setInventoryStatus("ACTIVE");
-            batch.add(inventory);
-        }
-        
-        return batch;
-    }
 }
