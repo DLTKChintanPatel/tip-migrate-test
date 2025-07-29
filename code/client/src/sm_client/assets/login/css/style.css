@@ -50,24 +50,23 @@ body {
     float: right;
     margin-top: 30px;
     border-radius: 50px !important;
-    background-color: #28a745 !important;
+    background-color: #5cb85c !important;
+    border-color: #4cae4c !important;
     color: white !important;
     font-weight: 600;
-    border: 2px solid #28a745 !important;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.login-button:hover, .login-button:focus {
-    background-color: #218838 !important;
-    border-color: #1e7e34 !important;
+.login-button:hover,
+.login-button:focus {
+    background-color: #449d44 !important;
+    border-color: #398439 !important;
     color: white !important;
-    outline: 3px solid rgba(40, 167, 69, 0.25);
-    outline-offset: 2px;
 }
 
-.login-button:active {
-    background-color: #1e7e34 !important;
-    border-color: #1c7430 !important;
+.login-button:active,
+.login-button.active {
+    background-color: #398439 !important;
+    border-color: #255625 !important;
     color: white !important;
 }
 
