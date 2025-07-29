@@ -102,3 +102,15 @@ body {
     margin-top: -63px;
     margin-left: 30px;
 }
+
+.signin-btn {
+    display: block;
+    width: 447px;
+    height: 47px;
+    line-height: 47px;
+    font-size: 18px;
+    background: #e13b2b;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 30px;
+}
