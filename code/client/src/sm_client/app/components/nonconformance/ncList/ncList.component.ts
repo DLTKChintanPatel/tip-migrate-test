@@ -40,6 +40,7 @@ import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonc
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { LoadResultObject } from 'devextreme/common/data';
+import { NcTypeSetupDefectCodeRelation } from '../ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.component';
 
 @Component({
     templateUrl: './ncList.html',
@@ -230,6 +231,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (this.domain.isShopFloorNc && this.domain.externalDomain 
             && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N' 
             && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
+            this.domain.gridStateInfo.listQueryInitiated = !this.domain.previousState.includes("sfenonconformance") ? true : false;
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
         }
 

@@ -1072,16 +1072,15 @@ export class GtProcessCommonController extends BaseComponentController {
             'businessUnit': this.userData.businessUnit
         };
         if (this.processReport.reportOption == "currentToolNumber") {
-            const headerRow = this.domain.gridStateInfo?.selectedHeaderRow;
-            const matchedRow = this.domain.gridStateInfo.allSelectedRows?.find(row => row.rowIndex == headerRow?.rowIndex);
+            // For current tool printing, use the header row directly
+            const headerRowData = this.domain.gridStateInfo?.selectedHeaderRow?.rowData;
             params.toolNumList = [];
-            if(matchedRow?.rowData.toolNum)
-            {  
-                params.toolNumList.push(matchedRow?.rowData.toolNum);
+            if(headerRowData?.toolNum) {  
+                params.toolNumList.push(headerRowData.toolNum);
             }
             params.gtsnList = [];
-            if(matchedRow?.rowData.gtsn){
-                params.gtsnList.push(this.domain.gtSelectRow.gtsn);
+            if(headerRowData?.gtsn){
+                params.gtsnList.push(headerRowData.gtsn);
             }
             return params;
         } else if (this.processReport.reportOption == "selectedToolNumbers") {
