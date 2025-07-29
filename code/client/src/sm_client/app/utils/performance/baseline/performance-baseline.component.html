@@ -1,0 +1,82 @@
+<div class="performance-baseline-container">
+  <div class="panel panel-primary">
+    <div class="panel-heading">
+      <h3 class="panel-title">Performance Baseline Testing</h3>
+    </div>
+    <div class="panel-body">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="moduleSelect">Module to Test:</label>
+            <select id="moduleSelect" class="form-control" [(ngModel)]="selectedModule">
+              <option *ngFor="let module of availableModules" [value]="module.value">
+                {{module.text}}
+              </option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="testModeSelect">Test Mode:</label>
+            <select id="testModeSelect" class="form-control" [(ngModel)]="testMode">
+              <option *ngFor="let mode of availableTestModes" [value]="mode.value">
+                {{mode.text}}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <button class="btn btn-primary" (click)="runBaselineTests()" [disabled]="runningTest">
+            <span *ngIf="runningTest"><i class="fa fa-spinner fa-spin"></i> Running tests...</span>
+            <span *ngIf="!runningTest">Run Baseline Tests</span>
+          </button>
+        </div>
+      </div>
+      
+      <div class="row" *ngIf="testResults.length > 0">
+        <div class="col-md-12">
+          <h4>Test Results for {{getModuleText()}} Module</h4>
+          <table class="table table-striped table-bordered">
+            <thead>
+              <tr>
+                <th>Component/Input</th>
+                <th>Response Time (ms)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let result of testResults" [class]="result.value > 150 ? 'danger' : result.value > 100 ? 'warning' : 'success'">
+                <td>{{result.name}}</td>
+                <td>{{result.value}}</td>
+                <td>
+                  <span *ngIf="result.value > 150" class="label label-danger">Poor</span>
+                  <span *ngIf="result.value <= 150 && result.value > 100" class="label label-warning">Acceptable</span>
+                  <span *ngIf="result.value <= 100" class="label label-success">Good</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <div class="row" *ngIf="reportText">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Performance Report</h3>
+              <button class="btn btn-sm btn-default pull-right" (click)="saveReport()" style="margin-top: -20px;">
+                <i class="fa fa-download"></i> Save Report
+              </button>
+            </div>
+            <div class="panel-body">
+              <pre style="max-height: 400px; overflow-y: auto;">{{reportText}}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
