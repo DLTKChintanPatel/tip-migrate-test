@@ -383,6 +383,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
 
     clickWorkOrderOkFunction() {
         let selectedRecord = this.multiSelect? this.findFormGridComponent.getSelectedRows() : this.findFormGridComponent.getSelectedRows()[0];
+        this.findFormComponent.hideFindForm();
         if (this.context === 'child') {
             this.onChildOkClicked.emit(selectedRecord);
         } else if (this.context === 'parent') {
@@ -394,13 +395,12 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
                 this.onOkClicked.emit(selectedRecord);
             }
         }
-        
-        this.findFormComponent.hideFindForm();
     }
 
     workOrderGridClickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
+
     }
 
     clearFields() {

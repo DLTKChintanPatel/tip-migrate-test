@@ -164,8 +164,8 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
 
 
     caTaskPlanTemplateGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     caTaskPlanTemplateGridClickCancel() {

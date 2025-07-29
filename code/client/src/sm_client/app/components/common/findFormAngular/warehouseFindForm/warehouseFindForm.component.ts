@@ -104,8 +104,8 @@ export class WarehouseFindFormComponent implements OnInit {
     }
 
     warehouseGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     warehouseGridClickCancel() {

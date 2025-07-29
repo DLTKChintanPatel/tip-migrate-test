@@ -100,13 +100,13 @@ export class CriticalityCodeFindFormComponent implements OnInit {
     }
 
 	clickCriticalityCodeOkFunction() {
-		this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+		this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     criticalityCodeGridClickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
     }
 
     clearFields() {

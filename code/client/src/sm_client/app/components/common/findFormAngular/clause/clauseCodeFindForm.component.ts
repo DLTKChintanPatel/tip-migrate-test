@@ -111,8 +111,8 @@ export class ClauseIdFindFormComponent implements OnInit {
     }
 
     clauseIdGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     clauseIdGridClickCancel() {

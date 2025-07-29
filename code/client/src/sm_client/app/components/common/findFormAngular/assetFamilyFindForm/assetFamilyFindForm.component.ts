@@ -89,8 +89,8 @@ export class AssetFamilyFindFormComponent implements OnInit {
     }
 
     clickAssetFamilyOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     assetFamilyGridClickCancel() {

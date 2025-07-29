@@ -83,8 +83,8 @@ export class CountryCodeFindFormComponent implements OnInit {
     }
 
     countryCodeGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     countryCodeGridClickCancel() {

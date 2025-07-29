@@ -140,8 +140,8 @@ export class CaCodeFindFormComponent implements OnInit {
     }
 
     caCodeClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     caCodeClickCancel() {

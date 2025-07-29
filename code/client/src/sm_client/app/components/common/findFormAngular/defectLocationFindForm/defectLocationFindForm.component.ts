@@ -99,8 +99,8 @@ export class DefectLocationFindFormComponent implements OnInit {
     }
 
     defectLocationGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     clickCancel() {

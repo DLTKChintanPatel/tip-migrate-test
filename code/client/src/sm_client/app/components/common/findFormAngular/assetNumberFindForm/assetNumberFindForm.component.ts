@@ -434,8 +434,8 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             "selectedRows": this.selectedRows,
             "multiSelect": this.multiSelect
         }
-        this.onOkClicked.emit(findFormResponse);
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(findFormResponse);
     }
 
     clickCancel() {

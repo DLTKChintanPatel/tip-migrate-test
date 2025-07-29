@@ -84,8 +84,8 @@ export class BinLocationFindFormComponent implements OnInit {
     }
 
     binLocationClickOk() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     binLocationClickCancel() {
