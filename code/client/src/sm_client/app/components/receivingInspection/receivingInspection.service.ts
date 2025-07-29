@@ -41,6 +41,8 @@ import { Observable } from "rxjs";
 import { RiCustomDataGetResponseDTO } from "../../common/dataservice/dto/riCustomDataGetResponseDTO.model";
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
 import { CombineAttachmentResponseDTO } from "../../common/dataservice/dto/combineAttachmentResponseDTO.model";
+import { SiPwAdminResponseDTO } from "../../common/dataservice/dto/siPwAdminResponseDTO.model";
+import { RiPwadminResponseDTO } from "../../common/dataservice/dto/riPwadminResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -73,8 +75,7 @@ export class ReceivingInspectionService {
         return this.angularDataService.getRiInstructionMemoText(params).pipe(map(response => response.body));
     }
 
-    getRIIdent(params: RIIdentificationRequestDTO) {
-        
+    getRIIdent(params: RIIdentificationRequestDTO): Observable<RIIdentificationRecordDTO> {
         return this.angularDataService.getRIIdent(params).pipe(map(response => response.body));
     }
 
@@ -150,9 +151,8 @@ export class ReceivingInspectionService {
        return this.angularDataService.validateInspectionCompleteForInventoryList(params).pipe(map(response => response.body));
     }
 
-    getRiPwAdmin (params: pwAdminRequestDTO) {
-      
-       return this.angularDataService.getRiPwAdmin(params).pipe(map(response => response.body));
+    getRiPwAdmin (params: pwAdminRequestDTO): Observable<RiPwadminResponseDTO> {
+        return this.angularDataService.getRiPwAdmin(params).pipe(map(response => response.body));
     }
 
     getItemMaster(params: ItemMasterRequestDTO) {
@@ -184,7 +184,7 @@ export class ReceivingInspectionService {
         return this.angularDataService.getSIConfig(params).pipe(map(response => response.body));
     }
 
-    getSiPwAdmin(params: pwAdminRequestDTO) {
+    getSiPwAdmin(params: pwAdminRequestDTO): Observable<SiPwAdminResponseDTO> {
         return this.angularDataService.getSiPwAdmin(params).pipe(map(response => response.body));
     }
 

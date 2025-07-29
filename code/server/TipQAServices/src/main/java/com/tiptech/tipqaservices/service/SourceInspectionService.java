@@ -67,6 +67,8 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeDTO;
 import com.tiptech.tipqaservices.dto.DmWhereUsedDTO;
@@ -390,14 +392,18 @@ public class SourceInspectionService {
             errSet.add(siConfig.getSrStatusPrevent3());
         }
 
-        if(warnSet.size() > 0 || errSet.size() > 0) {
+        if(!StringHelper.isNullorEmpty(supplierStatus) && (!warnSet.isEmpty() || !errSet.isEmpty())) {
             if (errSet.contains(supplierStatus)) {
                 StringBuilder sb = new StringBuilder(121);
-                if (siConfig.getDfltContact1() != null && siConfig.getDfltContact1().length() > 0) {
+                sb.append(PropertyUtil.getString("SUPPLIER_STATUS_IS_CURRENTLY_X").replace("%1%", supplierStatus))
+                        .append(" ")
+                        .append(PropertyUtil.getString("INSPECTION_IS_NOT_ALLOWED"));
+                if(siConfig.getDfltContact1() != null && !siConfig.getDfltContact1().isEmpty()) {
+                    sb.append(("\n"));
                     sb.append(siConfig.getDfltContact1());
                 }
-                if (siConfig.getDfltContact2() != null && siConfig.getDfltContact2().length() > 0) {
-                    sb.append((sb.length() > 0 ? " " : ""));
+                if(siConfig.getDfltContact2() != null && !siConfig.getDfltContact2().isEmpty()) {
+                    sb.append(("\n"));
                     sb.append(siConfig.getDfltContact2());
                 }
                 response.setMessage(sb.toString());

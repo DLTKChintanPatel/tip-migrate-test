@@ -50,7 +50,8 @@ import { RICriteriaRequestDTO } from '../../common/dataservice/dto/rICriteriaReq
 import { ReceivingInspectionListService } from './receivingInspectionList/receivingInspectionList.service';
 import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { isNullOrUndefined } from '../../utils/objectUtils';
-import { map } from 'rxjs/operators';
+import { RiSkipLotRequestDTO } from '../../common/dataservice/dto/riSkipLotRequestDTO.model';
+
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -73,7 +74,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     keyDataModifiedRow: any;
     keyDataSavedRow: any;
     keyDataGridConfig: TipGridConfig<RiTransactDTO>;
-    thisContext: any;
+    thisContext: ReceivingInspection;
     receivingInspectionModifyKeyResultRowData: any[];
     documentReversalAskComments: boolean;
     documentReversalCommentModel: string;
@@ -206,12 +207,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, 'LOAD_CRITERIA_BEFORE_INITIATE', () => {
-            console.log("🔵 [Main] LOAD_CRITERIA_BEFORE_INITIATE event received", {
-                timestamp: new Date().toISOString(),
-                isInitiationStarted: this.domain.isInitiationStarted,
-                component: "receivingInspection.component"
-            });
-            
             // BUGFIX: Server Environment Race Condition Fix
             // On server environments, there's a timing issue where isInitiationStarted flag gets reset to false
             // between when it's set by the child component and when handlePreviewCriteria() checks it.
@@ -219,7 +214,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             // resulting in missing 'initialize' and 'autoChangeStatusToStarted' parameters in the API call.
             // Reinforcing the flag here ensures it stays true throughout the criteria loading process.
             this.domain.isInitiationStarted = true;
-            console.log("🛡️ [Main] Reinforced isInitiationStarted = true to prevent server timing race condition");
             
             this.updateIdentificationTabFieldsAndHideModal();
             this.previewCriteriaFields = lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord);
@@ -391,13 +385,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             (this.domain.isPendingInitialization))) && 
             this.domain.modifiedRiIdentRec && 
             this.domain.modifiedRiIdentRec.riRecord) {
-            
-            console.log("Reverting status from S to W on cancel using riReverseRiRecord");
-            console.log("Cancel conditions: isInitiationCanceled=", this.domain.isInitiationCanceled, 
-                       "isPendingInitialization=", this.domain.isPendingInitialization, 
-                       "recordIsEdited=", this.domain.recordIsEdited,
-                       "inspStatus=", this.domain.modifiedRiIdentRec?.riRecord?.inspStatus);
-            
             // Call the existing reverseRiRecord API
             let params = {
                 risn: this.domain.modifiedRiIdentRec.riRecord.risn,
@@ -449,25 +436,21 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openInitiationModal() {
-        this.lockRiRecord(this.domain.currentSelectedRI.risn).then(data => {
+        this.lockRiRecord(this.domain.currentSelectedRI.risn).then(lockRecordResult => {
             if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
                 if (this.tipShardService.stateInfoService.getCurrentState().includes('receivinginspectionlist')) {
-                    let params: any = {};
+                    let params: RIIdentificationRequestDTO = {};
                     params.risn = this.domain.currentSelectedRI.risn;
                     params.businessUnit = this.userData.businessUnit;
-                    this.receivingInspectionService.getRIIdent(params).subscribe(result => {
-                        $log.info("getRIIdent results: ", result);
-                        let data = result;
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
+                    this.receivingInspectionService.getRIIdent(params).subscribe(identificationData => {
+                        if (identificationData.message) {
+                            this.warningMessage = this.getVariMessage(identificationData.message);
                             this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            let riRecord = data.riRecord;
-                            // riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
-                            // riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
+                            let riRecord = identificationData.riRecord;
                             riRecord.dateInsp = riRecord.dateInsp ? riRecord.dateInsp : null;
                             riRecord.dateCreated = riRecord.dateCreated ? riRecord.dateCreated : null;
-                            this.domain.riIdentRec = data;
+                            this.domain.riIdentRec = identificationData;
                             if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
                                 // this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                             }
@@ -484,7 +467,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.domain.riInitiationModal.loadComponent().then((element)=>{
                     element.openRIInitiationModal();
                 })
-            } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+            } else if (objectIsEmpty(lockRecordResult) || (lockRecordResult.isLocked && lockRecordResult.lockedBy != this.userData.loginId)) {
                 this.tipShardService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -495,7 +478,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     updateSiSerialList(data) {
-        $log.info("updateSiSerialList");
         this.transactList = lodash.cloneDeep(data);
         this.saveRITransactList(true, true).then((res: any) => {
             if (res.yes) {
@@ -630,7 +612,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     paramsForRefetchingRiIdent.risn = self.domain.currentSelectedRI.risn;
                     paramsForRefetchingRiIdent.businessUnit = self.userData.businessUnit;
                     self.receivingInspectionService.getRIIdent(paramsForRefetchingRiIdent).subscribe(data => {
-                        $log.info("getRIIdent results: ", data);
                         if (data.message) {
                             self.warningMessage = self.getVariMessage(data.message);
                             //angular.element('#warningMessRiIdent').modal('show');
@@ -735,7 +716,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             "overwriteRiData":          true
         };
         this.saveFunction = this.RIInitiationClickOK;
-        console.log("Here are the initiationData ====>", this.domain.initiationData);
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
             if (data.message) {
                 if (data.message == 'RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART') {
@@ -745,7 +725,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         } else {
                             this.skipUsingCertifiedSupPart = true;
                             // CRITICAL FIX: Save criteria before auto-completion by calling saveChanges directly
-                            console.log('🔧 [DEBUG] Auto-completion calling saveChanges() - certified part path');
                             this.saveChanges();
                             // Use setTimeout to ensure save completes before auto-completion
                             setTimeout(() => {
@@ -764,7 +743,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                             this.skipUsingSourceInspection = true;
                             this.sourceInspectionUsed = sourceInspection;
                             // CRITICAL FIX: Save criteria before auto-completion by calling saveChanges directly
-                            console.log('🔧 [DEBUG] Auto-completion calling saveChanges() - source inspection path');
                             this.saveChanges();
                             // Use setTimeout to ensure save completes before auto-completion
                             setTimeout(() => {
@@ -936,7 +914,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     doSkipLot(params, useCashedParam = true) {
-        let params_ = {
+        let params_: RiSkipLotRequestDTO = {
             ...this.domain.initiationData
         };
         if (!useCashedParam) {
@@ -956,16 +934,13 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         if(this.domain.modifiedRiIdentRec?.userAcceptedWarnings &&  this.domain.modifiedRiIdentRec.userAcceptedWarnings.length > 0){
             params_.userAcceptedWarnings = this.domain.modifiedRiIdentRec.userAcceptedWarnings;
         }
-        console.log("doSkipLot params: ", params_);
         this.domain.skipLotParamsCashed = params_;
         this.receivingInspectionService.skipRiInspect(params_).subscribe(result => {
-            $log.info("skipRiInspect result: ", result);
             let data = result;
             if (data.message) {
                 this.performNextStep = this.doSkipLot;
                 this.handleValidationErrors(data.message);
             } else {
-                //angular.element('#riskiplotmodal').modal('hide');
                 this.domain.riSkipLotModal.loadComponent().then((element)=> {
                     element.updateDmWhereUsedList();
                     element.hideModal();
@@ -1014,12 +989,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     handlePreviewCriteria() {
-        console.log("🟡 [Main] handlePreviewCriteria() called", {
-            timestamp: new Date().toISOString(),
-            isInitiationStarted: this.domain.isInitiationStarted,
-            willAddInitializeParam: this.domain.isInitiationStarted,
-            component: "receivingInspection.component.handlePreviewCriteria"
-        });
 
         let params: RICriteriaRequestDTO = lodash.cloneDeep(this.previewCriteriaFields);
         params.risn = this.domain.currentSelectedRI.risn;
@@ -1058,15 +1027,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     
 
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
-            console.log("🚀 [Main] Calling getRiCriteriaList from handlePreviewCriteria", {
-                timestamp: new Date().toISOString(),
-                params: params,
-                hasInitialize: 'initialize' in params,
-                hasAutoChangeStatus: 'autoChangeStatusToStarted' in params,
-                initializeValue: params.initialize,
-                autoChangeStatusValue: params.autoChangeStatusToStarted
-            });
-            console.log("previewCriteria results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
@@ -1077,8 +1037,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             } else {
                 // Update the record status if returned from server (when auto-changed to "S")
                 if (data.riRecord && this.domain.isInitiationStarted) {
-                    console.log("Updating status from server response: ", data.riRecord.inspStatus);
-                    
                     // Update status in both records
                     if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
                         this.domain.modifiedRiIdentRec.riRecord.inspStatus = data.riRecord.inspStatus;
@@ -1739,7 +1697,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     getEditorConfigClauseNote() {
-        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -1751,7 +1708,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     getEditorConfigLineNotes() {
-        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -1760,7 +1716,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.poLineTextHtmlEditorComponent, editorConfig);
-
     }
 
     getEditorConfigHeaderNotes() {
@@ -1775,10 +1730,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     hideRiInitiationModal() {
-        console.log("🔵 [Main] hideRiInitiationModal() called", {
-            timestamp: new Date().toISOString(),
-            isInitiationStarted: this.domain.isInitiationStarted
-        });
         this.domain.initiationRecordsSavedLocally = false;
         this.domain.riInitiationModal.loadComponent().then((element)=> {
             element.hideModal();
@@ -2011,10 +1962,9 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }
     }
 
-    attemptInitiation() {
+    initiateButtonClicked(): void {
         if(this.domain.currentSelectedRI.inspRequired === "T") {
-            this.domain.requireRiInspection = "T";
-            this.openInitiationModal();
+            this.validateSupplierThenInitiate(true);
         } else {
             this.openInspectionNotRequiredWarningModal();
         }
@@ -2029,11 +1979,23 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         hideModal("#initiateWithoutInspRequired");
     }
 
-    startInitiationProcess(inspReq: boolean = false) {
-        this.domain.requireRiInspection = inspReq ? "T" : "F";
-
+    startInitiationProcess(inspReq: boolean = false): void {
         this.closeInspectionNotRequiredWarningModal();
-        this.openInitiationModal();
+        this.validateSupplierThenInitiate(inspReq);
+    }
+
+    validateSupplierThenInitiate(inspReq: boolean = true): void {
+        this.domain.riInitiationModal.loadComponent().then((element) => {
+            return element.validateSupplierOnInitiateAttempt();
+        }).then(isValid => {
+            if (isValid) {
+                this.domain.requireRiInspection = inspReq ? "T" : "F";
+                this.openInitiationModal();
+            }
+            // If not valid, user already saw error message, just don't open "Set Inspection Parameters" modal
+        }).catch(error => {
+            $log.error('Supplier status validation failed:', error);
+        });
     }
 
     riSelectSIClickOk(siRecord) {
@@ -2065,7 +2027,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         params.risn = this.selectedSIRecord.risn;
         params.businessUnit = this.userData.businessUnit;
         this.receivingInspectionService.getRIIdent(params).subscribe(data => {
-            $log.info("getRIIdent results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2180,7 +2141,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     startInitiation(): void {
         this.domain.isInitiationCompleting = this.domain.isInitiationStarted;
         this.domain.riInitiationModal.loadComponent().then((element)=>{
-            element.validateInitialization(true);
+            element.validateInspectionAndIdentificationParameters("Identification");
         });
     }
 
