@@ -34,6 +34,8 @@ import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types'
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RiRecord } from '../../common/dataservice/domain/riRecord.model';
 import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
+import { RiPwadmin } from '../../common/dataservice/domain/riPwadmin.model';
+import { UserData } from '../../common/user/user';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -70,15 +72,17 @@ export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
     beginningSn?: string;
     configCreated?: string;
 }
+
 @Injectable({
-    providedIn: 'root',
-  })
+    providedIn: 'root'
+})
 export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInspectionRecordDTO, ReceivingInspectionDomainEventTypes > implements DomainInterface{
     stateToReturn: string;
     sessionSn: number;
     isScreenReadOnly: boolean;
     riSetup: RiSetup;
-    riPwAdmin:any;
+    riPwAdmin: RiPwadmin; // SI
+    riPwadmin: RiPwadmin; // RI
     allowViewEditInspections: boolean;
     lockedSn:number;
     uiLayout: any;
@@ -98,13 +102,11 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     drawRedBorderRiIdent: any;
     customElementData: any;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    
     displayLabelID: any;
-    savedDataConfirmMsgs: any;
+    savedDataConfirmMsgs: string[][];
     suffixFocusId: string;
     readOnlyRiRecord:boolean;
     startMs:any;
-    riPwadmin:any;
     recordLockStatusMessage: string;
     lockedByOther:boolean;
     focusId: string;
@@ -114,7 +116,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     skipLotParamsCashed: any;
     associatedSubtiersIndices: any[];
     qfQuery: QueryBuilderQueryType;
-    userData: any;
+    userData: UserData;
     tipEmailReportComponent: TipEmailReportComponent;
     riListForDownload: ReceivingInspectionRecordDTO[];
     updateRiSetup: () => void;
@@ -193,7 +195,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         super();
         this.isScreenReadOnly = true;
         this.riSetup = {};
-        this.riPwAdmin = {};
         this.riFirstArticle = {};
         this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
@@ -208,15 +209,15 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any): void {
+    onBusinessUnitUpdated(userData: UserData): void {
         this.setUserData(userData)
     }
 
-    setUserData(userData: any): void {
+    setUserData(userData: UserData): void {
         this.userData = userData;
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(userData: UserData): boolean {
         return (!userData || !this.userData || this.userData.businessUnit !== userData.businessUnit)
     }
 
@@ -352,7 +353,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.riSetup = riSetup;
     }
 
-    setRiPwAdmin(riPwAdmin) {
+    setRiPwAdmin(riPwAdmin: RiPwadmin) {
         this.riPwAdmin = riPwAdmin;
         this.allowViewEditInspections = riPwAdmin.allowViewEditInspections == 'T' ? true : false;
     }
