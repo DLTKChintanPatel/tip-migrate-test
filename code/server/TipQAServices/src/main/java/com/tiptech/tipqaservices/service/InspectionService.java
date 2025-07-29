@@ -4324,7 +4324,11 @@ public class InspectionService {
             //Can not have mixed inspections
             if (ipRec.getReinspect().equals("T") && overlap.size() != serialList.size()) {
                 warning.setDuplicateWarning("SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION");
-                warning.setReinspectionWarnData(overlap);
+                List<String> nonOverlapping = serialList.stream()
+                        .map(SerialDTO::getSerialNum)
+                        .filter(serial -> !overlap.contains(serial))
+                        .collect(Collectors.toList());
+                warning.setReinspectionWarnData(nonOverlapping);
             }
 
             //Can not inspect already inspected tracable elements
