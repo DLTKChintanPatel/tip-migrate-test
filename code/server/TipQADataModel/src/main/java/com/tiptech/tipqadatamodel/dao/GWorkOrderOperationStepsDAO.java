@@ -5,6 +5,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.FindFormGWorkOrderOperationStepsDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -247,16 +248,19 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
     }
 
     public void updateTotalRunHoursForWoOpSteps(List<String> woList, String businessUnit) {
-        StringBuilder sql = getRunHoursUpdateSQL();
+        List<String> woListWithQuote = new ArrayList<>();
+        for (String workOrder : woList) {
+            woListWithQuote.add(StringHelper.stringToSQLString(workOrder));
+        }
+        StringBuilder sql = getRunHoursUpdateSQL(woListWithQuote);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("woList", woList);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
     }
 
-    public StringBuilder getRunHoursUpdateSQL() {
+    public StringBuilder getRunHoursUpdateSQL(List<String> woListWithQuote) {
         StringBuilder sql = new StringBuilder(1024);
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append(" UPDATE G_WORK_ORDER_OPERATION_STEPS ");
@@ -267,13 +271,15 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ");
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_HOURS > 0 \n");
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('A', 'W') \n");
-            sql.append(" AND G_WORK_ORDERS.WORK_ORDER in (:woList) AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit");
+            sql.append(" AND " + getInClause("G_WORK_ORDERS.WORK_ORDER", woListWithQuote));
+            sql.append(" AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit");
         } else {
             sql.append(" UPDATE (SELECT G_WORK_ORDER_OPERATION_STEPS.*, G_WORK_ORDERS.* FROM G_WORK_ORDER_OPERATION_STEPS JOIN G_WORK_ORDERS \n");
             sql.append(" ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND \n");
             sql.append(" G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_HOURS > 0 \n");
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('A', 'W') \n");
-            sql.append(" AND G_WORK_ORDERS.WORK_ORDER in (:woList) AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit ) ");
+            sql.append(" AND " + getInClause("G_WORK_ORDERS.WORK_ORDER", woListWithQuote));
+            sql.append(" AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit ) ");
             sql.append(" SET TOTAL_RUN_HOURS = (ORDER_QTY * OPERATION_HOURS)");
         }
         return sql;
