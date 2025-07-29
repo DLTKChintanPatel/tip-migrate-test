@@ -103,10 +103,9 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
             this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
             this.queryData();
-        } else if (this.domain.lastQuery) {
+        } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
+            this.queryArg.autoLoad = false;
             this.queryData(this.domain.lastQuery);
-        } else {
-            this.refreshList();
         }
     }
 
@@ -119,7 +118,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             "mode": 'row'
         };
         gridConfig.toolbar = this.gridListHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, () => this.openPivotGrid()));
         return gridConfig;
     }
@@ -186,13 +185,11 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
 
     refreshList() {
         if (this.domain.lastQuery) {
+            this.queryArg.autoLoad = false;
             this.queryData(this.domain.lastQuery);
         }
     }
 
-    refreshData() {
-        this.refreshList();
-    }
 
     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
         return {

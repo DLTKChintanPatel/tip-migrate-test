@@ -1175,7 +1175,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.selectedCriteria = selectedRowsData[0] ?? {};
             this.loadInspectionData();
         } else if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && selectedRowsData.length > 0) {
-            let currentRow = this.domain.RICriteriaListData.indexOf( selectedRowsData[0]);
+            let currentRow = this.domain.RICriteriaListData.findIndex(row => row.riNumResultPk === selectedRowsData[0].riNumResultPk);
             if ((currentRow != this.domain.selectedCriteriaIndex || this.firstLoad) && currentRow != -1) {
                 this.checkSkill(selectedRowsData[0]);
                 this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
@@ -1183,7 +1183,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 this.loadInspectionData();
             }
         } else if (selectedRowsData.length > 0) {
-            let futureRowIndex = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
+            let futureRowIndex = this.domain.RICriteriaListData.findIndex(row => row.riNumResultPk === selectedRowsData[0].riNumResultPk);
             if (futureRowIndex != this.domain.selectedCriteriaIndex) {
                 if (this.domain.selectedCriteria.riResultPk != this.domain.RICriteriaListData[futureRowIndex].riResultPk
                     && this.domain.selectedCriteria.critCode != this.domain.RICriteriaListData[futureRowIndex].critCode
@@ -1199,7 +1199,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         setTimeout(() => {
                             this.handlingSelection = false;
                             if (isSaved) {
-                                let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
+                                let currentRow = this.domain.RICriteriaListData.findIndex(row => row.riNumResultPk === selectedRowsData[0].riNumResultPk);
                                 this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
                                 this.domain.selectedCriteriaIndex = currentRow;
                                 this.changeSelectedRow();
@@ -1216,7 +1216,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.validateSingleRow(this.domain.selectedCriteria).then(data => {
                         $log.info("data: ", data);
                         if (data == true) {
-                            let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
+                            let currentRow = this.domain.RICriteriaListData.findIndex(row => row.riNumResultPk === selectedRowsData[0].riNumResultPk);
                             this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
                             if (currentRow != this.domain.selectedCriteriaIndex && currentRow != -1) {
                                 this.domain.selectedCriteriaIndex = currentRow;
@@ -2575,7 +2575,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         //Duplicate SN Check on Crit
         return new Promise((resolve, reject) => {
             this.riInspectInspectWarningData = [];
-            if (this.inspectionData.riRecord.isSerialized == true) {
+            const riRecord = this.inspectionData?.riRecord || this.domain.riIdentRec?.riRecord;
+            if (riRecord.isSerialized == true) {
                 if (this.domain.RICriteriaListData.length > 2) {
                     for (var i = 0; i <= this.domain.RICriteriaListData.length - 1; i++) {
                         for (var a = 1; a < this.domain.RICriteriaListData.length - 1; a++) {
