@@ -2688,7 +2688,10 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             "isRequiredIconVisible": false,
             "isLookupIconVisible": false,
             "isNullIconVisible": false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "maxlength": 23,
+            "floatLen": 8,
+            "integerLen": 14
         },
         ];
 
@@ -3053,6 +3056,12 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             elementToView.isFlowOverIconDisabled = !this.userData.isWebAdmin || this.itemmasteruiconfigdomain.viewOnly;
         }
 
+        if(elementToView.elementType === 'number') {
+            elementToView.maxlength = 23;
+            elementToView.floatLen = 8;
+            elementToView.integerLen = 14;
+        }
+
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
@@ -3249,7 +3258,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(this.customElementData[data.elementId]);
+                            data.numberValue = this.customElementData[data.elementId];
                             break;
                         case 'date':
                         case 'datetime':

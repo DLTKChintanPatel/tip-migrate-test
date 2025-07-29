@@ -497,6 +497,11 @@ export class GtMasterCommonController extends BaseComponentController  {
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }
+        if(elementToView.elementType === 'number') {
+            elementToView.maxlength = 23;
+            elementToView.floatLen = 8;
+            elementToView.integerLen = 14;
+        }
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
@@ -642,7 +647,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(this.customElementData[key]);
+                            data.numberValue = this.customElementData[key];
                             break;
                         case 'date':
                         case 'datetime':

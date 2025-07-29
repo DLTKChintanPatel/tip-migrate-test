@@ -58,19 +58,19 @@
       </column>
     </property>
     <property name="quantity" type="big_decimal">
-      <column name="QUANTITY" precision="14" scale="4">
+      <column name="QUANTITY" precision="22" scale="8">
         <comment>Quantity: A numeric value to indicate a specific number of items. For example, The quantity of the data code that passed/failed. Or the number of Pieces
                 or Lots.</comment>
       </column>
     </property>
     <property name="qtyReceived" type="big_decimal">
-      <column name="QTY_RECEIVED" precision="14" scale="4"/>
+      <column name="QTY_RECEIVED" precision="22" scale="8"/>
     </property>
     <property name="qtyShipped" type="big_decimal">
-      <column name="QTY_SHIPPED" precision="14" scale="4"/>
+      <column name="QTY_SHIPPED" precision="22" scale="8"/>
     </property>
     <property name="qtyInWip" type="big_decimal">
-      <column name="QTY_IN_WIP" precision="14" scale="4"/>
+      <column name="QTY_IN_WIP" precision="22" scale="8"/>
     </property>
     <property name="dateModified" type="timestamp">
       <column length="7" name="DATE_MODIFIED" not-null="true">

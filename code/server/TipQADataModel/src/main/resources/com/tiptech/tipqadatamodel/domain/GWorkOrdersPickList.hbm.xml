@@ -16,7 +16,7 @@
             </column>
         </property>
         <property name="picklistSeqNo" type="big_decimal">
-            <column name="PICKLIST_SEQ_NO" not-null="true" precision="14" scale="4">
+            <column name="PICKLIST_SEQ_NO" not-null="true" precision="2" scale="8">
                 <comment>Unique numeric identifier for each work order pick list record. This number is supplied from the host system.</comment>
             </column>
         </property>
@@ -67,12 +67,12 @@
             </column>
         </property>
         <property name="qtyRequired" type="big_decimal">
-            <column name="QTY_REQUIRED" precision="14" scale="4">
+            <column name="QTY_REQUIRED" precision="22" scale="8">
                 <comment>Total Quantity Required.</comment>
             </column>
         </property>
         <property name="qtyIssued" type="big_decimal">
-            <column name="QTY_ISSUED" precision="14" scale="4">
+            <column name="QTY_ISSUED" precision="2" scale="8">
                 <comment>Issue Quantity total to Date.</comment>
             </column>
         </property>

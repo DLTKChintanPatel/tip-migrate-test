@@ -203,7 +203,7 @@
       </column>
     </property>
     <property name="quantity" type="big_decimal">
-      <column name="QUANTITY" precision="14" scale="4">
+      <column name="QUANTITY" precision="22" scale="8">
         <comment>Quantity: A numeric value to indicate a specific number of items. For example, The quantity of the data code that passed/failed. Or the number of Pieces
                 or Lots.</comment>
       </column>
@@ -221,7 +221,7 @@
       </column>
     </property>
     <property name="quantityCount" type="big_decimal">
-      <column name="QUANTITY_COUNT" precision="14" scale="4">
+      <column name="QUANTITY_COUNT" precision="22" scale="8">
         <comment>Quantity count. Quantity Count is used as an internal counter for Specific Criteria in IP and RI. When Quantity count equals or exceeds the value in the
                 field Quantity, then the specific criteria may be used in an Inspection.</comment>
       </column>

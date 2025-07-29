@@ -14,7 +14,7 @@
             </column>
         </property>
         <property name="numberValue" type="big_decimal">
-            <column name="NUMBER_VALUE" precision="14" scale="4">
+            <column name="NUMBER_VALUE" precision="22" scale="8">
                 <comment>Store data segment number value</comment>
             </column>
         </property>

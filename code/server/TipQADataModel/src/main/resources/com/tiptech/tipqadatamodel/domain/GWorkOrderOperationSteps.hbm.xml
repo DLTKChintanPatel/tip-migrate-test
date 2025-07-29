@@ -149,16 +149,16 @@
       <column length="1" name="OP_CONTROL_OSP" not-null="true" default="'F'"/>
     </property>
     <property name="qtyAccepted" type="big_decimal">
-      <column name="QTY_ACCEPTED" precision="14" scale="4"/>
+      <column name="QTY_ACCEPTED" precision="2" scale="8"/>
     </property>
     <property name="qtyScrap" type="big_decimal">
-      <column name="QTY_SCRAP" precision="14" scale="4"/>
+      <column name="QTY_SCRAP" precision="22" scale="8"/>
     </property>
     <property name="qtyNcr" type="big_decimal">
-      <column name="QTY_NCR" precision="14" scale="4"/>
+      <column name="QTY_NCR" precision="22" scale="8"/>
     </property>
     <property name="qtyMfg" type="big_decimal">
-      <column name="QTY_MFG" precision="14" scale="4"/>
+      <column name="QTY_MFG" precision="22" scale="8"/>
     </property>
     <property name="opcodeRevision" type="long">
       <column name="OPCODE_REVISION" not-null="true" precision="10" scale="0"/>
@@ -207,7 +207,7 @@
       </column>
     </property>
     <property name="stepQty" type="big_decimal">
-      <column name="STEP_QTY" precision="14" scale="4">
+      <column name="STEP_QTY" precision="22" scale="8">
         <comment>Step Quantity: The quantity assigned for this step.</comment>
       </column>
     </property>

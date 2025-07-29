@@ -144,7 +144,7 @@
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel">{{vari[0].QUANTITY}}</label><span class="required">*</span>
-                            <input type="text" validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="4" class="form-control" id="quantity" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.quantity"
+                            <input type="text" validate-number makeValidFloatingPointData [integerLen]="14" [floatLen]="8" maxlength="23" class="form-control" id="quantity" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.quantity"
                             [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
                             (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:12')" >
                         </div>
@@ -152,7 +152,7 @@
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel">{{vari[0].QUANTITY_RECEIVED}}</label>
-                            <input id='repairOrderFormView11' type="text" validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="4" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.qtyReceived"
+                            <input id='repairOrderFormView11' type="text" validate-number makeValidFloatingPointData [integerLen]="14" [floatLen]="8" maxlength="23" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.qtyReceived"
                             [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
                             (focus)="helpModalListener(vari[0].QUANTITY_RECEIVED, 'Quantity_Received', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:13')" >
                         </div>
@@ -162,7 +162,7 @@
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel">{{vari[0].QUANTITY_SHIPPED}}</label>
-                            <input id='repairOrderFormView12' type="text" validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="4" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.qtyShipped"
+                            <input id='repairOrderFormView12' type="text" validate-number makeValidFloatingPointData [integerLen]="14" [floatLen]="8" maxlength="23" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.qtyShipped"
                             [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
                             (focus)="helpModalListener(vari[0].QUANTITY_SHIPPED, 'Quantity_Shipped', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:14')" >
                         </div>
@@ -170,7 +170,7 @@
                     <div class="col-md-4 col-sm-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel">{{vari[0].QUANTITY_IN_WIP}}</label>
-                            <input id='repairOrderFormView13' type="text" validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="4" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.qtyInWip"
+                            <input id='repairOrderFormView13' type="text" validate-number makeValidFloatingPointData [integerLen]="14" [floatLen]="8" maxlength="23" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [(ngModel)]="record.qtyInWip"
                             [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
                             (focus)="helpModalListener(vari[0].QUANTITY_IN_WIP, 'Quantity_WIP', '82d765a4f5a0d331c76fc3802be5a4035ac6fbceaa3f73856cee56386a543eef:15')" >
                         </div>

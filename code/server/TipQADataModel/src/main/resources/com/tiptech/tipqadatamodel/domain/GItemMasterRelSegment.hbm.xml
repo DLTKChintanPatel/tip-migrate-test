@@ -25,31 +25,31 @@
             <column name="R_STATUS" length="1" not-null="true" default="'A'" />
         </property>
         <property name="intervalHours" type="big_decimal">
-            <column name="INTERVAL_HOURS" precision="14" scale="4" not-null="true"  default="0"/>
+            <column name="INTERVAL_HOURS" precision="22" scale="8" not-null="true"  default="0"/>
         </property>
         <property name="intervalHoursWarn" type="big_decimal">
-            <column name="INTERVAL_HOURS_WARN" precision="14" scale="4" not-null="true"  default="0"/>
+            <column name="INTERVAL_HOURS_WARN" precision="22" scale="8" not-null="true"  default="0"/>
         </property>
         <property name="lifeLimitHours" type="big_decimal">
-            <column name="LIFE_LIMIT_HOURS" precision="14" scale="4" not-null="true"  default="0"/>
+            <column name="LIFE_LIMIT_HOURS" precision="22" scale="8" not-null="true"  default="0"/>
         </property>
         <property name="lifeHoursWarn" type="big_decimal">
-            <column name="LIFE_HOURS_WARN" precision="14" scale="4" not-null="true"  default="0"/>
+            <column name="LIFE_HOURS_WARN" precision="22" scale="8" not-null="true"  default="0"/>
         </property>
         <property name="intervalUse" type="big_decimal">
-            <column name="INTERVAL_USE" precision="14" scale="4" not-null="true"  default="0"/>
+            <column name="INTERVAL_USE" precision="22" scale="8" not-null="true"  default="0"/>
         </property>
         <property name="intervalUseWarn" type="big_decimal">
-            <column name="INTERVAL_USE_WARN" precision="14" scale="4" not-null="true"  default="0"/>
+            <column name="INTERVAL_USE_WARN" precision="22" scale="8" not-null="true"  default="0"/>
         </property>
         <property name="lifeLimitUse" type="big_decimal">
-            <column name="LIFE_LIMIT_USE" precision="14" scale="4" not-null="true"  default="0"/>
+            <column name="LIFE_LIMIT_USE" precision="22" scale="8" not-null="true"  default="0"/>
         </property>
         <property name="lifeUseWarn" type="big_decimal">
-            <column name="LIFE_USE_WARN" precision="14" scale="4" not-null="true"  default="0"/>
+            <column name="LIFE_USE_WARN" precision="22" scale="8" not-null="true"  default="0"/>
         </property>
         <property name="lifeUse" type="big_decimal">
-            <column name="LIFE_USE" precision="14" scale="4" not-null="true"  default="0"/>
+            <column name="LIFE_USE" precision="22" scale="8" not-null="true"  default="0"/>
         </property>
         <property name="whoModified" type="string">
             <column name="WHO_MODIFIED" length="8" not-null="true" />

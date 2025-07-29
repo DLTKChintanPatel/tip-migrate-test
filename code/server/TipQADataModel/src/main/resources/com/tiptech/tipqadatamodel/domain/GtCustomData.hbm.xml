@@ -13,7 +13,7 @@
             <column name="TEXT_VALUE" length="255"/>
         </property>
         <property name="numberValue" type="big_decimal">
-            <column name="NUMBER_VALUE" precision="14" scale="4"/>
+            <column name="NUMBER_VALUE" precision="22" scale="8"/>
         </property>
         <property name="dateValue" type="timestamp">
             <column name="DATE_VALUE" />

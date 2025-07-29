@@ -26,12 +26,12 @@
       </column>
     </property>
     <property name="interval" type="big_decimal">
-      <column name="INTERVAL" precision="14" scale="4">
+      <column name="INTERVAL" precision="22" scale="8">
         <comment>Interval control interval value</comment>
       </column>
     </property>
     <property name="warnAt" type="big_decimal">
-      <column name="WARN_AT" precision="14" scale="4">
+      <column name="WARN_AT" precision="22" scale="8">
         <comment>Interval control warn at value</comment>
       </column>
     </property>
@@ -39,12 +39,12 @@
       <column length="1" name="LIFE_LIMITED" not-null="true" default="'F'"/>
     </property>
     <property name="lifeLimit" type="big_decimal">
-      <column name="LIFE_LIMIT" precision="14" scale="4">
+      <column name="LIFE_LIMIT" precision="22" scale="8">
         <comment>Interval control life limit value</comment>
       </column>
     </property>
     <property name="lifeLimitWarnAt" type="big_decimal">
-      <column name="LIFE_LIMIT_WARN_AT" precision="14" scale="4">
+      <column name="LIFE_LIMIT_WARN_AT" precision="22" scale="8">
         <comment>Interval control life limit warn at salue</comment>
       </column>
     </property>
