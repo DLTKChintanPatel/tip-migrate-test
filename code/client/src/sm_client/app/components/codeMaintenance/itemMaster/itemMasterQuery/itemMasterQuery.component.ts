@@ -2844,7 +2844,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     routeCodeFindFormGridClickOK(selectedRow) : void {
         if (selectedRow) {
-            this.domain.queryData.routeCodeSn = selectedRow.routeCode;
+            this.domain.queryData.routeCodeSn = selectedRow[0].routeCode;
         }
     }
 
@@ -2899,8 +2899,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     }
 
     partCriticalityFindFormGridClickOK(selectedRow) : void {
-        if (selectedRow && selectedRow.partCriticalityCode) {
-            this.domain.queryData.partCriticalityCode = selectedRow.partCriticalityCode;
+       if (selectedRow && selectedRow[0] && selectedRow[0].partCriticalityCode) {
+            this.domain.queryData.partCriticalityCode = selectedRow[0].partCriticalityCode;
         }
     }
 

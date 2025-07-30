@@ -9114,7 +9114,7 @@ SELECT=Select
 SELECTED_ASSET_NUMBERS=Selected Asset Numbers
 SELECTED_DISP_CODE_NC_CREATION_BUT_NOT_AUTH_TO_CREATE_NC=You have selected a Disposition Code that forces NC Creation but you are not authorized to create NC. Please select a different defect code.
 SELECTED_FILE_TYPE_IS_NOT_ALLOWED_TO_UPLOAD_PLEASE_SELECT_ALLOWED_FILE_TYPES=Selected file type is not allowed to Upload. Please select allowed file types.
-SELECTED_FILE_TYPE_NOT_SUPPORTED_SELECT_PDF_PNG=The selected file type is not supported by the characteristic management tool. Please select a High Quality (.png) or (.pdf) file.
+SELECTED_FILE_TYPE_NOT_SUPPORTED_SELECT_PDF=The selected file type is not supported by the characteristic management tool. Please select a High Quality (.pdf) file.
 SELECTED_PN_TO_BE_UPDATED_IS_TRACEABLE_BY_IIN=The selected Part Number to be updated is Traceable by "Inventory Item Number" Please enter a valid "Inventory Item Number"
 SELECTED_TOOL_NUMBERS=Selected Asset Numbers
 SELECTED_TOOL_TYPE=Selected Asset Type
@@ -10230,7 +10230,6 @@ SUSPENDED=Suspended
 SYSDATE=Sysdate
 SYSTEM=System
 SYSTEMIC=Systemic
-SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE=The %1% is a system generated code. Unable to removeALLOW_USER_TO_EDIT_MANUFACTURING_PLAN_HEADER \= Allow user to edit Manufacturing Plan Header
 SYSTEM_LOT=System Lot
 SYSTEM_LOTS_FROM_HOST=System Lots from Host
 SYSTEM_MANAGED_AFTER_CREATE=System Managed after create
@@ -10381,7 +10380,7 @@ THE_DOCUMENT_HAS_TASKS_INCOMPLETE=The Document cannot be processed from a Status
 THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_OBSOLETE=The Document you are about to view has been marked as Obsolete, would you like to still view this document?
 THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_MARKED_AS_VOID=The Document you are about to view has been marked as Void, would you like to still view this document?
 THE_DOCUMENT_YOU_ARE_ABOUT_TO_VIEW_HAS_BEEN_SUPERSEDED=The Document you are about to view has been Superseded, would you like to still view this document?
-THE_DRAWING_FILE_TYPES_SUPPORTED_ARE_PDF_PNG_JPEG=The drawing file types supported are PDF, PNG and JPEG.
+THE_DRAWING_FILE_TYPES_SUPPORTED_ARE_PDF_PNG_JPEG=The drawing file type supported is PDF only.
 THE_ENTERED_SCORE_IS_TOO_LARGE=The entered score is too large.
 THE_ENTERED_SCORE_IS_TOO_SMALL=The entered score is too small.
 THE_ENTERED_SHELF_LIFE_EXPIRATION_DATE_IS_NOT_VALID=The Entered Shelf Life Expiration Date is not valid.
@@ -12340,4 +12339,6 @@ PRINT_SELECTED_CORRECTIVE_ACTIONS = Print selected Corrective Action(s)
 PRINT_ALL_RECEIVING_INSPECTIONS_IN_QUERY=Print All Receiving Inspections in Current Query
 PRINT_LIST_OF_RECEIVING_INSPECTIONS_IN_QUERY=Print List of Receiving Inspections in Current Query
 PRINT_SELECTED_RECEIVING_INSPECTIONS=Print Selected Receiving Inspection(s)
-IP_PROCESS=IP Process
+DUPLICATE_DROPDOWN_OPTIONS_IN_DATA_SEGMENT = Warning: one or more duplicate entries exist in the "Drop Down Select Options" field. Please review
+IP_PROCESS=IP ProcessSQL_SECURITY_DANGEROUS_CHARACTERS_FOUND_IN_SERVICE_URL=Dangerous characters found in service URL: %1%MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_APPPROVAL_STATUS_UPDATE=One or more Plan Associated Records are in a locked state by another user so the Revision cannot Marked as Ready for Approval.\n\nSYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE=The %1% is a system generated code. Unable to remove record.
+

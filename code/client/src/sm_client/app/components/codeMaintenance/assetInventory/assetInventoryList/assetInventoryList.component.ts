@@ -1,24 +1,25 @@
 // LINT_TAG 7735B2C67431CB657AC41EC30947FC48894BDF1AD270460A8A14D1DCA5AEA353
 'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';;
 import { AssetInventoryListService } from './assetInventoryList.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {AssetInventoryDomain, AssetInventoryEventType} from '../assetInventory.domain';
+import {AssetInventoryDomain} from '../assetInventory.domain';
 import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { AssetInventoryResponseDTO } from '../../../../common/dataservice/dto/assetInventoryResponseDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { dateToFrmtDate, frmtDateDetailedToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
-import { GtMasterDeleteReactivetDTO } from '../../../../common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
 import { AssetInventoryUpdateRequestDTO } from '../../../../common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
 import DataSource from 'devextreme/data/data_source';
+import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
+import { AssetInventoryDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryDTO.model';
 
 @Component({
 	selector: 'asset-inventory-list',
@@ -87,7 +88,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.genericName, this.dataGrid.getGridInstance());
-        this.gridConfig = this.getListGridConfig(this)
+        this.gridConfig = this.getListGridConfig();
     }
 
     ngOnDestroy(): void {
@@ -133,7 +134,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     updateGridRow() {
         let dataGrid = this.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false).then(() => {
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false).then(() => {
             GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex,
                 this.domain.currentSelectedRecord);
             });
@@ -219,10 +220,10 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     applyChanges() {
         if (this.applyToolList.length > 0) {
-            let invDate = frmtDateDetailedToDate(this.dateOfInventory, true);
+            let invDate = dateToFrmtDateDetailedWithoutAmPm(this.dateOfInventory, true);
             let invRefDocDate = dateToFrmtDate(this.dateofAuthorizing);
             this.applyToolList.forEach(rec => {
-                rec.invDate = frmtDateDetailedToDate(rec.invDate, true);
+                rec.invDate = dateToFrmtDateDetailedWithoutAmPm(rec.invDate, true);
                 rec.invRefDocDate = dateToFrmtDate(rec.invRefDocDate);
             });
             let params : AssetInventoryUpdateRequestDTO = {
@@ -235,7 +236,6 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             };
             this.assetInventoryListService.saveUpdateAssetinventory( params )
                 .subscribe( data => {
-                    console.log( 'saveUpdateAssetinventory: ', data );
                     if ( data && data.message ) {
                         let warningMessage = data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -258,33 +258,29 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
     }
 
     removeCurrentRow() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
-                    let params : GtMasterDeleteReactivetDTO = {
-                        "businessUnit": this.userData.businessUnit,
-                        "toolNums":     toolNums,
-                        "isDeleting":   true
-                    };
-
-                    this.assetInventoryListService.deleteReactiveGtMaster(params).subscribe(() => {
-                        this.domain.assetListGridData.splice(this.domain.currentRecordIndex, 1);
-                    });
+        // remove shall only remove the item from UI, not from DB
+        // https://tfs.deltek.com/tfs/Deltek/TIP/_workitems/edit/2410531
+        let warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                // Find the correct index in the full dataset based on the selected record
+                let actualIndex = this.domain.assetListGridData.indexOf(this.domain.currentSelectedRecord);
+                if (actualIndex !== -1) {
+                    this.domain.assetListGridData.splice(actualIndex, 1);
                 }
-            });
+            }
+        });
     }
 
-    addToolRow(data) {
-        let row = {};
+    addToolRow(data: GtMasterResponseDTO) {
+        let row: AssetInventoryDTO = {};
         if (data) {
             row = {
                 "updatedRecord":    "T",
                 "toolNum":          data.toolNum,
                 "toolNumRev":       data.toolNumRev,
                 "toolNumStatus":    data.gtStatusCode,
-                "VNumber":          data.VNumber,
+                "VNumber":          data.vnumber,
                 "location":         data.location,
                 "invDate":          data.invDate,
                 "invRefDoc":        data.invRefDoc,
@@ -332,7 +328,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
         } );
     }
 
-    checkDuplicateTool(data) {
+    checkDuplicateTool(data: GtMasterResponseDTO) {
         let self = this;
         let ok = true;
         this.domain.assetListGridData.forEach(function(key) {
@@ -359,11 +355,11 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
         }
     }
 
-    updateNewRecord(data) {
+    updateNewRecord(data: GtMasterResponseDTO) {
         this.domain.currentSelectedRecord.toolNum = data.toolNum;
         this.domain.currentSelectedRecord.toolNumRev = data.toolNumRev;
         this.domain.currentSelectedRecord.toolNumStatus = data.gtStatusCode;
-        this.domain.currentSelectedRecord.VNumber = data.VNumber;
+        this.domain.currentSelectedRecord.VNumber = data.vnumber;
         this.domain.currentSelectedRecord.location = data.location;
         this.domain.currentSelectedRecord.invDate = data.invDate;
         this.domain.currentSelectedRecord.invRefDoc = data.invRefDoc;
@@ -379,16 +375,17 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
         this.updateGridRow();
     }
 
-    getListGridConfig (self) {
+    getListGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig<AssetInventoryResponseDTO>(this.gridListContainer);
         gridConfig.columns = this.assetInventoryListService.getListGridColumns(this.vari[0], this.domain.queryData.toolOptions);        
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": !this.domain.viewOnly
         };
+
+        let self = this;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            console.log( 'onContentReady', e );
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.assetListGridData.length > 0) {
@@ -398,20 +395,20 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                         e.component.selectRowsByIndexes([0]);
                         self.domain.currentRecordIndex = 0;
                     } else {
-                        e.component.selectRowsByIndexes(self.domain.currentRecordIndex);
+                        e.component.selectRowsByIndexes([self.domain.currentRecordIndex]);
                     }
                 }
                 let filter = e.component.getCombinedFilter();
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
+                self.domain.currentGridResults = (self.domain.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().then(items => {
                         self.domain.currentGridResults = items;
                         if (!self.firstLoad) {
-                            let newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedRecord);
+                            let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
                             if (newCurrentRecordIndex  === -1) {
                                 self.domain.currentRecordIndex = 0;
                                 self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
@@ -420,42 +417,38 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                                 self.domain.currentRecordIndex =  newCurrentRecordIndex;
                             }
                         } else {
-                            this.firstLoad = false;
+                            self.firstLoad = false;
                         }
                     });
                 }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            console.log( 'onSelectionChanged', e );
-            if (e.selectedRowsData && e.selectedRowsData.length > 0 && !this.domain.newRecord) {
+            if (e.selectedRowsData && e.selectedRowsData.length > 0 && !self.domain.newRecord) {
                 self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
                 self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            console.log( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (this.domain.newRecord) {
+                if (self.domain.newRecord) {
                     self.updateGridRow();
                 } else {
-                    this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                    self.domain.currentSelectedRecord = e.data;
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
                 }
             }
         };
         gridConfig.onEditingStart = ( e ) => {
-            console.log( 'onEditingStart', e );
-            if ( this.domain.newRecord ) {
-                e.component.selectRowsByIndexes( [this.domain.currentRecordIndex] );
+            if ( self.domain.newRecord ) {
+                e.component.selectRowsByIndexes( [self.domain.currentRecordIndex] );
                 if (e.data.toolNum != self.domain.currentSelectedRecord.toolNum) {
                     e.cancel = true;
                 }
             }
         };
         gridConfig.onCellClick = ( e ) => {
-            console.log( 'onCellClick', e );
-            if ( !this.domain.newRecord ) {
+            if ( !self.domain.newRecord ) {
                 e.component.selectRowsByIndexes( [e.rowIndex] );
             }
         };
@@ -477,9 +470,6 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                     };
                 }
             } );
-        };
-        gridConfig.onCellClick = ( e ) => {
-            e.component.selectRowsByIndexes( [e.rowIndex] );
         };
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);

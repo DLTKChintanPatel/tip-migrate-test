@@ -613,6 +613,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.reportTypeList = [];
         this.processReport.reportType = '';
         this.processReport.onlySelectedLines = false;
+        this.processReport.selectedLetters = [];
         if (this.processReport.reportOption == "listOfAllNc") {
             this.reportTypeDisable = true;
             this.includePopUpInfoDisable = true;
