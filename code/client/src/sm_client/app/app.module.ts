@@ -35,6 +35,8 @@ import { GtNotificationTemplateModule } from './components/gageAndTool/common/gt
 import { createCustomElement } from '@angular/elements';
 import { SpecInstWithDataSegmentsComponent } from './components/tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.component';
 import { MotdPopUpModule } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.module';
+// Performance optimization imports
+import { PerformanceModule } from './utils/performance/performance.module';
 
 @NgModule({ 
     bootstrap: [AppComponent],
@@ -61,6 +63,8 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
         AppStateModule,
         GtNotificationTemplateModule,
         MotdPopUpModule,
+        // Performance optimization module with singleton protection
+        PerformanceModule.forRoot(),
         ModalModule.forRoot(),
         UIRouterModule.forRoot({
             states: [

@@ -46,6 +46,8 @@ import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/ti
     templateUrl: './ncCauseCorrectiveAction.html',
 })
 export class NcCauseCorrectiveActionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+	// Track timeouts for cleanup in ngOnDestroy
+	private timeouts: number[] = [];
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('loginIdGrid') loginIdGrid: GridComponent;
@@ -163,6 +165,12 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 	}
 	
 	ngOnDestroy(): void {
+		// Clear any timeouts to prevent memory leaks
+		if (this.timeouts && this.timeouts.length > 0) {
+			this.timeouts.forEach(timeoutId => {
+				clearTimeout(timeoutId);
+			});
+		}
 		super.onDestroy();
 	}
 	
@@ -199,9 +207,12 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 				this.tipSharedService.messageDialogBoxService.show(this.vari[0].SAVE_IDENTIFICATION_FIRST, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
-        setTimeout(() => {
+        const timeoutId = setTimeout(() => {
             this.dataLoading = false;
         }, 250);
+        
+        // Track the timeout for cleanup in ngOnDestroy
+        this.timeouts.push(timeoutId);
     }
 
     activate (): void {
@@ -622,9 +633,12 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                             if (shouldCheckAutoDisplay) {
                                 this.checkAutoDisplayPopup();
                             }
-							setTimeout(() => {
+							const loadingTimeoutId = setTimeout(() => {
 								this.dataLoading = false;
 							}, 250);
+                            
+                            // Track timeout for cleanup
+                            this.timeouts.push(loadingTimeoutId);
 						});
 					}
 				});
@@ -1321,7 +1335,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.setElementState("correctiveActionDescription", "F", "O", "F", this.ncType.editCaDescOnCauseTab);
             
         } else {
-            setTimeout(() => this.enableDisableFields(), 0);
+            const fieldsTimeoutId = setTimeout(() => this.enableDisableFields(), 0);
+            
+            // Track timeout for cleanup
+            this.timeouts.push(fieldsTimeoutId);
         }
         if (this.ncRecord) {
             if (this.ncPwAdmin.allowProcWca == 'T' && this.ncRecord.ncStatus == 'WCA') {
@@ -1474,9 +1491,12 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                 }
-                setTimeout(() => {
+                const stateTimeoutId = setTimeout(() => {
                     this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
                 }, 100);
+                
+                // Track timeout for cleanup
+                this.timeouts.push(stateTimeoutId);
             });
         }
     }
