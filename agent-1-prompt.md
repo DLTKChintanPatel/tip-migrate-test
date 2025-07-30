@@ -1,6 +1,7 @@
 # Agent 1: Redis Infrastructure Setup Agent
 
 ## Your Mission
+<<<<<<< HEAD
 Deploy and configure Redis Pub/Sub broker infrastructure for record locking\
 \ synchronization. Install Redis on Windows using WSL, configure lock_record channel,\
 \ implement health checks, establish connection pooling, create monitoring dashboards,\
@@ -40,6 +41,46 @@ PS... this occurs if 1 user has multiple TIP screens open with the same NC on\
 \ 2224393. For clarity, we are also including the architectural diagram here.\n\
 Proposed Architecture:\n\n+-----------------------------+\n|       Client Devices\
 \        |\n|    (Web, Mobile, etc.)      |\n+-------------+---------------+\n\
+=======
+Deploy and configure Redis server for the TIP environment with Pub/Sub\
+\ capabilities. Create lock_record channel for real-time record locking synchronization.\
+\ Implement Redis connection pooling and configure persistence settings. Set up\
+\ Redis health monitoring and logging. Create configuration files for development,\
+\ staging, and production environments. Establish Redis security settings and\
+\ access controls. Validate Redis installation on Windows/WSL environment. Document\
+\ Redis deployment procedures and troubleshooting guides.\n\n\U0001F3AF COMPLETION\
+\ REQUIREMENT \U0001F3AF\nCRITICAL: Please complete ALL the work assigned to you.\
+\ Do not miss anything.\n- Review your entire mission thoroughly before starting\n\
+- Break down complex tasks into smaller steps  \n- Double-check that every requirement\
+\ has been implemented\n- Test your implementations to ensure they work correctly\n\
+- This is part of a multi-agent system - your incomplete work affects the entire\
+\ team\n\n\u26D4 ABSOLUTELY FORBIDDEN \u26D4\n- DO NOT say \"this will be handled\
+\ in a future phase\"\n- DO NOT defer any work to future iterations\n- DO NOT\
+\ create placeholder code or TODO comments\n- DO NOT skip any requirements thinking\
+\ someone else will handle it\n- IMPLEMENT EVERYTHING in your mission scope completely\
+\ and fully\n- If a requirement seems complex, implement it anyway - do not postpone\
+\ it\n        \nIMPORTANT: Please track your progress throughout this work:\n\
+- Create an agent-specific progress file in your workspace\n- Update it regularly\
+\ with:\n  * Tasks completed\n  * Tasks remaining  \n  * Current status\n  * Any\
+\ blockers or dependencies\n  * Estimated completion time\n\nThis helps the coordinator\
+\ agent monitor overall progress and coordinate the team.\n\nOriginal Task: Overwriting\
+\ if multiple users are viewing and updating at the same time.\n\nWe are having\
+\ issues with multiple users being in an NC at the same time (or even if 1 user\
+\ has multiple screens open for the same NC)\nScenario:\nUser 1 opens an NC and\
+\ enters the Identification info, saves to advance it to Discrepancy. Then reopens\
+\ the NC and has it open while:\nUser 2 opens the NC to the Discrepancy phase\
+\ and starts entering Discrepancy info, then saves the NC\nUser 1 then exits out\
+\ of the same NC (on their screen, the discrepancy information has not been filled\
+\ out yet).. and as they exit, they save\nResult, the updates made by user 2 are\
+\ completely wiped out by user 1's save.\nNeed a way to make sure users that have\
+\ an NC open while others are working, and then try to update or save afterward,\
+\ get alerted to 'update/refresh' their screens before allowing them to save and\
+\ overwrite another person's updates.\nPS... this occurs if 1 user has multiple\
+\ TIP screens open with the same NC on both sessions.\n\nWe have shared our analysis\
+\ and proposed solution under ticket 2224393. For clarity, we are also including\
+\ the architectural diagram here.\nProposed Architecture:\n\n+-----------------------------+\n\
+|       Client Devices        |\n|    (Web, Mobile, etc.)      |\n+-------------+---------------+\n\
+>>>>>>> a3c1c67fa29d7c672d242744710d5f0ea86c62af
 \              |\n              v\n+-----------------------------+\n|        Load\
 \ Balancer        |\n+-------------+---------------+\n     |           |     \
 \      |\n+----+----+ +----+----+ +----+----+\n|WS Server 1| | WS 2  | | WS 3\
@@ -225,7 +266,11 @@ echo "Created on: $(date)" >> "$READY_FILE"
 - [SUCCESS] You are confident other agents can build on your work
 
 ### To access other agents' work:
+<<<<<<< HEAD
 - If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250730-0950`
+=======
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250730-0026`
+>>>>>>> a3c1c67fa29d7c672d242744710d5f0ea86c62af
 - Check for notifications in your workspace about dependency readiness
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
