@@ -855,6 +855,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     logout (deleteFiles = true)  {
         $log.info("app.controller logout");
+        this.angularDataService.setIsProcessingLogout(true);
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
             this.sfePreventCheckFrom = "logout";
             this.checkForSfeClockOnPrevention();
