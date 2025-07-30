@@ -1,0 +1,243 @@
+/* Base lock indicator styles */
+.tip-lock-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tip-lock-indicator:hover {
+  opacity: 0.8;
+}
+
+/* Size variants */
+.tip-lock-indicator--small {
+  font-size: 0.8rem;
+  gap: 0.25rem;
+}
+
+.tip-lock-indicator--medium {
+  font-size: 1rem;
+  gap: 0.5rem;
+}
+
+.tip-lock-indicator--large {
+  font-size: 1.2rem;
+  gap: 0.75rem;
+}
+
+/* Position variants */
+.tip-lock-indicator--inline {
+  display: inline-flex;
+}
+
+.tip-lock-indicator--badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  background: #fff;
+  border-radius: 50%;
+  padding: 0.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.tip-lock-indicator--overlay {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+/* Status-based styling */
+.tip-lock-indicator--unlocked {
+  color: #6c757d; /* Gray */
+}
+
+.tip-lock-indicator--locked_by_me {
+  color: #28a745; /* Green */
+}
+
+.tip-lock-indicator--locked_by_other {
+  color: #dc3545; /* Red */
+}
+
+.tip-lock-indicator--readonly {
+  color: #ffc107; /* Yellow/Warning */
+}
+
+.tip-lock-indicator--disconnected {
+  color: #dc3545; /* Red */
+  animation: blink 1s infinite;
+}
+
+/* Icon styling */
+.tip-lock-indicator__icon--warning {
+  color: #dc3545;
+}
+
+.tip-lock-indicator__icon--pulsate {
+  animation: pulsate 2s infinite;
+}
+
+/* Text styling */
+.tip-lock-indicator__text {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Dirty indicator (small dot) */
+.tip-lock-indicator__dirty-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: #ffc107;
+  border-radius: 50%;
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  border: 2px solid #fff;
+  animation: pulsate 2s infinite;
+}
+
+/* Connection warning */
+.tip-lock-indicator__connection-warning {
+  color: #dc3545;
+  margin-left: 0.25rem;
+}
+
+/* State-specific styling */
+.tip-lock-indicator--dirty {
+  font-weight: 600;
+}
+
+.tip-lock-indicator--dirty .tip-lock-indicator__text::after {
+  content: " *";
+  color: #ffc107;
+  font-weight: bold;
+}
+
+/* Animations */
+@keyframes pulsate {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0.3;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .tip-lock-indicator--overlay {
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .tip-lock-indicator__text {
+    display: none; /* Hide text on mobile, show only icons */
+  }
+}
+
+/* Badge positioning for different parent containers */
+.form-group {
+  position: relative;
+}
+
+.form-group .tip-lock-indicator--badge {
+  top: 0;
+  right: 0;
+}
+
+/* Integration with existing form styles */
+.form-control-wrapper {
+  position: relative;
+}
+
+.form-control-wrapper .tip-lock-indicator--badge {
+  top: 0.25rem;
+  right: 0.25rem;
+}
+
+/* Tooltip enhancement */
+.tip-lock-indicator[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.8rem;
+  white-space: pre-line;
+  z-index: 1000;
+  margin-bottom: 0.5rem;
+  min-width: 200px;
+  text-align: center;
+}
+
+/* Focus styles for accessibility */
+.tip-lock-indicator:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .tip-lock-indicator--locked_by_other,
+  .tip-lock-indicator--disconnected,
+  .tip-lock-indicator__icon--warning {
+    color: #000;
+    background-color: #ff0000;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+  }
+  
+  .tip-lock-indicator--locked_by_me {
+    color: #000;
+    background-color: #00ff00;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+  }
+  
+  .tip-lock-indicator--readonly {
+    color: #000;
+    background-color: #ffff00;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .tip-lock-indicator {
+    color: #000 !important;
+  }
+  
+  .tip-lock-indicator::after {
+    content: " [" attr(title) "]";
+    font-size: 0.8em;
+  }
+}

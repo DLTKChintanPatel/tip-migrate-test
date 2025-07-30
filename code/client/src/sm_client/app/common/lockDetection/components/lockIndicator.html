@@ -1,0 +1,22 @@
+<div [class]="getIndicatorClasses().join(' ')" 
+     [title]="getTooltipText()" 
+     (click)="onIndicatorClick()">
+     
+  <!-- Icon -->
+  <i [class]="'fas ' + getIconName()" 
+     [class.tip-lock-indicator__icon--warning]="shouldShowWarning()"
+     [class.tip-lock-indicator__icon--pulsate]="shouldPulsate()"></i>
+  
+  <!-- Status text (if details enabled) -->
+  <span *ngIf="showDetails" class="tip-lock-indicator__text">
+    {{ getLockStatusText() }}
+  </span>
+  
+  <!-- Dirty indicator (small dot for unsaved changes) -->
+  <span *ngIf="isDirty()" class="tip-lock-indicator__dirty-dot" title="Unsaved changes"></span>
+  
+  <!-- Connection status indicator -->
+  <span *ngIf="!isConnected()" class="tip-lock-indicator__connection-warning" title="Connection lost">
+    <i class="fas fa-wifi" [class.fa-slash]="!isConnected()"></i>
+  </span>
+</div>

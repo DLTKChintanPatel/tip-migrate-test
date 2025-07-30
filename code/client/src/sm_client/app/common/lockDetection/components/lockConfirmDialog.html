@@ -1,0 +1,78 @@
+<div *ngIf="shouldShowDialog()" 
+     class="tip-lock-dialog-backdrop" 
+     (click)="onBackdropClick($event)"
+     (keydown)="onKeyDown($event)"
+     tabindex="0">
+     
+  <div [class]="getDialogClasses().join(' ')" role="dialog" aria-modal="true">
+    
+    <!-- Dialog Header -->
+    <div class="tip-lock-dialog__header">
+      <h3 class="tip-lock-dialog__title">
+        <i class="fas fa-exclamation-triangle tip-lock-dialog__title-icon"></i>
+        {{ getDialogTitle() }}
+      </h3>
+      <button class="tip-lock-dialog__close" 
+              (click)="closeDialog()" 
+              aria-label="Close dialog"
+              [disabled]="isProcessing">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <!-- Dialog Body -->
+    <div class="tip-lock-dialog__body">
+      <div class="tip-lock-dialog__message">
+        {{ getFormattedMessage() }}
+      </div>
+      
+      <!-- Record Information -->
+      <div *ngIf="currentDialog" class="tip-lock-dialog__record-info">
+        <div class="tip-lock-dialog__record-detail">
+          <strong>Record:</strong> {{ currentDialog.recordId }}
+        </div>
+        <div class="tip-lock-dialog__record-detail">
+          <strong>Module:</strong> {{ currentDialog.moduleName }}
+        </div>
+        <div class="tip-lock-dialog__record-detail">
+          <strong>Time:</strong> {{ currentDialog.timestamp | date:'short' }}
+        </div>
+      </div>
+      
+      <!-- Warning Message for Critical Actions -->
+      <div *ngIf="hasCriticalActions()" class="tip-lock-dialog__warning">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>Some actions may result in data loss. Please choose carefully.</span>
+      </div>
+    </div>
+    
+    <!-- Dialog Footer with Options -->
+    <div class="tip-lock-dialog__footer">
+      <div class="tip-lock-dialog__options">
+        <button *ngFor="let option of currentDialog?.options" 
+                [class]="getOptionClasses(option).join(' ')"
+                (click)="onOptionClick(option)"
+                [disabled]="isProcessing">
+          
+          <!-- Loading spinner for processing state -->
+          <i *ngIf="isProcessing" class="fas fa-spinner fa-spin tip-lock-dialog__option-spinner"></i>
+          
+          <!-- Option icon based on action type -->
+          <i *ngIf="!isProcessing && option.action === 'refresh'" class="fas fa-sync-alt"></i>
+          <i *ngIf="!isProcessing && option.action === 'override'" class="fas fa-exclamation-triangle"></i>
+          <i *ngIf="!isProcessing && option.action === 'readonly'" class="fas fa-eye"></i>
+          <i *ngIf="!isProcessing && option.action === 'cancel'" class="fas fa-times"></i>
+          
+          <span class="tip-lock-dialog__option-text">{{ option.label }}</span>
+        </button>
+      </div>
+      
+      <!-- Processing indicator -->
+      <div *ngIf="isProcessing" class="tip-lock-dialog__processing">
+        <i class="fas fa-spinner fa-spin"></i>
+        <span>Processing...</span>
+      </div>
+    </div>
+    
+  </div>
+</div>

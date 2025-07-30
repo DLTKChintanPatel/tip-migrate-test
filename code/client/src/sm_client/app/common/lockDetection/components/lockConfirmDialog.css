@@ -1,0 +1,334 @@
+/* Dialog backdrop */
+.tip-lock-dialog-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(2px);
+}
+
+/* Main dialog container */
+.tip-lock-dialog {
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  min-width: 400px;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow: hidden;
+  animation: dialogFadeIn 0.3s ease-out;
+}
+
+/* Dialog variants */
+.tip-lock-dialog--readonly {
+  border-left: 4px solid #ffc107;
+}
+
+.tip-lock-dialog--locked {
+  border-left: 4px solid #dc3545;
+}
+
+.tip-lock-dialog--save-blocked {
+  border-left: 4px solid #fd7e14;
+}
+
+.tip-lock-dialog--processing {
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Dialog header */
+.tip-lock-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.tip-lock-dialog__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #495057;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tip-lock-dialog__title-icon {
+  color: #ffc107;
+}
+
+.tip-lock-dialog__close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: #6c757d;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.tip-lock-dialog__close:hover {
+  color: #495057;
+}
+
+.tip-lock-dialog__close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Dialog body */
+.tip-lock-dialog__body {
+  padding: 1.5rem;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.tip-lock-dialog__message {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #495057;
+  margin-bottom: 1rem;
+  white-space: pre-line;
+}
+
+.tip-lock-dialog__record-info {
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-left: 3px solid #007bff;
+}
+
+.tip-lock-dialog__record-detail {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.tip-lock-dialog__record-detail:last-child {
+  margin-bottom: 0;
+}
+
+.tip-lock-dialog__record-detail strong {
+  color: #495057;
+  margin-right: 0.5rem;
+}
+
+.tip-lock-dialog__warning {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 0.25rem;
+  color: #856404;
+  margin-top: 1rem;
+}
+
+.tip-lock-dialog__warning i {
+  color: #ffc107;
+}
+
+/* Dialog footer */
+.tip-lock-dialog__footer {
+  padding: 1rem 1.5rem;
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+}
+
+.tip-lock-dialog__options {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tip-lock-dialog__processing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+/* Option buttons */
+.tip-lock-dialog__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 100px;
+  justify-content: center;
+}
+
+.tip-lock-dialog__option:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+.tip-lock-dialog__option--primary {
+  background-color: #007bff;
+  border-color: #007bff;
+  color: #fff;
+}
+
+.tip-lock-dialog__option--primary:hover:not(:disabled) {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+
+.tip-lock-dialog__option--secondary {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  color: #fff;
+}
+
+.tip-lock-dialog__option--secondary:hover:not(:disabled) {
+  background-color: #545b62;
+  border-color: #545b62;
+}
+
+.tip-lock-dialog__option--warning {
+  background-color: #ffc107;
+  border-color: #ffc107;
+  color: #212529;
+}
+
+.tip-lock-dialog__option--warning:hover:not(:disabled) {
+  background-color: #e0a800;
+  border-color: #e0a800;
+}
+
+.tip-lock-dialog__option--danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+  color: #fff;
+}
+
+.tip-lock-dialog__option--danger:hover:not(:disabled) {
+  background-color: #c82333;
+  border-color: #c82333;
+}
+
+.tip-lock-dialog__option--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.tip-lock-dialog__option-spinner {
+  animation: spin 1s linear infinite;
+}
+
+.tip-lock-dialog__option-text {
+  white-space: nowrap;
+}
+
+/* Animations */
+@keyframes dialogFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .tip-lock-dialog {
+    min-width: 90%;
+    max-width: 95%;
+    margin: 1rem;
+  }
+  
+  .tip-lock-dialog__header,
+  .tip-lock-dialog__body,
+  .tip-lock-dialog__footer {
+    padding: 1rem;
+  }
+  
+  .tip-lock-dialog__options {
+    flex-direction: column;
+  }
+  
+  .tip-lock-dialog__option {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .tip-lock-dialog {
+    border: 2px solid #000;
+  }
+  
+  .tip-lock-dialog__header,
+  .tip-lock-dialog__footer {
+    background-color: #f0f0f0;
+    border-color: #000;
+  }
+  
+  .tip-lock-dialog__option {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .tip-lock-dialog {
+    animation: none;
+  }
+  
+  .tip-lock-dialog__option-spinner {
+    animation: none;
+  }
+  
+  .tip-lock-dialog__option {
+    transition: none;
+  }
+}
+
+/* Focus management */
+.tip-lock-dialog-backdrop:focus {
+  outline: none;
+}
+
+/* Print styles */
+@media print {
+  .tip-lock-dialog-backdrop {
+    display: none;
+  }
+}
