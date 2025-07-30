@@ -5616,7 +5616,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 woCloseVerificationMsgPromise.then(modalCloseAction => {
                     this.getUserPreference().then(() => {
                         if (this.domain.ClockOffCompletingSFEOP) {
-                            this.getClockState().then(() => {
+                            this.getClockState(null, null, true).then(() => {
                                 if (this.domain.parentScope.clockOnActive && data.isStepComplete == true) {
                                     // if (this.userData.businessUnitObj.allowMultiTime != "T" && this.userData.businessUnitObj.allowClockMultipleOp != 'T') {
                                     this.domain.offClockOffWarn = true;
@@ -5750,7 +5750,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     });
     }
 
-    getClockState(alternateId?: string, specificStepData?: any): Promise<void> {
+    getClockState(alternateId?: string, specificStepData?: any, useSelectedOpStep?: boolean): Promise<void> {
         if (alternateId) {
             let params: SFEClockRequestDTO = {
                 "loginId":      alternateId,
@@ -5772,6 +5772,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 params.operationCode = specificStepData.operationCode;
                 params.stepOrder = specificStepData.stepOrder ? specificStepData.stepOrder : 0;
                 params.stepOrderSub = specificStepData.stepOrderSub ? specificStepData.stepOrderSub : 0;
+            } else if (useSelectedOpStep && !objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord)) {
+                params.loginId = this.userData.loginId;
+                params.businessUnit = this.domain.currentOperationInfo.woOperationStepRecord.businessUnit;
+                params.workOrder = this.domain.currentOperationInfo.woOperationStepRecord.workOrder;
+                params.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+                params.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
+                params.stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
             }
             this.domain.clockStatePromise = this.actuallyGetSfeClockState(params);
         }
