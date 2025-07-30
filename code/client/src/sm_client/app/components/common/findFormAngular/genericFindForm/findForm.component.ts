@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -37,67 +37,25 @@ export class FindFormComponent implements AfterViewInit {
 	preserveSelection: boolean = false;
 	needCleanUp: boolean = false;
 
-	private get modalContent() {
-		return $(this.findFormElement.nativeElement).find('.modal-content');
-	}
-
 	constructor(findFormService: FindFormService) {
 		this.findFormService = findFormService;
 	}
 
 	ngAfterViewInit(): void {
 		if (!this.ignoreResize) {
-			(this.modalContent as any).resizable({ 
-				"minWidth": this.width, 
-				"minHeight": 450,
-				"maxHeight": this.calculateMaxResizableHeight(),
-				"handles": 'e,s,se',
-				"resize": () => {
-					this.updateGridHeightOnResize();
-				}
-			});
+			($(this.findFormElement.nativeElement).find('.modal-content') as any).resizable({ "minWidth": this.width, "handles": 'e' });
 		}
-
 		if (this.width > 400) {
-			(this.modalContent as any).width(this.width);
+			($(this.findFormElement.nativeElement).find('.modal-content') as any).width(this.width);
 		}
-
 		if (!this.ignoreDrag) {
-			(this.modalContent as any).draggable({
-				handle: '.modal-header',
-				"stop": () => {
-					const newMaxHeight = this.calculateMaxResizableHeight();
-					(this.modalContent as any)
-						.resizable('option', 'maxHeight', newMaxHeight);
-				}
-			});
+			($(this.findFormElement.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
 		}
         $(this.findFormElement.nativeElement).on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
             });
         });
-	}
-
-        ngOnDestroy(): void {
-		// Clean up jQuery event handlers to prevent memory leaks
-		if (this.findFormElement && this.findFormElement.nativeElement) {
-			const modalContent = this.modalContent;
-			const findFormElement = $(this.findFormElement.nativeElement);
-			
-			// Remove draggable handlers
-			if (modalContent.length) {
-				(modalContent as any).draggable('destroy');
-			}
-			
-			// Remove resizable handlers
-			if (modalContent.length) {
-				(modalContent as any).resizable('destroy');
-			}
-			
-			// Remove modal event handlers
-			findFormElement.off('show.bs.modal');
-		}
 	}
 
 	renderFindForm(needCleanUp: boolean = false) {
@@ -253,35 +211,4 @@ export class FindFormComponent implements AfterViewInit {
 		this.showGridOnly();
 	}
 
-	private updateGridHeightOnResize(): void {
-		const modalContentHeight = this.modalContent.height();
-		const newGridHeight = modalContentHeight - 200;
-		
-		// Update grid height in list tab
-		const gridInstance = this.findFormService.getGridInstance();
-		if (gridInstance && gridInstance.getGridInstance()) {
-			gridInstance.getGridInstance().option('height', newGridHeight);
-		}
-		
-		// Update query tab content height to prevent overflow
-		this.updateQueryTabHeightOnResize(modalContentHeight);
-	}
-	
-	private updateQueryTabHeightOnResize(modalContentHeight: number): void {
-		if (this.queryTabElement && this.queryTabElement.nativeElement) {
-			const availableHeight = modalContentHeight - 130;
-			$(this.queryTabElement.nativeElement).css({
-				'max-height': availableHeight + 'px',
-				'overflow-y': 'auto',
-				'padding-left': 20,
-				'padding-right': 20
-			});
-		}
-	}
-	
-	private calculateMaxResizableHeight(): number {
-		const modalTop = this.modalContent.offset()?.top || 0;
-		const availableSpace = window.innerHeight - (modalTop || 160);
-		return availableSpace;
-	}
 }
