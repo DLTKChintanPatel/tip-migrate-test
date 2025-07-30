@@ -1,4 +1,7 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, NgZone, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { Subject } from "rxjs";
+import { takeUntil } from "rxjs/operators";
+import { SubSink } from "src/sm_client/app/utils/subscription-management/subsink";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconform, ExtendedNonconformanceDTO, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -104,8 +107,11 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
 @Component({
     selector: 'nc-disposition',
     templateUrl: './ncDisposition.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcDispositionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // Flag to track component destruction state
+    protected componentDestroyed = false;
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
@@ -174,6 +180,35 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
         this.ncTypeListModal.componentSetter(element);
     }
+    
+    /**
+     * Resource management section
+     * These properties help ensure proper cleanup of resources when the component is destroyed
+     */
+    
+    /**
+     * SubSink instance for managing and cleaning up all subscriptions in ngOnDestroy.
+     * This ensures we don't leak memory due to lingering subscriptions.
+     */
+    private subs = new SubSink();
+    
+    /**
+     * Set of active debounce timer IDs that need to be cleared on component destruction.
+     * Used primarily for HTML editor debounced updates and other delayed operations.
+     */
+    private debounceTimers: Set<number> = new Set<number>();
+    
+    /**
+     * Map of timer IDs keyed by operation name, for easy lookup when clearing specific timers.
+     * This allows more targeted timer management than just using the Set.
+     */
+    private debouncedTimers: Map<string, number> = new Map<string, number>();
+    
+    /**
+     * Subject that emits and completes when the component is destroyed.
+     * Used with the takeUntil() operator for proper RxJS subscription cleanup.
+     */
+    private readonly destroy$ = new Subject<void>();
 
     sortableOptionsGeneralView: TipUiSortableOptions;
     sortableOptionsSubAssyView: TipUiSortableOptions;
@@ -347,7 +382,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
         public nonconformanceService: NonconformanceService, 
-        private ncDispositionService: NcDispositionService) {
+        private ncDispositionService: NcDispositionService,
+        private cdr: ChangeDetectorRef,
+        private ngZone: NgZone) {
 		super('ncDisposition', domain, tipSharedService, notificationService, nonconformanceService);
 		
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -400,77 +437,166 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.defectCode = lodash.cloneDeep(this.defectCodes[0]);
         });
 
-        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
-            this.setScreenViewOnly(true);
-        });
+        // Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+                this.setScreenViewOnly(true);
+                this.markForCheck();
+            })
+        );
 		
+<<<<<<< HEAD
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             this.ncRecordChangedEvent();
         });
+=======
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
+                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            })
+        );
+>>>>>>> 881101f6a785928aaaff8580cea4e944df015966
 		
-		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
-            //Called from UI config tab of NC Type Setup
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
-        });
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
+                //Called from UI config tab of NC Type Setup
+                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            })
+        );
 		
-		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
-        });
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
+                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            })
+        );
 		
-		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
-            this.saveConfiguration();
-        });
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
+                this.saveConfiguration();
+                this.markForCheck();
+            })
+        );
 		
-		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
-            if (!this.useDispositionManager) {
-                this.saveData(false, true, false, true).catch(() => {
-                });
-            } else {
-                this.saveDataForDispositionManager();
-            }
-        });
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
+                if (!this.useDispositionManager) {
+                    this.saveData(false, true, false, true).catch(() => {
+                    });
+                } else {
+                    this.saveDataForDispositionManager();
+                }
+                this.markForCheck();
+            })
+        );
 		
-		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
-            this.process();
-        });
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
+                this.process();
+                this.markForCheck();
+            })
+        );
 		
-		this.subscribeToEventQueueService(this.domain, "NC_MODIFY_KEY_DATA_UPDATED", () => {
-            this.getAllocatedBasedOnLetter();
-        });
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "NC_MODIFY_KEY_DATA_UPDATED", () => {
+                this.getAllocatedBasedOnLetter();
+                this.markForCheck();
+            })
+        );
 
-		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
-            this.setLanguageFromUiConfiguration();
-        });
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+                this.setLanguageFromUiConfiguration();
+                this.markForCheck();
+            })
+        );
 
-		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
+                this.markForCheck();
+            })
+        );
 
-		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'ESCAPE_PRESSED_MODAL_CLOSED', () => {
-            if (this.taskTemplateModalOpened) {
-                this.taskTemplateModalOpened = false;
-                this.moveToTaskPlan();
-            }
-        });
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'ESCAPE_PRESSED_MODAL_CLOSED', () => {
+                if (this.taskTemplateModalOpened) {
+                    this.taskTemplateModalOpened = false;
+                    this.moveToTaskPlan();
+                    this.markForCheck();
+                }
+            })
+        );
 
-        this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_OK_CLICKED", () => {
-            this.popupDataOkclicked();
-        });
+        // Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_OK_CLICKED", () => {
+                this.popupDataOkclicked();
+                this.markForCheck();
+            })
+        );
 
-        this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_CANCEL_CLICKED", () => {
-            this.popupDataCancelclicked();
-        });
+        // Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "POP_UP_DATA_CANCEL_CLICKED", () => {
+                this.popupDataCancelclicked();
+                this.markForCheck();
+            })
+        );
 		
         if (this.stateParams.reverse) {
             this.handleReverse();
         }
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
-        });
+        // Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            })
+        );
+	}
+
+	/**
+	 * Helper method to safely trigger change detection in this component
+	 * Call this method whenever state changes that should be reflected in the UI
+	 */
+	private markForCheck(): void {
+		if (!this.componentDestroyed) {
+			this.cdr.markForCheck();
+		}
 	}
 
 	ngOnDestroy(): void {
+		// Set the flag to indicate component is being destroyed
+		this.componentDestroyed = true;
+		
+		// Clean up subscriptions and timers
+		this.subs.unsubscribe();
+		this.destroy$.next();
+		this.destroy$.complete();
+		
+		// Clear any active debounce timers from the Set
+		this.debounceTimers.forEach(timer => {
+			clearTimeout(timer);
+		});
+		this.debounceTimers.clear();
+		
+		// Clear any active debounce timers from the Map
+		this.debouncedTimers.forEach((timer, key) => {
+			clearTimeout(timer);
+		});
+		this.debouncedTimers.clear();
+		
+		// Call parent destroy method
 		super.onDestroy();
 	}
 
@@ -593,11 +719,15 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         }
                     }
                 });
-                setTimeout(() => {
-                    this.setEditorConfigForNcDesc();
-                    this.setEditorConfigForActionNeededMemo();
-                    this.setEditorConfigForActionTakenMemo();
-                }, 0);
+                // Run outside Angular zone for better performance
+                this.ngZone.runOutsideAngular(() => {
+                    // Use requestAnimationFrame for smoother UI transitions
+                    requestAnimationFrame(() => {
+                        this.setEditorConfigForNcDesc();
+                        this.setEditorConfigForActionNeededMemo();
+                        this.setEditorConfigForActionTakenMemo();
+                    });
+                });
             } else {
                 this.dispositionManagerIsIncomplete = false;
             }
@@ -656,13 +786,21 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             "dataSource": this,
             "bindValue":  "standardDispoModalValue"
         };
-        setTimeout(() => {
-            if(isFromChildNc) {
-                this.domain.childNcNotSaved = false;
-                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
-            }
-            this.dataLoading = false;
-        }, 250);
+        // Use ngZone to manage loading indicator state for better performance
+        this.ngZone.runOutsideAngular(() => {
+            // requestAnimationFrame ensures we're in sync with browser rendering
+            requestAnimationFrame(() => {
+                // Run UI state changes in the Angular zone
+                this.ngZone.run(() => {
+                    if(isFromChildNc) {
+                        this.domain.childNcNotSaved = false;
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
+                    }
+                    this.dataLoading = false;
+                    this.markForCheck();
+                });
+            });
+        });
     }
 
     activate(): void {
@@ -1530,8 +1668,17 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 //this flag is needed to skip the validation of those which are moved to drawer
                 this.lookUpUIElementById.get(this.NCDrawerView[i].id).isHidden = true;
             }
-        } else {
-            setTimeout(() => this.enableDisableFields(), 0);
+        } else if (this.ngZone) {
+            // Run outside Angular zone to avoid change detection cycles
+            this.ngZone.runOutsideAngular(() => {
+                // Use requestAnimationFrame for better performance than setTimeout
+                requestAnimationFrame(() => {
+                    // Run back in Angular zone to ensure UI updates properly
+                    this.ngZone.run(() => {
+                        this.enableDisableFields();
+                    });
+                });
+            });
         }
 
         if (this.ncRecord) {
@@ -2210,15 +2357,17 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     setEditorConfigForTemplateSelect(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.ncTaskTemplateComments, editorConfig);
+        this.ngZone.runOutsideAngular(() => {
+            let editorConfig = getDefaultHtmlEditorConfig();
+            editorConfig.height = 250;
+            editorConfig.readOnly = true;
+            editorConfig.onContentReady = (e) => {
+                let instance = e.component;
+                let quillInstane = instance.getQuillInstance();
+                removeFontOnPasteFromHtml(quillInstane);
+            };
+            setHtmlConfigToComponent(this.ncTaskTemplateComments, editorConfig);
+        });
     }
 
     loadNcTaskTemplateCodeMemoText(rows: NcTaskPlanTemplateLower[]): void {
@@ -5192,102 +5341,173 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     setEditorConfigForStandardDisp(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.standardDispoComments, editorConfig);
+        this.ngZone.runOutsideAngular(() => {
+            let editorConfig = getDefaultHtmlEditorConfig();
+            editorConfig.height = 250;
+            editorConfig.readOnly = true;
+            editorConfig.onContentReady = (e) => {
+                if (!this.componentDestroyed) {
+                    let instance = e.component;
+                    let quillInstane = instance.getQuillInstance();
+                    removeFontOnPasteFromHtml(quillInstane);
+                }
+            };
+            setHtmlConfigToComponent(this.standardDispoComments, editorConfig);
+        });
     }
 
     setEditorConfigForNcDesc(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.domain.isNcUpdating = true;
+        this.ngZone.runOutsideAngular(() => {
+            let editorConfig = getDefaultHtmlEditorConfig();
+            editorConfig.height = 250;
+            editorConfig.readOnly = this.ncDescriptionMemoIsReadOnly;
+            editorConfig.onContentReady = (e) => {
+                if (!this.componentDestroyed) {
+                    let instance = e.component;
+                    let quillInstane = instance.getQuillInstance();
+                    quillInstane.on('text-change', (delta, oldDelta, source) => {
+                        if (source == 'user' && !this.componentDestroyed) {
+                            // Clear any existing debounce timer
+                            const timerId = this.debouncedTimers.get('ncDescriptionUpdate');
+                            if (timerId) {
+                                clearTimeout(timerId);
+                                this.debounceTimers.delete(timerId);
+                            }
+                            
+                            // Create a new debounced timer (300ms)
+                            const newTimerId = setTimeout(() => {
+                                this.ngZone.run(() => {
+                                    if (!this.componentDestroyed) {
+                                        this.domain.isNcUpdating = true;
+                                    }
+                                    this.debounceTimers.delete(newTimerId);
+                                });
+                            }, 300);
+                            
+                            // Store the new timer ID
+                            this.debounceTimers.add(newTimerId);
+                            this.debouncedTimers.set('ncDescriptionUpdate', newTimerId);
+                        }
+                    });
+                    removeFontOnPasteFromHtml(quillInstane);
                 }
-            });
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        editorConfig.readOnly = this.ncDescriptionMemoIsReadOnly;
-        setHtmlConfigToComponent(this.ncDescriptionComments, editorConfig);
+            };
+            setHtmlConfigToComponent(this.ncDescriptionComments, editorConfig);
+        });
     }
 
     setEditorConfigForActionNeededMemo(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.domain.isNcUpdating = true;
-                }
-            });
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        editorConfig.readOnly = this.actionNeededMemoIsReadOnly;
-        setHtmlConfigToComponent(this.actionNeededComments, editorConfig);
+        this.ngZone.runOutsideAngular(() => {
+            let editorConfig = getDefaultHtmlEditorConfig();
+            editorConfig.height = 250;
+            editorConfig.onContentReady = (e) => {
+                let instance = e.component;
+                let quillInstane = instance.getQuillInstance();
+                quillInstane.on('text-change', (delta, oldDelta, source) => {
+                    if (source == 'user') {
+                        // Clear any existing debounce timer
+                        const timerId = this.debouncedTimers.get('actionNeededUpdate');
+                        if (timerId) {
+                            clearTimeout(timerId);
+                            this.debounceTimers.delete(timerId);
+                        }
+                        
+                        // Create a new debounced timer (300ms)
+                        const newTimerId = setTimeout(() => {
+                            this.ngZone.run(() => {
+                                this.domain.isNcUpdating = true;
+                                this.debounceTimers.delete(newTimerId);
+                            });
+                        }, 300);
+                        
+                        // Store the new timer ID
+                        this.debounceTimers.add(newTimerId);
+                        this.debouncedTimers.set('actionNeededUpdate', newTimerId);
+                    }
+                });
+                removeFontOnPasteFromHtml(quillInstane);
+            };
+            editorConfig.readOnly = this.actionNeededMemoIsReadOnly;
+            setHtmlConfigToComponent(this.actionNeededComments, editorConfig);
+        });
     }
 
     setEditorConfigForActionTakenMemo(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
-                if (source == 'user') {
-                    this.domain.isNcUpdating = true;
-                }
-            });
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        editorConfig.readOnly = this.actionTakenMemoIsReadOnly;
-        setHtmlConfigToComponent(this.actionTakenComments, editorConfig);
+        this.ngZone.runOutsideAngular(() => {
+            let editorConfig = getDefaultHtmlEditorConfig();
+            editorConfig.height = 250;
+            editorConfig.onContentReady = (e) => {
+                let instance = e.component;
+                let quillInstane = instance.getQuillInstance();
+                quillInstane.on('text-change', (delta, oldDelta, source) => {
+                    if (source == 'user') {
+                        // Clear any existing debounce timer
+                        const timerId = this.debouncedTimers.get('actionTakenUpdate');
+                        if (timerId) {
+                            clearTimeout(timerId);
+                            this.debounceTimers.delete(timerId);
+                        }
+                        
+                        // Create a new debounced timer (300ms)
+                        const newTimerId = setTimeout(() => {
+                            this.ngZone.run(() => {
+                                this.domain.isNcUpdating = true;
+                                this.debounceTimers.delete(newTimerId);
+                            });
+                        }, 300);
+                        
+                        // Store the new timer ID
+                        this.debounceTimers.add(newTimerId);
+                        this.debouncedTimers.set('actionTakenUpdate', newTimerId);
+                    }
+                });
+                removeFontOnPasteFromHtml(quillInstane);
+            };
+            editorConfig.readOnly = this.actionTakenMemoIsReadOnly;
+            setHtmlConfigToComponent(this.actionTakenComments, editorConfig);
+        });
     }
 
     setEditorConfigForAddLetterNcDescription(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = false;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.addLetterNcDescriptionComments, editorConfig);
+        this.ngZone.runOutsideAngular(() => {
+            let editorConfig = getDefaultHtmlEditorConfig();
+            editorConfig.height = 250;
+            editorConfig.readOnly = false;
+            editorConfig.onContentReady = (e) => {
+                let instance = e.component;
+                let quillInstane = instance.getQuillInstance();
+                removeFontOnPasteFromHtml(quillInstane);
+            };
+            setHtmlConfigToComponent(this.addLetterNcDescriptionComments, editorConfig);
+        });
     }
 
     setEditorConfigForActionNeededMemoAudit(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.actionNeededAuditComments, editorConfig);
+        this.ngZone.runOutsideAngular(() => {
+            let editorConfig = getDefaultHtmlEditorConfig();
+            editorConfig.height = 250;
+            editorConfig.readOnly = true;
+            editorConfig.onContentReady = (e) => {
+                let instance = e.component;
+                let quillInstane = instance.getQuillInstance();
+                removeFontOnPasteFromHtml(quillInstane);
+            };
+            setHtmlConfigToComponent(this.actionNeededAuditComments, editorConfig);
+        });
     }
 
     setEditorConfigForActionTakenMemoAudit(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.actionTakenAuditComments, editorConfig);
+        this.ngZone.runOutsideAngular(() => {
+            let editorConfig = getDefaultHtmlEditorConfig();
+            editorConfig.height = 250;
+            editorConfig.readOnly = true;
+            editorConfig.onContentReady = (e) => {
+                let instance = e.component;
+                let quillInstane = instance.getQuillInstance();
+                removeFontOnPasteFromHtml(quillInstane);
+            };
+            setHtmlConfigToComponent(this.actionTakenAuditComments, editorConfig);
+        });
     }
 
     openClosureComments(): void {
@@ -5348,15 +5568,17 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     setEditorConfig(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 450;
-        editorConfig.readOnly = false;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.closureComments, editorConfig);
+        this.ngZone.runOutsideAngular(() => {
+            let editorConfig = getDefaultHtmlEditorConfig();
+            editorConfig.height = 450;
+            editorConfig.readOnly = false;
+            editorConfig.onContentReady = (e) => {
+                let instance = e.component;
+                let quillInstane = instance.getQuillInstance();
+                removeFontOnPasteFromHtml(quillInstane);
+            };
+            setHtmlConfigToComponent(this.closureComments, editorConfig);
+        });
     }
 
     cancelDisable(): boolean {
@@ -6413,9 +6635,16 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     updateDataAfterSaving(): void {
         this.checkModifyNclineD();
         this.updateViews();
-        setTimeout(() => {
-            this.dataLoading = false;
-        }, 250);
+        
+        // Use ngZone and requestAnimationFrame for better performance
+        this.ngZone.runOutsideAngular(() => {
+            requestAnimationFrame(() => {
+                this.ngZone.run(() => {
+                    this.dataLoading = false;
+                    this.markForCheck();
+                });
+            });
+        });
     }
 
     popupDataCancelclicked(): void {
