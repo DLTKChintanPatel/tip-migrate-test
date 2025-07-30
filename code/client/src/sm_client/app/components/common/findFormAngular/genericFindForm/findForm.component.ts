@@ -11,7 +11,7 @@ import { FindFormGridInfo } from './findForm.types';
   selector: 'find-form',
   templateUrl: './findForm.html'
 })
-export class FindFormComponent implements AfterViewInit {
+export class FindFormComponent implements AfterViewInit, OnDestroy {
 	
 	@Input() modalTitle: string;
 	@Input() lang: Map<string, string>;
@@ -79,24 +79,31 @@ export class FindFormComponent implements AfterViewInit {
         });
 	}
 
-        ngOnDestroy(): void {
-		// Clean up jQuery event handlers to prevent memory leaks
-		if (this.findFormElement && this.findFormElement.nativeElement) {
-			const modalContent = this.modalContent;
-			const findFormElement = $(this.findFormElement.nativeElement);
-			
-			// Remove draggable handlers
-			if (modalContent.length) {
-				(modalContent as any).draggable('destroy');
+	ngOnDestroy(): void {
+		const host = this.findFormElement?.nativeElement;
+		if (!host) return;
+		const $findForm: any = $(host);
+		// 1) Remove the specific Bootstrap event
+		$findForm.off('show.bs.modal');
+
+		// 2) Ensure modal is fully torn down (prevents stuck backdrop/body class)
+		try { $findForm.modal('hide'); } catch {}
+		try { $findForm.modal('dispose'); } catch {}
+
+		// 3) Destroy jQuery UI behaviors
+		try {
+			if (this.modalContent.length) {
+				(this.modalContent as any).draggable('destroy');
+				(this.modalContent as any).resizable('destroy');
 			}
-			
-			// Remove resizable handlers
-			if (modalContent.length) {
-				(modalContent as any).resizable('destroy');
-			}
-			
-			// Remove modal event handlers
-			findFormElement.off('show.bs.modal');
+		} catch {}
+
+		// 4) Detach DevExtreme callbacks so the service/grid can't hold references to this component
+		const grid = this.findFormService.getGridInstance?.();
+		const inst = grid?.getGridInstance?.();
+		if (inst) {
+			inst.option('onContentReady', undefined);
+			inst.option('onRowClick', undefined);
 		}
 	}
 
