@@ -665,7 +665,7 @@ public class ShopFloorService {
                 operationData.setAssociatedToGroup(groupInfo != null && groupInfo.size() > 0);
                 BeanUtils.copyProperties(workOrderData, woListDto);
                 // Prevent Work Order Plan Number information from getting overridden by Step Order information
-                String[] ignoreProperties = {"planNumber", "planRevision"};
+                String[] ignoreProperties = {"planNumber", "planRevision", "planApprovalStatus"};
                 BeanUtils.copyProperties(operationData, woListDto, ignoreProperties);
                 woListDto.setStepOrderPlanNumber(operationData.getPlanNumber());
                 woListDto.setStepOrderPlanRevision(operationData.getPlanRevision());
