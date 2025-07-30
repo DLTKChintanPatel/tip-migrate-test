@@ -239,7 +239,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
         this.canEditCriteriaGridAndResults = false;
         this.editAccessBasedOnModuleSetup = this.isEditAllowedBasedOnInspectionOrigin() && (this.domain.allowViewEditInspections || (!objectIsEmpty(this.domain.currentSelectedRI) && this.domain.currentSelectedRI.startedBy == this.userData.loginId));
-        if (!objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria && !this.domain.isInitiationStarted) {
+        if (!objectIsEmpty(this.domain.currentSelectedRI) && !this.domain.previewCriteria) {
             this.setEditingStatus();
             this.loadData();
         }
