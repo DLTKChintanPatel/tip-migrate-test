@@ -106,6 +106,12 @@ body {
     margin-bottom: 30px;
 }
 
+.login-wrapper .signin-btn:hover, .login-wrapper .signin-btn:focus {
+    background: #c13025;
+    color: white;
+    text-decoration: none;
+}
+
 .login-wrapper .forgot-link {
     text-decoration: underline;
 }
