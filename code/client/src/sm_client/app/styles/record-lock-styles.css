@@ -1,0 +1,360 @@
+/* TIP Record Lock State Management Styles */
+
+/* Lock state classes for forms and components */
+.tip-locked-self {
+  border-left: 4px solid #007bff !important;
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.tip-locked-other {
+  border-left: 4px solid #dc3545 !important;
+  background-color: rgba(220, 53, 69, 0.05);
+}
+
+.tip-lock-conflict {
+  border-left: 4px solid #ffc107 !important;
+  background-color: rgba(255, 193, 7, 0.1);
+  animation: lockConflictPulse 2s infinite;
+}
+
+.tip-unsaved-changes {
+  border-right: 4px solid #28a745 !important;
+}
+
+.tip-locked-disabled {
+  background-color: #f8f9fa !important;
+  color: #6c757d !important;
+  cursor: not-allowed !important;
+}
+
+/* Lock status indicator styles */
+.lock-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.lock-status-unlocked {
+  color: #28a745;
+  background-color: rgba(40, 167, 69, 0.1);
+}
+
+.lock-status-locked-self {
+  color: #007bff;
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+.lock-status-locked-other {
+  color: #dc3545;
+  background-color: rgba(220, 53, 69, 0.1);
+}
+
+.lock-status-conflict {
+  color: #ffc107;
+  background-color: rgba(255, 193, 7, 0.1);
+  animation: lockConflictBlink 1.5s infinite;
+}
+
+/* Lock indicator positioning for different container types */
+.form-group.has-lock-indicator {
+  position: relative;
+}
+
+.form-group.has-lock-indicator .lock-status-indicator {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 5;
+}
+
+.card.has-lock-indicator {
+  position: relative;
+}
+
+.card.has-lock-indicator .lock-status-indicator {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+}
+
+/* Tab lock indicators */
+.nav-tabs .nav-link.has-lock-conflict {
+  position: relative;
+}
+
+.nav-tabs .nav-link.has-lock-conflict::after {
+  content: '⚠';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  color: #ffc107;
+  font-size: 14px;
+  animation: lockConflictBlink 1s infinite;
+}
+
+/* Lock conflict notification styles */
+.lock-conflict-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1060;
+  max-width: 400px;
+  min-width: 300px;
+}
+
+.lock-conflict-notification .alert {
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: none;
+  border-radius: 6px;
+}
+
+.lock-conflict-notification .alert-warning {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  border-left: 4px solid #ffc107;
+}
+
+.lock-conflict-notification .alert-danger {
+  background: linear-gradient(135deg, #f8d7da 0%, #fab1a0 100%);
+  border-left: 4px solid #dc3545;
+}
+
+.lock-conflict-notification .alert-info {
+  background: linear-gradient(135deg, #d1ecf1 0%, #74b9ff 100%);
+  border-left: 4px solid #17a2b8;
+}
+
+/* Lock heartbeat indicator */
+.lock-heartbeat-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #28a745;
+  border-radius: 50%;
+  animation: heartbeat 2s infinite;
+  margin-left: 5px;
+}
+
+.lock-heartbeat-indicator.inactive {
+  background-color: #dc3545;
+  animation: none;
+}
+
+/* Form section lock states */
+.form-section {
+  transition: all 0.3s ease;
+}
+
+.form-section.locked-by-others {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.form-section.locked-by-others::before {
+  content: '🔒 Locked by another user';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(220, 53, 69, 0.9);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+/* Lock acquisition loading states */
+.lock-acquiring {
+  position: relative;
+  pointer-events: none;
+}
+
+.lock-acquiring::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 123, 255, 0.1);
+  border: 2px dashed #007bff;
+  border-radius: 4px;
+  animation: lockAcquiring 1.5s infinite;
+}
+
+/* Save button states */
+.btn-save.can-save {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.btn-save.cannot-save {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  cursor: not-allowed;
+}
+
+.btn-save.has-conflicts {
+  background-color: #ffc107;
+  border-color: #ffc107;
+  color: #212529;
+  animation: conflictButtonPulse 2s infinite;
+}
+
+/* Data table lock indicators */
+.table tr.locked-record {
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.table tr.locked-record td:first-child::before {
+  content: '🔒';
+  margin-right: 5px;
+  font-size: 12px;
+}
+
+.table tr.conflict-record {
+  background-color: rgba(255, 193, 7, 0.1);
+}
+
+.table tr.conflict-record td:first-child::before {
+  content: '⚠';
+  margin-right: 5px;
+  font-size: 12px;
+  color: #ffc107;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .lock-conflict-notification {
+    left: 10px;
+    right: 10px;
+    max-width: none;
+  }
+  
+  .lock-status-indicator {
+    font-size: 11px;
+    padding: 1px 4px;
+  }
+  
+  .form-section.locked-by-others::before {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+/* Animations */
+@keyframes lockConflictPulse {
+  0% { 
+    border-left-color: #ffc107;
+    background-color: rgba(255, 193, 7, 0.1);
+  }
+  50% { 
+    border-left-color: #ff6b6b;
+    background-color: rgba(255, 107, 107, 0.15);
+  }
+  100% { 
+    border-left-color: #ffc107;
+    background-color: rgba(255, 193, 7, 0.1);
+  }
+}
+
+@keyframes lockConflictBlink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.5; }
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes lockAcquiring {
+  0% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes conflictButtonPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Tooltip enhancements for lock states */
+.tooltip.lock-tooltip .tooltip-inner {
+  background-color: #333;
+  color: #fff;
+  font-size: 12px;
+  max-width: 250px;
+  text-align: left;
+}
+
+.tooltip.lock-tooltip.conflict .tooltip-inner {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.tooltip.lock-tooltip.error .tooltip-inner {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+/* Print styles - hide lock indicators */
+@media print {
+  .lock-status-indicator,
+  .lock-conflict-notification,
+  .lock-heartbeat-indicator {
+    display: none !important;
+  }
+  
+  .tip-locked-self,
+  .tip-locked-other,
+  .tip-lock-conflict,
+  .tip-unsaved-changes {
+    border: none !important;
+    background-color: transparent !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .tip-locked-self {
+    border-left-color: #0000ff !important;
+    background-color: rgba(0, 0, 255, 0.1) !important;
+  }
+  
+  .tip-locked-other {
+    border-left-color: #ff0000 !important;
+    background-color: rgba(255, 0, 0, 0.1) !important;
+  }
+  
+  .tip-lock-conflict {
+    border-left-color: #ff8c00 !important;
+    background-color: rgba(255, 140, 0, 0.15) !important;
+  }
+}
+
+/* Focus indicators for accessibility */
+.lock-status-indicator:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+.btn-save:focus.cannot-save {
+  box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.5);
+}
+
+.btn-save:focus.has-conflicts {
+  box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.5);
+}
