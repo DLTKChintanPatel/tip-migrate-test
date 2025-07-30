@@ -27,6 +27,7 @@ import { LocationFactoryRelDTO } from '../../common/dataservice/dto/locationFact
 import { prepareSingularMessage } from '../../utils/tipUtils';
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 import { listNullOrEmpty } from '../../utils/listUtils';
+import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdentificationRequestDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -1853,6 +1854,44 @@ import { listNullOrEmpty } from '../../utils/listUtils';
             }
         }
         this.domain.dispatchEvent("LOAD_CRITERIA_BEFORE_INITIATE");
+    }
+
+    openInitiationModal() {
+        this.lockRiRecord(this.domain.currentSelectedRI.risn).then(lockRecordResult => {
+            if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
+                if (this.tipSharedService.stateInfoService.getCurrentState().includes('receivinginspectionlist')) {
+                    let params: RIIdentificationRequestDTO = {};
+                    params.risn = this.domain.currentSelectedRI.risn;
+                    params.businessUnit = this.userData.businessUnit;
+                    this.receivingInspectionService.getRIIdent(params).subscribe(identificationData => {
+                        if (identificationData.message) {
+                            this.warningMessage = this.getVariMessage(identificationData.message);
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            let riRecord = identificationData.riRecord;
+                            riRecord.dateInsp = riRecord.dateInsp ? riRecord.dateInsp : null;
+                            riRecord.dateCreated = riRecord.dateCreated ? riRecord.dateCreated : null;
+                            this.domain.riIdentRec = identificationData;
+                            if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
+                                // this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                            }
+                            this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
+                        }
+                    });
+                } 
+                
+                this.domain.riAssociatedSubTierSuppliersGridData = [];
+                this.riSelectSIModalHasClosed = false;
+                this.domain.initiationRecordsSavedLocally = true;
+                this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+                
+                this.domain.riInitiationModal.loadComponent().then((element)=>{
+                    element.openRIInitiationModal();
+                })
+            } else if (objectIsEmpty(lockRecordResult) || (lockRecordResult.isLocked && lockRecordResult.lockedBy != this.userData.loginId)) {
+                this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 }
 
