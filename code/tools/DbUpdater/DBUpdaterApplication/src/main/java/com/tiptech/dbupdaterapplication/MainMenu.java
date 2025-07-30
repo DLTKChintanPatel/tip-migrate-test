@@ -416,5 +416,9 @@ public class MainMenu extends JFrame {
                 "Warning!", JOptionPane.YES_NO_OPTION);
         return userInput == 0;
     }
+
+    public void setUpdateDatabaseButtonTitle(String buttonName) {
+        updateDatabaseButton.setText(buttonName);
+    }
 }
 
