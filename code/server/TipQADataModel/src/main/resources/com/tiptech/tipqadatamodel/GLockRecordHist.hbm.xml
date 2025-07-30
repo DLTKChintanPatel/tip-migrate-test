@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC 
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.tiptech.tipqadatamodel">
+
+    <class name="GLockRecordHist" table="G_LOCK_RECORD_HIST">
+        
+        <!-- Primary Key -->
+        <id name="lockHistPk" column="LOCK_HIST_PK" type="java.lang.Long">
+            <generator class="native">
+                <param name="sequence">G_LOCK_RECORD_HIST_SEQ</param>
+            </generator>
+        </id>
+        
+        <!-- Foreign key to G_LOCK_RECORD -->
+        <property name="lockPk" column="LOCK_PK" type="java.lang.Long" not-null="true"/>
+        
+        <!-- Lock identification fields -->
+        <property name="moduleCode" column="MODULE_CODE" type="string" length="3" not-null="true"/>
+        <property name="recordSn" column="RECORD_SN" type="java.lang.Long" not-null="true"/>
+        <property name="businessUnit" column="BUSINESS_UNIT" type="string" length="10" not-null="true"/>
+        
+        <!-- Lock status and ownership at time of history entry -->
+        <property name="lockStatus" column="LOCK_STATUS" type="string" length="10" not-null="true"/>
+        <property name="loginId" column="LOGIN_ID" type="string" length="30" not-null="true"/>
+        <property name="nodeId" column="NODE_ID" type="string" length="100"/>
+        <property name="sessionId" column="SESSION_ID" type="string" length="100"/>
+        
+        <!-- Timestamp fields -->
+        <property name="lockTimestamp" column="LOCK_TIMESTAMP" type="java.util.Date" not-null="true"/>
+        <property name="lastHeartbeat" column="LAST_HEARTBEAT" type="java.util.Date"/>
+        
+        <!-- Lock configuration -->
+        <property name="lockTimeoutMinutes" column="LOCK_TIMEOUT_MINUTES" type="java.lang.Integer"/>
+        <property name="lockType" column="LOCK_TYPE" type="string" length="10"/>
+        <property name="lockAcquiredCount" column="LOCK_ACQUIRED_COUNT" type="java.lang.Integer"/>
+        
+        <!-- Client information -->
+        <property name="clientInfo" column="CLIENT_INFO" type="string" length="200"/>
+        <property name="userAgent" column="USER_AGENT" type="string" length="500"/>
+        
+        <!-- Action that created this history entry -->
+        <property name="actionType" column="ACTION_TYPE" type="string" length="20" not-null="true"/>
+        
+        <!-- Audit fields -->
+        <property name="whoModified" column="WHO_MODIFIED" type="string" length="30"/>
+        <property name="dateModified" column="DATE_MODIFIED" type="java.util.Date"/>
+        
+    </class>
+
+</hibernate-mapping>
