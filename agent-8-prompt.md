@@ -1,21 +1,19 @@
-# Agent 8: Load Balancer WebSocket Configuration Agent
+# Agent 8: Cross-Browser Compatibility Agent
 
 ## Your Mission
-Configure load balancer for optimal WebSocket and Redis integration by:\
-\ implementing sticky session configuration for WebSocket connections to maintain\
-\ client-server affinity, creating health check endpoints for WebSocket servers\
-\ with Redis connectivity validation, configuring failover logic for WebSocket\
-\ server failures with Redis-based session recovery, implementing load balancing\
-\ algorithm optimization for WebSocket traffic distribution, adding monitoring\
-\ and logging for WebSocket connection patterns, creating configuration for Redis\
-\ server failover scenarios, implementing session persistence across server restarts\
-\ using Redis, testing load balancing with multiple concurrent WebSocket connections,\
-\ documenting load balancer configuration and maintenance procedures\n\n\U0001F3AF\
-\ COMPLETION REQUIREMENT \U0001F3AF\nCRITICAL: Please complete ALL the work assigned\
-\ to you. Do not miss anything.\n- Review your entire mission thoroughly before\
-\ starting\n- Break down complex tasks into smaller steps  \n- Double-check that\
-\ every requirement has been implemented\n- Test your implementations to ensure\
-\ they work correctly\n- This is part of a multi-agent system - your incomplete\
+Ensure comprehensive cross-browser compatibility for WebSocket connections,\
+\ real-time notifications, and lock detection features across all browsers specified\
+\ in project requirements. Implement browser-specific WebSocket handling, create\
+\ fallback mechanisms for unsupported features, establish testing protocols for\
+\ various browser versions. Design responsive UI components for lock notifications\
+\ across desktop and mobile devices, implement polyfills where necessary, and\
+\ create comprehensive browser testing suites. Validate performance consistency\
+\ across different browsers and optimize for various connection qualities.\n\n\
+\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\nCRITICAL: Please complete ALL the\
+\ work assigned to you. Do not miss anything.\n- Review your entire mission thoroughly\
+\ before starting\n- Break down complex tasks into smaller steps  \n- Double-check\
+\ that every requirement has been implemented\n- Test your implementations to\
+\ ensure they work correctly\n- This is part of a multi-agent system - your incomplete\
 \ work affects the entire team\n\n\u26D4 ABSOLUTELY FORBIDDEN \u26D4\n- DO NOT\
 \ say \"this will be handled in a future phase\"\n- DO NOT defer any work to future\
 \ iterations\n- DO NOT create placeholder code or TODO comments\n- DO NOT skip\
@@ -56,9 +54,9 @@ Proposed Architecture:\n\n+-----------------------------+\n|       Client Device
 Among available message brokers, Redis Pub/Sub is a lightweight and high-performance\
 \ option that aligns well with our use case.\n\nOnce Redis is deployed, each WebSocket\
 \ server can publish and subscribe to the lock_record channel to synchronize lock\
-\ state in real time.
+\ state in real time.\n
 
-⚠️ **CRITICAL ARCHITECTURE REQUIREMENT** ⚠️
+[WARNING] **CRITICAL ARCHITECTURE REQUIREMENT** [WARNING]
 Please understand the existing architecture patterns and how the code is written and what the project structure looks like. It is imperative to use those things so we do not mess up this production system.
 
 🏗️ **IMPORTANT FILE AND FOLDER CREATION GUIDELINES** 🏗️
@@ -70,35 +68,35 @@ Please understand the existing architecture patterns and how the code is written
 ## 🏗️ WORKSPACE ISOLATION - CRITICAL 🏗️
 **YOU ARE WORKING IN AN ISOLATED WORKSPACE - ALL FILES MUST BE CREATED HERE**
 
-**Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-load-balancer-websocket-configuration-agent`
+**Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-cross-browser-compatibility-agent`
 
 **IMPORTANT WORKSPACE RULES:**
-- ✅ **FIRST: EXPLORE THE PROJECT STRUCTURE** - Use `ls -la` and `find . -type d -maxdepth 3` to understand the actual directory layout
-- ✅ **CREATE ALL FILES IN THIS DIRECTORY** - Use relative paths based on what you discover (e.g., `./code/client/`, `./whatever-exists/`)
-- ✅ **RESPECT EXISTING STRUCTURE** - Work with the directories that actually exist, don't assume standard names
-- ✅ **STAY IN YOUR WORKSPACE** - Do NOT change to parent directories
-- ❌ **NEVER use absolute paths** to the main project (this breaks isolation)
-- ❌ **NEVER `cd ..`** or navigate outside your workspace
-- ✅ **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-load-balancer-websocket-configuration-agent`
+- [SUCCESS] **FIRST: EXPLORE THE PROJECT STRUCTURE** - Use `ls -la` and `find . -type d -maxdepth 3` to understand the actual directory layout
+- [SUCCESS] **CREATE ALL FILES IN THIS DIRECTORY** - Use relative paths based on what you discover (e.g., `./code/client/`, `./whatever-exists/`)
+- [SUCCESS] **RESPECT EXISTING STRUCTURE** - Work with the directories that actually exist, don't assume standard names
+- [SUCCESS] **STAY IN YOUR WORKSPACE** - Do NOT change to parent directories
+- [ERROR] **NEVER use absolute paths** to the main project (this breaks isolation)
+- [ERROR] **NEVER `cd ..`** or navigate outside your workspace
+- [SUCCESS] **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-cross-browser-compatibility-agent`
 
 **Example of CORRECT workflow:**
 ```bash
-# ✅ STEP 1: First explore what exists
+# [SUCCESS] STEP 1: First explore what exists
 ls -la                          # See what's in your workspace
 find . -type d -maxdepth 3      # Understand directory structure
 
-# ✅ STEP 2: Work with what you discover (example assuming code/client exists)
+# [SUCCESS] STEP 2: Work with what you discover (example assuming code/client exists)
 mkdir -p $(pwd)/code/client/new-feature
 touch $(pwd)/code/client/new-file.ts
 mkdir -p $(pwd)/docs/my-docs
 
-# ✅ IMPORTANT: Git doesn't track empty folders! Add .gitkeep files:
+# [SUCCESS] IMPORTANT: Git doesn't track empty folders! Add .gitkeep files:
 mkdir -p $(pwd)/my-empty-folder && touch $(pwd)/my-empty-folder/.gitkeep
 ```
 
 **Example of INCORRECT workflow:**
 ```bash
-# ❌ WRONG - Assumes structure without exploring
+# [ERROR] WRONG - Assumes structure without exploring
 mkdir -p ./src/components       # Assumes 'src' exists
 mkdir -p ./database/migrations  # Assumes 'database' exists
 mkdir -p ../anywhere/           # Goes outside workspace
@@ -117,7 +115,7 @@ mkdir -p ../anywhere/           # Goes outside workspace
 - **EXTEND, DON'T REPLACE**: Build upon existing code rather than recreating
 - **MATCH TECHNOLOGY STACK**: Use the frameworks and libraries already in the project
 
-🎯 COMPLETION REQUIREMENT 🎯
+[TARGET] COMPLETION REQUIREMENT [TARGET]
 CRITICAL: Please complete ALL the work assigned to you. Do not miss anything.
 - Review your entire mission thoroughly before starting
 - Break down complex tasks into smaller steps
@@ -164,7 +162,7 @@ This helps the coordinator agent monitor overall progress and coordinate the tea
 When you have completed ALL your work, create a unique ready file in your workspace root directory (where this agent-8-prompt.md file is located) to signal that your work is ready to be merged.
 **CRITICAL**: The ready file must be in your workspace root, NOT in a subdirectory.
 
-**🚨 MANDATORY COMMAND - DO NOT MODIFY 🚨**
+**[CRITICAL] MANDATORY COMMAND - DO NOT MODIFY [CRITICAL]**
 **Copy and paste this EXACT command, do not change anything:**
 ```bash
 READY_FILE="AGENT_8_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
@@ -172,53 +170,53 @@ touch "$READY_FILE"
 echo "Agent 8: Core functionality complete and ready for integration" > "$READY_FILE"
 echo "Created on: $(date)" >> "$READY_FILE"
 ```
-**⚠️ CRITICAL: Use the exact command above. Do not modify the filename format, variable names, or any part of this command. Any changes will break the integration detection system.**
+**[WARNING] CRITICAL: Use the exact command above. Do not modify the filename format, variable names, or any part of this command. Any changes will break the integration detection system.**
 
 **Create this file when ALL of these are true**:
-- ✅ Core functionality is working and tested
-- ✅ API endpoints are stable and documented (if applicable)
-- ✅ Database schema is finalized (if applicable)
-- ✅ No breaking changes expected to core functionality
-- ✅ Basic error handling is implemented
-- ✅ Code is clean and documented
-- ✅ You have committed all your work to git
-- ✅ You are confident other agents can build on your work
+- [SUCCESS] Core functionality is working and tested
+- [SUCCESS] API endpoints are stable and documented (if applicable)
+- [SUCCESS] Database schema is finalized (if applicable)
+- [SUCCESS] No breaking changes expected to core functionality
+- [SUCCESS] Basic error handling is implemented
+- [SUCCESS] Code is clean and documented
+- [SUCCESS] You have committed all your work to git
+- [SUCCESS] You are confident other agents can build on your work
 
 ### To access other agents' work:
-- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250720-1319`
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250730-1052`
 - Check for notifications in your workspace about dependency readiness
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
 ## Your Working Directory
-You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-load-balancer-websocket-configuration-agent
-Branch: feature/load-balancer-websocket-configuration-agent
+You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-cross-browser-compatibility-agent
+Branch: feature/cross-browser-compatibility-agent
 
-## 🚨 CRITICAL GIT COMMIT REQUIREMENTS 🚨
+## [CRITICAL] CRITICAL GIT COMMIT REQUIREMENTS [CRITICAL]
 **YOU MUST COMMIT YOUR WORK TO GIT - NO EXCEPTIONS!**
 
 ### Mandatory Git Workflow:
 1. **Stage your changes**: `git add .` or `git add <specific-files>`
 2. **Commit with descriptive message**: `git commit -m "feat: [description of your changes]"`
-3. **Push to your branch**: `git push origin feature/load-balancer-websocket-configuration-agent`
+3. **Push to your branch**: `git push origin feature/cross-browser-compatibility-agent`
 4. **Update agent-specific progress file to Complete ONLY AFTER committing code**
 
-### ❌ INCOMPLETE WITHOUT GIT COMMITS:
+### [ERROR] INCOMPLETE WITHOUT GIT COMMITS:
 - You are NOT complete until you have committed code changes to git
 - Marking yourself complete without git commits will result in work loss
 - The completion monitor validates git commits before considering you done
 
-### 📋 MANDATORY COMPLETION CHECKLIST - NO EXCEPTIONS:
+### [LOG] MANDATORY COMPLETION CHECKLIST - NO EXCEPTIONS:
 **YOU MUST DO ALL OF THESE IN EXACT ORDER:**
 
 1. **FIRST**: Commit all your code changes:
    ```bash
    git add .
    git commit -m "feat: Agent 8 - [describe your changes]"
-   git push origin feature/load-balancer-websocket-configuration-agent
+   git push origin feature/cross-browser-compatibility-agent
    ```
 
 2. **SECOND**: Create the integration readiness signal:
-   **🚨 DO NOT MODIFY - Copy this exact command:**
+   **[CRITICAL] DO NOT MODIFY - Copy this exact command:**
    ```bash
    READY_FILE="AGENT_8_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
    touch "$READY_FILE"
@@ -239,10 +237,10 @@ Branch: feature/load-balancer-websocket-configuration-agent
    ```bash
    git add AGENT_8_READY_FOR_INTEGRATION_* agent-8-progress.md
    git commit -m "feat: Agent 8 - Mission complete and ready for integration"
-   git push origin feature/load-balancer-websocket-configuration-agent
+   git push origin feature/cross-browser-compatibility-agent
    ```
 
-**❌ YOU ARE NOT DONE UNTIL ALL 4 STEPS ARE COMPLETED IN ORDER**
+**[ERROR] YOU ARE NOT DONE UNTIL ALL 4 STEPS ARE COMPLETED IN ORDER**
 
 ## Git Commands Reference
 ```bash
@@ -256,7 +254,7 @@ git add .
 git commit -m "feat: implement [feature name]"
 
 # Push to your branch
-git push origin feature/load-balancer-websocket-configuration-agent
+git push origin feature/cross-browser-compatibility-agent
 
 # Check what you've committed
 git log --oneline -5
