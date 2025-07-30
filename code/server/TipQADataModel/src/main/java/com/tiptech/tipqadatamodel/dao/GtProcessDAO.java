@@ -663,6 +663,9 @@ public class GtProcessDAO extends BaseDAO {
         Map<Long, List<GtProcessItemDTO>> resultMap = new HashMap<>();
         List<GtProcessItemDTO> records = new ArrayList<>();
         
+        // Clear any previous filter parameters for this thread
+        paginationUtilDAO.clearParameterBindingFilterParameters();
+        
         // Extract pagination parameters
         Long skipRows = 0L;
         Long takeRows = 0L;
@@ -683,7 +686,7 @@ public class GtProcessDAO extends BaseDAO {
         String filterString = "";
         if (loadOptions != null && loadOptions.containsKey("filter")) {
             Map<String, Map<String,String>> columnMapping = GtProcessColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            filterString = paginationUtilDAO.getFilterStringWithParameterBinding(loadOptions.get("filter"), columnMapping, "GT_PROCESS");
         }
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -842,11 +845,26 @@ public class GtProcessDAO extends BaseDAO {
             for (int i = 0; i < sortOptions.size(); i++) {
                 String sortSelector = sortOptions.get(i).getLeft();
                 String sortOrder = sortOptions.get(i).getRight();
-                Map<String, String> columnInfo = GtProcessColumns.getMappedColumn(sortSelector);
-                if (columnInfo == null) {
-                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(sortSelector);
+                
+                // Handle dynamic mappings based on process choice context
+                String actualSortSelector = sortSelector;
+                if ("inspStatus".equalsIgnoreCase(sortSelector)) {
+                    // inspStatus maps to calStatus (C=Calibration) or pmStatus (P=Preventive Maintenance)
+                    actualSortSelector = "P".equals(inspType) ? "pmStatus" : "calStatus";
+                } else if ("procedureCodeToDisplay".equalsIgnoreCase(sortSelector)) {
+                    // procedureCodeToDisplay maps to crCommRefNum (P=PM) or commRefNum (C=Calibration)
+                    actualSortSelector = "P".equals(inspType) ? "crCommRefNum" : "commRefNum";
                 }
-                sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "GT_PROCESS_PAGINATED", i == 0));
+                
+                Map<String, String> columnInfo = GtProcessColumns.getMappedColumn(actualSortSelector);
+                
+                if (columnInfo == null) {
+                    columnInfo = DynamicColumnManager.getDynamicColumnProperties(actualSortSelector);
+                }
+                
+                String sortQueryString = paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "GT_PROCESS_PAGINATED", i == 0);
+                
+                sql.append(sortQueryString);
                 sql.append(" ");
             }
         }
@@ -886,7 +904,17 @@ public class GtProcessDAO extends BaseDAO {
             query.setParameter(key, dates.get(key));
         }
         
+        // Bind filter parameters collected during parameter binding query building
+        Map<String, Object> filterParams = paginationUtilDAO.getParameterBindingFilterParameters();
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
+        
         List<Object[]> queryResponse = query.list();
+        
+        // Clear filter parameters after binding to prevent memory leaks
+        paginationUtilDAO.clearParameterBindingFilterParameters();
+        
         Long totalCount = 0L;
         
         // Process results using existing logic from queryGtProcessList

@@ -33,7 +33,7 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
 import { GtProcessReportRequestDTO } from '../../common/dataservice/dto/gtProcessReportRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { dateToFrmtDate } from '../../utils/dateUtils';
-import { isNullOrEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
 
  
 type PmType = {
@@ -1073,7 +1073,7 @@ export class GtProcessCommonController extends BaseComponentController {
         };
         if (this.processReport.reportOption == "currentToolNumber") {
             // For current tool printing, use the header row directly
-            const headerRowData = this.domain.gridStateInfo?.selectedHeaderRow?.rowData;
+            const headerRowData = !isNullOrUndefined(this.domain.gridStateInfo?.selectedHeaderRow?.rowData) ? this.domain.gridStateInfo?.selectedHeaderRow?.rowData :  this.domain?.gtSelectRow;
             params.toolNumList = [];
             if(headerRowData?.toolNum) {  
                 params.toolNumList.push(headerRowData.toolNum);
@@ -1111,7 +1111,7 @@ export class GtProcessCommonController extends BaseComponentController {
         return params;
     }
 
-    async isReportRequestValid(): Promise<boolean> {
+    isReportRequestValid = async (): Promise<boolean> => {
         const reportOption = this.processReport.reportOption;
         
         // Define validation flags
@@ -1148,6 +1148,16 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     updatePwAdminForGt() {
+        // Check if required data is available before making API call
+        if (!this.userData.businessUnit || !this.domain.gtData.gtype || !this.domain.gtData.stockroom) {
+            $log.warn('Skipping getGtPwadmin call - missing required data:', {
+                businessUnit: this.userData.businessUnit,
+                gtype: this.domain.gtData.gtype, 
+                stockroom: this.domain.gtData.stockroom
+            });
+            return Promise.resolve(); // Skip the call and return resolved promise
+        }
+        
         let params: any = {};
         params.businessUnit = this.userData.businessUnit;
         params.gtype = this.domain.gtData.gtype;
