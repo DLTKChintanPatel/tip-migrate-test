@@ -121,6 +121,15 @@ code/client/.scannerwork/*
 code/tools/DbUpdater/DBUpdaterApplication/.scannerwork/*
 code/client/src/sm_client/devextreme-license.ts
 
+<<<<<<< HEAD
+# Autonomous Claude Crew - Agent State Files
+agent-*-progress.md
+agent-*-prompt.md
+AGENT_*_READY_FOR_INTEGRATION_*
+.agent-state/
+*_merged_to_integration
+
+=======
 # Claude Code Review files
 /.hooks/
 /.claude-code/
@@ -1022,11 +1031,4 @@ code/.venv/lib/python3.12/site-packages/pymssql-2.3.4.dist-info/RECORD
 code/.venv/lib/python3.12/site-packages/pymssql-2.3.4.dist-info/REQUESTED
 code/.venv/lib/python3.12/site-packages/pymssql-2.3.4.dist-info/top_level.txt
 code/.venv/lib/python3.12/site-packages/pymssql-2.3.4.dist-info/WHEEL
-
-
-# Autonomous Claude Crew - Agent State Files
-agent-*-progress.md  
-agent-*-prompt.md
-AGENT_*_READY_FOR_INTEGRATION_*
-.agent-state/
-*_merged_to_integration
+>>>>>>> 1055abcbd7b1b8ad0cbc44a357db20671cae4685
