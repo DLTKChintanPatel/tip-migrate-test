@@ -1,0 +1,80 @@
+--- Original Nonconform.hbm.xml Analysis ---
+
+Based on analysis of the existing NONCONFORM Hibernate mapping, the table already has:
+1. optimistic-lock="version" configured
+2. REVISION field (long type, not-null) 
+3. WHO_MODIFIED and DATE_MODIFIED audit fields
+4. NC_REV field (string, 2 chars)
+
+ENHANCEMENT RECOMMENDATIONS:
+
+1. ADD proper Hibernate <version> element using REVISION field
+2. ADD new VERSION_NUMBER field for dedicated optimistic locking 
+3. ADD LAST_MODIFIED_BY and LAST_MODIFIED_DATE fields for enhanced audit trail
+4. KEEP existing REVISION and NC_REV fields for backward compatibility
+
+--- Proposed Changes ---
+
+The following changes should be made to the existing Nonconform.hbm.xml file:
+
+1. REPLACE the existing REVISION property with a proper <version> element:
+
+REMOVE:
+    <property name="revision" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0">
+        <comment>Revision: Numerical revision of the document.</comment>
+      </column>
+    </property>
+
+ADD after the <id> element:
+    <!-- Optimistic locking version field -->
+    <version name="versionNumber" type="long" column="VERSION_NUMBER">
+      <comment>Version number for optimistic locking concurrency control</comment>
+    </version>
+
+2. ADD new audit trail properties before the closing </class> tag:
+
+    <!-- Enhanced audit trail fields -->
+    <property name="lastModifiedBy" type="string">
+      <column name="LAST_MODIFIED_BY" length="8">
+        <comment>User ID who made the last modification</comment>
+      </column>
+    </property>
+    <property name="lastModifiedDate" type="timestamp">
+      <column name="LAST_MODIFIED_DATE">
+        <comment>Timestamp of the last modification</comment>
+      </column>
+    </property>
+
+3. ADD new index for version-based queries:
+
+    <database-object>
+      <create>
+        CREATE INDEX "IDX_NONCONFORM_VERSION" ON "NONCONFORM" ("NCSN", "VERSION_NUMBER") 
+      </create>
+      <drop></drop>
+    </database-object>
+
+4. KEEP existing REVISION field as separate property for backward compatibility:
+
+    <property name="revision" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0">
+        <comment>Revision: Numerical revision of the document (legacy field)</comment>
+      </column>
+    </property>
+
+--- Implementation Notes ---
+
+1. The VERSION_NUMBER field will be the new dedicated Hibernate version field
+2. The existing REVISION field will remain for backward compatibility
+3. New audit fields complement existing WHO_MODIFIED/DATE_MODIFIED
+4. Index supports efficient version-based queries
+5. History table (NonconformHist.hbm.xml) should receive similar updates
+
+--- Database Migration Required ---
+
+The database migration scripts (already created) will:
+1. Add VERSION_NUMBER column with default value 1
+2. Add LAST_MODIFIED_BY and LAST_MODIFIED_DATE columns  
+3. Create performance index on (NCSN, VERSION_NUMBER)
+4. Create trigger to auto-increment VERSION_NUMBER on updates
