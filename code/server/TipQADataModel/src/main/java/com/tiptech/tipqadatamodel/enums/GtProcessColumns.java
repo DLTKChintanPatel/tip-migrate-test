@@ -8,7 +8,7 @@ public enum GtProcessColumns {
     // GT_MASTER columns
     gtsn(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "GTSN")),
     toolNum(Map.of("dbName", "GT_MASTER", "columnName1", "TOOL_NUM")),
-    description(Map.of("dbName", "GT_MASTER", "columnName1", "TOOL_NUM_DESC")),
+    toolNumDesc(Map.of("dbName", "GT_MASTER", "columnName1", "TOOL_NUM_DESC")),
     gtype(Map.of("dbName", "GT_MASTER", "columnName1", "GTYPE")),
     stockRoom(Map.of("dbName", "GT_MASTER", "columnName1", "STOCK_ROOM")),
     category(Map.of("dbName", "GT_MASTER", "columnName1", "CATEGORY")),
@@ -52,7 +52,7 @@ public enum GtProcessColumns {
     calPassFail(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "CAL_PASS_FAIL")),
     calRecordMtsn(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "CAL_RECORD_MTSN")),
     remarkGrp(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "ATTACHMENT_GRP")),
-    calAuthor(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "STARTED_BY")),
+    calAuthor(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "STARTED_BY", "aliasName1", "CAL_AUTHOR")),
     calWhoModified(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "WHO_MODIFIED")),
     calDateModified(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "DATE_MODIFIED")),
     temperature(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "TEMPERATURE")),
@@ -73,7 +73,18 @@ public enum GtProcessColumns {
     pmIntervalFrequency(Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "PM_INTERVAL_FREQUENCY")),
     maintainedIntOrExt(Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "MAINTAINED_INT_OR_EXT")),
     crCommRefNum(Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "COMM_REF_NUM")),
-    gtPmSn(Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "GT_PM_SN"));
+    gtPmSn(Map.of("dbName", "GT_PREVENT_MAINTENANCE", "columnName1", "GT_PM_SN")),
+    
+    // Additional missing GT_MASTER columns for frontend grid sorting
+    commRefNum(Map.of("dbName", "GT_MASTER", "columnName1", "COMM_REF_NUM")),
+    vNumber(Map.of("dbName", "GT_CAL_RECORD", "columnName1", "V_NUMBER")),
+    locationCode(Map.of("dbName", "GT_MASTER", "columnName1", "LOCATION_CODE")),
+    locationCmnts(Map.of("dbName", "GT_MASTER", "columnName1", "LOCATION_CMNTS")),
+    toolFamily(Map.of("dbName", "GT_MASTER", "columnName1", "TOOL_FAMILY")),
+    owningDepartment(Map.of("dbName", "GT_MASTER", "columnName1", "OWNING_DEPARTMENT")),
+    gtStatusCode(Map.of("dbName", "GT_MASTER", "columnName1", "GT_STATUS_CODE")),
+    toolCriticalityCode(Map.of("dbName", "GT_MASTER", "columnName1", "TOOL_CRITICALITY_CODE")),
+    priority(Map.of("dbName", "GT_MASTER", "columnName1", "PRIORITY"));
 
     private final Map<String, String> columnMapping;
 

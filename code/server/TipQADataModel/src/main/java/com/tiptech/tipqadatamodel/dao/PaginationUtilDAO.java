@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -270,22 +271,337 @@ public class PaginationUtilDAO extends BaseDAO {
         } else if (filterValueNode.isBoolean()) {
             filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
         } else if (dateUtils.isValidDate(filterValueNode.asText())) {
-            // Handle date values
+            // Handle date values - dates are already validated so no escaping needed
             String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
             filterValue = isMSSQLDatabase() ? "'" + value + "'" :
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
+            // Handle user input
+            String userInput = filterValueNode.asText();
             if ("contains".equals(operator) || "notcontains".equals(operator)) {
-                filterValue = "'%" + filterValueNode.asText() + "%'";
+                filterValue = "'%" + userInput + "%'";
             } else if ("startswith".equals(operator)) {
-                filterValue = "'" + filterValueNode.asText() + "%'";
+                filterValue = "'" + userInput + "%'";
             } else if ("endswith".equals(operator)) {
-                filterValue = "'%" + filterValueNode.asText() + "'";
+                filterValue = "'%" + userInput + "'";
             } else {
-                filterValue = "'" + filterValueNode.asText() + "'";
+                filterValue = "'" + userInput + "'";
             }
         }
         return filterValue;
+    }
+
+    // Thread-local storage for parameter binding filter parameters to ensure thread safety
+    private static final ThreadLocal<Map<String, Object>> parameterBindingFilterParameters = ThreadLocal.withInitial(HashMap::new);
+    private static final ThreadLocal<Integer> parameterBindingCounter = ThreadLocal.withInitial(() -> 0);
+    
+    /**
+     * Gets filter parameters collected during parameter binding query building
+     */
+    public Map<String, Object> getParameterBindingFilterParameters() {
+        return new HashMap<>(parameterBindingFilterParameters.get());
+    }
+    
+    /**
+     * Clears parameter binding filter parameters for the current thread
+     */
+    public void clearParameterBindingFilterParameters() {
+        parameterBindingFilterParameters.get().clear();
+        parameterBindingCounter.set(0);
+    }
+
+    /**
+     * Parameter binding version of getFilterValue to handle special characters like { }
+     */
+    private String getFilterValueWithParameterBinding(String operator, JsonNode filterValueNode, boolean skipDateConversion) {
+        String filterValue = "";
+        String paramName = "filterParam" + parameterBindingCounter.get();
+        parameterBindingCounter.set(parameterBindingCounter.get() + 1);
+        
+        // Handle numbers and strings
+        if (filterValueNode.isNumber()) {
+            if ("contains".equals(operator)) {
+                parameterBindingFilterParameters.get().put(paramName, "%" + filterValueNode.asText() + "%");
+                filterValue = ":" + paramName;
+            } else {
+                filterValue = filterValueNode.asText();
+            }
+        } else if (filterValueNode.isBoolean()) {
+            filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
+        } else if (dateUtils.isValidDate(filterValueNode.asText())) {
+            // Handle date values - dates are already validated so no escaping needed
+            String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
+            filterValue = isMSSQLDatabase() ? "'" + value + "'" :
+                    "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
+        } else {
+            // Use parameter binding for user input to prevent Hibernate brace interpretation
+            String userInput = filterValueNode.asText();
+            if ("contains".equals(operator) || "notcontains".equals(operator)) {
+                parameterBindingFilterParameters.get().put(paramName, "%" + userInput + "%");
+            } else if ("startswith".equals(operator)) {
+                parameterBindingFilterParameters.get().put(paramName, userInput + "%");
+            } else if ("endswith".equals(operator)) {
+                parameterBindingFilterParameters.get().put(paramName, "%" + userInput);
+            } else {
+                parameterBindingFilterParameters.get().put(paramName, userInput);
+            }
+            filterValue = ":" + paramName;
+        }
+        return filterValue;
+    }
+
+    /**
+     * Parameter binding version of parseFilterOptionsToSqlString
+     */
+    public String parseFilterOptionsToSqlStringWithParameterBinding(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping) {
+        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
+                && isComparisonOperator(filterOptions.get(1).asText())) {
+            StringBuilder dbColumnInfo = new StringBuilder();
+            String columnName = filterOptions.get(0).asText();
+            Map<String, String> mappedColumn = columnMapping.get(columnName);
+            if (mappedColumn == null) {
+                mappedColumn = DynamicColumnManager.getDynamicColumnProperties(columnName);
+            }
+
+            if (mappedColumn == null) {
+                // #columnName will be replaced by the filterClauseModifier function
+                dbColumnInfo.append("#").append(columnName);
+            } else {
+                Pair<String, List<String>> filteringTableAndColumns = getTableAndColumnsNameForFiltering(mappedColumn);
+                dbColumnInfo.append(getFilterConditionSqlString(filteringTableAndColumns.getLeft(), filteringTableAndColumns.getRight()));
+            }
+
+            StringBuilder baseResultInfo = new StringBuilder();
+            String operator = filterOptions.get(1).asText();
+            boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion"));
+            String filterValue = getFilterValueWithParameterBinding(operator, filterOptions.get(2), skipDateConversion);
+            if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
+                baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
+                        .append(" LOWER(").append(filterValue).append(") ");
+            } else if ("notcontains".equals(operator)) {
+                baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("NOT LIKE")
+                        .append(" LOWER(").append(filterValue).append(") ");
+            } else {
+                if ("'null'".equals(filterValue)) {
+                    filterValue = "NULL";
+                    operator = "=".equals(operator) ? "IS" : "<>".equals(operator) ? "IS NOT" : operator;
+                }
+                baseResultInfo.append(dbColumnInfo + " " + operator + " " + filterValue);
+            }
+
+            return baseResultInfo.toString();
+        }
+        StringBuilder filterString = new StringBuilder();
+        filterOptions = removeNullFromFilterOption(filterOptions);
+        for (int i = 0; i < filterOptions.size(); i++) {
+            JsonNode element = filterOptions.get(i);
+
+            if (element.isTextual() && isLogicalOperator(element.asText())) {
+                // Logical operator (and/or)
+                filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
+            } else if (element.isArray()) {
+                // Recursively handle nested arrays
+                filterString.append("(").append(parseFilterOptionsToSqlStringWithParameterBinding(element, columnMapping)).append(")");
+            }
+        }
+
+        return filterString.toString();
+    }
+
+    /**
+     * Parameter binding version of getFilterString with module-specific handling
+     * @param filterOption JSON filter string from DevExtreme
+     * @param columnMapping Column mapping configuration
+     * @param moduleType Module identifier (e.g., "GT_PROCESS", "NONCONFORMANCE", etc.)
+     * @return Generated SQL filter string
+     */
+    public String getFilterStringWithParameterBinding(String filterOption, Map<String, Map<String,String>> columnMapping, String moduleType) {
+        String filterString = "";
+        try {
+            JsonNode rootNode = objectMapper.readTree(filterOption);
+            
+            // Handle module-specific complex fields
+            if ("GT_PROCESS".equals(moduleType)) {
+                String specialFilter = handleGtProcessSpecialFields(rootNode, columnMapping);
+                if (specialFilter != null) {
+                    return specialFilter;
+                }
+            }
+            
+            // Continue with standard parsing for regular fields
+            filterString = parseFilterOptionsToSqlStringWithParameterBinding(rootNode, columnMapping);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return filterString;
+    }
+
+    /**
+     * Handle GT Process module-specific complex fields like inspStatus and procedureCodeToDisplay
+     * @param rootNode JSON filter node
+     * @param columnMapping Column mapping configuration
+     * @return SQL filter string if handled, null if should use standard processing
+     */
+    private String handleGtProcessSpecialFields(JsonNode rootNode, Map<String, Map<String,String>> columnMapping) {
+        try {
+            // Check if this is an inspStatus filter
+            if (isSpecialFieldFilter(rootNode, "inspStatus")) {
+                return generateInspStatusFilter(rootNode);
+            }
+            
+            // Check if this is a procedureCodeToDisplay filter
+            if (isSpecialFieldFilter(rootNode, "procedureCodeToDisplay")) {
+                return generateProcedureCodeFilter(rootNode);
+            }
+        } catch (Exception e) {
+            logger.error("Error handling GT Process special fields: " + e.getMessage(), e);
+        }
+        return null; // Use standard processing
+    }
+
+    /**
+     * Check if the filter JSON contains filtering for a specific special field
+     */
+    private boolean isSpecialFieldFilter(JsonNode node, String fieldName) {
+        if (node.isArray() && node.size() >= 3) {
+            // Simple filter: ["fieldName", "contains", "value"]
+            String nodeFieldName = node.get(0).asText();
+            return fieldName.equals(nodeFieldName);
+        } else if (node.isArray() && node.size() > 0) {
+            // Complex filter with AND/OR operations
+            for (JsonNode child : node) {
+                if (isSpecialFieldFilter(child, fieldName)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Generate SQL filter for inspStatus field based on business logic
+     */
+    private String generateInspStatusFilter(JsonNode filterNode) {
+        if (filterNode.isArray() && filterNode.size() >= 3) {
+            String fieldName = filterNode.get(0).asText();
+            String operator = filterNode.get(1).asText();
+            String value = filterNode.get(2).asText().toUpperCase().trim();
+
+            if ("inspStatus".equals(fieldName)) {
+                logger.info("Processing inspStatus filter with value: " + value);
+                
+                switch (value) {
+                    case "W": // Waiting - No calibration record exists
+                        return "(GT_CAL_RECORD.GTSN = 0 OR GT_CAL_RECORD.GTSN IS NULL)";
+                        
+                    case "S": // Started - Calibration started but not completed
+                        return "(GT_CAL_RECORD.GTSN > 0 AND (GT_CAL_RECORD.CAL_COMPLETE IS NULL OR GT_CAL_RECORD.CAL_COMPLETE != 'Y'))";
+                        
+                    case "C": // Completed - Calibration completed
+                        return "(GT_CAL_RECORD.GTSN > 0 AND GT_CAL_RECORD.CAL_COMPLETE = 'Y')";
+                        
+                    default:
+                        logger.warn("Invalid inspStatus filter value: " + value);
+                        return "1=0"; // Return no results for invalid values
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Generate SQL filter for procedureCodeToDisplay field
+     * Business Logic: Maps to either crCommRefNum (PM) or commRefNum (Calibration) based on context
+     */
+    private String generateProcedureCodeFilter(JsonNode filterNode) {
+        if (filterNode.isArray() && filterNode.size() >= 3) {
+            String fieldName = filterNode.get(0).asText();
+            String operator = filterNode.get(1).asText();
+            String value = filterNode.get(2).asText();
+
+            if ("procedureCodeToDisplay".equals(fieldName)) {
+                logger.info("Processing procedureCodeToDisplay filter with value: " + value);
+                
+                // Use parameter binding to avoid Hibernate brace interpretation issues
+                String paramName1 = addParameterToCurrentThread(value, operator);
+                String paramName2 = addParameterToCurrentThread(value, operator);
+                
+                // Generate parameter-based filter conditions
+                String pmCommRefFilter = generateParameterBasedLikeFilter("GT_PREVENT_MAINTENANCE.COMM_REF_NUM", operator, paramName1);
+                String calCommRefFilter = generateParameterBasedLikeFilter("GT_MASTER.COMM_REF_NUM", operator, paramName2);
+                
+                // Return OR condition to search both fields
+                return "(" + pmCommRefFilter + " OR " + calCommRefFilter + ")";
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Add parameter to ThreadLocal storage and return parameter name
+     */
+    private String addParameterToCurrentThread(String value, String operator) {
+        Map<String, Object> parameters = parameterBindingFilterParameters.get();
+        Integer counter = parameterBindingCounter.get();
+        
+        String paramName = "param" + (counter + 1);
+        parameterBindingCounter.set(counter + 1);
+        
+        // Format value based on operator
+        String paramValue;
+        switch (operator.toLowerCase()) {
+            case "contains":
+                paramValue = "%" + value + "%";
+                break;
+            case "startswith":
+                paramValue = value + "%";
+                break;
+            case "endswith":
+                paramValue = "%" + value;
+                break;
+            default:
+                paramValue = value;
+                break;
+        }
+        
+        parameters.put(paramName, paramValue);
+        return paramName;
+    }
+
+    /**
+     * Generate parameter-based LIKE filter
+     */
+    private String generateParameterBasedLikeFilter(String columnName, String operator, String paramName) {
+        switch (operator.toLowerCase()) {
+            case "=":
+                return "LOWER(" + columnName + ") = LOWER(:" + paramName + ")";
+            default:
+                return "LOWER(" + columnName + ") LIKE LOWER(:" + paramName + ")";
+        }
+    }
+
+    /**
+     * Generate LIKE filter for a specific column (simple version without parameter binding for special cases)
+     * Note: This is safe because the columnName is hardcoded and value is properly escaped
+     */
+    private String generateSimpleLikeFilter(String columnName, String operator, String value) {
+        // Escape single quotes and Hibernate brace characters to prevent SQL injection and parsing errors
+        String escapedValue = value.replace("'", "''")
+                                   .replace("{", "\\{")
+                                   .replace("}", "\\}");
+        
+        switch (operator.toLowerCase()) {
+            case "contains":
+                return "LOWER(" + columnName + ") LIKE LOWER('%" + escapedValue + "%')";
+            case "startswith":
+                return "LOWER(" + columnName + ") LIKE LOWER('" + escapedValue + "%')";
+            case "endswith":
+                return "LOWER(" + columnName + ") LIKE LOWER('%" + escapedValue + "')";
+            case "=":
+                return "LOWER(" + columnName + ") = LOWER('" + escapedValue + "')";
+            default:
+                return "LOWER(" + columnName + ") LIKE LOWER('%" + escapedValue + "%')";
+        }
     }
 
     private Pair<String, List<String>> getTableAndColumnsNameForFiltering(final Map<String, String> mappedColumn) {
