@@ -218,7 +218,7 @@
             <version>2.0.13</version>
         </dependency>
         
-        <!-- Redis dependencies for lock record synchronization -->
+        <!-- Redis dependencies for lock record synchronization and Pub/Sub messaging -->
         <dependency>
             <groupId>org.springframework.data</groupId>
             <artifactId>spring-data-redis</artifactId>
@@ -227,7 +227,7 @@
         <dependency>
             <groupId>io.lettuce</groupId>
             <artifactId>lettuce-core</artifactId>
-            <version>6.2.6.RELEASE</version>
+            <version>6.3.2.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>
