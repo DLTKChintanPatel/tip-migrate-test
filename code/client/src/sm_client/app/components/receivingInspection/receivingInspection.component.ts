@@ -764,7 +764,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         this.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
                         setTimeout(() => {
                             this.redirectAfterInitiation();
-                        }, 10)
+                        }, 100)
                     }
                     
                     // }
