@@ -83,6 +83,17 @@
             <artifactId>spring-security-messaging</artifactId>
             <version>${spring-security-web-version}</version>
         </dependency>
+        <!-- Redis dependencies for cross-server WebSocket message synchronization -->
+        <dependency>
+            <groupId>org.springframework.data</groupId>
+            <artifactId>spring-data-redis</artifactId>
+            <version>3.1.5</version>
+        </dependency>
+        <dependency>
+            <groupId>redis.clients</groupId>
+            <artifactId>jedis</artifactId>
+            <version>5.0.2</version>
+        </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-test</artifactId>
