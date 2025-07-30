@@ -1,20 +1,68 @@
-# <font color="blue">**Welcome to the TIP Wiki Home Page**</font>
+# TIP Lock Management System - Comprehensive Testing Suite
 
-We hope you find this information helpful and welcome any suggestions or requests for improvement. 
+This directory contains a comprehensive testing strategy for the TIP Lock Management System, implementing all aspects of testing including unit tests, integration tests, end-to-end tests, performance testing, cross-browser compatibility, mobile testing, and automated regression testing.
 
-Planned Releases: 
-- 10.1.17 - Released Aug 11, 2023 (Previous June 2023)
-- 10.17.1 - Patch Release Planned for 10/10/23
-- 10.18 - Q1 / March 2024
-- 10.19 - Q3 2024
+## 🎯 Testing Mission
 
+The testing suite addresses the critical lock management issue where multiple users accessing the same NC (Non-Conformance) record simultaneously can overwrite each other's changes. The proposed solution uses WebSocket-Redis-Database synchronization to prevent data loss and ensure proper lock conflict resolution.
 
+## 🏗️ Architecture Overview
 
-## **Helpful TIP Dashboards**
+The lock management system architecture includes:
 
-|          Dashboard Name        |     Description              |  
-|:------------------------------:|-----------------------------:|  
-| [TIP Schedules](https://app.smartsheet.com/sheets/vgXMvPfRRP75XMp3vH3gqV8JW5chx5h3hFRcR9W1?view=grid)  | Smartsheet for all Project Schedules |    
-| [TIP TFS Dashboard](https://tfs.deltek.com/tfs/Deltek/TIP/_dashboards/dashboard/8716593d-2685-4e39-a3bc-b314a33007ba)  | Dashboard to track work Items as the team migrates to TFS from JIRA | 
-| [TIP 10.17.1 Tracking Dashboard](https://tfs.deltek.com/tfs/Deltek/TIP/_dashboards/dashboard/54fc153a-85bc-4d45-af2e-c8db4cf93890)  | Dashboard to track details for 10.17.1 |  
-| [TIP Business Driver Dashboard](https://tfs.deltek.com/tfs/Deltek/TIP/_dashboards/dashboard/646cbe65-7d1e-4b8f-9e48-08d25315c260)  | Dashboard for Business Driver Tag Metrics |   
+```
++-----------------------------+
+|       Client Devices        |
+|    (Web, Mobile, etc.)      |
++-------------+---------------+
+              |
+              v
++-----------------------------+
+|        Load Balancer        |
++-------------+---------------+
+     |           |            |
++----+----+ +----+----+ +----+----+
+|WS Server1| | WS 2    | | WS 3    |
++----+----+ +----+----+ +----+----+
+     \         |         /
+      \        |        /
+       \       |       /
+     +-----------------------------+
+     |     Redis Pub/Sub Broker    |
+     | (Channel: `lock_record`)    |
+     +-----------------------------+
+     |        Database Layer       |
+     |      (Oracle/SQL Server)    |
+     +-----------------------------+
+```
+
+## 📁 Test Structure
+
+```
+tests/
+├── unit/                           # Unit tests
+│   ├── client/lock-management/     # Client-side unit tests
+│   └── server/dao/                 # Server-side DAO tests
+├── integration/                    # Integration tests
+│   └── websocket-redis-db/         # WebSocket-Redis-DB integration
+├── e2e/                           # End-to-end tests
+│   └── lock-workflows/            # Complete user workflows
+├── concurrent-user/               # Concurrent user scenarios
+├── performance/                   # Performance & load testing
+│   └── load-testing/              # Artillery & custom load tests
+├── cross-browser/                 # Cross-browser compatibility
+├── mobile/                        # Mobile device testing
+├── utils/                         # Test utilities & helpers
+│   ├── test-setup.js              # Common test setup
+│   ├── setup-test-data.js         # Test data creation
+│   └── cleanup-test-data.js       # Test data cleanup
+├── package.json                   # Test dependencies
+├── run-all-tests.js              # Master test runner
+└── README.md                      # This file
+```
+
+---
+
+**Agent 10 - Integration Testing Agent**  
+*Comprehensive testing strategy for TIP Lock Management System*  
+*Generated on: July 30, 2025*   
