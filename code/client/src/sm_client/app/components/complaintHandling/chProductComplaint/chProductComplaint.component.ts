@@ -14,7 +14,6 @@ import lodash from 'lodash';
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { ChIdentification } from "src/sm_client/app/common/dataservice/domain/chIdentification.model";
-import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
 import { ChSerialMaster } from "src/sm_client/app/common/dataservice/domain/chSerialMaster.model";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
@@ -79,6 +78,7 @@ import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_cli
 import { ChClosure } from "src/sm_client/app/common/dataservice/domain/chClosure.model";
 import { map } from "rxjs";
 import { ChClosureListDTO } from "src/sm_client/app/common/dataservice/dto/chClosureListDTO.model";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 export interface TraceOrAssignGridRecord extends ChSerialMaster {
     chsn?:            number;
@@ -725,7 +725,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
-         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+         || isNullOrEmpty(this.customElementData[element.bindValue]))) { 
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -1915,18 +1915,11 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         uiLayoutUtils.assignTypeCodeChangeEvent( this.getCombinedArrayOfAllSection(), this.updateChType.bind(this) );
     }
 
-    isNullOrEmpty ( field: string | number ): boolean {
-        if ( field == '' || field == null || field == 0 ) {
-            return true;
-        }
-        return false;
-    }
-
     getDefaultContacts (): void {
         if (this.chRecord && this.chRecord.chSupplier) {
             let params: SupplierDefaultContactRequestDTO = {
                 "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
+                "siteCode":     isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.complainthandlingservice.getSupplierDefaultContacts( params ).subscribe( data =>{
@@ -2005,7 +1998,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     isRequired ( element: TipQaUiElementId, value: any, message: string ): boolean {
         $log.info( "isValidField" );
-        if ( this.lookUpUIElementById.get(element).isRequired && this.isNullOrEmpty( value ) ) {
+        if ( this.lookUpUIElementById.get(element).isRequired && isNullOrEmpty( value ) ) {
             this.lookUpUIElementById.get(element).drawRedBorder = true;
             this.warningMessage = message + ": " + this.chProductComplaint.product.chLetter;
             this.focusId = element as string;
@@ -2020,7 +2013,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     isRequiredQty ( element: TipQaUiElementId, value: any, message: string ): boolean {
         $log.info( "isRequiredQty" );
-        if ( this.lookUpUIElementById.get(element).isRequired && ( this.isNullOrEmpty( value ) || value <= 0 ) ) {
+        if ( this.lookUpUIElementById.get(element).isRequired && ( isNullOrEmpty( value ) || value <= 0 ) ) {
             this.lookUpUIElementById.get(element).drawRedBorder = true;
             this.warningMessage = message + ": " + this.chProductComplaint.product.chLetter;
             this.focusId = element as string;
@@ -2157,7 +2150,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             if ( this.isRequired( "commentsText", this.chProductComplaint.product.commentsText, this.vari[0].CH_DESC_REQUIRED ) ) {
                 reject( "chProductComplaint validation failed" );
                 return;
-            } else if ( this.chTypeObject.mustEnterNonconformDesc == "M" && this.isNullOrEmpty( this.chProductComplaint.product.commentsText ) ) {
+            } else if ( this.chTypeObject.mustEnterNonconformDesc == "M" && isNullOrEmpty( this.chProductComplaint.product.commentsText ) ) {
                 if ( !this.userClickedOkayForChDescWarning.includes( index ) ) {
                     this.lookUpUIElementById.get("commentsText").drawRedBorder = true;
                     this.warningMessage = this.vari[0].CH_DESC_NOT_ENTERED + ": " + this.chProductComplaint.product.chLetter;
@@ -2176,7 +2169,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 if ( this.isRequired( "eventProblemDescription", this.chProductComplaint.complaint.eventProblemDescription, this.vari[0].CH_EVENT_PROBLEM_DESC_REQUIRED ) ) {
                     reject( "chProductComplaint validation failed" );
                     return;
-                } else if ( this.chTypeObject.reqEventDescription == "P" && this.isNullOrEmpty( this.chProductComplaint.complaint.eventProblemDescription ) ) {
+                } else if ( this.chTypeObject.reqEventDescription == "P" && isNullOrEmpty( this.chProductComplaint.complaint.eventProblemDescription ) ) {
                     if ( !this.userClickedOkayForEventProblemWarning.includes( index ) ) {
                         this.lookUpUIElementById.get("eventProblemDescription").drawRedBorder = true;
                         this.warningMessage = this.vari[0].CH_EVENT_PROBLEM_DESC_NOT_ENTERED + ": " + this.chProductComplaint.complaint.chLetter;
@@ -2848,6 +2841,9 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.enableDisableTaskPlanButton();
         this.populateCodes();
         this.getAllAttachments();
+        if (this.chProductComplaint?.product && !this.domain.isChUpdating) {
+            super.getCaDetails(this.chProductComplaint.product.casn, this.chProductComplaint.product);
+        }
         let promise1 = this.loadMemosForLine( this.currentNumber );
         promise1.then( () => {
             this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.complaintView, this.productInfoView, this.productCommentView, this.problemDescriptionView, this.CHDrawerView );

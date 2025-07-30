@@ -248,10 +248,14 @@ public class SpecInstructionService {
                 continue;
             }
 
-            concatenatedAttachmentGrp = attachmentsDAO.copyAttachmentGroup("SN", instruction.getAttachmentGrp(), instruction.getBusinessUnit(),
-                    "SN", currentBU, concatenatedAttachmentGrp);
-            concatenatedAttachmentGrpViewable = attachmentsDAO.copyAttachmentGroup("SN", instruction.getAttachmentGrpViewable(), instruction.getBusinessUnit(),
-                    "SN", currentBU, concatenatedAttachmentGrpViewable);
+            if (instruction.getAttachmentGrp() > 0) {
+                concatenatedAttachmentGrp = attachmentsDAO.copyAttachmentGroup("SN", instruction.getAttachmentGrp(),
+                        instruction.getBusinessUnit(), "SN", currentBU, concatenatedAttachmentGrp);
+            }
+            if (instruction.getAttachmentGrpViewable() > 0) {
+                concatenatedAttachmentGrpViewable = attachmentsDAO.copyAttachmentGroup("SN", instruction.getAttachmentGrpViewable(),
+                        instruction.getBusinessUnit(), "SN", currentBU, concatenatedAttachmentGrpViewable);
+            }
 
             // Don't need to go through instruction logic if instruction is blank.
             if(instruction.getSpecInstMtsn() == null) {
