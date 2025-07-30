@@ -6686,10 +6686,12 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     multiOpClockModalClickYes() {
+        this.tipSfeMultiOpClockComponent.unloadComponent();
         this.sfePreventionCheckOverMethod();
     }
 
     multiOpClockModalClickNo() {
+        this.tipSfeMultiOpClockComponent.unloadComponent();
         this.sfePreventionCheckOverMethod();
     }
 
