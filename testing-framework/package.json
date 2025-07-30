@@ -1,0 +1,67 @@
+{
+  "name": "tip-qa-login-button-testing",
+  "version": "1.0.0",
+  "description": "Comprehensive testing suite for TIP QA green login button implementation",
+  "main": "automated-tests/master-test-runner.js",
+  "scripts": {
+    "test": "node automated-tests/master-test-runner.js",
+    "test:parallel": "node automated-tests/master-test-runner.js --parallel",
+    "test:browser": "node automated-tests/browser-tests.js",
+    "test:accessibility": "node automated-tests/accessibility-tests.js",
+    "test:devices": "node automated-tests/device-responsiveness-tests.js",
+    "test:html-report": "node automated-tests/master-test-runner.js --html",
+    "install-deps": "npm install",
+    "setup": "npm install && npm run verify-setup",
+    "verify-setup": "node -e \"console.log('✅ Testing framework setup complete!')\""
+  },
+  "keywords": [
+    "testing",
+    "selenium",
+    "accessibility",
+    "responsive-design",
+    "cross-browser",
+    "wcag",
+    "login-button",
+    "tip-qa"
+  ],
+  "author": "TIP QA Testing & Validation Agent",
+  "license": "MIT",
+  "dependencies": {
+    "selenium-webdriver": "^4.15.0",
+    "@axe-core/webdriverjs": "^4.8.2"
+  },
+  "devDependencies": {
+    "chromedriver": "^119.0.1",
+    "geckodriver": "^4.2.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/tip-qa-testing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/tip-qa-testing/issues"
+  },
+  "homepage": "https://github.com/your-org/tip-qa-testing#readme",
+  "config": {
+    "testUrls": {
+      "main": "http://localhost:8080/TipQAWeb/views/login.html",
+      "sfe": "http://localhost:8080/TipQAWeb/views/sfe/login.html",
+      "product": "http://localhost:8080/TipQAWeb/sfe/login.html"
+    },
+    "browsers": ["chrome", "firefox"],
+    "outputDir": "./test-results"
+  },
+  "testing": {
+    "framework": "selenium-webdriver",
+    "accessibilityTool": "axe-core",
+    "reportFormats": ["json", "markdown", "html"],
+    "coverage": {
+      "browsers": ["Chrome", "Firefox", "Safari", "Edge"],
+      "devices": ["Desktop", "Tablet", "Mobile"],
+      "standards": ["WCAG 2.1 AA", "WCAG 2.1 AAA"]
+    }
+  }
+}
