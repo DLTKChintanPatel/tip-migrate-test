@@ -915,6 +915,7 @@ public class MainMenuActionListeners implements ActionListener {
             // manually update the database version to match application version
             if (currentAppVersion != null && !DatabaseConnection.isProcessCompletedWithError) {
                 ensureDatabaseVersionUpdated(connectionSettings, currentAppVersion);
+                mainMenu.setUpdateDatabaseButtonTitle("Update");
             }
             
             writeUpdateProcessCompletedLog(DatabaseConnection.isProcessCompletedWithError);
