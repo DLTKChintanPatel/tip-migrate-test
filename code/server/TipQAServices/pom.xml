@@ -324,6 +324,12 @@
             <version>6.21.3</version>
             <scope>compile</scope>
         </dependency>
+        <!-- Redis integration for pub/sub messaging -->
+        <dependency>
+            <groupId>org.springframework.integration</groupId>
+            <artifactId>spring-integration-redis</artifactId>
+            <version>6.1.8</version>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
