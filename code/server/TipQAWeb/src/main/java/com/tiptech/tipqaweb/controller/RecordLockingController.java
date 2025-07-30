@@ -15,6 +15,7 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UnlockRecordLockRequestDTO;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.WebSocketLockSyncService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,6 +44,9 @@ public class RecordLockingController {
 
     @Autowired
     private HttpSession httpSession;
+    
+    @Autowired
+    private WebSocketLockSyncService webSocketLockSyncService;
 
     @RequestMapping(value = "/lockRecord", method = RequestMethod.PUT)
     public RecordLockingResponseDTO lockRecord(@RequestBody RecordLockingRequestDTO req) {
@@ -60,6 +64,14 @@ public class RecordLockingController {
                     response = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit, false);
                     if (response.isSuccess()) {
                         pushNotificationService.publish(req.getModuleCode() + req.getLockSN() + req.getBusinessUnit(), response.getLockStatus());
+                        
+                        webSocketLockSyncService.acquireLock(
+                            lockSN.toString(),
+                            moduleCode,
+                            loginId,
+                            httpSession.getId(),
+                            businessUnit
+                        );
                     }
                 }
             }else{
@@ -87,7 +99,16 @@ public class RecordLockingController {
                     String loginId = req.getLoginId();
                     String businessUnit = req.getBusinessUnit();
                     response = recordLockingService.unLockRecord(lockSN, moduleCode, loginId, businessUnit);
-
+                    
+                    if (response != null && response.isSuccess()) {
+                        webSocketLockSyncService.releaseLock(
+                            lockSN.toString(),
+                            moduleCode,
+                            loginId,
+                            httpSession.getId(),
+                            businessUnit
+                        );
+                    }
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");

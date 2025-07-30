@@ -19,13 +19,15 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        registry.addEndpoint("/connect").setAllowedOrigins("*");
+        registry.addEndpoint("/connect").setAllowedOrigins("*").withSockJS();
+        registry.addEndpoint("/lock-service").setAllowedOrigins("*").withSockJS();
     }
 
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry) {
-        registry.enableSimpleBroker("/queues/", "/topics/");
+        registry.enableSimpleBroker("/queues/", "/topics/", "/lock/");
         registry.setApplicationDestinationPrefixes("/app/");
+        registry.setUserDestinationPrefix("/user/");
     }
 
     protected boolean sameOriginDisabled() {
