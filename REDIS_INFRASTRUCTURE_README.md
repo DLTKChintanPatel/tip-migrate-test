@@ -37,6 +37,30 @@ The TIP application was experiencing issues with multiple users editing the same
      +-----------------------------+
 ```
 
+## Key Features
+
+### ✅ Multi-Server Synchronization
+- **Redis Pub/Sub**: Real-time messaging across all server instances
+- **Lock Record Channel**: Dedicated `lock_record` channel for record locking events
+- **Fallback Support**: Automatic fallback to database-backed MessageJob system
+
+### ✅ High Availability
+- **Connection Pooling**: Optimized Lettuce connection pool with configurable limits
+- **Health Monitoring**: Continuous Redis availability monitoring with retry logic
+- **Cluster Support**: Redis Cluster compatibility for production deployments
+- **Automatic Failover**: Seamless fallback to existing messaging infrastructure
+
+### ✅ Cross-Platform Compatibility
+- **Windows/WSL Support**: Easy installation and configuration for Windows development
+- **Linux Production**: Optimized for Linux production environments
+- **Docker Ready**: Container-friendly configuration
+
+### ✅ Security & Performance
+- **SSL/TLS Support**: Encrypted connections for production environments
+- **Connection Security**: Password authentication and access controls
+- **Performance Tuning**: Optimized for high-throughput messaging
+- **Resource Management**: Configurable memory limits and eviction policies
+
 ## Implementation Components
 
 ### 1. Redis Configuration (`RedisConfig.java`)
@@ -127,6 +151,14 @@ redis.pool.max-active = 50
 redis.pool.max-idle = 20
 redis.pool.min-idle = 5
 redis.pool.max-wait = 5000
+
+# Health Monitoring
+redis.health.enabled = true
+redis.health.interval = 30000
+
+# Fallback Configuration
+redis.fallback.enabled = true
+redis.fallback.timeout = 2000
 ```
 
 ## Maven Dependencies
@@ -228,6 +260,33 @@ lockService.publishLockReleased(recordId, userId, sessionId);
 - `/app/lock-record` - Send lock/unlock requests
 - `/topics/record-locks` - Subscribe to lock notifications
 
+### Health Monitoring
+- `GET /redis/health` - Redis health status
+- `POST /redis/health/check` - Perform manual health check
+- `GET /redis/statistics` - Message statistics and performance metrics
+- `GET /redis/info` - Redis integration information
+
+### Enhanced Record Locking
+- `PUT /enhanced/lockRecord` - Lock record with Redis messaging
+- `PUT /enhanced/unLockRecord` - Unlock record with Redis messaging
+- `PUT /enhanced/recordLockStatus` - Get lock status
+- `PUT /enhanced/updateRecordLockWithNewSession` - Update lock session
+
+## Integration Points
+
+### Existing System Integration
+- **WebSocket**: Maintains compatibility with existing STOMP over WebSocket
+- **Database**: Preserves MessageJob/ServiceRegistry fallback mechanism
+- **Security**: Uses existing menu access control system
+- **Logging**: Integrates with Log4j2 logging framework
+
+### Message Flow
+1. **Lock/Unlock Request** → RecordLockingService
+2. **Service Response** → Redis Pub/Sub publish
+3. **Redis Distribution** → All connected server instances
+4. **WebSocket Broadcast** → Connected clients
+5. **Fallback Handling** → Database MessageJob queue if Redis unavailable
+
 ## Testing
 
 A comprehensive test suite is included:
@@ -281,24 +340,72 @@ redis-cluster-manage stop
 redis-cluster-manage test
 ```
 
+### Health Checks
+```bash
+# Manual health check
+curl -X POST http://localhost:8080/redis/health/check
+
+# View statistics
+curl -X GET http://localhost:8080/redis/statistics
+```
+
 ### Redis CLI Commands
 
 ```bash
 # Connect to Redis
 redis-cli -c -p 7000
 
+# Monitor messages
+redis-cli monitor
+
+# Check lock_record channel
+redis-cli psubscribe lock_record
+
 # Check cluster info
 CLUSTER INFO
 CLUSTER NODES
-
-# Monitor pub/sub messages
-MONITOR
 
 # Check memory usage
 INFO memory
 ```
 
+### Log Monitoring
+```bash
+# View application logs
+tail -f logs/tipqa.log | grep Redis
+
+# View Redis server logs (Linux)
+tail -f /var/log/redis/redis-server.log
+
+# View Redis server logs (WSL)
+wsl tail -f /var/log/redis/redis-server.log
+```
+
+## Performance Characteristics
+
+### Benchmarks (Expected)
+- **Message Latency**: < 5ms within local network
+- **Throughput**: 10,000+ messages/second per server
+- **Connection Pool**: 20 active connections per server
+- **Memory Usage**: ~256MB Redis memory for typical workload
+
+### Scaling Guidelines
+- **Single Server**: 1-100 concurrent users
+- **Multi-Server**: 100-10,000 concurrent users
+- **Redis Cluster**: 10,000+ concurrent users
+
 ## Security Considerations
+
+### Development Environment
+- No authentication required
+- Bound to localhost only
+- Minimal security for ease of development
+
+### Production Environment
+- **Password Authentication**: Required for all connections
+- **SSL/TLS Encryption**: All data in transit encrypted
+- **Network Security**: Firewall rules limiting Redis access
+- **Command Restrictions**: Dangerous commands disabled/renamed
 
 ### Production Security Checklist
 
@@ -322,18 +429,26 @@ INFO memory
 
 ### Common Issues
 
-1. **Connection Refused**
-   - Check if Redis is running: `systemctl status redis`
+1. **Redis Connection Failed**
+   - Check if Redis service is running: `systemctl status redis`
+   - Verify host/port configuration
+   - Check firewall settings
    - Verify port availability: `netstat -tlnp | grep 6379`
-   - Check firewall rules
 
-2. **Cluster Formation Issues**
+2. **Messages Not Distributing**
+   - Verify Redis Pub/Sub subscription
+   - Check Redis logs for errors
+   - Confirm multiple servers are connected
+
+3. **Cluster Formation Issues**
    - Ensure all nodes are running
    - Check cluster configuration
    - Verify network connectivity between nodes
 
-3. **Memory Issues**
-   - Monitor Redis memory usage: `redis-cli info memory`
+4. **Performance Issues**
+   - Monitor connection pool utilization
+   - Check Redis memory usage: `redis-cli info memory`
+   - Review slow query logs
    - Adjust `maxmemory-policy` setting
    - Review data expiration policies
 
@@ -341,6 +456,13 @@ INFO memory
 
 - Standalone: `/opt/redis/logs/redis.log`
 - Cluster: `/opt/redis-cluster/logs/node-*/redis-*.log`
+
+### Fallback Behavior
+When Redis is unavailable, the system automatically:
+1. Falls back to database-backed MessageJob system
+2. Continues WebSocket messaging to local clients
+3. Logs Redis unavailability warnings
+4. Attempts periodic reconnection
 
 ## Performance Considerations
 
@@ -357,6 +479,21 @@ INFO memory
 - Monitor memory fragmentation
 - Configure memory policies
 
+## Maintenance
+
+### Regular Tasks
+- Monitor Redis memory usage
+- Review slow query logs
+- Update Redis server (with proper testing)
+- Backup Redis data (if persistence enabled)
+- Monitor connection pool metrics
+
+### Backup and Recovery
+- Redis persistence configured for production
+- Automatic snapshots every hour
+- AOF (Append Only File) for data durability
+- Point-in-time recovery capability
+
 ## Future Enhancements
 
 1. **Redis Sentinel** for automatic failover
@@ -365,7 +502,17 @@ INFO memory
 4. **Advanced monitoring** with Prometheus/Grafana
 5. **Backup automation** with periodic snapshots
 
-## Support
+## Support and Documentation
+
+### Additional Resources
+- [Redis Official Documentation](https://redis.io/documentation)
+- [Spring Data Redis Reference](https://docs.spring.io/spring-data/redis/docs/current/reference/html/)
+- [Lettuce Reference Guide](https://lettuce.io/core/release/reference/)
+
+### Team Contact
+- **Redis Infrastructure**: Agent 1 (Redis Infrastructure Foundation Agent)
+- **Integration Support**: Development Team
+- **Production Issues**: Operations Team
 
 For issues or questions regarding the Redis infrastructure:
 
