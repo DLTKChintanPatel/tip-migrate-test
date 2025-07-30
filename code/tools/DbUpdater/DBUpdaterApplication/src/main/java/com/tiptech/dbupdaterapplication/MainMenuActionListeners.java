@@ -22,6 +22,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -904,7 +905,18 @@ public class MainMenuActionListeners implements ActionListener {
             }
             MainMenu.initiateIndeterminateProgressBar("Disabling triggers");
             triggerService.disableTriggers();
+            
+            // Get current application version before running scripts
+            String currentAppVersion = mainMenu.getTipQaVersion();
+            
             DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"Update", swingWorker);
+            
+            // If no scripts were executed (empty folder or no applicable scripts), 
+            // manually update the database version to match application version
+            if (currentAppVersion != null && !DatabaseConnection.isProcessCompletedWithError) {
+                ensureDatabaseVersionUpdated(connectionSettings, currentAppVersion);
+            }
+            
             writeUpdateProcessCompletedLog(DatabaseConnection.isProcessCompletedWithError);
             return true;
         } catch (Exception ex) {
@@ -923,6 +935,43 @@ public class MainMenuActionListeners implements ActionListener {
             triggerService.enableTriggers();
             Notifications.showNotification();
             DatabaseConnection.isProcessCompletedWithError = false;
+        }
+    }
+
+    /**
+     * Ensures the database version is updated to match the application version
+     * when no SQL scripts were executed during the update process.
+     */
+    private void ensureDatabaseVersionUpdated(ConnectionSettings connectionSettings, String appVersion) {
+        try {
+            // Check if database version matches application version
+            String currentDbVersion = mainMenu.getSQLUpdateVersion();
+            
+            if (currentDbVersion == null || Utils.compareVersion(currentDbVersion, appVersion) < 0) {
+                // Insert a record into SQL_UPDATE table to update database version
+                String updateFileName = "REL." + appVersion;
+                String timestampFunction = connectionSettings.getDatabaseType().equalsIgnoreCase("oracle") ? "SYSDATE" : "GETDATE()";
+                String insertSql = "INSERT INTO SQL_UPDATE (UPDATE_FILENAME, VERSION, STARTED, COMPLETED) " +
+                                 "VALUES (?, ?, " + timestampFunction + ", " + timestampFunction + ")";
+                
+                Connection connection = DatabaseConnection.makeConnection(connectionSettings);
+                PreparedStatement stmt = connection.prepareStatement(insertSql);
+                
+                stmt.setString(1, updateFileName);
+                stmt.setString(2, appVersion);
+                
+                int rowsAffected = stmt.executeUpdate();
+                
+                if (rowsAffected > 0) {
+                    Log.appendLog("Database version synchronized to application version: " + appVersion);
+                }
+                
+                stmt.close();
+                connection.close();
+            }
+        } catch (Exception e) {
+            Log.appendLog("Warning: Could not synchronize database version: " + e.getMessage(), e);
+            // Don't throw exception as this is not critical for the update process
         }
     }
 

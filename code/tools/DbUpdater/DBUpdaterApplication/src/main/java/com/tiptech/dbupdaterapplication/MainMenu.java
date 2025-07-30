@@ -342,7 +342,7 @@ public class MainMenu extends JFrame {
         return null;
     }
 
-    private String getSQLUpdateVersion() {
+    protected String getSQLUpdateVersion() {
         String sql = "SELECT DISTINCT su.VERSION FROM SQL_UPDATE su WHERE su.COMPLETED IS NOT NULL";
         try {
             ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
