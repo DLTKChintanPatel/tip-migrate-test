@@ -11418,10 +11418,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     multiOpClockModalClickYes(clockedOffRecords: any): void {
+        this.domain.tipSfeMultiOpClockComponent.unloadComponent();
         this.sfeClockMultiOpCheckOverMethod(true, clockedOffRecords);
     }
 
     multiOpClockModalClickNo(): void {
+        this.domain.tipSfeMultiOpClockComponent.unloadComponent();
         if (isNullOrEmpty(this.domain.clockMode) || this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
             this.sfeClockMultiOpCheckOverMethod(true);
         }
