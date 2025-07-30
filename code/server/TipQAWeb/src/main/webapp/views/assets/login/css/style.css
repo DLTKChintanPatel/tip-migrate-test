@@ -101,18 +101,28 @@ body {
     line-height: 47px;
     font-size: 18px;
     background: #5cb85c !important;
+    border: 2px solid #4cae4c !important;
     color: white;
     text-decoration: none;
     margin-bottom: 30px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.login-wrapper .signin-btn:hover {
+.login-wrapper .signin-btn:hover,
+.login-wrapper .signin-btn:focus {
     background: #449d44 !important;
+    border-color: #398439 !important;
+    color: white;
+    text-decoration: none;
+    outline: 3px solid rgba(92, 184, 92, 0.25);
+    outline-offset: 2px;
 }
 
-.login-wrapper .signin-btn:focus,
 .login-wrapper .signin-btn:active {
     background: #398439 !important;
+    border-color: #255625 !important;
+    color: white;
+    text-decoration: none;
 }
 
 .login-wrapper .forgot-link {

@@ -54,6 +54,23 @@ body {
     border-color: #4cae4c !important;
     color: white !important;
     font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.login-button:hover,
+.login-button:focus {
+    background-color: #449d44 !important;
+    border-color: #398439 !important;
+    color: white !important;
+    outline: 3px solid rgba(92, 184, 92, 0.25);
+    outline-offset: 2px;
+}
+
+.login-button:active,
+.login-button.active {
+    background-color: #398439 !important;
+    border-color: #255625 !important;
+    color: white !important;
 }
 
 .login-button:hover,
