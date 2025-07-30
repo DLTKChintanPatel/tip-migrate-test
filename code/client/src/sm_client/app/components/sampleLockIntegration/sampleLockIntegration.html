@@ -1,0 +1,201 @@
+<div class="sample-lock-integration">
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fa fa-edit"></i>
+                Sample Record Editor with Lock Notifications
+            </h5>
+            <div class="header-actions">
+                <button type="button" 
+                        class="btn btn-sm btn-outline-secondary"
+                        (click)="showPreferences()"
+                        title="Notification Preferences">
+                    <i class="fa fa-cog"></i>
+                </button>
+                <button type="button" 
+                        class="btn btn-sm btn-outline-info"
+                        (click)="testNotifications()"
+                        title="Test Notifications">
+                    <i class="fa fa-bell"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <!-- Record Information -->
+            <div class="record-info">
+                <div class="info-item">
+                    <strong>Module:</strong> 
+                    <span class="badge badge-info">{{ moduleName }}</span>
+                </div>
+                <div class="info-item">
+                    <strong>Record ID:</strong> 
+                    <span class="badge badge-secondary">{{ recordId }}</span>
+                </div>
+                <div class="info-item">
+                    <strong>Business Unit:</strong> 
+                    <span class="badge badge-primary">{{ businessUnit }}</span>
+                </div>
+            </div>
+
+            <!-- Lock Status Display -->
+            <div class="lock-status-display" *ngIf="currentLockStatus">
+                <div class="alert" [class]="currentLockStatus.isLocked ? 'alert-warning' : 'alert-success'">
+                    <div class="lock-status-content">
+                        <i [class]="currentLockStatus.isLocked ? 'fa fa-lock' : 'fa fa-unlock-alt'"></i>
+                        <div class="status-text">
+                            <strong>Lock Status:</strong>
+                            <span *ngIf="!currentLockStatus.isLocked">Available for editing</span>
+                            <span *ngIf="currentLockStatus.isLocked && hasLock">Locked by you</span>
+                            <span *ngIf="isLockedByOther">{{ lockHolderInfo }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample Form -->
+            <div class="sample-form">
+                <form>
+                    <div class="form-group">
+                        <label for="sampleField1">Sample Field 1</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="sampleField1"
+                               [disabled]="!isEditing || isLoading"
+                               placeholder="Enter some text...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sampleField2">Sample Field 2</label>
+                        <textarea class="form-control" 
+                                  id="sampleField2"
+                                  rows="3"
+                                  [disabled]="!isEditing || isLoading"
+                                  placeholder="Enter description..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sampleSelect">Sample Select</label>
+                        <select class="form-control" 
+                                id="sampleSelect"
+                                [disabled]="!isEditing || isLoading">
+                            <option value="">Choose an option...</option>
+                            <option value="option1">Option 1</option>
+                            <option value="option2">Option 2</option>
+                            <option value="option3">Option 3</option>
+                        </select>
+                    </div>
+
+                    <div class="form-check">
+                        <input type="checkbox" 
+                               class="form-check-input" 
+                               id="sampleCheck"
+                               [disabled]="!isEditing || isLoading">
+                        <label class="form-check-label" for="sampleCheck">
+                            Sample checkbox option
+                        </label>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <div class="action-buttons">
+                <!-- Edit Button -->
+                <button type="button" 
+                        class="btn btn-primary"
+                        [disabled]="isEditing || isLoading || isLockedByOther"
+                        (click)="startEdit()"
+                        *ngIf="!isEditing">
+                    <i class="fa fa-edit"></i>
+                    <span *ngIf="!isLoading">Start Edit</span>
+                    <span *ngIf="isLoading">
+                        <i class="fa fa-spinner fa-spin"></i>
+                        Loading...
+                    </span>
+                </button>
+
+                <!-- Save Button -->
+                <button type="button" 
+                        class="btn btn-success"
+                        [disabled]="!isEditing || isLoading"
+                        (click)="saveChanges()"
+                        *ngIf="isEditing">
+                    <i class="fa fa-save"></i>
+                    <span *ngIf="!isLoading">Save Changes</span>
+                    <span *ngIf="isLoading">
+                        <i class="fa fa-spinner fa-spin"></i>
+                        Saving...
+                    </span>
+                </button>
+
+                <!-- Cancel Button -->
+                <button type="button" 
+                        class="btn btn-secondary ml-2"
+                        [disabled]="!isEditing || isLoading"
+                        (click)="cancelEdit()"
+                        *ngIf="isEditing">
+                    <i class="fa fa-times"></i>
+                    <span *ngIf="!isLoading">Cancel</span>
+                    <span *ngIf="isLoading">
+                        <i class="fa fa-spinner fa-spin"></i>
+                        Cancelling...
+                    </span>
+                </button>
+
+                <!-- Locked by Other Message -->
+                <div class="locked-message" *ngIf="isLockedByOther">
+                    <i class="fa fa-lock text-warning"></i>
+                    <span class="text-muted">
+                        This record is currently being edited by another user
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Development Info Panel -->
+    <div class="dev-info-panel mt-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fa fa-info-circle"></i>
+                    Development Information
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Component State:</strong>
+                        <ul class="state-list">
+                            <li>Is Loading: {{ isLoading }}</li>
+                            <li>Is Editing: {{ isEditing }}</li>
+                            <li>Has Lock: {{ hasLock }}</li>
+                            <li>Locked by Other: {{ isLockedByOther }}</li>
+                        </ul>
+                    </div>
+                    <div class="info-item">
+                        <strong>Current Lock Status:</strong>
+                        <pre *ngIf="currentLockStatus">{{ currentLockStatus | json }}</pre>
+                        <span *ngIf="!currentLockStatus" class="text-muted">No lock status available</span>
+                    </div>
+                </div>
+                
+                <div class="dev-actions">
+                    <button type="button" 
+                            class="btn btn-sm btn-outline-info"
+                            (click)="testNotifications()">
+                        <i class="fa fa-bell"></i>
+                        Test All Notifications
+                    </button>
+                    <button type="button" 
+                            class="btn btn-sm btn-outline-secondary ml-2"
+                            (click)="showPreferences()">
+                        <i class="fa fa-cog"></i>
+                        Open Preferences
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

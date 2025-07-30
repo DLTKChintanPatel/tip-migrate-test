@@ -1,0 +1,18 @@
+<div [class]="containerClass" [title]="lockTooltip" (click)="onIndicatorClick()">
+    <i [class]="lockIcon + ' ' + iconClass" 
+       [style.color]="lockColor"
+       [attr.aria-label]="lockTooltip"
+       role="button"
+       tabindex="0"
+       (keyup.enter)="onIndicatorClick()"
+       (keyup.space)="onIndicatorClick()">
+    </i>
+    
+    <!-- Accessibility: Screen reader text -->
+    <span class="sr-only">
+        {{ lockTooltip }}
+    </span>
+    
+    <!-- Optional pulse animation for locked status -->
+    <div *ngIf="isLocked" class="lock-pulse-indicator"></div>
+</div>
