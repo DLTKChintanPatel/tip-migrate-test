@@ -1464,10 +1464,10 @@ public class CorrectiveActionReportService {
                     result = Long.compare(caTaskPlan1.getCasn(), caTaskPlan2.getCasn());
                 }
                 if (result == 0) {
-                    result = caTaskPlan1.getCaLetter().compareTo(caTaskPlan2.getCaLetter());
+                    result = caTaskPlan1.getTaskSequence().compareTo(caTaskPlan2.getTaskSequence());
                 }
                 if (result == 0) {
-                    result = caTaskPlan1.getTaskSequence().compareTo(caTaskPlan2.getTaskSequence());
+                    result = caTaskPlan1.getCaLetter().compareTo(caTaskPlan2.getCaLetter());
                 }
                 return result;
             }
