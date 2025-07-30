@@ -2594,4 +2594,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             }
         }
     }
+
+    getStatus() {
+        let state = this.stateInfoService.getCurrentState();
+        if(!state.includes("ipinspectlist")) {
+          return this.domain.inspectDetails?.ipRec?.inspStatus ?  this.domain.ipStatus.get(this.domain.inspectDetails.ipRec.inspStatus)
+                 : this.domain.ipStatus.get(this.domain.ipSelectRow?.inspStatus)
+        } 
+        return this.domain.ipStatus.get(this.domain.ipSelectRow?.inspStatus);
+    }
 }

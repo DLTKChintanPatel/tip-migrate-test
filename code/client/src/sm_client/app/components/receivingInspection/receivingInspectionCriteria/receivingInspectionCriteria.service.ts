@@ -749,6 +749,13 @@ export  class ReceivingInspectionCriteriaService {
                     container[0].innerText = '';
                 }
             },
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'percentQty',
+            "cssClass":     'readonly',
+            "allowEditing": false,
+            "caption":      lang['QUANTITY_OR_PERCENTAGE']
         }
         ];
         return columns;
