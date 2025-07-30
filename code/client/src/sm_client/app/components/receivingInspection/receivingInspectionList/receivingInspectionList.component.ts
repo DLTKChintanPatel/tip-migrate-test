@@ -189,6 +189,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }else if (this.passedQuery) {
             this.handleQuery({"params": lodash.cloneDeep(this.passedQuery), "querySource": null});
         }else if(this.domain.lastQuery && !this.isEmptyObject(this.domain.lastQuery)){
+            this.qfQuery = this.domain.qfQuery;
             this.refreshList();
         }
     }
