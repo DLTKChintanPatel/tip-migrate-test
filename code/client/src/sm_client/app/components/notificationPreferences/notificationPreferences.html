@@ -1,0 +1,190 @@
+<div class="notification-preferences-container">
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fa fa-bell"></i>
+                {{ getVariMessage('NOTIFICATION_PREFERENCES') }}
+            </h5>
+        </div>
+        <div class="card-body">
+            <form #preferencesForm="ngForm">
+                <!-- Toast Notifications Section -->
+                <div class="preference-section">
+                    <h6 class="preference-section-title">
+                        <i class="fa fa-comment"></i>
+                        {{ getVariMessage('TOAST_NOTIFICATIONS') }}
+                    </h6>
+                    
+                    <div class="form-check mb-3">
+                        <input type="checkbox" 
+                               class="form-check-input" 
+                               id="showToasts"
+                               [(ngModel)]="preferences.showToasts"
+                               name="showToasts">
+                        <label class="form-check-label" for="showToasts">
+                            {{ getVariMessage('ENABLE_TOAST_NOTIFICATIONS') }}
+                        </label>
+                    </div>
+
+                    <div class="row" [class.disabled-section]="!preferences.showToasts">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="toastPosition">{{ getVariMessage('TOAST_POSITION') }}</label>
+                                <select class="form-control" 
+                                        id="toastPosition"
+                                        [(ngModel)]="preferences.toastPosition"
+                                        name="toastPosition"
+                                        [disabled]="!preferences.showToasts">
+                                    <option *ngFor="let option of toastPositionOptions" 
+                                            [value]="option.value">
+                                        {{ getVariMessage(option.label) }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="toastTimeout">{{ getVariMessage('TOAST_TIMEOUT') }}</label>
+                                <select class="form-control" 
+                                        id="toastTimeout"
+                                        [(ngModel)]="preferences.toastTimeout"
+                                        name="toastTimeout"
+                                        [disabled]="!preferences.showToasts">
+                                    <option *ngFor="let option of timeoutOptions" 
+                                            [value]="option.value">
+                                        {{ getVariMessage(option.label) }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" 
+                            class="btn btn-outline-primary btn-sm"
+                            [disabled]="!preferences.showToasts"
+                            (click)="onTestToastNotification()">
+                        <i class="fa fa-play"></i>
+                        {{ getVariMessage('TEST_TOAST_NOTIFICATION') }}
+                    </button>
+                </div>
+
+                <!-- Browser Notifications Section -->
+                <div class="preference-section">
+                    <h6 class="preference-section-title">
+                        <i class="fa fa-desktop"></i>
+                        {{ getVariMessage('BROWSER_NOTIFICATIONS') }}
+                    </h6>
+                    
+                    <div class="form-check mb-3">
+                        <input type="checkbox" 
+                               class="form-check-input" 
+                               id="showBrowserNotifications"
+                               [(ngModel)]="preferences.showBrowserNotifications"
+                               name="showBrowserNotifications">
+                        <label class="form-check-label" for="showBrowserNotifications">
+                            {{ getVariMessage('ENABLE_BROWSER_NOTIFICATIONS') }}
+                        </label>
+                    </div>
+
+                    <div class="alert alert-info" role="alert">
+                        <strong>{{ getVariMessage('STATUS') }}:</strong>
+                        <span [class]="browserNotificationStatusClass">
+                            {{ browserNotificationStatus }}
+                        </span>
+                        <button *ngIf="browserNotificationStatus === getVariMessage('NOT_REQUESTED')"
+                                type="button"
+                                class="btn btn-sm btn-outline-primary ml-2"
+                                (click)="requestBrowserNotificationPermission()">
+                            {{ getVariMessage('REQUEST_PERMISSION') }}
+                        </button>
+                    </div>
+
+                    <button type="button" 
+                            class="btn btn-outline-primary btn-sm"
+                            [disabled]="!preferences.showBrowserNotifications"
+                            (click)="onTestBrowserNotification()">
+                        <i class="fa fa-play"></i>
+                        {{ getVariMessage('TEST_BROWSER_NOTIFICATION') }}
+                    </button>
+                </div>
+
+                <!-- Sound Notifications Section -->
+                <div class="preference-section">
+                    <h6 class="preference-section-title">
+                        <i class="fa fa-volume-up"></i>
+                        {{ getVariMessage('SOUND_NOTIFICATIONS') }}
+                    </h6>
+                    
+                    <div class="form-check mb-3">
+                        <input type="checkbox" 
+                               class="form-check-input" 
+                               id="soundEnabled"
+                               [(ngModel)]="preferences.soundEnabled"
+                               name="soundEnabled">
+                        <label class="form-check-label" for="soundEnabled">
+                            {{ getVariMessage('ENABLE_SOUND_NOTIFICATIONS') }}
+                        </label>
+                    </div>
+
+                    <button type="button" 
+                            class="btn btn-outline-primary btn-sm"
+                            [disabled]="!preferences.soundEnabled"
+                            (click)="onTestSound()">
+                        <i class="fa fa-play"></i>
+                        {{ getVariMessage('TEST_SOUND') }}
+                    </button>
+                </div>
+
+                <!-- Lock Conflict Escalation Section -->
+                <div class="preference-section">
+                    <h6 class="preference-section-title">
+                        <i class="fa fa-exclamation-triangle"></i>
+                        {{ getVariMessage('LOCK_CONFLICT_ESCALATION') }}
+                    </h6>
+                    
+                    <div class="form-group">
+                        <label for="escalationTimeout">{{ getVariMessage('ESCALATION_TIMEOUT') }}</label>
+                        <select class="form-control" 
+                                id="escalationTimeout"
+                                [(ngModel)]="preferences.escalationTimeoutMinutes"
+                                name="escalationTimeout">
+                            <option *ngFor="let option of escalationTimeoutOptions" 
+                                    [value]="option.value">
+                                {{ getVariMessage(option.label) }}
+                            </option>
+                        </select>
+                        <small class="form-text text-muted">
+                            {{ getVariMessage('ESCALATION_TIMEOUT_HELP') }}
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="preference-actions">
+                    <button type="button" 
+                            class="btn btn-primary"
+                            (click)="onSave()"
+                            [disabled]="!hasChanges()">
+                        <i class="fa fa-save"></i>
+                        {{ getVariMessage('SAVE') }}
+                    </button>
+                    
+                    <button type="button" 
+                            class="btn btn-secondary ml-2"
+                            (click)="onCancel()"
+                            [disabled]="!hasChanges()">
+                        <i class="fa fa-times"></i>
+                        {{ getVariMessage('CANCEL') }}
+                    </button>
+                    
+                    <button type="button" 
+                            class="btn btn-outline-warning ml-2"
+                            (click)="onReset()">
+                        <i class="fa fa-refresh"></i>
+                        {{ getVariMessage('RESET_TO_DEFAULT') }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,176 @@
+<div class="lock-conflict-resolution-modal" (keydown)="onKeyDown($event)" tabindex="-1">
+    <div class="modal-header">
+        <h4 class="modal-title">
+            <i [class]="lockIcon"></i>
+            {{ modalTitle }}
+        </h4>
+        <button type="button" 
+                class="close" 
+                (click)="onCancel()" 
+                aria-label="Close"
+                [attr.aria-describedby]="'close-button-help'">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        <div id="close-button-help" class="sr-only">
+            {{ getVariMessage('CLOSE_DIALOG') }}
+        </div>
+    </div>
+
+    <div class="modal-body">
+        <!-- Lock Information Section -->
+        <div class="lock-info-section">
+            <div class="alert alert-warning" role="alert">
+                <div class="lock-details">
+                    <h6>{{ getVariMessage('RECORD_LOCK_DETAILS') }}</h6>
+                    <p class="lock-message">{{ lockMessage }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conflict Description -->
+        <div class="conflict-description">
+            <p>{{ conflictDescription }}</p>
+        </div>
+
+        <!-- Countdown Timer (if applicable) -->
+        <div *ngIf="timeRemaining && timeRemaining > 0" class="countdown-section">
+            <div class="alert alert-info" role="alert">
+                <div class="countdown-timer">
+                    <i class="fa fa-clock-o"></i>
+                    <span class="countdown-text">
+                        {{ getVariMessage('AUTO_ACTION_IN') }}: 
+                        <strong class="time-display">{{ timeRemainingText }}</strong>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Escalation Notice (if in escalation mode) -->
+        <div *ngIf="escalationMode" class="escalation-notice">
+            <div class="alert alert-danger" role="alert">
+                <div class="escalation-content">
+                    <i class="fa fa-exclamation-triangle"></i>
+                    <div class="escalation-text">
+                        <strong>{{ getVariMessage('ESCALATION_NOTICE') }}</strong>
+                        <p>{{ getVariMessage('ESCALATION_NOTICE_DESCRIPTION') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Options -->
+        <div class="action-options">
+            <h6>{{ getVariMessage('AVAILABLE_ACTIONS') }}</h6>
+            
+            <!-- Refresh Option -->
+            <div *ngIf="showRefreshOption" class="action-option recommended">
+                <div class="action-content">
+                    <div class="action-icon">
+                        <i class="fa fa-refresh text-success"></i>
+                    </div>
+                    <div class="action-details">
+                        <h6>{{ getVariMessage('REFRESH_AND_RETRY') }}</h6>
+                        <p>{{ getVariMessage('REFRESH_DESCRIPTION') }}</p>
+                        <span class="badge badge-success">{{ getVariMessage('RECOMMENDED') }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wait Option -->
+            <div *ngIf="showWaitOption" class="action-option">
+                <div class="action-content">
+                    <div class="action-icon">
+                        <i class="fa fa-clock-o text-primary"></i>
+                    </div>
+                    <div class="action-details">
+                        <h6>{{ getVariMessage('WAIT_FOR_RELEASE') }}</h6>
+                        <p>{{ getVariMessage('WAIT_DESCRIPTION') }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Force Override Option -->
+            <div *ngIf="showForceOverrideOption" class="action-option warning">
+                <div class="action-content">
+                    <div class="action-icon">
+                        <i class="fa fa-exclamation-triangle text-warning"></i>
+                    </div>
+                    <div class="action-details">
+                        <h6>{{ getVariMessage('FORCE_OVERRIDE') }}</h6>
+                        <p>{{ getVariMessage('FORCE_OVERRIDE_DESCRIPTION') }}</p>
+                        <span class="badge badge-warning">{{ getVariMessage('USE_WITH_CAUTION') }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <!-- Refresh Button -->
+            <button *ngIf="showRefreshOption" 
+                    type="button" 
+                    class="btn btn-success"
+                    (click)="onRefresh()"
+                    [attr.aria-describedby]="'refresh-button-help'">
+                <i class="fa fa-refresh"></i>
+                {{ getVariMessage('REFRESH') }}
+            </button>
+            <div id="refresh-button-help" class="sr-only">
+                {{ getVariMessage('REFRESH_BUTTON_HELP') }}
+            </div>
+
+            <!-- Wait Button -->
+            <button *ngIf="showWaitOption" 
+                    type="button" 
+                    class="btn btn-primary"
+                    (click)="onWait()"
+                    [attr.aria-describedby]="'wait-button-help'">
+                <i class="fa fa-clock-o"></i>
+                {{ getVariMessage('WAIT') }}
+            </button>
+            <div id="wait-button-help" class="sr-only">
+                {{ getVariMessage('WAIT_BUTTON_HELP') }}
+            </div>
+
+            <!-- Force Override Button -->
+            <button *ngIf="showForceOverrideOption" 
+                    type="button" 
+                    class="btn btn-warning"
+                    (click)="onForceOverride()"
+                    [attr.aria-describedby]="'force-button-help'">
+                <i class="fa fa-exclamation-triangle"></i>
+                {{ getVariMessage('FORCE_OVERRIDE') }}
+            </button>
+            <div id="force-button-help" class="sr-only">
+                {{ getVariMessage('FORCE_OVERRIDE_BUTTON_HELP') }}
+            </div>
+
+            <!-- Escalate Button (escalation mode only) -->
+            <button *ngIf="escalationMode" 
+                    type="button" 
+                    class="btn btn-danger"
+                    (click)="onEscalate()"
+                    [attr.aria-describedby]="'escalate-button-help'">
+                <i class="fa fa-arrow-up"></i>
+                {{ getVariMessage('ESCALATE') }}
+            </button>
+            <div id="escalate-button-help" class="sr-only">
+                {{ getVariMessage('ESCALATE_BUTTON_HELP') }}
+            </div>
+
+            <!-- Cancel Button -->
+            <button type="button" 
+                    class="btn btn-secondary"
+                    (click)="onCancel()"
+                    [attr.aria-describedby]="'cancel-button-help'">
+                <i class="fa fa-times"></i>
+                {{ getVariMessage('CANCEL') }}
+            </button>
+            <div id="cancel-button-help" class="sr-only">
+                {{ getVariMessage('CANCEL_BUTTON_HELP') }}
+            </div>
+        </div>
+    </div>
+</div>
