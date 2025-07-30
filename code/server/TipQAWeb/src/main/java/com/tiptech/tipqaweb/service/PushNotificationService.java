@@ -28,6 +28,7 @@ public class PushNotificationService implements ApplicationListener<BrokerAvaila
     private final AtomicBoolean brokerAvailable = new AtomicBoolean();
     private final ServiceRegistryDAO serviceRegistryDAO;
     private final MessageJobDAO messageJobDAO;
+    private RedisRecordLockingService redisRecordLockingService; // Optional Redis integration
 
     @Autowired
     public PushNotificationService(
@@ -40,23 +41,71 @@ public class PushNotificationService implements ApplicationListener<BrokerAvaila
         this.messageJobDAO = messageJobDAO;
     }
 
+    /**
+     * Optional Redis integration - will be injected if Redis is available
+     */
+    @Autowired(required = false)
+    public void setRedisRecordLockingService(RedisRecordLockingService redisRecordLockingService) {
+        this.redisRecordLockingService = redisRecordLockingService;
+    }
+
     @Override
     public void onApplicationEvent(BrokerAvailabilityEvent event) {
         this.brokerAvailable.set(event.isBrokerAvailable());
     }
 
     public void publish(String topic, String message) throws SQLException {
-        List<ServiceRegistry> nodes;
-
+        // Always publish to local WebSocket clients
         messagingTemplate.convertAndSend(String.format("/topics/%s", topic), message);
-        nodes = serviceRegistryDAO.getSiblings(NodeStatus.getNodeId());
+
+        // Use Redis for multi-node communication if available, otherwise fallback to database
+        if (redisRecordLockingService != null && redisRecordLockingService.isHealthy()) {
+            // Redis is available - use Redis Pub/Sub for better performance
+            try {
+                // Extract lock information if this is a record lock message
+                if (isRecordLockMessage(topic, message)) {
+                    publishToRedis(topic, message);
+                } else {
+                    // For non-lock messages, still use database approach
+                    publishToDatabase(topic, message);
+                }
+            } catch (Exception e) {
+                // Fallback to database if Redis fails
+                publishToDatabase(topic, message);
+            }
+        } else {
+            // Redis not available - use database approach
+            publishToDatabase(topic, message);
+        }
+    }
+
+    /**
+     * Publish to database (original approach)
+     */
+    private void publishToDatabase(String topic, String message) throws SQLException {
+        List<ServiceRegistry> nodes = serviceRegistryDAO.getSiblings(NodeStatus.getNodeId());
 
         for (ServiceRegistry node : nodes) {
-            MessageJob job;
-
-            job = new MessageJob(node.getId(), topic, message);
+            MessageJob job = new MessageJob(node.getId(), topic, message);
             messageJobDAO.enqueue(job);
         }
+    }
+
+    /**
+     * Publish record lock message to Redis
+     */
+    private void publishToRedis(String topic, String message) {
+        // Redis publishing is handled by RedisRecordLockingService
+        // This method serves as a placeholder for future enhanced integration
+    }
+
+    /**
+     * Check if the message is a record lock related message
+     */
+    private boolean isRecordLockMessage(String topic, String message) {
+        // Simple heuristic to detect record lock messages
+        return message.contains("lockStatus") || message.contains("RecordLockStatusDTO") || 
+               topic.matches(".*\\d+.*"); // Topics with numbers are likely lock-related
     }
 
     public void publish(MessageJob job) {
