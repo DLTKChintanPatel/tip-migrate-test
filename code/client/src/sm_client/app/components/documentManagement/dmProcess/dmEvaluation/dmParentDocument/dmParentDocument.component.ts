@@ -237,7 +237,9 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            if(!this.dmsn) {
+                this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            }
         });
         
         this.subscribeToEventQueueService(this.domain, "DM_SAVE_CHANGES", () => {
@@ -273,7 +275,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 this.domain.ignoreUrl = true;
             }
         } else if (this.stateParams.dmsn) {
-            this.dmsn = this.stateParams.dmsn;
+            this.dmsn = parseInt(this.stateParams.dmsn);
             this.goToApprovals = this.stateParams.goToApprovals;
         }
 
@@ -291,7 +293,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 this.loadDmUILayout(this.domain.dmData.dmType.dmTypeCode);
             }
             this.setLanguageFromUiConfiguration();
-        } else {
+        } else if(this.dmsn == null) {
             if (this.domain.dmData && this.domain.dmData.dmRecord) {
                 this.loadDmUILayout(this.domain.dmData.dmRecord.dmTypeCode);
             } else {
@@ -322,18 +324,28 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         super.activate();
         this.initUISortingOptions();
         this.loadFracasIdentifier();
+        this.getNcPwadmin();
         if (this.dmsn && this.dmsn > 0) {
             let getObj: DmDocument = {
                 "dmsn":         this.dmsn,
                 "businessUnit": this.userData.businessUnit
             };
-            this.listGridSelect(getObj, true, false, true);
+            this.listGridSelect(getObj, false, false, true).then(() => {
+                 if(this.domain.dmData && this.domain.dmData.dmRecord) {
+                   this.loadDmUILayout(this.domain.dmData.dmRecord.dmTypeCode);
+                   this.loadCommentData(this.domain.dmData.dmRecord);
+                   if(this.domain.dmData.keyword && this.domain.dmData.keyword.length > 0) {
+                        this.dmDocumentToKeywordList = this.domain.dmData.keyword;
+                   }
+                 } else {
+                   this.defaultScreenSetup();
+                 }
+            });
         } else {
             this.loadCommentData(this.domain.dmData.dmRecord);
             if (this.domain.dmData.keyword && this.domain.dmData.keyword.length > 0) {
                 this.dmDocumentToKeywordList = this.domain.dmData.keyword;
-            }
-            this.getNcPwadmin();
+            } 
         }
         this.recordLockCheck();
 
@@ -1557,7 +1569,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     allowPrintReportHeader(): boolean {
         return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord &&
-                this.domain.getPwadmin().alwProcessRptPrint == "T" &&
+                this.domain.getPwadmin() && this.domain.getPwadmin().alwProcessRptPrint == "T" &&
                 (this.domain.dmData.dmRecord.revSupersedesPreRev == 'F' || (this.domain.dmData.dmRecord.revSupersedesPreRev == 'T' && this.domain.getPwadmin().alwSupersededDocPrint == 'T')));
     }
 

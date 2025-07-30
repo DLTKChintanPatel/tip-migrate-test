@@ -444,15 +444,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.createCa();
     }
 
-    createLinkedCaCallback(caRecord: any) {
-        this.fmeTaskPlanRecordsForCaList.forEach(item => item.canumber = caRecord.canumber);
-        this.saveTaskPlans().then(success => {
-            if (success) {
-                this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() });
-            }
-        });
-    }
-
     createCa() {
         let propertyMap = {
             "caPn":          "fmePn",
