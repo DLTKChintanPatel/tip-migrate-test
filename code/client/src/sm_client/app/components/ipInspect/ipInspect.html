@@ -8,8 +8,7 @@
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vari[0].INSPECTION_SEQUENCE_NUMBER}}: &nbsp; {{domain.ipSelectRow?.ipsn}}</div>
             <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
             <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STATUS}}">
-                {{vari[0].STATUS}}: &nbsp; {{ domain.ipSelectRow?.inspStatus ?  domain.ipStatus.get(domain.ipSelectRow.inspStatus)
-                 : domain.ipStatus.get(domain.inspectDetails?.ipRec?.inspStatus)}}
+                {{vari[0].STATUS}}: &nbsp; {{getStatus()}}
             </div>
 
             <div class="pull-right">

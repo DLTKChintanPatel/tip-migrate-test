@@ -264,8 +264,8 @@ export class GridComponent implements OnInit, OnChanges {
 		});
 		return config;
 	}
-
 	getDefaultGridConfigWithPagination <T> (params: TipGridConfigPreparationParams): TipGridConfig<T> {
+
 		const {  dataSource, gridContainer, gridHelper, isListGrid, isMultiSelect } = params;
 		this.isListGrid = isListGrid;
 		if (params.onHeaderSelectionChangedFunc) {
@@ -416,7 +416,10 @@ export class GridComponent implements OnInit, OnChanges {
 						)
 					);
 					this.selectGridPageRows(currentPageSelectedRows, selectedRows.length > 1, false, false);
-					this.performTaskAfterQueryFunc();
+					
+					if (this.performTaskAfterQueryFunc) {
+						this.performTaskAfterQueryFunc();
+					}
 				}, 1000);
 			}
 		} else if (this.currentGridState.listQueryInitiated) {
@@ -434,7 +437,9 @@ export class GridComponent implements OnInit, OnChanges {
 						}
 						this.selectGridPageRows([row], false, false, true);
 					}
-					this.performTaskAfterQueryFunc();
+					if (this.performTaskAfterQueryFunc) {
+						this.performTaskAfterQueryFunc();
+					}
 				}, 1000);
 			} else {				
 				e.component.pageIndex(0);

@@ -63,10 +63,15 @@
         <div class=" col-md-5  col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <button id='tmPersonnelToSkillRelationButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button id='tmPersonnelToSkillRelationButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button id='tmPersonnelToSkillRelationButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button id='tmPersonnelToSkillRelationButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <div class="pull-right">
+                        <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
+                            [lang]="vari[0]"
+                            [currentGridState]="domain.gridStateInfo"
+                            [allowPrevious]="canNavigate()"
+                            [allowNext]="canNavigate()"
+                            (onNavigation)="setDataOnNavigation($event)">
+                        </tip-nav-bar>
+                    </div>
                 </div>
             </div>
         </div>

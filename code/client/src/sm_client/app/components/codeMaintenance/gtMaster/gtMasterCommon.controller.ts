@@ -39,6 +39,8 @@ import { GtCustomData } from 'src/sm_client/app/common/dataservice/domain/gtCust
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
+import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { map } from 'rxjs';
 
 export class GtMasterCommonController extends BaseComponentController  {
     gtType: GtType;
@@ -119,7 +121,7 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     populateGtMasterDescList() {
         this.domain.gtDescriptionList = [];
-        this.domain.originalGridData.map((data) => {
+        this.domain.getListGridCurrentPageResults().map((data) => {
             this.addToGtMasterDescription(data.toolNumDesc);
         });
         this.sortGtMasterDescription();
@@ -203,17 +205,6 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 }
                                 this.addToGtMasterDescription(this.domain.gtMaster.toolNumDesc);
                                 this.sortGtMasterDescription();
-                                if (this.domain.newRecord == true) {
-                                    this.domain.originalGridData.push(this.domain.gtMaster);
-                                    this.domain.currentGridResults.push(this.domain.gtMaster);
-                                    this.domain.currentRecordIndex = (this.domain.currentGridResults.length - 1);
-                                } else {
-                                    let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-                                    if (index != -1) {
-                                        this.domain.originalGridData[index] = this.domain.gtMaster;
-                                    }
-                                    this.domain.currentGridResults[this.domain.currentRecordIndex] = this.domain.gtMaster;
-                                }
                                 //Reset the flags
                                 this.domain.saveCancel();
                                 this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
@@ -1368,5 +1359,11 @@ export class GtMasterCommonController extends BaseComponentController  {
                 }
             });
 
+    }
+
+    getGtMasterListData(params: QueryRequestDTO) {
+        return this.angularDataService.queryGtMaster(params).pipe(
+            map(res => res.body)
+        );
     }
 }

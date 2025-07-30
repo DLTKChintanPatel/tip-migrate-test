@@ -488,7 +488,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " d.doc_rev, \n" );
         sql.append( " r.doc_rev_index, \n" );
         sql.append( " r.dmrsn AS RelDmrsn, \n" );
-        sql.append( " r.filename, \n" );
+        sql.append( " dd.filename, \n" );
         sql.append( " d.dm_category, \n" );
         sql.append( " d.dm_type_code, \n" );
         sql.append( " d.dmrsn, \n" );
