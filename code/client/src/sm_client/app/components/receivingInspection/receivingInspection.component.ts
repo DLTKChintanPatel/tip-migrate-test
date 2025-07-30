@@ -435,44 +435,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         })
     }
 
-    openInitiationModal() {
-        this.lockRiRecord(this.domain.currentSelectedRI.risn).then(lockRecordResult => {
-            if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
-                if (this.tipShardService.stateInfoService.getCurrentState().includes('receivinginspectionlist')) {
-                    let params: RIIdentificationRequestDTO = {};
-                    params.risn = this.domain.currentSelectedRI.risn;
-                    params.businessUnit = this.userData.businessUnit;
-                    this.receivingInspectionService.getRIIdent(params).subscribe(identificationData => {
-                        if (identificationData.message) {
-                            this.warningMessage = this.getVariMessage(identificationData.message);
-                            this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            let riRecord = identificationData.riRecord;
-                            riRecord.dateInsp = riRecord.dateInsp ? riRecord.dateInsp : null;
-                            riRecord.dateCreated = riRecord.dateCreated ? riRecord.dateCreated : null;
-                            this.domain.riIdentRec = identificationData;
-                            if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                                // this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
-                            }
-                            this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
-                        }
-                    });
-                } 
-                
-                this.domain.riAssociatedSubTierSuppliersGridData = [];
-                this.riSelectSIModalHasClosed = false;
-                this.domain.initiationRecordsSavedLocally = true;
-                this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
-                
-                this.domain.riInitiationModal.loadComponent().then((element)=>{
-                    element.openRIInitiationModal();
-                })
-            } else if (objectIsEmpty(lockRecordResult) || (lockRecordResult.isLocked && lockRecordResult.lockedBy != this.userData.loginId)) {
-                this.tipShardService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
-    }
-
     cancelSerialModal() {
         this.unlockRecord(this.domain.currentSelectedRI.risn);
     }
@@ -500,14 +462,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openRiNcHistoryModal() {
-        if (this.domain.riSetup.dispRiNcBthHst != 'N') {
-            this.findFormLoaded.rinchistorymodal = true;
-            setTimeout(() => {
-                this.domain.riNcHistoryModal.loadComponent().then(element => {
-                    element.openRiNcHistoryModal();
-                })
-            }, 0);
-        }
+        this.findFormLoaded.rinchistorymodal = true;
+        setTimeout(() => {
+            this.domain.riNcHistoryModal.loadComponent().then(element => {
+                element.openRiNcHistoryModal();
+            })
+        }, 0);      
     }
 
     integrateInventory() {
@@ -766,9 +726,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     this.domain.recordIsEdited = false;   
                 }
                 
-                // Open history modal
-                this.openRiNcHistoryModal();
-                
                 this.domain.initiationCriteria = true;
                 let promise;
                 if (this.autoFillWithSelectedSI && this.selectedSIRecord) {
@@ -804,7 +761,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                             this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
                         }
                     } else {
-                        this.redirectAfterInitiation();
+                        this.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
+                        setTimeout(() => {
+                            this.redirectAfterInitiation();
+                        }, 1000)
                     }
                     
                     // }
@@ -1990,7 +1950,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }).then(isValid => {
             if (isValid) {
                 this.domain.requireRiInspection = inspReq ? "T" : "F";
-                this.openInitiationModal();
+                this.domain.riSetup?.dispRiNcBthHst != 'N' ? this.openRiNcHistoryModal() : this.openInitiationModal();               
             }
             // If not valid, user already saw error message, just don't open "Set Inspection Parameters" modal
         }).catch(error => {
