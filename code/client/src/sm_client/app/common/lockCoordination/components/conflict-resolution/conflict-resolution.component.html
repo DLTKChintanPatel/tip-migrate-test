@@ -1,0 +1,166 @@
+<div class="conflict-resolution-modal">
+  <div class="modal-header">
+    <h3 class="modal-title">
+      <i class="fa fa-exclamation-triangle text-warning"></i>
+      Conflict Resolution Required
+    </h3>
+    <button type="button" class="close" (click)="cancel()" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <!-- Conflict Summary -->
+    <div class="conflict-summary">
+      <div class="alert alert-warning">
+        <i class="fa fa-info-circle"></i>
+        <strong>Conflict Detected:</strong> {{ getConflictSummary() }}
+      </div>
+    </div>
+
+    <!-- Strategy Selection -->
+    <div class="strategy-selection" *ngIf="!isResolving">
+      <h4>Choose Resolution Strategy:</h4>
+      
+      <div class="strategy-options">
+        <div 
+          *ngFor="let strategy of strategies" 
+          class="strategy-option"
+          [class.selected]="isStrategySelected(strategy.value)"
+          (click)="selectStrategy(strategy.value)">
+          
+          <div class="strategy-header">
+            <div class="strategy-icon">
+              <i class="fa" [ngClass]="'fa-' + strategy.icon"></i>
+            </div>
+            <div class="strategy-info">
+              <h5>{{ strategy.label }}</h5>
+              <p>{{ strategy.description }}</p>
+            </div>
+            <div class="strategy-selector">
+              <input 
+                type="radio" 
+                [checked]="isStrategySelected(strategy.value)"
+                [value]="strategy.value">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Processing State -->
+    <div class="processing-state" *ngIf="isResolving">
+      <div class="text-center">
+        <div class="spinner-border text-primary" role="status">
+          <span class="sr-only">Resolving conflict...</span>
+        </div>
+        <p class="mt-3">Resolving conflict with selected strategy...</p>
+      </div>
+    </div>
+
+    <!-- Conflict Details -->
+    <div class="conflict-details" *ngIf="showDetails && conflictData">
+      <div class="details-header">
+        <h5>
+          <i class="fa fa-list-alt"></i>
+          Conflict Details
+          <button class="btn btn-sm btn-link" (click)="toggleDetails()">
+            <i class="fa" [ngClass]="showDetails ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+          </button>
+        </h5>
+      </div>
+      
+      <div class="details-content">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="change-section">
+              <h6 class="text-primary">
+                <i class="fa fa-user"></i>
+                Your Changes
+              </h6>
+              <div class="changes-list">
+                <div 
+                  *ngFor="let change of getUserChanges()" 
+                  class="change-item client-change">
+                  <strong>{{ change.field }}:</strong> {{ change.value }}
+                  <small class="text-muted">{{ change.timestamp | date:'short' }}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="change-section">
+              <h6 class="text-success">
+                <i class="fa fa-server"></i>
+                Server Changes
+              </h6>
+              <div class="changes-list">
+                <div 
+                  *ngFor="let change of getServerChanges()" 
+                  class="change-item server-change">
+                  <strong>{{ change.field }}:</strong> {{ change.value }}
+                  <small class="text-muted">{{ change.timestamp | date:'short' }}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Merge Preview -->
+    <div class="merge-preview" *ngIf="selectedStrategy === 'MERGE' && mergedData">
+      <h5>
+        <i class="fa fa-eye"></i>
+        Merge Preview
+      </h5>
+      <div class="preview-content">
+        <pre>{{ mergedData | json }}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <div class="footer-info" *ngIf="!isResolving">
+      <small class="text-muted">
+        <i class="fa fa-clock-o"></i>
+        Record: {{ recordType }} - {{ recordId }}
+      </small>
+    </div>
+    
+    <div class="footer-actions">
+      <button 
+        type="button" 
+        class="btn btn-secondary" 
+        (click)="cancel()"
+        [disabled]="isResolving">
+        Cancel
+      </button>
+      
+      <button 
+        type="button" 
+        class="btn btn-link" 
+        (click)="toggleDetails()"
+        *ngIf="!isResolving && conflictData">
+        <i class="fa" [ngClass]="showDetails ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+        {{ showDetails ? 'Hide' : 'Show' }} Details
+      </button>
+      
+      <button 
+        type="button" 
+        class="btn btn-primary" 
+        (click)="resolveConflict()"
+        [disabled]="!canResolve()">
+        <span *ngIf="isResolving">
+          <i class="fa fa-spinner fa-spin"></i>
+          Resolving...
+        </span>
+        <span *ngIf="!isResolving">
+          <i class="fa fa-check"></i>
+          Resolve Conflict
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
