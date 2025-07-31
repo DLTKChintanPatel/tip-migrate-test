@@ -151,6 +151,10 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
+// RECONCILIATION: Import DTOs for selection validation
+import com.tiptech.tipqadatamodel.dto.GtProcessSelectionValidationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessSelectionValidationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
@@ -257,6 +261,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -4638,6 +4643,130 @@ public class GageAndToolService {
 
         return criteriaList;
 
+    }
+
+    // RECONCILIATION: Validate GT Process selections against current query criteria
+    public GtProcessSelectionValidationResponseDTO validateGtProcessSelections(GtProcessSelectionValidationRequestDTO request) throws Exception {
+        GtProcessSelectionValidationResponseDTO response = new GtProcessSelectionValidationResponseDTO();
+        List<String> validToolNums = new ArrayList<>();
+        List<String> invalidToolNums = new ArrayList<>();
+        
+        try {
+            if (request.getToolNums() != null && !request.getToolNums().isEmpty()) {
+                // For each toolNum, check if it would appear in current query results
+                // We do this by checking if the record exists and matches the current query criteria
+                for (String toolNum : request.getToolNums()) {
+                    try {
+                        // Get the GT process item for this toolNum with current calibration status
+                        GtProcessItemDTO item = getGtProcessItemForValidation(request.getBusinessUnit(), toolNum);
+                        
+                        if (item != null && isItemValidForCurrentQuery(item, request)) {
+                            validToolNums.add(toolNum);
+                        } else {
+                            invalidToolNums.add(toolNum);
+                        }
+                    } catch (Exception e) {
+                        // If we can't retrieve the item, consider it invalid
+                        logger.warn("Could not validate toolNum: " + toolNum + ", marking as invalid: " + e.getMessage());
+                        invalidToolNums.add(toolNum);
+                    }
+                }
+            }
+            
+            response.setValidToolNums(validToolNums);
+            response.setInvalidToolNums(invalidToolNums);
+            
+        } catch (Exception e) {
+            logger.error("Error validating GT Process selections: " + e.getMessage(), e);
+            response.setMessage("Error validating selections: " + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    // RECONCILIATION: Helper method to check if a GT Process item matches current query criteria
+    private boolean isItemValidForCurrentQuery(GtProcessItemDTO item, GtProcessSelectionValidationRequestDTO request) {
+        // Determine actual status of the item based on its current state
+        String actualStatus = determineActualStatus(item, request.getRadioChoice());
+        
+        
+        // Compare actual status with query status
+        if (request.getStatus() != null && !request.getStatus().equals(actualStatus)) {
+            return false;
+        }
+        
+        // Check stock room filter
+        if (request.getStockRoom() != null && !isNullorEmpty(request.getStockRoom()) && 
+            !request.getStockRoom().equals(item.getStockRoom())) {
+            return false;
+        }
+        
+        // Check tool type filter  
+        if (request.getToolType() != null && !isNullorEmpty(request.getToolType()) && 
+            !request.getToolType().equals(item.getGtype())) {
+            return false;
+        }
+        
+        // If scheduledAssetsOnly is true, check if this is a scheduled asset
+        if (Boolean.TRUE.equals(request.getScheduledAssetsOnly())) {
+            // This would need additional logic to determine if it's a scheduled asset
+            // For now, assume all items are valid for scheduled assets filter
+        }
+        
+        return true;
+    }
+    
+    // RECONCILIATION: Helper method to determine actual status of a GT Process item
+    private String determineActualStatus(GtProcessItemDTO item, String radioChoice) {
+        if ("C".equals(radioChoice)) {
+            // For Calibration
+            if ("T".equals(item.getCalComplete())) {
+                return "C"; // Completed
+            } else if (item.getGtsn() != null) {
+                return "S"; // Started (has gtsn but not completed)
+            } else {
+                return "W"; // Waiting (no gtsn)
+            }
+        } else if ("P".equals(radioChoice)) {
+            // For Preventive Maintenance
+            if ("T".equals(item.getPmComplete())) {
+                return "C"; // Completed
+            } else if ("S".equals(item.getPmStatus())) {
+                return "S"; // Started
+            } else {
+                return "W"; // Waiting
+            }
+        }
+        
+        return null; // Unknown radio choice
+    }
+    
+    // RECONCILIATION: Get current calibration status for a specific tool
+    private GtProcessItemDTO getGtProcessItemForValidation(String businessUnit, String toolNum) {
+        try {
+            // Get basic GT master info first
+            GtProcessItemDTO item = gtProcessDAO.getGtProcessItemForReport(businessUnit, toolNum, null);
+            if (item == null) {
+                return null;
+            }
+            
+            // Get the latest calibration record for this tool to get current CAL_COMPLETE status
+            GtCalRecord latestCalRecord = gtCalRecordDAO.getLatestGtCalRecord(businessUnit, toolNum);
+            if (latestCalRecord != null) {
+                item.setCalComplete(latestCalRecord.getCalComplete());
+                item.setGtsn(latestCalRecord.getGtsn());
+                System.out.println("Found calibration record for toolNum: " + toolNum + ", calComplete: " + latestCalRecord.getCalComplete() + ", gtsn: " + latestCalRecord.getGtsn());
+            } else {
+                System.out.println("No calibration record found for toolNum: " + toolNum);
+            }
+            
+            return item;
+            
+        } catch (Exception e) {
+            logger.error("Error getting GT process item for validation, toolNum: " + toolNum + ", error: " + e.getMessage());
+            return null;
+        }
     }
 
     private List<gtToolCriteriaSaveDTO> createGtToolCriteria ( GtCalRecord gtCalRecord, List<GtCriteriaDTO> gtCriteriaDTO ) throws Exception {
