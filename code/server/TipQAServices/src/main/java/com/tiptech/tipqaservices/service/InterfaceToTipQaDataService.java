@@ -61,6 +61,7 @@ import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
+import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
@@ -79,7 +80,7 @@ import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import com.tiptech.tipqaservices.service.utils.AgentInfoException;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.collections.map.HashedMap;
+import org.apache.commons.collections4.map.HashedMap;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -101,6 +102,7 @@ import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -3031,6 +3033,9 @@ public class InterfaceToTipQaDataService {
                     responseStgWorkOrder = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
                     if (responseStgWorkOrder && hasSavedWorkOrder) {
                         stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
+                    }
+                    if (hasSavedWorkOrder) {
+                        decreaseWorkOrderCallBoardCount(workOrder);
                     }
                 } else {
                     stgWorkOrder.setrStatus("E");
@@ -6069,6 +6074,17 @@ public class InterfaceToTipQaDataService {
                             are changed
                         */
                         if (shouldUpdateRouting(newRecord, stgRouting, gRouting, agentInfo)) {
+                            if (!newRecord) {
+                                RecordLockStatusDTO recordLockStatus = recordLockingService.getRecordLockStatus(gRouting.getGRouteCodePk(),
+                                        "RO", businessUnit);
+                                if (recordLockStatus.isIsLocked()) {
+                                    Date dateLocked = dateUtils.convertToBuTimeZone(recordLockStatus.getDateLocked(), businessUnitDAO.getBuTimeZone(businessUnit));
+                                    String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(dateLocked);
+                                    String lockMessage = "Cannot update Routing "+ gRouting.getRouteCode() +" as it is in a locked state by Login "+ recordLockStatus.getLockedBy() +" on "+ formattedDate;
+                                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, lockMessage, logs);
+                                    continue;
+                                }
+                            }
                             propertiesToSkip = getNullPropertyNames(stgRouting);
                             if (newRecord) {
                                 gRouting.setPlanApprovalStatus("APPROVED");
@@ -6299,9 +6315,6 @@ public class InterfaceToTipQaDataService {
                     break;
                 }
 
-                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
-                }
                 uniqueIdentifier = "Operation record - Operation Code: " + stgOperation.getOperationCode() + ", Operation Id: " + stgOperation.getOperationId();
 
                 String errorMessage = null;
@@ -6309,6 +6322,17 @@ public class InterfaceToTipQaDataService {
                 GOperation gOperation = stgOperationDAO.getGOperation(stgOperation.getOperationCode(), businessUnits, businessUnit, true);
                 GOperationExt gOperationExt = gOperationDAO.getGRoutingExt(gOperation);
                 Boolean newRecord = !(gOperation.getGOperationPk() > 0L);
+                if (!newRecord && EnumTypes.BACKGROUND_AGENT.OPERATION.getValue().equals(agentInfo.getAgentType())) {
+                    RecordLockStatusDTO recordLockStatus = recordLockingService.getRecordLockStatus(gOperation.getGOperationPk(),
+                            "OP", businessUnit);
+                    if (recordLockStatus.isIsLocked()) {
+                        Date dateLocked = dateUtils.convertToBuTimeZone(recordLockStatus.getDateLocked(), businessUnitDAO.getBuTimeZone(businessUnit));
+                        String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(dateLocked);
+                        String lockMessage = "Cannot update Operation Code "+ gOperation.getOperationCode() +" as it is in a locked state by Login "+ recordLockStatus.getLockedBy() +" on "+ formattedDate;
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, lockMessage, logs);
+                        continue;
+                    }
+                }
                 if ("A".equals(gOperation.getRStatus())) {
                     if ("D".equals(stgOperation.getTransType()) && !newRecord) {
                         gOperation.setRStatus("I");
@@ -7478,10 +7502,6 @@ public class InterfaceToTipQaDataService {
         if(itemMaster != null) {
             defaultReceiverData.put("partGroup", itemMaster.getPartGroup());
         }
-
-        if("T".equals(riSetup.getIgnorePartRev())) {
-            defaultReceiverData.put("partRev", riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"N/A");
-        }
         return defaultReceiverData;
     }
 
@@ -7507,10 +7527,6 @@ public class InterfaceToTipQaDataService {
 
         if(isNullorEmpty(riRecord.getPartGroup())) {
             riRecord.setPartGroup(defaultReceiverValues.get("partGroup"));
-        }
-
-        if(isNullorEmpty(riRecord.getPartRevision())) {
-            riRecord.setPartRevision(defaultReceiverValues.get("partRev"));
         }
     }
     private void populateReceiverPriority(RiRecord riRecord, List<String> businessUnits) throws Exception {
@@ -11365,5 +11381,11 @@ stgSpecificCriteria.getSiteCode() : null,
             recordStatus = "Skipped, No Change";
         }
         return recordStatus;
+    }
+
+    private void decreaseWorkOrderCallBoardCount(GWorkOrders workOrder) {
+        if ("CMP".equals(workOrder.getWorkOrderStatus()) || "CLS".equals(workOrder.getWorkOrderStatus())) {
+            dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        }
     }
 }

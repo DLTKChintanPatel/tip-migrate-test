@@ -781,13 +781,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
         sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
         sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
-        sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        WHERE A.BUSINESS_UNIT =  :businessUnit ");
         sql.append("        AND EXT.SPEC_INST_REV = 1");
         sql.append("        AND A.SPEC_INST_SN = :specInstSn");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
-        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("businessUnit", snSpecInstructions.getBusinessUnit());
         query.setParameter("specInstSn", snSpecInstructions.getSpecInstSn());
 
         SnSpecInstructions specInstructions = (SnSpecInstructions) query.uniqueResult();
@@ -2228,8 +2228,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
         List<String> result = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GRP_SUPP_REL A").append(getNolockString()).append("\n")
-                .append("INNER JOIN AC_ID_SUPPLIER_REL B").append(getNolockString()).append("\n");
+        sql.append("SELECT DISTINCT A.APPROVAL_GROUP FROM G_APPR_GRP_SUPP_REL A").append(getNolockString())
+                .append("INNER JOIN AC_ID_SUPPLIER_REL B").append(getNolockString());
         sql.append("ON A.SUPPLIER_NUMBER  = B.SUPPLIER_NUMBER\n");
         if(siteCodeActivated) {
             sql.append("AND A.SITE_CODE = B.SITE_CODE \n");
@@ -2258,21 +2258,21 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 .append("   idToBum.BUSINESS_UNIT AS businessUnit, \n")
                 .append("   idToBum.LOGINID AS loginId, \n")
                 .append("   COUNT(DISTINCT mfgPlan.G_MANUFACTURING_PLAN_PK) AS planCount \n")
-                .append("FROM AC_IDS_BUM idToBum").append(getNolockString()).append("\n")
-                .append("JOIN G_MANUFACTURING_PLAN mfgPlan").append(getNolockString()).append("\n")
+                .append("FROM AC_IDS_BUM idToBum").append(getNolockString())
+                .append("JOIN G_MANUFACTURING_PLAN mfgPlan").append(getNolockString())
                 .append("   ON mfgPlan.BUSINESS_UNIT = idToBum.BUSINESS_UNIT \n")
                 .append("JOIN mfgPlanSubQuery\n")
                 .append("   ON mfgPlan.PLAN_NUMBER = mfgPlanSubQuery.PLAN_NUMBER\n")
                 .append("   AND mfgPlan.BUSINESS_UNIT = mfgPlanSubQuery.BUSINESS_UNIT\n")
                 .append("   AND mfgPlan.PLAN_REVISION = mfgPlanSubQuery.LATEST_PLAN_REVISION\n")
-                .append("JOIN G_PLAN_APPR planAppr").append(getNolockString()).append("\n")
+                .append("JOIN G_PLAN_APPR planAppr").append(getNolockString())
                 .append("   ON mfgPlan.PLAN_NUMBER = planAppr.PLAN_NUMBER \n")
                 .append("   AND mfgPlan.PLAN_REVISION = planAppr.PLAN_REVISION \n")
                 .append("   AND mfgPlan.BUSINESS_UNIT = planAppr.BUSINESS_UNIT \n")
-                .append("LEFT JOIN AC_ID_SECGRP_REL idToSec").append(getNolockString()).append("\n")
+                .append("LEFT JOIN AC_ID_SECGRP_REL idToSec").append(getNolockString())
                 .append("   ON idToSec.LOGINID = idToBum.LOGINID \n")
                 .append("   AND idToSec.BUSINESS_UNIT = idToBum.BUSINESS_UNIT \n")
-                .append("LEFT JOIN G_SEC_TO_APPR_GRP secToAppr").append(getNolockString()).append("\n")
+                .append("LEFT JOIN G_SEC_TO_APPR_GRP secToAppr").append(getNolockString())
                 .append("   ON secToAppr.SECURITY_GROUP = idToSec.SECURITY_GROUP \n")
                 .append("   AND secToAppr.BUSINESS_UNIT = idToSec.BUSINESS_UNIT \n")
                 .append("WHERE \n")
@@ -2297,7 +2297,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     private void addLatestPlanRevisionSubQuery(StringBuilder sql) {
         sql.append("WITH mfgPlanSubQuery AS (\n")
                 .append("    SELECT subPlan.PLAN_NUMBER, subPlan.BUSINESS_UNIT, MAX(subPlan.PLAN_REVISION) AS LATEST_PLAN_REVISION\n")
-                .append("    FROM G_MANUFACTURING_PLAN subPlan").append(getNolockString()).append("\n")
+                .append("    FROM G_MANUFACTURING_PLAN subPlan").append(getNolockString())
                 .append("    GROUP BY subPlan.PLAN_NUMBER, subPlan.BUSINESS_UNIT\n")
                 .append(")\n");
     }
@@ -2308,12 +2308,12 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("SELECT \n")
                 .append("   planAppr.APPROVEDBY AS approvalGroup, \n")
                 .append("   COUNT(DISTINCT mfgPlan.G_MANUFACTURING_PLAN_PK) AS planCount \n")
-                .append("FROM G_MANUFACTURING_PLAN mfgPlan").append(getNolockString()).append("\n")
+                .append("FROM G_MANUFACTURING_PLAN mfgPlan").append(getNolockString())
                 .append("JOIN mfgPlanSubQuery\n")
                 .append("   ON mfgPlan.PLAN_NUMBER = mfgPlanSubQuery.PLAN_NUMBER\n")
                 .append("   AND mfgPlan.BUSINESS_UNIT = mfgPlanSubQuery.BUSINESS_UNIT\n")
                 .append("   AND mfgPlan.PLAN_REVISION = mfgPlanSubQuery.LATEST_PLAN_REVISION\n")
-                .append("JOIN G_PLAN_APPR planAppr").append(getNolockString()).append("\n")
+                .append("JOIN G_PLAN_APPR planAppr").append(getNolockString())
                 .append("   ON mfgPlan.PLAN_NUMBER = planAppr.PLAN_NUMBER \n")
                 .append("   AND mfgPlan.PLAN_REVISION = planAppr.PLAN_REVISION \n")
                 .append("   AND mfgPlan.BUSINESS_UNIT = planAppr.BUSINESS_UNIT \n")
@@ -2340,14 +2340,14 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 .append("   idToBum.BUSINESS_UNIT AS businessUnit, \n")
                 .append("   idToBum.LOGINID AS loginId, \n")
                 .append("   COUNT(DISTINCT planAppr.ITEM_VALUE) AS woCount \n")
-                .append("FROM AC_IDS_BUM idToBum").append(getNolockString()).append("\n")
-                .append("LEFT JOIN AC_ID_SECGRP_REL idToSec").append(getNolockString()).append("\n")
+                .append("FROM AC_IDS_BUM idToBum").append(getNolockString())
+                .append("LEFT JOIN AC_ID_SECGRP_REL idToSec").append(getNolockString())
                 .append("   ON idToSec.LOGINID = idToBum.LOGINID \n")
                 .append("   AND idToSec.BUSINESS_UNIT = idToBum.BUSINESS_UNIT \n")
-                .append("LEFT JOIN G_SEC_TO_APPR_GRP secToAppr").append(getNolockString()).append("\n")
+                .append("LEFT JOIN G_SEC_TO_APPR_GRP secToAppr").append(getNolockString())
                 .append("   ON secToAppr.SECURITY_GROUP = idToSec.SECURITY_GROUP \n")
                 .append("   AND secToAppr.BUSINESS_UNIT = idToSec.BUSINESS_UNIT \n")
-                .append("JOIN G_PLAN_APPR planAppr").append(getNolockString()).append("\n")
+                .append("JOIN G_PLAN_APPR planAppr").append(getNolockString())
                 .append("   ON ( \n")
                 .append("       planAppr.APPROVEDBY ").append(getCaseSensitiveCollation()).append("= secToAppr.APPROVAL_GROUP \n")
                 .append("       OR planAppr.APPROVEDBY ").append(getCaseSensitiveCollation()).append("= idToBum.LOGINID \n")
@@ -2371,7 +2371,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("SELECT \n")
                 .append("   planAppr.APPROVEDBY AS approvalGroup, \n")
                 .append("   COUNT(DISTINCT planAppr.ITEM_VALUE) AS woCount \n")
-                .append("FROM G_PLAN_APPR planAppr").append(getNolockString()).append("\n")
+                .append("FROM G_PLAN_APPR planAppr").append(getNolockString())
                 .append("WHERE \n")
                 .append("   planAppr.APPROVEDBY").append(getCaseSensitiveCollation()).append("IN (:approvalGroups) \n")
                 .append("   AND planAppr.PLAN_ITEM = 'WORK ORDER' \n")

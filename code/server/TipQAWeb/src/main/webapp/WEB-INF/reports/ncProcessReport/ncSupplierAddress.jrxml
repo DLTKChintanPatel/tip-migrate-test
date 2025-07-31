@@ -5,6 +5,7 @@
 	<property name="ireport.zoom" value="1.4641000000000008"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>

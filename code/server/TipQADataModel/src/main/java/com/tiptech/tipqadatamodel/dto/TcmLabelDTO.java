@@ -5,6 +5,7 @@ public class TcmLabelDTO extends BaseRequestDTO {
     private String inventoryItemNumber;
     private String description;
     private String supplier;
+    private String supplierName;
     private String siteCode;
     private String partNumber;
     private String dateOfInventory;
@@ -18,22 +19,14 @@ public class TcmLabelDTO extends BaseRequestDTO {
     private String receiverNumber;
     private String dateOfReceiptCompletion;
     private String storageLocation;
-
     private String requalificationLimit;
-
     private String requalificationPerformed;
     private String storageLifeExpirationDate;
-
     private String remainingHandlingLifeMinutes;
-
     private String remainingContainerQty;
-
     private String handlingLifeMinutes;
-
     private String shelfLifeCalcDateType;
     private String shelfLifeCalcDateTypeDisplayValue;
-
-
 
     public String getHandlingLifeMinutes() {
         return handlingLifeMinutes;
@@ -89,6 +82,14 @@ public class TcmLabelDTO extends BaseRequestDTO {
 
     public void setSupplier(String supplier) {
         this.supplier = supplier;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
     }
 
     public String getSiteCode() {

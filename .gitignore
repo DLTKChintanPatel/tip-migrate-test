@@ -127,3 +127,17 @@ AGENT_*_READY_FOR_INTEGRATION_*
 .agent-state/
 *_merged_to_integration
 
+# Claude Code Review files
+**/.hooks
+**/.claude-code
+CLAUDE.md
+**/.claude
+.mcp.json
+
+# python files of root root directory and virtual environment
+**/.venv
+/*.py
+
+# powershell and bash scripts
+*.ps1
+*.sh

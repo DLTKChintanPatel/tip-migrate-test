@@ -190,7 +190,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box id='operationCodeQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="usingChildren"></dx-check-box>
+                    <dx-check-box id='operationCodeQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.usingChildren"></dx-check-box>
                 </span>
                 <dx-check-box id='operationCodeQueryCheckbox2' [(ngModel)]="activeRecords"></dx-check-box>
                 <label (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:25')" >{{vari[0].ACTIVE}}</label>

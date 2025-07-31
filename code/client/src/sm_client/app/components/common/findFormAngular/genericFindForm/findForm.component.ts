@@ -3,6 +3,7 @@ import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'find-form',
@@ -126,18 +127,46 @@ export class FindFormComponent implements AfterViewInit {
 			//select first row if user queries and navigates to list tab and no row is selected
 			this.selectFirstRow = !ignoreSelection;
 			const dataGrid = this.findFormService.getGridInstance();
+			const isSingleSelectionMode = dataGrid.getGridInstance().option('selection.mode') !== 'multiple';
+			const rowSelectionKey = this.findFormService.getGridInfo()?.rowSelectionKey;
 			dataGrid.getGridInstance().option("onContentReady", (e) => {
 				let keys = e.component.getSelectedRowKeys();
-				if (keys.length == 0 && this.selectFirstRow) {
+				let gridData = this.findFormService.getGridInfo()?.gridData;
+				const hasGridSingleResult = !isNullOrUndefined(gridData) && gridData.length === 1;
+				if (keys.length == 0 && this.selectFirstRow && (isSingleSelectionMode || hasGridSingleResult)) {
 					GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+					this.selectFirstRow = false;
 				}
-				this.selectFirstRow = false;
 			});
 
-			if(!this.preserveSelection) {
-				const dataGrid = this.findFormService.getGridInstance();
-				dataGrid.getGridInstance().clearSelection();
-				GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+			dataGrid.getGridInstance().option("onRowClick", (e) => {
+				let dataGrid = this.findFormService.getGridInstance().getGridInstance();
+				if (dataGrid && !e.event.ctrlKey) {
+					if (!isNullOrEmpty(rowSelectionKey)) {
+						dataGrid.selectRows([ e.data[rowSelectionKey] ], false);
+					} else {
+						dataGrid.selectRows([ e.data ], false);
+					}
+				}
+			});
+
+			if(!this.preserveSelection && !ignoreSelection) {
+				// 2025-06-05: Delay clearing to allow DevExtreme state restoration to complete first
+				// This fixes timing issue where synchronous clearing interferes with asynchronous grid state restoration
+				setTimeout(() => {
+					const dataGrid = this.findFormService.getGridInstance();
+					
+					// Clear selection for new queries
+					dataGrid.getGridInstance().clearSelection();
+					
+					// 2025-06-05: Clear page state for new queries - reset to page 1
+					// This ensures new queries always start on page 1 instead of preserving previous page
+					dataGrid.getGridInstance().option('paging.pageIndex', 0);
+					
+					if (isSingleSelectionMode) {
+						GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+					}
+				}, 0); // Allow DevExtreme's async state restoration to run first
 				this.preserveSelection = true;
 			}
 		} else {

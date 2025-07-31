@@ -421,6 +421,7 @@ public class CustomElementDAO extends BaseDAO {
                         "FROM SN_CUSTOM_DATA A\n" +
                         "LEFT JOIN SN_CUSTOM_DATA B\n" +
                         "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
+                        "AND A.SCREEN_NAME = B.SCREEN_NAME \n" +
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
                         "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
@@ -2491,5 +2492,12 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameterList("elementIdList", elementIdList);
         query.setParameterList("cmEngChngReqRelPkList", cmEngChngReqRelPkList);
         return query.list();
+    }
+
+    // get record from GUiElements using gUiElementsPk
+    public GUiElements getGUiElementsByElementPk(long gUiElementsPk, Session session) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GUiElementsPk", gUiElementsPk));
+        return querySingle(session, GUiElements.class, conditions);
     }
 }

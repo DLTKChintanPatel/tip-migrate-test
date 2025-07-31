@@ -174,7 +174,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     taskPlanHide : boolean;
     processClick : boolean;
     creatingCH: boolean;
-    oldCaValues: Map<number, string>;
     userClickedOkayForChDescWarning: number[];
     userClickedOkayForEventProblemWarning: number[];
     internalUser: boolean;
@@ -358,7 +357,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         }
         this.creatingCH = false;
         // this.caChanged = new Set();
-        this.oldCaValues = new Map();
         this.userClickedOkayForChDescWarning = [];
         this.userClickedOkayForEventProblemWarning = [];
         this.domain.defaultContacts = [];
@@ -376,14 +374,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             let chRecord: ChIdentification = !lodash.isEmpty(this.tipSharedService.angularDataService.getChData()) ? this.tipSharedService.angularDataService.getChData().chRecord
                 : undefined; 
             if(!lodash.isUndefined(chRecord)) {
-                this.domain.setSelectedListRow( chRecord as ChListDTO );
-                this.domain.selectedListRow.isChViewOnly = false;
+                this.domain.chData.chRecord.isChViewOnly = false;
             }
         } else if ( this.previousStateName == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
             this.domain.setChData( this.stateParams.chData );
             this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
-            this.domain.setSelectedListRow( this.domain.getChData().chRecord );
-            this.domain.selectedListRow.isChViewOnly = false;
+            this.domain.chData.chRecord.isChViewOnly = false;
         }
 
         this.setIsStatusViewOnly( false );
@@ -538,11 +534,9 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.chRecord = !lodash.isEmpty(this.chData.chRecord) ? this.chData.chRecord : {};
         this.chTypeObject = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
         this.chPwAdmin = this.domain.getPwadmin();
-        this.oldCaValues.clear();
         this.preventAutoAllocateExistingLetters = false;
         if (this.chData && this.chData.chProductComplaint) {
             for ( let i = 0; i < this.chData.chProductComplaint.length; i++ ) {
-                // this.oldCaValues.set( i, this.chData.chProductComplaint[i].canumber );
                 this.chData.chProductComplaint[i].product.isTextRevised = 'F';
                 this.chData.chProductComplaint[i].complaint.isTextRevised = 'F';
                 this.chData.chProductComplaint[i].product.isAttachmentRevised = 'F';
@@ -2431,10 +2425,9 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                     self.domain.setChData( chData );
                                     this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                                     self.chRecord = chData.chRecord;
-                                    this.updateWithChRecord(this.chRecord);
+                                    this.setHeaderInfo(this.chRecord);
                                     // this.eraseRedBorders();
                                     this.userAcceptedAllWarnings = false;
-                                    self.domain.setHighestLetter( self.letterHighest );
                                     if ( self.chRecord.chStatus == 'SPR' || self.chRecord.chStatus == 'WPD' ) {
                                         // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
                                         let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCompPop == 'T' && self.chRecord.chStatus == 'WPD' && this.chTypeObject.typeCompPopup == 83) : false;
@@ -3061,7 +3054,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "screenName":   this.name,
                 "typeCode":     this.chTypeObject.chType,
                 "typeRev":      this.chTypeObject.typeRev,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.chTypeObject.businessUnit
             };
             super.loadUILayout( params ).then( result =>{
                 if ( result && lodash.isString( result.layoutObject ) ) {
@@ -3100,7 +3093,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
                 this.resetMemoTextFlags();
                 super.setHeaderInfo( this.chRecord );
-                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 if ( this.domain.isFromChUIConfig ) {
                     this.setIsStatusViewOnly( true );
                     this.letterHighest = '';
@@ -3169,16 +3161,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             } );
         });
-    }
-
-    getAllAttachmentBarSettings (): TipAttachmentSettings[] {
-        let attachmentSettingsArray = [];
-        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.complaintView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.productInfoView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.productCommentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.problemDescriptionView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        return attachmentSettingsArray.filter(settings => settings);
     }
 
     validatePartNum () {
@@ -4079,10 +4061,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     openTab(event: ValueChangedEvent, id: "product" | "complaint", specificTab: string, specificTabLinks: string): void {
         openTabFunction(event, id, specificTab, specificTabLinks);
-    }
-
-    Ch5WhyPopupSaved(allTextFieldOf5WhyPopupPopulated) {
-        this.domain.allTextFieldOf5WhyPopupPopulated = allTextFieldOf5WhyPopupPopulated;
     }
 
     openPopup(popupVal) {

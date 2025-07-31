@@ -10,7 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author Anand
  */
-public class DmTypeListRequestDTO {
+public class DmTypeListRequestDTO extends BaseRequestDTO {
 
     private String businessUnit;
     private String dmTypeCode;

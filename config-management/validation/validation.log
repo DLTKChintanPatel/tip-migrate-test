@@ -1,0 +1,60 @@
+=== Configuration Validation Started at Wed Jul 30 19:34:57 CDT 2025 ===
+2025-07-30 19:34:57 - INFO: Starting configuration validation process
+2025-07-30 19:34:57 - INFO: Configuration root: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-configuration-management-agent/config-management/validation/../environments
+2025-07-30 19:34:57 - INFO: Validation log: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-configuration-management-agent/config-management/validation/validation.log
+2025-07-30 19:34:57 - INFO: Validating all environments
+2025-07-30 19:34:57 - INFO: Starting validation for dev environment
+2025-07-30 19:34:57 - INFO: Configuration file: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-configuration-management-agent/config-management/validation/../environments/dev/distributed-lock-config.properties
+2025-07-30 19:34:57 - SUCCESS: Basic file validation passed for dev environment
+2025-07-30 19:34:57 - INFO: Validating syntax for dev environment
+2025-07-30 19:34:57 - SUCCESS: Syntax validation passed for dev environment
+2025-07-30 19:34:57 - INFO: Validating required keys for dev environment
+2025-07-30 19:34:57 - SUCCESS: Required keys validation passed for dev environment
+2025-07-30 19:34:57 - INFO: Validating environment-specific requirements for dev
+2025-07-30 19:34:57 - SUCCESS: Environment-specific validation passed for dev
+2025-07-30 19:34:57 - INFO: Validating security configuration for dev environment
+2025-07-30 19:34:58 - SUCCESS: Security validation passed for dev environment
+2025-07-30 19:34:58 - INFO: Validating network configuration for dev environment
+2025-07-30 19:34:58 - SUCCESS: Network configuration validation passed for dev environment
+2025-07-30 19:34:58 - INFO: Validating performance configuration for dev environment
+2025-07-30 19:34:58 - SUCCESS: Performance configuration validation passed for dev environment
+2025-07-30 19:34:58 - SUCCESS: All validations passed for dev environment
+2025-07-30 19:34:58 - INFO: Starting validation for staging environment
+2025-07-30 19:34:58 - INFO: Configuration file: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-configuration-management-agent/config-management/validation/../environments/staging/distributed-lock-config.properties
+2025-07-30 19:34:58 - SUCCESS: Basic file validation passed for staging environment
+2025-07-30 19:34:58 - INFO: Validating syntax for staging environment
+2025-07-30 19:34:58 - SUCCESS: Syntax validation passed for staging environment
+2025-07-30 19:34:58 - INFO: Validating required keys for staging environment
+2025-07-30 19:34:58 - SUCCESS: Required keys validation passed for staging environment
+2025-07-30 19:34:58 - INFO: Validating environment-specific requirements for staging
+2025-07-30 19:34:58 - SUCCESS: Environment-specific validation passed for staging
+2025-07-30 19:34:58 - INFO: Validating security configuration for staging environment
+2025-07-30 19:34:58 - SUCCESS: Security validation passed for staging environment
+2025-07-30 19:34:58 - INFO: Validating network configuration for staging environment
+2025-07-30 19:34:58 - SUCCESS: Network configuration validation passed for staging environment
+2025-07-30 19:34:58 - INFO: Validating performance configuration for staging environment
+2025-07-30 19:34:58 - SUCCESS: Performance configuration validation passed for staging environment
+2025-07-30 19:34:58 - SUCCESS: All validations passed for staging environment
+2025-07-30 19:34:58 - INFO: Starting validation for prod environment
+2025-07-30 19:34:58 - INFO: Configuration file: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-configuration-management-agent/config-management/validation/../environments/prod/distributed-lock-config.properties
+2025-07-30 19:34:58 - SUCCESS: Basic file validation passed for prod environment
+2025-07-30 19:34:58 - INFO: Validating syntax for prod environment
+2025-07-30 19:34:58 - SUCCESS: Syntax validation passed for prod environment
+2025-07-30 19:34:58 - INFO: Validating required keys for prod environment
+2025-07-30 19:34:58 - SUCCESS: Required keys validation passed for prod environment
+2025-07-30 19:34:58 - INFO: Validating environment-specific requirements for prod
+2025-07-30 19:34:58 - SUCCESS: Environment-specific validation passed for prod
+2025-07-30 19:34:58 - INFO: Validating security configuration for prod environment
+2025-07-30 19:34:58 - WARNING: Production config contains development/test keywords - please review
+2025-07-30 19:34:58 - SUCCESS: Security validation passed for prod environment
+2025-07-30 19:34:58 - INFO: Validating network configuration for prod environment
+2025-07-30 19:34:58 - SUCCESS: Network configuration validation passed for prod environment
+2025-07-30 19:34:58 - INFO: Validating performance configuration for prod environment
+2025-07-30 19:34:58 - SUCCESS: Performance configuration validation passed for prod environment
+2025-07-30 19:34:58 - SUCCESS: All validations passed for prod environment
+2025-07-30 19:34:58 - INFO: Performing cross-environment validation
+2025-07-30 19:34:58 - SUCCESS: Cross-environment validation passed
+2025-07-30 19:34:58 - INFO: Generating validation report: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-configuration-management-agent/config-management/validation/validation-report-20250730-193458.txt
+2025-07-30 19:34:58 - SUCCESS: Validation report generated: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-configuration-management-agent/config-management/validation/validation-report-20250730-193458.txt
+2025-07-30 19:34:58 - SUCCESS: Configuration validation completed successfully!
+2025-07-30 19:34:58 - INFO: Check validation report and log for details

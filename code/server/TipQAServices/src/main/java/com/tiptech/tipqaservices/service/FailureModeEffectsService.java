@@ -1464,6 +1464,7 @@ public class FailureModeEffectsService extends BaseDAO {
 //                updateTaskPlanMemoText(taskPlanFromReq, isNew);
 
                 BeanUtils.copyProperties(taskPlanFromReq, taskPlanToSave);
+                taskPlanToSave.setRevision(taskPlanOrig.getRevision());
 
                 String[] excludedProperties = {"fmeTaskPlanPk", "nextEscDate", "dateModified", "revision"};
                 boolean recordModified = PropertyHelper.isModified(taskPlanOrig, taskPlanToSave, false, excludedProperties);

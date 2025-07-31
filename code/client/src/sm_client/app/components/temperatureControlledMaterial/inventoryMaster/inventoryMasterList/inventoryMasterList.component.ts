@@ -83,6 +83,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     increaseRemContainerQty: boolean;
     decreaseRemContainerQty: boolean;
 	massReasonForAdjustmentOfContainerQty: string;
+	manufactureDateToCalculateShelfExpDate: string;
 
     @ViewChild(GridComponent) inventoryMasterListGridComponent: GridComponent;
     @ViewChild(GridComponent) inventoryMasterMassListGridComponent: GridComponent;
@@ -492,7 +493,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         let dataGrid = this.inventoryMasterListGridComponent.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         this.selectedRowsDataForMassUpdate = lodash.cloneDeep(rows);
+
         this.shelfLifeCalcDateType = this.selectedRowsDataForMassUpdate[0].shelfLifeCalcDateType;
+		this.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.selectedRowsDataForMassUpdate[0].manufactureDate);
+
         if (this.validateAllStatusTypeEqual(this.selectedRowsDataForMassUpdate)) {
             let outStatus = this.selectedRowsDataForMassUpdate.filter(row => row.statusType == "OUT");
             if (outStatus.length > 0) {
@@ -511,6 +515,16 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("MIXED_STATUS_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
+
+	handleMassUpdateShelfLifeCalcDateTypeChange() {
+		if(this.shelfLifeCalcDateType == 'I') {
+			this.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.selectedRowsDataForMassUpdate[0].dateOfInventory);
+		} else if(this.shelfLifeCalcDateType == 'R') {
+			this.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.selectedRowsDataForMassUpdate[0].dateOfReceiver);
+		} else {
+			this.dateOfInvManRecShi = null;
+		}
+	}
 
     attachmentSaveEvent(massAttachmentGrp: number) {
         this.massAttachmentGrp = massAttachmentGrp;
@@ -558,13 +572,14 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     "commentUpdated":                true,
                     "preReleaseNumber":              this.preReleaseNumberUpdate,
                     "clearPreReleaseNumber":         this.clearPreReleaseNumber,
-                    "shelfLifeCalcDateType":         this.updateNewShelfLifeCalcDateType() ? this.shelfLifeCalcDateType : null,
-                    "manufactureDate":               this.newShelfLifeExpirationDate ? null : dateToFrmtDate(this.dateOfInvManRecShi),
+                    "shelfLifeCalcDateType":         this.shelfLifeCalcDateType,
+                    "manufactureDate":               dateToFrmtDate(this.dateOfInvManRecShi),
                     "newRemainingContainerQty":      this.newRemainingContainerQty,
                     "remainingContainerQtyUpdate":   isNullOrEmptyZeroAsNotNull(this.remainingContainerQtyUpdate) ?
                                                      null : (this.increaseRemContainerQty ? 
                                                         Number(this.remainingContainerQtyUpdate) : (-1 * Number(this.remainingContainerQtyUpdate))),
 					"massReasonForAdjustmentOfContainerQty": this.massReasonForAdjustmentOfContainerQty,
+					"manufactureDateToCalculateShelfExpDate": dateToFrmtDate(this.manufactureDateToCalculateShelfExpDate)
                 };
                 this.inventoryMasterListService.massUpdateInventoryList(params).subscribe(data =>{
                     if (data.message) {
@@ -590,45 +605,38 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             updatedInfo.forEach((element) => {
                 let index = this.domain.currentInventoryMasterListGridResults.findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
                 if (index != -1) {
-                    this.domain.currentInventoryMasterListGridResults[index].inventoryStatus = element.inventoryStatus;
-                    this.domain.currentInventoryMasterListGridResults[index].commentMtsn = element.commentMtsn;
-                    this.domain.currentInventoryMasterListGridResults[index].attachmentGrp = element.attachmentGrp;
-                    this.domain.currentInventoryMasterListGridResults[index].dateRevised = element.dateRevised;
-                    this.domain.currentInventoryMasterListGridResults[index].revisedBy = element.revisedBy;
-                    this.domain.currentInventoryMasterListGridResults[index].revision = element.revision;
-                    this.domain.currentInventoryMasterListGridResults[index].shelfLifeExpirationDate = element.shelfLifeExpirationDate;
-                    this.domain.currentInventoryMasterListGridResults[index].storageLifeExpirationDate = element.storageLifeExpirationDate;
-                    this.domain.currentInventoryMasterListGridResults[index].shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
-                    this.domain.currentInventoryMasterListGridResults[index].remainingRoomMinutes = element.remainingRoomMinutes;
-                    this.domain.currentInventoryMasterListGridResults[index].remainingHandlingLifeMinutes = element.remainingHandlingLifeMinutes;
-                    this.domain.currentInventoryMasterListGridResults[index].requalificationPerformed = element.requalificationPerformed;
-                    this.domain.currentInventoryMasterListGridResults[index].preReleaseNumber = element.preReleaseNumber;
-                    this.domain.currentInventoryMasterListGridResults[index].remainingContainerQty = element.remainingContainerQty;
+                    this.assignUpdatedGridData(this.domain.currentInventoryMasterListGridResults[index], element)
                 }
 
                 index = this.domain.inventoryMasterListGridData.findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
                 if (index != -1) {
-                    this.domain.inventoryMasterListGridData[index].inventoryStatus = element.inventoryStatus;
-                    this.domain.inventoryMasterListGridData[index].commentMtsn = element.commentMtsn;
-                    this.domain.inventoryMasterListGridData[index].attachmentGrp = element.attachmentGrp;
-                    this.domain.inventoryMasterListGridData[index].dateRevised = element.dateRevised;
-                    this.domain.inventoryMasterListGridData[index].revisedBy = element.revisedBy;
-                    this.domain.inventoryMasterListGridData[index].revision = element.revision;
+                    this.assignUpdatedGridData(this.domain.inventoryMasterListGridData[index], element);
                     if (this.domain.currentSelectedIM.tcmInventoryPk ==  this.domain.inventoryMasterListGridData[index].tcmInventoryPk) {
                         this.domain.currentSelectedIM = this.domain.inventoryMasterListGridData[index];
                     }
-                    this.domain.inventoryMasterListGridData[index].shelfLifeExpirationDate = element.shelfLifeExpirationDate;
-                    this.domain.inventoryMasterListGridData[index].storageLifeExpirationDate = element.storageLifeExpirationDate;
-                    this.domain.inventoryMasterListGridData[index].shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
-                    this.domain.inventoryMasterListGridData[index].remainingRoomMinutes = element.remainingRoomMinutes;
-                    this.domain.inventoryMasterListGridData[index].remainingHandlingLifeMinutes = element.remainingHandlingLifeMinutes;
-                    this.domain.inventoryMasterListGridData[index].requalificationPerformed = element.requalificationPerformed;
-                    this.domain.inventoryMasterListGridData[index].preReleaseNumber = element.preReleaseNumber;
-                    this.domain.inventoryMasterListGridData[index].remainingContainerQty = element.remainingContainerQty;
                 }
             });
         }
     }
+
+	assignUpdatedGridData(obj: TCMInventoryRecordDTOExtenedType, element: TcmInventoryMassUpdateRespObj) {
+		obj.inventoryStatus = element.inventoryStatus;
+		obj.commentMtsn = element.commentMtsn;
+		obj.attachmentGrp = element.attachmentGrp;
+		obj.dateRevised = element.dateRevised;
+		obj.revisedBy = element.revisedBy;
+		obj.revision = element.revision;
+		obj.shelfLifeExpirationDate = element.shelfLifeExpirationDate;
+		obj.storageLifeExpirationDate = element.storageLifeExpirationDate;
+		obj.shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
+		obj.remainingRoomMinutes = element.remainingRoomMinutes;
+		obj.remainingHandlingLifeMinutes = element.remainingHandlingLifeMinutes;
+		obj.requalificationPerformed = element.requalificationPerformed;
+		obj.preReleaseNumber = element.preReleaseNumber;
+		obj.remainingContainerQty = element.remainingContainerQty;
+		obj.manufactureDate = dateToFrmtDateYyyyMmDd(element.dateOfInvManRecShi);
+		obj.shelfLifeCalcDateType = element.shelfLifeCalcDateType;
+	}
 
     getEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
@@ -693,6 +701,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     updateExpirationDatesForMassUpdateModal(): void {
         this.newShelfLifeExpirationDate = null;
         this.dateOfInvManRecShiUpdated = true;
+		this.manufactureDateToCalculateShelfExpDate = this.dateOfInvManRecShi;
 
         this.selectedRowsDataForMassUpdate.forEach(row => {
             row.manufactureDate = this.dateOfInvManRecShi;
@@ -715,10 +724,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 row.lifeLimitExpDate = null;
             }
         });
-    }
-
-    updateNewShelfLifeCalcDateType(): boolean {
-        return (!this.newShelfLifeExpirationDate && this.dateOfInvManRecShiUpdated);
     }
 
     updateDmWhereUsedList(updatedInfo: TcmInventoryMassUpdateRespObj[]): void {
