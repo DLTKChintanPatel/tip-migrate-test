@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
+import com.tiptech.tipqaservices.test.BaseServiceTest;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JRException;
 import org.hibernate.Session;
@@ -97,7 +98,7 @@ import org.springframework.test.util.ReflectionTestUtils;
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("NonconformanceReportService Tests")
-class NonconformanceReportServiceTest {
+class NonconformanceReportServiceTest extends BaseServiceTest {
 
     @InjectMocks
     private NonconformanceReportService nonconformanceReportService;
