@@ -1,0 +1,388 @@
+# Blue-Green Deployment Strategy for TIP QA
+# This configuration supports zero-downtime deployments
+
+# Blue Environment (Current/Stable)
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tipqa-backend-blue
+  namespace: tipqa
+  labels:
+    app: tipqa-backend
+    version: blue
+    deployment-strategy: blue-green
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tipqa-backend
+      version: blue
+  template:
+    metadata:
+      labels:
+        app: tipqa-backend
+        version: blue
+        deployment-strategy: blue-green
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/actuator/prometheus"
+        prometheus.io/port: "8080"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+      - name: backend
+        image: tipqa/backend:blue
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: "kubernetes,production,blue"
+        - name: DEPLOYMENT_VERSION
+          value: "blue"
+        - name: DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: tipqa-database-secret
+              key: username
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tipqa-database-secret
+              key: password
+        volumeMounts:
+        - name: config-volume
+          mountPath: /app/config
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+          initialDelaySeconds: 120
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        startupProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 15
+          failureThreshold: 8
+      volumes:
+      - name: config-volume
+        configMap:
+          name: tipqa-backend-config
+
+# Green Environment (New/Testing)
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tipqa-backend-green
+  namespace: tipqa
+  labels:
+    app: tipqa-backend
+    version: green
+    deployment-strategy: blue-green
+spec:
+  replicas: 0  # Initially scaled to 0
+  selector:
+    matchLabels:
+      app: tipqa-backend
+      version: green
+  template:
+    metadata:
+      labels:
+        app: tipqa-backend
+        version: green
+        deployment-strategy: blue-green
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/actuator/prometheus"
+        prometheus.io/port: "8080"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+      - name: backend
+        image: tipqa/backend:green
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: "kubernetes,production,green"
+        - name: DEPLOYMENT_VERSION
+          value: "green"
+        - name: DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: tipqa-database-secret
+              key: username
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tipqa-database-secret
+              key: password
+        volumeMounts:
+        - name: config-volume
+          mountPath: /app/config
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+          initialDelaySeconds: 120
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        startupProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 15
+          failureThreshold: 8
+      volumes:
+      - name: config-volume
+        configMap:
+          name: tipqa-backend-config
+
+# Production Service (Points to Blue initially)
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tipqa-backend-service
+  namespace: tipqa
+  labels:
+    app: tipqa-backend
+    service-type: production
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+    name: http
+  selector:
+    app: tipqa-backend
+    version: blue  # Initially points to blue
+
+# Preview Service (For testing Green)
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tipqa-backend-preview
+  namespace: tipqa
+  labels:
+    app: tipqa-backend
+    service-type: preview
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+    name: http
+  selector:
+    app: tipqa-backend
+    version: green
+
+# Blue Service (Direct access to Blue)
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tipqa-backend-blue
+  namespace: tipqa
+  labels:
+    app: tipqa-backend
+    service-type: blue
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+    name: http
+  selector:
+    app: tipqa-backend
+    version: blue
+
+# Green Service (Direct access to Green)
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tipqa-backend-green
+  namespace: tipqa
+  labels:
+    app: tipqa-backend
+    service-type: green
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+    name: http
+  selector:
+    app: tipqa-backend
+    version: green
+
+# WebSocket Blue-Green Configuration
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tipqa-websocket-blue
+  namespace: tipqa
+  labels:
+    app: tipqa-websocket
+    version: blue
+    deployment-strategy: blue-green
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tipqa-websocket
+      version: blue
+  template:
+    metadata:
+      labels:
+        app: tipqa-websocket
+        version: blue
+        deployment-strategy: blue-green
+    spec:
+      containers:
+      - name: websocket
+        image: tipqa/websocket-server:blue
+        ports:
+        - containerPort: 8081
+          name: websocket
+        env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: "websocket,kubernetes,blue"
+        - name: DEPLOYMENT_VERSION
+          value: "blue"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tipqa-websocket-green
+  namespace: tipqa
+  labels:
+    app: tipqa-websocket
+    version: green
+    deployment-strategy: blue-green
+spec:
+  replicas: 0  # Initially scaled to 0
+  selector:
+    matchLabels:
+      app: tipqa-websocket
+      version: green
+  template:
+    metadata:
+      labels:
+        app: tipqa-websocket
+        version: green
+        deployment-strategy: blue-green
+    spec:
+      containers:
+      - name: websocket
+        image: tipqa/websocket-server:green
+        ports:
+        - containerPort: 8081
+          name: websocket
+        env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: "websocket,kubernetes,green"
+        - name: DEPLOYMENT_VERSION
+          value: "green"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+
+# WebSocket Services
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tipqa-websocket-service
+  namespace: tipqa
+  labels:
+    app: tipqa-websocket
+    service-type: production
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8081
+    targetPort: 8081
+    protocol: TCP
+    name: websocket
+  selector:
+    app: tipqa-websocket
+    version: blue  # Initially points to blue
+  sessionAffinity: ClientIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tipqa-websocket-preview
+  namespace: tipqa
+  labels:
+    app: tipqa-websocket
+    service-type: preview
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8081
+    targetPort: 8081
+    protocol: TCP
+    name: websocket
+  selector:
+    app: tipqa-websocket
+    version: green
+  sessionAffinity: ClientIP

@@ -1,0 +1,49 @@
+{
+  "name": "tip-integration-testing-framework",
+  "version": "1.0.0",
+  "description": "Comprehensive integration testing framework for TIP QA concurrent user access system",
+  "main": "TestOrchestrator.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node dist/TestOrchestrator.js",
+    "test:smoke": "npm run build && node -e \"require('./dist/TestOrchestrator.js').TestOrchestrator.prototype.executeQuickSmokeTests()\"",
+    "test:production": "npm run build && node -e \"require('./dist/TestOrchestrator.js').TestOrchestrator.prototype.executeProductionReadinessTests()\"",
+    "test:concurrent": "npm run build && node -e \"require('./dist/end-to-end/ConcurrentUserAccessTests.js').ConcurrentUserAccessTests.prototype.runAllConcurrentAccessTests()\"",
+    "test:load": "npm run build && node -e \"require('./dist/load-testing/RecordLockLoadTests.js').RecordLockLoadTests.prototype.runComprehensiveLoadTests()\"",
+    "test:websocket": "npm run build && node -e \"require('./dist/websocket-testing/WebSocketIntegrationTests.js').WebSocketIntegrationTests.prototype.runComprehensiveWebSocketTests()\"",
+    "test:redis": "npm run build && node -e \"require('./dist/redis-testing/RedisPubSubTests.js').RedisPubSubTests.prototype.runComprehensiveRedisPubSubTests()\"",
+    "test:database": "npm run build && node -e \"require('./dist/database-testing/DatabaseConsistencyTests.js').DatabaseConsistencyTests.prototype.runComprehensiveDatabaseConsistencyTests()\"",
+    "test:regression": "npm run build && node -e \"require('./dist/regression-testing/RegressionTests.js').RegressionTests.prototype.runAllRegressionTests()\"",
+    "clean": "rm -rf dist",
+    "lint": "eslint . --ext .ts",
+    "dev": "ts-node TestOrchestrator.ts"
+  },
+  "keywords": [
+    "integration-testing",
+    "concurrent-access",
+    "record-locking",
+    "websocket",
+    "redis",
+    "load-testing",
+    "performance",
+    "quality-assurance"
+  ],
+  "author": "Agent 11 - Integration Testing Agent",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.14.0",
+    "ioredis": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/ws": "^8.5.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0",
+    "eslint": "^8.50.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

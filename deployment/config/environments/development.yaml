@@ -1,0 +1,103 @@
+# Development environment configuration for TIP QA
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tipqa-dev-config
+  namespace: tipqa-dev
+  labels:
+    environment: development
+    app: tipqa
+data:
+  # Application configuration
+  application.yml: |
+    server:
+      port: 8080
+    spring:
+      profiles:
+        active: development
+      datasource:
+        url: jdbc:postgresql://postgres-dev:5432/tipqa_dev
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+        hikari:
+          maximum-pool-size: 5
+          minimum-idle: 2
+      jpa:
+        show-sql: true
+        hibernate:
+          ddl-auto: validate
+      redis:
+        cluster:
+          nodes: 
+            - redis-dev:6379
+        timeout: 5000ms
+    logging:
+      level:
+        com.tiptech: DEBUG
+        org.springframework.web: DEBUG
+        org.hibernate.SQL: DEBUG
+    management:
+      endpoints:
+        web:
+          exposure:
+            include: "*"
+      endpoint:
+        health:
+          show-details: always
+    
+  # WebSocket configuration
+  websocket-config.yml: |
+    websocket:
+      max-connections: 100
+      buffer-size: 4096
+      heartbeat-interval: 30000
+      record-lock:
+        channel: lock_record_dev
+        timeout: 180000  # 3 minutes for dev
+    
+  # Database configuration
+  database.properties: |
+    db.host=postgres-dev
+    db.port=5432
+    db.name=tipqa_dev
+    db.max-connections=10
+    db.connection-timeout=30000
+    
+  # Redis configuration  
+  redis.properties: |
+    redis.cluster.nodes=redis-dev:6379
+    redis.timeout=5000
+    redis.max-connections=20
+    redis.password=${REDIS_PASSWORD}
+---
+# Development secrets
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tipqa-dev-secrets
+  namespace: tipqa-dev
+  labels:
+    environment: development
+    app: tipqa
+type: Opaque
+data:
+  # Base64 encoded development values
+  username: ZGV2X3VzZXI=  # dev_user
+  password: ZGV2X3Bhc3M=  # dev_pass
+  redis-password: ZGV2X3JlZGlz  # dev_redis
+  jwt-secret: ZGV2X2p3dF9zZWNyZXQ=  # dev_jwt_secret
+---
+# Development resource quota (more lenient)
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: tipqa-dev-quota
+  namespace: tipqa-dev
+spec:
+  hard:
+    requests.cpu: "2"
+    requests.memory: 4Gi
+    limits.cpu: "4"
+    limits.memory: 8Gi
+    persistentvolumeclaims: "5"
+    services: "10"

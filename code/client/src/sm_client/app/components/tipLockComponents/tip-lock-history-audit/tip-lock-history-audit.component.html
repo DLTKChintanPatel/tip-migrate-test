@@ -1,0 +1,299 @@
+<div class="tip-lock-history-audit">
+  
+  <!-- Header -->
+  <div class="tip-lock-history-audit__header">
+    <div class="tip-lock-history-audit__title">
+      <h3>
+        <i class="fa fa-history" aria-hidden="true"></i>
+        Lock History & Audit Trail
+      </h3>
+      <p class="text-muted" *ngIf="recordId || moduleCode">
+        <span *ngIf="moduleCode">{{ moduleCode }}</span>
+        <span *ngIf="recordId"> Record: {{ recordId }}</span>
+        <span *ngIf="businessUnit"> ({{ businessUnit }})</span>
+      </p>
+    </div>
+    
+    <div class="tip-lock-history-audit__header-actions">
+      <button type="button" 
+              class="btn btn-outline-primary btn-sm"
+              (click)="refreshData()"
+              [disabled]="isLoading"
+              title="Refresh history data">
+        <i class="fa fa-refresh" [class.fa-spin]="isLoading" aria-hidden="true"></i>
+        Refresh
+      </button>
+      
+      <button type="button" 
+              class="btn btn-outline-secondary btn-sm"
+              (click)="exportHistory()"
+              [disabled]="filteredEntries.length === 0"
+              title="Export history data">
+        <i class="fa fa-download" aria-hidden="true"></i>
+        Export
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary Statistics -->
+  <div class="tip-lock-history-audit__summary" *ngIf="!isLoading">
+    <div class="row">
+      <div class="col-sm-6 col-lg-3">
+        <div class="tip-lock-history-audit__stat-card tip-lock-history-audit__stat-card--primary">
+          <div class="tip-lock-history-audit__stat-value">{{ totalEntries }}</div>
+          <div class="tip-lock-history-audit__stat-label">Total Entries</div>
+        </div>
+      </div>
+      
+      <div class="col-sm-6 col-lg-3">
+        <div class="tip-lock-history-audit__stat-card tip-lock-history-audit__stat-card--danger">
+          <div class="tip-lock-history-audit__stat-value">{{ conflictCount }}</div>
+          <div class="tip-lock-history-audit__stat-label">Conflicts</div>
+        </div>
+      </div>
+      
+      <div class="col-sm-6 col-lg-3">
+        <div class="tip-lock-history-audit__stat-card tip-lock-history-audit__stat-card--info">
+          <div class="tip-lock-history-audit__stat-value">{{ uniqueUsers }}</div>
+          <div class="tip-lock-history-audit__stat-label">Unique Users</div>
+        </div>
+      </div>
+      
+      <div class="col-sm-6 col-lg-3">
+        <div class="tip-lock-history-audit__stat-card tip-lock-history-audit__stat-card--success">
+          <div class="tip-lock-history-audit__stat-value">{{ formatDuration(averageLockDuration) }}</div>
+          <div class="tip-lock-history-audit__stat-label">Avg Duration</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="tip-lock-history-audit__filters" *ngIf="showFilters">
+    <div class="card">
+      <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <h6 class="mb-0">
+            <i class="fa fa-filter" aria-hidden="true"></i>
+            Filters
+          </h6>
+          <button type="button" 
+                  class="btn btn-link btn-sm p-0"
+                  (click)="clearFilters()"
+                  title="Clear all filters">
+            <i class="fa fa-times" aria-hidden="true"></i>
+            Clear
+          </button>
+        </div>
+      </div>
+      
+      <div class="card-body">
+        <div class="row g-3">
+          
+          <!-- Record ID Filter -->
+          <div class="col-md-3" *ngIf="!recordId">
+            <label for="filterRecordId" class="form-label">Record ID</label>
+            <input type="text" 
+                   class="form-control form-control-sm" 
+                   id="filterRecordId"
+                   [(ngModel)]="filters.recordId"
+                   (ngModelChange)="onFilterChange()"
+                   placeholder="Enter record ID">
+          </div>
+
+          <!-- Module Filter -->
+          <div class="col-md-3" *ngIf="!moduleCode">
+            <label for="filterModule" class="form-label">Module</label>
+            <select class="form-select form-select-sm" 
+                    id="filterModule"
+                    [(ngModel)]="filters.moduleCode"
+                    (ngModelChange)="onFilterChange()">
+              <option value="">All Modules</option>
+              <option *ngFor="let module of getUniqueModules()" [value]="module">
+                {{ module }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Business Unit Filter -->
+          <div class="col-md-3" *ngIf="!businessUnit">
+            <label for="filterBusinessUnit" class="form-label">Business Unit</label>
+            <select class="form-select form-select-sm" 
+                    id="filterBusinessUnit"
+                    [(ngModel)]="filters.businessUnit"
+                    (ngModelChange)="onFilterChange()">
+              <option value="">All Units</option>
+              <option *ngFor="let bu of getUniqueBusinessUnits()" [value]="bu">
+                {{ bu }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Action Filter -->
+          <div class="col-md-3">
+            <label for="filterAction" class="form-label">Action</label>
+            <select class="form-select form-select-sm" 
+                    id="filterAction"
+                    [(ngModel)]="filters.action"
+                    (ngModelChange)="onFilterChange()">
+              <option value="">All Actions</option>
+              <option *ngFor="let action of getUniqueActions()" [value]="action">
+                {{ action | titlecase }}
+              </option>
+            </select>
+          </div>
+
+          <!-- User Filter -->
+          <div class="col-md-3">
+            <label for="filterUser" class="form-label">User</label>
+            <input type="text" 
+                   class="form-control form-control-sm" 
+                   id="filterUser"
+                   [(ngModel)]="filters.userId"
+                   (ngModelChange)="onFilterChange()"
+                   placeholder="Enter user name">
+          </div>
+
+          <!-- Date From -->
+          <div class="col-md-3">
+            <label for="filterDateFrom" class="form-label">Date From</label>
+            <input type="datetime-local" 
+                   class="form-control form-control-sm" 
+                   id="filterDateFrom"
+                   [(ngModel)]="filters.dateFrom"
+                   (ngModelChange)="onFilterChange()">
+          </div>
+
+          <!-- Date To -->
+          <div class="col-md-3">
+            <label for="filterDateTo" class="form-label">Date To</label>
+            <input type="datetime-local" 
+                   class="form-control form-control-sm" 
+                   id="filterDateTo"
+                   [(ngModel)]="filters.dateTo"
+                   (ngModelChange)="onFilterChange()">
+          </div>
+
+          <!-- Conflicts Only -->
+          <div class="col-md-3 d-flex align-items-end">
+            <div class="form-check">
+              <input class="form-check-input" 
+                     type="checkbox" 
+                     id="showConflictsOnly"
+                     [(ngModel)]="filters.showConflictsOnly"
+                     (ngModelChange)="onFilterChange()">
+              <label class="form-check-label" for="showConflictsOnly">
+                Show conflicts only
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto-refresh Controls -->
+  <div class="tip-lock-history-audit__auto-refresh" *ngIf="showFilters">
+    <div class="form-check form-switch d-inline-block me-3">
+      <input class="form-check-input" 
+             type="checkbox" 
+             id="autoRefreshToggle"
+             [(ngModel)]="autoRefresh"
+             (change)="onAutoRefreshToggle()">
+      <label class="form-check-label" for="autoRefreshToggle">
+        Auto-refresh every {{ refreshInterval / 1000 }}s
+      </label>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="tip-lock-history-audit__loading" *ngIf="isLoading">
+    <div class="text-center py-4">
+      <i class="fa fa-spinner fa-spin fa-2x text-muted" aria-hidden="true"></i>
+      <p class="mt-2 text-muted">Loading lock history...</p>
+    </div>
+  </div>
+
+  <!-- History Grid -->
+  <div class="tip-lock-history-audit__grid" *ngIf="!isLoading">
+    <tip-grid #historyGrid
+              [config]="historyGridConfig"
+              [data]="filteredEntries">
+      
+      <!-- Action Template -->
+      <ng-template #actionTemplate let-data="data">
+        <span [class]="getActionClass(data.action)">
+          <i [class]="'fa ' + getActionIcon(data.action)" aria-hidden="true"></i>
+          {{ data.action | titlecase }}
+        </span>
+      </ng-template>
+
+      <!-- User Template -->
+      <ng-template #userTemplate let-data="data">
+        <div class="tip-lock-history-audit__user-cell">
+          <div class="tip-lock-history-audit__user-name">
+            <i class="fa fa-user text-muted me-1" aria-hidden="true"></i>
+            {{ data.userName }}
+          </div>
+          <small class="tip-lock-history-audit__user-id text-muted">
+            {{ data.userId }}
+          </small>
+        </div>
+      </ng-template>
+
+      <!-- Duration Template -->
+      <ng-template #durationTemplate let-data="data">
+        <span *ngIf="data.duration" 
+              [class]="data.duration > 3600000 ? 'text-warning fw-bold' : 'text-muted'">
+          {{ formatDuration(data.duration) }}
+        </span>
+        <span *ngIf="!data.duration" class="text-muted">
+          -
+        </span>
+      </ng-template>
+
+      <!-- Session Template -->
+      <ng-template #sessionTemplate let-data="data">
+        <small class="font-monospace text-muted" [title]="data.sessionId">
+          {{ data.sessionId.substring(0, 8) }}...
+        </small>
+      </ng-template>
+
+      <!-- Details Template -->
+      <ng-template #detailsTemplate let-data="data">
+        <div class="tip-lock-history-audit__details-cell">
+          <span *ngIf="data.details" [title]="data.details">
+            {{ data.details }}
+          </span>
+          <div *ngIf="data.conflictingUserName" class="tip-lock-history-audit__conflict-info">
+            <small class="text-danger">
+              <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+              with {{ data.conflictingUserName }}
+            </small>
+          </div>
+        </div>
+      </ng-template>
+
+    </tip-grid>
+  </div>
+
+  <!-- Empty State -->
+  <div class="tip-lock-history-audit__empty-state" 
+       *ngIf="!isLoading && filteredEntries.length === 0">
+    <div class="text-center py-4">
+      <i class="fa fa-history fa-3x text-muted mb-3" aria-hidden="true"></i>
+      <h5 class="text-muted">No History Found</h5>
+      <p class="text-muted">
+        No lock history entries match the current filters.
+        <br>
+        <button type="button" 
+                class="btn btn-link p-0"
+                (click)="clearFilters()">
+          Try clearing the filters
+        </button>
+      </p>
+    </div>
+  </div>
+
+</div>

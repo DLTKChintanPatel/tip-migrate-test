@@ -28,6 +28,9 @@ public class PushNotificationService implements ApplicationListener<BrokerAvaila
     private final AtomicBoolean brokerAvailable = new AtomicBoolean();
     private final ServiceRegistryDAO serviceRegistryDAO;
     private final MessageJobDAO messageJobDAO;
+    
+    @Autowired(required = false)
+    private RedisLockNotificationService redisService;
 
     @Autowired
     public PushNotificationService(
@@ -49,6 +52,21 @@ public class PushNotificationService implements ApplicationListener<BrokerAvaila
         List<ServiceRegistry> nodes;
 
         messagingTemplate.convertAndSend(String.format("/topics/%s", topic), message);
+        
+        if (redisService != null) {
+            try {
+                String[] parts = topic.split("(?<=\\D)(?=\\d)|(?<=\\d)(?=\\D)");
+                if (parts.length >= 3) {
+                    String moduleCode = parts[0];
+                    Long lockSN = Long.parseLong(parts[1]);
+                    String businessUnit = parts[2];
+                    redisService.publishLockNotification(moduleCode, lockSN, businessUnit, message, "system", "system");
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        
         nodes = serviceRegistryDAO.getSiblings(NodeStatus.getNodeId());
 
         for (ServiceRegistry node : nodes) {

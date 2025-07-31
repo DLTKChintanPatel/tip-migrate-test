@@ -1,0 +1,143 @@
+# Prometheus alerting rules for TIP QA
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-rules  
+  namespace: monitoring
+  labels:
+    app: prometheus
+data:
+  tipqa-alerts.yml: |
+    groups:
+      - name: tipqa.rules
+        rules:
+          # High-level service availability
+          - alert: TipQAServiceDown
+            expr: up{job=~"tipqa.*"} == 0
+            for: 1m
+            labels:
+              severity: critical
+            annotations:
+              summary: "TIP QA service {{ $labels.job }} is down"
+              description: "Service {{ $labels.job }} on {{ $labels.instance }} has been down for more than 1 minute."
+              
+          - alert: TipQAHighErrorRate
+            expr: rate(http_requests_total{job="tipqa-backend",status=~"5.."}[5m]) > 0.1
+            for: 2m
+            labels:
+              severity: warning
+            annotations:
+              summary: "High error rate in TIP QA backend"
+              description: "Error rate is {{ $value }} errors per second for the last 5 minutes."
+              
+          - alert: TipQAHighResponseTime
+            expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{job="tipqa-backend"}[5m])) > 2
+            for: 3m
+            labels:
+              severity: warning
+            annotations:
+              summary: "High response time in TIP QA backend"
+              description: "95th percentile response time is {{ $value }}s for the last 5 minutes."
+              
+          # WebSocket specific alerts
+          - alert: WebSocketConnectionsHigh
+            expr: websocket_connections_active{job="tipqa-websocket"} > 800
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: "High WebSocket connections"
+              description: "WebSocket server {{ $labels.instance }} has {{ $value }} active connections."
+              
+          - alert: RecordLockTimeout
+            expr: tipqa_record_locks_timeout_total > 10
+            for: 1m
+            labels:
+              severity: warning
+            annotations:
+              summary: "High number of record lock timeouts"
+              description: "{{ $value }} record locks have timed out in the last minute."
+              
+          - alert: RecordLockContention
+            expr: tipqa_record_locks_contention_total > 5
+            for: 2m
+            labels:
+              severity: warning
+            annotations:
+              summary: "High record lock contention"
+              description: "{{ $value }} record lock contentions detected in the last 2 minutes."
+              
+          # Infrastructure alerts
+          - alert: DatabaseConnectionsHigh
+            expr: hikaricp_connections_active{job="tipqa-backend"} / hikaricp_connections_max{job="tipqa-backend"} > 0.8
+            for: 2m
+            labels:
+              severity: warning
+            annotations:
+              summary: "High database connection usage"
+              description: "Database connection pool is {{ $value | humanizePercentage }} full."
+              
+          - alert: RedisClusterDown
+            expr: up{job="redis-cluster"} < 2
+            for: 1m
+            labels:
+              severity: critical
+            annotations:
+              summary: "Redis cluster has insufficient nodes"
+              description: "Only {{ $value }} Redis cluster nodes are available."
+              
+          - alert: HighMemoryUsage
+            expr: jvm_memory_used_bytes{job=~"tipqa.*", area="heap"} / jvm_memory_max_bytes{job=~"tipqa.*", area="heap"} > 0.85
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: "High JVM memory usage"
+              description: "JVM heap memory usage is {{ $value | humanizePercentage }} on {{ $labels.instance }}."
+              
+          - alert: HighCPUUsage
+            expr: rate(process_cpu_seconds_total{job=~"tipqa.*"}[5m]) > 0.8
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: "High CPU usage"
+              description: "CPU usage is {{ $value | humanizePercentage }} on {{ $labels.instance }}."
+              
+          # Kubernetes specific alerts
+          - alert: PodCrashLooping
+            expr: rate(kube_pod_container_status_restarts_total{namespace=~"tipqa.*"}[15m]) > 0
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Pod is crash looping"
+              description: "Pod {{ $labels.namespace }}/{{ $labels.pod }} is restarting frequently."
+              
+          - alert: PodNotReady
+            expr: kube_pod_status_ready{condition="false", namespace=~"tipqa.*"} == 1
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Pod not ready"
+              description: "Pod {{ $labels.namespace }}/{{ $labels.pod }} has been not ready for more than 5 minutes."
+              
+          # Business logic alerts
+          - alert: NonConformanceProcessingDelay
+            expr: tipqa_nonconformance_processing_delay_seconds > 3600
+            for: 1m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Non-conformance processing delay"
+              description: "Non-conformance processing is delayed by {{ $value | humanizeDuration }}."
+              
+          - alert: QualityInspectionBacklog
+            expr: tipqa_quality_inspection_backlog_total > 100
+            for: 10m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Quality inspection backlog"
+              description: "There are {{ $value }} quality inspections in backlog."

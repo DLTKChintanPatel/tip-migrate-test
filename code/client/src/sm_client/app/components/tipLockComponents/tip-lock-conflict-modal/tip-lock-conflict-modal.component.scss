@@ -1,0 +1,363 @@
+.tip-lock-conflict-modal {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+
+  // Conflict type specific styling
+  &--concurrent_edit {
+    border-left: 4px solid #ffc107;
+  }
+
+  &--stale_data {
+    border-left: 4px solid #dc3545;
+  }
+
+  &--lock_stolen {
+    border-left: 4px solid #fd7e14;
+  }
+
+  &--processing {
+    pointer-events: none;
+  }
+}
+
+.tip-lock-conflict-modal__header-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.tip-lock-conflict-modal__icon-container {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 193, 7, 0.1);
+
+  .fa {
+    font-size: 1.5rem;
+    color: #ffc107;
+  }
+
+  .tip-lock-conflict-modal--stale_data & {
+    background: rgba(220, 53, 69, 0.1);
+    
+    .fa {
+      color: #dc3545;
+    }
+  }
+
+  .tip-lock-conflict-modal--lock_stolen & {
+    background: rgba(253, 126, 20, 0.1);
+    
+    .fa {
+      color: #fd7e14;
+    }
+  }
+}
+
+.tip-lock-conflict-modal__title-container {
+  flex: 1;
+  min-width: 0;
+
+  .modal-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #212529;
+  }
+}
+
+.tip-lock-conflict-modal__record-info {
+  color: #6c757d;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.tip-lock-conflict-modal__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tip-lock-conflict-modal__description {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #495057;
+
+  p {
+    margin: 0;
+  }
+}
+
+.tip-lock-conflict-modal__details {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  padding: 1rem;
+}
+
+.tip-lock-conflict-modal__detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  strong {
+    font-weight: 600;
+    color: #495057;
+    margin-right: 1rem;
+  }
+
+  span {
+    color: #212529;
+    font-family: 'Courier New', monospace;
+    font-size: 0.875rem;
+  }
+}
+
+.tip-lock-conflict-modal__warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(255, 193, 7, 0.1);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  border-radius: 0.375rem;
+
+  .fa {
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+  }
+
+  span {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: #856404;
+  }
+}
+
+.tip-lock-conflict-modal__countdown {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(13, 110, 253, 0.1);
+  border: 1px solid rgba(13, 110, 253, 0.3);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  color: #0a58ca;
+
+  .fa {
+    flex-shrink: 0;
+  }
+}
+
+.tip-lock-conflict-modal__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.tip-lock-conflict-modal__btn-refresh {
+  order: 1;
+  min-width: 140px;
+  font-weight: 500;
+
+  .fa {
+    margin-right: 0.5rem;
+  }
+}
+
+.tip-lock-conflict-modal__btn-readonly {
+  order: 2;
+  
+  .fa {
+    margin-right: 0.5rem;
+  }
+}
+
+.tip-lock-conflict-modal__btn-override {
+  order: 3;
+  
+  .fa {
+    margin-right: 0.5rem;
+  }
+
+  &:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+  }
+}
+
+.tip-lock-conflict-modal__btn-cancel {
+  order: 4;
+  margin-left: auto;
+}
+
+.tip-lock-conflict-modal__shortcuts {
+  width: 100%;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dee2e6;
+  text-align: center;
+
+  kbd {
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 0.1875rem 0.375rem;
+    font-size: 0.75rem;
+    border-radius: 0.25rem;
+  }
+}
+
+.tip-lock-conflict-modal__processing-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.tip-lock-conflict-modal__processing-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: #6c757d;
+
+  span {
+    font-weight: 500;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .modal-dialog {
+    margin: 1rem;
+    max-width: none;
+  }
+
+  .tip-lock-conflict-modal__header-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .tip-lock-conflict-modal__actions {
+    flex-direction: column;
+    align-items: stretch;
+
+    .btn {
+      width: 100%;
+      margin-bottom: 0.5rem;
+    }
+
+    .tip-lock-conflict-modal__btn-cancel {
+      margin-left: 0;
+      order: 5;
+    }
+  }
+
+  .tip-lock-conflict-modal__detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+
+    strong {
+      margin-right: 0;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-dialog {
+    margin: 0.5rem;
+  }
+
+  .tip-lock-conflict-modal__icon-container {
+    width: 2.5rem;
+    height: 2.5rem;
+
+    .fa {
+      font-size: 1.25rem;
+    }
+  }
+
+  .modal-header {
+    padding: 1rem;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+
+  .modal-footer {
+    padding: 1rem;
+  }
+}
+
+// High contrast mode
+@media (prefers-contrast: high) {
+  .tip-lock-conflict-modal {
+    border: 2px solid #000;
+
+    &--concurrent_edit {
+      border-left: 6px solid #ffc107;
+    }
+
+    &--stale_data {
+      border-left: 6px solid #dc3545;
+    }
+
+    &--lock_stolen {
+      border-left: 6px solid #fd7e14;
+    }
+  }
+
+  .tip-lock-conflict-modal__details {
+    border: 2px solid #dee2e6;
+  }
+
+  .tip-lock-conflict-modal__warning {
+    border: 2px solid #ffc107;
+  }
+
+  .tip-lock-conflict-modal__countdown {
+    border: 2px solid #0d6efd;
+  }
+}
+
+// Reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .fa-spin {
+    animation: none;
+  }
+}
+
+// Print styles
+@media print {
+  .modal,
+  .modal-backdrop {
+    display: none !important;
+  }
+}

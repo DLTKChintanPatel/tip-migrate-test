@@ -1,0 +1,197 @@
+# ConfigMaps for TIP QA application configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tipqa-backend-config
+  namespace: tipqa
+  labels:
+    app: tipqa-backend
+data:
+  application.yml: |
+    server:
+      port: 8080
+      servlet:
+        context-path: /api
+    spring:
+      profiles:
+        active: kubernetes
+      datasource:
+        url: jdbc:postgresql://postgres-service:5432/tipqa
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+        driver-class-name: org.postgresql.Driver
+      jpa:
+        database-platform: org.hibernate.dialect.PostgreSQLDialect
+        hibernate:
+          ddl-auto: validate
+        show-sql: false
+      redis:
+        cluster:
+          nodes: 
+            - redis-cluster-0.redis-cluster:6379
+            - redis-cluster-1.redis-cluster:6379 
+            - redis-cluster-2.redis-cluster:6379
+        timeout: 2000ms
+    management:
+      endpoints:
+        web:
+          exposure:
+            include: health,info,metrics,prometheus
+      endpoint:
+        health:
+          show-details: always
+    logging:
+      level:
+        com.tiptech: INFO
+        root: WARN
+      pattern:
+        console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tipqa-websocket-config
+  namespace: tipqa
+  labels:
+    app: tipqa-websocket
+data:
+  application.yml: |
+    server:
+      port: 8081
+    spring:
+      profiles:
+        active: websocket,kubernetes
+      redis:
+        cluster:
+          nodes:
+            - redis-cluster-0.redis-cluster:6379
+            - redis-cluster-1.redis-cluster:6379
+            - redis-cluster-2.redis-cluster:6379
+        timeout: 1000ms
+    websocket:
+      max-connections: 1000
+      buffer-size: 8192
+      heartbeat-interval: 30000
+      record-lock:
+        channel: lock_record
+        timeout: 300000
+    management:
+      endpoints:
+        web:
+          exposure:
+            include: health,info,metrics,prometheus
+      endpoint:
+        health:
+          show-details: always
+    logging:
+      level:
+        com.tiptech.websocket: DEBUG
+        root: WARN
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: tipqa
+  labels:
+    app: tipqa-frontend
+data:
+  nginx.conf: |
+    user nginx;
+    worker_processes auto;
+    error_log /var/log/nginx/error.log notice;
+    pid /var/run/nginx.pid;
+    
+    events {
+        worker_connections 1024;
+        use epoll;
+        multi_accept on;
+    }
+    
+    http {
+        include /etc/nginx/mime.types;
+        default_type application/octet-stream;
+        
+        log_format main '$remote_addr - $remote_user [$time_local] "$request" '
+                        '$status $body_bytes_sent "$http_referer" '
+                        '"$http_user_agent" "$http_x_forwarded_for"';
+        
+        access_log /var/log/nginx/access.log main;
+        
+        sendfile on;
+        tcp_nopush on;
+        tcp_nodelay on;
+        keepalive_timeout 65;
+        types_hash_max_size 2048;
+        client_max_body_size 100M;
+        
+        gzip on;
+        gzip_vary on;
+        gzip_min_length 1000;
+        gzip_proxied any;
+        gzip_comp_level 6;
+        gzip_types text/plain text/css text/xml text/javascript application/json application/javascript application/xml+rss application/atom+xml image/svg+xml;
+        
+        include /etc/nginx/conf.d/*.conf;
+    }
+  default.conf: |
+    upstream backend_servers {
+        least_conn;
+        server tipqa-backend-service:8080 max_fails=3 fail_timeout=30s;
+        keepalive 32;
+    }
+    
+    upstream websocket_servers {
+        least_conn;
+        server tipqa-websocket-service:8081 max_fails=3 fail_timeout=30s;
+        keepalive 32;
+    }
+    
+    server {
+        listen 80;
+        server_name _;
+        root /usr/share/nginx/html;
+        index index.html;
+        
+        location / {
+            try_files $uri $uri/ /index.html;
+            expires 1h;
+            add_header Cache-Control "public, no-transform";
+        }
+        
+        location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+            expires 1y;
+            add_header Cache-Control "public, immutable";
+            access_log off;
+        }
+        
+        location /api/ {
+            proxy_pass http://backend_servers;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection 'upgrade';
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_cache_bypass $http_upgrade;
+        }
+        
+        location /ws/ {
+            proxy_pass http://websocket_servers;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_buffering off;
+        }
+        
+        location /health {
+            access_log off;
+            return 200 "healthy\n";
+            add_header Content-Type text/plain;
+        }
+    }

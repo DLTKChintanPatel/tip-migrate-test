@@ -1,0 +1,446 @@
+# Disaster Recovery Configuration for TIP QA System
+# Comprehensive backup and recovery procedures
+
+# Database Backup CronJob
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgres-backup
+  namespace: tipqa
+  labels:
+    app: postgres-backup
+    component: disaster-recovery
+spec:
+  schedule: "0 2 * * *"  # Daily at 2 AM
+  successfulJobsHistoryLimit: 7
+  failedJobsHistoryLimit: 3
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 3
+      template:
+        metadata:
+          labels:
+            app: postgres-backup
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: postgres-backup
+            image: postgres:15-alpine
+            command:
+            - /bin/bash
+            - -c
+            - |
+              set -e
+              
+              # Generate backup filename with timestamp
+              TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+              BACKUP_FILE="tipqa_backup_${TIMESTAMP}.sql"
+              
+              echo "Starting database backup: $BACKUP_FILE"
+              
+              # Create database backup
+              pg_dump -h $POSTGRES_HOST -U $POSTGRES_USER -d $POSTGRES_DB \
+                --verbose --clean --no-owner --no-privileges \
+                --format=custom --file=/backup/$BACKUP_FILE
+              
+              # Compress backup
+              gzip /backup/$BACKUP_FILE
+              
+              # Upload to S3 (if configured)
+              if [ ! -z "$S3_BUCKET" ]; then
+                aws s3 cp /backup/${BACKUP_FILE}.gz s3://$S3_BUCKET/database-backups/
+              fi
+              
+              # Clean up old local backups (keep last 7 days)
+              find /backup -name "tipqa_backup_*.sql.gz" -mtime +7 -delete
+              
+              echo "Database backup completed successfully"
+            env:
+            - name: POSTGRES_HOST
+              value: "postgres-service"
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: tipqa-database-secret
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: tipqa-database-secret
+                  key: password
+            - name: POSTGRES_DB
+              value: "tipqa"
+            - name: S3_BUCKET
+              valueFrom:
+                configMapKeyRef:
+                  name: backup-config
+                  key: s3-bucket
+                  optional: true
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: aws-credentials
+                  key: access-key-id
+                  optional: true
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: aws-credentials
+                  key: secret-access-key
+                  optional: true
+            volumeMounts:
+            - name: backup-storage
+              mountPath: /backup
+            resources:
+              requests:
+                memory: "256Mi"
+                cpu: "100m"
+              limits:
+                memory: "512Mi"
+                cpu: "500m"
+          volumes:
+          - name: backup-storage
+            persistentVolumeClaim:
+              claimName: backup-pvc
+---
+# Redis Backup CronJob
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: redis-backup
+  namespace: tipqa
+  labels:
+    app: redis-backup
+    component: disaster-recovery
+spec:
+  schedule: "0 3 * * *"  # Daily at 3 AM
+  successfulJobsHistoryLimit: 7
+  failedJobsHistoryLimit: 3
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 3
+      template:
+        metadata:
+          labels:
+            app: redis-backup
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: redis-backup
+            image: redis:7-alpine
+            command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+              
+              TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+              BACKUP_DIR="/backup/redis_${TIMESTAMP}"
+              mkdir -p "$BACKUP_DIR"
+              
+              echo "Starting Redis cluster backup"
+              
+              # Backup each Redis node
+              for i in 0 1 2; do
+                echo "Backing up redis-cluster-$i"
+                redis-cli -h redis-cluster-$i.redis-cluster -p 6379 --rdb /backup/redis_${TIMESTAMP}/redis-$i.rdb
+              done
+              
+              # Create tar archive
+              cd /backup
+              tar -czf redis_backup_${TIMESTAMP}.tar.gz redis_${TIMESTAMP}/
+              rm -rf redis_${TIMESTAMP}/
+              
+              # Upload to S3 (if configured)
+              if [ ! -z "$S3_BUCKET" ]; then
+                aws s3 cp redis_backup_${TIMESTAMP}.tar.gz s3://$S3_BUCKET/redis-backups/
+              fi
+              
+              # Clean up old backups
+              find /backup -name "redis_backup_*.tar.gz" -mtime +7 -delete
+              
+              echo "Redis backup completed successfully"
+            env:
+            - name: S3_BUCKET
+              valueFrom:
+                configMapKeyRef:
+                  name: backup-config
+                  key: s3-bucket
+                  optional: true
+            volumeMounts:
+            - name: backup-storage
+              mountPath: /backup
+            resources:
+              requests:
+                memory: "128Mi"
+                cpu: "100m"
+              limits:
+                memory: "256Mi"
+                cpu: "200m"
+          volumes:
+          - name: backup-storage
+            persistentVolumeClaim:
+              claimName: backup-pvc
+---
+# Backup Storage PVC
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: backup-pvc
+  namespace: tipqa
+  labels:
+    component: disaster-recovery
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Gi
+  storageClassName: standard
+---
+# Backup Configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backup-config
+  namespace: tipqa
+  labels:
+    component: disaster-recovery
+data:
+  s3-bucket: "tipqa-backups"
+  retention-days: "30"
+  backup-schedule: "0 2 * * *"
+  redis-backup-schedule: "0 3 * * *"
+---
+# Disaster Recovery Runbook
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: disaster-recovery-runbook
+  namespace: tipqa
+  labels:
+    component: disaster-recovery
+data:
+  runbook.md: |
+    # TIP QA Disaster Recovery Runbook
+    
+    ## Overview
+    This runbook provides step-by-step procedures for recovering the TIP QA system from various disaster scenarios.
+    
+    ## Backup Information
+    - **Database Backups**: Daily at 2:00 AM, stored in S3 and local PVC
+    - **Redis Backups**: Daily at 3:00 AM, stored in S3 and local PVC
+    - **Retention**: 30 days for S3, 7 days for local
+    
+    ## Recovery Scenarios
+    
+    ### 1. Database Recovery
+    
+    #### Complete Database Loss
+    ```bash
+    # 1. Find latest backup
+    kubectl exec -n tipqa deployment/postgres-backup -- ls -la /backup/
+    
+    # 2. Scale down applications
+    kubectl scale deployment tipqa-backend --replicas=0 -n tipqa
+    kubectl scale deployment tipqa-websocket --replicas=0 -n tipqa
+    
+    # 3. Restore database
+    kubectl run postgres-restore --rm -i --restart=Never \
+      --image=postgres:15-alpine -n tipqa -- \
+      pg_restore -h postgres-service -U $POSTGRES_USER -d tipqa \
+      --clean --if-exists /backup/tipqa_backup_YYYYMMDD_HHMMSS.sql.gz
+    
+    # 4. Scale up applications
+    kubectl scale deployment tipqa-backend --replicas=3 -n tipqa
+    kubectl scale deployment tipqa-websocket --replicas=3 -n tipqa
+    ```
+    
+    #### Point-in-Time Recovery
+    ```bash
+    # If you need to restore to a specific point in time
+    # Use WAL-E or similar tool for point-in-time recovery
+    ```
+    
+    ### 2. Redis Cluster Recovery
+    
+    #### Complete Redis Cluster Loss
+    ```bash
+    # 1. Stop applications that use Redis
+    kubectl scale deployment tipqa-websocket --replicas=0 -n tipqa
+    
+    # 2. Restore Redis data
+    kubectl exec -n tipqa redis-cluster-0 -- redis-cli FLUSHALL
+    kubectl cp backup/redis_backup_latest.tar.gz tipqa/redis-cluster-0:/data/
+    kubectl exec -n tipqa redis-cluster-0 -- tar -xzf /data/redis_backup_latest.tar.gz -C /data/
+    
+    # 3. Restart Redis cluster
+    kubectl delete pod -n tipqa -l app=redis-cluster
+    
+    # 4. Wait for cluster to form
+    kubectl exec -n tipqa redis-cluster-0 -- redis-cli cluster info
+    
+    # 5. Scale up applications
+    kubectl scale deployment tipqa-websocket --replicas=3 -n tipqa
+    ```
+    
+    ### 3. Complete Cluster Recovery
+    
+    #### Infrastructure Loss
+    ```bash
+    # 1. Deploy infrastructure
+    kubectl apply -f deployment/kubernetes/namespace.yaml
+    kubectl apply -f deployment/kubernetes/secrets.yaml
+    kubectl apply -f deployment/kubernetes/configmaps.yaml
+    
+    # 2. Deploy persistent services
+    kubectl apply -f deployment/kubernetes/database.yaml
+    kubectl apply -f deployment/kubernetes/redis-cluster.yaml
+    
+    # 3. Wait for services to be ready
+    kubectl wait --for=condition=available --timeout=300s deployment/postgres -n tipqa
+    kubectl wait --for=condition=ready --timeout=300s statefulset/redis-cluster -n tipqa
+    
+    # 4. Restore data (see database and Redis recovery above)
+    
+    # 5. Deploy applications
+    kubectl apply -f deployment/kubernetes/backend-service.yaml
+    kubectl apply -f deployment/kubernetes/websocket-service.yaml
+    kubectl apply -f deployment/kubernetes/frontend-service.yaml
+    ```
+    
+    ### 4. Emergency Procedures
+    
+    #### Enable Maintenance Mode
+    ```bash
+    # Scale down applications
+    kubectl scale deployment tipqa-backend --replicas=0 -n tipqa
+    kubectl scale deployment tipqa-websocket --replicas=0 -n tipqa
+    
+    # Deploy maintenance page
+    kubectl apply -f deployment/maintenance-mode.yaml
+    ```
+    
+    #### Quick Rollback
+    ```bash
+    # Use blue-green rollback
+    ./deployment/strategies/blue-green-switch.sh rollback
+    ```
+    
+    ## Monitoring and Alerts
+    - Monitor backup job status in Grafana
+    - Alerts are configured for backup failures
+    - Test recovery procedures monthly
+    
+    ## Contacts
+    - On-call Engineer: [Contact Info]
+    - Database Team: [Contact Info]
+    - Infrastructure Team: [Contact Info]
+    
+    ## Testing
+    - Monthly: Test database restore in staging
+    - Quarterly: Full disaster recovery test
+    - Annually: Cross-region failover test
+---
+# Emergency Maintenance Mode
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: maintenance-page
+  namespace: tipqa
+  labels:
+    component: disaster-recovery
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TIP QA - Maintenance</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                margin: 0;
+                background: #f5f5f5;
+            }
+            .container {
+                text-align: center;
+                background: white;
+                padding: 2rem;
+                border-radius: 8px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+            h1 { color: #333; }
+            p { color: #666; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>System Maintenance</h1>
+            <p>TIP QA is currently undergoing maintenance.</p>
+            <p>We apologize for any inconvenience and will be back online shortly.</p>
+            <p>If you have any urgent issues, please contact support.</p>
+        </div>
+    </body>
+    </html>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: maintenance-mode
+  namespace: tipqa
+  labels:
+    app: maintenance-mode
+    component: disaster-recovery
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: maintenance-mode
+  template:
+    metadata:
+      labels:
+        app: maintenance-mode
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: maintenance-page
+          mountPath: /usr/share/nginx/html
+        resources:
+          requests:
+            memory: "32Mi"
+            cpu: "50m"
+          limits:
+            memory: "64Mi"
+            cpu: "100m"
+      volumes:
+      - name: maintenance-page
+        configMap:
+          name: maintenance-page
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: maintenance-mode-service
+  namespace: tipqa
+  labels:
+    app: maintenance-mode
+    component: disaster-recovery
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: maintenance-mode

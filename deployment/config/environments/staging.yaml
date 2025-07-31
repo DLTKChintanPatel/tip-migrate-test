@@ -1,0 +1,98 @@
+# Staging environment configuration for TIP QA
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tipqa-staging-config
+  namespace: tipqa-staging
+  labels:
+    environment: staging
+    app: tipqa
+data:
+  application.yml: |
+    server:
+      port: 8080
+    spring:
+      profiles:
+        active: staging
+      datasource:
+        url: jdbc:postgresql://postgres-staging:5432/tipqa_staging
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+        hikari:
+          maximum-pool-size: 10
+          minimum-idle: 5
+      jpa:
+        show-sql: false
+        hibernate:
+          ddl-auto: validate
+      redis:
+        cluster:
+          nodes: 
+            - redis-staging-0:6379
+            - redis-staging-1:6379
+            - redis-staging-2:6379
+        timeout: 3000ms
+    logging:
+      level:
+        com.tiptech: INFO
+        root: WARN
+    management:
+      endpoints:
+        web:
+          exposure:
+            include: health,info,metrics,prometheus
+      endpoint:
+        health:
+          show-details: when-authorized
+    
+  websocket-config.yml: |
+    websocket:
+      max-connections: 500
+      buffer-size: 8192
+      heartbeat-interval: 30000
+      record-lock:
+        channel: lock_record_staging
+        timeout: 240000  # 4 minutes for staging
+    
+  database.properties: |
+    db.host=postgres-staging
+    db.port=5432
+    db.name=tipqa_staging
+    db.max-connections=20
+    db.connection-timeout=30000
+    
+  redis.properties: |
+    redis.cluster.nodes=redis-staging-0:6379,redis-staging-1:6379,redis-staging-2:6379
+    redis.timeout=3000
+    redis.max-connections=50
+    redis.password=${REDIS_PASSWORD}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tipqa-staging-secrets
+  namespace: tipqa-staging
+  labels:
+    environment: staging
+    app: tipqa
+type: Opaque
+data:
+  # Base64 encoded staging values (should be managed by external secrets)
+  username: c3RhZ2luZ191c2Vy  # staging_user
+  password: c3RhZ2luZ19wYXNzX3NlY3VyZQ==  # staging_pass_secure
+  redis-password: c3RhZ2luZ19yZWRpc19zZWNyZXQ=  # staging_redis_secret
+  jwt-secret: c3RhZ2luZ19qd3Rfc2VjcmV0X2tleQ==  # staging_jwt_secret_key
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: tipqa-staging-quota
+  namespace: tipqa-staging
+spec:
+  hard:
+    requests.cpu: "4"
+    requests.memory: 8Gi
+    limits.cpu: "8"
+    limits.memory: 16Gi
+    persistentvolumeclaims: "8"
+    services: "15"
