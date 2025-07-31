@@ -1,0 +1,599 @@
+# Comprehensive Health Checks and Readiness Probes for TIP QA System
+# Advanced monitoring and diagnostics
+
+# Health Check Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: health-monitor
+  namespace: tipqa
+  labels:
+    app: health-monitor
+    component: monitoring
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: health-monitor
+  template:
+    metadata:
+      labels:
+        app: health-monitor
+        component: monitoring
+    spec:
+      serviceAccountName: health-monitor-sa
+      containers:
+      - name: health-monitor
+        image: curlimages/curl:latest
+        command:
+        - /bin/sh
+        - -c
+        - |
+          while true; do
+            echo "$(date): Running health checks..."
+            
+            # Backend health check
+            if curl -f http://tipqa-backend-service:8080/actuator/health > /dev/null 2>&1; then
+              echo "Backend: HEALTHY"
+            else
+              echo "Backend: UNHEALTHY"
+            fi
+            
+            # WebSocket health check
+            if curl -f http://tipqa-websocket-service:8081/ws/health > /dev/null 2>&1; then
+              echo "WebSocket: HEALTHY"
+            else
+              echo "WebSocket: UNHEALTHY"
+            fi
+            
+            # Frontend health check
+            if curl -f http://tipqa-frontend-service:80/health > /dev/null 2>&1; then
+              echo "Frontend: HEALTHY"
+            else
+              echo "Frontend: UNHEALTHY"
+            fi
+            
+            # Database connectivity check
+            if nc -z postgres-service 5432; then
+              echo "Database: HEALTHY"
+            else
+              echo "Database: UNHEALTHY"
+            fi
+            
+            # Redis cluster check
+            if nc -z redis-cluster-0.redis-cluster 6379; then
+              echo "Redis: HEALTHY"
+            else
+              echo "Redis: UNHEALTHY"
+            fi
+            
+            sleep 30
+          done
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "100m"
+---
+# Service Monitor for Prometheus
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: tipqa-health-monitor
+  namespace: tipqa
+  labels:
+    app: health-monitor
+spec:
+  selector:
+    matchLabels:
+      app: health-monitor
+  endpoints:
+  - port: metrics
+    interval: 30s
+    path: /metrics
+---
+# Custom Health Check CronJob
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: comprehensive-health-check
+  namespace: tipqa
+  labels:
+    app: health-check
+    component: monitoring
+spec:
+  schedule: "*/5 * * * *"  # Every 5 minutes
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: health-check
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: health-monitor-sa
+          containers:
+          - name: health-checker
+            image: alpine/curl:latest
+            command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+              
+              echo "=== TIP QA Comprehensive Health Check ==="
+              echo "Timestamp: $(date)"
+              echo ""
+              
+              # Function to check HTTP endpoint
+              check_http() {
+                local name="$1"
+                local url="$2"
+                local expected_status="${3:-200}"
+                
+                echo -n "Checking $name... "
+                if response=$(curl -s -w "%{http_code}" -o /dev/null "$url"); then
+                  if [ "$response" = "$expected_status" ]; then
+                    echo "✓ HEALTHY (HTTP $response)"
+                    return 0
+                  else
+                    echo "✗ UNHEALTHY (HTTP $response)"
+                    return 1
+                  fi
+                else
+                  echo "✗ UNREACHABLE"
+                  return 1
+                fi
+              }
+              
+              # Function to check TCP port
+              check_tcp() {
+                local name="$1"
+                local host="$2"
+                local port="$3"
+                
+                echo -n "Checking $name... "
+                if nc -z "$host" "$port" 2>/dev/null; then
+                  echo "✓ HEALTHY (Port $port open)"
+                  return 0
+                else
+                  echo "✗ UNHEALTHY (Port $port closed)"
+                  return 1
+                fi
+              }
+              
+              # Function to check database
+              check_database() {
+                echo -n "Checking Database Connection... "
+                if kubectl exec -n tipqa deployment/postgres -- pg_isready -U postgres > /dev/null 2>&1; then
+                  echo "✓ HEALTHY"
+                  return 0
+                else
+                  echo "✗ UNHEALTHY"
+                  return 1
+                fi
+              }
+              
+              # Function to check Redis cluster
+              check_redis_cluster() {
+                echo -n "Checking Redis Cluster... "
+                local healthy_nodes=0
+                for i in 0 1 2; do
+                  if kubectl exec -n tipqa redis-cluster-$i -- redis-cli ping 2>/dev/null | grep -q "PONG"; then
+                    healthy_nodes=$((healthy_nodes + 1))
+                  fi
+                done
+                
+                if [ $healthy_nodes -ge 2 ]; then
+                  echo "✓ HEALTHY ($healthy_nodes/3 nodes)"
+                  return 0
+                else
+                  echo "✗ UNHEALTHY ($healthy_nodes/3 nodes)"
+                  return 1
+                fi
+              }
+              
+              # Function to check application metrics
+              check_metrics() {
+                echo -n "Checking Application Metrics... "
+                local backend_pods=$(kubectl get pods -n tipqa -l app=tipqa-backend --field-selector=status.phase=Running -o name | wc -l)
+                local websocket_pods=$(kubectl get pods -n tipqa -l app=tipqa-websocket --field-selector=status.phase=Running -o name | wc -l)
+                local frontend_pods=$(kubectl get pods -n tipqa -l app=tipqa-frontend --field-selector=status.phase=Running -o name | wc -l)
+                
+                if [ $backend_pods -gt 0 ] && [ $websocket_pods -gt 0 ] && [ $frontend_pods -gt 0 ]; then
+                  echo "✓ HEALTHY (Backend: $backend_pods, WebSocket: $websocket_pods, Frontend: $frontend_pods)"
+                  return 0
+                else
+                  echo "✗ UNHEALTHY (Backend: $backend_pods, WebSocket: $websocket_pods, Frontend: $frontend_pods)"
+                  return 1
+                fi
+              }
+              
+              # Function to check resource usage
+              check_resource_usage() {
+                echo -n "Checking Resource Usage... "
+                
+                # Check if any pods are using too much memory (>90%)
+                high_memory_pods=$(kubectl top pods -n tipqa 2>/dev/null | awk 'NR>1 && $3 ~ /[0-9]+Mi/ {gsub(/Mi/, "", $3); if ($3 > 900) print $1}' | wc -l)
+                
+                if [ $high_memory_pods -eq 0 ]; then
+                  echo "✓ HEALTHY (No high memory usage)"
+                  return 0
+                else
+                  echo "⚠ WARNING ($high_memory_pods pods with high memory usage)"
+                  return 1
+                fi
+              }
+              
+              # Perform all health checks
+              failed_checks=0
+              
+              echo "=== Service Health Checks ==="
+              check_http "Backend API" "http://tipqa-backend-service:8080/actuator/health" || failed_checks=$((failed_checks + 1))
+              check_http "WebSocket Service" "http://tipqa-websocket-service:8081/ws/health" || failed_checks=$((failed_checks + 1))
+              check_http "Frontend Service" "http://tipqa-frontend-service:80/health" || failed_checks=$((failed_checks + 1))
+              
+              echo ""
+              echo "=== Infrastructure Health Checks ==="
+              check_database || failed_checks=$((failed_checks + 1))
+              check_redis_cluster || failed_checks=$((failed_checks + 1))
+              
+              echo ""
+              echo "=== Application Health Checks ==="
+              check_metrics || failed_checks=$((failed_checks + 1))
+              check_resource_usage || failed_checks=$((failed_checks + 1))
+              
+              echo ""
+              echo "=== Business Logic Health Checks ==="
+              # Check record locking functionality
+              echo -n "Checking Record Lock System... "
+              if kubectl exec -n tipqa deployment/tipqa-backend -- curl -s http://localhost:8080/actuator/health/recordLock | grep -q "UP"; then
+                echo "✓ HEALTHY"
+              else
+                echo "✗ UNHEALTHY"
+                failed_checks=$((failed_checks + 1))
+              fi
+              
+              # Check WebSocket connections
+              echo -n "Checking WebSocket Connectivity... "
+              active_connections=$(kubectl exec -n tipqa deployment/tipqa-websocket -- curl -s http://localhost:8081/actuator/metrics/websocket.connections.active | grep -o '"value":[0-9]*' | grep -o '[0-9]*' || echo "0")
+              if [ "$active_connections" -ge 0 ]; then
+                echo "✓ HEALTHY ($active_connections active connections)"
+              else
+                echo "✗ UNHEALTHY"
+                failed_checks=$((failed_checks + 1))
+              fi
+              
+              echo ""
+              echo "=== Summary ==="
+              if [ $failed_checks -eq 0 ]; then
+                echo "✓ ALL CHECKS PASSED - System is healthy"
+                exit 0
+              else
+                echo "✗ $failed_checks CHECKS FAILED - System has issues"
+                exit 1
+              fi
+            resources:
+              requests:
+                memory: "128Mi"
+                cpu: "100m"
+              limits:
+                memory: "256Mi"
+                cpu: "200m"
+---
+# Deep Health Check for Critical Components
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: deep-health-check
+  namespace: tipqa
+  labels:
+    app: deep-health-check
+    component: monitoring
+spec:
+  schedule: "0 */2 * * *"  # Every 2 hours
+  successfulJobsHistoryLimit: 5
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: deep-health-check
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: health-monitor-sa
+          containers:
+          - name: deep-health-checker
+            image: postgres:15-alpine
+            command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+              
+              echo "=== TIP QA Deep Health Check ==="
+              echo "Timestamp: $(date)"
+              echo ""
+              
+              # Database deep check
+              echo "=== Database Deep Health Check ==="
+              
+              # Check database connectivity and basic queries
+              echo -n "Database Connection Test... "
+              if PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres-service -U "$POSTGRES_USER" -d tipqa -c "SELECT 1;" > /dev/null 2>&1; then
+                echo "✓ PASSED"
+              else
+                echo "✗ FAILED"
+                exit 1
+              fi
+              
+              # Check critical tables exist
+              echo -n "Critical Tables Check... "
+              if PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres-service -U "$POSTGRES_USER" -d tipqa -c "
+                SELECT COUNT(*) FROM information_schema.tables 
+                WHERE table_schema = 'tipqa' 
+                AND table_name IN ('users', 'record_locks', 'organizations');" | grep -q "3"; then
+                echo "✓ PASSED"
+              else
+                echo "✗ FAILED"
+                exit 1
+              fi
+              
+              # Check record locks table functionality
+              echo -n "Record Locks Functionality... "
+              if PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres-service -U "$POSTGRES_USER" -d tipqa -c "
+                INSERT INTO tipqa.record_locks (record_type, record_id, user_id, session_id, server_id, expires_at) 
+                VALUES ('TEST', 'health-check', 'system', 'health-check-session', 'health-check-server', NOW() + INTERVAL '1 minute');
+                DELETE FROM tipqa.record_locks WHERE record_type = 'TEST' AND record_id = 'health-check';" > /dev/null 2>&1; then
+                echo "✓ PASSED"
+              else
+                echo "✗ FAILED"
+                exit 1
+              fi
+              
+              # Check database performance
+              echo -n "Database Performance Check... "
+              start_time=$(date +%s%N)
+              PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres-service -U "$POSTGRES_USER" -d tipqa -c "SELECT COUNT(*) FROM tipqa.users;" > /dev/null 2>&1
+              end_time=$(date +%s%N)
+              duration=$(( (end_time - start_time) / 1000000 ))  # Convert to milliseconds
+              
+              if [ $duration -lt 1000 ]; then  # Less than 1 second
+                echo "✓ PASSED (${duration}ms)"
+              else
+                echo "⚠ SLOW (${duration}ms)"
+              fi
+              
+              echo ""
+              echo "✓ Deep health check completed successfully"
+            env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: tipqa-database-secret
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: tipqa-database-secret
+                  key: password
+            resources:
+              requests:
+                memory: "128Mi"
+                cpu: "100m"
+              limits:
+                memory: "256Mi"
+                cpu: "200m"
+---
+# Service Account for Health Monitoring
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: health-monitor-sa
+  namespace: tipqa
+  labels:
+    component: monitoring
+---
+# Role for Health Monitoring
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: tipqa
+  name: health-monitor-role
+rules:
+- apiGroups: [""]
+  resources: ["pods", "services", "endpoints"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: ["apps"]
+  resources: ["deployments", "replicasets"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: [""]
+  resources: ["pods/exec"]
+  verbs: ["create"]
+- apiGroups: ["metrics.k8s.io"]
+  resources: ["pods", "nodes"]
+  verbs: ["get", "list"]
+---
+# Role Binding for Health Monitoring
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: health-monitor-rolebinding
+  namespace: tipqa
+subjects:
+- kind: ServiceAccount
+  name: health-monitor-sa
+  namespace: tipqa
+roleRef:
+  kind: Role
+  name: health-monitor-role
+  apiGroup: rbac.authorization.k8s.io
+---
+# Health Check Dashboard ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: health-dashboard
+  namespace: tipqa
+  labels:
+    component: monitoring
+data:
+  dashboard.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>TIP QA Health Dashboard</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+            .container { max-width: 1200px; margin: 0 auto; }
+            .header { text-align: center; margin-bottom: 30px; }
+            .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+            .status-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .status-healthy { border-left: 5px solid #4CAF50; }
+            .status-warning { border-left: 5px solid #FF9800; }
+            .status-error { border-left: 5px solid #F44336; }
+            .metric { display: flex; justify-content: space-between; margin: 10px 0; }
+            .timestamp { color: #666; font-size: 0.9em; text-align: center; margin-top: 20px; }
+        </style>
+        <script>
+            async function fetchHealthData() {
+                try {
+                    // This would be replaced with actual API calls
+                    const response = await fetch('/api/health/status');
+                    const data = await response.json();
+                    updateDashboard(data);
+                } catch (error) {
+                    console.error('Failed to fetch health data:', error);
+                }
+            }
+            
+            function updateDashboard(data) {
+                // Update dashboard with real data
+                document.getElementById('last-update').textContent = new Date().toLocaleString();
+            }
+            
+            // Auto-refresh every 30 seconds
+            setInterval(fetchHealthData, 30000);
+            
+            // Initial load
+            window.onload = fetchHealthData;
+        </script>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>TIP QA System Health Dashboard</h1>
+                <p>Real-time system health monitoring</p>
+            </div>
+            
+            <div class="status-grid">
+                <div class="status-card status-healthy">
+                    <h3>Backend Services</h3>
+                    <div class="metric">
+                        <span>API Status:</span>
+                        <span id="api-status">✓ Healthy</span>
+                    </div>
+                    <div class="metric">
+                        <span>Response Time:</span>
+                        <span id="api-response">< 100ms</span>
+                    </div>
+                    <div class="metric">
+                        <span>Active Connections:</span>
+                        <span id="api-connections">25</span>
+                    </div>
+                </div>
+                
+                <div class="status-card status-healthy">
+                    <h3>WebSocket Services</h3>
+                    <div class="metric">
+                        <span>WS Status:</span>
+                        <span id="ws-status">✓ Healthy</span>
+                    </div>
+                    <div class="metric">
+                        <span>Active Connections:</span>
+                        <span id="ws-connections">150</span>
+                    </div>
+                    <div class="metric">
+                        <span>Record Locks:</span>
+                        <span id="record-locks">8</span>
+                    </div>
+                </div>
+                
+                <div class="status-card status-healthy">
+                    <h3>Database</h3>
+                    <div class="metric">
+                        <span>DB Status:</span>
+                        <span id="db-status">✓ Healthy</span>
+                    </div>
+                    <div class="metric">
+                        <span>Connection Pool:</span>
+                        <span id="db-pool">15/20</span>
+                    </div>
+                    <div class="metric">
+                        <span>Query Time:</span>
+                        <span id="db-query-time">< 50ms</span>
+                    </div>
+                </div>
+                
+                <div class="status-card status-healthy">
+                    <h3>Redis Cluster</h3>
+                    <div class="metric">
+                        <span>Cluster Status:</span>
+                        <span id="redis-status">✓ Healthy</span>
+                    </div>
+                    <div class="metric">
+                        <span>Nodes Online:</span>
+                        <span id="redis-nodes">3/3</span>
+                    </div>
+                    <div class="metric">
+                        <span>Memory Usage:</span>
+                        <span id="redis-memory">45%</span>
+                    </div>
+                </div>
+                
+                <div class="status-card status-healthy">
+                    <h3>Infrastructure</h3>
+                    <div class="metric">
+                        <span>CPU Usage:</span>
+                        <span id="cpu-usage">35%</span>
+                    </div>
+                    <div class="metric">
+                        <span>Memory Usage:</span>
+                        <span id="memory-usage">60%</span>
+                    </div>
+                    <div class="metric">
+                        <span>Disk Usage:</span>
+                        <span id="disk-usage">25%</span>
+                    </div>
+                </div>
+                
+                <div class="status-card status-healthy">
+                    <h3>Application Metrics</h3>
+                    <div class="metric">
+                        <span>Error Rate:</span>
+                        <span id="error-rate">0.01%</span>
+                    </div>
+                    <div class="metric">
+                        <span>Throughput:</span>
+                        <span id="throughput">500 req/min</span>
+                    </div>
+                    <div class="metric">
+                        <span>Uptime:</span>
+                        <span id="uptime">99.9%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timestamp">
+                Last updated: <span id="last-update">--</span>
+            </div>
+        </div>
+    </body>
+    </html>

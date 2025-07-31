@@ -1,0 +1,375 @@
+# Database Migration Job for TIP QA
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tipqa-db-migration
+  namespace: tipqa
+  labels:
+    app: tipqa-migration
+    version: v1
+spec:
+  backoffLimit: 3
+  completions: 1
+  parallelism: 1
+  template:
+    metadata:
+      labels:
+        app: tipqa-migration
+    spec:
+      restartPolicy: Never
+      serviceAccountName: tipqa-migration-sa
+      initContainers:
+      - name: wait-for-db
+        image: postgres:15-alpine
+        command:
+        - sh
+        - -c
+        - |
+          until pg_isready -h postgres-service -p 5432 -U $POSTGRES_USER; do
+            echo "Waiting for database to be ready..."
+            sleep 5
+          done
+          echo "Database is ready!"
+        env:
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: tipqa-database-secret
+              key: username
+      containers:
+      - name: migration
+        image: tipqa/migration:latest
+        command:
+        - /bin/sh
+        - -c
+        - |
+          echo "Starting database migration..."
+          
+          # Run Flyway migrations
+          flyway -url=jdbc:postgresql://postgres-service:5432/tipqa \
+                 -user=$DB_USERNAME \
+                 -password=$DB_PASSWORD \
+                 -locations=filesystem:/migrations \
+                 -schemas=tipqa \
+                 -baselineOnMigrate=true \
+                 -validateOnMigrate=true \
+                 migrate
+          
+          echo "Database migration completed successfully!"
+        env:
+        - name: DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: tipqa-database-secret
+              key: username
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: tipqa-database-secret
+              key: password
+        volumeMounts:
+        - name: migration-scripts
+          mountPath: /migrations
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "200m"
+      volumes:
+      - name: migration-scripts
+        configMap:
+          name: tipqa-migration-scripts
+---
+# ConfigMap containing migration scripts
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tipqa-migration-scripts
+  namespace: tipqa
+  labels:
+    app: tipqa-migration
+data:
+  V1__Initial_Schema.sql: |
+    -- Initial TIP QA schema
+    CREATE SCHEMA IF NOT EXISTS tipqa;
+    
+    -- Create extensions
+    CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+    CREATE EXTENSION IF NOT EXISTS "pg_trgm";
+    
+    -- Users and authentication
+    CREATE TABLE tipqa.users (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        username VARCHAR(100) UNIQUE NOT NULL,
+        email VARCHAR(255) UNIQUE NOT NULL,
+        password_hash VARCHAR(255) NOT NULL,
+        first_name VARCHAR(100),
+        last_name VARCHAR(100),
+        is_active BOOLEAN DEFAULT true,
+        last_login TIMESTAMP WITH TIME ZONE,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    );
+    
+    -- Roles and permissions
+    CREATE TABLE tipqa.roles (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        name VARCHAR(100) UNIQUE NOT NULL,
+        description TEXT,
+        is_active BOOLEAN DEFAULT true,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    );
+    
+    CREATE TABLE tipqa.user_roles (
+        user_id UUID REFERENCES tipqa.users(id) ON DELETE CASCADE,
+        role_id UUID REFERENCES tipqa.roles(id) ON DELETE CASCADE,
+        granted_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        granted_by UUID REFERENCES tipqa.users(id),
+        PRIMARY KEY (user_id, role_id)
+    );
+    
+    -- Sessions
+    CREATE TABLE tipqa.user_sessions (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        user_id UUID REFERENCES tipqa.users(id) ON DELETE CASCADE,
+        session_token VARCHAR(255) UNIQUE NOT NULL,
+        ip_address INET,
+        user_agent TEXT,
+        expires_at TIMESTAMP WITH TIME ZONE NOT NULL,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    );
+    
+    -- Core business entities
+    CREATE TABLE tipqa.organizations (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        name VARCHAR(255) NOT NULL,
+        code VARCHAR(50) UNIQUE NOT NULL,
+        description TEXT,
+        is_active BOOLEAN DEFAULT true,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    );
+    
+    CREATE TABLE tipqa.projects (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        organization_id UUID REFERENCES tipqa.organizations(id),
+        name VARCHAR(255) NOT NULL,
+        code VARCHAR(50) NOT NULL,
+        description TEXT,
+        status VARCHAR(50) DEFAULT 'ACTIVE',
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE(organization_id, code)
+    );
+    
+    -- Create indexes
+    CREATE INDEX idx_users_username ON tipqa.users(username);
+    CREATE INDEX idx_users_email ON tipqa.users(email);
+    CREATE INDEX idx_users_active ON tipqa.users(is_active);
+    CREATE INDEX idx_user_sessions_token ON tipqa.user_sessions(session_token);
+    CREATE INDEX idx_user_sessions_expires ON tipqa.user_sessions(expires_at);
+    CREATE INDEX idx_organizations_code ON tipqa.organizations(code);
+    CREATE INDEX idx_projects_code ON tipqa.projects(organization_id, code);
+  
+  V2__Record_Locking.sql: |
+    -- Record locking system for WebSocket coordination
+    CREATE TABLE tipqa.record_locks (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        record_type VARCHAR(100) NOT NULL,
+        record_id VARCHAR(255) NOT NULL,
+        user_id UUID REFERENCES tipqa.users(id) ON DELETE CASCADE,
+        session_id VARCHAR(255) NOT NULL,
+        server_id VARCHAR(100) NOT NULL,
+        locked_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        expires_at TIMESTAMP WITH TIME ZONE NOT NULL,
+        metadata JSONB,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    );
+    
+    -- Indexes for record locking performance
+    CREATE INDEX idx_record_locks_record ON tipqa.record_locks(record_type, record_id);
+    CREATE INDEX idx_record_locks_user ON tipqa.record_locks(user_id);
+    CREATE INDEX idx_record_locks_session ON tipqa.record_locks(session_id);
+    CREATE INDEX idx_record_locks_server ON tipqa.record_locks(server_id);
+    CREATE INDEX idx_record_locks_expires ON tipqa.record_locks(expires_at);
+    
+    -- Unique constraint to prevent duplicate active locks
+    CREATE UNIQUE INDEX idx_record_locks_unique ON tipqa.record_locks(record_type, record_id) 
+    WHERE expires_at > CURRENT_TIMESTAMP;
+    
+    -- Function to clean expired locks
+    CREATE OR REPLACE FUNCTION tipqa.clean_expired_locks()
+    RETURNS INTEGER AS $$
+    DECLARE
+        deleted_count INTEGER;
+    BEGIN
+        DELETE FROM tipqa.record_locks WHERE expires_at <= CURRENT_TIMESTAMP;
+        GET DIAGNOSTICS deleted_count = ROW_COUNT;
+        RETURN deleted_count;
+    END;
+    $$ LANGUAGE plpgsql;
+  
+  V3__Audit_System.sql: |
+    -- Audit system for tracking changes
+    CREATE TABLE tipqa.audit_log (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        table_name VARCHAR(100) NOT NULL,
+        record_id VARCHAR(255) NOT NULL,
+        action VARCHAR(20) NOT NULL CHECK (action IN ('INSERT', 'UPDATE', 'DELETE')),
+        old_data JSONB,
+        new_data JSONB,
+        user_id UUID REFERENCES tipqa.users(id),
+        session_id VARCHAR(255),
+        ip_address INET,
+        user_agent TEXT,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    );
+    
+    -- Indexes for audit log
+    CREATE INDEX idx_audit_log_table_record ON tipqa.audit_log(table_name, record_id);
+    CREATE INDEX idx_audit_log_user ON tipqa.audit_log(user_id);
+    CREATE INDEX idx_audit_log_created ON tipqa.audit_log(created_at);
+    CREATE INDEX idx_audit_log_action ON tipqa.audit_log(action);
+    
+    -- Audit trigger function
+    CREATE OR REPLACE FUNCTION tipqa.audit_trigger_function()
+    RETURNS TRIGGER AS $$
+    BEGIN
+        IF TG_OP = 'DELETE' THEN
+            INSERT INTO tipqa.audit_log (table_name, record_id, action, old_data)
+            VALUES (TG_TABLE_NAME, OLD.id::text, TG_OP, row_to_json(OLD));
+            RETURN OLD;
+        ELSIF TG_OP = 'UPDATE' THEN
+            INSERT INTO tipqa.audit_log (table_name, record_id, action, old_data, new_data)
+            VALUES (TG_TABLE_NAME, NEW.id::text, TG_OP, row_to_json(OLD), row_to_json(NEW));
+            RETURN NEW;
+        ELSIF TG_OP = 'INSERT' THEN
+            INSERT INTO tipqa.audit_log (table_name, record_id, action, new_data)
+            VALUES (TG_TABLE_NAME, NEW.id::text, TG_OP, row_to_json(NEW));
+            RETURN NEW;
+        END IF;
+        RETURN NULL;
+    END;
+    $$ LANGUAGE plpgsql;
+  
+  V4__Quality_Management.sql: |
+    -- Quality management core tables
+    CREATE TABLE tipqa.quality_standards (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        organization_id UUID REFERENCES tipqa.organizations(id),
+        name VARCHAR(255) NOT NULL,
+        code VARCHAR(50) NOT NULL,
+        version VARCHAR(20) NOT NULL,
+        description TEXT,
+        is_active BOOLEAN DEFAULT true,
+        effective_date DATE,
+        expiry_date DATE,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE(organization_id, code, version)
+    );
+    
+    CREATE TABLE tipqa.non_conformances (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        organization_id UUID REFERENCES tipqa.organizations(id),
+        project_id UUID REFERENCES tipqa.projects(id),
+        nc_number VARCHAR(100) NOT NULL,
+        title VARCHAR(500) NOT NULL,
+        description TEXT,
+        severity VARCHAR(50) CHECK (severity IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')),
+        status VARCHAR(50) DEFAULT 'OPEN',
+        reported_by UUID REFERENCES tipqa.users(id),
+        assigned_to UUID REFERENCES tipqa.users(id),
+        reported_date DATE NOT NULL,
+        due_date DATE,
+        closed_date DATE,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE(organization_id, nc_number)
+    );
+    
+    -- Indexes for quality management
+    CREATE INDEX idx_quality_standards_org ON tipqa.quality_standards(organization_id);
+    CREATE INDEX idx_quality_standards_active ON tipqa.quality_standards(is_active);
+    CREATE INDEX idx_nc_number ON tipqa.non_conformances(organization_id, nc_number);
+    CREATE INDEX idx_nc_status ON tipqa.non_conformances(status);
+    CREATE INDEX idx_nc_reported_by ON tipqa.non_conformances(reported_by);
+    CREATE INDEX idx_nc_assigned_to ON tipqa.non_conformances(assigned_to);
+    
+    -- Add audit triggers to important tables
+    CREATE TRIGGER audit_users AFTER INSERT OR UPDATE OR DELETE ON tipqa.users
+        FOR EACH ROW EXECUTE FUNCTION tipqa.audit_trigger_function();
+    
+    CREATE TRIGGER audit_non_conformances AFTER INSERT OR UPDATE OR DELETE ON tipqa.non_conformances
+        FOR EACH ROW EXECUTE FUNCTION tipqa.audit_trigger_function();
+  
+  V5__Seed_Data.sql: |
+    -- Seed data for initial setup
+    
+    -- Default roles
+    INSERT INTO tipqa.roles (id, name, description) VALUES
+    (uuid_generate_v4(), 'ADMIN', 'System Administrator'),
+    (uuid_generate_v4(), 'QUALITY_MANAGER', 'Quality Manager'),
+    (uuid_generate_v4(), 'INSPECTOR', 'Quality Inspector'),
+    (uuid_generate_v4(), 'USER', 'Standard User');
+    
+    -- Default organization
+    INSERT INTO tipqa.organizations (id, name, code, description) VALUES
+    (uuid_generate_v4(), 'Default Organization', 'DEFAULT', 'Default organization for initial setup');
+    
+    -- System configuration table
+    CREATE TABLE tipqa.system_config (
+        key VARCHAR(100) PRIMARY KEY,
+        value TEXT,
+        description TEXT,
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    );
+    
+    -- Default system configuration
+    INSERT INTO tipqa.system_config (key, value, description) VALUES
+    ('RECORD_LOCK_TIMEOUT', '300000', 'Default record lock timeout in milliseconds'),
+    ('MAX_CONCURRENT_LOCKS_PER_USER', '10', 'Maximum concurrent locks per user'),
+    ('SESSION_TIMEOUT', '28800000', 'Session timeout in milliseconds (8 hours)'),
+    ('WEBSOCKET_HEARTBEAT_INTERVAL', '30000', 'WebSocket heartbeat interval in milliseconds');
+---
+# Service account for migration job
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tipqa-migration-sa
+  namespace: tipqa
+  labels:
+    app: tipqa-migration
+---
+# Role for migration job
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: tipqa
+  name: tipqa-migration-role
+  labels:
+    app: tipqa-migration
+rules:
+- apiGroups: [""]
+  resources: ["configmaps", "secrets"]
+  verbs: ["get", "list"]
+---
+# Role binding for migration job
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tipqa-migration-rolebinding
+  namespace: tipqa
+  labels:
+    app: tipqa-migration
+subjects:
+- kind: ServiceAccount
+  name: tipqa-migration-sa
+  namespace: tipqa
+roleRef:
+  kind: Role
+  name: tipqa-migration-role
+  apiGroup: rbac.authorization.k8s.io

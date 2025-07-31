@@ -1,0 +1,271 @@
+# Docker Compose for TIP QA System
+# Complete stack with WebSocket servers, Redis cluster, and database
+
+version: '3.8'
+
+services:
+  # Redis Cluster for WebSocket coordination
+  redis-node-1:
+    image: redis:7-alpine
+    container_name: redis-node-1
+    command: redis-server --cluster-enabled yes --cluster-config-file nodes-1.conf --cluster-node-timeout 5000 --appendonly yes --port 7001
+    ports:
+      - "7001:7001"
+    volumes:
+      - redis-data-1:/data
+    networks:
+      - tipqa-network
+
+  redis-node-2:
+    image: redis:7-alpine
+    container_name: redis-node-2
+    command: redis-server --cluster-enabled yes --cluster-config-file nodes-2.conf --cluster-node-timeout 5000 --appendonly yes --port 7002
+    ports:
+      - "7002:7002"
+    volumes:
+      - redis-data-2:/data
+    networks:
+      - tipqa-network
+
+  redis-node-3:
+    image: redis:7-alpine
+    container_name: redis-node-3
+    command: redis-server --cluster-enabled yes --cluster-config-file nodes-3.conf --cluster-node-timeout 5000 --appendonly yes --port 7003
+    ports:
+      - "7003:7003"
+    volumes:
+      - redis-data-3:/data
+    networks:
+      - tipqa-network
+
+  # Redis Cluster Setup
+  redis-cluster-setup:
+    image: redis:7-alpine
+    container_name: redis-cluster-setup
+    depends_on:
+      - redis-node-1
+      - redis-node-2
+      - redis-node-3
+    command: >
+      sh -c "
+        sleep 10
+        redis-cli --cluster create redis-node-1:7001 redis-node-2:7002 redis-node-3:7003 --cluster-replicas 0 --cluster-yes
+      "
+    networks:
+      - tipqa-network
+
+  # Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: tipqa-postgres
+    environment:
+      POSTGRES_DB: tipqa
+      POSTGRES_USER: tipqa_user
+      POSTGRES_PASSWORD: tipqa_password
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --locale=C"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tipqa_user -d tipqa"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - tipqa-network
+
+  # Backend Service
+  backend-service:
+    build:
+      context: ../../
+      dockerfile: deployment/docker/backend.Dockerfile
+    container_name: tipqa-backend
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker,production
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/tipqa
+      - SPRING_DATASOURCE_USERNAME=tipqa_user
+      - SPRING_DATASOURCE_PASSWORD=tipqa_password
+      - REDIS_HOST=redis-node-1
+      - REDIS_PORT=7001
+      - JAVA_OPTS=-Xmx2g -Xms1g
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis-cluster-setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - tipqa-network
+
+  # WebSocket Servers for Record Locking
+  websocket-service-1:
+    build:
+      context: ../../
+      dockerfile: deployment/docker/websocket-server.Dockerfile
+    container_name: tipqa-websocket-1
+    environment:
+      - SPRING_PROFILES_ACTIVE=websocket,docker
+      - REDIS_HOST=redis-node-1  
+      - REDIS_PORT=7001
+      - REDIS_CLUSTER_NODES=redis-node-1:7001,redis-node-2:7002,redis-node-3:7003
+      - SERVER_PORT=8081
+      - WEBSOCKET_MAX_CONNECTIONS=500
+    ports:
+      - "8081:8081"
+    depends_on:
+      redis-cluster-setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/ws/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    networks:
+      - tipqa-network
+
+  websocket-service-2:
+    build:
+      context: ../../
+      dockerfile: deployment/docker/websocket-server.Dockerfile
+    container_name: tipqa-websocket-2
+    environment:
+      - SPRING_PROFILES_ACTIVE=websocket,docker
+      - REDIS_HOST=redis-node-2
+      - REDIS_PORT=7002
+      - REDIS_CLUSTER_NODES=redis-node-1:7001,redis-node-2:7002,redis-node-3:7003
+      - SERVER_PORT=8081
+      - WEBSOCKET_MAX_CONNECTIONS=500
+    ports:
+      - "8082:8081"
+    depends_on:
+      redis-cluster-setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/ws/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    networks:
+      - tipqa-network
+
+  websocket-service-3:
+    build:
+      context: ../../
+      dockerfile: deployment/docker/websocket-server.Dockerfile
+    container_name: tipqa-websocket-3
+    environment:
+      - SPRING_PROFILES_ACTIVE=websocket,docker
+      - REDIS_HOST=redis-node-3
+      - REDIS_PORT=7003
+      - REDIS_CLUSTER_NODES=redis-node-1:7001,redis-node-2:7002,redis-node-3:7003
+      - SERVER_PORT=8081
+      - WEBSOCKET_MAX_CONNECTIONS=500
+    ports:
+      - "8083:8081"
+    depends_on:
+      redis-cluster-setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/ws/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    networks:
+      - tipqa-network
+
+  # Frontend Service
+  frontend-service:
+    build:
+      context: ../../
+      dockerfile: deployment/docker/frontend.Dockerfile
+    container_name: tipqa-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend-service
+      - websocket-service-1
+      - websocket-service-2
+      - websocket-service-3
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - tipqa-network
+
+  # Monitoring Stack
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: tipqa-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+    networks:
+      - tipqa-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: tipqa-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana-datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml
+      - ./monitoring/grafana-dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml
+      - ./monitoring/dashboards:/var/lib/grafana/dashboards
+    networks:
+      - tipqa-network
+
+  # Log aggregation
+  loki:
+    image: grafana/loki:latest
+    container_name: tipqa-loki
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./monitoring/loki-config.yml:/etc/loki/local-config.yml
+      - loki-data:/tmp/loki
+    command: -config.file=/etc/loki/local-config.yml
+    networks:
+      - tipqa-network
+
+networks:
+  tipqa-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  postgres-data:
+  redis-data-1:
+  redis-data-2:
+  redis-data-3:
+  prometheus-data:
+  grafana-data:
+  loki-data:
