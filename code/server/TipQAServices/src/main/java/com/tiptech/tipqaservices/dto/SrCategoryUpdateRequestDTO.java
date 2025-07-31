@@ -109,6 +109,7 @@ public class SrCategoryUpdateRequestDTO {
     private String partStatusEffectiveFrom;
     private String partStatusEffectiveTo;
     private String parentVNumberValidate;
+    private String surveyByValidate;
 
     //Report
     private String ratingAlertUser;
@@ -985,6 +986,14 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setUseCaCcaCode(String useCaCcaCode) {
         this.useCaCcaCode = useCaCcaCode;
+    }
+
+    public String getSurveyByValidate() {
+        return surveyByValidate;
+    }
+
+    public void setSurveyByValidate(String surveyByValidate) {
+        this.surveyByValidate = surveyByValidate;
     }
 
     public boolean validate() throws Exception {

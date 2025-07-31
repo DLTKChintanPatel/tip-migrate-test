@@ -643,7 +643,7 @@ export class DmProcessCommonController extends BaseComponentController {
             return;
         }
         $log.info('listGridSelect', rowData);
-        if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
+        if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmDocumentPk != this.domain.dmData.dmRecord.dmDocumentPk || override)) {
             this.unlockDm();
             let self = this;
             if (!ignoreRowDataUse) {
@@ -842,7 +842,7 @@ export class DmProcessCommonController extends BaseComponentController {
         }
     }
 
-    handleValidationErrors(message: string, validationFailed?: boolean, validateOwnerAuthor?: string[], lookUpValidations?: boolean): void  {
+    handleValidationErrors(message: string, validationFailed?: boolean, lookUpValidations?: boolean): void  {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 if (message === "PLEASE_ENTER_VALID_PROGRAM_CODE_BEFORE_CONTINUING") {
@@ -862,13 +862,6 @@ export class DmProcessCommonController extends BaseComponentController {
             let errorMsg = "";
             if(validationFailed){
                 errorMsg = this.vari[0].DM_AUTO_SAVE_VALIDATION_ERROR + ':\n';
-
-                if(validateOwnerAuthor){
-                    for (let i = 0; i < validateOwnerAuthor.length; i++) {
-                        validData = false;
-                        errorMsg += validateOwnerAuthor[i] + '\n';
-                    }
-                }
             }
             for (let i = 0; i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
@@ -1000,6 +993,12 @@ export class DmProcessCommonController extends BaseComponentController {
         }
         if (fieldName == "programCode") {
             label = 'PROGRAM_CODE';
+        }
+        if (fieldName == "owner") {
+            label = 'OWNER';
+        }
+        if (fieldName == "docAuthor") {
+            label = 'AUTHOR';
         }
         return label;
     }

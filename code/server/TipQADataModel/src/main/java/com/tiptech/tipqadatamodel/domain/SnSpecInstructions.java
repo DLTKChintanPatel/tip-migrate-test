@@ -343,9 +343,9 @@ public class SnSpecInstructions extends DomainBase {
     }
 
     public static Comparator<SnSpecInstructions> snSpecInstrucComparatorByStepSubStep = (snSpecInstructions1, snSpecInstructions2) ->
-            Comparator.comparingLong(SnSpecInstructions::getStepOrder)
-            .thenComparingLong(SnSpecInstructions::getStepOrderSub)
-            .compare(snSpecInstructions1, snSpecInstructions2);
+                    Comparator.comparingLong((SnSpecInstructions s) -> s != null && s.getStepOrder() != null ? s.getStepOrder() : 0)
+                            .thenComparingLong(s -> s != null && s.getStepOrderSub() != null ? s.getStepOrderSub() : 0)
+                            .compare(snSpecInstructions1, snSpecInstructions2);
 
     @Override
     public String toString() {

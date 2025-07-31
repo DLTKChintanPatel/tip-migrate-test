@@ -89,9 +89,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     massReverseEnable: boolean;
     pwAdminLoaded: Promise<boolean>;
 	ncListGridCustomStore: CustomStore;
-	isExporting: boolean = false;
-    lastSelectedRow: any;	
-	selectionUpdated: boolean = false;
     isGridContentReadyExecuted: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
     needRefreshForFormatting: boolean;
 
@@ -174,7 +171,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		this.domain.previousState = fromState;
 
 		this.domain.gridStateInfo.listQueryInitiated  = false;
-		this.selectionUpdated = false;
 		this.domain.isPivotGridUpdated = false;
 
         if (this.tipSharedService.uiRouter.globals.params.data) {
@@ -182,16 +178,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.domain.stateToReturn = this.passedQuery.stateToReturn ? this.passedQuery.stateToReturn : this.domain.stateToReturn;
         }
 
-		if(!isNullOrUndefined(this.domain.getSelectedListRow()) && !fromState.includes('nclist'))
-		{
-			this.lastSelectedRow = this.domain.getSelectedListRow();
-		}
-
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             let ncTypeCode = this.domain.ncData.ncType;
             let ncTypeRevision = this.domain.ncData.ncTypeRev;
             this.changeSelectedRow(true);
             this.loadNCTypeObject(ncTypeCode, ncTypeRevision);
+            this.setReadOnlyFlagForSupplierRestrictedUser();
         });
 
         this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
@@ -429,6 +421,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             if(this.isGridContentReadyExecuted) {
                 superOnSelectionChanged(e);
 			    this.onSelectionChangedProcess(e);
+                this.setReadOnlyFlagForSupplierRestrictedUser();
             }
 		}
 

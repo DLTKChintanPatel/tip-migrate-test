@@ -398,24 +398,26 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     }
 
     saveMenuItemAccessList() {
-        const params = {
-            "businessUnit":       this.userData.businessUnit,
-            "securityGroup":      this.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            "moduleType":         this.domain.currentSelectedModule,
-            "acModuleAccessList": this.generateAcModuleAccessListForSave()
-        };
-        this.menuItemAccessDetailsService.saveMenuItemAccessList(params).subscribe(data => {
-            if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (data.moduleAccessChanges) {
-                    this.updateModuleAccessKey(data.moduleAccessChanges);
-                    this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);
-                    this.domain.accessTypeChanged = false;
-                    this.menuItemAccessGridDataSource.refreshMapSource();
+        this.dataGrid.getGridInstance().saveEditData().then(() => {
+            const params = {
+                "businessUnit":       this.userData.businessUnit,
+                "securityGroup":      this.domain.currentSelectedSecurityGroupRecord.securityGroup,
+                "moduleType":         this.domain.currentSelectedModule,
+                "acModuleAccessList": this.generateAcModuleAccessListForSave()
+            };
+            this.menuItemAccessDetailsService.saveMenuItemAccessList(params).subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.moduleAccessChanges) {
+                        this.updateModuleAccessKey(data.moduleAccessChanges);
+                        this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);
+                        this.domain.accessTypeChanged = false;
+                        this.menuItemAccessGridDataSource.refreshMapSource();
+                    }
                 }
-            }
+            });
         });
     }
 
@@ -566,12 +568,14 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         };
 
         gridConfig.onEditorPreparing = (evt) => {
-            if(evt.parentType==="dataRow" && evt.dataField === "accessType"){
-              evt.editorOptions.onFocusOut = () => {
-                evt.component.saveEditData();
-              }
+            if(evt.parentType === "dataRow" && evt.dataField === "accessType") {
+				setTimeout(() => {
+					evt.editorOptions.onFocusOut = () => {
+						evt.component.saveEditData();
+					}
+				}, 50);
             }
-          }
+        }
 
         return gridConfig;
     }

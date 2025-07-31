@@ -10,7 +10,7 @@ import $log from 'hlog';
 import { LoginIdListService } from "./loginIdList.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig, TipGridConfigPreparationParams } from "../../../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
@@ -24,7 +24,10 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
 import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
 import { LoginIdMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdMassUpdateRequestDTO.model";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
-
+import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
+import CustomStore from "devextreme/data/custom_store";
+import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder/query-builder.types";
 
 
 @Component({
@@ -47,7 +50,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     massUpdateWhenPrintingReport: boolean;
     loginIdListGridCanEdit: boolean;
 
-
+    customStore: CustomStore;
     pivotGridContainer: string;
     pivotGridGenericName: string;
     pivotGridConfig: TipPivotGridConfig = {};
@@ -78,7 +81,10 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, 'LOGIN_ID_RECORD_CHANGED', () => {
-            this.changeSelectedRow();
+            this.changeSelectedRow(true);
+        });
+        this.subscribeToEventQueueService(this.domain, 'RELOAD_LOGIN_ID_LIST', () => {
+           this.refreshList();
         });
     
     }
@@ -88,8 +94,13 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.loginIdListGridConfig = this.listGetGridConfig();
 
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
-        this.pivotGridConfig = this.setPivotGridConfig();
+        this.setupGrid();
+
     
+    }
+    setupGrid() {
+    this.domain.dataGrid = this.dataGrid;
+      this.loadData();
     }
 
     setPivotGridConfig() {
@@ -102,9 +113,12 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     }
 
 
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
+  ngOnDestroy(): void {
+    if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
+		this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
+	}
+      super.onDestroy();
+  }
 
     initiate() {
 
@@ -113,7 +127,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.loginIdListGridCanEdit = false; //This grid cannot be edited now since there is no save code.
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ACCESS_CONTROL_LOGIN_ID_LIST_PIVOT_GENERIC_NAME;
-        this.loadData();
 
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
 
@@ -124,22 +137,66 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         });
     }
 
-    
     loadData() {
-        if (this.domain.loginIdGridData) {
-            this.loginIdGridData = this.domain.loginIdGridData;
-        } else {
-            this.loginIdGridData = [];
+        let params: LoginIdQueryRequestDTO = {};
+        if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
+            params = { rStatus: 'A', accesToBusinessUnit: this.userData.businessUnit };
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
+        }
+        else {
+            params = this.prepareParamsForQuery();
+            if (!params.loadOptions) {
+                params.loadOptions = {};
+            }
+
+            if (!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
+                params.loadOptions = { ...params.loadOptions, ...this.domain.gridStateInfo.loadOptions };
+            }
+            if (this.dataGrid && this.dataGrid.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
+                let loadoption = { filter: this.dataGrid.getGridInstance().getCombinedFilter() };
+                params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+            }
+        }
+        this.loginIdGridData = [];
+        this.domain.isPivotGridUpdated = false;
+        if (params) {
+            this.setupCustomStoreForQuery(params);
         }
         setTimeout(() => {
             this.setPivotGridConfig();
         }, 100);
     }
-
-
-    listGetGridConfig() {
-        //Load default config from Grid Component
-        let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdListGridContainer);
+    prepareParamsForQuery() {
+        let params: LoginIdQueryRequestDTO = {
+            ...this.domain.savedQuery
+        };
+        return params;
+    }
+  setupCustomStoreForQuery(params: QueryBuilderQueryType) {      
+      this.customStore = this.dataGrid.setupCustomStoreForQuery("loginid", params,
+          (queryParams) => this.performQuery(queryParams));
+  }
+      listGridSelect(rowData: LoginIdDTO, navigateToPage: boolean): void {
+  
+        this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
+          console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.currentSelectedLoginIdRecord);
+          this.domain.setCurrentSelectedRecord({ ...rowData });
+          console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.currentSelectedLoginIdRecord);
+          this.changeSelectedRow(false, navigateToPage);
+      }
+    prepareGetGridConfigParams(): TipGridConfigPreparationParams {
+		return {
+			"isListGrid": true,
+			"dataSource": this.customStore,
+			"gridContainer": this.loginIdListGridContainer,
+			"gridHelper": this.gridHelper,
+			"isMultiSelect": true,
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
+			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+		} as TipGridConfigPreparationParams;
+	}
+    listGetGridConfig() : TipGridConfig<LoginIdDTO> {
+    let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.loginIdListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -150,119 +207,150 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
             "mode": 'standard'
         };
         gridConfig.height = 500;
-     
-        gridConfig.selection = {
-            "mode": 'multiple'
+
+        const superOnIninitialized = gridConfig.onInitialized;
+        gridConfig.onInitialized = (e) => {
+            superOnIninitialized(e);
+               
         };
-        let superOnContentReady = gridConfig.onContentReady;
+
+        const superOnContentReady = gridConfig.onContentReady;
+
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            $log.info('onContentReady');   
+            e.component.beginUpdate();
+           // this.onLoadData(e);
             superOnContentReady(e);
-            let dataGrid = this.dataGrid.getGridInstance();
-
-            if (this.domain.loginIdGridData.length > 0) {
-                let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                let lastSelectedRow = this.domain.currentSelectedLoginIdRecord;
-                let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {})) ) {
-                    e.component.selectRowsByIndexes([0]);
-                    this.loginIdRowData = e.component.getSelectedRowsData()[0];
-                    if (this.loginIdRowData) {
-                        this.domain.currentSelectedLoginIdRecord = this.loginIdRowData;
-                        this.loadLoginIdDetails();
-                    }
-                } else if ( lodash.size(this.selectedLoginids) == 0 && lastSelectedRow ) {
-                    this.changeSelectedRow();
-                }
-
-                this.mapSource.filter(filter ? filter : null);
-                this.mapSource.sort(sortOptions ? sortOptions : null);
-
-                this.domain.currentLoginIdGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
-
-
-                if (filter || sortOptions) {
-                    this.mapSource.load()
-                        .then((items) => {
-                            $log.info('My filtered datasource', items);
-                            this.domain.currentLoginIdGridResults = items;
-                            if (!this.domain.firstLoad) {
-                                const newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedLoginIdRecord);
-                                if (newCurrentRecordIndex === -1) {
-                                    this.domain.currentRecordIndex = 0;
-                                    this.setRecord(( this.domain.currentLoginIdGridResults[this.domain.currentRecordIndex]));
-                                    this.changeSelectedRow();
-                                } else {
-                                    this.domain.currentRecordIndex = newCurrentRecordIndex;
-                                }
-                            } else {
-                                this.domain.firstLoad = false;
-                            }
-                        });
-                }
-            }
+            
+            e.component.endUpdate();
+           
         };
 
+        const superOnSelectionChanged = gridConfig.onSelectionChanged;
         gridConfig.onSelectionChanged = (e) => {
-            this.selectedLoginids = e.selectedRowsData;
-            GridHelper.scrollToSelectedListRowStandard(this.dataGrid.getGridInstance(), this.domain.currentSelectedLoginIdRecord);            
-         };
-
-        gridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
-                if (this.doubleClickDelay) {
-                    this.doubleClickDelay = false;
-                    if (this.userCanViewPage('ACtsFormView319')) {
-                        this.domain.currentSelectedLoginIdRecord = e.data;
-                        this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
-                        this.changeSelectedRow();
-                        this.loadLoginIdDetails();
-                        setTimeout(() => {
-                            this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginiddetails");
-                        }, 300);
-                    }
-                } else {
-                    if (!this.doubleClickDelay) {
-                        this.doubleClickDelay = true;
-                        setTimeout(() => {
-                            if (this.doubleClickDelay) {
-                                this.doubleClickDelay = false;
-                                this.domain.currentSelectedLoginIdRecord = e.data;
-                                this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
-                                this.changeSelectedRow();
-                                this.loadLoginIdDetails();
-                            }
-                        }, 305);
-                    }
-                
-                }
-            }
-        };
-
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+             superOnSelectionChanged(e);
+           
+        } 
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent,(() => this.openPivotGrid())));
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
 
         
 
         return gridConfig;
     }
+      async refreshGridWithStateAndUpdates(updatedRecords: any[]) {
+      const grid = this.dataGrid.getGridInstance();
+      const dataSource = grid.getDataSource();
+      const store = dataSource.store() as CustomStore;
 
-    changeSelectedRow() {
+      // Store current state
+      const state = {
+          pageIndex: dataSource.pageIndex(),
+          pageSize: dataSource.pageSize(),
+          selectedRowKeys: grid.getSelectedRowKeys(),
+          filterValue: grid.option('filterValue'),
+          filterPanel: grid.option('filterPanel'),
+          searchPanel: grid.option('searchPanel'),
+          grouping: grid.option('grouping'),
+          sorting: grid.option('sorting')
+      };
+
+      // Update the store with new values
+      for (const record of updatedRecords) {
+          await store.push([
+              { type: 'update', key: record.id, data: record }
+          ]);
+      }
+
+      // Clear any cached data
+      if (store.clearRawDataCache) {
+          store.clearRawDataCache();
+      }
+
+      // Restore state
+      dataSource.pageIndex(state.pageIndex);
+      grid.option('filterValue', state.filterValue);
+      grid.option('filterPanel', state.filterPanel);
+      grid.option('searchPanel', state.searchPanel);
+
+      // Restore grouping if any
+      if (state.grouping && Array.isArray(state.grouping) && state.grouping.length > 0) {
+          grid.option('grouping', state.grouping);
+      }
+
+      // Restore sorting if any
+      if (state.sorting && Array.isArray(state.sorting) && state.sorting.length > 0) {
+          grid.option('sorting', state.sorting);
+      }
+  }
+    openPivotGrid() {
+		if(!this.domain.isPivotGridUpdated) {
+			this.setPivotGridConfig();
+			this.updatePivotDataSource();
+			this.domain.isPivotGridUpdated = true;
+		}
+	}
+    updatePivotDataSource() {
+        const params = this.prepareParamsForQuery();
+        params.loadOptions.requireTotalCount = true;
+		this.performQuery(params).then((data) => {
+			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
+		});
+    }
+    changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage?): void {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedLoginIdRecord], false);
-    }
-
-    openMassUpdateModal() {
-        if (this.selectedLoginids && this.selectedLoginids.length) {
-            showModal("#loginIdMassUpdateModal");
+		const allSelectedListRows = this.domain.getAllSelectedListRows();
+        if (dataGrid && shouldUpdateDatagrid) {
+            if (allSelectedListRows && allSelectedListRows.length > 1) {
+                dataGrid.selectRows(allSelectedListRows, false);
+            } else {
+                dataGrid.selectRows([this.domain.getCurrentSelectedRecord()], false);
+            }
+            this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
         }
-    }
+        let loginIdRecord = this.domain.getCurrentSelectedRecord();
+        if (!isNullOrUndefined(loginIdRecord)) {
+            this.setRecord(loginIdRecord);
+            if(!isNullOrUndefined(navigateToPage) && navigateToPage){
+                this.navigateToDetailPage();
+            }
+        }
 
+    }
+    navigateToDetailPage() : void {
+        this.navToTab('app.accesscontrol.loginid.loginiddetails');
+    }
+    navToTab(url: string, reload?: boolean): void {
+        if (reload) {
+            this.uiRouter.stateService.go(url, {}, {reload:url});
+        } else {
+            this.uiRouter.stateService.go(url);
+        }
+
+    }
+        showWarningMessage(msg: string) {
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+  openMassUpdateModal(): void {
+      const dataGrid = this.dataGrid.getGridInstance();
+      const keys = dataGrid.getSelectedRowKeys();
+
+      if (keys && keys.length > 1) {
+          this.initializeMassUpdatePrompt();
+          this.selectedLoginids = dataGrid.getSelectedRowsData();
+          showModal("#loginIdMassUpdateModal");
+      } else {
+          this.warningMessage = this.vari[0].SELECT_MORE_THAN_ONE_RECORDS;
+          this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+      }
+  }
+  initializeMassUpdatePrompt(): void {
+      this.massUpdateSupervisor = null;
+      this.massUpdateDepartmentNumber = null;
+      this.massUpdateWhenViewingScreen = null;
+      this.massUpdateWhenPrintingReport = null;
+  }
     openDepartmentFindFormModal() {
 
         this.departmentFindForm.loadComponent().then((element) => {
@@ -308,6 +396,13 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     }
 
     massUpdateClickOk() {
+          let dataGrid = this.dataGrid.getGridInstance();
+      let keys = dataGrid.getSelectedRowKeys();
+      if (!keys || keys.length < 1) {
+          this.warningMessage = this.vari[0].SELECT_MORE_THAN_ONE_RECORDS;
+          this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+          return;
+      }
         let params: LoginIdMassUpdateRequestDTO = {
             "selectedLoginids": this.selectedLoginids ? this.selectedLoginids.map(logins => {
                 return {
@@ -332,22 +427,39 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
                     mapByLoginBU[login.loginid] = {};
                     mapByLoginBU[login.loginid][login.businessUnit] = login;
                 }
-                for (let login of this.selectedLoginids) {
-                    if (mapByLoginBU[login.loginid] && mapByLoginBU[login.loginid][login.businessUnit]) {
-                        let updatedLogin = mapByLoginBU[login.loginid][login.businessUnit];
-                        updatedLogin.supervisor = lodash.isEmpty(this.massUpdateSupervisor) ? updatedLogin.supervisor
-                            : this.massUpdateSupervisor;
+                  const updatedRecords = this.selectedLoginids.map(login => {
+              const updated = {...login};
+              if (!lodash.isEmpty(this.massUpdateSupervisor)) {
+                  updated.supervisor = this.massUpdateSupervisor;
+              }
+              if (!lodash.isEmpty(this.massUpdateDepartmentNumber)) {
+                  updated.departmentNum = this.massUpdateDepartmentNumber;
+              }
+              if (!isNullOrUndefined(this.massUpdateWhenViewingScreen)) {
+                  updated.showPartCost = params.whenViewingScreen;
+              }
+              if (!isNullOrUndefined(this.massUpdateWhenPrintingReport)) {
+                  updated.printPartCost = params.whenPrintingReport;
+              }
+              return updated;
+          });
+                // for (let login of this.selectedLoginids) {
+                //     if (mapByLoginBU[login.loginid] && mapByLoginBU[login.loginid][login.businessUnit]) {
+                //         let updatedLogin = mapByLoginBU[login.loginid][login.businessUnit];
+                //         updatedLogin.supervisor = lodash.isEmpty(this.massUpdateSupervisor) ? updatedLogin.supervisor
+                //             : this.massUpdateSupervisor;
 
-                        updatedLogin.departmentNum = lodash.isEmpty(this.massUpdateDepartmentNumber) ? updatedLogin.departmentNum
-                            : this.massUpdateDepartmentNumber;
+                //         updatedLogin.departmentNum = lodash.isEmpty(this.massUpdateDepartmentNumber) ? updatedLogin.departmentNum
+                //             : this.massUpdateDepartmentNumber;
                         
-                            updatedLogin.showPartCost = isNullOrUndefined(this.massUpdateWhenViewingScreen) ? updatedLogin.showPartCost
-                                : params.whenViewingScreen
+                //             updatedLogin.showPartCost = isNullOrUndefined(this.massUpdateWhenViewingScreen) ? updatedLogin.showPartCost
+                //                 : params.whenViewingScreen
                             
-                            updatedLogin.printPartCost = isNullOrUndefined(this.massUpdateWhenPrintingReport) ? updatedLogin.printPartCost
-                                : params.whenPrintingReport
-                    }
-                }
+                //             updatedLogin.printPartCost = isNullOrUndefined(this.massUpdateWhenPrintingReport) ? updatedLogin.printPartCost
+                //                 : params.whenPrintingReport
+                //     }
+                // }
+                this.refreshGridWithStateAndUpdates(updatedRecords);
                 this.clearMassUpdate();
             }
         }).catch(err => {
@@ -358,13 +470,25 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
    
     refreshList() {
         if (this.domain.savedQuery) {
-            this.domain.gridRefreshClicked = true;
-            this.performQuery(this.domain.savedQuery);
+            if (this.dataGrid && this.dataGrid.getGridInstance()) {
+                this.dataGrid.getGridInstance().clearSelection();
+                //this.domain.currentSelectedLoginIdRecord = {};
+            }           
+            this.loadData();
+            this.domain.gridRefreshClicked = false;
         }
     }
 
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
+    }
+    buildAdditionalGridColumns() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        let columns = this.loginIdListService.getListGridColumns(this.vari[0]);
+
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
+        additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
+        return additionalColumns;
     }
 }

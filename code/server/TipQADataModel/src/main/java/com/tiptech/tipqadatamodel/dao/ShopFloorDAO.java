@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
@@ -43,29 +45,12 @@ import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 
-import com.tiptech.tipqadatamodel.dto.DataSegmentExportDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
-import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
-import com.tiptech.tipqadatamodel.dto.SelectDTO;
-import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
-import com.tiptech.tipqadatamodel.dto.SfeBatchWithSerialRelationDTO;
-import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
-import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.collections.map.HashedMap;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -141,13 +126,16 @@ public class ShopFloorDAO extends BaseDAO {
     @Autowired
     private CodeMaintenanceUtilDAO codeMaintenanceUtilDAO;
 
+    @Autowired
+    PaginationUtilDAO paginationUtilDAO;
+
     public List<SFEWorkOrderDTO> getWorkOrderList ( String loginId, List<String> businessUnitList, String customer,
                                                     QueryOptionsDTO qOptions, String rStatus, int limit, String showBatchOp ) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         String projectsql = getProjectSql(loginId, businessUnitList );
 
         StringBuilder sb = new StringBuilder( 4092 );
-        prepareWorkOrderListQuery(sb, false, showBatchOp);
+        prepareWorkOrderListQuery(sb, false, showBatchOp, false);
         addSfeWorkOrderQueryConditionsAndJoins(sb, rStatus, customer, projectsql, qOptions);
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER \n");
 
@@ -158,7 +146,7 @@ public class ShopFloorDAO extends BaseDAO {
         setSfeWorkOrderQueryParameters(query, qOptions);
 
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist, false);
+        response = convertWorkOrderListRawQueryResult(qlist, false, false);
 
         return response;
     }
@@ -175,7 +163,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         StringBuilder sb = new StringBuilder( 4092 );
         boolean shouldFetchStepSn = req.getIsFromDashboard() && req.isShowRouteOperations();
-        prepareWorkOrderListQuery(sb, shouldFetchStepSn, null);
+        prepareWorkOrderListQuery(sb, shouldFetchStepSn, null, req.getIsInspectionQuery());
         if (isActionItemQuery) {
             addSfeWorkOrderDashboardJoinsForActionItem(sb);
         } else if (isWitnessQuery) {
@@ -193,7 +181,11 @@ public class ShopFloorDAO extends BaseDAO {
         } else {
             addSfeWorkOrderDashboardConditionsForInspection(sb);
         }
-        sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER \n");
+        if (req.getIsInspectionQuery()) {
+            sb.append("ORDER BY gwocb.DATE_ADDED \n");
+        } else {
+            sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER \n");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
@@ -212,7 +204,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         List<Object[]> qlist = query.list();
-        response = convertWorkOrderListRawQueryResult(qlist, shouldFetchStepSn);
+        response = convertWorkOrderListRawQueryResult(qlist, shouldFetchStepSn, req.getIsInspectionQuery());
 
         return response;
     }
@@ -222,7 +214,7 @@ public class ShopFloorDAO extends BaseDAO {
         return projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
     }
 
-    private void prepareWorkOrderListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp) {
+    private void prepareWorkOrderListQuery(StringBuilder sb, boolean loadAdditionalField, String showBatchOp, boolean isInspectionTypeQuery) {
         sb.append("WITH \n");
         sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false));
         sb.append(addSerialTransactionQuery(false));
@@ -320,7 +312,10 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
         sb.append( "G_WORK_ORDERS.CHANGE_COMMENTS_MTSN, \n" );
         sb.append( "G_WORK_ORDERS.ATTACH_GRP_CHANGE_COMMENTS, \n" );
-        sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER \n" );
+        sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER " );
+        if (isInspectionTypeQuery) {
+            sb.append( " ,\n gwocb.DATE_ADDED \n" );
+        }
 
         sb.append( "FROM G_WORK_ORDERS \n" );
 
@@ -401,13 +396,13 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     private void addWorkOrderOperationStepsJoinWithWorkOrder(StringBuilder sql) {
-        sql.append("    LEFT JOIN (SELECT gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString()+"\n");
+        sql.append("    LEFT JOIN (SELECT gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString());
         sql.append("        INNER JOIN (SELECT gwoos3.WORK_ORDER, \n");
         sql.append("            gwoos3.BUSINESS_UNIT, \n");
         sql.append("            gwoos3.STEP_ORDER, \n");
         sql.append("            gwoos3.STEP_ORDER_SUB, \n");
         sql.append("            MAX(gwoos3.ROUTE_REV) ROUTE_REV \n");
-        sql.append("        FROM G_WORK_ORDER_OPERATION_STEPS gwoos3 "+getNolockString()+"\n");
+        sql.append("        FROM G_WORK_ORDER_OPERATION_STEPS gwoos3 "+getNolockString());
         sql.append("        GROUP BY gwoos3.WORK_ORDER, \n");
         sql.append("        gwoos3.BUSINESS_UNIT, \n");
         sql.append("        gwoos3.STEP_ORDER, \n");
@@ -538,7 +533,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
     }
 
-    private List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist, boolean loadAdditionalField) {
+    private List<SFEWorkOrderDTO> convertWorkOrderListRawQueryResult(List<Object[]> qlist, boolean loadAdditionalField, boolean isInspectionType) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
         for ( Object item[] : qlist ) {
             int index = 0;
@@ -700,7 +695,10 @@ public class ShopFloorDAO extends BaseDAO {
             index++;
             dto.setAttachGrpChangeComments(item[index] == null ? 0 : ((BigDecimal)item[index]).longValue());
             index ++;
-            dto.setNextWorkCenter((String) item[index]);
+            dto.setNextWorkCenter((String) item[index++]);
+            if (isInspectionType) {
+                dto.setDateAdded( (Date) item[index] );
+            }
             response.add( dto );
         }
         return response;
@@ -1807,6 +1805,310 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
+    /**
+     * Find work order list with pagination support
+     * 
+     * @param bu Business unit
+     * @param customer Customer ID
+     * @param criteria List of SQL criteria
+     * @param joins List of SQL joins
+     * @param dates Map of date parameters
+     * @param skipRows Number of rows to skip for pagination
+     * @param takeRows Number of rows to take for pagination
+     * @param isSupplierRestricted Whether supplier is restricted
+     * @param supplierSiteCodeMap Map of supplier site codes
+     * @param activeBySiteCode Whether active by site code
+     * @param sortOptions List of sort options
+     * @param filterString Additional filter string
+     * @return Pair with total count and list of work orders
+     */
+    public Pair<Long, List<SFEWorkOrderDTO>> findWorkOrderListWithPagination(String bu, String customer, List<String> criteria, 
+                                                     List<String> joins, Map<String, Date> dates, 
+                                                     Long skipRows, Long takeRows, boolean isSupplierRestricted, 
+                                                     Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode,
+                                                     ArrayList<Pair<String, String>> sortOptions, String filterString) {
+        List<SFEWorkOrderDTO> response = new ArrayList<>();
+        Long totalCount = 0L;
+        String lockString = "";
+        
+        // Create a list with just the single business unit
+        List<String> buList = new ArrayList<>();
+        buList.add(bu);
+        
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)){
+            lockString = " WITH (NOLOCK) ";
+        }
+
+        StringBuilder sqlBuilder = new StringBuilder(8192);
+        
+        // Add Common Table Expressions (CTEs) for more complex queries
+        sqlBuilder.append("WITH ");
+        
+        // Add CTE for Business Units
+        CteQueryResponseDTO businessUnitsCTE = paginationUtilDAO.getBusinessUnitsCTE("BusinessUnits", lockString);
+        sqlBuilder.append(businessUnitsCTE.getQueryString() + ",");
+        
+        // Add the main query as a CTE
+        sqlBuilder.append("FinalResults AS (");
+        
+        // Build the main select query
+        if (joins.isEmpty()) {
+            sqlBuilder.append("SELECT ");
+        } else {
+            sqlBuilder.append("SELECT DISTINCT ");
+        }
+        
+        // Add all columns from the original findWorkOrderList method
+        sqlBuilder.append("G_WORK_ORDERS.WORK_ORDER, \n");
+        sqlBuilder.append("G_WORK_ORDERS.PART_NUMBER, \n");
+        sqlBuilder.append("G_WORK_ORDERS.ADDDATE, \n");
+        sqlBuilder.append("G_WORK_ORDERS.SUBJOB_NUM, \n");
+        sqlBuilder.append("G_WORK_ORDERS.JOBDATE, \n");
+        sqlBuilder.append("G_WORK_ORDERS.PROJECT, \n");
+        sqlBuilder.append("G_WORK_ORDERS.ORDER_QTY, \n");
+        sqlBuilder.append("G_WORK_ORDERS.PART_REVISION, \n");
+        sqlBuilder.append("G_WORK_ORDERS.PLANNER, \n");
+        sqlBuilder.append("G_WORK_ORDERS.SCH_COMPLETE_DATE, \n");
+        sqlBuilder.append("G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n");
+        sqlBuilder.append("G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED, \n");
+        sqlBuilder.append("G_WORK_ORDERS.CUSTOMER_ID, \n");
+        sqlBuilder.append("G_WORK_ORDERS.WO_PRIORITY, \n");
+        sqlBuilder.append("G_WORK_ORDERS.WO_OFFSET, \n");
+        sqlBuilder.append("G_WORK_ORDERS.WORK_ORDER_TYPE, \n");
+        sqlBuilder.append("G_WORK_ORDERS.BUSINESS_UNIT, \n");
+        sqlBuilder.append("G_WORK_ORDERS.WORK_SUPERVISOR, \n");
+        sqlBuilder.append("G_WORK_ORDERS.ROUTE_TYPE, \n");
+        sqlBuilder.append("G_WORK_ORDERS.ROUTE_RELEASED, \n");
+        sqlBuilder.append("G_WORK_ORDERS.ACCT_CLASS_CODE, \n");
+        sqlBuilder.append("G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED, \n");
+        sqlBuilder.append("G_WORK_ORDERS.CONTRACT, \n");
+        sqlBuilder.append("G_WORK_ORDERS.PRODUCT_GROUP, \n");
+        sqlBuilder.append("G_WORK_ORDERS.PRODUCT_SUBGROUP, \n");
+        sqlBuilder.append("G_WORK_ORDERS.FRACAS_IDENTIFIER, \n");
+        sqlBuilder.append("G_WORK_ORDERS.WAREHOUSE, \n");
+        sqlBuilder.append("G_WORK_ORDERS.FACTORY_CODE, \n");
+        sqlBuilder.append("G_ITEM_MASTER.PART_DESC,  \n");
+        sqlBuilder.append("G_ITEM_MASTER.DRAWING_NUMBER,  \n");
+        sqlBuilder.append("G_ITEM_MASTER.UNIT_OF_MEASURE,  \n");
+        sqlBuilder.append("G_ITEM_MASTER.PART_CRITICALITY_CODE,  \n");
+        sqlBuilder.append("G_ITEM_MASTER.MSL_LEVEL,  \n");
+        sqlBuilder.append("G_ITEM_MASTER.MODEL_NUMBER,  \n");
+        sqlBuilder.append("G_ITEM_MASTER.COMM_REF_NUM,  \n");
+        sqlBuilder.append("G_ITEM_MASTER.PART_BUYER,  \n");
+        sqlBuilder.append("G_ITEM_MASTER.PART_FAMILY,  \n");
+        sqlBuilder.append("G_PROJECT.PRIORITY_RATING, \n");
+        sqlBuilder.append("G_WORK_ORDERS.ATTACHMENT_GRP, \n");
+        sqlBuilder.append("G_WORK_ORDERS.LOT_CODE, ");
+        sqlBuilder.append("G_WORK_ORDERS.PROJECT_ID, ");
+        sqlBuilder.append("G_WORK_ORDERS.TASK_ID, ");
+        sqlBuilder.append("G_WORK_ORDERS.PLANNING_GROUP, ");
+        sqlBuilder.append("G_WORK_ORDERS.HOST_ORGANIZATION, \n");
+        sqlBuilder.append("G_WORK_ORDERS.PLAN_NUMBER, \n");
+        sqlBuilder.append("G_WORK_ORDERS.PLAN_REVISION, \n");
+        sqlBuilder.append("G_WORK_ORDERS.ROUTE_NUMBER, \n");
+        sqlBuilder.append("(SELECT COUNT(DISTINCT SERIALNUM) \n");
+        sqlBuilder.append(" FROM G_SERIAL_ASSIGN \n");
+        sqlBuilder.append(" WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sqlBuilder.append(" AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n");
+        sqlBuilder.append(") WO_SERIAL_COUNT,  \n");
+        sqlBuilder.append("G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
+        sqlBuilder.append("G_WORK_ORDERS.G_WORK_ORDERS_PK \n");
+        
+        // From clause
+        sqlBuilder.append("FROM G_WORK_ORDERS \n");
+        for (String join : joins) {
+            sqlBuilder.append(join);
+            sqlBuilder.append(" \n");
+        }
+        
+        // Add joins from original method
+        sqlBuilder.append("LEFT JOIN G_PROJECT \n");
+        sqlBuilder.append("ON G_WORK_ORDERS.PROJECT IS NOT NULL AND G_PROJECT.R_STATUS = 'A' \n");
+        sqlBuilder.append("AND G_WORK_ORDERS.PROJECT = G_PROJECT.PROJECT AND G_WORK_ORDERS.BUSINESS_UNIT = G_PROJECT.BUSINESS_UNIT \n");
+        
+        sqlBuilder.append("LEFT JOIN G_ITEM_MASTER \n");
+        sqlBuilder.append("ON G_WORK_ORDERS.PART_NUMBER IS NOT NULL AND G_ITEM_MASTER.R_STATUS = 'A' \n");
+        sqlBuilder.append("AND G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER AND G_WORK_ORDERS.BUSINESS_UNIT = G_ITEM_MASTER.BUSINESS_UNIT \n");
+        
+        if (isSupplierRestricted) {
+            sqlBuilder.append(utilDAO.joinWihPoLineOnPartNumber("G_WORK_ORDERS").toString());
+        }
+        
+        // Where clause
+        sqlBuilder.append("WHERE G_WORK_ORDERS.R_STATUS = 'A' \n");
+        sqlBuilder.append("AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit \n");
+        
+        if (customer != null && !customer.isEmpty()) {
+            sqlBuilder.append("AND G_WORK_ORDERS.CUSTOMER_ID = :customerId \n");
+        }
+        
+        // Add all criteria
+        for (String line : criteria) {
+            sqlBuilder.append("AND ");
+            sqlBuilder.append(line);
+            sqlBuilder.append(" \n");
+        }
+        
+        // Add supplier restriction if needed
+        if (isSupplierRestricted) {
+            sqlBuilder.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RI_PO", "SUPPLIER", "SITE_CODE", activeBySiteCode));
+        }
+        
+        // Add additional filter if provided
+        if (filterString != null && !filterString.isEmpty()) {
+            // Fix for WO.WORK_ORDER reference - replace with G_WORK_ORDERS.WORK_ORDER
+          //  String correctedFilter = filterString.replace("WO.WORK_ORDER", "G_WORK_ORDERS.WORK_ORDER");
+            sqlBuilder.append("AND ");
+            sqlBuilder.append(filterString);
+            sqlBuilder.append(" \n");
+        }
+        
+        // Close the CTE
+        sqlBuilder.append(") \n");
+        
+        // Build the final query to get paginated results
+        sqlBuilder.append("SELECT FinalResults.*, COUNT(*) OVER() AS TOTAL_COUNT FROM FinalResults \n");
+        
+        // Add sorting
+        if (sortOptions != null && !sortOptions.isEmpty()) {
+            sqlBuilder.append("ORDER BY ");
+            boolean firstSort = true;
+            for (Pair<String, String> sortOption : sortOptions) {
+                String columnName = sortOption.getLeft();
+                String sortOrder = sortOption.getRight();
+                
+                Map<String, String> columnInfo = com.tiptech.tipqadatamodel.enums.WorkOrderFindFromColumns.getMappedColumn(columnName);
+                
+                if (columnInfo != null) {
+                    if (!firstSort) {
+                        sqlBuilder.append(", ");
+                    }
+                    
+                    // When working with a CTE, we should use the column name without the table prefix
+                    String dbColumn = columnInfo.get("columnName1");
+                    
+                    // Just use the column name directly since we're selecting from FinalResults
+                    sqlBuilder.append(dbColumn).append(" ").append(sortOrder);
+                    firstSort = false;
+                }
+            }
+            
+            if (firstSort) {
+                // Default sorting if no valid sort options found - use PK for consistent newest-to-oldest order
+                sqlBuilder.append("G_WORK_ORDERS_PK DESC");
+            }
+        } else {
+            // Default sorting - use PK for consistent newest-to-oldest order (PK is now in FinalResults)
+            sqlBuilder.append("ORDER BY G_WORK_ORDERS_PK DESC");
+        }
+        
+        // Add pagination
+        sqlBuilder.append(" OFFSET :skipRows ROWS ");
+        if (takeRows > 0) {
+            sqlBuilder.append("FETCH NEXT :takeRows ROWS ONLY");
+        }
+        
+        // Create the query and set parameters
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sqlBuilder.toString());
+        
+        // Set the buList parameter for the CTE
+        query.setParameterList("buList", buList);
+        
+        query.setParameter("businessUnit", bu);
+        if (customer != null && !customer.isEmpty()) {
+            query.setParameter("customerId", customer);
+        }
+        
+        for (String key : dates.keySet()) {
+            query.setParameter(key, dates.get(key));
+        }
+        
+        query.setParameter("skipRows", skipRows);
+        if (takeRows > 0) {
+            query.setParameter("takeRows", takeRows);
+        }
+        
+        // Execute the query
+        List<Object[]> resultList = query.list();
+        
+        // Process the results
+        for (Object[] item : resultList) {
+            if (item.length > 0 && item[50] != null) {
+                totalCount = Long.parseLong(item[50].toString());
+            }
+            
+            SFEWorkOrderDTO dto = new SFEWorkOrderDTO();
+            dto.setWorkOrder((String) item[0]);
+            dto.setPartNumber((String) item[1]);
+            dto.setAdddate((Date) item[2]);
+            dto.setSubjobNum((String) item[3]);
+            dto.setJobdate((Date) item[4]);
+            dto.setProject((String) item[5]);
+            dto.setOrderQty(item[6] != null ? new BigDecimal(((Number) item[6]).toString()) : BigDecimal.ZERO);
+            dto.setPartRevision((String) item[7]);
+            dto.setPlanner((String) item[8]);
+            dto.setSchCompleteDate((Date) item[9]);
+            dto.setTemplateRouterCodeUsed((String) item[10]);
+            if (item[11] != null) {
+                dto.setTemplateRouteRevUsed(((BigDecimal) item[11]).longValue());
+            }
+            dto.setCustomerId((String) item[12]);
+            if (item[13] != null) {
+                dto.setWoPriority(((BigDecimal) item[13]).longValue());
+            }
+            dto.setWoOffset((BigDecimal) item[14]);
+            dto.setWorkOrderType((String) item[15]);
+            dto.setBusinessUnit((String) item[16]);
+            dto.setWorkSupervisor((String) item[17]);
+            dto.setRouteType((String) item[18]);
+            dto.setRouteReleased((String) item[19]);
+            dto.setAcctClassCode((String) item[20]);
+            if (item[21] != null) {
+                dto.setTemplateRoutingSeqIdUsed(((BigDecimal) item[21]).longValue());
+            }
+            dto.setContract((String) item[22]);
+            dto.setProductGroup((String) item[23]);
+            dto.setProductSubgroup((String) item[24]);
+            dto.setFracasIdentifier((String) item[25]);
+            dto.setWarehouse((String) item[26]);
+            dto.setFactoryCode((String) item[27]);
+            dto.setPartDesc((String) item[28]);
+            dto.setDrawingNumber((String) item[29]);
+            dto.setUnitOfMeasure((String) item[30]);
+            dto.setPartCriticalityCode((String) item[31]);
+            dto.setMoistureSensitivityLevel((String) item[32]);
+            dto.setModelNumber((String) item[33]);
+            dto.setCommodityCode((String) item[34]);
+            dto.setPartBuyer((String) item[35]);
+            dto.setPartFamily((String) item[36]);
+            dto.setPriorityRating((String) item[37]);
+            dto.setAttachmentGrp(((BigDecimal) item[38]).longValue());
+            dto.setLotCode((String) item[39]);
+            if(item[40] != null) {
+                dto.setProjectId(((BigDecimal) item[40]).longValue());
+            }
+            if(item[41] != null) {
+                dto.setTaskId(((BigDecimal) item[41]).longValue());
+            }
+            dto.setPlanningGroup((String) item[42]);
+            dto.setHostOrganization((String) item[43]);
+            dto.setPlanNumber(item[44] == null ? 0L : ((BigDecimal) item[44]).longValue());
+            dto.setPlanRevision(item[45] == null ? 0L : ((BigDecimal) item[45]).longValue());
+            dto.setRouteNumber(item[46] == null ? 0L : ((BigDecimal) item[46]).longValue());
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                dto.setWoSerialCount(item[47] == null ? 0L : ((BigDecimal) item[47]).longValue());
+            } else {
+                dto.setWoSerialCount(item[47] == null ? 0L : ((Integer) item[47]).longValue());
+            }
+            dto.setTraceBySerialNumber(("T".equals(item[48]) || dto.getWoSerialCount() > 0 ) ? "T" : "F");
+            
+            response.add(dto);
+        }
+        
+        return new Pair<>(totalCount, response);
+    }
+
     public List<SFEWorkOrderDTO> findWorkOrderList (String bu, String customer, List<String> criteria, List<String> joins,
                                                     Map<String, Date> dates, int maxRecCnt, boolean isSupplierRestricted, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode) {
         List<SFEWorkOrderDTO> response = new ArrayList<>();
@@ -2007,7 +2309,7 @@ public class ShopFloorDAO extends BaseDAO {
     public long getMinStepSn (Session session, String workOrder, String operationCode, long stepOrder, long subStepOrder, String businessUnit ) {
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "SELECT MIN(STEP_SN)\n"
-                + "FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"\n"
+                + "FROM G_WORK_ORDER_OPERATION_STEPS "+getNolockString()
                 + "WHERE WORK_ORDER       = :workOrder\n"
                 + "AND OPERATION_CODE = :operationCode\n"
                 + "AND STEP_ORDER       = :stepOrder\n"
@@ -2187,7 +2489,7 @@ public class ShopFloorDAO extends BaseDAO {
                 + "             ON     (SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER)\n"
                 + "                AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList))\n"
 
-                + "    LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS "+getNolockString()+"\n"
+                + "    LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS "+getNolockString()
                 + "          ON SN_TRANS_HIST.WORK_ORDER = WOS.WORK_ORDER\n"
                 + "          AND SN_TRANS_HIST.OPERATION = WOS.OPERATION_CODE\n"
                 + "          AND SN_TRANS_HIST.STEP_ORDER = WOS.STEP_ORDER\n"
@@ -2195,7 +2497,7 @@ public class ShopFloorDAO extends BaseDAO {
                 + "          LEFT JOIN SFE_WORK_ORDER_GROUPS\n"
                 + "          ON  (SFE_WORK_ORDER_GROUPS.SNSN = (\n"
                 + "                  SELECT MIN(STEP_SN)\n"
-                + "                  FROM G_WORK_ORDER_OPERATION_STEPS WOS_B "+getNolockString()+"\n"
+                + "                  FROM G_WORK_ORDER_OPERATION_STEPS WOS_B "+getNolockString()
                 + "                  WHERE WOS.WORK_ORDER = WOS_B.WORK_ORDER\n"
                 + "                  AND WOS.OPERATION_CODE = WOS_B.OPERATION_CODE\n"
                 + "                  AND WOS.STEP_ORDER = WOS_B.STEP_ORDER\n"
@@ -4067,7 +4369,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
         sql.append("    AND G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
         sql.append(" (  SELECT MAX (mxstep.STEP_SN) \n ");
-        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS mxstep "+getNolockString()+"\n ");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS mxstep "+getNolockString());
         sql.append(" WHERE     mxstep.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n ");
         sql.append(" AND mxstep.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n ");
         sql.append(" AND mxstep.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n ");
@@ -4197,7 +4499,7 @@ public class ShopFloorDAO extends BaseDAO {
 
         sql.append("FROM G_WORK_ORDERS \n");
         if(hasOperationStepRelatedConditions) {
-            sql.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS "+getNolockString()+"\n");
+            sql.append("LEFT JOIN G_WORK_ORDER_OPERATION_STEPS "+getNolockString());
             sql.append("        ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
             sql.append("        AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
             if(visitedSteps != null && !visitedSteps.isEmpty()) {
@@ -4511,4 +4813,15 @@ public class ShopFloorDAO extends BaseDAO {
         }
         return queryList(SFEToolUsage.class, conditions);
     }
+
+    public void deleteOldSnAssetCustomDataBySnCustomDataOldPkAndGroupNo (long snCustomDataPk, long groupNo) {
+        // Delete old SN_ASSET_CUSTOM_DATA records
+        StringBuilder sql = new StringBuilder();
+        sql.append("DELETE FROM SN_ASSET_CUSTOM_DATA WHERE SN_CUSTOM_DATA_PK = :snCustomDataPk AND GROUP_NO = :groupNo");
+        Session session = sessionFactory.getCurrentSession();
+        session.createNativeQuery(sql.toString()).setParameter("snCustomDataPk", snCustomDataPk).setParameter("groupNo", groupNo).executeUpdate();
+    }
+
+
+
 }

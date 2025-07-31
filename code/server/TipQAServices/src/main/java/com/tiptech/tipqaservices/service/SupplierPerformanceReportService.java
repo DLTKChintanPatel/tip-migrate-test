@@ -535,7 +535,8 @@ public class SupplierPerformanceReportService {
             filterDto);
         List<SupplierRatingDTO> ratingList = new ArrayList<>();
         for(SupplierRating rating : blendRateList){
-            if("T".equals(request.getIncludeMonth()) || (!isNullorEmpty(rating.getRiActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiActivity()))){
+            if("T".equals(request.getIncludeMonth()) || (!isNullorEmpty(rating.getRiActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiActivity()))
+                    || (!isNullorEmpty(rating.getRiQualityActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiQualityActivity()))) {
                 SupplierRatingDTO ratingDTO = new SupplierRatingDTO();
                 PropertyHelper.copyProperties(rating, ratingDTO);
                 supplierRatingService.updateRiPercentages(ratingDTO);
