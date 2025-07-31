@@ -12,11 +12,7 @@ import com.tiptech.tipqadatamodel.dao.ServiceRegistryDAO;
 import com.tiptech.tipqadatamodel.domain.MessageJob;
 import com.tiptech.tipqadatamodel.domain.ServiceRegistry;
 import com.tiptech.tipqadatamodel.util.NodeStatus;
-import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationListener;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.messaging.simp.broker.BrokerAvailabilityEvent;
@@ -28,18 +24,13 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 @Service(value = "PushNotificationService")
 public class PushNotificationService implements ApplicationListener<BrokerAvailabilityEvent> {
-    private static final Logger logger = LogManager.getLogger(PushNotificationService.class);
-    
     private final SimpMessagingTemplate messagingTemplate;
     private final AtomicBoolean brokerAvailable = new AtomicBoolean();
     private final ServiceRegistryDAO serviceRegistryDAO;
     private final MessageJobDAO messageJobDAO;
     
     @Autowired(required = false)
-    private RedisLockMessageBroker redisLockMessageBroker;
-    
-    @Value("${redis.enabled:true}")
-    private boolean redisEnabled;
+    private RedisLockNotificationService redisService;
 
     @Autowired
     public PushNotificationService(
@@ -61,6 +52,21 @@ public class PushNotificationService implements ApplicationListener<BrokerAvaila
         List<ServiceRegistry> nodes;
 
         messagingTemplate.convertAndSend(String.format("/topics/%s", topic), message);
+        
+        if (redisService != null) {
+            try {
+                String[] parts = topic.split("(?<=\\D)(?=\\d)|(?<=\\d)(?=\\D)");
+                if (parts.length >= 3) {
+                    String moduleCode = parts[0];
+                    Long lockSN = Long.parseLong(parts[1]);
+                    String businessUnit = parts[2];
+                    redisService.publishLockNotification(moduleCode, lockSN, businessUnit, message, "system", "system");
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        
         nodes = serviceRegistryDAO.getSiblings(NodeStatus.getNodeId());
 
         for (ServiceRegistry node : nodes) {
@@ -78,52 +84,5 @@ public class PushNotificationService implements ApplicationListener<BrokerAvaila
     public void publish(String topic, Object message) throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         publish(topic, mapper.writeValueAsString(message));
-    }
-    
-    public void publish(String moduleCode, Long lockSN, String businessUnit, RecordLockStatusDTO lockStatus) throws SQLException {
-        String topic = moduleCode + lockSN + businessUnit;
-        
-        messagingTemplate.convertAndSend(String.format("/topics/%s", topic), lockStatus);
-        
-        if (redisEnabled && redisLockMessageBroker != null) {
-            try {
-                redisLockMessageBroker.publishLockEvent(moduleCode, lockSN, businessUnit, lockStatus);
-                logger.debug("Published lock event via Redis for topic: {}", topic);
-            } catch (Exception e) {
-                logger.warn("Failed to publish lock event via Redis, falling back to database queue: {}", e.getMessage());
-                fallbackToDatabase(topic, lockStatus);
-            }
-        } else {
-            fallbackToDatabase(topic, lockStatus);
-        }
-    }
-    
-    private void fallbackToDatabase(String topic, RecordLockStatusDTO lockStatus) throws SQLException {
-        List<ServiceRegistry> nodes = serviceRegistryDAO.getSiblings(NodeStatus.getNodeId());
-        
-        for (ServiceRegistry node : nodes) {
-            try {
-                ObjectMapper mapper = new ObjectMapper();
-                String message = mapper.writeValueAsString(lockStatus);
-                MessageJob job = new MessageJob(node.getId(), topic, message);
-                messageJobDAO.enqueue(job);
-            } catch (Exception e) {
-                logger.error("Failed to enqueue message job for node: {}", node.getId(), e);
-            }
-        }
-    }
-    
-    public boolean isRedisHealthy() {
-        if (redisLockMessageBroker != null) {
-            return redisLockMessageBroker.isRedisHealthy();
-        }
-        return false;
-    }
-    
-    public int getActiveServerCount() {
-        if (redisLockMessageBroker != null) {
-            return redisLockMessageBroker.getActiveServerCount();
-        }
-        return 1;
     }
 }
