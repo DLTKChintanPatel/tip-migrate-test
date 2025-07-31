@@ -1,0 +1,150 @@
+<div class="modal fade" 
+     [class.show]="isVisible" 
+     [style.display]="isVisible ? 'block' : 'none'"
+     tabindex="-1" 
+     role="dialog" 
+     aria-labelledby="warningDialogTitle"
+     aria-describedby="warningDialogDescription"
+     (keydown)="onDialogKeydown($event)">
+  
+  <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+    <div [class]="getDialogClass()">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="tip-lock-warning-dialog__header-content">
+          <div class="tip-lock-warning-dialog__icon-container">
+            <i [class]="'fa ' + getDialogIcon() + ' ' + getIconColorClass()" aria-hidden="true"></i>
+          </div>
+          <h4 class="modal-title" id="warningDialogTitle">
+            {{ config.title }}
+          </h4>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <div class="tip-lock-warning-dialog__content">
+          
+          <!-- Main message -->
+          <div class="tip-lock-warning-dialog__message" id="warningDialogDescription">
+            <p>{{ config.message }}</p>
+          </div>
+
+          <!-- Additional details -->
+          <div class="tip-lock-warning-dialog__details" *ngIf="config.details">
+            <p class="text-muted">{{ config.details }}</p>
+          </div>
+
+          <!-- Auto-close countdown -->
+          <div class="tip-lock-warning-dialog__countdown" 
+               *ngIf="countdownTimer > 0">
+            <i class="fa fa-clock-o text-info" aria-hidden="true"></i>
+            <span class="text-info">
+              Auto-action in {{ countdownTimer }} seconds
+            </span>
+          </div>
+
+          <!-- Don't show again option -->
+          <div class="tip-lock-warning-dialog__options" 
+               *ngIf="config.showDontShowAgain">
+            <label class="tip-lock-warning-dialog__checkbox-label">
+              <input type="checkbox" 
+                     [(ngModel)]="dontShowAgain"
+                     [disabled]="isProcessing">
+              <span class="tip-lock-warning-dialog__checkbox-text">
+                Don't show this warning again for this session
+              </span>
+            </label>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <div class="tip-lock-warning-dialog__actions">
+          
+          <!-- Refresh button (primary for data-related warnings) -->
+          <button type="button" 
+                  class="btn btn-primary tip-lock-warning-dialog__btn-refresh"
+                  *ngIf="shouldShowRefreshButton()"
+                  [disabled]="isProcessing"
+                  (click)="handleRefresh()"
+                  title="Reload the latest data from the server">
+            <i class="fa fa-refresh" [class.fa-spin]="isProcessing" aria-hidden="true"></i>
+            {{ getRefreshButtonText() }}
+          </button>
+
+          <!-- Proceed button -->
+          <button type="button" 
+                  [class]="shouldShowRefreshButton() ? 'btn btn-warning tip-lock-warning-dialog__btn-proceed' : 'btn btn-primary tip-lock-warning-dialog__btn-proceed'"
+                  *ngIf="shouldShowProceedButton()"
+                  [disabled]="isProcessing"
+                  (click)="handleProceed()"
+                  [title]="config.type === 'concurrent_editing' ? 'Continue editing (may cause conflicts)' : 'Continue without refreshing'">
+            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+            {{ getProceedButtonText() }}
+          </button>
+
+          <!-- Cancel button -->
+          <button type="button" 
+                  class="btn btn-secondary tip-lock-warning-dialog__btn-cancel"
+                  *ngIf="shouldShowCancelButton()"
+                  [disabled]="isProcessing"
+                  (click)="handleCancel()"
+                  title="Close dialog and return">
+            Cancel
+          </button>
+        </div>
+
+        <!-- Keyboard shortcuts help -->
+        <div class="tip-lock-warning-dialog__shortcuts" 
+             *ngIf="!isProcessing">
+          <small class="text-muted">
+            <span *ngIf="shouldShowRefreshButton()">
+              <kbd>Ctrl+Enter</kbd> or <kbd>F5</kbd> Refresh
+            </span>
+            <span *ngIf="shouldShowProceedButton() && shouldShowRefreshButton()"> • </span>
+            <span *ngIf="shouldShowProceedButton()">
+              <kbd>Enter</kbd> Continue
+            </span>
+            <span *ngIf="shouldShowCancelButton()"> • </span>
+            <span *ngIf="shouldShowCancelButton()">
+              <kbd>Esc</kbd> Cancel
+            </span>
+          </small>
+        </div>
+      </div>
+
+      <!-- Processing overlay -->
+      <div class="tip-lock-warning-dialog__processing-overlay" 
+           *ngIf="isProcessing">
+        <div class="tip-lock-warning-dialog__processing-content">
+          <i class="fa fa-spinner fa-spin fa-lg" aria-hidden="true"></i>
+          <span>Processing...</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal backdrop -->
+<div class="modal-backdrop fade" 
+     [class.show]="isVisible" 
+     [style.display]="isVisible ? 'block' : 'none'"
+     (click)="onBackdropClick($event)">
+</div>
+
+<!-- Accessibility announcements -->
+<div class="sr-only" 
+     [attr.aria-live]="isVisible ? 'assertive' : 'off'"
+     [attr.aria-atomic]="true">
+  <span *ngIf="isVisible">
+    {{ config.title }}: {{ config.message }}
+  </span>
+  <span *ngIf="countdownTimer > 0">
+    Auto-action in {{ countdownTimer }} seconds
+  </span>
+</div>

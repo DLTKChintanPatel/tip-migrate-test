@@ -1,0 +1,349 @@
+<div class="tip-lock-admin-dashboard">
+  
+  <!-- Loading State -->
+  <div class="tip-lock-admin-dashboard__loading" *ngIf="isLoading">
+    <div class="text-center">
+      <i class="fa fa-spinner fa-spin fa-2x" aria-hidden="true"></i>
+      <p class="mt-3">Loading lock management dashboard...</p>
+    </div>
+  </div>
+
+  <!-- Access Denied -->
+  <div class="tip-lock-admin-dashboard__access-denied" *ngIf="!isLoading && !isAdminUser">
+    <div class="alert alert-warning" role="alert">
+      <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+      <strong>Access Denied</strong>
+      <p>You do not have permission to access the lock management dashboard.</p>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div class="tip-lock-admin-dashboard__content" *ngIf="!isLoading && isAdminUser">
+    
+    <!-- Header -->
+    <div class="tip-lock-admin-dashboard__header">
+      <div class="tip-lock-admin-dashboard__title">
+        <h2>
+          <i class="fa fa-lock" aria-hidden="true"></i>
+          Lock Management Dashboard
+        </h2>
+        <p class="text-muted">
+          Monitor and manage active record locks across all modules
+        </p>
+      </div>
+      
+      <div class="tip-lock-admin-dashboard__header-actions">
+        <button type="button" 
+                class="btn btn-outline-primary"
+                (click)="refreshData()"
+                title="Refresh lock data">
+          <i class="fa fa-refresh" aria-hidden="true"></i>
+          Refresh
+        </button>
+        
+        <button type="button" 
+                class="btn btn-outline-secondary"
+                (click)="exportLockData()"
+                title="Export lock data">
+          <i class="fa fa-download" aria-hidden="true"></i>
+          Export
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="tip-lock-admin-dashboard__summary">
+      <div class="row">
+        
+        <!-- Total Active Locks -->
+        <div class="col-lg-3 col-md-6 mb-3">
+          <div class="tip-lock-admin-dashboard__summary-card">
+            <div class="tip-lock-admin-dashboard__summary-icon tip-lock-admin-dashboard__summary-icon--primary">
+              <i class="fa fa-lock" aria-hidden="true"></i>
+            </div>
+            <div class="tip-lock-admin-dashboard__summary-content">
+              <h3>{{ lockSummary.totalActiveLocks }}</h3>
+              <p>Active Locks</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unique Users -->
+        <div class="col-lg-3 col-md-6 mb-3">
+          <div class="tip-lock-admin-dashboard__summary-card">
+            <div class="tip-lock-admin-dashboard__summary-icon tip-lock-admin-dashboard__summary-icon--info">
+              <i class="fa fa-users" aria-hidden="true"></i>
+            </div>
+            <div class="tip-lock-admin-dashboard__summary-content">
+              <h3>{{ Object.keys(lockSummary.locksByUser).length }}</h3>
+              <p>Active Users</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modules with Locks -->
+        <div class="col-lg-3 col-md-6 mb-3">
+          <div class="tip-lock-admin-dashboard__summary-card">
+            <div class="tip-lock-admin-dashboard__summary-icon tip-lock-admin-dashboard__summary-icon--warning">
+              <i class="fa fa-cubes" aria-hidden="true"></i>
+            </div>
+            <div class="tip-lock-admin-dashboard__summary-content">
+              <h3>{{ Object.keys(lockSummary.locksByModule).length }}</h3>
+              <p>Modules</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Average Duration -->
+        <div class="col-lg-3 col-md-6 mb-3">
+          <div class="tip-lock-admin-dashboard__summary-card">
+            <div class="tip-lock-admin-dashboard__summary-icon tip-lock-admin-dashboard__summary-icon--success">
+              <i class="fa fa-clock-o" aria-hidden="true"></i>
+            </div>
+            <div class="tip-lock-admin-dashboard__summary-content">
+              <h3>{{ formatDuration(lockSummary.averageLockDuration) }}</h3>
+              <p>Avg Duration</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Filters and Controls -->
+    <div class="tip-lock-admin-dashboard__controls">
+      <div class="row align-items-end">
+        
+        <!-- Filters -->
+        <div class="col-lg-8">
+          <div class="row">
+            <div class="col-md-3">
+              <label for="filterModule" class="form-label">Module</label>
+              <select class="form-select" 
+                      id="filterModule"
+                      [(ngModel)]="filterModule">
+                <option value="">All Modules</option>
+                <option *ngFor="let module of getUniqueModules()" [value]="module">
+                  {{ module }}
+                </option>
+              </select>
+            </div>
+            
+            <div class="col-md-3">
+              <label for="filterUser" class="form-label">User</label>
+              <select class="form-select" 
+                      id="filterUser"
+                      [(ngModel)]="filterUser">
+                <option value="">All Users</option>
+                <option *ngFor="let user of getUniqueUsers()" [value]="user">
+                  {{ user }}
+                </option>
+              </select>
+            </div>
+            
+            <div class="col-md-3">
+              <label for="filterBusinessUnit" class="form-label">Business Unit</label>
+              <select class="form-select" 
+                      id="filterBusinessUnit"
+                      [(ngModel)]="filterBusinessUnit">
+                <option value="">All Units</option>
+                <option *ngFor="let bu of getUniqueBusinessUnits()" [value]="bu">
+                  {{ bu }}
+                </option>
+              </select>
+            </div>
+            
+            <div class="col-md-3">
+              <label class="form-label d-block">&nbsp;</label>
+              <div class="form-check">
+                <input class="form-check-input" 
+                       type="checkbox" 
+                       id="showOnlyOldLocks"
+                       [(ngModel)]="showOnlyOldLocks">
+                <label class="form-check-label" for="showOnlyOldLocks">
+                  Show only locks > {{ oldLockThresholdHours }}h
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto-refresh controls -->
+        <div class="col-lg-4 text-end">
+          <div class="tip-lock-admin-dashboard__auto-refresh">
+            <div class="form-check form-switch d-inline-block me-3">
+              <input class="form-check-input" 
+                     type="checkbox" 
+                     id="autoRefreshToggle"
+                     [(ngModel)]="autoRefreshEnabled"
+                     (change)="onAutoRefreshToggle()">
+              <label class="form-check-label" for="autoRefreshToggle">
+                Auto-refresh
+              </label>
+            </div>
+            
+            <select class="form-select d-inline-block w-auto" 
+                    [(ngModel)]="autoRefreshInterval"
+                    (change)="onAutoRefreshToggle()"
+                    [disabled]="!autoRefreshEnabled">
+              <option value="15">15s</option>
+              <option value="30">30s</option>
+              <option value="60">1m</option>
+              <option value="300">5m</option>
+            </select>
+          </div>
+          
+          <small class="text-muted d-block mt-1">
+            Last refresh: {{ formatLastRefresh() }}
+          </small>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bulk Actions -->
+    <div class="tip-lock-admin-dashboard__bulk-actions" 
+         *ngIf="selectedLocks.length > 0">
+      <div class="alert alert-info d-flex justify-content-between align-items-center">
+        <span>
+          <i class="fa fa-info-circle" aria-hidden="true"></i>
+          {{ selectedLocks.length }} lock(s) selected
+        </span>
+        <button type="button" 
+                class="btn btn-warning btn-sm"
+                (click)="releaseSelectedLocks()"
+                title="Release selected locks">
+          <i class="fa fa-unlock" aria-hidden="true"></i>
+          Release Selected
+        </button>
+      </div>
+    </div>
+
+    <!-- Locks Grid -->
+    <div class="tip-lock-admin-dashboard__grid">
+      <tip-grid #locksGrid
+                [config]="locksGridConfig"
+                [data]="getFilteredLocks()"
+                (selectionChanged)="onSelectionChanged($event)">
+        
+        <!-- User Name Template -->
+        <ng-template #userNameTemplate let-data="data">
+          <div class="tip-lock-admin-dashboard__user-cell">
+            <i class="fa fa-user text-muted me-1" aria-hidden="true"></i>
+            <span class="tip-lock-admin-dashboard__user-name">
+              {{ data.lockedByName || data.lockedBy }}
+            </span>
+          </div>
+        </ng-template>
+
+        <!-- Duration Template -->
+        <ng-template #durationTemplate let-data="data">
+          <span [class]="data.lockDuration > (24 * 60 * 60 * 1000) ? 'text-warning fw-bold' : 'text-muted'">
+            {{ formatDuration(data.lockDuration) }}
+          </span>
+        </ng-template>
+
+        <!-- Session Template -->
+        <ng-template #sessionTemplate let-data="data">
+          <small class="font-monospace text-muted">
+            {{ data.sessionInfo }}
+          </small>
+        </ng-template>
+
+        <!-- Actions Template -->
+        <ng-template #actionsTemplate let-data="data">
+          <button type="button" 
+                  class="btn btn-sm btn-outline-warning"
+                  [disabled]="!data.canRelease"
+                  (click)="releaseLock(data)"
+                  title="Release this lock">
+            <i class="fa fa-unlock" aria-hidden="true"></i>
+          </button>
+        </ng-template>
+
+      </tip-grid>
+    </div>
+
+    <!-- Module Distribution Chart -->
+    <div class="tip-lock-admin-dashboard__charts" 
+         *ngIf="Object.keys(lockSummary.locksByModule).length > 0">
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="card-title mb-0">
+                <i class="fa fa-pie-chart" aria-hidden="true"></i>
+                Locks by Module
+              </h5>
+            </div>
+            <div class="card-body">
+              <div class="tip-lock-admin-dashboard__module-distribution">
+                <div *ngFor="let item of lockSummary.locksByModule | keyvalue" 
+                     class="tip-lock-admin-dashboard__distribution-item">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="tip-lock-admin-dashboard__distribution-label">
+                      {{ item.key }}
+                    </span>
+                    <span class="tip-lock-admin-dashboard__distribution-value">
+                      {{ item.value }}
+                    </span>
+                  </div>
+                  <div class="progress mt-1" style="height: 4px;">
+                    <div class="progress-bar" 
+                         [style.width.%]="(item.value / lockSummary.totalActiveLocks) * 100">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="card-title mb-0">
+                <i class="fa fa-users" aria-hidden="true"></i>
+                Top Lock Holders
+              </h5>
+            </div>
+            <div class="card-body">
+              <div class="tip-lock-admin-dashboard__user-distribution">
+                <div *ngFor="let item of (lockSummary.locksByUser | keyvalue) | slice:0:5" 
+                     class="tip-lock-admin-dashboard__distribution-item">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="tip-lock-admin-dashboard__distribution-label">
+                      <i class="fa fa-user text-muted me-1" aria-hidden="true"></i>
+                      {{ item.key }}
+                    </span>
+                    <span class="tip-lock-admin-dashboard__distribution-value">
+                      {{ item.value }}
+                    </span>
+                  </div>
+                  <div class="progress mt-1" style="height: 4px;">
+                    <div class="progress-bar bg-info" 
+                         [style.width.%]="(item.value / lockSummary.totalActiveLocks) * 100">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="tip-lock-admin-dashboard__empty-state" 
+         *ngIf="lockSummary.totalActiveLocks === 0">
+      <div class="text-center py-5">
+        <i class="fa fa-unlock-alt fa-3x text-muted mb-3" aria-hidden="true"></i>
+        <h4 class="text-muted">No Active Locks</h4>
+        <p class="text-muted">
+          There are currently no active record locks in the system.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>

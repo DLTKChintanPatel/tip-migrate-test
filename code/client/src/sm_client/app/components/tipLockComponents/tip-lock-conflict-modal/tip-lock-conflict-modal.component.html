@@ -1,0 +1,164 @@
+<div class="modal fade" 
+     [class.show]="isVisible" 
+     [style.display]="isVisible ? 'block' : 'none'"
+     tabindex="-1" 
+     role="dialog" 
+     aria-labelledby="conflictModalTitle"
+     aria-describedby="conflictModalDescription"
+     (keydown)="onModalKeydown($event)"
+     #conflictModal>
+  
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div [class]="getModalClass()">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="tip-lock-conflict-modal__header-content">
+          <div class="tip-lock-conflict-modal__icon-container">
+            <i [class]="'fa ' + getConflictIcon()" aria-hidden="true"></i>
+          </div>
+          <div class="tip-lock-conflict-modal__title-container">
+            <h4 class="modal-title" id="conflictModalTitle">
+              {{ getConflictTitle() }}
+            </h4>
+            <small class="tip-lock-conflict-modal__record-info" *ngIf="conflictInfo">
+              {{ conflictInfo.moduleCode }} Record: {{ conflictInfo.recordId }}
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <div class="tip-lock-conflict-modal__content">
+          
+          <!-- Main conflict description -->
+          <div class="tip-lock-conflict-modal__description" id="conflictModalDescription">
+            <p>{{ getConflictDescription() }}</p>
+          </div>
+
+          <!-- Conflict details -->
+          <div class="tip-lock-conflict-modal__details" *ngIf="conflictInfo">
+            <div class="tip-lock-conflict-modal__detail-item">
+              <strong>Conflicting User:</strong>
+              <span>{{ conflictInfo.conflictingUser }}</span>
+            </div>
+            <div class="tip-lock-conflict-modal__detail-item" *ngIf="conflictInfo.lastModified">
+              <strong>Last Modified:</strong>
+              <span>{{ conflictInfo.lastModified | date:'medium' }}</span>
+            </div>
+            <div class="tip-lock-conflict-modal__detail-item">
+              <strong>Current User:</strong>
+              <span>{{ conflictInfo.currentUser }}</span>
+            </div>
+          </div>
+
+          <!-- Warning message -->
+          <div class="tip-lock-conflict-modal__warning" 
+               *ngIf="conflictInfo?.conflictType === 'concurrent_edit'">
+            <i class="fa fa-warning text-warning" aria-hidden="true"></i>
+            <span>
+              Continuing without refreshing may result in data loss or overwriting another user's changes.
+            </span>
+          </div>
+
+          <!-- Auto-close countdown -->
+          <div class="tip-lock-conflict-modal__countdown" 
+               *ngIf="countdownTimer > 0">
+            <i class="fa fa-clock-o" aria-hidden="true"></i>
+            <span>
+              This dialog will automatically refresh data in {{ countdownTimer }} seconds.
+            </span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <div class="tip-lock-conflict-modal__actions">
+          
+          <!-- Primary action: Refresh -->
+          <button type="button" 
+                  class="btn btn-primary tip-lock-conflict-modal__btn-refresh"
+                  [disabled]="isProcessing"
+                  (click)="handleRefresh()"
+                  title="Reload the latest data from the server">
+            <i class="fa fa-refresh" [class.fa-spin]="isProcessing" aria-hidden="true"></i>
+            {{ getRefreshButtonText() }}
+          </button>
+
+          <!-- Secondary action: Read-only mode -->
+          <button type="button" 
+                  class="btn btn-secondary tip-lock-conflict-modal__btn-readonly"
+                  *ngIf="shouldShowReadOnlyButton()"
+                  [disabled]="isProcessing"
+                  (click)="handleReadOnly()"
+                  title="Continue in read-only mode without editing capabilities">
+            <i class="fa fa-eye" aria-hidden="true"></i>
+            View Only
+          </button>
+
+          <!-- Dangerous action: Override -->
+          <button type="button" 
+                  class="btn btn-warning tip-lock-conflict-modal__btn-override"
+                  *ngIf="shouldShowOverrideButton()"
+                  [disabled]="isProcessing"
+                  (click)="handleOverride()"
+                  title="Force save your changes (may overwrite other user's data)">
+            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+            Override & Save
+          </button>
+
+          <!-- Cancel action -->
+          <button type="button" 
+                  class="btn btn-outline-secondary tip-lock-conflict-modal__btn-cancel"
+                  [disabled]="isProcessing"
+                  (click)="handleCancel()"
+                  title="Close dialog without taking action">
+            Cancel
+          </button>
+        </div>
+
+        <!-- Keyboard shortcuts help -->
+        <div class="tip-lock-conflict-modal__shortcuts">
+          <small class="text-muted">
+            <strong>Shortcuts:</strong> 
+            <kbd>Ctrl+Enter</kbd> Refresh • 
+            <kbd>F5</kbd> Refresh • 
+            <kbd>Esc</kbd> Cancel
+          </small>
+        </div>
+      </div>
+
+      <!-- Processing overlay -->
+      <div class="tip-lock-conflict-modal__processing-overlay" 
+           *ngIf="isProcessing">
+        <div class="tip-lock-conflict-modal__processing-content">
+          <i class="fa fa-spinner fa-spin fa-2x" aria-hidden="true"></i>
+          <span>Processing...</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal backdrop -->
+<div class="modal-backdrop fade" 
+     [class.show]="isVisible" 
+     [style.display]="isVisible ? 'block' : 'none'"
+     (click)="handleCancel()">
+</div>
+
+<!-- Accessibility announcements -->
+<div class="sr-only" 
+     [attr.aria-live]="isVisible ? 'assertive' : 'off'"
+     [attr.aria-atomic]="true">
+  <span *ngIf="isVisible && conflictInfo">
+    {{ getConflictTitle() }}: {{ getConflictDescription() }}
+  </span>
+  <span *ngIf="countdownTimer > 0">
+    Auto-refresh in {{ countdownTimer }} seconds
+  </span>
+</div>
