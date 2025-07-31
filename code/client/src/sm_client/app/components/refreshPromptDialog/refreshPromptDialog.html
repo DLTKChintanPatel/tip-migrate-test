@@ -1,0 +1,48 @@
+<ng-template #refreshModalTemplate>
+    <div class="modal-header refresh-prompt-header">
+        <h4 class="modal-title">
+            <i class="fa fa-refresh text-warning"></i>
+            Refresh Required
+        </h4>
+    </div>
+    
+    <div class="modal-body refresh-prompt-body">
+        <div class="refresh-message">
+            <p>
+                <strong>{{ recordDisplayName }}</strong> has been updated by another user while you were viewing it.
+            </p>
+            <p>
+                To prevent conflicts and ensure you're working with the latest data, we recommend refreshing your view.
+            </p>
+        </div>
+        
+        <div class="refresh-warning">
+            <div class="alert alert-warning">
+                <i class="fa fa-exclamation-triangle"></i>
+                <strong>Warning:</strong> Any unsaved changes may be lost if you continue without refreshing.
+            </div>
+        </div>
+        
+        <div class="auto-refresh-countdown" *ngIf="autoRefreshCountdown > 0">
+            <div class="alert alert-info">
+                <i class="fa fa-clock-o"></i>
+                Auto-refresh in <strong>{{ autoRefreshCountdown }}</strong> seconds...
+                <div class="progress">
+                    <div class="progress-bar progress-bar-info" 
+                         [style.width.%]="((30 - autoRefreshCountdown) / 30) * 100">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal-footer refresh-prompt-footer">
+        <button type="button" class="btn btn-primary" (click)="onRefreshNow()">
+            <i class="fa fa-refresh"></i> Refresh Now
+        </button>
+        
+        <button type="button" class="btn btn-warning" (click)="onContinueWithoutRefresh()">
+            <i class="fa fa-exclamation-triangle"></i> Continue Without Refresh
+        </button>
+    </div>
+</ng-template>
