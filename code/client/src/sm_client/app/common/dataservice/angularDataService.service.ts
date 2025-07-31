@@ -2780,6 +2780,9 @@ import { caSupplierRecoverySaveRequestDTO } from './dto/caSupplierRecoverySaveRe
 import { CaSupplierRecoveryDataDTO } from './dto/caSupplierRecoveryDataDTO.model';
 import { GtProcessResponseDTO } from './dto/gtProcessResponseDTO.model';
 import { SaveUpdateGtProcessRequestDTO } from './dto/saveUpdateGtProcessRequestDTO.model';
+// RECONCILIATION: Import DTOs for selection validation
+import { GtProcessSelectionValidationRequestDTO } from './dto/gtProcessSelectionValidationRequestDTO.model';
+import { GtProcessSelectionValidationResponseDTO } from './dto/gtProcessSelectionValidationResponseDTO.model';
 import { GtProcessRequestDTO } from './dto/gtProcessRequestDTO.model';
 import { GtReverseRequestDTO } from './dto/gtReverseRequestDTO.model';
 import { SkillLevelListByLogInIdRequestDTO } from './dto/skillLevelListByLogInIdRequestDTO.model';
@@ -12084,6 +12087,10 @@ export class AngularDataService {
         return this.doPut<GtProcessResponseDTO>('gt/saveUpdateGtProcess', params);
     }
 
+    // RECONCILIATION: Validate GT Process selections against current query criteria
+    validateGtProcessSelections(params: GtProcessSelectionValidationRequestDTO): Observable<HttpResponse<GtProcessSelectionValidationResponseDTO>> {
+        return this.doPut<GtProcessSelectionValidationResponseDTO>('gt/validateSelections', params);
+    }
 
     getRiInstructionMemoText(params: InspectionMemoRequestDTO) {
         return this.doPut<MemoResponseDTO>('RIInspection/memotext', params);

@@ -275,6 +275,15 @@ export class GtProcessCommonController extends BaseComponentController {
                 self.domain.setToolCriteria(data.toolCriteria);
                 this.domain.gtSelectRow.inspStatus = "S";
                 this.domain.gtSelectRow.gtsn = data.gtCalRecord.gtsn;
+                
+                // Update gridStateInfo.pageData to keep it synchronized with the updated record
+                if (this.domain.gridStateInfo?.pageData && !isNullOrUndefined(this.domain.gridStateInfo.currentPageIndex)) {
+                    const currentPageData = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.currentPageIndex);
+                    if (currentPageData && this.domain.currentGtRecordIndex !== undefined && this.domain.currentGtRecordIndex < currentPageData.length) {
+                        currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow;
+                    }
+                }
+                
                 // if (data.toolCriteria.length > 0) {
                 //     this.reloadData(data.toolCriteria[0]);
                 // }
@@ -912,7 +921,11 @@ export class GtProcessCommonController extends BaseComponentController {
                         }
                     });
             } else {
-                // For records without gtsn (Waiting Calibration), just dispatch event with basic data
+                // For records without gtsn (Waiting Calibration), clear data and dispatch event
+                self.domain.setToolCriteria([]); // Clear tool criteria for records without gtsn
+                self.domain.setOperationStatusList([]); // Clear operation status options
+                self.domain.gtToolUsageData = []; // Clear tool usage data
+                self.domain.gtCritRequiredTools = []; // Clear required tools data
                 self.domain.dispatchEvent('GT_PROCESS_CHANGED');
             }
         }
