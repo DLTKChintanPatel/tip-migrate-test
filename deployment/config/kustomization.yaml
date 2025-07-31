@@ -1,0 +1,53 @@
+# Kustomization for environment-specific deployments
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Base resources
+resources:
+  - ../kubernetes/namespace.yaml
+  - ../kubernetes/configmaps.yaml
+  - ../kubernetes/secrets.yaml
+  - ../kubernetes/database.yaml
+  - ../kubernetes/redis-cluster.yaml
+  - ../kubernetes/backend-service.yaml
+  - ../kubernetes/websocket-service.yaml
+  - ../kubernetes/frontend-service.yaml
+
+# Configuration transformers
+configurations:
+  - kustomizeconfig.yaml
+
+# Common labels applied to all resources
+commonLabels:
+  app.kubernetes.io/name: tipqa
+  app.kubernetes.io/part-of: tipqa-system
+
+# Common annotations
+commonAnnotations:
+  deployment.kubernetes.io/revision: "1"
+
+# Image transformations
+images:
+  - name: tipqa/backend
+    newTag: latest
+  - name: tipqa/websocket-server
+    newTag: latest
+  - name: tipqa/frontend
+    newTag: latest
+
+# Namespace transformation
+namespace: tipqa
+
+# Patches for different environments
+patchesStrategicMerge:
+  - patches/resource-limits.yaml
+  - patches/replica-counts.yaml
+
+# JSON patches
+patchesJson6902:
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: tipqa-backend
+    path: patches/backend-env-patch.yaml
