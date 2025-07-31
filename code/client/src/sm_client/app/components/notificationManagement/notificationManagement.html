@@ -1,0 +1,204 @@
+<div class="notification-management-container">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="row">
+            <div class="col-md-8">
+                <h2>Notification Management</h2>
+                <p class="text-muted">Manage your real-time notifications and alerts</p>
+            </div>
+            <div class="col-md-4 text-right">
+                <div class="connection-status" [ngClass]="{'connected': connectionStatus, 'disconnected': !connectionStatus}">
+                    <i class="fa" [ngClass]="{'fa-check-circle': connectionStatus, 'fa-times-circle': !connectionStatus}"></i>
+                    {{ connectionStatus ? 'Connected' : 'Disconnected' }}
+                </div>
+                <button type="button" class="btn btn-primary" (click)="refreshData()">
+                    <i class="fa fa-refresh"></i> Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="notification-tabs">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link" 
+                   [ngClass]="{'active': activeTab === 'pending'}"
+                   (click)="setActiveTab('pending')">
+                    Pending Notifications 
+                    <span class="badge badge-danger" *ngIf="pendingNotifications.length > 0">
+                        {{ pendingNotifications.length }}
+                    </span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" 
+                   [ngClass]="{'active': activeTab === 'history'}"
+                   (click)="setActiveTab('history')">
+                    History
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Filters -->
+    <div class="notification-filters">
+        <div class="row">
+            <div class="col-md-3">
+                <label for="priorityFilter">Priority:</label>
+                <select id="priorityFilter" class="form-control" [(ngModel)]="selectedPriority">
+                    <option *ngFor="let priority of priorities" [value]="priority.value">
+                        {{ priority.label }}
+                    </option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="typeFilter">Type:</label>
+                <select id="typeFilter" class="form-control" [(ngModel)]="selectedType">
+                    <option *ngFor="let type of types" [value]="type.value">
+                        {{ type.label }}
+                    </option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label>&nbsp;</label>
+                <div>
+                    <button type="button" class="btn btn-secondary" (click)="clearFilters()">
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-3 text-right" *ngIf="activeTab === 'pending'">
+                <label>&nbsp;</label>
+                <div>
+                    <button type="button" class="btn btn-success btn-sm" (click)="acknowledgeAllPending()" 
+                            [disabled]="getFilteredPendingNotifications().length === 0">
+                        Acknowledge All
+                    </button>
+                    <button type="button" class="btn btn-warning btn-sm ml-2" (click)="dismissAllPending()"
+                            [disabled]="getFilteredPendingNotifications().length === 0">
+                        Dismiss All
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Notifications Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'pending'">
+        <div class="notification-list">
+            <div *ngIf="getFilteredPendingNotifications().length === 0" class="no-notifications">
+                <div class="text-center text-muted">
+                    <i class="fa fa-bell-slash fa-3x"></i>
+                    <p>No pending notifications</p>
+                </div>
+            </div>
+            
+            <div *ngFor="let notification of getFilteredPendingNotifications()" 
+                 class="notification-card" 
+                 [ngClass]="getPriorityClass(notification.priority)">
+                <div class="notification-header">
+                    <div class="notification-title">
+                        <i class="fa fa-bell"></i>
+                        {{ notification.title }}
+                    </div>
+                    <div class="notification-meta">
+                        <span class="priority-badge" [ngClass]="getPriorityClass(notification.priority)">
+                            {{ getPriorityDisplayName(notification.priority) }}
+                        </span>
+                        <span class="type-badge">
+                            {{ getTypeDisplayName(notification.type) }}
+                        </span>
+                        <span class="timestamp">
+                            {{ formatTimestamp(notification.timestamp) }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="notification-body">
+                    <p>{{ notification.message }}</p>
+                    
+                    <div *ngIf="notification.recordId" class="record-info">
+                        <small class="text-muted">
+                            Related to {{ notification.recordType }}: {{ notification.recordId }}
+                        </small>
+                    </div>
+                </div>
+                
+                <div class="notification-actions">
+                    <button *ngIf="notification.requiresAcknowledgment" 
+                            type="button" 
+                            class="btn btn-success btn-sm"
+                            (click)="acknowledgeNotification(notification.id)">
+                        <i class="fa fa-check"></i> Acknowledge
+                    </button>
+                    <button type="button" 
+                            class="btn btn-secondary btn-sm"
+                            (click)="dismissNotification(notification.id)">
+                        <i class="fa fa-times"></i> Dismiss
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'history'">
+        <div class="notification-history">
+            <div *ngIf="getFilteredNotificationHistory().length === 0" class="no-notifications">
+                <div class="text-center text-muted">
+                    <i class="fa fa-history fa-3x"></i>
+                    <p>No notification history</p>
+                </div>
+            </div>
+            
+            <div class="table-responsive" *ngIf="getFilteredNotificationHistory().length > 0">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Priority</th>
+                            <th>Type</th>
+                            <th>Title</th>
+                            <th>Message</th>
+                            <th>Timestamp</th>
+                            <th>Status</th>
+                            <th>Acknowledged</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let notification of getFilteredNotificationHistory()">
+                            <td>
+                                <span class="priority-badge" [ngClass]="getPriorityClass(notification.priority)">
+                                    {{ getPriorityDisplayName(notification.priority) }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="type-badge">
+                                    {{ getTypeDisplayName(notification.type) }}
+                                </span>
+                            </td>
+                            <td>{{ notification.title }}</td>
+                            <td>
+                                <div class="message-truncate" [title]="notification.message">
+                                    {{ notification.message }}
+                                </div>
+                            </td>
+                            <td>{{ formatTimestamp(notification.timestamp) }}</td>
+                            <td>
+                                <span class="status-badge" [ngClass]="'status-' + (notification.status?.toLowerCase() || 'pending')">
+                                    {{ notification.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <span *ngIf="notification.acknowledgedTimestamp">
+                                    {{ formatTimestamp(notification.acknowledgedTimestamp) }}
+                                </span>
+                                <span *ngIf="!notification.acknowledgedTimestamp" class="text-muted">-</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

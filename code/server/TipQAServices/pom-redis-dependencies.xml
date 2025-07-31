@@ -1,0 +1,28 @@
+<!-- Redis dependencies to add to TipQAServices/pom.xml -->
+<!-- Add these dependencies to the <dependencies> section -->
+
+<!-- Redis dependencies for pub/sub messaging -->
+<dependency>
+    <groupId>org.springframework.data</groupId>
+    <artifactId>spring-data-redis</artifactId>
+    <version>2.7.2</version>
+</dependency>
+
+<dependency>
+    <groupId>redis.clients</groupId>
+    <artifactId>jedis</artifactId>
+    <version>4.2.3</version>
+</dependency>
+
+<!-- JSON processing for Redis messages -->
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-databind</artifactId>
+    <version>2.15.2</version>
+</dependency>
+
+<dependency>
+    <groupId>com.fasterxml.jackson.datatype</groupId>
+    <artifactId>jackson-datatype-jsr310</artifactId>
+    <version>2.15.2</version>
+</dependency>
