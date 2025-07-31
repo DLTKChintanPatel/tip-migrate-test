@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, NgZone, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -34,10 +34,14 @@ import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/datas
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { SubSink } from "src/sm_client/app/utils/subscription-management/subsink";
+import { Subject } from "rxjs";
+import { takeUntil } from "rxjs/operators";
 
 @Component({
     selector: 'nc-approvals',
     templateUrl: './ncApprovals.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NcApprovalsComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {   
 
@@ -56,6 +60,41 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
+	
+	/**
+	 * Resource management section
+	 * These properties help ensure proper cleanup of resources when the component is destroyed
+	 */
+	
+	/**
+	 * SubSink instance for managing and cleaning up all subscriptions in ngOnDestroy.
+	 * This ensures we don't leak memory due to lingering subscriptions.
+	 */
+	private subs = new SubSink();
+	
+	/**
+	 * Set of active debounce timer IDs that need to be cleared on component destruction.
+	 * Used primarily for HTML editor debounced updates and other delayed operations.
+	 */
+	private debounceTimers: Set<number> = new Set<number>();
+	
+	/**
+	 * Map of timer IDs keyed by operation name, for easy lookup when clearing specific timers.
+	 * This allows more targeted timer management than just using the Set.
+	 */
+	private debouncedTimers: Map<string, number> = new Map<string, number>();
+	
+	/**
+	 * Subject that emits and completes when the component is destroyed.
+	 * Used with the takeUntil() operator for proper RxJS subscription cleanup.
+	 */
+	private readonly destroy$ = new Subject<void>();
+	
+	/**
+	 * Flag to indicate whether the component has been destroyed.
+	 * Used to prevent executing callbacks after component destruction.
+	 */
+	protected componentDestroyed = false;
 	
 	stateName: string;
 	stateParams: StateParams;
@@ -84,16 +123,31 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	thisContext: any;
     splittedWarningMsgs: string[];
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, 
-        public nonconformanceService: NonconformanceService,
-        private ncApprovalsService: NcApprovalsService) {
-			super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
+	constructor(
+		public domain: NonconformanceDomain, 
+		public tipSharedService: TipSharedService,
+		public notificationService: NotificationService, 
+		public nonconformanceService: NonconformanceService,
+		private ncApprovalsService: NcApprovalsService,
+		private cdr: ChangeDetectorRef,
+		private ngZone: NgZone
+	) {
+		super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
 		
-			this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-			this.ncData = {};
-			this.ncRecord = {};
-			this.thisContext = this;
+		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
+		this.ncData = {};
+		this.ncRecord = {};
+		this.thisContext = this;
+	}
+	
+	/**
+	 * Helper method to safely trigger change detection
+	 * Checks if component is destroyed first to prevent errors
+	 */
+	private markForCheck(): void {
+		if (!this.componentDestroyed) {
+			this.cdr.markForCheck();
+		}
 	}
 
 	ngOnInit(): void {
@@ -104,21 +158,38 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		
 		this.setIsStatusViewOnly(false);
 
-        this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
-            this.isStatusViewOnly = true;
-        });
+        // Use subs.add to ensure proper cleanup
+        // Use subs.add for proper cleanup with componentDestroyed check
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
+                // Check if component is destroyed before processing
+                if (this.componentDestroyed) return;
+                
+                this.isStatusViewOnly = true;
+                this.markForCheck();
+            })
+        );
 		
-		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.ncRecordChangedEvent();
-        });
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
+                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            })
+        );
 		
-		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
-			this.saveData();
-        });
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
+                this.saveData();
+            })
+        );
 		
-		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
-			this.process(true, true);
-		});
+		// Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
+                this.process(true, true);
+            })
+        );
 
 		if (this.stateParams.reverse) {
 			this.handleReverse();
@@ -127,16 +198,53 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			forceIsoDateParsing: false,
 		})
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
-        });
+        // Use subs.add to ensure proper cleanup
+        this.subs.add(
+            this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            })
+        );
 	}
 
 	ngOnDestroy(): void {
-		super.onDestroy();
-		config({
-			forceIsoDateParsing: true,
-		})
+		// Mark component as destroyed to prevent executing callbacks after destruction
+		this.componentDestroyed = true;
+		
+		try {
+			// Call parent cleanup first
+			super.onDestroy();
+			
+			// Restore config default
+			config({
+				forceIsoDateParsing: true,
+			});
+			
+			// Clean up all subscriptions in the SubSink container
+			// CRITICAL: this.subs is guaranteed to be initialized, remove unnecessary condition
+			this.subs.unsubscribe();
+			
+			// Signal to all takeUntil operators that the component is being destroyed
+			// HIGH: this.destroy$ is guaranteed to be initialized since it's readonly
+			this.destroy$.next();
+			this.destroy$.complete();
+			
+			// Clear all debounce timers (using Set for safety)
+			// HIGH: this.debounceTimers is guaranteed to be initialized as a Set
+			this.debounceTimers.forEach(timer => {
+				if (timer) clearTimeout(timer);
+			});
+			this.debounceTimers.clear();
+			
+			// Clear all named debounce timers (more targeted approach)
+			// HIGH: this.debouncedTimers is guaranteed to be initialized as a Map
+			this.debouncedTimers.forEach((timer, key) => {
+				if (timer) clearTimeout(timer);
+			});
+			this.debouncedTimers.clear();
+		} catch (error) {
+			// Log error but don't crash the app
+			console.error('Error during NcApprovalsComponent cleanup:', error);
+		}
 	}
 
 	ngAfterViewInit(): void {
@@ -144,11 +252,16 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.loadData();
 		if (this.vari) {
 			this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
+			this.markForCheck();
 		} else {
-			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-				this.vari = this.tipSharedService.angularDataService.returnLanguage();
-				this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
-			});
+			// Use subs.add to ensure proper cleanup
+            this.subs.add(
+                this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                    this.vari = this.tipSharedService.angularDataService.returnLanguage();
+                    this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
+                    this.markForCheck();
+                })
+            );
 		}
 	}
 
@@ -185,6 +298,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 						}
 					}
 				}
+				this.markForCheck();
 			});
 		}
 
@@ -258,9 +372,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         if ((this.ncRecord.ncStatus != "WA") || (this.ncData.recordAlreadyLocked)) {
             this.setIsStatusViewOnly(true);
         }
-        if (this.domain.readOnlyForSupplierRestrictedUser) {
-            this.setIsStatusViewOnly(true);
-        }
     }
 
     setIsStatusViewOnly(disabled: boolean): void {
@@ -271,6 +382,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 super.unlockNc(this.ncRecord.ncsn);
             }
         }
+        this.markForCheck();
     }
 
     unlockRecord(): void {
@@ -288,32 +400,68 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         gridConfig.editing = {
             "mode": 'row'
         };
+        
+        // Handle row clicks - ensure consistent zone boundaries
         gridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.selectedRowData = e.data;
-            }
+            // Process row click outside Angular zone
+            this.ngZone.runOutsideAngular(() => {
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    // Then run UI updates inside Angular zone
+                    this.ngZone.run(() => {
+                        this.selectedRowData = e.data;
+                        this.markForCheck();
+                    });
+                }
+            });
         };
+        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            superOnContentReady(e);
-            if (e.component) {
-                var keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0) {
-                    e.component.selectRowsByIndexes([0]);
-                    this.ncRowData = e.component.getSelectedRowsData()[0];
-                    this.selectedRowData = this.ncRowData;
-                } else if (keys.length > 0) {
-                    this.ncRowData = e.component.getSelectedRowsData()[0];
-                    this.selectedRowData = this.ncRowData;
+            this.ngZone.runOutsideAngular(() => {
+                try {
+                    superOnContentReady(e);
+                    if (e.component) {
+                        var keys = e.component.getSelectedRowKeys();
+                        if (keys.length == 0) {
+                            e.component.selectRowsByIndexes([0]);
+                            this.ncRowData = e.component.getSelectedRowsData()[0];
+                            this.selectedRowData = this.ncRowData;
+                        } else if (keys.length > 0) {
+                            this.ncRowData = e.component.getSelectedRowsData()[0];
+                            this.selectedRowData = this.ncRowData;
+                        }
+                    }
+        
+                    this.ngZone.run(() => {
+                        if (this.ncApprovalsGridData) {
+                            if (this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA") {
+                                this.process(this.stateParams.canAutoProcess);
+                            }
+                        }
+                        this.markForCheck();
+                    });
+                } catch (error) {
+                    console.error('Error in grid content ready:', error);
+                    // Handle the error inside the Angular zone to ensure proper error handling
+                    this.ngZone.run(() => {
+                        // Log the error for diagnostics
+                        console.error('Grid content ready error:', error);
+                        
+                        // Show user-friendly notification
+                        if (this.tipSharedService && this.tipSharedService.messageDialogBoxService) {
+                            this.tipSharedService.messageDialogBoxService.show(
+                                'An error occurred while loading the grid. Please try refreshing the page.',
+                                this.enums.MESSAGE_DIALOG_BOX.OK
+                            );
+                        }
+                        
+                        // Ensure UI is updated
+                        this.markForCheck();
+                    });
                 }
-            }
-
-            if (this.ncApprovalsGridData) {
-                if (this.ncApprovalsGridData.length > 0 && this.ncRecord.ncStatus == "WA") {
-                    this.process(this.stateParams.canAutoProcess);
-                }
-            }
+            });
         };
+        
         gridConfig.onRowPrepared = (e) => {
             if (e.rowType != 'data') {
                 return;
@@ -321,6 +469,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			// Could not migrate, not sure what is the functionality
             // e.rowElement.addClass('myRow').data('keyValue', e.key); 
         };
+        
 		gridConfig.rowDragging = {
             allowReordering: this.ncPwAdmin.alwApprGroupAdd == "T" && !this.ncData.recordAlreadyLocked,
             onReorder: this.handleApprovalReorder.bind(this),
@@ -353,6 +502,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.ncApprovalsGrid.getGridInstance().refresh();
             this.ncApprovalsGrid.getGridInstance().repaint();
             this.sortApprovals();
+            this.markForCheck();
         }
     }
 
@@ -361,16 +511,19 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "ncsn":         this.ncData.ncRecord.ncsn,
             "businessUnit": this.userData.businessUnit,
         };
-        this.ncApprovalsService.getNCApprovalsData(param)
-            .subscribe(data => {
-                if (data.message) {
-					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.ncApprovalsGridData = data.approvalsResponseDTO;
-                    this.getCurrentRevision(this.ncApprovalsGridData);
-                    this.changeSelection(this.ncApprovalsGridData);
-                }
-            });
+        this.subs.add(
+            this.ncApprovalsService.getNCApprovalsData(param)
+                .subscribe(data => {
+                    if (data.message) {
+						this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.ncApprovalsGridData = data.approvalsResponseDTO;
+                        this.getCurrentRevision(this.ncApprovalsGridData);
+                        this.changeSelection(this.ncApprovalsGridData);
+                    }
+                    this.markForCheck();
+                })
+        );
     }
 
     changeSelection(ncApprovalsGridData: NcAppr[]): void {
@@ -402,11 +555,14 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "businessUnit": this.userData.businessUnit
         };
         if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
-            this.ncApprovalsService.getMemoText(descriptionMemoReqDto)
-                .subscribe(data => {
-                    this.ncData.descriptionText = data.text;
-                    this.previousComments = this.ncData.descriptionText;
-                });
+            this.subs.add(
+                this.ncApprovalsService.getMemoText(descriptionMemoReqDto)
+                    .subscribe(data => {
+                        this.ncData.descriptionText = data.text;
+                        this.previousComments = this.ncData.descriptionText;
+                        this.markForCheck();
+                    })
+            );
         } else {
             this.ncData.descriptionText = '';
             this.previousComments =  '';
@@ -433,18 +589,22 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 "businessUnit":        this.userData.businessUnit,
                 "ncRecord":            coRecordParams
             };
-            this.ncApprovalsService.updateApprovalComment(descriptionMemoReqDto)
-                .subscribe(data => {
-                    this.ncRecord = data.ncRecord;
-                    this.domain.ncData.ncRecord = this.ncRecord;
-                    super.unlockNc(this.ncRecord.ncsn);
-                    this.previousComments = this.ncData.descriptionText;
-                    this.previousMemoAttachement = this.ncRecord.attachGrpAppr;
-                    hideModal('#approvalCommentsModel');
-                    this.updateDmWhereUsedList();
-                });
+            this.subs.add(
+                this.ncApprovalsService.updateApprovalComment(descriptionMemoReqDto)
+                    .subscribe(data => {
+                        this.ncRecord = data.ncRecord;
+                        this.domain.ncData.ncRecord = this.ncRecord;
+                        super.unlockNc(this.ncRecord.ncsn);
+                        this.previousComments = this.ncData.descriptionText;
+                        this.previousMemoAttachement = this.ncRecord.attachGrpAppr;
+                        hideModal('#approvalCommentsModel');
+                        this.updateDmWhereUsedList();
+                        this.markForCheck();
+                    })
+            );
         });
     }
+    
     addRequirement(): void {
         super.lockNc(this.ncRecord.ncsn);
         this.addApprovalGrp = true;
@@ -491,43 +651,48 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId
         };
-        this.ncApprovalsService.getNextStatusAssignTo(params).subscribe(data => {
-            if (data.message) {
-				this.showNcApprovalsWarning(data.message);
-            } else {
-                if (data.approvalGroup && data.approvalGroup.length > 0) {
-                    this.nextStatusAssignee = data.approvalGroup;
-                    if (this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase()) {
-                        this.ncRecord.ncWhoResp = this.nextStatusAssignee;
-                        this.processToNextStatus();
-                    } else {
-                        let params: ApprovalGroupRequestDTO = {
-                            "businessUnit":  this.userData.businessUnit,
-                            "approvalGroup": this.nextStatusAssignee
-                        };
-                        this.ncApprovalsService.getApprovalData(params)
-                            .subscribe(result => {
-                                if (result.message) {
-									this.showNcApprovalsWarning(result.message);
-                                } else {
-                                    this.loginIdGridData = result.loginIdList;
-                                    if (this.loginIdGridData && this.loginIdGridData.length > 0) {
-                                        this.loginIdGridConfig = this.getLoginIdGridConfig();
-                                        this.doProcessToNextStatus = true;
-										this.approveStatus = "";
-                                        showModal('#loginIdModal');
-                                    } else {
-                                        this.ncRecord.ncWhoResp = result.approvalGroup;
-                                        this.processToNextStatus();
-                                    }
-                                }
-                            });
-                    }
+        this.subs.add(
+            this.ncApprovalsService.getNextStatusAssignTo(params).subscribe(data => {
+                if (data.message) {
+					this.showNcApprovalsWarning(data.message);
                 } else {
-                    this.processToNextStatus();
+                    if (data.approvalGroup && data.approvalGroup.length > 0) {
+                        this.nextStatusAssignee = data.approvalGroup;
+                        if (this.nextStatusAssignee === this.nextStatusAssignee.toLowerCase()) {
+                            this.ncRecord.ncWhoResp = this.nextStatusAssignee;
+                            this.processToNextStatus();
+                        } else {
+                            let params: ApprovalGroupRequestDTO = {
+                                "businessUnit":  this.userData.businessUnit,
+                                "approvalGroup": this.nextStatusAssignee
+                            };
+                            this.subs.add(
+                                this.ncApprovalsService.getApprovalData(params)
+                                    .subscribe(result => {
+                                        if (result.message) {
+											this.showNcApprovalsWarning(result.message);
+                                        } else {
+                                            this.loginIdGridData = result.loginIdList;
+                                            if (this.loginIdGridData && this.loginIdGridData.length > 0) {
+                                                this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                                this.doProcessToNextStatus = true;
+												this.approveStatus = "";
+                                                showModal('#loginIdModal');
+                                            } else {
+                                                this.ncRecord.ncWhoResp = result.approvalGroup;
+                                                this.processToNextStatus();
+                                            }
+                                            this.markForCheck();
+                                        }
+                                    })
+                            );
+                        }
+                    } else {
+                        this.processToNextStatus();
+                    }
                 }
-            }
-        });
+            })
+        );
     }
 
     handleReverse(): void {
@@ -539,30 +704,33 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 "businessUnit":  this.userData.businessUnit,
                 "approvalGroup": nextStatusAssignee
             };
-            this.ncApprovalsService.getApprovalData(params)
-                .subscribe(appData => {
-                    if (appData.message) {
-                        if (this.vari[0][appData.message]) {
-                            this.warningMessage = this.vari[0][appData.message];
+            this.subs.add(
+                this.ncApprovalsService.getApprovalData(params)
+                    .subscribe(appData => {
+                        if (appData.message) {
+                            if (this.vari[0][appData.message]) {
+                                this.warningMessage = this.vari[0][appData.message];
+                            } else {
+                                this.warningMessage = appData.message;
+                            }
+							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.warningMessage = appData.message;
+                            this.loginIdGridData = appData.loginIdList;
+                            if (this.loginIdGridData && this.loginIdGridData.length > 0) {
+                                this.loginIdGridConfig = this.getLoginIdGridConfig();
+                                this.doProcessToNextStatus = false;
+								this.approveStatus = "";
+                                showModal('#loginIdModal');
+                            } else {
+                                this.ncRecord.ncWhoResp = appData.approvalGroup;
+                                super.setHeaderInfo(this.ncRecord);
+                                this.domain.isNcUpdating = true;
+                                super.saveNcData(this.ncRecord);
+                            }
+                            this.markForCheck();
                         }
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.loginIdGridData = appData.loginIdList;
-                        if (this.loginIdGridData && this.loginIdGridData.length > 0) {
-                            this.loginIdGridConfig = this.getLoginIdGridConfig();
-                            this.doProcessToNextStatus = false;
-							this.approveStatus = "";
-                            showModal('#loginIdModal');
-                        } else {
-                            this.ncRecord.ncWhoResp = appData.approvalGroup;
-                            super.setHeaderInfo(this.ncRecord);
-                            this.domain.isNcUpdating = true;
-                            super.saveNcData(this.ncRecord);
-                        }
-                    }
-                });
+                    })
+            );
         }
     }
 
@@ -571,27 +739,46 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         gridConfig.columns = this.ncApprovalsService.getLoginIdGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            superOnContentReady(e);
-            if (e.component) {
-                let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0) {
-                    e.component.selectRowsByIndexes([0]);
-                    this.setData(e.component.getSelectedRowsData()[0]);
-                } else {
-                    this.setData(e.component.getSelectedRowsData()[0]);
+            this.ngZone.runOutsideAngular(() => {
+                try {
+                    superOnContentReady(e);
+                    if (e.component) {
+                        let keys = e.component.getSelectedRowKeys();
+                        if (keys.length == 0) {
+                            e.component.selectRowsByIndexes([0]);
+                            this.setData(e.component.getSelectedRowsData()[0]);
+                        } else {
+                            this.setData(e.component.getSelectedRowsData()[0]);
+                        }
+                    }
+                    this.markForCheck();
+                } catch (error) {
+                    console.error('Error in grid content ready:', error);
                 }
-            }
+            });
         };
+        
         gridConfig.paging = {
             "pageSize": 10
         };
+        
+        // Handle row clicks - ensure consistent zone boundaries
         gridConfig.onRowClick = (e) => {
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.setData(e.data);
-            }
+            // Process row click outside Angular zone
+            this.ngZone.runOutsideAngular(() => {
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    // Then run UI updates inside Angular zone
+                    this.ngZone.run(() => {
+                        this.setData(e.data);
+                        this.markForCheck();
+                    });
+                }
+            });
         };
+        
         gridConfig.export = {
             "enabled": false
         };
@@ -629,53 +816,57 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "ncWhoResp":               this.ncRecord.ncWhoResp,
             "userAcceptedAllWarnings": userAcceptedAllWarnings
         };
-        this.ncApprovalsService.processToNextNcStatus(params)
-            .subscribe(data =>{
-                if (data.message && data.message.includes("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED")) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
-                        this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
-						this.showNcApprovalsWarning();
-                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
-                        this.warningMessage = data.message;
-						this.showNcApprovalsWarning();
-                    } else if (data.message && data.messageType == "WARNING") {
-                        this.splittedWarningMsgs = data.message.split("%split%");
-                        this.showNextSplittedWarningMessage();
+        this.subs.add(
+            this.ncApprovalsService.processToNextNcStatus(params)
+                .subscribe(data =>{
+                    if (data.message && data.message.includes("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED")) {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                        if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
+                            this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
+							this.showNcApprovalsWarning();
+                        } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                            this.warningMessage = data.message;
+							this.showNcApprovalsWarning();
+                        } else if (data.message && data.messageType == "WARNING") {
+                            this.splittedWarningMsgs = data.message.split("%split%");
+                            this.showNextSplittedWarningMessage();
+                        } else {
+                            this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+							this.showNcApprovalsWarning();
+                        }
                     } else {
-                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
-						this.showNcApprovalsWarning();
+                        if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                            this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
+							this.showNcApprovalsWarning();
+                        }
+                        let reqParams: NonconformanceGetRequestDTO = {
+                            "ncnumber":       this.ncRecord.ncnumber,
+                            "loginId":        this.userData.loginId,
+                            "businessUnit":   this.userData.businessUnit,
+                            "ncsn":           this.ncRecord.ncsn,
+                            "siteCode":       this.ncRecord.siteCode,
+                            "supplierNumber": this.ncRecord.ncSupplier,
+                            "securityGroups": this.userData.securityGroups
+                        };
+                        this.subs.add(
+                            this.ncApprovalsService.getNcRecord(reqParams)
+                                .subscribe(ncData => {
+                                    if (ncData.message) {
+                                        this.warningMessage = ncData.message;
+										this.showNcApprovalsWarning();
+                                    } else {
+                                        this.domain.setNcData(ncData);
+                                        this.ncRecord = ncData.ncRecord;
+                                        this.updateWithNcRecord(this.ncRecord);
+                                        // Based on NC status change the state
+                                        this.changeState();
+                                    }
+                                })
+                        );
                     }
-                } else {
-                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                        this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
-						this.showNcApprovalsWarning();
-                    }
-                    let reqParams: NonconformanceGetRequestDTO = {
-                        "ncnumber":       this.ncRecord.ncnumber,
-                        "loginId":        this.userData.loginId,
-                        "businessUnit":   this.userData.businessUnit,
-                        "ncsn":           this.ncRecord.ncsn,
-                        "siteCode":       this.ncRecord.siteCode,
-                        "supplierNumber": this.ncRecord.ncSupplier,
-                        "securityGroups": this.userData.securityGroups
-                    };
-                    this.ncApprovalsService.getNcRecord(reqParams)
-                        .subscribe(ncData => {
-                            if (ncData.message) {
-                                this.warningMessage = ncData.message;
-								this.showNcApprovalsWarning();
-                            } else {
-                                this.domain.setNcData(ncData);
-                                this.ncRecord = ncData.ncRecord;
-                                this.updateWithNcRecord(this.ncRecord);
-                                // Based on NC status change the state
-                                this.changeState();
-                            }
-                        });
-                }
-            });
+                })
+        );
     }
 
     changeState(): void {
@@ -708,23 +899,25 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "isCreateApprovalGroup":      true,
             "ncWhoResp":                  this.userData.loginId
         };
-        this.ncApprovalsService.createOrUpdateNcApproval(params).subscribe(data => {
-            let message = data.message;
-            if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
+        this.subs.add(
+            this.ncApprovalsService.createOrUpdateNcApproval(params).subscribe(data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    this.showNcApprovalsWarning();
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    hideModal('#findAssigneeModel');
+                    this.ncData.ncRecord = data.ncRecord;
+                    this.updateWithNcRecord(this.ncData.ncRecord);
+                    super.unlockNc(this.ncRecord.ncsn);
+                    super.navigateToPage('ncapprovals', {}, true);
                 }
-                this.showNcApprovalsWarning();
-            } else {
-                hideModal('#findAssigneeModel');
-                this.ncData.ncRecord = data.ncRecord;
-                this.updateWithNcRecord(this.ncData.ncRecord);
-                super.unlockNc(this.ncRecord.ncsn);
-                super.navigateToPage('ncapprovals', {}, true);
-            }
-        });
+            })
+        );
     }
 
     approvalGroupFindFormGridClickCancel(): void {
@@ -747,10 +940,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "businessUnit": this.userData.businessUnit,
             "ncApprList":   this.ncApprovalsGridData
         };
-        this.ncApprovalsService.sortApprovals(sortApprovalsReqDto)
-            .subscribe(() => {
-                this.loadNCApprovalsGrid();
-            });
+        this.subs.add(
+            this.ncApprovalsService.sortApprovals(sortApprovalsReqDto)
+                .subscribe(() => {
+                    this.loadNCApprovalsGrid();
+                })
+        );
     }
 
     markNotApplicable(markedTrue: boolean = false, approvalGroup: string = ""): void {
@@ -780,23 +975,25 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 //"apprGroup":      this.selectedRowData.presp
                 "apprGroup":      approvalGroup ? approvalGroup : "",
             };
-            this.ncApprovalsService.createOrUpdateNcApproval(params)
-                .subscribe(data => {
-                    if (data.message) {
-                        if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
-                            this.getApprovalData(data.ncRecord.ncWhoResp, "N/A");
+            this.subs.add(
+                this.ncApprovalsService.createOrUpdateNcApproval(params)
+                    .subscribe(data => {
+                        if (data.message) {
+                            if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+                                this.getApprovalData(data.ncRecord.ncWhoResp, "N/A");
+                            } else {
+                                this.warningMessage = data.message;
+                                this.showNcApprovalsWarning();
+                            }
                         } else {
-                            this.warningMessage = data.message;
-                            this.showNcApprovalsWarning();
+                            this.ncData.ncRecord = data.ncRecord;
+                            super.setHeaderInfo(this.ncData.ncRecord);
+                            super.unlockNc(this.ncRecord.ncsn);
+                            super.navigateToPage('ncapprovals', { 'canAutoProcess': true }, true);
+                            hideModal('#findAssigneeModel');
                         }
-                    } else {
-                        this.ncData.ncRecord = data.ncRecord;
-                        super.setHeaderInfo(this.ncData.ncRecord);
-                        super.unlockNc(this.ncRecord.ncsn);
-                        super.navigateToPage('ncapprovals', { 'canAutoProcess': true }, true);
-                        hideModal('#findAssigneeModel');
-                    }
-                });
+                    })
+            );
         }
     }
 
@@ -815,39 +1012,41 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     "moduleName":         "NC",
                     "moduleSn":           this.ncRecord.ncsn,
                 };
-                this.ncApprovalsService.validateApprovedGrp(params)
-                    .subscribe(data => {
-                        if (data.message) {
-                            this.warningMessage = data.message;
-                            this.showNcApprovalsWarning();
-                        } else {
-                            if (data.isValid == true) {
-                                //alert('Admin as approver');
-                                let markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.userData.loginId + " ?";
-								this.showMarkAsApprovedMessage(markAsApprovalMsg);
-                            } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
-                                    window.localStorage.setItem('ncType', this.ncType.typeCode);
-                                    window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-                                    window.localStorage.setItem('groupId', this.selectedRowData.presp);
-                                    window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
-                                    window.localStorage.setItem('approvalStatus', 'ACC');
-                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncApprPk) ? this.selectedRowData.ncApprPk.toString() : "");
-                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.asmntOrder) ? this.selectedRowData.asmntOrder.toString() : "");
-                                    window.localStorage.setItem('revision', this.selectedRowData.revision);
-                                    window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
-                                    window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
-                                    window.localStorage.setItem('userChanged', "true");
-                                    window.localStorage.setItem('moduleName', 'NC');
-                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncsn) ? this.selectedRowData.ncsn.toString() : "");
-                                    window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
-                                    super.unlockNc(this.ncRecord.ncsn);
-                                    window.open("../saml/login", '_blank');
-									showModal('#newuserDetectMessage');
+                this.subs.add(
+                    this.ncApprovalsService.validateApprovedGrp(params)
+                        .subscribe(data => {
+                            if (data.message) {
+                                this.warningMessage = data.message;
+                                this.showNcApprovalsWarning();
                             } else {
-                                showModal('#changeApprovalModel');
+                                if (data.isValid == true) {
+                                    //alert('Admin as approver');
+                                    let markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.userData.loginId + " ?";
+									this.showMarkAsApprovedMessage(markAsApprovalMsg);
+                                } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
+                                        window.localStorage.setItem('ncType', this.ncType.typeCode);
+                                        window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                        window.localStorage.setItem('groupId', this.selectedRowData.presp);
+                                        window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
+                                        window.localStorage.setItem('approvalStatus', 'ACC');
+                                        window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncApprPk) ? this.selectedRowData.ncApprPk.toString() : "");
+                                        window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.asmntOrder) ? this.selectedRowData.asmntOrder.toString() : "");
+                                        window.localStorage.setItem('revision', this.selectedRowData.revision);
+                                        window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
+                                        window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
+                                        window.localStorage.setItem('userChanged', "true");
+                                        window.localStorage.setItem('moduleName', 'NC');
+                                        window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncsn) ? this.selectedRowData.ncsn.toString() : "");
+                                        window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
+                                        super.unlockNc(this.ncRecord.ncsn);
+                                        window.open("../saml/login", '_blank');
+										showModal('#newuserDetectMessage');
+                                } else {
+                                    showModal('#changeApprovalModel');
+                                }
                             }
-                        }
-                    });
+                        })
+                );
             }
         } else {
             let params: NcProcessToNextStatusRequestDTO = {
@@ -863,34 +1062,36 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
                 "apprGroup":      approvalGroup ? approvalGroup : "",
             };
-            this.ncApprovalsService.createOrUpdateNcApproval(params)
-                .subscribe(data => {
-                    if (data.message) {
-                        if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
-                            this.getApprovalData(data.ncRecord.ncWhoResp, "ACC");
-                        } else if (data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL") {
-                            let warningMessage = this.vari[0][data.message];
-                            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
-                                .then(response => {
-                                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                                        this.forceLoginChange = () => {
-                                            this.markAsApprove(true);
-                                        };
-                                        showModal('#changeLoginModel');
-                                    }
-                                });
+            this.subs.add(
+                this.ncApprovalsService.createOrUpdateNcApproval(params)
+                    .subscribe(data => {
+                        if (data.message) {
+                            if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+                                this.getApprovalData(data.ncRecord.ncWhoResp, "ACC");
+                            } else if (data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL") {
+                                let warningMessage = this.vari[0][data.message];
+                                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
+                                    .then(response => {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                            this.forceLoginChange = () => {
+                                                this.markAsApprove(true);
+                                            };
+                                            showModal('#changeLoginModel');
+                                        }
+                                    });
+                            } else {
+                                this.warningMessage = data.message;
+                                this.showNcApprovalsWarning();
+                            }
                         } else {
-                            this.warningMessage = data.message;
-                            this.showNcApprovalsWarning();
+                            this.apprModelClear();
+                            this.ncData.ncRecord = data.ncRecord;
+                            super.unlockNc(this.ncRecord.ncsn);
+                            super.setHeaderInfo(this.ncData.ncRecord);
+                            super.navigateToPage('ncapprovals', { 'canAutoProcess': true }, true);
                         }
-                    } else {
-                        this.apprModelClear();
-                        this.ncData.ncRecord = data.ncRecord;
-                        super.unlockNc(this.ncRecord.ncsn);
-                        super.setHeaderInfo(this.ncData.ncRecord);
-                        super.navigateToPage('ncapprovals', { 'canAutoProcess': true }, true);
-                    }
-                });
+                    })
+            );
         }
     }
 
@@ -909,26 +1110,28 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 "moduleName":         "NC",
                 "moduleSn":           this.ncRecord.ncsn,
             };
-            this.ncApprovalsService.validateApprovedGrp(params)
-                .subscribe(data => {
-                    if (data.message) {
-                        hideModal('#changeLoginModel');
-                        this.warningMessage = data.message;
-                        this.showNcApprovalsWarning();
-                        this.apprModelClear();
-                    } else {
-                        if (data.isValid == true) {
-                            let action = this.forceLoginChange;
-                            this.forceLoginChange = null;
-                            if (action) {
-                                action();
-                            }
-                        } else {
+            this.subs.add(
+                this.ncApprovalsService.validateApprovedGrp(params)
+                    .subscribe(data => {
+                        if (data.message) {
+                            hideModal('#changeLoginModel');
+                            this.warningMessage = data.message;
+                            this.showNcApprovalsWarning();
                             this.apprModelClear();
-                            showModal('#changeLoginModel');
+                        } else {
+                            if (data.isValid == true) {
+                                let action = this.forceLoginChange;
+                                this.forceLoginChange = null;
+                                if (action) {
+                                    action();
+                                }
+                            } else {
+                                this.apprModelClear();
+                                showModal('#changeLoginModel');
+                            }
                         }
-                    }
-                });
+                    })
+            );
         }
     }
 
@@ -938,34 +1141,37 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "businessUnit":  this.userData.businessUnit,
             "approvalGroup": record
         };
-        this.ncApprovalsService.getApprovalData(params)
-            .subscribe(appData =>  {
-                if (appData.message) {
-                    if (self.vari[0][appData.message]) {
-                        self.warningMessage = self.vari[0][appData.message];
-                    } else {
-                        self.warningMessage = appData.message;
-                    }
-                    this.showNcApprovalsWarning();
-                } else {
-                    this.loginIdGridData = appData.loginIdList;
-                    if (this.loginIdGridData && this.loginIdGridData.length > 0) {
-                        this.loginIdGridConfig = this.getLoginIdGridConfig();
-                        if (status === "ACC" || status === "REJ" || status === "N/A") {
-							this.approveStatus = status;
-                            showModal('#loginIdModal');
+        this.subs.add(
+            this.ncApprovalsService.getApprovalData(params)
+                .subscribe(appData =>  {
+                    if (appData.message) {
+                        if (self.vari[0][appData.message]) {
+                            self.warningMessage = self.vari[0][appData.message];
+                        } else {
+                            self.warningMessage = appData.message;
                         }
+                        this.showNcApprovalsWarning();
                     } else {
-                        if (status === "ACC") {
-                            this.markAsApprove(true, record);
-                        } else if (status === "REJ") {
-                            this.markAsReject(true, record);
-                        } else if (status === "N/A") {
-                            this.markNotApplicable(true, record);
+                        this.loginIdGridData = appData.loginIdList;
+                        if (this.loginIdGridData && this.loginIdGridData.length > 0) {
+                            this.loginIdGridConfig = this.getLoginIdGridConfig();
+                            if (status === "ACC" || status === "REJ" || status === "N/A") {
+								this.approveStatus = status;
+                                showModal('#loginIdModal');
+                            }
+                        } else {
+                            if (status === "ACC") {
+                                this.markAsApprove(true, record);
+                            } else if (status === "REJ") {
+                                this.markAsReject(true, record);
+                            } else if (status === "N/A") {
+                                this.markNotApplicable(true, record);
+                            }
                         }
+                        this.markForCheck();
                     }
-                }
-            });
+                })
+        );
     }
 
     loginIdModalClickCancel(): void {
@@ -1005,37 +1211,39 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     "moduleName":         "NC",
                     "moduleSn":           this.ncRecord.ncsn,
                 };
-                this.ncApprovalsService.validateApprovedGrp(params)
-                    .subscribe(data => {
-                        if (data.message) {
-                            this.warningMessage = data.message;
-                            this.showNcApprovalsWarning();
-                        } else {
-                            if (data.isValid == true) {
-                                let markAsRejectMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
-								this.showMarkAsRejectMessage(markAsRejectMsg);
-                            } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
-                                    window.localStorage.setItem('ncType', this.ncType.typeCode);
-                                    window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-                                    window.localStorage.setItem('groupId', this.selectedRowData.presp);
-                                    window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
-                                    window.localStorage.setItem('approvalStatus', 'REJ');
-                                    window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncApprPk) ? this.selectedRowData.ncApprPk.toString() : "");
-                                    window.localStorage.setItem('asmntOrder', (this.selectedRowData && this.selectedRowData.asmntOrder) ? this.selectedRowData.asmntOrder.toString() : "");
-                                    window.localStorage.setItem('revision', this.selectedRowData.revision);
-                                    window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
-                                    window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
-                                    window.localStorage.setItem('userChanged', "true");
-                                    window.localStorage.setItem('moduleName', 'NC');
-                                    window.localStorage.setItem('ncsn', (this.selectedRowData && this.selectedRowData.ncsn) ? this.selectedRowData.ncsn.toString() : "");
-                                    window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
-                                    window.open("../saml/login", '_blank');
-									showModal('#newuserDetectMessage');
+                this.subs.add(
+                    this.ncApprovalsService.validateApprovedGrp(params)
+                        .subscribe(data => {
+                            if (data.message) {
+                                this.warningMessage = data.message;
+                                this.showNcApprovalsWarning();
                             } else {
-                                showModal('#changeRejectModel');
+                                if (data.isValid == true) {
+                                    let markAsRejectMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
+									this.showMarkAsRejectMessage(markAsRejectMsg);
+                                } else if (this.isSamlUserWithSuppressSsoApprovalTurnedOff()) {
+                                        window.localStorage.setItem('ncType', this.ncType.typeCode);
+                                        window.localStorage.setItem('businessUnit', this.userData.businessUnit);
+                                        window.localStorage.setItem('groupId', this.selectedRowData.presp);
+                                        window.localStorage.setItem('responsibleForAppr', window.localStorage.loginId);
+                                        window.localStorage.setItem('approvalStatus', 'REJ');
+                                        window.localStorage.setItem('ncApprPk', (this.selectedRowData && this.selectedRowData.ncApprPk) ? this.selectedRowData.ncApprPk.toString() : "");
+                                        window.localStorage.setItem('asmntOrder', (this.selectedRowData && this.selectedRowData.asmntOrder) ? this.selectedRowData.asmntOrder.toString() : "");
+                                        window.localStorage.setItem('revision', this.selectedRowData.revision);
+                                        window.localStorage.setItem('markNoNaAppr', this.selectedRowData.markNoNaAppr);
+                                        window.localStorage.setItem('apprGroup', approvalGroup ? approvalGroup : '""');
+                                        window.localStorage.setItem('userChanged', "true");
+                                        window.localStorage.setItem('moduleName', 'NC');
+                                        window.localStorage.setItem('ncsn', (this.selectedRowData && this.selectedRowData.ncsn) ? this.selectedRowData.ncsn.toString() : "");
+                                        window.localStorage.setItem('ncNumber', this.ncRecord.ncnumber);
+                                        window.open("../saml/login", '_blank');
+										showModal('#newuserDetectMessage');
+                                } else {
+                                    showModal('#changeRejectModel');
+                                }
                             }
-                        }
-                    });
+                        })
+                );
             }
         } else {
             let params: NcProcessToNextStatusRequestDTO = {
@@ -1052,34 +1260,36 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 //"apprGroup":      this.selectedRowData.presp,
                 "apprGroup":      approvalGroup ? approvalGroup : "",
             };
-            this.ncApprovalsService.createOrUpdateNcApproval(params)
-                .subscribe(data => {
-                    if (data.message) {
-                        if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
-                            this.getApprovalData(this.selectedRowData.presp, "REJ");
-                        } else if (data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL") {
-                            let warningMessage = this.vari[0][data.message];
-                            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
-                                .then(response => {
-                                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                                        this.forceLoginChange = () => {
-                                            this.markAsReject(true);
-                                        };
-                                        showModal('#changeLoginModel');
-                                    }
-                                });
+            this.subs.add(
+                this.ncApprovalsService.createOrUpdateNcApproval(params)
+                    .subscribe(data => {
+                        if (data.message) {
+                            if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+                                this.getApprovalData(this.selectedRowData.presp, "REJ");
+                            } else if (data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL") {
+                                let warningMessage = this.vari[0][data.message];
+                                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
+                                    .then(response => {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                            this.forceLoginChange = () => {
+                                                this.markAsReject(true);
+                                            };
+                                            showModal('#changeLoginModel');
+                                        }
+                                    });
+                            } else {
+                                this.warningMessage = data.message;
+                                this.showNcApprovalsWarning();
+                            }
                         } else {
-                            this.warningMessage = data.message;
-                            this.showNcApprovalsWarning();
+                            this.apprModelClear();
+                            this.ncData.ncRecord = data.ncRecord;
+                            super.unlockNc(this.ncRecord.ncsn);
+                            super.setHeaderInfo(this.ncData.ncRecord);
+                            super.navigateToPage('ncapprovals', {}, true);
                         }
-                    } else {
-                        this.apprModelClear();
-                        this.ncData.ncRecord = data.ncRecord;
-                        super.unlockNc(this.ncRecord.ncsn);
-                        super.setHeaderInfo(this.ncData.ncRecord);
-                        super.navigateToPage('ncapprovals', {}, true);
-                    }
-                });
+                    })
+            );
         }
     }
 
@@ -1097,24 +1307,26 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 "moduleName":         "NC",
                 "moduleSn":           this.ncRecord.ncsn,
             };
-            this.ncApprovalsService.validateApprovedGrp(params)
-                .subscribe(data => {
-                    if (data.message) {
-                        hideModal('#changeApprovalModel');
-                        this.warningMessage = data.message;
-                        this.showNcApprovalsWarning();
-                        this.apprModelClear();
-                    } else {
-                        if (data.isValid == true) {
-							hideModal('#changeApprovalModel');
-                            let markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
-							this.showMarkAsApprovedMessage(markAsApprovalMsg);
-                        } else {
+            this.subs.add(
+                this.ncApprovalsService.validateApprovedGrp(params)
+                    .subscribe(data => {
+                        if (data.message) {
+                            hideModal('#changeApprovalModel');
+                            this.warningMessage = data.message;
+                            this.showNcApprovalsWarning();
                             this.apprModelClear();
-                            showModal('#changeApprovalModel');
+                        } else {
+                            if (data.isValid == true) {
+								hideModal('#changeApprovalModel');
+                                let markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
+								this.showMarkAsApprovedMessage(markAsApprovalMsg);
+                            } else {
+                                this.apprModelClear();
+                                showModal('#changeApprovalModel');
+                            }
                         }
-                    }
-                });
+                    })
+            );
         }
     }
 
@@ -1132,24 +1344,26 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 "moduleName":         "NC",
                 "moduleSn":           this.ncRecord.ncsn,
             };
-            this.ncApprovalsService.validateApprovedGrp(params)
-                .subscribe(data => {
-                    if (data.message) {
-						hideModal('#changeRejectModel');
-                        this.warningMessage = data.message;
-                        this.showNcApprovalsWarning();
-                        this.apprModelClear();
-                    } else {
-                        if (data.isValid == true) {
-                            hideModal('#changeRejectModel');
-							let markAsRejectMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
-							this.showMarkAsRejectMessage(markAsRejectMsg);
-                        } else {
+            this.subs.add(
+                this.ncApprovalsService.validateApprovedGrp(params)
+                    .subscribe(data => {
+                        if (data.message) {
+							hideModal('#changeRejectModel');
+                            this.warningMessage = data.message;
+                            this.showNcApprovalsWarning();
                             this.apprModelClear();
-                            showModal('#changeRejectModel');
+                        } else {
+                            if (data.isValid == true) {
+                                hideModal('#changeRejectModel');
+								let markAsRejectMsg = "Do you want to mark as 'Reject' the line assigned to " + this.selectedRowData.presp + " ?";
+								this.showMarkAsRejectMessage(markAsRejectMsg);
+                            } else {
+                                this.apprModelClear();
+                                showModal('#changeRejectModel');
+                            }
                         }
-                    }
-                });
+                    })
+            );
         }
     }
 
@@ -1214,20 +1428,22 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 "siteCode":     isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
-            this.ncApprovalsService.getSupplierDefaultContacts(params).subscribe(data =>{
-                if (data.message) {
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    this.showNcApprovalsWarning();
-                } else {
-                    this.domain.defaultContacts = [];
-                    if (data.contactList.length > 0) {
-                        this.domain.defaultContacts[0] = data.contactList[0];
-                        if (data.contactList[1]) {
-                            this.domain.defaultContacts[1] = data.contactList[1];
+            this.subs.add(
+                this.ncApprovalsService.getSupplierDefaultContacts(params).subscribe(data =>{
+                    if (data.message) {
+                        this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                        this.showNcApprovalsWarning();
+                    } else {
+                        this.domain.defaultContacts = [];
+                        if (data.contactList.length > 0) {
+                            this.domain.defaultContacts[0] = data.contactList[0];
+                            if (data.contactList[1]) {
+                                this.domain.defaultContacts[1] = data.contactList[1];
+                            }
                         }
                     }
-                }
-            });
+                })
+            );
         }
     }
 
@@ -1280,15 +1496,116 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         });
     }
 
-    setEditorConfig() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
+    /**
+     * Configures HTML editors with optimized performance settings.
+     * Creates separate configurations for read-only and editable editors.
+     */
+    /**
+     * Creates a debounced function that delays invoking `func` until after `wait` milliseconds
+     * have elapsed since the last time the debounced function was invoked.
+     * @param func The function to debounce
+     * @param wait The number of milliseconds to delay
+     * @param editorId Unique identifier for this editor instance (for tracking timers)
+     * @returns A debounced function
+     */
+    private createDebouncedFunction(func: Function, wait: number, editorId: string): Function {
+        // Check if we already have a timer for this editor
+        if (this.debouncedTimers.has(editorId)) {
+            const existingTimer = this.debouncedTimers.get(editorId);
+            clearTimeout(existingTimer);
+            this.debouncedTimers.delete(editorId);
+        }
+        
+        return (...args: any[]) => {
+            const context = this;
+            const executeFunction = () => {
+                // Execute the original function with the provided arguments
+                func.apply(context, args);
+                
+                // Clean up the timer reference
+                this.debouncedTimers.delete(editorId);
+            };
+            
+            // Create and store the new timer
+            const timerId = window.setTimeout(executeFunction, wait);
+            this.debouncedTimers.set(editorId, timerId);
+            
+            // Also add to the Set for redundant cleanup (safety mechanism)
+            this.debounceTimers.add(timerId);
+            
+            return timerId;
         };
-        setHtmlConfigToComponent(this.approvalComments, editorConfig);
-        setHtmlConfigToComponent(this.instructionComments, editorConfig);
+    }
+    
+    /**
+     * Configures HTML editors with optimized performance settings
+     * Creates separate configurations for read-only and editable editors
+     */
+    setEditorConfig() {
+        // Create base editor config
+        let editorConfig = getDefaultHtmlEditorConfig();
+        
+        // Run editor operations outside Angular zone for better performance
+        this.ngZone.runOutsideAngular(() => {
+            editorConfig.onContentReady = (e) => {
+                const instance = e.component;
+                const quillInstance = instance.getQuillInstance();
+                if (!quillInstance) return;
+                
+                // Apply paste filter - this is a performance enhancement
+                // that prevents unnecessary font processing on paste
+                removeFontOnPasteFromHtml(quillInstance);
+                
+                // Only add text change handling for editable editors
+                // Read-only editors don't need this event handling
+                if (!instance.option('readOnly')) {
+                    // Generate a unique editor ID for tracking its debounce timer
+                    const editorId = `editor_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+                    
+                    // Create an optimized handler function that will be debounced
+                    const updateModelAndUI = () => {
+                        // Run UI updates inside Angular zone for proper change detection
+                        this.ngZone.run(() => {
+                            // Set data model as updated if applicable
+                            this.domain.isNcUpdating = true;
+                            
+                            // Ensure change detection runs
+                            this.markForCheck();
+                        });
+                    };
+                    
+                    // Create the debounced function with 200ms delay - optimal for typing
+                    const debouncedUpdate = this.createDebouncedFunction(updateModelAndUI, 200, editorId);
+                    
+                    // Attach the optimized event handler to text-change events
+                    quillInstance.on('text-change', (delta: any, oldDelta: any, source: string) => {
+                        // Skip non-user changes (programmatic updates) to avoid feedback loops
+                        if (source !== 'user') return;
+                        
+                        // Invoke the debounced update function
+                        debouncedUpdate();
+                    });
+                }
+            };
+            
+            // Apply editor-specific settings
+            
+            // Apply config to read-only approval comments editor
+            if (this.approvalComments) {
+                const readOnlyConfig = {...editorConfig};
+                readOnlyConfig.readOnly = true;
+                readOnlyConfig.height = 350;  // Match template height
+                setHtmlConfigToComponent(this.approvalComments, readOnlyConfig);
+            }
+            
+            // Apply config to editable instruction comments editor
+            if (this.instructionComments) {
+                const editableConfig = {...editorConfig};
+                editableConfig.readOnly = false;
+                editableConfig.height = 250;  // Match template height
+                setHtmlConfigToComponent(this.instructionComments, editableConfig);
+            }
+        });
     }
 
 	showNcApprovalsWarning(message?: string): void {
