@@ -59,7 +59,7 @@ public class RecordLockingController {
                     String businessUnit = req.getBusinessUnit();
                     response = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit, false);
                     if (response.isSuccess()) {
-                        pushNotificationService.publish(req.getModuleCode() + req.getLockSN() + req.getBusinessUnit(), response.getLockStatus());
+                        pushNotificationService.publish(req.getModuleCode(), req.getLockSN(), req.getBusinessUnit(), response.getLockStatus());
                     }
                 }
             }else{
@@ -261,7 +261,7 @@ public class RecordLockingController {
                 if (request != null && request.validate()) {
                     response = recordLockingService.updateRecordLockWithNewSession(request);
                     if (response.isSuccess()) {
-                        pushNotificationService.publish(request.getModuleCode() + request.getLockSN() + request.getBusinessUnit(), response.getLockStatus());
+                        pushNotificationService.publish(request.getModuleCode(), request.getLockSN(), request.getBusinessUnit(), response.getLockStatus());
                     }
                 }
             }else{
