@@ -1,0 +1,289 @@
+// Lock Protection Styles
+// These styles provide visual feedback for protected form elements
+
+.tip-lock-protected {
+  position: relative;
+  
+  // Base protection styling
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(108, 117, 125, 0.1);
+    border: 1px dashed #6c757d;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  // Lock icon overlay
+  &::after {
+    content: '\f023'; // FontAwesome lock icon
+    font-family: 'Font Awesome 5 Free', 'Font Awesome 5 Pro', 'FontAwesome';
+    font-weight: 900;
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    color: #dc3545;
+    font-size: 0.875rem;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover {
+    &::before,
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+// Disabled protection mode
+.tip-lock-protected-disabled {
+  background-color: #e9ecef !important;
+  color: #6c757d !important;
+  cursor: not-allowed !important;
+  opacity: 0.65;
+
+  &::before {
+    background: rgba(220, 53, 69, 0.1);
+    border-color: #dc3545;
+  }
+}
+
+// Read-only protection mode
+.tip-lock-protected-readonly {
+  background-color: #f8f9fa !important;
+  color: #495057 !important;
+  cursor: not-allowed !important;
+
+  &::before {
+    background: rgba(255, 193, 7, 0.1);
+    border-color: #ffc107;
+  }
+
+  &::after {
+    color: #ffc107;
+  }
+}
+
+// Hidden protection mode
+.tip-lock-protected-hidden {
+  display: none !important;
+}
+
+// Form-level readonly styling
+.tip-lock-readonly {
+  position: relative;
+  
+  &::before {
+    content: 'This record is locked by another user';
+    position: absolute;
+    top: -2rem;
+    left: 0;
+    right: 0;
+    background: rgba(220, 53, 69, 0.1);
+    border: 1px solid #dc3545;
+    border-radius: 0.375rem;
+    padding: 0.5rem 1rem;
+    color: #721c24;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+    z-index: 10;
+  }
+
+  // Darken all form controls
+  input,
+  textarea,
+  select,
+  button {
+    background-color: #e9ecef !important;
+    color: #6c757d !important;
+    cursor: not-allowed !important;
+    opacity: 0.65;
+  }
+
+  // Special styling for buttons
+  button,
+  .btn {
+    pointer-events: none;
+    
+    &:not(.tip-lock-allowed) {
+      background-color: #6c757d !important;
+      border-color: #6c757d !important;
+    }
+  }
+
+  // Allow certain buttons to remain active (like Cancel, Help, etc.)
+  .tip-lock-allowed {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+  }
+}
+
+// Specific styling for different input types
+input.tip-lock-protected {
+  &[type="text"],
+  &[type="email"],
+  &[type="password"],
+  &[type="number"],
+  &[type="tel"],
+  &[type="url"] {
+    padding-right: 2rem; // Make room for lock icon
+  }
+}
+
+select.tip-lock-protected {
+  padding-right: 2.5rem; // Account for dropdown arrow + lock icon
+}
+
+textarea.tip-lock-protected {
+  &::after {
+    top: 0.5rem;
+    right: 0.5rem;
+    transform: none;
+  }
+}
+
+// Button-specific protection styling
+button.tip-lock-protected,
+.btn.tip-lock-protected {
+  &::after {
+    right: 0.25rem;
+    font-size: 0.75rem;
+  }
+  
+  &.btn-sm::after {
+    font-size: 0.6875rem;
+  }
+  
+  &.btn-lg::after {
+    font-size: 1rem;
+  }
+}
+
+// Checkbox and radio protection
+input[type="checkbox"].tip-lock-protected,
+input[type="radio"].tip-lock-protected {
+  &::after {
+    top: 0;
+    right: -1.5rem;
+    transform: none;
+    font-size: 0.75rem;
+  }
+}
+
+// File input protection
+input[type="file"].tip-lock-protected {
+  &::after {
+    right: 1rem;
+  }
+}
+
+// Range input protection
+input[type="range"].tip-lock-protected {
+  &::after {
+    top: -1.5rem;
+    right: 0;
+    transform: none;
+  }
+}
+
+// DevExtreme component protection
+.dx-texteditor.tip-lock-protected {
+  .dx-texteditor-input {
+    background-color: #e9ecef !important;
+    color: #6c757d !important;
+  }
+  
+  &::after {
+    right: 2rem; // Account for DevExtreme styling
+  }
+}
+
+.dx-selectbox.tip-lock-protected,
+.dx-lookup.tip-lock-protected {
+  &::after {
+    right: 2.5rem; // Account for dropdown button
+  }
+}
+
+// Animation for lock state changes
+.tip-lock-protected {
+  transition: all 0.3s ease;
+}
+
+// High contrast mode
+@media (prefers-contrast: high) {
+  .tip-lock-protected {
+    &::before {
+      border-width: 2px;
+      border-style: solid;
+    }
+    
+    &::after {
+      text-shadow: 0 0 2px white;
+    }
+  }
+  
+  .tip-lock-protected-disabled::before {
+    background: rgba(220, 53, 69, 0.3);
+  }
+  
+  .tip-lock-protected-readonly::before {
+    background: rgba(255, 193, 7, 0.3);
+  }
+}
+
+// Reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .tip-lock-protected,
+  .tip-lock-protected::before,
+  .tip-lock-protected::after {
+    transition: none;
+  }
+}
+
+// Print styles
+@media print {
+  .tip-lock-protected::before,
+  .tip-lock-protected::after,
+  .tip-lock-readonly::before {
+    display: none;
+  }
+  
+  .tip-lock-protected-hidden {
+    display: block !important;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 576px) {
+  .tip-lock-protected::after {
+    font-size: 0.75rem;
+  }
+  
+  input.tip-lock-protected {
+    &[type="text"],
+    &[type="email"],
+    &[type="password"],
+    &[type="number"],
+    &[type="tel"],
+    &[type="url"] {
+      padding-right: 1.75rem;
+    }
+  }
+  
+  select.tip-lock-protected {
+    padding-right: 2.25rem;
+  }
+}

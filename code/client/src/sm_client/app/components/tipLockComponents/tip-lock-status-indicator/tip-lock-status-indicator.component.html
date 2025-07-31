@@ -1,0 +1,70 @@
+<div class="tip-lock-indicator-container" *ngIf="isVisible">
+  <div 
+    [class]="getIndicatorClass()"
+    [title]="tooltipText"
+    (click)="onIndicatorClick()"
+    [attr.role]="config.showDetails ? 'button' : null"
+    [attr.tabindex]="config.showDetails ? '0' : null"
+    [attr.aria-label]="tooltipText">
+    
+    <!-- Icon -->
+    <i [class]="getIconClass()" aria-hidden="true"></i>
+    
+    <!-- Lock message -->
+    <span class="tip-lock-indicator__message" *ngIf="lockMessage && !config.compact">
+      {{ lockMessage }}
+    </span>
+
+    <!-- Compact message -->
+    <span class="tip-lock-indicator__message--compact" *ngIf="lockMessage && config.compact">
+      {{ lockMessage }}
+    </span>
+
+    <!-- Timestamp (if enabled and available) -->
+    <small class="tip-lock-indicator__timestamp" *ngIf="config.showTimestamp && lockStatus?.lockDate && config.showDetails">
+      {{ lockStatus.lockDate | date:'short' }}
+    </small>
+
+    <!-- Connection status indicator -->
+    <span class="tip-lock-indicator__connection-status" 
+          *ngIf="!isConnected"
+          title="Connection to server lost">
+      <i class="fa fa-wifi text-warning" aria-hidden="true"></i>
+    </span>
+  </div>
+
+  <!-- Detailed info panel (expandable) -->
+  <div class="tip-lock-indicator__details" 
+       *ngIf="config.showDetails && isLocked && lockStatus"
+       [class.tip-lock-indicator__details--visible]="config.showDetails">
+    
+    <div class="tip-lock-indicator__details-content">
+      <div class="tip-lock-indicator__user-info">
+        <strong>{{ isLockedByCurrentUser ? 'You are editing' : 'Locked by' }}:</strong>
+        <span class="tip-lock-indicator__user-name">
+          {{ lockStatus.lockedByName || lockStatus.lockedBy }}
+        </span>
+      </div>
+      
+      <div class="tip-lock-indicator__lock-info" *ngIf="lockStatus.lockDate">
+        <strong>Since:</strong>
+        <span class="tip-lock-indicator__lock-date">
+          {{ lockStatus.lockDate | date:'medium' }}
+        </span>
+      </div>
+
+      <div class="tip-lock-indicator__record-info">
+        <small class="text-muted">
+          {{ config.moduleCode }} Record: {{ config.recordId }}
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Accessibility live region for screen readers -->
+<div class="sr-only" 
+     [attr.aria-live]="isLocked ? 'polite' : 'off'"
+     [attr.aria-atomic]="true">
+  {{ tooltipText }}
+</div>

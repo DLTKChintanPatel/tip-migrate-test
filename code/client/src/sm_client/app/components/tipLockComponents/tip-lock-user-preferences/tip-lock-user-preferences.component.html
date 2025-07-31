@@ -1,0 +1,372 @@
+<!-- Modal Version -->
+<div class="modal fade" 
+     [class.show]="isVisible && showAsModal" 
+     [style.display]="(isVisible && showAsModal) ? 'block' : 'none'"
+     tabindex="-1" 
+     role="dialog" 
+     aria-labelledby="preferencesModalTitle"
+     (keydown)="onModalKeydown($event)"
+     *ngIf="showAsModal">
+  
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      
+      <div class="modal-header">
+        <h4 class="modal-title" id="preferencesModalTitle">
+          <i class="fa fa-cog" aria-hidden="true"></i>
+          Lock Management Preferences
+        </h4>
+        <button type="button" 
+                class="btn-close" 
+                aria-label="Close"
+                (click)="cancelChanges()">
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <tip-lock-user-preferences-content 
+          [workingPreferences]="workingPreferences"
+          [positionOptions]="positionOptions"
+          [refreshIntervalOptions]="refreshIntervalOptions"
+          [autoSaveIntervalOptions]="autoSaveIntervalOptions"
+          [timeoutWarningOptions]="timeoutWarningOptions"
+          [dismissalBehaviorOptions]="dismissalBehaviorOptions"
+          (onPreferenceChange)="onPreferenceChange()"
+          (onTestAudio)="testAudioNotification()">
+        </tip-lock-user-preferences-content>
+      </div>
+      
+      <div class="modal-footer">
+        <div class="tip-lock-preferences__actions">
+          <button type="button" 
+                  class="btn btn-outline-secondary"
+                  (click)="resetToDefaults()">
+            <i class="fa fa-undo" aria-hidden="true"></i>
+            Reset to Defaults
+          </button>
+          
+          <div class="tip-lock-preferences__primary-actions">
+            <button type="button" 
+                    class="btn btn-secondary"
+                    (click)="cancelChanges()">
+              Cancel
+            </button>
+            
+            <button type="button" 
+                    class="btn btn-primary"
+                    [disabled]="!hasUnsavedChanges"
+                    (click)="savePreferences()">
+              <i class="fa fa-save" aria-hidden="true"></i>
+              Save Preferences
+            </button>
+          </div>
+        </div>
+        
+        <div class="tip-lock-preferences__shortcuts">
+          <small class="text-muted">
+            <kbd>Ctrl+S</kbd> Save • <kbd>Ctrl+Enter</kbd> Save • <kbd>Esc</kbd> Cancel
+          </small>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<!-- Modal Backdrop -->
+<div class="modal-backdrop fade" 
+     [class.show]="isVisible && showAsModal" 
+     [style.display]="(isVisible && showAsModal) ? 'block' : 'none'"
+     (click)="onModalBackdropClick($event)"
+     *ngIf="showAsModal">
+</div>
+
+<!-- Inline Version -->
+<div class="tip-lock-preferences" 
+     *ngIf="!showAsModal && isVisible">
+  
+  <div class="tip-lock-preferences__header">
+    <h4>
+      <i class="fa fa-cog" aria-hidden="true"></i>
+      Lock Management Preferences
+    </h4>
+  </div>
+  
+  <div class="tip-lock-preferences__content">
+    <tip-lock-user-preferences-content 
+      [workingPreferences]="workingPreferences"
+      [positionOptions]="positionOptions"
+      [refreshIntervalOptions]="refreshIntervalOptions"
+      [autoSaveIntervalOptions]="autoSaveIntervalOptions"
+      [timeoutWarningOptions]="timeoutWarningOptions"
+      [dismissalBehaviorOptions]="dismissalBehaviorOptions"
+      (onPreferenceChange)="onPreferenceChange()"
+      (onTestAudio)="testAudioNotification()">
+    </tip-lock-user-preferences-content>
+  </div>
+  
+  <div class="tip-lock-preferences__footer">
+    <div class="tip-lock-preferences__actions">
+      <button type="button" 
+              class="btn btn-outline-secondary"
+              (click)="resetToDefaults()">
+        <i class="fa fa-undo" aria-hidden="true"></i>
+        Reset to Defaults
+      </button>
+      
+      <div class="tip-lock-preferences__primary-actions">
+        <button type="button" 
+                class="btn btn-secondary"
+                (click)="cancelChanges()">
+          Cancel
+        </button>
+        
+        <button type="button" 
+                class="btn btn-primary"
+                [disabled]="!hasUnsavedChanges"
+                (click)="savePreferences()">
+          <i class="fa fa-save" aria-hidden="true"></i>
+          Save Preferences
+        </button>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+<!-- Preferences Content Component -->
+<ng-template #preferencesContent>
+  <div class="tip-lock-preferences__sections">
+    
+    <!-- Display Settings -->
+    <div class="tip-lock-preferences__section">
+      <h5 class="tip-lock-preferences__section-title">
+        <i class="fa fa-eye" aria-hidden="true"></i>
+        Display Settings
+      </h5>
+      
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="form-check form-switch">
+            <input class="form-check-input" 
+                   type="checkbox" 
+                   id="showLockIndicators"
+                   [(ngModel)]="workingPreferences.showLockIndicators"
+                   (change)="onPreferenceChange()">
+            <label class="form-check-label" for="showLockIndicators">
+              Show lock status indicators
+            </label>
+          </div>
+          <small class="form-text text-muted">
+            Display visual indicators when records are locked
+          </small>
+        </div>
+        
+        <div class="col-md-6">
+          <label for="lockIndicatorPosition" class="form-label">Indicator Position</label>
+          <select class="form-select" 
+                  id="lockIndicatorPosition"
+                  [(ngModel)]="workingPreferences.lockIndicatorPosition"
+                  (change)="onPreferenceChange()"
+                  [disabled]="!workingPreferences.showLockIndicators">
+            <option *ngFor="let option of positionOptions" [value]="option.value">
+              {{ option.label }}
+            </option>
+          </select>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="form-check form-switch">
+            <input class="form-check-input" 
+                   type="checkbox" 
+                   id="showLockDuration"
+                   [(ngModel)]="workingPreferences.showLockDuration"
+                   (change)="onPreferenceChange()">
+            <label class="form-check-label" for="showLockDuration">
+              Show lock duration
+            </label>
+          </div>
+          <small class="form-text text-muted">
+            Display how long a record has been locked
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Settings -->
+    <div class="tip-lock-preferences__section">
+      <h5 class="tip-lock-preferences__section-title">
+        <i class="fa fa-bell" aria-hidden="true"></i>
+        Notification Settings
+      </h5>
+      
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="form-check form-switch">
+            <input class="form-check-input" 
+                   type="checkbox" 
+                   id="enableConflictWarnings"
+                   [(ngModel)]="workingPreferences.enableConflictWarnings"
+                   (change)="onPreferenceChange()">
+            <label class="form-check-label" for="enableConflictWarnings">
+              Enable conflict warnings
+            </label>
+          </div>
+          <small class="form-text text-muted">
+            Show warnings when conflicts are detected
+          </small>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="form-check form-switch">
+            <input class="form-check-input" 
+                   type="checkbox" 
+                   id="enableAudioNotifications"
+                   [(ngModel)]="workingPreferences.enableAudioNotifications"
+                   (change)="onPreferenceChange()">
+            <label class="form-check-label" for="enableAudioNotifications">
+              Enable audio notifications
+              <button type="button" 
+                      class="btn btn-link btn-sm p-0 ms-1"
+                      (click)="testAudioNotification()"
+                      [disabled]="!workingPreferences.enableAudioNotifications"
+                      title="Test audio notification">
+                <i class="fa fa-volume-up" aria-hidden="true"></i>
+              </button>
+            </label>
+          </div>
+          <small class="form-text text-muted">
+            Play sounds for lock-related events
+          </small>
+        </div>
+        
+        <div class="col-md-6">
+          <label for="warningDismissalBehavior" class="form-label">Warning Dismissal</label>
+          <select class="form-select" 
+                  id="warningDismissalBehavior"
+                  [(ngModel)]="workingPreferences.warningDismissalBehavior"
+                  (change)="onPreferenceChange()">
+            <option *ngFor="let option of dismissalBehaviorOptions" [value]="option.value">
+              {{ option.label }}
+            </option>
+          </select>
+          <small class="form-text text-muted">
+            How to handle "don't show again" preferences
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timing Settings -->
+    <div class="tip-lock-preferences__section">
+      <h5 class="tip-lock-preferences__section-title">
+        <i class="fa fa-clock-o" aria-hidden="true"></i>
+        Timing Settings
+      </h5>
+      
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="autoRefreshInterval" class="form-label">Auto-refresh Interval</label>
+          <select class="form-select" 
+                  id="autoRefreshInterval"
+                  [(ngModel)]="workingPreferences.autoRefreshInterval"
+                  (change)="onPreferenceChange()">
+            <option *ngFor="let option of refreshIntervalOptions" [value]="option.value">
+              {{ option.label }}
+            </option>
+          </select>
+          <small class="form-text text-muted">
+            How often to check for lock status updates
+          </small>
+        </div>
+        
+        <div class="col-md-6">
+          <label for="autoSaveInterval" class="form-label">Auto-save Interval</label>
+          <select class="form-select" 
+                  id="autoSaveInterval"
+                  [(ngModel)]="workingPreferences.autoSaveInterval"
+                  (change)="onPreferenceChange()">
+            <option *ngFor="let option of autoSaveIntervalOptions" [value]="option.value">
+              {{ option.label }}
+            </option>
+          </select>
+          <small class="form-text text-muted">
+            How often to automatically save your work
+          </small>
+        </div>
+        
+        <div class="col-md-6">
+          <label for="lockTimeoutWarning" class="form-label">Lock Timeout Warning</label>
+          <select class="form-select" 
+                  id="lockTimeoutWarning"
+                  [(ngModel)]="workingPreferences.lockTimeoutWarning"
+                  (change)="onPreferenceChange()">
+            <option *ngFor="let option of timeoutWarningOptions" [value]="option.value">
+              {{ option.label }}
+            </option>
+          </select>
+          <small class="form-text text-muted">
+            When to warn before your lock expires
+          </small>
+        </div>
+        
+        <div class="col-md-6">
+          <label for="maxConcurrentLocks" class="form-label">Max Concurrent Locks</label>
+          <input type="number" 
+                 class="form-control" 
+                 id="maxConcurrentLocks"
+                 [(ngModel)]="workingPreferences.maxConcurrentLocks"
+                 (change)="onPreferenceChange()"
+                 min="1" 
+                 max="20">
+          <small class="form-text text-muted">
+            Maximum number of records you can lock simultaneously
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preview -->
+    <div class="tip-lock-preferences__section">
+      <h5 class="tip-lock-preferences__section-title">
+        <i class="fa fa-eye" aria-hidden="true"></i>
+        Preview
+      </h5>
+      
+      <div class="tip-lock-preferences__preview">
+        <div class="alert alert-info">
+          <strong>Current Settings:</strong>
+          <br>
+          {{ getPreferencesPreview() }}
+        </div>
+        
+        <!-- Mock lock indicator preview -->
+        <div class="tip-lock-preferences__preview-container" 
+             *ngIf="workingPreferences.showLockIndicators">
+          <div class="tip-lock-preferences__preview-form">
+            <h6>Sample Form</h6>
+            <div class="form-group mb-2">
+              <label class="form-label">Sample Field</label>
+              <input type="text" class="form-control" value="Sample data" readonly>
+            </div>
+            
+            <!-- Preview lock indicator -->
+            <div [class]="'tip-lock-indicator tip-lock-indicator--' + workingPreferences.lockIndicatorPosition + ' tip-lock-indicator--locked-by-user'">
+              <i class="fa fa-lock text-success" aria-hidden="true"></i>
+              <span class="tip-lock-indicator__message">Locked by You</span>
+              <small class="tip-lock-indicator__timestamp" *ngIf="workingPreferences.showLockDuration">
+                2m 15s
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ng-template>
+
+<!-- Use the template for content -->
+<div class="tip-lock-preferences__content" *ngIf="isVisible">
+  <ng-container *ngTemplateOutlet="preferencesContent"></ng-container>
+</div>
