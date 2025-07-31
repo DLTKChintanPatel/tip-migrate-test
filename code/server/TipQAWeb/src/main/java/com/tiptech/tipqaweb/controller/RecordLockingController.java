@@ -15,6 +15,7 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UnlockRecordLockRequestDTO;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.tipqaweb.service.RedisRecordLockingService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +42,9 @@ public class RecordLockingController {
     @Autowired
     private PushNotificationService pushNotificationService;
 
+    @Autowired(required = false)
+    private RedisRecordLockingService redisRecordLockingService;
+
     @Autowired
     private HttpSession httpSession;
 
@@ -59,6 +63,10 @@ public class RecordLockingController {
                     String businessUnit = req.getBusinessUnit();
                     response = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit, false);
                     if (response.isSuccess()) {
+                        // Publish to both Redis (if available) and WebSocket
+                        if (redisRecordLockingService != null && redisRecordLockingService.isHealthy()) {
+                            redisRecordLockingService.publishLockEvent(moduleCode, lockSN, businessUnit, response.getLockStatus());
+                        }
                         pushNotificationService.publish(req.getModuleCode() + req.getLockSN() + req.getBusinessUnit(), response.getLockStatus());
                     }
                 }
@@ -261,6 +269,10 @@ public class RecordLockingController {
                 if (request != null && request.validate()) {
                     response = recordLockingService.updateRecordLockWithNewSession(request);
                     if (response.isSuccess()) {
+                        // Publish to both Redis (if available) and WebSocket
+                        if (redisRecordLockingService != null && redisRecordLockingService.isHealthy()) {
+                            redisRecordLockingService.publishLockEvent(request.getModuleCode(), request.getLockSN(), request.getBusinessUnit(), response.getLockStatus());
+                        }
                         pushNotificationService.publish(request.getModuleCode() + request.getLockSN() + request.getBusinessUnit(), response.getLockStatus());
                     }
                 }
