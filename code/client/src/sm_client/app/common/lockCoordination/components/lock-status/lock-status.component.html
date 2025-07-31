@@ -1,0 +1,159 @@
+<!-- Inline Status Display -->
+<div *ngIf="inline" class="lock-status-inline">
+  <ng-container *ngIf="lockState$ | async as lockState; else noLockState">
+    <span class="lock-indicator" [class]="getStatusBadgeClass(lockState.lockStatus)">
+      <i class="fa" [ngClass]="getLockStatusIcon(lockState.lockStatus)"></i>
+      {{ getLockStatusText(lockState.lockStatus) }}
+    </span>
+    
+    <span *ngIf="lockState.lockStatus === LockStatus.LOCKED && lockState.lockHolder" 
+          class="lock-holder text-muted small">
+      by {{ lockState.lockHolder }}
+    </span>
+  </ng-container>
+  
+  <ng-template #noLockState>
+    <span class="lock-indicator badge-light">
+      <i class="fa fa-unlock text-success"></i>
+      Available
+    </span>
+  </ng-template>
+</div>
+
+<!-- Detailed Status Panel -->
+<div *ngIf="!inline" class="lock-status-panel">
+  <div class="status-header">
+    <h5 class="mb-0">
+      <i class="fa fa-shield"></i>
+      Lock Status
+      <span *ngIf="recordId && recordType" class="record-info text-muted small">
+        ({{ recordType }}:{{ recordId }})
+      </span>
+    </h5>
+  </div>
+
+  <div class="status-content">
+    <!-- Record Lock Status -->
+    <div *ngIf="recordId && recordType" class="record-status mb-3">
+      <div class="status-item">
+        <ng-container *ngIf="lockState$ | async as lockState; else noRecordLock">
+          <div class="status-row">
+            <span class="status-label">Status:</span>
+            <span class="status-value">
+              <span class="badge" [class]="getStatusBadgeClass(lockState.lockStatus)">
+                <i class="fa" [ngClass]="getLockStatusIcon(lockState.lockStatus)"></i>
+                {{ getLockStatusText(lockState.lockStatus) }}
+              </span>
+            </span>
+          </div>
+
+          <div class="status-row" *ngIf="lockState.lockHolder">
+            <span class="status-label">Lock Holder:</span>
+            <span class="status-value">{{ lockState.lockHolder }}</span>
+          </div>
+
+          <div class="status-row" *ngIf="lockState.lockTimestamp">
+            <span class="status-label">Locked Since:</span>
+            <span class="status-value">
+              {{ formatTimestamp(lockState.lockTimestamp) }}
+              <small class="text-muted">({{ getLockDuration(lockState) }})</small>
+            </span>
+          </div>
+
+          <div class="status-row" *ngIf="lockState.version">
+            <span class="status-label">Version:</span>
+            <span class="status-value">{{ lockState.version }}</span>
+          </div>
+
+          <!-- Lock Expiry Warning -->
+          <div *ngIf="isLockExpiringSoon(lockState)" class="alert alert-warning small mt-2">
+            <i class="fa fa-clock-o"></i>
+            Lock expires soon. Consider extending or saving your changes.
+          </div>
+
+          <!-- Lock Actions -->
+          <div class="lock-actions mt-2" *ngIf="isLockedByCurrentUser$ | async">
+            <button 
+              class="btn btn-sm btn-outline-primary me-2" 
+              (click)="extendLock()"
+              title="Extend lock timeout">
+              <i class="fa fa-clock-o"></i>
+              Extend
+            </button>
+            <button 
+              class="btn btn-sm btn-outline-secondary" 
+              (click)="releaseLock()"
+              title="Release lock">
+              <i class="fa fa-unlock"></i>
+              Release
+            </button>
+          </div>
+        </ng-container>
+
+        <ng-template #noRecordLock>
+          <div class="status-row">
+            <span class="status-label">Status:</span>
+            <span class="status-value">
+              <span class="badge badge-success">
+                <i class="fa fa-unlock text-success"></i>
+                Available
+              </span>
+            </span>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Global System Status -->
+    <div class="system-status">
+      <h6 class="mb-2">
+        <i class="fa fa-cog"></i>
+        System Status
+      </h6>
+
+      <div class="status-item">
+        <div class="status-row">
+          <span class="status-label">Connection:</span>
+          <span class="status-value" *ngIf="connectionStatus$ | async as connectionStatus">
+            <i class="fa" [ngClass]="getConnectionStatusIcon(connectionStatus)"></i>
+            {{ getConnectionStatusText(connectionStatus) }}
+          </span>
+        </div>
+
+        <div class="status-row">
+          <span class="status-label">Sync Status:</span>
+          <span class="status-value" *ngIf="syncStatus$ | async as syncStatus">
+            <i class="fa" [ngClass]="getSyncStatusIcon(syncStatus)"></i>
+            {{ getSyncStatusText(syncStatus) }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed Information (if enabled) -->
+    <div *ngIf="showDetails" class="detailed-info mt-3">
+      <h6 class="mb-2">
+        <i class="fa fa-info-circle"></i>
+        Details
+      </h6>
+      
+      <div class="details-content">
+        <ng-container *ngIf="lockState$ | async as lockState">
+          <div class="detail-item">
+            <strong>Session ID:</strong> {{ lockState.lockHolderSessionId }}
+          </div>
+          <div class="detail-item" *ngIf="lockState.lastModified">
+            <strong>Last Modified:</strong> {{ formatTimestamp(lockState.lastModified) }}
+          </div>
+          <div class="detail-item" *ngIf="lockState.conflictResolution">
+            <strong>Conflict Resolution:</strong> 
+            {{ lockState.conflictResolution.strategy }}
+            <small class="text-muted">
+              by {{ lockState.conflictResolution.resolvedBy }}
+            </small>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

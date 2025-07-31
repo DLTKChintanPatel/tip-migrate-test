@@ -35,6 +35,7 @@ import { GtNotificationTemplateModule } from './components/gageAndTool/common/gt
 import { createCustomElement } from '@angular/elements';
 import { SpecInstWithDataSegmentsComponent } from './components/tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.component';
 import { MotdPopUpModule } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.module';
+import { LockCoordinationModule } from './common/lockCoordination/lock-coordination.module';
 
 @NgModule({ 
     bootstrap: [AppComponent],
@@ -61,6 +62,7 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
         AppStateModule,
         GtNotificationTemplateModule,
         MotdPopUpModule,
+        LockCoordinationModule,
         ModalModule.forRoot(),
         UIRouterModule.forRoot({
             states: [
