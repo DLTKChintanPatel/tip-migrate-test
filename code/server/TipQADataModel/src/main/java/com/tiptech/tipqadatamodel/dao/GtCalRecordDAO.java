@@ -125,4 +125,29 @@ public class GtCalRecordDAO extends BaseDAO{
         List<GtCritRequiredTools> response = queryList(GtCritRequiredTools.class, conditions);
         return response;
     }
+    
+    // RECONCILIATION: Get latest calibration record for a tool number
+    public GtCalRecord getLatestGtCalRecord(String businessUnit, String toolNum) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", toolNum));
+        
+        // Get all calibration records for this tool and find the latest one
+        List<GtCalRecord> calRecords = queryList(GtCalRecord.class, conditions);
+        
+        if (calRecords != null && !calRecords.isEmpty()) {
+            // Find the record with the highest GTSN (latest)
+            GtCalRecord latestRecord = null;
+            long maxGtsn = 0L;
+            for (GtCalRecord record : calRecords) {
+                if (record.getGtsn() > maxGtsn) {
+                    maxGtsn = record.getGtsn();
+                    latestRecord = record;
+                }
+            }
+            return latestRecord;
+        }
+        
+        return null;
+    }
 }
