@@ -2,6 +2,25 @@ import { DxHtmlEditorComponent } from "devextreme-angular";
 import { Properties } from "devextreme/ui/html_editor";
 import $log from 'hlog';
 import lodash from 'lodash';
+import { RichTextEditorService } from '../editor/rich-text-editor.service';
+import { EditorUsagePattern } from '../editor/rich-text-editor.types';
+
+/**
+ * HTML Editor Utilities
+ * 
+ * PERFORMANCE NOTE: For better performance, consider using RichTextEditorService directly:
+ * 
+ * // In component constructor:
+ * constructor(private richTextEditorService: RichTextEditorService) {}
+ * 
+ * // In component initialization:
+ * ngAfterViewInit() {
+ *   this.richTextEditorService.configureEditor(this.editor, {
+ *     usagePattern: EditorUsagePattern.FULL_EDITING,
+ *     onContentChanged: (content) => this.handleContentChange(content)
+ *   });
+ * }
+ */
 
 
 export function getDefaultHtmlEditorConfig() {
@@ -84,8 +103,8 @@ function argument: quillInstance
 This function converts font of pasted html to Open Sans.
 Basically, it overrides the font attribute of pasted html.
 */
-export function removeFontOnPasteFromHtml(quillInstane: any){
-    quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => { 
+export function removeFontOnPasteFromHtml(quillInstance: any){
+    quillInstance.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => { 
         delta.ops = delta.ops.map(op => {
             let updated_op = lodash.cloneDeep(op);
             if (updated_op.attributes !== undefined && updated_op.attributes !== null) {
@@ -97,6 +116,37 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
     })
 }
 
+/**
+ * Helper function to configure editor using the optimized RichTextEditorService
+ * 
+ * @param editor The DxHtmlEditor component to configure
+ * @param editorService The RichTextEditorService instance
+ * @param config The DevExtreme editor configuration
+ * @returns True if configuration was successful, false otherwise
+ */
+export function configureEditorWithService(
+  editor: DxHtmlEditorComponent, 
+  editorService: RichTextEditorService,
+  config: Properties
+): boolean {
+  if (!editor || !editorService) return false;
+  
+  // Map from DevExtreme config to RichTextEditorOptions
+  const options: any = {
+    usagePattern: EditorUsagePattern.CUSTOM,
+    height: config.height as number,
+    // Handle width conversion from function to string|number
+    width: typeof config.width === 'function' ? 
+      (config.width as Function)() : 
+      config.width as string | number,
+    readOnly: config.readOnly as boolean,
+    toolbar: config.toolbar,
+    onContentReady: config.onContentReady as ((e: any) => void)
+  };
+  
+  // Use the optimized service
+  return editorService.configureEditor(editor, options);
+}
 
 
 export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
