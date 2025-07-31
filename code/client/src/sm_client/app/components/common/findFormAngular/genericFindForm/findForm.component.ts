@@ -65,7 +65,6 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 		if (this.width > 400) {
 			(this.modalContent as any).width(this.width);
 		}
-
 		if (!this.ignoreDrag) {
 			(this.modalContent as any).draggable({
 				handle: '.modal-header',
@@ -215,37 +214,41 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 							dataGrid.selectRows([ e.data ], false);
 						}
 					} else if(this.isTipTreeList) {
-						e.component.selectRows([e.data], false);
-					}
+					        e.component.selectRows([e.data], false);
+                                        }
 				});
 	
 				if(!this.preserveSelection && !ignoreSelection) {
 					// 2025-06-05: Delay clearing to allow DevExtreme state restoration to complete first
 					// This fixes timing issue where synchronous clearing interferes with asynchronous grid state restoration
 					setTimeout(() => {
-						if(!this.isTipTreeList) {
-							const dataGrid = this.findFormService.getGridInstance();
+
+					if(!this.isTipTreeList) {
+						const dataGrid = this.findFormService.getGridInstance();
 						
-							// Clear selection for new queries
-							dataGrid.getGridInstance().clearSelection();
+						// Clear selection for new queries
+						dataGrid.getGridInstance().clearSelection();
 						
-							// 2025-06-05: Clear page state for new queries - reset to page 1
-							// This ensures new queries always start on page 1 instead of preserving previous page
-							dataGrid.getGridInstance().option('paging.pageIndex', 0);
+						// 2025-06-05: Clear page state for new queries - reset to page 1
+						// This ensures new queries always start on page 1 instead of preserving previous page
+						dataGrid.getGridInstance().option('paging.pageIndex', 0);
 						
-							if (isSingleSelectionMode) {
-								GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
-							}
-						} else {
-							this.onListTabClicked.emit();
+						if (isSingleSelectionMode) {
+							GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
 						}
-					}, 0); // Allow DevExtreme's async state restoration to run first
-					this.preserveSelection = true;
+                                          } else {
+						this.onListTabClicked.emit();
+					}
+				}, 0); // Allow DevExtreme's async state restoration to run first
+				this.preserveSelection = true;
 				}
 			} else {
 				$log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
 			}
 		}
+
+			
+
 	}
 
 	navigateToAdditionalTab() {
