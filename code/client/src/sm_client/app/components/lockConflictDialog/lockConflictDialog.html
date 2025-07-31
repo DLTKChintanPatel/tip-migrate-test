@@ -1,0 +1,70 @@
+<ng-template #conflictModalTemplate>
+    <div class="modal-header lock-conflict-header">
+        <h4 class="modal-title">
+            <i [class]="conflictIcon"></i>
+            {{ conflictTitle }}
+        </h4>
+    </div>
+    
+    <div class="modal-body lock-conflict-body">
+        <div class="conflict-message">
+            <p>{{ conflictMessage }}</p>
+        </div>
+        
+        <div *ngIf="currentConflict" class="conflict-details">
+            <div class="row">
+                <div class="col-md-6">
+                    <strong>Record:</strong> {{ currentConflict.recordType }} {{ currentConflict.recordId }}
+                </div>
+                <div class="col-md-6">
+                    <strong>Locked by:</strong> {{ currentConflict.lockingUser }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <strong>Locked:</strong> {{ lockDuration }}
+                </div>
+            </div>
+        </div>
+        
+        <div class="conflict-recommendations">
+            <h5>Recommended Actions:</h5>
+            <ul *ngIf="currentConflict?.conflictType === 'LOCK_EXISTS'">
+                <li>Wait for the other user to finish and release the lock</li>
+                <li>Contact {{ currentConflict.lockingUser }} to coordinate</li>
+                <li>Try again later</li>
+            </ul>
+            <ul *ngIf="currentConflict?.conflictType === 'VERSION_CONFLICT'">
+                <li><strong>Refresh your view</strong> to get the latest data</li>
+                <li>Review the changes made by {{ currentConflict.lockingUser }}</li>
+                <li>Re-apply your changes if still needed</li>
+            </ul>
+            <ul *ngIf="currentConflict?.conflictType === 'SAVE_CONFLICT'">
+                <li><strong>Refresh your view</strong> to see the latest changes</li>
+                <li>Verify if your changes are still needed</li>
+                <li>Coordinate with {{ currentConflict.lockingUser }}</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="modal-footer lock-conflict-footer">
+        <div class="btn-group" *ngIf="currentConflict?.conflictType === 'VERSION_CONFLICT' || currentConflict?.conflictType === 'SAVE_CONFLICT'">
+            <button type="button" class="btn btn-primary" (click)="onRefreshAndContinue()">
+                <i class="fa fa-refresh"></i> Refresh & Continue
+            </button>
+            <button type="button" class="btn btn-warning" (click)="onDiscardChanges()">
+                <i class="fa fa-trash"></i> Discard Changes
+            </button>
+        </div>
+        
+        <div class="btn-group" *ngIf="currentConflict?.conflictType === 'LOCK_EXISTS'">
+            <button type="button" class="btn btn-primary" (click)="onTryAgain()">
+                <i class="fa fa-repeat"></i> Try Again
+            </button>
+        </div>
+        
+        <button type="button" class="btn btn-default" (click)="onCancel()">
+            <i class="fa fa-times"></i> Cancel
+        </button>
+    </div>
+</ng-template>

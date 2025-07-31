@@ -163,6 +163,7 @@ import { SerialNumAssignmentsModule } from "./serializedTestInspection/snGeneral
 import { DownloadModuleTypeSettingsModule } from "./downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 import { LocationToFactoryRelationModule } from "./nonconformance/ncAdministration/ncGeneral/locationToFactoryRelation/locationToFactoryRelation.module";
 import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelation.module";
+import { LockManagementModule } from "./lockManagement/lockManagement.module";
 
 @NgModule({
   imports: [
@@ -333,6 +334,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     DownloadModuleTypeSettingsModule,
     LocationToFactoryRelationModule,
     LocationToWorkCenterRelationModule,
+    LockManagementModule,
   ],
   
 })

@@ -720,6 +720,10 @@
 <!--Sfe multiple operation clock-->
 <tip-sfe-multi-op-clock *ngIf="tipSfeMultiOpClockComponent.componentLoaded" [parentScope]="this" [vari]="vari">  </tip-sfe-multi-op-clock>
 
+<!--Lock Management Components - Global-->
+<app-lock-conflict-dialog></app-lock-conflict-dialog>
+<app-refresh-prompt-dialog></app-refresh-prompt-dialog>
+
 <!--Clock On/Off-->
 <tip-sfe-clock *ngIf="tipSfeClockComponent.componentLoaded" [lang]="vari"></tip-sfe-clock>
 

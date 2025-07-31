@@ -1,0 +1,30 @@
+<div [class]="statusClass" [title]="statusText">
+    <i [class]="statusIcon"></i>
+    
+    <div *ngIf="showDetails" class="lock-details-tooltip">
+        <div class="lock-status-text">{{ statusText }}</div>
+        
+        <div *ngIf="lockDetails" class="lock-info">
+            <div class="lock-user">{{ lockDetails.userName }}</div>
+            <div class="lock-time">{{ lockDuration }}</div>
+            <div *ngIf="lockDetails.businessUnit" class="lock-bu">{{ lockDetails.businessUnit }}</div>
+        </div>
+        
+        <div *ngIf="lockStatus === 'locked-by-me'" class="lock-actions">
+            <button class="btn btn-xs btn-warning" (click)="onLockClick()">
+                <i class="fa fa-unlock"></i> Release
+            </button>
+        </div>
+        
+        <div *ngIf="lockStatus === 'unlocked'" class="lock-actions">
+            <button class="btn btn-xs btn-success" (click)="onLockClick()">
+                <i class="fa fa-lock"></i> Lock
+            </button>
+        </div>
+        
+        <div *ngIf="lockStatus === 'locked-by-other'" class="lock-warning">
+            <i class="fa fa-exclamation-triangle"></i>
+            Cannot modify - locked by another user
+        </div>
+    </div>
+</div>

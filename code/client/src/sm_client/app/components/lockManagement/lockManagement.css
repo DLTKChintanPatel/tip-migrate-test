@@ -1,0 +1,232 @@
+/* Lock Status Indicator Styles */
+.lock-status-indicator {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.lock-status-indicator.position-top-right {
+    float: right;
+    margin-top: -10px;
+    margin-right: -5px;
+}
+
+.lock-status-indicator.position-top-left {
+    float: left;
+    margin-top: -10px;
+    margin-left: -5px;
+}
+
+.lock-status-indicator.position-bottom-right {
+    position: absolute;
+    bottom: -10px;
+    right: -5px;
+}
+
+.lock-status-indicator.position-bottom-left {
+    position: absolute;
+    bottom: -10px;
+    left: -5px;
+}
+
+.lock-status-indicator .fa {
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #ddd;
+}
+
+.lock-status-indicator.lock-status-locked-by-me .fa {
+    color: #5cb85c;
+    background: rgba(92, 184, 92, 0.1);
+    border-color: #5cb85c;
+}
+
+.lock-status-indicator.lock-status-locked-by-other .fa {
+    color: #d9534f;
+    background: rgba(217, 83, 79, 0.1);
+    border-color: #d9534f;
+    animation: pulse-warning 2s infinite;
+}
+
+.lock-status-indicator.lock-status-unlocked .fa {
+    color: #999;
+    background: rgba(255, 255, 255, 0.8);
+    border-color: #ddd;
+}
+
+@keyframes pulse-warning {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* Lock Details Tooltip */
+.lock-details-tooltip {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 200px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    font-size: 12px;
+    z-index: 1001;
+    display: none;
+}
+
+.lock-status-indicator:hover .lock-details-tooltip {
+    display: block;
+}
+
+.lock-details-tooltip .lock-status-text {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.lock-details-tooltip .lock-info {
+    margin-bottom: 8px;
+    color: #666;
+}
+
+.lock-details-tooltip .lock-user {
+    font-weight: 500;
+}
+
+.lock-details-tooltip .lock-time {
+    font-style: italic;
+    font-size: 11px;
+}
+
+.lock-details-tooltip .lock-bu {
+    font-size: 11px;
+    color: #999;
+}
+
+.lock-details-tooltip .lock-actions {
+    margin-top: 8px;
+    text-align: center;
+}
+
+.lock-details-tooltip .lock-warning {
+    color: #d9534f;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+/* Lock Conflict Dialog Styles */
+.lock-conflict-modal .modal-header {
+    background-color: #f8d7da;
+    border-bottom: 1px solid #f5c6cb;
+}
+
+.lock-conflict-header .modal-title {
+    color: #721c24;
+}
+
+.lock-conflict-body .conflict-message {
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.lock-conflict-body .conflict-details {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.lock-conflict-body .conflict-recommendations {
+    margin-top: 15px;
+}
+
+.lock-conflict-body .conflict-recommendations h5 {
+    color: #495057;
+    margin-bottom: 8px;
+}
+
+.lock-conflict-body .conflict-recommendations ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+.lock-conflict-body .conflict-recommendations li {
+    margin-bottom: 5px;
+    color: #666;
+}
+
+.lock-conflict-footer .btn-group {
+    margin-right: 10px;
+}
+
+/* Refresh Prompt Dialog Styles */
+.refresh-prompt-modal .modal-header {
+    background-color: #fff3cd;
+    border-bottom: 1px solid #ffeaa7;
+}
+
+.refresh-prompt-header .modal-title {
+    color: #856404;
+}
+
+.refresh-prompt-body .refresh-message {
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.refresh-prompt-body .refresh-warning {
+    margin-bottom: 15px;
+}
+
+.refresh-prompt-body .auto-refresh-countdown {
+    margin-bottom: 15px;
+}
+
+.refresh-prompt-body .auto-refresh-countdown .progress {
+    height: 8px;
+    margin-top: 5px;
+}
+
+.refresh-prompt-footer {
+    text-align: center;
+}
+
+/* General Modal Improvements */
+.modal-dialog.lock-conflict-modal,
+.modal-dialog.refresh-prompt-modal {
+    margin-top: 10vh;
+}
+
+.modal-dialog.lock-conflict-modal .modal-content,
+.modal-dialog.refresh-prompt-modal .modal-content {
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .lock-details-tooltip {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        min-width: 250px;
+        max-width: 90vw;
+    }
+    
+    .lock-status-indicator.position-top-right,
+    .lock-status-indicator.position-top-left {
+        position: relative;
+        float: none;
+        margin: 0;
+    }
+}
