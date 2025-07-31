@@ -298,6 +298,19 @@
             </Policies>
             <DefaultRolloverStrategy max="15"/>
         </RollingFile>
+        
+        <!-- Client Logs File Appender -->
+        <RollingFile name="ClientLogFile" fileName="${sys:catalina.base}/logs/client-logs.log" 
+                     filePattern="${sys:catalina.base}/logs/client-logs-%d{yyyy-MM-dd}-%i.log">
+            <PatternLayout>
+                <Pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Pattern>
+            </PatternLayout>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="50 MB"/>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+            </Policies>
+            <DefaultRolloverStrategy max="20"/>
+        </RollingFile>
 
     </Appenders>
     <Loggers>
@@ -2462,6 +2475,11 @@
 
         <!-- Module based logger references end -->
 
+        <!-- Client-side logs get their own logger and file -->
+        <Logger name="ClientLogs" level="INFO" additivity="false">
+            <AppenderRef ref="ClientLogFile" />
+        </Logger>
+        
         <Root level="ALL">
             <AppenderRef ref="Console" level="ERROR"/>
             <AppenderRef ref="RollingFile" level="ERROR"/>
