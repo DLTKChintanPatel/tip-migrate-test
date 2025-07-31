@@ -16,6 +16,8 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 @Configuration(value = "WebSocketConfig")
 @EnableWebSocket
 @EnableWebSocketMessageBroker
+// NOTE: This configuration is being replaced by RedisWebSocketConfig for Redis-backed pub/sub
+// Keep this class for backward compatibility during transition
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
