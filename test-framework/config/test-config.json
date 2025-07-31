@@ -1,0 +1,84 @@
+{
+  "environments": {
+    "development": {
+      "baseUrl": "http://localhost:8080",
+      "webSocketUrl": "ws://localhost:8080/websocket",
+      "redisUrl": "redis://localhost:6379",
+      "databaseUrl": "jdbc:h2:mem:testdb",
+      "maxConcurrentUsers": 50,
+      "testTimeoutMs": 30000
+    },
+    "staging": {
+      "baseUrl": "https://staging.tip.com",
+      "webSocketUrl": "wss://staging.tip.com/websocket",
+      "redisUrl": "redis://staging-redis:6379",
+      "databaseUrl": "jdbc:sqlserver://staging-db:1433;databaseName=TipQA",
+      "maxConcurrentUsers": 100,
+      "testTimeoutMs": 60000
+    },
+    "production": {
+      "baseUrl": "https://production.tip.com",
+      "webSocketUrl": "wss://production.tip.com/websocket",
+      "redisUrl": "redis://prod-redis:6379",
+      "databaseUrl": "jdbc:sqlserver://prod-db:1433;databaseName=TipQA",
+      "maxConcurrentUsers": 200,
+      "testTimeoutMs": 120000
+    }
+  },
+  "testUsers": {
+    "user1": {
+      "username": "testuser1",
+      "password": "password123",
+      "role": "QUALITY_INSPECTOR",
+      "businessUnit": "BU001"
+    },
+    "user2": {
+      "username": "testuser2", 
+      "password": "password123",
+      "role": "QUALITY_MANAGER",
+      "businessUnit": "BU001"
+    },
+    "user3": {
+      "username": "testuser3",
+      "password": "password123", 
+      "role": "QUALITY_INSPECTOR",
+      "businessUnit": "BU002"
+    }
+  },
+  "testData": {
+    "nonConformances": [
+      {
+        "id": "NC001",
+        "partNumber": "PART-001",
+        "description": "Test NC for concurrent access",
+        "status": "IDENTIFICATION"
+      },
+      {
+        "id": "NC002", 
+        "partNumber": "PART-002",
+        "description": "Test NC for load testing",
+        "status": "DISCREPANCY"
+      }
+    ]
+  },
+  "recordLock": {
+    "lockTimeoutMs": 300000,
+    "refreshIntervalMs": 30000,
+    "redisChannel": "lock_record",
+    "modules": ["nonconformance", "correctiveAction", "auditProcess"]
+  },
+  "performance": {
+    "concurrencyLevels": [1, 5, 10, 25, 50, 100],
+    "rampUpTimeMs": 30000,
+    "sustainTimeMs": 120000,
+    "rampDownTimeMs": 30000
+  },
+  "browser": {
+    "browsers": ["chrome", "firefox", "edge", "safari"],
+    "viewports": [
+      {"width": 1920, "height": 1080},
+      {"width": 1366, "height": 768},
+      {"width": 768, "height": 1024}
+    ]
+  }
+}
