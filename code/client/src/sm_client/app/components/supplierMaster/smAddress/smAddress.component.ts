@@ -1320,7 +1320,14 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 this.addressList = data.addressDtoList;
                 this.addressIdx = -1;
                 if (this.addressList && this.addressList.length) {
-                    this.addressIdx = 0;
+                    // Find the address that matches the current site code
+                    const targetSiteCode = this.domain.currentSiteCode;
+                    if (targetSiteCode) {
+                        const matchingIndex = this.addressList.findIndex(addr => addr.siteCode === targetSiteCode);
+                        this.addressIdx = matchingIndex >= 0 ? matchingIndex : 0;
+                    } else {
+                        this.addressIdx = 0;
+                    }
                     this.gotoAddress();
                 }
             }
