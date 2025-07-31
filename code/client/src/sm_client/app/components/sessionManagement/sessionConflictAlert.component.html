@@ -1,0 +1,150 @@
+<!-- LINT_TAG H20C4D6E8F0A2B4C6D8E0F2A4B6C8D0E2F4A6B8C0D2E4F6A8B0C2D4E6F8A0B2C -->
+<div class="session-conflict-alert" *ngIf="shouldShowAlert()">
+    <!-- Main Alert Bar -->
+    <div class="alert" [ngClass]="getAlertClass()">
+        <div class="alert-content">
+            <div class="alert-icon">
+                <i class="fa" [ngClass]="getAlertIcon()"></i>
+            </div>
+            
+            <div class="alert-message">
+                <div class="primary-message">
+                    <span *ngIf="hasConflicts && requiresRefresh" class="conflict-badge">SAVE BLOCKED</span>
+                    <span *ngIf="hasMultipleSessions && !hasConflicts" class="session-badge">MULTI-SESSION</span>
+                    {{ conflictMessage }}
+                </div>
+                
+                <div class="session-summary" *ngIf="sessionCount > 0">
+                    <span class="session-count">
+                        {{ sessionCount }} active session{{ sessionCount === 1 ? '' : 's' }}
+                    </span>
+                    <span *ngIf="userSessionCount > 1" class="user-sessions">
+                        ({{ userSessionCount }} yours)
+                    </span>
+                    <span *ngIf="otherUserSessionCount > 0" class="other-sessions">
+                        ({{ otherUserSessionCount }} other user{{ otherUserSessionCount === 1 ? '' : 's' }})
+                    </span>
+                </div>
+            </div>
+            
+            <div class="alert-actions">
+                <button 
+                    *ngIf="hasConflicts || requiresRefresh" 
+                    class="btn btn-sm btn-primary refresh-btn"
+                    (click)="onRefreshClick()"
+                    title="Refresh to get latest changes">
+                    <i class="fa fa-refresh"></i> Refresh
+                </button>
+                
+                <button 
+                    class="btn btn-sm btn-link details-btn"
+                    (click)="toggleDetails()"
+                    title="Toggle session details">
+                    <i class="fa" [ngClass]="showDetails ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                    {{ showDetails ? 'Hide' : 'Show' }} Details
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Detailed Session Information -->
+    <div class="session-details" *ngIf="showDetails && activeSessions.length > 0">
+        <div class="details-header">
+            <h4>Active Sessions</h4>
+            <small class="text-muted">Real-time session information for this record</small>
+        </div>
+        
+        <div class="session-list">
+            <div class="session-item" 
+                 *ngFor="let session of activeSessions"
+                 [ngClass]="{
+                     'current-user': session.isCurrentUser,
+                     'other-user': !session.isCurrentUser,
+                     'active': isSessionActive(session),
+                     'inactive': !isSessionActive(session)
+                 }">
+                
+                <div class="session-info">
+                    <div class="session-header">
+                        <span class="user-name">
+                            <i class="fa fa-user"></i>
+                            {{ session.userName || session.userId }}
+                            <span *ngIf="session.isCurrentUser" class="current-user-badge">(You)</span>
+                        </span>
+                        
+                        <span class="session-status" [ngClass]="isSessionActive(session) ? 'active' : 'inactive'">
+                            <i class="fa fa-circle"></i>
+                            {{ isSessionActive(session) ? 'Active' : 'Inactive' }}
+                        </span>
+                    </div>
+                    
+                    <div class="session-details-info">
+                        <div class="session-timing">
+                            <small class="start-time">
+                                <i class="fa fa-clock-o"></i>
+                                Started: {{ formatSessionTime(session.startTime) }}
+                            </small>
+                            <small class="last-activity">
+                                <i class="fa fa-activity"></i>
+                                Last activity: {{ formatSessionTime(session.lastActivity) }}
+                            </small>
+                        </div>
+                        
+                        <div class="session-meta" *ngIf="session.browserTabId || session.phase">
+                            <small *ngIf="session.browserTabId" class="tab-id">
+                                <i class="fa fa-tab"></i>
+                                Tab: {{ session.browserTabId.substring(0, 8) }}...
+                            </small>
+                            <small *ngIf="session.phase" class="phase">
+                                <i class="fa fa-step-forward"></i>
+                                Phase: {{ session.phase }}
+                            </small>
+                            <small *ngIf="session.isEditing" class="editing-indicator">
+                                <i class="fa fa-edit text-warning"></i>
+                                Currently editing
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Conflict Resolution Guidance -->
+        <div class="conflict-guidance" *ngIf="hasConflicts">
+            <div class="guidance-header">
+                <i class="fa fa-lightbulb-o"></i>
+                <strong>Conflict Resolution</strong>
+            </div>
+            <ul class="guidance-list">
+                <li *ngIf="requiresRefresh">
+                    <strong>Refresh Required:</strong> Other users have made changes. 
+                    Click "Refresh" to see the latest data before making changes.
+                </li>
+                <li *ngIf="otherUserSessionCount > 0">
+                    <strong>Multiple Users:</strong> Coordinate with other users to avoid 
+                    overwriting each other's work.
+                </li>
+                <li *ngIf="userSessionCount > 1">
+                    <strong>Multiple Tabs:</strong> Ensure you're working in the correct 
+                    browser tab to avoid confusion.
+                </li>
+                <li>
+                    <strong>Save Order:</strong> The last person to save will overwrite 
+                    previous changes. Consider refreshing before saving.
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Multi-Tab Guidance -->
+        <div class="multitab-guidance" *ngIf="userSessionCount > 1 && !hasConflicts">
+            <div class="guidance-header">
+                <i class="fa fa-info-circle"></i>
+                <strong>Multiple Tabs Detected</strong>
+            </div>
+            <p class="guidance-text">
+                You have {{ userSessionCount }} browser tabs open for this record. 
+                Make sure you're saving from the tab with your latest changes to avoid data loss.
+            </p>
+        </div>
+    </div>
+</div>

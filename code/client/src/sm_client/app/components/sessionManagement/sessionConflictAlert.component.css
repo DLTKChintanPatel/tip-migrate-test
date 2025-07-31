@@ -1,0 +1,340 @@
+/* LINT_TAG I22D6E8F0A2B4C6D8E0F2A4B6C8D0E2F4A6B8C0D2E4F6A8B0C2D4E6F8A0B2C4D */
+.session-conflict-alert {
+    margin-bottom: 15px;
+    font-family: 'Open Sans', Arial, sans-serif;
+}
+
+/* Main Alert Styles */
+.alert {
+    border: 1px solid;
+    border-radius: 4px;
+    padding: 12px 15px;
+    margin-bottom: 0;
+    position: relative;
+}
+
+.alert-info {
+    background-color: #d9edf7;
+    border-color: #bce8f1;
+    color: #31708f;
+}
+
+.alert-warning {
+    background-color: #fcf8e3;
+    border-color: #faebcc;
+    color: #8a6d3b;
+}
+
+.alert-error {
+    background-color: #f2dede;
+    border-color: #ebccd1;
+    color: #a94442;
+}
+
+.alert-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.alert-icon {
+    flex-shrink: 0;
+    font-size: 18px;
+    margin-top: 2px;
+}
+
+.alert-message {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.primary-message {
+    font-weight: 500;
+    margin-bottom: 4px;
+    line-height: 1.4;
+}
+
+.session-summary {
+    font-size: 13px;
+    opacity: 0.9;
+    line-height: 1.3;
+}
+
+.alert-actions {
+    flex-shrink: 0;
+    display: flex;
+    gap: 8px;
+}
+
+/* Badges */
+.conflict-badge {
+    background-color: #d9534f;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-right: 6px;
+    text-transform: uppercase;
+}
+
+.session-badge {
+    background-color: #f0ad4e;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-right: 6px;
+    text-transform: uppercase;
+}
+
+/* Session Count Styling */
+.session-count {
+    font-weight: 500;
+}
+
+.user-sessions {
+    color: #337ab7;
+    font-weight: 500;
+}
+
+.other-sessions {
+    color: #d9534f;
+    font-weight: 500;
+}
+
+/* Button Styles */
+.refresh-btn {
+    background-color: #5cb85c;
+    border-color: #4cae4c;
+    color: white;
+    font-size: 12px;
+    padding: 4px 8px;
+}
+
+.refresh-btn:hover {
+    background-color: #449d44;
+    border-color: #398439;
+}
+
+.details-btn {
+    color: inherit;
+    font-size: 12px;
+    padding: 4px 8px;
+    text-decoration: none;
+}
+
+.details-btn:hover {
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+/* Session Details Section */
+.session-details {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    padding: 15px;
+}
+
+.details-header {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 8px;
+}
+
+.details-header h4 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Session List */
+.session-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.session-item {
+    background-color: white;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 12px;
+    position: relative;
+}
+
+.session-item.current-user {
+    border-left: 4px solid #337ab7;
+    background-color: #f8f9ff;
+}
+
+.session-item.other-user {
+    border-left: 4px solid #f0ad4e;
+}
+
+.session-item.active {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.session-item.inactive {
+    opacity: 0.7;
+}
+
+.session-header {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.user-name {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.user-name .fa {
+    margin-right: 6px;
+}
+
+.current-user-badge {
+    background-color: #337ab7;
+    color: white;
+    font-size: 10px;
+    padding: 1px 4px;
+    border-radius: 2px;
+    margin-left: 6px;
+    font-weight: normal;
+}
+
+.session-status {
+    font-size: 12px;
+    margin-left: auto;
+}
+
+.session-status.active {
+    color: #5cb85c;
+}
+
+.session-status.inactive {
+    color: #999;
+}
+
+.session-status .fa-circle {
+    font-size: 8px;
+    margin-right: 4px;
+}
+
+/* Session Details Info */
+.session-details-info {
+    font-size: 12px;
+    color: #666;
+}
+
+.session-timing {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 6px;
+}
+
+.session-timing .fa {
+    margin-right: 4px;
+    width: 12px;
+}
+
+.session-meta {
+    display: flex;
+    gap: 15px;
+}
+
+.session-meta .fa {
+    margin-right: 4px;
+    width: 12px;
+}
+
+.editing-indicator {
+    font-weight: 500;
+}
+
+/* Guidance Sections */
+.conflict-guidance,
+.multitab-guidance {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 4px;
+}
+
+.guidance-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    color: #856404;
+}
+
+.guidance-header .fa {
+    font-size: 16px;
+}
+
+.guidance-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #856404;
+}
+
+.guidance-list li {
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.guidance-text {
+    margin: 0;
+    color: #856404;
+    line-height: 1.4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .alert-content {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .alert-actions {
+        align-self: flex-start;
+    }
+    
+    .session-timing {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .session-meta {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+/* Animation for expanding/collapsing details */
+.session-details {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+}
