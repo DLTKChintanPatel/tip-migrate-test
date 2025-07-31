@@ -33,6 +33,7 @@
 	<parameter name="partDesc" class="java.lang.String"/>
 	<parameter name="stepIncludeMsg" class="java.lang.String"/>
 	<parameter name="partCriticalityCode" class="java.lang.String"/>
+	<parameter name="allAttachmentNames" class="java.util.List"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -476,6 +477,23 @@
 			</subreport>
 		</band>
 	</detail>
+	<summary>
+		<band height="100" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{allAttachmentNames} != null && $P{allAttachmentNames}.size() > 0]]></printWhenExpression>
+			<staticText>
+				<reportElement mode="Opaque" x="10" y="10" width="732" height="20" backcolor="#C2C2C2" uuid="attachment-summary-header"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ALL ATTACHMENTS IN THIS REPORT]]></text>
+			</staticText>
+			<subreport>
+				<reportElement positionType="Float" x="10" y="35" width="732" height="60" isRemoveLineWhenBlank="true" uuid="attachment-summary-list"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{allAttachmentNames})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../dataSegmentTypeReports/TextFieldListSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</summary>
 	<pageFooter>
 		<band height="58">
 			<textField>
