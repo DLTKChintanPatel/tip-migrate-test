@@ -1,0 +1,28 @@
+=== Configuration Validation Report ===
+Generated: Wed Jul 30 19:34:23 CDT 2025
+Script: ./validation/validate-config.sh
+Configuration Root: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-configuration-management-agent/config-management/validation/../environments
+
+=== Validation Log ===
+=== Configuration Validation Started at Wed Jul 30 19:34:22 CDT 2025 ===
+2025-07-30 19:34:22 - INFO: Starting configuration validation process
+2025-07-30 19:34:22 - INFO: Configuration root: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-configuration-management-agent/config-management/validation/../environments
+2025-07-30 19:34:22 - INFO: Validation log: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-configuration-management-agent/config-management/validation/validation.log
+2025-07-30 19:34:22 - INFO: Validating single environment: dev
+2025-07-30 19:34:22 - INFO: Starting validation for dev environment
+2025-07-30 19:34:22 - INFO: Configuration file: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-configuration-management-agent/config-management/validation/../environments/dev/distributed-lock-config.properties
+2025-07-30 19:34:22 - SUCCESS: Basic file validation passed for dev environment
+2025-07-30 19:34:22 - INFO: Validating syntax for dev environment
+2025-07-30 19:34:22 - SUCCESS: Syntax validation passed for dev environment
+2025-07-30 19:34:22 - INFO: Validating required keys for dev environment
+2025-07-30 19:34:22 - SUCCESS: Required keys validation passed for dev environment
+2025-07-30 19:34:22 - INFO: Validating environment-specific requirements for dev
+2025-07-30 19:34:22 - SUCCESS: Environment-specific validation passed for dev
+2025-07-30 19:34:22 - INFO: Validating security configuration for dev environment
+2025-07-30 19:34:23 - SUCCESS: Security validation passed for dev environment
+2025-07-30 19:34:23 - INFO: Validating network configuration for dev environment
+2025-07-30 19:34:23 - SUCCESS: Network configuration validation passed for dev environment
+2025-07-30 19:34:23 - INFO: Validating performance configuration for dev environment
+2025-07-30 19:34:23 - SUCCESS: Performance configuration validation passed for dev environment
+2025-07-30 19:34:23 - SUCCESS: All validations passed for dev environment
+2025-07-30 19:34:23 - INFO: Generating validation report: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-configuration-management-agent/config-management/validation/validation-report-20250730-193423.txt
