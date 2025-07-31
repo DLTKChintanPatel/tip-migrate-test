@@ -372,7 +372,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>;
     closureCommentsModel: string;
     thisContext: any;
-    readOnlyForSupplierRestrictedUser: boolean;
     dispositionManagerIndex: number;
     splittedWarningMsgs: string[];
     prevClsAttachGrp: number;
@@ -446,12 +445,18 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             })
         );
 		
+<<<<<<< HEAD
+		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
+            this.ncRecordChangedEvent();
+        });
+=======
 		// Use subs.add to ensure proper cleanup
         this.subs.add(
             this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
                 this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
             })
         );
+>>>>>>> 881101f6a785928aaaff8580cea4e944df015966
 		
 		// Use subs.add to ensure proper cleanup
         this.subs.add(
@@ -633,7 +638,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     updateProcessEnabled(): void {
         this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess
-                && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T' && this.domain.relatedNcTypeAllowsEdit);
+                && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T' && this.domain.relatedNcTypeAllowsEdit
+                && !this.domain.readOnlyForSupplierRestrictedUser);
     }
 
     updateNcLineItem(): void {
@@ -1581,7 +1587,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string, editWoRevValue?: string): void {
-        if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
+        if (readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
             this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
@@ -3800,7 +3806,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             }
             let canEditThisStatus = (this.screenPerm && this.canEditWithoutReverse);
-            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
+            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser) || (this.domain.isNCOnHold())) {
                 this.setScreenViewOnly(canEditThisStatus);
             } else {
                 this.setIsStatusViewOnly(false);
@@ -5576,7 +5582,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     cancelDisable(): boolean {
-        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V';
+        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V'
+            || this.domain.readOnlyForSupplierRestrictedUser;
         return isDisable;
     }
 

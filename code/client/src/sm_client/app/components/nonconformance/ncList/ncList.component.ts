@@ -96,9 +96,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
     massReverseEnable: boolean;
     pwAdminLoaded: Promise<boolean>;
 	ncListGridCustomStore: CustomStore;
-	isExporting: boolean = false;
-    lastSelectedRow: any;	
-	selectionUpdated: boolean = false;
     isGridContentReadyExecuted: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
     needRefreshForFormatting: boolean;
 
@@ -193,7 +190,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		this.domain.previousState = fromState;
 
 		this.domain.gridStateInfo.listQueryInitiated  = false;
-		this.selectionUpdated = false;
 		this.domain.isPivotGridUpdated = false;
 
         if (this.tipSharedService.uiRouter.globals.params.data) {
@@ -201,6 +197,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.domain.stateToReturn = this.passedQuery.stateToReturn ? this.passedQuery.stateToReturn : this.domain.stateToReturn;
         }
 
+<<<<<<< HEAD
+        this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
+            let ncTypeCode = this.domain.ncData.ncType;
+            let ncTypeRevision = this.domain.ncData.ncTypeRev;
+            this.changeSelectedRow(true);
+            this.loadNCTypeObject(ncTypeCode, ncTypeRevision);
+            this.setReadOnlyFlagForSupplierRestrictedUser();
+=======
 		if(!isNullOrUndefined(this.domain.getSelectedListRow()) && !fromState.includes('nclist'))
 		{
 			this.lastSelectedRow = this.domain.getSelectedListRow();
@@ -215,6 +219,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 this.loadNCTypeObject(ncTypeCode, ncTypeRevision);
                 this.cdr.markForCheck();
             });
+>>>>>>> 881101f6a785928aaaff8580cea4e944df015966
         });
         if (ncRecordChangedSub) {
             this.subs.add(ncRecordChangedSub);
@@ -569,6 +574,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		const superOnSelectionChanged = gridConfig.onSelectionChanged;
 		gridConfig.onSelectionChanged = (e) => {
             if(this.isGridContentReadyExecuted) {
+<<<<<<< HEAD
+                superOnSelectionChanged(e);
+			    this.onSelectionChangedProcess(e);
+                this.setReadOnlyFlagForSupplierRestrictedUser();
+=======
                 // Wrap in zone.runOutsideAngular for performance-critical operations
                 this.zone.runOutsideAngular(() => {
                     superOnSelectionChanged(e);
@@ -579,6 +589,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         this.cdr.markForCheck();
                     });
                 });
+>>>>>>> 881101f6a785928aaaff8580cea4e944df015966
             }
 		}
 
