@@ -1,0 +1,62 @@
+{
+  "testEnvironment": {
+    "baseUrl": "http://localhost:8080",
+    "webSocketUrl": "ws://localhost:8080/websocket",
+    "redisUrl": "redis://localhost:6379",
+    "database": {
+      "type": "h2",
+      "url": "jdbc:h2:mem:testdb",
+      "username": "sa",
+      "password": ""
+    }
+  },
+  "concurrencyConfig": {
+    "maxConcurrentUsers": 50,
+    "testDurationMinutes": 10,
+    "ncRecordIds": [1001, 1002, 1003, 1004, 1005],
+    "userProfiles": [
+      {
+        "userId": "user1",
+        "role": "INSPECTOR",
+        "permissions": ["NC_READ", "NC_WRITE", "NC_UPDATE"]
+      },
+      {
+        "userId": "user2", 
+        "role": "ENGINEER",
+        "permissions": ["NC_READ", "NC_WRITE", "NC_UPDATE", "NC_APPROVE"]
+      },
+      {
+        "userId": "user3",
+        "role": "MANAGER",
+        "permissions": ["NC_READ", "NC_WRITE", "NC_UPDATE", "NC_APPROVE", "NC_CLOSE"]
+      }
+    ]
+  },
+  "loadTestConfig": {
+    "rampUpPeriod": 30,
+    "sustainedLoadMinutes": 5,
+    "rampDownPeriod": 15,
+    "targetRPS": 100,
+    "maxResponseTime": 2000,
+    "errorThreshold": 0.01
+  },
+  "lockTestConfig": {
+    "lockTimeoutSeconds": 30,
+    "maxLockRetries": 3,
+    "lockConflictSimulation": true,
+    "redisFailoverTest": true,
+    "webSocketServerCount": 3
+  },
+  "dataIntegrityConfig": {
+    "checksumValidation": true,
+    "transactionIsolationLevel": "READ_COMMITTED",
+    "optimisticLockingEnabled": true,
+    "auditTrailValidation": true
+  },
+  "reportingConfig": {
+    "generateReports": true,
+    "reportFormats": ["HTML", "JSON", "XML"],
+    "metricsCollection": true,
+    "realTimeMonitoring": true
+  }
+}

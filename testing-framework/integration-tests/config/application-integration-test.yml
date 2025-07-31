@@ -1,0 +1,101 @@
+# Spring Boot configuration for integration testing
+spring:
+  profiles:
+    active: integration-test
+    
+  # Database configuration
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+    
+  # JPA configuration
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+        
+  # H2 Console (for debugging)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      
+  # Redis configuration
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 1
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          
+  # WebSocket configuration
+  websocket:
+    allowed-origins: "*"
+    stomp-endpoint: "/websocket"
+    message-broker-prefix: "/topic"
+    application-destination-prefix: "/app"
+
+# Test-specific configuration
+test:
+  integration:
+    enabled: true
+    
+  concurrent:
+    max-users: 50
+    test-duration-minutes: 10
+    
+  load:
+    target-rps: 100
+    max-response-time: 2000
+    duration-minutes: 5
+    ramp-up-seconds: 30
+    
+  lock:
+    timeout-seconds: 30
+    max-retries: 3
+    cleanup-interval-seconds: 10
+    
+  database:
+    validation:
+      strict-mode: true
+      checksum-validation: true
+      audit-trail-validation: true
+      
+# Logging configuration
+logging:
+  level:
+    com.tiptech.integrationtest: INFO
+    org.springframework.web.socket: DEBUG
+    org.springframework.messaging: DEBUG
+    org.hibernate.SQL: INFO
+    org.hibernate.type.descriptor.sql.BasicBinder: INFO
+    
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    
+# Management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+      
+# Server configuration for test server instances
+server:
+  port: 8080
+  servlet:
+    context-path: /tip-test
