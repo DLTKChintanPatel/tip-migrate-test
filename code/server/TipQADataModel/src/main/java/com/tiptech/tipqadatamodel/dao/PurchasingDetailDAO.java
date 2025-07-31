@@ -529,7 +529,7 @@ public class PurchasingDetailDAO extends BaseDAO {
         return qres;
     } */
 
-    public PurchasingDetailClauseCreateResponseDTO createClause(String businessUnit, String poNum, long poLine, String clause, String origBU, long shipmentNumber) {
+    public PurchasingDetailClauseCreateResponseDTO createClause(String businessUnit, String poNum, long poLine, String clause, String origBU, long shipmentNumber, long releaseNumber) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         PurchasingDetailClauseCreateResponseDTO response = null;
@@ -544,6 +544,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             sql.append(" where (RC.SHIPMENT_NUM = :shipmentNum AND RC.CLAUSE_CODE = :clause) ");
             sql.append("and RC.PO_NUMBER = :poNumber ");
             sql.append("and RC.PO_LINE = :poLine ");
+            sql.append("and RC.RELEASE_NUM = :releaseNumber ");
             sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");
             sql.append("order by RC.CLAUSE_CODE");
 
@@ -553,6 +554,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             query.setParameter("poLine", poLine);
             query.setParameter("shipmentNum", shipmentNumber);
             query.setParameter("clause", clause);
+            query.setParameter("releaseNumber", releaseNumber);
             query.setParameter("mbu", origBU);
 
             List<Object[]> dtos = query.list();
@@ -572,6 +574,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             newClause.setClauseCode(clause);
             newClause.setOrigBusinessUnit(origBU);
             newClause.setShipmentNum(shipmentNumber);
+            newClause.setReleaseNum(releaseNumber);
 
             session.save(newClause);
             tx.commit();

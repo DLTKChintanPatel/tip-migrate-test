@@ -167,7 +167,7 @@ public class PurchasingDetailService {
 
     public PurchasingDetailClauseCreateResponseDTO createPurchasingDetailClause(PurchasingDetailClauseCreateRequestDTO request) {
         return purchasingDetailDao.createClause(request.getBusinessUnit(), request.getPoNumber(), 
-                request.getPoLine(), request.getClauseCode(), request.getMasterBusinessUnit(), request.getShipmentNum());
+                request.getPoLine(), request.getClauseCode(), request.getMasterBusinessUnit(), request.getShipmentNum(), request.getReleaseNumber());
     }
 
     public PurchasingDetailClauseDeleteResponseDTO deletePurchasingDetailClause(PurchasingDetailClauseDeleteRequestDTO request) {
