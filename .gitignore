@@ -134,3 +134,10 @@ CLAUDE.md
 # powershell and bash scripts
 *.ps1
 *.sh
+
+# Autonomous Claude Crew - Agent State Files
+agent-*-progress.md
+agent-*-prompt.md
+AGENT_*_READY_FOR_INTEGRATION_*
+.agent-state/
+*_merged_to_integration

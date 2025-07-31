@@ -1,0 +1,252 @@
+# Artillery Load Testing Configuration for Lock Management System
+config:
+  target: 'http://localhost:8080'
+  phases:
+    # Warm-up phase
+    - duration: 60
+      arrivalRate: 5
+      name: "Warm-up phase"
+    
+    # Ramp-up phase
+    - duration: 120
+      arrivalRate: 10
+      rampTo: 50
+      name: "Ramp-up phase"
+    
+    # Sustained load phase
+    - duration: 300
+      arrivalRate: 50
+      name: "Sustained load phase"
+    
+    # Peak load phase
+    - duration: 180
+      arrivalRate: 100
+      name: "Peak load phase"
+    
+    # Stress test phase
+    - duration: 120
+      arrivalRate: 150
+      name: "Stress test phase"
+
+  # Payload data for testing
+  payload:
+    path: "./test-data/users.csv"
+    fields:
+      - "username"
+      - "password"
+      - "businessUnit"
+    order: sequence
+    skipHeader: true
+
+  # Default headers
+  defaults:
+    headers:
+      Content-Type: 'application/json'
+      Accept: 'application/json'
+
+  # Performance thresholds
+  ensure:
+    thresholds:
+      - http.response_time.p95: 2000  # 95% of requests should complete within 2s
+      - http.response_time.p99: 5000  # 99% of requests should complete within 5s
+      - http.request_rate: 50         # At least 50 requests per second
+      - http.codes.200: 95            # At least 95% success rate
+
+  plugins:
+    metrics-by-endpoint: {}
+    expect: {}
+
+scenarios:
+  # User login and record creation workflow
+  - name: "User Login and Record Creation"
+    weight: 30
+    flow:
+      - post:
+          url: "/TipQAWeb/api/auth/login"
+          json:
+            username: "{{ username }}"
+            password: "{{ password }}"
+          capture:
+            - json: "$.sessionId"
+              as: "sessionId"
+            - json: "$.userId"
+              as: "userId"
+          expect:
+            - statusCode: 200
+            - hasProperty: "sessionId"
+
+      - post:
+          url: "/TipQAWeb/api/nc/create"
+          headers:
+            Authorization: "Bearer {{ sessionId }}"
+          json:
+            partNumber: "LOAD-TEST-{{ $randomString() }}"
+            serialNumber: "SN-{{ $randomInt(100000, 999999) }}"
+            businessUnit: "{{ businessUnit }}"
+            operation: "RECEIVING"
+            defectCode: "DIMENSIONAL"
+          capture:
+            - json: "$.recordId"
+              as: "recordId"
+          expect:
+            - statusCode: 201
+            - hasProperty: "recordId"
+
+      - think: 2  # User thinks for 2 seconds
+
+      - post:
+          url: "/TipQAWeb/api/nc/{{ recordId }}/update"
+          headers:
+            Authorization: "Bearer {{ sessionId }}"
+          json:
+            defectDescription: "Load test defect description"
+            dispositionCode: "REWORK"
+          expect:
+            - statusCode: 200
+
+      - post:
+          url: "/TipQAWeb/api/nc/{{ recordId }}/close"
+          headers:
+            Authorization: "Bearer {{ sessionId }}"
+          expect:
+            - statusCode: 200
+
+  # Lock/unlock operations stress test
+  - name: "Lock Operations Stress Test"
+    weight: 40
+    flow:
+      - post:
+          url: "/TipQAWeb/api/auth/login"
+          json:
+            username: "{{ username }}"
+            password: "{{ password }}"
+          capture:
+            - json: "$.sessionId"
+              as: "sessionId"
+            - json: "$.userId"
+              as: "userId"
+
+      # Create a record to lock
+      - post:
+          url: "/TipQAWeb/api/nc/create"
+          headers:
+            Authorization: "Bearer {{ sessionId }}"
+          json:
+            partNumber: "LOCK-TEST-{{ $randomString() }}"
+            serialNumber: "SN-{{ $randomInt(100000, 999999) }}"
+            businessUnit: "{{ businessUnit }}"
+          capture:
+            - json: "$.recordId"
+              as: "recordId"
+
+      # Perform multiple lock/unlock cycles
+      - loop:
+          count: 5
+          over:
+            - post:
+                url: "/TipQAWeb/api/locks/acquire"
+                headers:
+                  Authorization: "Bearer {{ sessionId }}"
+                json:
+                  recordId: "{{ recordId }}"
+                  moduleCode: "NC"
+                  businessUnit: "{{ businessUnit }}"
+                expect:
+                  - statusCode: [200, 409]  # Success or conflict
+
+            - think: 1
+
+            - post:
+                url: "/TipQAWeb/api/locks/release"
+                headers:
+                  Authorization: "Bearer {{ sessionId }}"
+                json:
+                  recordId: "{{ recordId }}"
+                  moduleCode: "NC"
+                  businessUnit: "{{ businessUnit }}"
+                expect:
+                  - statusCode: [200, 404]  # Success or not found
+
+  # WebSocket connection stress test
+  - name: "WebSocket Notifications"
+    weight: 20
+    engine: ws
+    flow:
+      - connect:
+          url: "ws://localhost:8080/TipQAWeb/connect"
+
+      - send:
+          payload: |
+            {
+              "type": "SUBSCRIBE",
+              "topic": "lock_record",
+              "userId": "{{ $randomString() }}",
+              "sessionId": "{{ $randomString() }}"
+            }
+
+      # Keep connection alive and listen for messages
+      - loop:
+          count: 30
+          over:
+            - think: 2
+            - send:
+                payload: |
+                  {
+                    "type": "HEARTBEAT",
+                    "timestamp": "{{ $timestamp }}"
+                  }
+
+  # Database query performance test
+  - name: "Record Query Performance"
+    weight: 10
+    flow:
+      - post:
+          url: "/TipQAWeb/api/auth/login"
+          json:
+            username: "{{ username }}"
+            password: "{{ password }}"
+          capture:
+            - json: "$.sessionId"
+              as: "sessionId"
+
+      # Query active locks
+      - get:
+          url: "/TipQAWeb/api/locks/active"
+          headers:
+            Authorization: "Bearer {{ sessionId }}"
+          qs:
+            businessUnit: "{{ businessUnit }}"
+            moduleCode: "NC"
+            limit: 100
+          expect:
+            - statusCode: 200
+            - contentType: json
+
+      # Query record history
+      - get:
+          url: "/TipQAWeb/api/nc/history"
+          headers:
+            Authorization: "Bearer {{ sessionId }}"
+          qs:
+            businessUnit: "{{ businessUnit }}"
+            dateFrom: "2023-01-01"
+            dateTo: "2023-12-31"
+            limit: 50
+          expect:
+            - statusCode: 200
+
+      # Search records
+      - post:
+          url: "/TipQAWeb/api/nc/search"
+          headers:
+            Authorization: "Bearer {{ sessionId }}"
+          json:
+            criteria:
+              businessUnit: "{{ businessUnit }}"
+              partNumber: "LOAD-TEST%"
+              dateRange:
+                from: "2023-01-01"
+                to: "2023-12-31"
+            limit: 25
+          expect:
+            - statusCode: 200
