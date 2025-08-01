@@ -58,7 +58,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     selectGtGridRow(event: TipNavigationEvent): void {
         if (event.index > -1) {
             this.domain.currentGtRecordIndex = event.index;
-            this.setRecord(this.domain.getListGridHeaderPageResults()[event.index]);
+            this.setRecord(event.record); // Use the record provided by tip-nav-bar
         }
     }
 

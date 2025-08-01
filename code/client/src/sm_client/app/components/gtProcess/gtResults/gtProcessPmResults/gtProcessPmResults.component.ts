@@ -36,7 +36,7 @@ import { GtCalibStdToolSaveUpdateRequestDTO } from 'src/sm_client/app/common/dat
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -739,6 +739,14 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                     this.domain.recordEdited = false;
                     if (isComplete) {
                         this.domain.gtSelectRow.inspStatus = 'C';
+                        
+                        // Update gridStateInfo.pageData to keep it synchronized with the updated record
+                        if (this.domain.gridStateInfo?.pageData && !isNullOrUndefined(this.domain.gridStateInfo.currentPageIndex)) {
+                            const currentPageData = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.currentPageIndex);
+                            if (currentPageData && this.domain.currentGtRecordIndex !== undefined && this.domain.currentGtRecordIndex < currentPageData.length) {
+                                currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow;
+                            }
+                        }
                     }
                     if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                         this.unlockRecord(this.domain.gtSelectRow.gtsn);

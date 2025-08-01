@@ -23,7 +23,8 @@ public class PurchasingDetailClauseCreateRequestDTO extends BaseDTO {
     private String poNumber;          //  PO_NUMBER (1) VARCHAR2(20 CHAR)
     private long shipmentNum;
     // return RI_PO_LINE_ITEM_CLAUSE_PK (1) NUMBER(10)
-    
+    private long releaseNumber;
+
     public String getrStatus() {
         return rStatus;
     }
@@ -87,6 +88,13 @@ public class PurchasingDetailClauseCreateRequestDTO extends BaseDTO {
     public void setShipmentNum(long shipmentNum) {
         this.shipmentNum = shipmentNum;
     }
+    public long getReleaseNumber() {
+        return releaseNumber;
+    }
+
+    public void setReleaseNumber(long releaseNumber) {
+        this.releaseNumber = releaseNumber;
+    }
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
@@ -95,13 +103,15 @@ public class PurchasingDetailClauseCreateRequestDTO extends BaseDTO {
                 || isNull(this.getPoLine())
                 || isNullorEmpty(this.getClauseCode())
                 || isNullorEmpty(this.getMasterBusinessUnit())
-                || isNull(this.getShipmentNum())) {
+                || isNull(this.getShipmentNum())
+                || isNull(this.getReleaseNumber())) {
             String message = " request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
                     + ":\nPO Number : " + getPoNumber()
                     + ":\nPO Line : " + getPoLine()
                     + ":\nClause Code : " + getClauseCode()
                     + ":\nMaster Business Unit : " + getMasterBusinessUnit()
-                    + ":\nShipment Number : " + getShipmentNum();
+                    + ":\nShipment Number : " + getShipmentNum()
+                    + "\nRelease Number : " +getReleaseNumber();
             throw new IllegalArgumentException(message);
         } 
         result = true;
