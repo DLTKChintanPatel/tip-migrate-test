@@ -169,6 +169,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     domain: ShopFloorExecutionDomain;
     customDataLoadStatus: Map<string, boolean> = new Map();
     sendWoMaterialTransactToOracle: boolean;
+    pendingShopDataGroupInfo: OperationStepBatchDTO;
+    isShopDataFlow: boolean = false;
     completionsVisible: boolean = false;
     viewTimeGridContainer: string = "viewTimeGridContainer";
     viewTimeGridGenericName: string ="viewTimeGridGenericName";
@@ -2116,15 +2118,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
             && !this.domain.sfeViewOnly) {
-            this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData,  !objectIsEmpty(groupManagementInfo)).then(result => {
-                if (result.lessSerialValidationFailed) {
-                    return;
-                }
-                if (result.clockedOn) {
-                    this.getClockState();
-                }
-                this.initiateShopData(groupManagementInfo);
-            });
+            // Store groupManagementInfo for later use in modal callbacks and set flag
+            this.pendingShopDataGroupInfo = groupManagementInfo;
+            this.isShopDataFlow = true;
+            this.openMultiOpClockModalForShopData();
         } else {
             this.initiateShopData(groupManagementInfo);
         }
@@ -11419,16 +11416,24 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     multiOpClockModalClickYes(clockedOffRecords: any): void {
         this.domain.tipSfeMultiOpClockComponent.unloadComponent();
-        this.sfeClockMultiOpCheckOverMethod(true, clockedOffRecords);
+        if (this.isShopDataFlow) {
+            this.handleShopDataAfterMultiOpModal();
+        } else {
+            this.sfeClockMultiOpCheckOverMethod(true, clockedOffRecords);
+        }
     }
 
     multiOpClockModalClickNo(): void {
         this.domain.tipSfeMultiOpClockComponent.unloadComponent();
-        if (isNullOrEmpty(this.domain.clockMode) || this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
-            this.sfeClockMultiOpCheckOverMethod(true);
+
+        if (this.isShopDataFlow) {
+            this.handleShopDataAfterMultiOpModal();
+        } else {
+            if (isNullOrEmpty(this.domain.clockMode) || this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
+                this.sfeClockMultiOpCheckOverMethod(true);
+            }
         }
     }
-
 
     getUILayoutForLowerLevel(): Promise<void> {
         let params: LoadLayoutRequestDTO = {
@@ -12703,5 +12708,31 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return this.domain.disableWOButtons || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || this.domain.shopDataDisabled 
         || this.domain.currentOperationInfo?.operation?.launchExternalType !== 'N' || this.domain.isMultipleOperationStepSelected
         || this.getIsStepAlreadyReversedFromComplete(null) || this.domain.currentOperationInfo?.woOperationStepRecord?.operationStatus == 'C';
+    }
+
+    openMultiOpClockModalForShopData(): void {
+        this.fetchMultipleOperationClockOnWarningData().then(() => {
+            if (!isObjectNullOrEmpty(this.domain.multipleOperationClockOnWarningGridData)) {
+                this.domain.tipSfeMultiOpClockComponent.loadComponent().then(element => {
+                    element.openMultiOpClockWarningModal(this.domain.multipleOperationClockOnWarningGridData);
+                });
+            }
+        });
+    }
+
+    handleShopDataAfterMultiOpModal(): void {
+        const groupManagementInfo = this.pendingShopDataGroupInfo;
+        this.pendingShopDataGroupInfo = null;
+        this.isShopDataFlow = false;
+        
+        this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData, !objectIsEmpty(groupManagementInfo)).then(result => {
+            if (result.lessSerialValidationFailed) {
+                return;
+            }
+            if (result.clockedOn) {
+                this.getClockState();
+            }
+            this.initiateShopData(groupManagementInfo);
+        });
     }
 }
