@@ -4420,19 +4420,14 @@ public class ReceivingInspectionService {
             addThisFailure(fails, resultPair, validationType, "partCriticalityCode", warningsAccepted);
         }
 
-
         if (isEligibleForValidation(rec, riSetup.getAppliesToSiPartGroup())) {
             validationType = ValidationType.fromString(riSetup.getPartGroupValidate());
             resultPair = validationService.validatePartGroup(rec.getPartGroup(), buList, validationType);
             addThisFailure(fails, resultPair, validationType,"partGroup", warningsAccepted);
         }
 
-
-
-        if(StringUtils.isNotEmpty(rec.getPartRevision()) && !"T".equals(riSetup.getIgnorePartRev())) {
-
+        if(!"O".equals(rec.getIitype())) {
             validationType = validationService.convertNMPtoValidationType(riSetup.getCheckPartRev());
-
             resultPair = validationService.validatePartRev(session, rec.getPartNumber(), rec.getPartRevision(), buList, validationType);
 
             if(isFromNC && !isNullorEmpty(resultPair.getMessage())){
