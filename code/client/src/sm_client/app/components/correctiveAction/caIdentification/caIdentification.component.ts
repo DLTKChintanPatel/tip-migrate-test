@@ -4269,7 +4269,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     } else {
 						this.updateDmWhereUsedList(caLineDList);
                         this.handleCreatedCaRecordFromOtherMods(caRecord, selectedLetters);
-                        // parentScope.createLinkedCaCallback(data.caResults, self.selectedLetters);
                     }
                 });
         });

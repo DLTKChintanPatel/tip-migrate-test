@@ -147,6 +147,12 @@ export class ClassSchedulingListService {
                 "caption":   lang['DATE_REVISED']
             },
             {
+                "alignment": 'center',
+                "dataField": 'dateCompleted',
+                "dataType":  'date',
+                "caption":   lang['DATE_COMPLETED']
+            },
+            {
                 "alignment":          'center',
                 "dataField":          'testingReq',
                 "dataType":           'boolean',

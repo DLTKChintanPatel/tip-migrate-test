@@ -13,7 +13,7 @@
                 <div *ngIf="!isRedShadeWorkOrderHeader()">
                     <div class="col-sm-2">
                         <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:1')" >{{vari[0].WORK_ORDER}} :</label>
-                        <span [ngClass]="domain.selectedWorkOrderData.planApprovalStatus == 'NEW' ? 'sfe-change-event-wo' : ''">{{woNumber}}</span>
+                        <span [ngClass]="domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' ? 'sfe-change-event-wo' : ''">{{woNumber}}</span>
                     </div>
                 </div>
 
