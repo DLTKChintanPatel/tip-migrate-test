@@ -142,6 +142,8 @@ public class RiMasterDAO extends BaseDAO {
             }
             if("T".equals(riMaster.getUseAsSkipLot())) {
                 riMaster.setSkipRev(Long.valueOf(1L));
+                riMaster.setSkipDateMod(now);
+                riMaster.setSkipWhoMod(login);
                 skipHist = true;
             }
             // new record
@@ -206,9 +208,8 @@ public class RiMasterDAO extends BaseDAO {
             RiSkipLotHist hist = new RiSkipLotHist();
             PropertyHelper.copyProperties(riMaster, hist);
             hist.setRevision(riMaster.getSkipRev());
-            hist.setDateModified(riMaster.getSkipDateMod());
-            hist.setWhoModified(riMaster.getSkipWhoMod());
-            
+            hist.setDateModified(riMaster.getSkipDateMod() != null ? riMaster.getSkipDateMod() : now);
+            hist.setWhoModified(riMaster.getSkipWhoMod() != null ? riMaster.getSkipWhoMod() : login);
             session.save(hist);
         }
         return riMaster;
@@ -598,8 +599,76 @@ public class RiMasterDAO extends BaseDAO {
             RiMasterQueryResultRecordDTO record = new RiMasterQueryResultRecordDTO(element, isSamplingFieldFilled);
             recordList.add(record);
         }
-        
+
+        for(RiMasterQueryResultRecordDTO record: recordList){
+            try {
+                // Get the max revision from RI_SKIP_LOT_HIST for this record
+                Long skipLotHistRevision = getMaxSkipLotHistRevision(
+                        record.getPartNumber(),
+                        record.getPartRevision(),
+                        record.getSupplier(),
+                        record.getManufacturer(),
+                        businessUnit,
+                        record.getSiteCode()
+                );
+                record.setSkipRev(skipLotHistRevision);
+            } catch (Exception e) {
+                record.setSkipRev(0L);
+            }
+        }
         return recordList;
+    }
+
+    @Transactional
+    public Long getMaxSkipLotHistRevision(String partNumber, String partRevision,
+                                          String supplier, String manufacturer,
+                                          String businessUnit, String siteCode) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Long> criteriaQuery = builder.createQuery(Long.class);
+        Root<RiSkipLotHist> root = criteriaQuery.from(RiSkipLotHist.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
+
+        // Handle null part revision
+        if (partRevision != null && !partRevision.trim().isEmpty()) {
+            predicates.add(builder.equal(root.get("partRevision"), partRevision));
+        } else {
+            predicates.add(builder.or(
+                    builder.isNull(root.get("partRevision")),
+                    builder.equal(root.get("partRevision"), "")
+            ));
+        }
+
+        predicates.add(builder.equal(root.get("supplier"), supplier));
+
+        // Handle null manufacturer
+        if (manufacturer != null && !manufacturer.trim().isEmpty()) {
+            predicates.add(builder.equal(root.get("manufacturer"), manufacturer));
+        } else {
+            predicates.add(builder.or(
+                    builder.isNull(root.get("manufacturer")),
+                    builder.equal(root.get("manufacturer"), "")
+            ));
+        }
+
+        // Handle null site code
+        if (siteCode != null && !siteCode.trim().isEmpty()) {
+            predicates.add(builder.equal(root.get("siteCode"), siteCode));
+        } else {
+            predicates.add(builder.or(
+                    builder.isNull(root.get("siteCode")),
+                    builder.equal(root.get("siteCode"), "")
+            ));
+        }
+
+        criteriaQuery.select(builder.max(root.get("revision")))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        Long maxRevision = session.createQuery(criteriaQuery).uniqueResult();
+        return maxRevision != null ? maxRevision : 0L;
     }
     
     @Transactional
