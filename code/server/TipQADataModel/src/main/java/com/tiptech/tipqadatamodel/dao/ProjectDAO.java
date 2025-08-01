@@ -192,9 +192,9 @@ public class ProjectDAO extends BaseDAO {
                         }
                         if(!isNullorEmpty(request.getProjectDesc())){
                             if(request.getProjectDesc().contains("%") || request.getProjectDesc().contains("_")) {
-                                sql.append(" AND (PROJECT_DESC LIKE :projectDesc)\n" );
+                                sql.append(" AND LOWER(PROJECT_DESC) LIKE LOWER(:projectDesc)\n" );
                             } else {
-                                sql.append(" AND (PROJECT_DESC = :projectDesc)\n" );
+                                sql.append(" AND LOWER(PROJECT_DESC) = LOWER(:projectDesc)\n" );
                             }
                         }
                         if(!isNull(businessUnits) && !businessUnits.isEmpty()){

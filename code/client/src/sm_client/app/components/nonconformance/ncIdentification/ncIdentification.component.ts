@@ -8310,4 +8310,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             });
         }
     }
+
+    /**
+     * Determines if the Physical Accountability button should be disabled
+     * @returns true if button should be disabled based on user access, NC creation state, or NC status
+     */
+    disablePhysicalAccountabilityButton(): boolean {
+        return !this.domain.userHasEditAccess || 
+               this.domain.isNcCreating || 
+               this.domain.isNcCreateInit || 
+               this.ncRecord?.ncStatus == 'VD' || 
+               !this.domain.relatedNcTypeAllowsEdit;
+    }
 }

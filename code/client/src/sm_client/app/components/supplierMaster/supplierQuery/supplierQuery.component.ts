@@ -167,9 +167,9 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
             this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.smListGrid);
             this.loadSmListGrid();
-        } else if (!isObjectNullOrEmpty(this.domain.query)) {
+        } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
             this.queryArg.autoLoad = false;
-            this.loadSmListGrid(this.domain.query);
+            this.loadSmListGrid(this.domain.lastQuery);
         }
     }
 
@@ -222,9 +222,9 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     refreshData(): void {
-        if (this.domain.query) {
+        if (this.domain.lastQuery) {
             this.queryArg.autoLoad = false;
-            this.loadSmListGrid(this.domain.query);
+            this.loadSmListGrid(this.domain.lastQuery);
         }
     }
 
@@ -249,7 +249,10 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     updatePivotDataSource(): void {
-        this.performSmListQuery(this.domain.query, true).then((response) => {
+        if (isObjectNullOrEmpty(this.domain.lastQuery)) {
+            return;
+        }
+        this.performSmListQuery(this.domain.lastQuery, true).then((response) => {
             this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(response.data, this.buildAdditionalGridColumns());
         });
     }

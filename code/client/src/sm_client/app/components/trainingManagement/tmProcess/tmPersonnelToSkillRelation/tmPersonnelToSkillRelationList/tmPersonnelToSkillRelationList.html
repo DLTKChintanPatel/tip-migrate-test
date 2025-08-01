@@ -14,9 +14,10 @@
             <tip-grid  
                 [gridContainer]="tmPersonnelToSkillRelationListGridContainer"
                 [gridConfig]="tmPersonnelToSkillRelationListGridConfig"
-                [results]="domain.tmPersonnelToSkillRelGridData"
                 [stateGenericName]="tmPersonnelToSkillRelationListGenericName"
+                [results]="listGridCustomStore" 
                 [gridHelper]="tmPersonnelToSkillRelationListGridHelper"
+                [currentGridState]="domain.gridStateInfo"
                 [lang]="vari[0]">
             </tip-grid>
         </div>
