@@ -3,22 +3,17 @@ import { GridComponent } from "../../../../tipBasicComponents/grid/grid.componen
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../../../tipBasicComponents/grid/grid.types";
 import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
 import { calculateTimeDifferenceInSeconds } from "src/sm_client/app/utils/dateUtils";
-import { GridHelper } from "../../../../tipBasicComponents/grid/gridHelper.util";
-import { Enums } from "../../../enums-angular";
-
 export class FindFormGridUtils {
     clickTimer: Date = null;
     currentTimer: Date = null;
     lastRowCLickedId: number = null;
-    constructor() {
-
-    }
+    constructor() {}
 
     updateGridConfigForFindForm <T> (gridConfig: TipGridConfig<T>, columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function): void {
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 320;
+        gridConfig.height = 500;
         gridConfig.selection = {
             "mode":                 multiSelect ? 'multiple' : 'single',
             "showCheckBoxesMode":   multiSelect ? 'always' : 'none',
