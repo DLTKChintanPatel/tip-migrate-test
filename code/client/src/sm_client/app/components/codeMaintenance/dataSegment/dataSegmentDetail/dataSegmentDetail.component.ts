@@ -1198,6 +1198,26 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         params.attributes = JSON.stringify(customAttributes);
         //create clob---End
         params.businessUnit = this.userData.businessUnit;
+        
+        // Validate radio group options for duplicates
+        if (this.selectedElementType?.id === 'radiogroup' && this.segmentRecord.radioGroupOptions) {
+            const radioOptions = this.segmentRecord.radioGroupOptions.split(',').map(opt => opt.trim()).filter(opt => opt !== '');
+            this.duplicates = this.hasDuplicatesInDropdownOptions(radioOptions);
+            if (this.duplicates) {
+                this.warningMessage = this.getVariMessage('DUPLICATE_RADIO_OPTIONS_IN_DATA_SEGMENT');
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    setTimeout(() => {
+                        const radioField = document.getElementById('dataSegmentDetail6') as HTMLInputElement;
+                        if (radioField) {
+                            radioField.focus();
+                            //radioField.select();
+                        }
+                    }, 100);
+                });
+                return;
+            }
+        }
+        
         //Prepare data to send to server-- end
         this.dataSegmentService.createOrUpdateCustomElement(params).subscribe(data => {
             if (data.message) {

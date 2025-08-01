@@ -12345,4 +12345,5 @@ LOGIN_INVALID_DB_STRUCTURE_ERROR = Invalid database structure. Please run DBUpda
 LOGIN_DB_CONNECTION_ERROR = Unable to connect to database. Please try again later
 LOGIN_TIMEOUT_ERROR = Request timed out. Please try again.
 LOGIN_UNEXPECTED_SYSTEM_ERROR = Unexpected System error occurred. Please try again or contact administrator.
+DUPLICATE_RADIO_OPTIONS_IN_DATA_SEGMENT = Warning: one or more duplicate entries exist in the "Radio Select Options" field. Please review
 
