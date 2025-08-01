@@ -196,12 +196,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         gridConfig.columns = this.loginIdListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'standard'
-        };
         gridConfig.height = 500;
 
         const superOnIninitialized = gridConfig.onInitialized;

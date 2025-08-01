@@ -670,6 +670,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
         
     async loadListForReportDownload(): Promise<CAListResultDTO[]> {
+        if (!this.domain.caData?.caResults?.casn) {
+            return [];
+        }
+        
         const params = {...this.domain.lastQuery, exportingData: true};
         const data = await firstValueFrom(this.angularDataService.queryCAList(params).pipe(map(res => res.body)));
         if (data.message) {
@@ -678,18 +682,18 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         return data.caresponseDTO ?? [];
     }
 
-    async toggleReport() {
-        if (this.domain.caData) {
-            this.allCaListForReport = await this.loadListForReportDownload();
-            this.selectedCaListForReport = this.domain.getAllSelectedListRows().filter(row => 
-                this.allCaListForReport.some(ca => ca[this.domain.getKeyName()] == row[this.domain.getKeyName()]));
-            this.setCaTypeToCaProcessReportType();
-            showModal('#processReport');
-        }
+   toggleReport(): void {
+        this.allCaListForReport = null;
+        this.processReport.reportOption = "selectedCurCa";
+        this.setCaTypeToCaProcessReportType();
+        showModal('#processReport');
     }
 
     setCaTypeToCaProcessReportType(): void {
-        $log.info("setCaTypeToCaProcessReportType");
+        if (!this.domain.caData?.caResults?.casn) {
+            return;
+        }
+
         let params: any = {
             "businessUnit": this.userData.businessUnit
         };
@@ -761,22 +765,28 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
     }
 
-    caReportOptionChanged() {
-        console.log("caReportOptionChanged");
+    async caReportOptionChanged(): Promise<void> {
         this.reportTypeList = [];
         this.processReport.reportType = '';
-        if (this.processReport.reportOption == "listOfAllCa") {
-            this.setCaTypeToCaProcessReportType();
-            this.reportTypeDisable = true;
-        } else if (this.processReport.reportOption == "selectedCurCa") {
+        if (this.processReport.reportOption == "selectedCurCa") {
             this.reportTypeDisable = false;
             this.setCaTypeToCaProcessReportType();
-        } else if (this.processReport.reportOption == "allCaInCq") {
-            this.reportTypeDisable = false;
-            this.setCaTypeToCaProcessReportType();
-        } else if (this.processReport.reportOption == "selectedCa") {
-            this.reportTypeDisable = false;
-            this.setCaTypeToCaProcessReportType();
+        } else {
+            if (!this.allCaListForReport) {
+                this.allCaListForReport = await this.loadListForReportDownload();
+            }
+            if (this.processReport.reportOption == "listOfAllCa") {
+                this.setCaTypeToCaProcessReportType();
+                this.reportTypeDisable = true;
+            } else if (this.processReport.reportOption == "allCaInCq") {
+                this.reportTypeDisable = false;
+                this.setCaTypeToCaProcessReportType();
+            } else if (this.processReport.reportOption == "selectedCa") {
+                this.selectedCaListForReport = this.domain.getAllSelectedListRows().filter(row => 
+                    this.allCaListForReport.some(ca => ca[this.domain.getKeyName()] == row[this.domain.getKeyName()]));
+                this.reportTypeDisable = false;
+                this.setCaTypeToCaProcessReportType();
+            }
         }
     }
 

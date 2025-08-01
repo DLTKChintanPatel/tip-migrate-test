@@ -3328,7 +3328,8 @@ public class ManufacturingPlanService {
                          
                          List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(gWorkOrderResponse.getWorkOrder(), 
                                 businessUnitList, 
-                                gWorkOrderResponse.getRouteRev());
+                                gWorkOrderResponse.getRouteRev(),
+                                 true);
                          if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                             gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
                                     .filter(element -> "NEW".equals(element.getPlanApprovalStatus()))
