@@ -160,7 +160,7 @@
 				</textElement>
 				<text><![CDATA[Part Criticality:]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+			<textField isBlankWhenNull="true">
 				<reportElement x="103" y="18" width="316" height="14" uuid="06903023-0c02-4666-bebb-eda1e808237b"/>
 				<textElement>
 					<font size="11" isBold="true"/>
@@ -282,7 +282,7 @@
 						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{serialNums})]]></dataSourceExpression>
 					</datasetRun>
 					<jr:listContents height="40" width="647">
-						<textField textAdjust="StretchHeight">
+						<textField>
 							<reportElement x="0" y="0" width="300" height="17" uuid="94e39233-5239-4d0c-8e86-9bd666de25c9"/>
 							<textElement textAlignment="Left" verticalAlignment="Middle">
 								<font size="11"/>
