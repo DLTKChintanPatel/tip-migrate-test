@@ -37,10 +37,14 @@ import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.BusinessUnitService;
 import com.tiptech.tipqaservices.service.QueryService;
 import com.tiptech.tipqaservices.service.UtilService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("SupplierMasterService Tests")
 class SupplierMasterServiceTest extends BaseServiceTest {
+
+    private static final Logger logger = LogManager.getLogger(SupplierMasterServiceTest.class);
 
     @Mock
     private SupplierMasterDAO supplierMasterDAO;
@@ -68,12 +72,14 @@ class SupplierMasterServiceTest extends BaseServiceTest {
 
     @BeforeEach
     void setUp() throws Exception {
+        logger.info("Setting up SupplierMasterServiceTest - Starting test initialization");
         queryRequestDTO = new QueryRequestDTO();
         supplierBySiteCodeDTO = new SupplierBySiteCodeDTO();
         queryOptionsDTO = new QueryOptionsDTO();
         businessUnitList = Arrays.asList("BU001", "BU002");
         mockSupplierList = createMockSupplierList();
 
+        logger.debug("Configuring mock objects for SupplierMasterServiceTest");
         lenient().when(userInfo.getBusinessUnit()).thenReturn("BU001");
         lenient().when(userInfo.getRestrictSupplier()).thenReturn(null);
         lenient().when(supplierMasterDAO.getSupplierBySiteCode(anyString())).thenReturn(supplierBySiteCodeDTO);
@@ -81,6 +87,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
         lenient().when(businessUnitService.getChildBusinessUnits(anyString())).thenReturn(Arrays.asList("BU002"));
         lenient().when(utilService.hasSupplierSiteCodeAccess(anyString(), anyString())).thenReturn(true);
         lenient().when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any())).thenReturn(new Pair<>(2L, mockSupplierList));
+        logger.info("SupplierMasterServiceTest setup completed successfully");
     }
 
     @Nested
@@ -90,12 +97,15 @@ class SupplierMasterServiceTest extends BaseServiceTest {
         @Test
         @DisplayName("Should get supplier list with calibration suppliers")
         void shouldGetSupplierListWithCalibrationSuppliers() throws Throwable {
+            logger.info("UNIT TEST: Starting shouldGetSupplierListWithCalibrationSuppliers test");
             queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
             queryRequestDTO.setConditions("");
             queryRequestDTO.setQueryLbu(false);
 
+            logger.debug("UNIT TEST: Calling getSupplierList with query type: SUPPLIER_SEARCH");
             SupplierListResponseDTO result = supplierMasterService.getSupplierList(queryRequestDTO);
 
+            logger.info("UNIT TEST: Verifying results for shouldGetSupplierListWithCalibrationSuppliers");
             assertThat(result).isNotNull();
             assertThat(result.getSupplierListResponseDTO()).isNotEmpty();
             assertThat(result.getSupplierListResponseDTO().size()).isEqualTo(2);
@@ -462,6 +472,115 @@ class SupplierMasterServiceTest extends BaseServiceTest {
             assertThatThrownBy(() -> supplierMasterService.getSupplierList(queryRequestDTO))
                 .isInstanceOf(RuntimeException.class)
                 .hasMessage("Query processing failed");
+        }
+
+        @Test
+        @DisplayName("Should set total count from pagination result")
+        void shouldSetTotalCountFromPaginationResult() throws Throwable {
+            // Given
+            Long expectedTotalCount = 150L;
+            List<SupplierListResultDTO> mockSuppliers = Arrays.asList(
+                createSupplierListResultDTO("SUP001", "Supplier 1", "F", "F"),
+                createSupplierListResultDTO("SUP002", "Supplier 2", "F", "F")
+            );
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any()))
+                .thenReturn(new Pair<>(expectedTotalCount, mockSuppliers));
+            
+            queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
+            queryRequestDTO.setConditions("");
+            queryRequestDTO.setQueryLbu(false);
+
+            // When
+            SupplierListResponseDTO result = supplierMasterService.getSupplierList(queryRequestDTO);
+
+            // Then
+            assertThat(result).isNotNull();
+            assertThat(result.getTotalCount()).isEqualTo(expectedTotalCount);
+            assertThat(result.getSupplierListResponseDTO()).hasSize(2);
+            
+            verify(supplierMasterDAO).getSupplierList(anyList(), any(), any(), any());
+        }
+
+        @Test
+        @DisplayName("Should handle zero total count correctly")
+        void shouldHandleZeroTotalCountCorrectly() throws Throwable {
+            // Given
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any()))
+                .thenReturn(new Pair<>(0L, new ArrayList<>()));
+            
+            queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
+            queryRequestDTO.setConditions("");
+            queryRequestDTO.setQueryLbu(false);
+
+            // When
+            SupplierListResponseDTO result = supplierMasterService.getSupplierList(queryRequestDTO);
+
+            // Then
+            assertThat(result).isNotNull();
+            assertThat(result.getTotalCount()).isEqualTo(0L);
+            assertThat(result.getSupplierListResponseDTO()).isEmpty();
+        }
+
+        @Test
+        @DisplayName("Should maintain total count when filtering by site code access")
+        void shouldMaintainTotalCountWhenFilteringBySiteCodeAccess() throws Throwable {
+            // Given
+            Long originalTotalCount = 100L;
+            List<SupplierListResultDTO> allSuppliers = Arrays.asList(
+                createSupplierListResultDTO("SUP001", "Supplier 1", "F", "F"),
+                createSupplierListResultDTO("SUP002", "Supplier 2", "F", "F"),
+                createSupplierListResultDTO("SUP003", "Supplier 3", "F", "F")
+            );
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any()))
+                .thenReturn(new Pair<>(originalTotalCount, allSuppliers));
+            
+            // Simulate access control - only first two suppliers have access
+            when(utilService.hasSupplierSiteCodeAccess("SUP001", "SITE001")).thenReturn(true);
+            when(utilService.hasSupplierSiteCodeAccess("SUP002", "SITE001")).thenReturn(true);
+            when(utilService.hasSupplierSiteCodeAccess("SUP003", "SITE001")).thenReturn(false);
+            
+            queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
+            queryRequestDTO.setConditions("");
+            queryRequestDTO.setQueryLbu(false);
+
+            // When
+            SupplierListResponseDTO result = supplierMasterService.getSupplierList(queryRequestDTO);
+
+            // Then
+            assertThat(result).isNotNull();
+            assertThat(result.getTotalCount()).isEqualTo(originalTotalCount); // Total count should remain from DAO
+            assertThat(result.getSupplierListResponseDTO()).hasSize(2); // But filtered list should be smaller
+        }
+
+        @Test
+        @DisplayName("Should set pagination response fields correctly")
+        void shouldSetPaginationResponseFieldsCorrectly() throws Throwable {
+            // Given
+            Long totalCount = 25L;
+            List<SupplierListResultDTO> mockSuppliers = Arrays.asList(
+                createSupplierListResultDTO("SUP001", "Supplier 1", "F", "F")
+            );
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any()))
+                .thenReturn(new Pair<>(totalCount, mockSuppliers));
+            
+            String expectedBusinessUnit = "TEST_BU";
+            String expectedActivateSupplierBySiteCode = "T";
+            when(userInfo.getBusinessUnit()).thenReturn(expectedBusinessUnit);
+            supplierBySiteCodeDTO.setActivateSupplierBySiteCode(expectedActivateSupplierBySiteCode);
+            
+            queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
+            queryRequestDTO.setConditions("");
+            queryRequestDTO.setQueryLbu(false);
+
+            // When
+            SupplierListResponseDTO result = supplierMasterService.getSupplierList(queryRequestDTO);
+
+            // Then
+            assertThat(result).isNotNull();
+            assertThat(result.getTotalCount()).isEqualTo(totalCount);
+            assertThat(result.getBusinessUnit()).isEqualTo(expectedBusinessUnit);
+            assertThat(result.getActivateSupplierBySiteCode()).isEqualTo(expectedActivateSupplierBySiteCode);
+            assertThat(result.getSupplierListResponseDTO()).isNotNull();
         }
     }
 
