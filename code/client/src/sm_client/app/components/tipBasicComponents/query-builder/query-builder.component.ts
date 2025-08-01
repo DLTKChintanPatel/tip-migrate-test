@@ -583,6 +583,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             || (item.qOpGroupName.startsWith("date") && item.displayKey == "WHICH_IS_NOT_BLANK")
             || (item.qOpGroupName.startsWith("num") && item.displayKey == "EQUALS")
             || (item.qOpGroupName.startsWith("mrp") && item.displayKey == "EQUALS")
+            || (item.qOpGroupName.startsWith("inOut") && item.displayKey == "EQUALS")
             || (item.displayKey == "TEXT_CONTAINED_IN_LIST" && !specialOpGroupNames.some(opGroup => item.qOpGroupName.startsWith(opGroup)));
     }
 

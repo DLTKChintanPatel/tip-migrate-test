@@ -1555,9 +1555,18 @@ public class GRouteCodeDAO extends BaseDAO{
         List<GRouteOperationSteps> RouteStepList = queryList(GRouteOperationSteps.class, conditions, session);
         return RouteStepList;
     }
-    
+
     public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber,
-            long planNumber, long planRevision, String mrpRouteRev, String alternate ){
+                                   long planNumber, long planRevision, String mrpRouteRev, String alternate) {
+        return getRouteCode(routeCode, businessUnitList, routingSequenceId, routeNumber, planNumber, planRevision,
+                mrpRouteRev, alternate, "A");
+    }
+
+    public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber,
+                                   long planNumber, long planRevision, String mrpRouteRev, String alternate, String rStatus) {
+        if (StringHelper.isNullorEmpty(rStatus)) {
+            rStatus = "A";
+        }
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orderConditions = new ArrayList<>();
@@ -1565,7 +1574,7 @@ public class GRouteCodeDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "routingSequenceId", routingSequenceId));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         if (!StringHelper.isNullorEmpty(mrpRouteRev)) {

@@ -2267,13 +2267,13 @@ public class NonconformanceReportService {
                     result = Long.compare(ncTaskPlan1.getNcsn(), ncTaskPlan2.getNcsn());
                 }
                 if(result == 0) {
+                     result = ncTaskPlan1.getTaskSequence().compareTo(ncTaskPlan2.getTaskSequence());
+                }
+                if(result == 0) {
                     result = ncTaskPlan1.getNcLetter().compareTo(ncTaskPlan2.getNcLetter());
                 }
                 if(result == 0) {
                      result = Long.compare(ncTaskPlan1.getLineNumber(), ncTaskPlan2.getLineNumber());
-                }
-                if(result == 0) {
-                     result = ncTaskPlan1.getTaskSequence().compareTo(ncTaskPlan2.getTaskSequence());
                 }
                 return result;
             }
