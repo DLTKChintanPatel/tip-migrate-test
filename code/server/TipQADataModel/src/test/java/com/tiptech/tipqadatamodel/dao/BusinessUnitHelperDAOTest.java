@@ -120,6 +120,12 @@ class BusinessUnitHelperDAOTest extends BaseDAOTest {
     @DisplayName("insertDefaultSapOutboundAgents Tests")
     class InsertDefaultSapOutboundAgentsTests {
         
+        @BeforeEach
+        void setUpNested() {
+            // Ensure ConnectionStats.USED_DATABASE is initialized for nested tests
+            ConnectionStats.USED_DATABASE = ConnectionStats.SUPPORTED_DATABASES.ORACLE;
+        }
+        
         @Test
         @DisplayName("should insert all four SAP outbound agent types including VendorApproval when called")
         void shouldInsertAllFourSapOutboundAgentTypesIncludingVendorApprovalWhenCalled() throws SQLException {
@@ -258,6 +264,12 @@ class BusinessUnitHelperDAOTest extends BaseDAOTest {
     @Nested
     @DisplayName("Edge Cases Tests")
     class EdgeCasesTests {
+        
+        @BeforeEach
+        void setUpNested() {
+            // Ensure ConnectionStats.USED_DATABASE is initialized for nested tests
+            ConnectionStats.USED_DATABASE = ConnectionStats.SUPPORTED_DATABASES.ORACLE;
+        }
         
         @Test
         @DisplayName("should handle zero agent server primary key")

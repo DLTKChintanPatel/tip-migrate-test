@@ -747,7 +747,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 TipAttachmentBarComponent.saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
                     //needed for only sending over edited records moving record edited and new rec checks to this method
                     this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
-                    this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
+                    this.selectedStep.planApprovalStatus = "NEW";
                     if (this.serialNumbersGridData.length !== 0 && this.selectedStep.stepQty < this.domain.workInstructions.selectedWo.orderQty) {
                         this.isCopyStepOperation = false;
                         this.showSerialNumberCompletionModal();
@@ -858,6 +858,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 } else {
                     this.domain.recordEdited = true;
                     this.selectedStep.RStatus = 'I';
+                    this.selectedStep.planApprovalStatus = "NEW";
                     this.deletedStepRelationList.push(this.selectedStep);
                     this.updateSaveStepsList(this.selectedStep);
                     this.clearUpdatedOpStepsList(this.selectedStep);
@@ -1114,7 +1115,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
-            if (e.data != self.selectedStep) {
+            if (e.data && e.data != self.selectedStep) {
                 self.newRec = self.opStepListGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes([self.newRec]);
             }
