@@ -5,7 +5,6 @@ import { FindFormService } from './findForm.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { FindFormGridInfo } from './findForm.types';
 
 @Component({
   selector: 'find-form',
@@ -40,6 +39,10 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 	selectFirstRow: boolean = true;
 	preserveSelection: boolean = false;
 	needCleanUp: boolean = false;
+	
+	private readonly GRID_HEIGHT_OFFSET = 150;
+	private readonly SCREEN_BOTTOM_OFFSET = 130;
+	private readonly GRID_TOP_POSITION_OFFSET = 160;
 
 	private get modalContent() {
 		return $(this.findFormElement.nativeElement).find('.modal-content');
@@ -272,21 +275,18 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 
 	private updateGridHeightOnResize(): void {
 		const modalContentHeight = this.modalContent.height();
-		const newGridHeight = modalContentHeight - 200;
-		
-		// Update grid height in list tab
+		const modalHeaderHeight = this.modalContent.find('.modal-header').outerHeight() || 0;
+		const newGridHeight = modalContentHeight - this.GRID_HEIGHT_OFFSET - modalHeaderHeight;
 		const gridInstance = this.findFormService.getGridInstance();
 		if (gridInstance && gridInstance.getGridInstance()) {
 			gridInstance.getGridInstance().option('height', newGridHeight);
 		}
-		
-		// Update query tab content height to prevent overflow
-		this.updateQueryTabHeightOnResize(modalContentHeight);
+		this.updateModalHeightOnResize(modalContentHeight);
 	}
 	
-	private updateQueryTabHeightOnResize(modalContentHeight: number): void {
+	private updateModalHeightOnResize(modalContentHeight: number): void {
 		if (this.queryTabElement && this.queryTabElement.nativeElement) {
-			const availableHeight = modalContentHeight - 130;
+			const availableHeight = modalContentHeight - this.SCREEN_BOTTOM_OFFSET;
 			$(this.queryTabElement.nativeElement).css({
 				'max-height': availableHeight + 'px',
 				'overflow-y': 'auto',
@@ -297,8 +297,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 	}
 	
 	private calculateMaxResizableHeight(): number {
-		const modalTop = this.modalContent.offset()?.top || 0;
-		const availableSpace = window.innerHeight - (modalTop || 160);
-		return availableSpace;
+		const modalTop = this.modalContent.offset()?.top || this.GRID_TOP_POSITION_OFFSET;
+		return window.innerHeight - modalTop;
 	}
 }

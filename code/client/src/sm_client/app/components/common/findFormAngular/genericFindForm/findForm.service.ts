@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { FindFormGridInfo } from './findForm.types';
 
 @Injectable({
   providedIn: 'root'
