@@ -28,7 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @DisplayName("LookupController Pagination Tests")
-class LookupControllerPaginationTest extends BaseControllerTest {
+class LookupControllerPaginationEnhancedTest extends BaseControllerTest {
 
     @Mock
     private LookupService lookupService;

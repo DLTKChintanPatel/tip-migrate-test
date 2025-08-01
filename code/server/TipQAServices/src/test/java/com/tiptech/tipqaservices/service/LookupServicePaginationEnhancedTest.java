@@ -22,7 +22,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 @DisplayName("LookupService Pagination Tests")
-class LookupServicePaginationTest extends BaseServiceTest {
+class LookupServicePaginationEnhancedTest extends BaseServiceTest {
 
     @Mock
     private PoLineItemDAO poLineItemDAO;
