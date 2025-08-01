@@ -44,6 +44,7 @@ import { NcCustomElementDataDTO } from "../../common/dataservice/dto/ncCustomEle
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.domain";
+import { CorrectiveActionRequestDTO } from "../../common/dataservice/dto/correctiveActionRequestDTO.model";
 import { ChSerialEvaluation } from "../../common/dataservice/domain/chSerialEvaluation.model";
 import { ChSerialProductDTO } from "../../common/dataservice/dto/chSerialProductDTO.model";
 import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChRequestDTO.model";
@@ -1467,6 +1468,30 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                     this.domain.chTypeObject = data.chTypeObject;
                     this.domain.dispatchEvent("RECORD_REFRESHED");
                 }
+        });
+    }
+
+    /**
+     * Common method to get CA details based on casn value.
+     * Updates the caStatus of the provided target object.
+     * 
+     * @param casn The CA sequence number to look up
+     * @param target The target object to update with caStatus
+     */
+    getCaDetails(casn: number, target: { caStatus?: string }): void {
+        if (!casn) {
+            return;
+        }
+        const params: CorrectiveActionRequestDTO = {
+            "casn":         casn,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.complainthandlingservice.getCorrectRecord(params, true).subscribe(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else if (data.casn) {
+                target.caStatus = data.caStatus;
+            }
         });
     }
 }

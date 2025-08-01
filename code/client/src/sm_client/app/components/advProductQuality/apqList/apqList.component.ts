@@ -40,6 +40,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     autoload: boolean;
     addCol: {[key: string]: QueryBuilderField;}
     queryArg: QueryBuilderConfig;
+    qfQuery: ApqProcessQueryParams;
     apqListGridConfig: TipGridConfig<ApqListResultDTO>;
     apqListGridHelper: GridHelper;
     lastRowCLickedId: number;
@@ -114,6 +115,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             this.loadApqList(this.passedQuery);
             this.passedQuery = null;
         } else if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+            this.qfQuery = this.domain.qfQuery;
             this.apqListGridData = this.domain.originalApqGridData;
             this.apqMapSource = new DataSource( {
                 "store":    this.apqListGridData,
@@ -398,6 +400,9 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     }
 
     queryData(queryParams: QueryParamsType) {
+        if (queryParams.querySource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
+        }
         this.loadApqList(queryParams.params);
     }
     
