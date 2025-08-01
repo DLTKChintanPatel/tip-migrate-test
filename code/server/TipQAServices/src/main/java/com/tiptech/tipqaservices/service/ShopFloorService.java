@@ -664,8 +664,8 @@ public class ShopFloorService {
                 List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
                 operationData.setAssociatedToGroup(groupInfo != null && groupInfo.size() > 0);
                 BeanUtils.copyProperties(workOrderData, woListDto);
-                // Prevent Work Order Plan Number information from getting overridden by Step Order information
-                String[] ignoreProperties = {"planNumber", "planRevision"};
+                // Prevent Work Order Plan Number, Route and Change Event information from getting overridden by Step Order information
+                String[] ignoreProperties = {"planNumber", "planRevision", "planApprovalStatus", "routeRev", "changeEventNum"};
                 BeanUtils.copyProperties(operationData, woListDto, ignoreProperties);
                 woListDto.setStepOrderPlanNumber(operationData.getPlanNumber());
                 woListDto.setStepOrderPlanRevision(operationData.getPlanRevision());
