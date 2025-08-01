@@ -24,7 +24,7 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @DisplayName("PaginationUtilDAO Tests")
-class PaginationUtilDAOTest extends BaseDAOTest {
+class PaginationUtilDAOEnhancedTest extends BaseDAOTest {
 
     @Mock
     private ExportLicenseDAO exportLicenseDAO;
