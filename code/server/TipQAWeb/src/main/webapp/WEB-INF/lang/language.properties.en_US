@@ -12346,4 +12346,5 @@ LOGIN_DB_CONNECTION_ERROR = Unable to connect to database. Please try again late
 LOGIN_TIMEOUT_ERROR = Request timed out. Please try again.
 LOGIN_UNEXPECTED_SYSTEM_ERROR = Unexpected System error occurred. Please try again or contact administrator.
 DUPLICATE_RADIO_OPTIONS_IN_DATA_SEGMENT = Warning: one or more duplicate entries exist in the "Radio Select Options" field. Please review
-
+NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA=No required custom data calculation exists for this Criteria. Until established, this criteria will not be presented in any inspection. Do you wish to continue?
+NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL=No required custom data calculation exists for this Criteria. Record cannot be marked as Ready for Approval
