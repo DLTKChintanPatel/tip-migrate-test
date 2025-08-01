@@ -30,7 +30,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { StandardToolUsedHistoryObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryObj.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { Subscription } from 'rxjs';
 import { LinkedNcCreationParams, LinkedNcCreationParentRecordType, LinkedNcEmittedEventsType, TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
@@ -898,6 +898,14 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 this.domain.recordEdited = false;
                 if (isComplete) {
                     this.domain.gtSelectRow.inspStatus = "C";
+                    
+                    // Update gridStateInfo.pageData to keep it synchronized with the updated record
+                    if (this.domain.gridStateInfo?.pageData && !isNullOrUndefined(this.domain.gridStateInfo.currentPageIndex)) {
+                        const currentPageData = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.currentPageIndex);
+                        if (currentPageData && this.domain.currentGtRecordIndex !== undefined && this.domain.currentGtRecordIndex < currentPageData.length) {
+                            currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow;
+                        }
+                    }
                 }
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     this.unlockRecord(this.domain.gtSelectRow.gtsn);
