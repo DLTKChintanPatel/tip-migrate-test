@@ -906,6 +906,9 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                             currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow;
                         }
                     }
+                    
+                    // Update allSelectedRows to keep cross-page selection data synchronized
+                    this.updateAllSelectedRowsStatus(this.domain.gtSelectRow.toolNum, this.domain.gtSelectRow);
                 }
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     this.unlockRecord(this.domain.gtSelectRow.gtsn);
