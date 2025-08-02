@@ -276,6 +276,11 @@ export class GtProcessCommonController extends BaseComponentController {
                 this.domain.gtSelectRow.inspStatus = "S";
                 this.domain.gtSelectRow.gtsn = data.gtCalRecord.gtsn;
                 
+                // Set PM-specific fields for PM records
+                if (this.domain.processChoice === 'P') {
+                    this.domain.gtSelectRow.pmStatus = "S";
+                }
+                
                 // Update gridStateInfo.pageData to keep it synchronized with the updated record
                 if (this.domain.gridStateInfo?.pageData && !isNullOrUndefined(this.domain.gridStateInfo.currentPageIndex)) {
                     const currentPageData = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.currentPageIndex);
@@ -283,6 +288,9 @@ export class GtProcessCommonController extends BaseComponentController {
                         currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow;
                     }
                 }
+                
+                // Update allSelectedRows to keep status in sync
+                this.updateAllSelectedRowsStatus(this.domain.gtSelectRow.toolNum, this.domain.gtSelectRow);
                 
                 // if (data.toolCriteria.length > 0) {
                 //     this.reloadData(data.toolCriteria[0]);
@@ -842,6 +850,18 @@ export class GtProcessCommonController extends BaseComponentController {
                     if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.gtprocess")) {
                         let gtsn = lodash.cloneDeep(this.domain.gtSelectRow.gtsn);
                         this.domain.gtProcessListGridData = this.domain.gtProcessListGridData.filter(element => element.gtsn != gtsn);
+                        
+                        // Update allSelectedRows with reverted status (W) without modifying gtSelectRow
+                        // gtSelectRow will be refreshed by the reload anyway
+                        const revertedRecord = { ...this.domain.gtSelectRow, inspStatus: "W", gtsn: null };
+                        
+                        // Clear PM-specific fields for PM records
+                        if (this.domain.processChoice === 'P') {
+                            revertedRecord.pmStatus = "W";
+                        }
+                        
+                        this.updateAllSelectedRowsStatus(this.domain.gtSelectRow.toolNum, revertedRecord);
+                        
                         // this.domain.gtSelectRow.inspStatus = "W";
                         // this.domain.gtSelectRow.gtsn = "";
                         this.uiRouter.stateService.go( "app.gtprocess.gtprocesslist", {},  { "reload": 'app.gtprocess.gtprocesslist' } );
@@ -1215,5 +1235,17 @@ export class GtProcessCommonController extends BaseComponentController {
                 self.domain.dispatchEvent('RECORD_REFRESHED');
             }
         });
-}
+    }
+
+    // CLIENT-SIDE RECONCILIATION: Update status in allSelectedRows when record status changes
+    updateAllSelectedRowsStatus(toolNum: string, updatedRecord: any): void {
+        if (this.domain.gridStateInfo?.allSelectedRows) {
+            const selectedRowIndex = this.domain.gridStateInfo.allSelectedRows.findIndex(row => row.rowKey === toolNum);
+            if (selectedRowIndex !== -1) {
+                // Update the rowData with new status information
+                this.domain.gridStateInfo.allSelectedRows[selectedRowIndex].rowData = { ...updatedRecord };
+                console.log('CLIENT-SIDE RECONCILIATION: Updated allSelectedRows status for toolNum:', toolNum, 'to status:', updatedRecord.inspStatus);
+            }
+        }
+    }
 }

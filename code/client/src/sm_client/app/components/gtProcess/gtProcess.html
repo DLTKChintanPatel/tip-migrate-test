@@ -7,13 +7,13 @@
         <div class="hidden-xs" style="display: inline-block;">
             <span><i class="glyphicon glyphicon-remove-circle"></i></span>
         </div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].SEQUENCE_NUMBER}}">{{vari[0].SEQUENCE_NUMBER}} : &nbsp; {{domain.gtSelectRow.gtsn}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].SEQUENCE_NUMBER}}">{{vari[0].SEQUENCE_NUMBER}} : &nbsp; {{domain.gtSelectRow?.gtsn}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].TOOL_NUMBER}}">{{vari[0].TOOL_NUMBER}} : &nbsp; {{domain.gtSelectRow.toolNum}} : &nbsp; {{domain.gtSelectRow.toolNumDesc}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].TOOL_NUMBER}}">{{vari[0].TOOL_NUMBER}} : &nbsp; {{domain.gtSelectRow?.toolNum}} : &nbsp; {{domain.gtSelectRow?.toolNumDesc}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].TOOL_TYPE}}">{{vari[0].TOOL_TYPE}} : &nbsp; {{domain.gtSelectRow.gtype}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].TOOL_TYPE}}">{{vari[0].TOOL_TYPE}} : &nbsp; {{domain.gtSelectRow?.gtype}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}} : &nbsp; {{domain.gtSelectRow.stockRoom}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}} : &nbsp; {{domain.gtSelectRow?.stockRoom}}</div>
         <div class="pull-right">
             <button id='gtProcessButton1' type="button" class="btn btn-md btn-primary" attr.title="{{vari[0].INITIATE}}" [disabled]="!canInitiate()" (click)="initiate()">
                 {{vari[0].INITIATE }}

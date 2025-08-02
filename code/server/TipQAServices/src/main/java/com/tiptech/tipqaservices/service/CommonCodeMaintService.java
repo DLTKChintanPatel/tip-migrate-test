@@ -6120,10 +6120,12 @@ public class CommonCodeMaintService {
                     sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS <> 'S') \n");
                     break;
                 case "S":
+                    // Fix for TFS-2439801: Match non-paginated query exactly - removed incorrect INNER JOIN
+                    // Non-paginated PM Started query uses only these conditions without requiring HIST table join
+                    // Date: 2025-01-30
+                    sb.append("AND (GT_CAL_RECORD.CAL_TYPE = 'P') \n");
+                    sb.append("AND (GT_CAL_RECORD.PM_COMPLETE = 'F') \n");
                     sb.append("AND (GT_PREVENT_MAINTENANCE.PM_STATUS = 'S') \n");
-                    sb.append("AND (GT_PREVENT_MAINTENANCE.PM_COMPLETE = 'F') \n");
-                    String join = "INNER JOIN GT_PREVENT_MAINTENANCE_HIST ON (GT_PREVENT_MAINTENANCE_HIST.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) \nAND (GT_PREVENT_MAINTENANCE_HIST.GTSN = GT_CAL_RECORD.GTSN) \nAND (GT_CAL_RECORD.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE_HIST.BUSINESS_UNIT) ";
-                    qOptions.addJoin("JOIN GT_PREVENT_MAINTENANCE_HIST ", join);
                     break;
                 case "C":
                     sb.append("AND (GT_PREVENT_MAINTENANCE_HIST.PM_COMPLETE = 'T') \n");
