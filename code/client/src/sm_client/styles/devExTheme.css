@@ -20398,3 +20398,26 @@ input.dx-hidden {
 .dx-htmleditor-add-image-popup input {
   pointer-events: auto !important;
 }
+
+/* Bug #2372777: Ensure image dimensions persist after DevExtreme dialog OK */
+.dx-htmleditor-content img[width] {
+  width: attr(width px) !important;
+}
+
+.dx-htmleditor-content img[height] {
+  height: attr(height px) !important;
+}
+
+.dx-htmleditor-content img[style*="width"] {
+  max-width: none !important;
+}
+
+.dx-htmleditor-content img[style*="height"] {
+  max-height: none !important;
+}
+
+/* Bug #2372777: DevExtreme dialog input fix */
+.dx-formdialog .dx-texteditor-input,
+.dx-htmleditor-add-image-popup input {
+  pointer-events: auto !important;
+}

@@ -24,7 +24,7 @@ export function getDefaultHtmlEditorConfig() {
                 //      "name":           "font",
                 //      // "acceptedValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
                 //      "acceptedValues": ["Unifont", "Arial", "Calibri", "Simsun", "Malgun Gothic", "MingLiU" ]
-                // }, 
+                // },
                 "separator",
                 "bold",
                 "italic",
@@ -56,6 +56,180 @@ export function getDefaultHtmlEditorConfig() {
             ]
         }
     };
+
+    // Bug #2372777: Fix DevExtreme link and image dialog behavior - ensure all field values are preserved
+    if (!(window as any).tipDevExtremeDialogObserverInstalled) {
+        (window as any).tipDevExtremeDialogObserverInstalled = true;
+
+        // Helper: Apply image dimensions
+        function applyImageDimensions(urlValue: string, widthValue: string, heightValue: string) {
+            const images = document.querySelectorAll('img[src="' + urlValue + '"]');
+            images.forEach((img: any) => {
+                img.style.pointerEvents = 'auto';
+                img.style.display = 'inline-block';
+
+                if (widthValue && widthValue.trim()) {
+                    const widthPx = widthValue.includes('px') ? widthValue : widthValue + 'px';
+                    img.style.width = widthPx;
+                    img.setAttribute('width', widthValue.replace('px', ''));
+                }
+
+                if (heightValue && heightValue.trim()) {
+                    const heightPx = heightValue.includes('px') ? heightValue : heightValue + 'px';
+                    img.style.height = heightPx;
+                    img.setAttribute('height', heightValue.replace('px', ''));
+                }
+            });
+        }
+
+        // Helper: Create post-dialog observer
+        function createPostDialogObserver(dialogNode: any, callback: () => void) {
+            const observer = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    mutation.removedNodes.forEach((node) => {
+                        if (node === dialogNode || (node as Element)?.contains?.(dialogNode)) {
+                            observer.disconnect();
+                            setTimeout(callback, 100);
+                        }
+                    });
+                });
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
+        }
+
+        // Function to fix DevExtreme image dialog behavior
+        function setupImageDialogFix(dialogNode: any, urlInput: HTMLInputElement) {
+            const widthInput = dialogNode.querySelector('input[name="width"], input[placeholder*="width" i], input[aria-label*="width" i], .dx-texteditor-input[aria-label*="width" i]');
+            const heightInput = dialogNode.querySelector('input[name="height"], input[placeholder*="height" i], input[aria-label*="height" i], .dx-texteditor-input[aria-label*="height" i]');
+            const okButton = dialogNode.querySelector('.dx-button, button');
+
+            if (okButton) {
+                okButton.addEventListener('click', function() {
+                    const urlValue = urlInput.value;
+                    const widthValue = widthInput ? (widthInput as HTMLInputElement).value : '';
+                    const heightValue = heightInput ? (heightInput as HTMLInputElement).value : '';
+
+                    if (urlValue) {
+                        // Always apply image dimensions immediately (no condition needed)
+                        setTimeout(() => applyImageDimensions(urlValue, widthValue, heightValue), 100);
+
+                        // Always create post-dialog observer (ensures dimensions persist)
+                        createPostDialogObserver(dialogNode, () => applyImageDimensions(urlValue, widthValue, heightValue));
+                    }
+                }, true);
+            }
+        }
+
+        // Helper: Apply link fixes
+        function applyLinkFixes(urlValue: string, textValue: string) {
+            const links = document.querySelectorAll('a[href="' + urlValue + '"]');
+            links.forEach((link: any) => {
+                if (textValue !== urlValue) {
+                    link.textContent = textValue;
+                } else if (link.textContent === urlValue) {
+                    link.textContent = textValue;
+                }
+
+                link.style.pointerEvents = 'auto';
+                link.style.cursor = 'pointer';
+
+                if (!link.target && urlValue.startsWith('http')) {
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                }
+
+                link.addEventListener('click', function(e: any) {
+                    if (link.href && !e.defaultPrevented) {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        if (link.target === '_blank') {
+                            window.open(link.href, '_blank', 'noopener,noreferrer');
+                        } else {
+                            window.location.href = link.href;
+                        }
+                    }
+                }, true);
+            });
+        }
+
+        // Function to fix DevExtreme link dialog behavior
+        function setupLinkDialogFix(dialogNode: any, urlInput: HTMLInputElement) {
+            const textInput = dialogNode.querySelector('input[name="text"], input[placeholder*="text" i], textarea[name="text"], .dx-texteditor-input[aria-label*="text" i]');
+            const targetCheckbox = dialogNode.querySelector('input[type="checkbox"], .dx-checkbox input, [role="checkbox"]');
+            const okButton = dialogNode.querySelector('.dx-button, button');
+
+            if (okButton) {
+                const clickHandler = function() {
+                    const urlValue = urlInput.value;
+                    const textValue = textInput ? (textInput as HTMLInputElement).value : '';
+
+                    // Determine if "Open in new window" is selected
+                    let shouldOpenInNewWindow = false;
+                    if (targetCheckbox) {
+                        if (targetCheckbox.type === 'checkbox') {
+                            shouldOpenInNewWindow = (targetCheckbox as HTMLInputElement).checked;
+                        } else if (targetCheckbox.classList.contains('dx-checkbox-checked')) {
+                            shouldOpenInNewWindow = true;
+                        } else if (targetCheckbox.getAttribute('aria-checked') === 'true') {
+                            shouldOpenInNewWindow = true;
+                        }
+                    }
+
+                    if (urlValue && textValue && textValue.trim()) {
+                        applyLinkFixes(urlValue, textValue);
+                        createPostDialogObserver(dialogNode, () => applyLinkFixes(urlValue, textValue));
+                    }
+                };
+
+                okButton.addEventListener('click', clickHandler, true);
+                okButton.addEventListener('mousedown', clickHandler, true);
+            }
+        }
+
+        // Global mutation observer to detect DevExtreme link and image dialogs
+        const globalObserver = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                mutation.addedNodes.forEach((node: any) => {
+                    if (node.nodeType === 1) {
+                        if (node.classList?.contains('dx-popup') ||
+                            node.querySelector?.('.dx-popup-content') ||
+                            node.classList?.contains('dx-overlay-wrapper')) {
+
+                            setTimeout(() => {
+                                const urlInput = node.querySelector('input[type="url"], input[placeholder*="url" i], input[placeholder*="link" i], .dx-textbox input');
+
+                                if (urlInput) {
+                                    // Determine if this is a link dialog or image dialog
+                                    const hasTextInput = node.querySelector('input[name="text"], input[placeholder*="text" i], .dx-texteditor-input[aria-label*="text" i]');
+                                    const hasAltInput = node.querySelector('input[name="alt"], input[placeholder*="alt" i], input[aria-label*="alt" i]');
+                                    const hasWidthInput = node.querySelector('input[name="width"], input[placeholder*="width" i], input[aria-label*="width" i]');
+
+                                    if (hasAltInput || hasWidthInput) {
+                                        // This is an image dialog
+                                        setupImageDialogFix(node, urlInput);
+                                    } else if (hasTextInput) {
+                                        // This is a link dialog
+                                        setupLinkDialogFix(node, urlInput);
+                                    } else {
+                                        // Default to link dialog if unclear
+                                        setupLinkDialogFix(node, urlInput);
+                                    }
+                                }
+                            }, 50);
+                        }
+                    }
+                });
+            });
+        });
+
+        // Start global observer
+        globalObserver.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
     return editorConfig;
 }
 
@@ -85,7 +259,7 @@ This function converts font of pasted html to Open Sans.
 Basically, it overrides the font attribute of pasted html.
 */
 export function removeFontOnPasteFromHtml(quillInstane: any){
-    quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => { 
+    quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => {
         delta.ops = delta.ops.map(op => {
             let updated_op = lodash.cloneDeep(op);
             if (updated_op.attributes !== undefined && updated_op.attributes !== null) {
@@ -115,7 +289,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
         ],
         menubar: false,
         plugins: [
-            'advlist', 'autolink', 'link', 'image', 'lists', 
+            'advlist', 'autolink', 'link', 'image', 'lists',
             'searchreplace', 'fullscreen', 'media', 'table'
           ],
         toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor backcolor | alignleft aligncenter alignright alignjustify | ' +
@@ -140,7 +314,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                     reader.onload = () => {
                         cb(reader.result as string, { title: file.name });
                     };
-                    reader.onerror = () => { 
+                    reader.onerror = () => {
                         $log.error('Image uploading or loading failed');
                     };
                     reader.readAsDataURL(file);
@@ -181,7 +355,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
         },
         init_instance_callback: (editor) => {
             self.tinyMceLoaded = true;
-            
+
             self.tinyMceEditor.editor.off('blur');
         },
         content_style: `
