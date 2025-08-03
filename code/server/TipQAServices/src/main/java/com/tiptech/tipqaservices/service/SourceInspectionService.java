@@ -98,6 +98,9 @@ import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.DTOHelper;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CalculationHelper;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
@@ -162,6 +165,9 @@ public class SourceInspectionService {
 
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
 
     @Autowired
     private DateUtils dateUtils;
