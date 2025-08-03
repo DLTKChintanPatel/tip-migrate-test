@@ -189,34 +189,56 @@ export function getDefaultHtmlEditorConfig() {
         }
 
         // Helper: Apply link fixes - simplified to work with persistent monitor
-        function applyLinkFixes(urlValue: string, textValue: string) {
+        function applyLinkFixes(urlValue: string, textValue: string, openInNewWindow?: boolean) {
             const links = document.querySelectorAll('a[href="' + urlValue + '"]');
             links.forEach((link: any) => {
                 if (textValue && textValue.trim() && textValue !== urlValue) {
                     link.textContent = textValue.trim();
                 }
-                // Link clickability will be handled by persistent monitor
+                
+                // Set target based on user preference
+                if (openInNewWindow !== undefined) {
+                    if (openInNewWindow) {
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                    } else {
+                        link.removeAttribute('target');
+                        link.removeAttribute('rel');
+                    }
+                }
             });
         }
 
         // Function to fix DevExtreme link dialog behavior
         function setupLinkDialogFix(dialogNode: any, urlInput: HTMLInputElement) {
             const textInput = dialogNode.querySelector('input[name="text"], input[placeholder*="text" i], textarea[name="text"], .dx-texteditor-input[aria-label*="text" i]');
+            const targetCheckbox = dialogNode.querySelector('input[type="checkbox"], .dx-checkbox input, [role="checkbox"]');
             const okButton = dialogNode.querySelector('.dx-button, button');
 
             if (okButton) {
                 const clickHandler = function() {
                     const urlValue = urlInput.value;
                     const textValue = textInput ? (textInput as HTMLInputElement).value : '';
+                    
+                    // Check if "Open in new window" is selected
+                    let openInNewWindow = false;
+                    if (targetCheckbox) {
+                        if (targetCheckbox.type === 'checkbox') {
+                            openInNewWindow = (targetCheckbox as HTMLInputElement).checked;
+                        } else if (targetCheckbox.classList.contains('dx-checkbox-checked') || 
+                                   targetCheckbox.getAttribute('aria-checked') === 'true') {
+                            openInNewWindow = true;
+                        }
+                    }
 
                     if (urlValue) {
-                        // Apply text content immediately and after dialog closes
+                        // Apply text content and target setting
                         setTimeout(() => {
-                            applyLinkFixes(urlValue, textValue);
+                            applyLinkFixes(urlValue, textValue, openInNewWindow);
                         }, 100);
 
                         createPostDialogObserver(dialogNode, () => {
-                            applyLinkFixes(urlValue, textValue);
+                            applyLinkFixes(urlValue, textValue, openInNewWindow);
                         });
                     }
                 };
@@ -287,9 +309,8 @@ export function getDefaultHtmlEditorConfig() {
                     link.style.pointerEvents = 'auto';
                     link.style.cursor = 'pointer';
 
-                    // Set target for external links
-                    if (!link.target && link.href && link.href.startsWith('http')) {
-                        link.target = '_blank';
+                    // Only set security attributes for external links, don't force target
+                    if (link.href && link.href.startsWith('http') && link.target === '_blank') {
                         link.rel = 'noopener noreferrer';
                     }
 
