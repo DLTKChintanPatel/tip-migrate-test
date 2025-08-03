@@ -45,11 +45,13 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
             window.addEventListener('keydown', function(e: KeyboardEvent) {
                 const input = document.activeElement as HTMLInputElement;
                 if (input?.classList.contains('dx-texteditor-input') &&
-                    (input.closest('.dx-formdialog') || input.closest('.dx-htmleditor-add-image-popup'))) {
+                    (input.closest('.dx-formdialog') ||
+                     input.closest('.dx-htmleditor-add-image-popup') ||
+                     input.closest('.dx-popup-content'))) {
                     const start = input.selectionStart || 0;
                     const end = input.selectionEnd || 0;
                     const val = input.value;
-                    if (e.key.length === 1) {
+                    if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
                         e.preventDefault();
                         e.stopPropagation();
                         input.value = val.substring(0, start) + e.key + val.substring(end);
@@ -60,6 +62,12 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
                         e.stopPropagation();
                         input.value = val.substring(0, start - 1) + val.substring(end);
                         input.setSelectionRange(start - 1, start - 1);
+                        input.dispatchEvent(new Event('input', { bubbles: true }));
+                    } else if (e.key === 'Delete') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        input.value = val.substring(0, start) + val.substring(end + 1);
+                        input.setSelectionRange(start, start);
                         input.dispatchEvent(new Event('input', { bubbles: true }));
                     }
                 }
