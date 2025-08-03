@@ -74,6 +74,10 @@ public class ToolUsageService {
     }
 
     public RecordToolUsageResponseDTO updateToolUsageRI(RecordToolUsageRequestDTO req) throws Exception {
+        return updateToolUsageRI(req, null);
+    }
+
+    public RecordToolUsageResponseDTO updateToolUsageRI(RecordToolUsageRequestDTO req, Session session) throws Exception {
         req.setModule("RI");        
         List<RiToolUsageDTO> toolUsageList = riToolUsageDAO.getRiToolUsage(req.getBusinessUnit(), req.getModuleSn());  
         for(RiToolUsageDTO tool : toolUsageList){
@@ -81,7 +85,7 @@ public class ToolUsageService {
             req.setLoginid(tool.getLoginid());
             req.setDateUsed(tool.getDateUsed());
             req.setCritCode(tool.getCritCode());
-            update(ToolUpdateType.Inspection, req, null);            
+            update(ToolUpdateType.Inspection, req, session);            
         }
         RecordToolUsageResponseDTO resp = new RecordToolUsageResponseDTO();
         resp.setIsMasterUdpated(req.getIsMasterUpdated());
