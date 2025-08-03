@@ -74,14 +74,20 @@ public class ToolUsageService {
     }
 
     public RecordToolUsageResponseDTO updateToolUsageRI(RecordToolUsageRequestDTO req) throws Exception {
+        return updateToolUsageRI(req, null);
+    }
+    
+    public RecordToolUsageResponseDTO updateToolUsageRI(RecordToolUsageRequestDTO req, Session session) throws Exception {
         req.setModule("RI");        
-        List<RiToolUsageDTO> toolUsageList = riToolUsageDAO.getRiToolUsage(req.getBusinessUnit(), req.getModuleSn());  
+        List<RiToolUsageDTO> toolUsageList = session != null ?
+            riToolUsageDAO.getRiToolUsage(session, req.getBusinessUnit(), req.getModuleSn()) :
+            riToolUsageDAO.getRiToolUsage(req.getBusinessUnit(), req.getModuleSn());
         for(RiToolUsageDTO tool : toolUsageList){
             req.setToolNum(tool.getToolNum());
             req.setLoginid(tool.getLoginid());
             req.setDateUsed(tool.getDateUsed());
             req.setCritCode(tool.getCritCode());
-            update(ToolUpdateType.Inspection, req, null);            
+            update(ToolUpdateType.Inspection, req, session);            
         }
         RecordToolUsageResponseDTO resp = new RecordToolUsageResponseDTO();
         resp.setIsMasterUdpated(req.getIsMasterUpdated());
@@ -140,8 +146,8 @@ public class ToolUsageService {
 
     public GtMaster updateGtMasterAfterSavingTool(ToolUpdateType updateType, RecordToolUsageRequestDTO req, Session session) throws Exception {
         List<String> businessUnits = session != null ?
-                businessUnitService.getBusinessUnitList(req.getBusinessUnit())
-                : businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+                businessUnitService.getBusinessUnitList(session, req.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         GtMaster gtMaster = session != null ?
                 toolDAO.getGtMaster(session, req.getToolNum(), req.getBusinessUnit(), null, null)
@@ -295,8 +301,8 @@ public class ToolUsageService {
 
     public GtMaster updateGtMasterAfterDeletingTool(ToolUpdateType updateType, RecordToolUsageRequestDTO req, Session session) throws Exception {
         List<String> businessUnits = session != null ?
-                businessUnitService.getBusinessUnitList(req.getBusinessUnit())
-                : businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
+                businessUnitService.getBusinessUnitList(session, req.getBusinessUnit())
+                : businessUnitService.getBusinessUnitList(req.getBusinessUnit());
 
         GtMaster gtMaster = session != null ?
                 toolDAO.getGtMaster(session, req.getToolNum(), req.getBusinessUnit(), null, null)
