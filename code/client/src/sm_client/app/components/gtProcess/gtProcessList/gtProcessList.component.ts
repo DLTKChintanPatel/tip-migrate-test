@@ -1124,13 +1124,14 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     // Helper method to get record status
     private getRecordStatus(rowData: any, processChoice: string): string {
         if (processChoice === 'C') {
-            if (rowData.calComplete === 'T') return 'C';
-            if (rowData.gtsn != null) return 'S';
-            return 'W';
+            // if (rowData.calComplete === 'T') return 'C';
+            // if (rowData.gtsn != null) return 'S';
+            // return 'W';
+            return rowData.inspStatus;
         } else {
-            if (rowData.pmComplete === 'T') return 'C';
+            if (rowData.pmStatus === 'C') return 'C';
             if (rowData.pmStatus === 'S') return 'S';
-            return 'W';
+            return 'W'; 
         }
     }
 

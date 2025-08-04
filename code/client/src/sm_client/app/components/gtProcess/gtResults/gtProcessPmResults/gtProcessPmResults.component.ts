@@ -739,6 +739,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                     this.domain.recordEdited = false;
                     if (isComplete) {
                         this.domain.gtSelectRow.inspStatus = 'C';
+                        this.domain.gtSelectRow.pmStatus = 'C';
                         
                         // Update gridStateInfo.pageData to keep it synchronized with the updated record
                         if (this.domain.gridStateInfo?.pageData && !isNullOrUndefined(this.domain.gridStateInfo.currentPageIndex)) {
