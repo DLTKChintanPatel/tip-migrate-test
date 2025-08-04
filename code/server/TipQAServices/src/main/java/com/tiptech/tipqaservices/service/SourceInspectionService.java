@@ -111,10 +111,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
@@ -222,9 +219,6 @@ public class SourceInspectionService {
 
     @Autowired
     private ToolUsageService toolUsageService;
-
-    @Autowired
-    private SessionFactory sessionFactory;
 
     @Autowired
     private QueryService queryService;
