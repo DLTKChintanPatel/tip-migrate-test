@@ -142,14 +142,15 @@ public class LicenseService {
                 }
 
                 //8.  The application shall block all users over the licensed user count from entering the system if licensed user count has been exceeded by 20% 3 times in a month (measured in days)
-                if (licenseInfo.isOverageCountExceeded()) {  //Warning with delay count and continue
-                    licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);  //Warning as ERROR
-                    resp = String.format("License Overage Count Exceeded");
-                    licenseResponseDTO.setMessage(resp);
-                    licenseResponseDTO.setOverageDelayInSeconds(0);
-                    isOverageCountExceeded = true;
-                    //let it continue with warning and delay
-                }
+                // 2445695 - Comment out the overage count, as it restricts a user to log into the application.
+//                if (licenseInfo.isOverageCountExceeded()) {  //Warning with delay count and continue
+//                    licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);  //Warning as ERROR
+//                    resp = String.format("License Overage Count Exceeded");
+//                    licenseResponseDTO.setMessage(resp);
+//                    licenseResponseDTO.setOverageDelayInSeconds(0);
+//                    isOverageCountExceeded = true;
+//                    //let it continue with warning and delay
+//                }
 
                 Long modSeats = "SFE".equals(moduleId) ? licenseInfo.qaLicense.sfeSeats : licenseInfo.qaLicense.modSeats;
 
