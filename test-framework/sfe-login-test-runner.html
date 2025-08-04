@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>SFE Login Test Runner - Agent 3</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    
+    <style>
+        /* SFE Login Styles for Testing */
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        .login-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: url('../code/server/TipQAWeb/src/main/webapp/views/assets/login/images/background.jpg') repeat;
+        }
+
+        .login-wrapper {
+            position: absolute;
+            width: 512px;
+            height: 597px;
+            left: calc(50% - 256px);
+            top: calc(50% - 298px);
+            background: #E1E5EC;
+            color: #67809F;
+            padding: 0 34px;
+            text-align: center;
+        }
+
+        .login-wrapper img {
+            margin: 40px 0 15px 0;
+        }
+
+        .login-wrapper h1 {
+            font-size: 28px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+
+        .login-wrapper h3 {
+            font-size: 18px;
+            margin: 0 0 40px 0;
+        }
+
+        .login-wrapper .input-wrapper {
+            position: relative;
+            height: 83px;
+            text-align: left;
+        }
+
+        .login-wrapper .input-wrapper .input-icon {
+            display: none;
+            top: 10px;
+        }
+
+        .login-wrapper .input-wrapper.warning .input-icon {
+            display: block;
+        }
+
+        .login-wrapper .input-wrapper .fa {
+            color: #e13b2b;
+        }
+
+        .login-wrapper input[type=text],
+        .login-wrapper input[type=password] {
+            width: 445px;
+            height: 55px;
+            line-height: 55px;
+            border: 1px solid #94a0b2;
+            padding: 0 15px;
+        }
+
+        .login-wrapper .input-wrapper.warning input[type=text], 
+        .login-wrapper .input-wrapper.warning input[type=password] {
+            border: 1px solid #e13b2b;
+        }
+
+        .login-wrapper .validate-lbl {
+            color: #e13b2b;
+            text-align: left;
+            display: none;
+        }
+
+        .login-wrapper .input-wrapper.warning .validate-lbl {
+            display: block;
+        }
+
+        .login-wrapper .signin-btn {
+            display: block;
+            width: 447px;
+            height: 47px;
+            line-height: 47px;
+            font-size: 18px;
+            background: #e13b2b;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 30px;
+        }
+
+        .login-wrapper .forgot-link {
+            text-decoration: underline;
+        }
+
+        /* Test framework styles */
+        .test-container {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 300px;
+            padding: 20px;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            background: white;
+            z-index: 9999;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .test-results {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .test-passed { color: #28a745; }
+        .test-failed { color: #dc3545; }
+        .test-warning { color: #ffc107; }
+        
+        .page-spinner-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 10000;
+        }
+    </style>
+    
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+
+<body ng-app="MetronicLoginApp" class="page-header-fixed page-sidebar-closed-hide-logo page-on-load" style="overflow:hidden">
+    <!-- Test Framework Panel -->
+    <div class="test-container">
+        <h4>🧪 SFE Login Tests</h4>
+        <button id="start-tests" class="btn btn-primary btn-sm">Start Tests</button>
+        <button id="export-results" class="btn btn-secondary btn-sm" disabled>Export</button>
+        
+        <div id="test-progress" class="mt-2" style="display: none;">
+            <div class="progress progress-sm">
+                <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <div id="test-results" class="test-results" style="display: none; max-height: 300px; overflow-y: auto;">
+            <div id="results-content"></div>
+        </div>
+    </div>
+
+    <!-- PAGE SPINNER -->
+    <div id="loader" class="page-spinner-bar">
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>
+    </div>
+
+    <!-- SFE Login Form -->
+    <div id="loginForm" class="login-container">
+        <div class="login-wrapper text-center">
+            <img src="../code/server/TipQAWeb/src/main/webapp/views/assets/login/images/login-logo.png" alt="logo" onerror="this.style.display='none'">
+            <h1>Welcome to TIPSFE</h1>
+            <h3>Please sign in to your account</h3>
+            
+            <div id="name-container" class="input-wrapper">
+                <div class="input-icon right">
+                    <i class="fa fa-warning tooltips"></i>
+                </div>
+                <input type="text" ng-model="login" placeholder="Login Id" name="name" id="loginid" autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" >
+                <label class="validate-lbl">Please enter a valid login id</label>
+            </div>
+            
+            <div id="password-container" class="input-wrapper">
+                <div class="input-icon right">
+                    <i class="fa fa-warning tooltips"></i>
+                </div>
+                <input type="password" ng-model="password" placeholder="Password" name="word" id="pwd" autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" >
+                <label class="validate-lbl">Please enter your password</label>
+            </div>
+            
+            <div class="text-left text-danger">
+                <label style="color: #E13B2B">
+                    <div id="login_error" class="error"></div>
+                </label>
+            </div>
+            
+            <a class="signin-btn" href="#" id="login" name="login">Sign In</a>
+            <a href="#" onclick="dmViewerClick()" id="DMViewer" name="DMViewer">DMViewer</a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="login-button-tests.js"></script>
+    
+    <script>
+        // SFE Login Implementation for Testing
+        function doLogin() {
+            const username = $("#loginid").val().toLowerCase();
+            const password = $("#pwd").val();
+            
+            return new Promise((resolve, reject) => {
+                // Validate fields first
+                if (username.trim() === '' && password.trim() === '') {
+                    $('#name-container').addClass('warning');
+                    $('#password-container').addClass('warning');
+                    reject({ statusText: 'Both fields required' });
+                    return;
+                } else if (username.trim() === '') {
+                    $('#password-container').removeClass('warning');
+                    $('#name-container').addClass('warning');
+                    reject({ statusText: 'Username required' });
+                    return;
+                } else if (password.trim() === '') {
+                    $('#name-container').removeClass('warning');
+                    $('#password-container').addClass('warning');
+                    reject({ statusText: 'Password required' });
+                    return;
+                }
+                
+                // Simulate AJAX call to /TipQAWeb/sm/login
+                setTimeout(() => {
+                    if (username && password) {
+                        console.log('SFE login simulation: success');
+                        resolve({ 
+                            messageType: 'INFO',
+                            moduleId: 'SFE'
+                        });
+                    } else {
+                        console.log('SFE login simulation: failed');
+                        reject({ statusText: 'Invalid credentials' });
+                    }
+                }, 1000);
+            });
+        }
+
+        function dmViewerClick() {
+            console.log('DMViewer clicked - would redirect to document viewer');
+        }
+
+        // Set up test environment
+        $(document).ready(function() {
+            const testSuite = new LoginButtonTestSuite();
+            
+            // Set up original SFE login functionality
+            var $loading = $('#loader').hide();
+            
+            $("#loginForm").keyup(function(event) {
+                if (event.keyCode == 13) {
+                    doLogin();
+                }
+            });
+            
+            $("#loginForm").keydown(function() {
+                $("#login_error").hide();
+            });
+            
+            $("#name").keyup(function() {
+                $('#name-container').removeClass('warning');
+            });
+
+            $("#word").keyup(function() {
+                $('#password-container').removeClass('warning');
+            });
+            
+            $(document)
+                .ajaxStart(function () {
+                    $loading.show();
+                })
+                .ajaxStop(function () {
+                    $loading.hide();
+                })
+                .ajaxError(function () {
+                    $("#error").hide();
+                });
+                
+            $("#login").click(function(e) {
+                e.preventDefault();
+                doLogin().then(
+                    function success(result) {
+                        console.log('Response', result);
+                        if (result.messageType == 'INFO') {
+                            // Would redirect to index.spa.html#!/app/transfer
+                            console.log('Login successful - would redirect');
+                        } else {
+                            $("#login_error").show();
+                            $("#login_error").html("Error: " + result.message);
+                        }
+                    },
+                    function failed(result) {
+                        console.log('Response', result);
+                        if (result.statusText != 'canceled') {
+                            $("#login_error").show();
+                            $("#login_error").html("Error: " + result.statusText);
+                        }
+                    }
+                );
+            });
+            
+            // Test runner controls
+            $("#start-tests").click(async function() {
+                $(this).prop('disabled', true);
+                $("#test-progress").show();
+                updateProgress(0);
+                
+                try {
+                    const results = await testSuite.runAllTests();
+                    displayTestResults(results);
+                    $("#export-results").prop('disabled', false);
+                    updateProgress(100);
+                } catch (error) {
+                    console.error('Test execution failed:', error);
+                } finally {
+                    $(this).prop('disabled', false);
+                    setTimeout(() => $("#test-progress").hide(), 2000);
+                }
+            });
+            
+            $("#export-results").click(function() {
+                const results = testSuite.generateTestReport();
+                const dataStr = JSON.stringify(results, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(dataBlob);
+                link.download = `sfe-login-test-results-${new Date().toISOString().split('T')[0]}.json`;
+                link.click();
+            });
+            
+            function updateProgress(percent) {
+                $("#progress-bar").css('width', percent + '%');
+            }
+            
+            function displayTestResults(results) {
+                const resultsDiv = $("#results-content");
+                resultsDiv.empty();
+                
+                // Summary
+                const summary = results.summary;
+                const alertType = summary.failedTests > 0 ? 'alert-warning' : 'alert-success';
+                resultsDiv.append(`
+                    <div class="alert ${alertType} alert-sm">
+                        <strong>Summary:</strong><br>
+                        Total: ${summary.totalTests}<br>
+                        <span class="test-passed">Passed: ${summary.passedTests}</span><br>
+                        <span class="test-failed">Failed: ${summary.failedTests}</span><br>
+                        Rate: ${summary.successRate}
+                    </div>
+                `);
+                
+                // Individual test results (abbreviated for space)
+                results.testResults.slice(0, 5).forEach(test => {
+                    const statusClass = test.status === 'PASSED' ? 'test-passed' : 'test-failed';
+                    const icon = test.status === 'PASSED' ? '✅' : '❌';
+                    
+                    resultsDiv.append(`
+                        <div class="test-item">
+                            <small><strong class="${statusClass}">${icon} ${test.name}</strong></small>
+                        </div>
+                    `);
+                });
+                
+                if (results.testResults.length > 5) {
+                    resultsDiv.append(`<small class="text-muted">... and ${results.testResults.length - 5} more tests</small>`);
+                }
+                
+                $("#test-results").show();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -79,7 +79,7 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" attr.title="{{vari[0].LOGIND_ID}}">{{vari[0].LOGIN_ID}}</label>
-                            <input id='ncList1' type="text" class="form-control" (blur)="verifyLogin()" [(ngModel)]="physAcctObj.loginId" name="none" autocomplete="off"
+                            <input id='ncList1' type="text" class="form-control" (blur)="verifyLogin()" [ngModel]="physAcctObj.loginId" tipDebouncedInput [debounceTime]="300" [distinctValues]="false" (debouncedInput)="onLoginIdChanged($event)" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '85a29d9876f6319503e2fee2263a20afc62d8a2c39469ca1f6b475fd3fe3341a:0')" >
                             <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;margin-top: -4px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -148,7 +148,7 @@
                         </div>
                         <div style="margin-bottom: 25px" class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                            <input id='ncList5' type="password" class="form-control" [(ngModel)]="approvalPassword" name="password" placeholder="password">
+                            <input id='ncList5' type="password" class="form-control" [ngModel]="approvalPassword" tipDebouncedInput [debounceTime]="300" [distinctValues]="false" (debouncedInput)="onPasswordChanged($event)" name="password" placeholder="password">
                         </div>
                         <div style="margin-top:10px" class="form-group">
                             <!-- Button -->

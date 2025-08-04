@@ -43,6 +43,16 @@ body {
 	background: #eee !important;	
 }
 
+#login.btn-primary {
+	background-color: #ff0000 !important;
+	border-color: #ff0000 !important;
+}
+
+#login.btn-primary:hover, #login.btn-primary:focus, #login.btn-primary:active {
+	background-color: #cc0000 !important;
+	border-color: #cc0000 !important;
+}
+
 </style>
 <link rel="stylesheet" href="styles/bootstrap.css">
 <script src="scripts/jquery.js"></script>
@@ -120,7 +130,7 @@ $(document)
             <br/>
             <div class="wrapper">
             <span class="group-btn">    
-            <input type="button" id="login" name="login" value="Login" class="btn btn-primary btn-md"/> 
+            <input type="button" id="login" name="login" value="Login" class="btn btn-primary btn-md" style="background-color: #ff0000 !important; border-color: #ff0000 !important;"/> 
             </span><div id ="loader" class="loader"></div><div id ="error" class="error"></div>
             </div>
         </div>

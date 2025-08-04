@@ -76,6 +76,8 @@ import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query
 import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
 import { NcTypeRecResponseDTO } from "../../common/dataservice/dto/ncTypeRecResponseDTO.model";
+import { NgZone } from "@angular/core";
+import { SubSink } from "../../utils/subscription-management/subsink";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -185,6 +187,17 @@ export type WorkFlowDataType = {
     reworkStepOrderSub?: number;
 }
 export class NonconformanceCommonController extends BaseComponentController {
+    // Central subscription management with SubSink
+    protected ncSubs = new SubSink();
+    
+    // Track all timeouts for proper cleanup
+    protected ncTimeouts: Set<number> = new Set<number>();
+    
+    // Map to track interval IDs for cleanup
+    protected ncIntervals: Set<number> = new Set<number>();
+    
+    // Track component destruction state to prevent race conditions
+    protected ncComponentDestroyed = false;
     siState: string;
     ncRecord: ExtendedNonconform = {};
     ncLineItem: NcLineItem;
@@ -249,6 +262,9 @@ export class NonconformanceCommonController extends BaseComponentController {
 	}
 
     onInit() {
+        // Reset destruction flag on init
+        this.ncComponentDestroyed = false;
+        
         super.onInit();
         this.getPwAdmin();
         if (!this.domain.startMs) {
@@ -294,13 +310,19 @@ export class NonconformanceCommonController extends BaseComponentController {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
-            this.nonconformanceService.getCaPwAdmin(params).subscribe(data => {
+            // Track subscription for cleanup
+            const subscription = this.nonconformanceService.getCaPwAdmin(params).subscribe(data => {
+                if (this.ncComponentDestroyed) return;
+                
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.caPwAdmin = data.caPwadmin;
                 }
             });
+            
+            // Add to subscription sink for automatic cleanup
+            this.ncSubs.add(subscription);
         }
     }
 
@@ -552,7 +574,8 @@ export class NonconformanceCommonController extends BaseComponentController {
                 "moduleCode":   "NC"
             };
 
-            this.nonconformanceService.unlockNc(params, cleanup).subscribe();
+            const subscription = this.nonconformanceService.unlockNc(params, cleanup).subscribe();
+            this.ncSubs.add(subscription);
             this.domain.lockedNcsn = 0;
         }
     }
@@ -737,8 +760,10 @@ export class NonconformanceCommonController extends BaseComponentController {
             "ncLetter":     this.ncLineItem.ncLetter,
             "lineNumber":   this.ncLineItem.lineNumber
         };
-        this.nonconformanceService.getNcPopup67Data(params)
+        const subscription = this.nonconformanceService.getNcPopup67Data(params)
             .subscribe(data => {
+                if (this.ncComponentDestroyed) return;
+                
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -747,6 +772,9 @@ export class NonconformanceCommonController extends BaseComponentController {
                     this.popup67Obj = data.ncCostPopup;
                 }
             });
+            
+        // Add to subscription sink for automatic cleanup
+        this.ncSubs.add(subscription);
     }
 
     updateNcCostPopupData() {
@@ -755,13 +783,18 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.dataModified();
         }
         let params = { ...this.popup67Obj };
-        this.tipSharedService.angularDataService.updateNcCostPopupData(params).pipe(map(response => response.body))
+        const subscription = this.tipSharedService.angularDataService.updateNcCostPopupData(params).pipe(map(response => response.body))
             .subscribe(data => {
+                if (this.ncComponentDestroyed) return;
+                
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
+            
+        // Add to subscription sink for automatic cleanup
+        this.ncSubs.add(subscription);
     }
 
     showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
@@ -777,7 +810,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     getClockState(): void {
-        this.tipSharedService.angularDataService.getSfeClockState().subscribe(data => {
+        const subscription = this.tipSharedService.angularDataService.getSfeClockState().subscribe(data => {
+            if (this.ncComponentDestroyed) return;
+            
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -785,6 +820,9 @@ export class NonconformanceCommonController extends BaseComponentController {
                 this.domain.externalDomain.sfeClockState = data.clock;
             }
         });
+        
+        // Add to subscription sink for automatic cleanup
+        this.ncSubs.add(subscription);
     }
 
     updateWithNcRecord(ncRecord: Nonconform): void {
@@ -819,6 +857,141 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     /**Save custom element data in DB*/
+    /**
+     * Enhanced onDestroy method that provides proper cleanup of resources
+     * - Unsubscribes from all tracked RxJS subscriptions
+     * - Clears all active timeouts
+     * - Clears all active intervals
+     */
+    onDestroy() {
+        try {
+            // Mark component as destroyed to prevent race conditions
+            this.ncComponentDestroyed = true;
+            
+            // Unsubscribe from all tracked subscriptions
+            if (this.ncSubs) {
+                this.ncSubs.unsubscribe();
+            }
+            
+            // Clear all timeouts
+            if (this.ncTimeouts && this.ncTimeouts.size > 0) {
+                this.ncTimeouts.forEach(timeoutId => {
+                    try {
+                        window.clearTimeout(timeoutId);
+                    } catch (err) {
+                        console.error("Error clearing timeout", err);
+                    }
+                });
+                this.ncTimeouts.clear();
+            }
+            
+            // Clear all intervals
+            if (this.ncIntervals && this.ncIntervals.size > 0) {
+                this.ncIntervals.forEach(intervalId => {
+                    try {
+                        window.clearInterval(intervalId);
+                    } catch (err) {
+                        console.error("Error clearing interval", err);
+                    }
+                });
+                this.ncIntervals.clear();
+            }
+
+            // Call parent onDestroy if it exists
+            super.onDestroy();
+        } catch (error) {
+            console.error("Error during NonconformanceCommonController.onDestroy:", error);
+        }
+    }
+
+    /**
+     * Adds a timeout that is automatically tracked for cleanup
+     * @param callback - Function to execute after the timeout
+     * @param delay - Timeout duration in milliseconds
+     * @returns The timeout ID
+     */
+    protected setTrackedTimeout(callback: () => void, delay: number): number {
+        const timeoutId = window.setTimeout(() => {
+            // Remove from tracked set once timeout completes
+            this.ncTimeouts.delete(timeoutId);
+            // Only execute callback if component not destroyed
+            if (!this.ncComponentDestroyed) {
+                callback();
+            }
+        }, delay);
+        
+        // Add to tracked set
+        this.ncTimeouts.add(timeoutId);
+        return timeoutId;
+    }
+    
+    /**
+     * Clears a tracked timeout and removes it from the tracking set
+     * @param timeoutId - The timeout ID to clear
+     */
+    protected clearTrackedTimeout(timeoutId: number): void {
+        if (timeoutId) {
+            window.clearTimeout(timeoutId);
+            this.ncTimeouts.delete(timeoutId);
+        }
+    }
+    
+    /**
+     * Adds an interval that is automatically tracked for cleanup
+     * @param callback - Function to execute at each interval
+     * @param delay - Interval duration in milliseconds
+     * @returns The interval ID
+     */
+    protected setTrackedInterval(callback: () => void, delay: number): number {
+        const intervalId = window.setInterval(() => {
+            // Only execute callback if component not destroyed
+            if (!this.ncComponentDestroyed) {
+                callback();
+            }
+        }, delay);
+        
+        // Add to tracked set
+        this.ncIntervals.add(intervalId);
+        return intervalId;
+    }
+    
+    /**
+     * Clears a tracked interval and removes it from the tracking set
+     * @param intervalId - The interval ID to clear
+     */
+    protected clearTrackedInterval(intervalId: number): void {
+        if (intervalId) {
+            window.clearInterval(intervalId);
+            this.ncIntervals.delete(intervalId);
+        }
+    }
+    
+    /**
+     * Creates a zone-aware event handler that runs outside Angular zone for better performance
+     * @param ngZone - The NgZone instance (inject in component constructor)
+     * @param handler - The event handler function
+     * @returns A wrapped function that handles zone boundaries correctly
+     */
+    protected createZoneAwareHandler<T>(ngZone: NgZone, handler: (event: T) => void): (event: T) => void {
+        return (event: T) => {
+            // Run heavy processing outside Angular zone
+            ngZone.runOutsideAngular(() => {
+                try {
+                    // Only process if component is not destroyed
+                    if (!this.ncComponentDestroyed) {
+                        handler(event);
+                    }
+                } catch (error) {
+                    console.error("Error in zone-aware handler:", error);
+                    // Run error handling inside zone
+                    ngZone.run(() => {
+                        throw error;
+                    });
+                }
+            });
+        };
+    }
+    
     saveCustomElementsData(ncLetter: string, ncLine: number, updatingParentNc: boolean, docRevision?: number): Promise<void> {
         let dataToSave = this.createCustomElementDataDto();
         for (let i = 0; i < dataToSave.length; ++i) {

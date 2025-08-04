@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>SM Client Login Test Runner - Agent 3</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    
+    <style>
+        /* SM Client Login Styles */
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        @font-face {
+            font-family: 'Roboto';
+            src: local('Roboto');
+        }
+          
+        @font-face {
+            font-family: 'Roboto Slab';
+            src: local('Roboto Slab');
+        }
+
+        .login-style {
+            background: linear-gradient(107.56deg, #001930 58.85%, #04325B 100%) !important;
+            box-shadow: 10px 10px 25px 0px #00000040;
+            font-family: 'Roboto';
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            color: white;
+            margin-left: 50px;
+        }
+
+        .header-button {
+            border: 1px solid white;
+            font-family: 'Roboto' !important;
+            border-radius: 50px !important;
+            background-color: transparent !important;
+            color: white;
+            margin-right: 10px;
+            font-weight: 400;
+        }
+
+        .header-button:hover, .header-button:focus {
+            color: white;
+        }
+
+        .login-button {
+            width: 20%;
+            float: right;
+            margin-top: 30px;
+            border-radius: 50px !important;
+            color: #245871;
+            font-weight: 600;
+            background-color: #e13b2b !important;
+            border-color: #e13b2b !important;
+        }
+
+        .dmViewer-style {  
+            float: right;
+            margin-top: 10px;
+            margin-right: 8px;
+            color: white;
+        }
+
+        .dmViewer-style:hover {
+            color: white;
+        }
+
+        .login-form {
+            float: none;
+            margin: 0 auto;
+        }
+
+        .login-form input {
+            border-radius: 5px !important;
+        }
+
+        .background-one {
+            position: absolute;
+            top: 23%;
+            left: 45%;
+            height: 70%;
+            pointer-events: none;
+        }
+
+        .background-two {
+            position: absolute;
+            height: 100%;
+            right: 0;
+            pointer-events: none;
+        }
+
+        .workflow-title {
+            color: white;
+            font-size: 80px;
+            margin-left: -3px;
+        }
+
+        .workflow-title::after {
+            content: "\203A";
+            font-size: 147px;
+            position: absolute;
+            margin-top: -63px;
+            margin-left: 30px;
+        }
+
+        .page-spinner-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 10000;
+        }
+
+        /* Test framework styles */
+        .test-container {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 350px;
+            padding: 15px;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.95);
+            z-index: 9999;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .test-results {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .test-passed { color: #28a745; }
+        .test-failed { color: #dc3545; }
+        .test-warning { color: #ffc107; }
+    </style>
+    
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body ng-app="MetronicLoginApp" class="page-header-fixed page-sidebar-closed-hide-logo page-on-load" style="overflow:hidden">
+    <!-- Test Framework Panel -->
+    <div class="test-container">
+        <h4>🧪 SM Client Login Tests</h4>
+        <button id="start-tests" class="btn btn-primary btn-sm">Start Tests</button>
+        <button id="export-results" class="btn btn-secondary btn-sm" disabled>Export</button>
+        
+        <div id="test-progress" class="mt-2" style="display: none;">
+            <div class="progress progress-sm">
+                <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+            </div>
+        </div>
+        
+        <div id="test-results" class="test-results" style="display: none; max-height: 250px; overflow-y: auto;">
+            <div id="results-content"></div>
+        </div>
+    </div>
+
+    <!-- PAGE SPINNER -->
+    <div id="loader" class="page-spinner-bar">
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>
+    </div>
+
+    <!-- SM Client Login Form -->
+    <div class="container-fluid login-style" style="height: 100%">
+        <!-- Background images would go here in production -->
+        <div class="background-placeholder" style="position: absolute; top: 23%; left: 45%; height: 70%; width: 200px; background: rgba(255,255,255,0.1); opacity: 0.3;"></div>
+        <div class="background-placeholder" style="position: absolute; height: 100%; right: 0; width: 300px; background: rgba(255,255,255,0.1); opacity: 0.3;"></div>
+
+        <!-- Header buttons -->
+        <div class="row" style="margin-top: 30px; margin-right: 60px;">
+            <div class="col pull-right">
+                <button id="deltek" name="deltek" type="button" class="btn header-button" onclick="clickHeaderButton('deltek')">Deltek.com</button>
+                <button id="blog" type="button" class="btn header-button" onclick="clickHeaderButton('blog')">Blog</button>
+                <button id="contact" type="button" class="btn header-button" onclick="clickHeaderButton('contact')">Contact Us</button>
+                <button id="customer" type="button" class="btn header-button" onclick="clickHeaderButton('customer')">Customer Care</button>	
+            </div>
+        </div>
+
+        <!-- Logo and title -->
+        <div class="row" style="margin-top: 100px">
+            <div class="col-sm-12" style="padding-left: 100px; font-family: 'Roboto Slab';">
+                <div style="width: 50px; height: 50px; background: white; opacity: 0.8; display: inline-block;"></div>
+                <p class="workflow-title">TIPQA</p>
+                <div style="border-bottom: 7.69px solid #2C90BA; width: 30%;"></div>
+            </div>
+        </div>
+    
+        <!-- Login form -->
+        <div class="row" style="position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%);">
+            <div class="col-sm-12">
+                <div id="loginForm" class="container">
+                    <div class="row">
+                        <div class="col-sm-3" style="padding: 0; color: red;">
+                            <div id="login_error" class="error pull-right"></div>
+                        </div>
+                        <div class="col-sm-5 login-form">
+                            <label style="color: white;">USER ID</label>
+                            <input type="text" class="form-control" ng-model="login" placeholder="User Id" name="name" 
+                            id="loginid" autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-5 login-form" style="margin-top: 10px; border-radius: 5px;">
+                            <label style="color: white;">PASSWORD</label>
+                            <input type="password" class="form-control" ng-model="password" placeholder="Password" name="word" id="pwd"
+                             autocapitalize=off autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-5 login-form">
+                            <button class="btn login-button" type="button" id="login" name="login">Login</button>
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                        <div class="col-sm-5 login-form">
+                            <a href="#" class="dmViewer-style" onclick="dmViewerClick()" id="DMViewer" name="DMViewer">DM Viewer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="footer">
+                <p>&copy; Deltek. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="login-button-tests.js"></script>
+    
+    <script>
+        // SM Client Login Implementation for Testing
+        function doLogin() {
+            const username = $("#loginid").val().toLowerCase();
+            const password = $("#pwd").val();
+            
+            return new Promise((resolve, reject) => {
+                // Validate fields first
+                if (username.trim() === '' && password.trim() === '') {
+                    $("#login_error").show();
+                    $("#login_error").html("Invalid User ID or Password");
+                    reject({ statusText: 'Both fields required' });
+                    return;
+                } else if (username.trim() === '') {
+                    $("#login_error").show();
+                    $("#login_error").html("Invalid User ID or Password");
+                    reject({ statusText: 'Username required' });
+                    return;
+                } else if (password.trim() === '') {
+                    $("#login_error").show();
+                    $("#login_error").html("Invalid User ID or Password");
+                    reject({ statusText: 'Password required' });
+                    return;
+                }
+                
+                console.log('Sending request to server...');
+                
+                // Simulate AJAX call to localhost:8080/TipQAWeb/sm/login
+                setTimeout(() => {
+                    if (username && password) {
+                        console.log('SM login simulation: success');
+                        resolve({ 
+                            messageType: 'INFO',
+                            passPhrase: 'test-phrase-123',
+                            forcePasswordChange: false,
+                            showDashboard: true
+                        });
+                    } else {
+                        console.log('SM login simulation: failed');
+                        reject({ statusText: 'Invalid credentials' });
+                    }
+                }, 1000);
+            });
+        }
+
+        function carriageReturnPressed(id) {
+            switch (id) {
+                case "loginid":
+                    $("#pwd").trigger("focus");
+                    break;
+                case "pwd":
+                case "login":
+                    doLogin();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        function tabPressed(id) {
+            switch (id) {
+                case "pwd":
+                    break;
+                case "login":
+                    doLogin();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        function dmViewerClick() {
+            console.log('DMViewer clicked - would redirect to unauthorized document viewer');
+        }
+
+        function clickHeaderButton(buttonName) {
+            switch (buttonName) {
+                case "deltek":
+                    console.log('Would open: https://www.deltek.com/en');
+                    break;
+                case "blog":
+                    console.log('Would open: https://www.deltek.com/en/blog/tip-technologies');
+                    break;
+                case "contact":
+                    console.log('Would open: https://www.deltek.com/en/about/contact-us');
+                    break;
+                case "customer":
+                    console.log('Would open: https://www.deltek.com/en/support');
+                    break;
+            }
+        }
+
+        // Set up test environment
+        $(document).ready(function() {
+            const testSuite = new LoginButtonTestSuite();
+            
+            // Set up original SM login functionality
+            var $loading = $('#loader').hide();
+
+            $("#loginid").trigger("focus");
+            
+            $("#loginForm").keyup(function(event) {
+                let currentlyFocusedId = document.activeElement.id;
+                if (event.keyCode == 13) {
+                    carriageReturnPressed(currentlyFocusedId);
+                } else if (event.keyCode == 9) {
+                    tabPressed(currentlyFocusedId);
+                }
+            });
+
+            $("#loginForm").keydown(function() {
+                $("#login_error").hide();
+            });
+
+            $(document)
+                .ajaxStart(function () {
+                    $loading.show();
+                })
+                .ajaxStop(function () {
+                    $loading.hide();
+                })
+                .ajaxError(function () {
+                    $("#error").hide();
+                });
+                  
+            $("#login").click(function() {
+                doLogin().then(
+                    function success(result) {
+                        sessionStorage.setItem("passphrase", result.passPhrase);
+                        if (result.messageType == 'INFO') {
+                            console.log('forcePasswordChange: ' + result.forcePasswordChange);
+                            console.log('showDashboard: ' + result.showDashboard);
+                            
+                            // Would normally redirect to index.spa.html#!/app/transfer
+                            sessionStorage.removeItem("overageCountExceededParams");
+                            if (result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
+                                sessionStorage.setItem("overageCountExceededParams", 
+                                    JSON.stringify({ 
+                                        overageCountExceeded: result.message, 
+                                        overageDelayInSeconds: result.overageDelayInSeconds
+                                    })
+                                );
+                            }
+                            console.log('Login successful - would redirect');
+                        } else {
+                            $("#login_error").show();
+                            $("#login_error").html("Error: " + result.message);
+                        }
+                    },
+                    function failed(result) {
+                        console.log('Response', result);
+                        if (result.statusText != 'canceled') {
+                            $("#login_error").show();
+                            $("#login_error").html("Error: " + result.statusText);
+                            $("#loginid").trigger("focus");
+                        }
+                    }
+                );
+            });
+            
+            // Test runner controls
+            $("#start-tests").click(async function() {
+                $(this).prop('disabled', true);
+                $("#test-progress").show();
+                updateProgress(0);
+                
+                try {
+                    const results = await testSuite.runAllTests();
+                    displayTestResults(results);
+                    $("#export-results").prop('disabled', false);
+                    updateProgress(100);
+                } catch (error) {
+                    console.error('Test execution failed:', error);
+                } finally {
+                    $(this).prop('disabled', false);
+                    setTimeout(() => $("#test-progress").hide(), 2000);
+                }
+            });
+            
+            $("#export-results").click(function() {
+                const results = testSuite.generateTestReport();
+                const dataStr = JSON.stringify(results, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(dataBlob);
+                link.download = `sm-login-test-results-${new Date().toISOString().split('T')[0]}.json`;
+                link.click();
+            });
+            
+            function updateProgress(percent) {
+                $("#progress-bar").css('width', percent + '%');
+            }
+            
+            function displayTestResults(results) {
+                const resultsDiv = $("#results-content");
+                resultsDiv.empty();
+                
+                // Summary
+                const summary = results.summary;
+                const alertType = summary.failedTests > 0 ? 'alert-warning' : 'alert-success';
+                resultsDiv.append(`
+                    <div class="alert ${alertType} alert-sm">
+                        <strong>SM Test Summary:</strong><br>
+                        Total: ${summary.totalTests}<br>
+                        <span class="test-passed">✅ Passed: ${summary.passedTests}</span><br>
+                        <span class="test-failed">❌ Failed: ${summary.failedTests}</span><br>
+                        Success Rate: ${summary.successRate}
+                    </div>
+                `);
+                
+                // Individual test results (abbreviated for space)
+                results.testResults.slice(0, 4).forEach(test => {
+                    const statusClass = test.status === 'PASSED' ? 'test-passed' : 'test-failed';
+                    const icon = test.status === 'PASSED' ? '✅' : '❌';
+                    
+                    resultsDiv.append(`
+                        <div class="test-item" style="margin-bottom: 5px;">
+                            <small><strong class="${statusClass}">${icon} ${test.name.substring(0, 30)}...</strong></small>
+                        </div>
+                    `);
+                });
+                
+                if (results.testResults.length > 4) {
+                    resultsDiv.append(`<small class="text-muted">... and ${results.testResults.length - 4} more tests</small>`);
+                }
+                
+                // Quick recommendations
+                if (results.recommendations.length > 0) {
+                    resultsDiv.append(`
+                        <div class="alert alert-info alert-sm" style="margin-top: 10px;">
+                            <strong>Key Recommendations:</strong><br>
+                            ${results.recommendations.slice(0, 2).map(rec => `• ${rec.substring(0, 50)}...`).join('<br>')}
+                        </div>
+                    `);
+                }
+                
+                $("#test-results").show();
+            }
+        });
+    </script>
+</body>
+</html>
