@@ -3800,7 +3800,7 @@ public class WorkOrderService {
         if (!isNull(request.getSelectedWorkOrderStepsSnList()) && !request.getSelectedWorkOrderStepsSnList().isEmpty()) {
             stepSnList.addAll(request.getSelectedWorkOrderStepsSnList());
         } else {
-            List<GWorkOrderOperationSteps> operationStepsList = workOrderDAO.getWorkOrderOpStepList(request.getWorkOrder(), buList, workOrder.getRouteRev());
+            List<GWorkOrderOperationSteps> operationStepsList = workOrderDAO.getWorkOrderOpStepList(request.getWorkOrder(), buList, workOrder.getRouteRev(), false);
             operationStepsList.forEach(operationStep -> stepSnList.add(operationStep.getStepSn()));
         }
 
