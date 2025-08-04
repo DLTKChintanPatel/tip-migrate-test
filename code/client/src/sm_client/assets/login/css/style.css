@@ -102,3 +102,47 @@ body {
     margin-top: -63px;
     margin-left: 30px;
 }
+
+.signin-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #FF0000 !important;
+    color: white !important;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 1px solid #FF0000 !important;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.signin-btn:hover {
+    background-color: #CC0000 !important;
+    border-color: #CC0000 !important;
+    color: white !important;
+    text-decoration: none;
+}
+
+.signin-btn:focus {
+    background-color: #AA0000 !important;
+    border-color: #AA0000 !important;
+    color: white !important;
+    outline: 2px solid #FF6666;
+    outline-offset: 2px;
+}
+
+.signin-btn:active {
+    background-color: #880000 !important;
+    border-color: #880000 !important;
+    color: white !important;
+    transform: translateY(1px);
+}
+
+.signin-btn:disabled {
+    background-color: #FF6666 !important;
+    border-color: #FF6666 !important;
+    color: #FFFFFF !important;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
