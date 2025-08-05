@@ -1795,8 +1795,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             'includeImageOnHeader':       true,
             'printRelatedAttachments':    false,
             'printBarcodeForEachSN':      false,
-            'showSqlQueryOnReport':       false
+            'showSqlQueryOnReport':       false,
+            'printOnlyCriteria':          false
         };
+        this.setPrintOnlyCriteriaState();
         ($(this.riProcessReportModal.nativeElement) as any).modal('show');
     }
 
