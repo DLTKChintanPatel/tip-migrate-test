@@ -1,0 +1,352 @@
+# Monitoring and Alerting Configuration for Inspector Remarks Implementation
+# This configuration can be adapted for various monitoring systems (Prometheus, Grafana, etc.)
+
+monitoring:
+  name: "GT Certificate Inspector Remarks Monitoring"
+  version: "1.0"
+  
+alerting_rules:
+  
+  # ============================================================================
+  # CERTIFICATE GENERATION FAILURE ALERTS
+  # ============================================================================
+  
+  - alert: GTCertificateGenerationFailure
+    description: "GT Certificate generation is failing"
+    condition: "certificate_generation_error_rate > 5%"
+    severity: "critical"
+    duration: "5m"
+    thresholds:
+      critical: 5  # 5% error rate
+      warning: 2   # 2% error rate
+    notification_channels:
+      - email: ["production-support@company.com", "dev-team@company.com"]
+      - slack: "#production-alerts"
+      - pagerduty: "certificate-generation-failures"
+    message: |
+      CRITICAL: GT Certificate generation failure rate is above 5%
+      
+      Details:
+      - Error rate: {{ error_rate }}%
+      - Time period: Last 5 minutes
+      - Affected certificates: {{ affected_count }}
+      
+      Immediate Actions Required:
+      1. Check application logs for JasperReports errors
+      2. Verify database connectivity
+      3. Check GT_MEMO_TEXT table access
+      4. Review recent deployments
+      
+      Runbook: https://wiki.company.com/gt-certificate-troubleshooting
+
+  - alert: GTCertificateGenerationTimeout
+    description: "GT Certificate generation is taking too long"
+    condition: "certificate_generation_duration > 60s"
+    severity: "warning"
+    duration: "3m"
+    thresholds:
+      critical: 120  # 2 minutes
+      warning: 60    # 1 minute
+    notification_channels:
+      - email: ["production-support@company.com"]
+      - slack: "#production-warnings"
+    message: |
+      WARNING: GT Certificate generation is slow
+      
+      Details:
+      - Average duration: {{ avg_duration }}s
+      - Slowest certificate: {{ max_duration }}s
+      - Time period: Last 3 minutes
+      
+      Possible Causes:
+      1. Database performance issues
+      2. GT_MEMO_TEXT table lock contention
+      3. JasperReports memory issues
+      4. Network connectivity problems
+
+  # ============================================================================
+  # INSPECTOR REMARKS SPECIFIC ALERTS
+  # ============================================================================
+  
+  - alert: InspectorRemarksRetrievalFailure
+    description: "Inspector remarks data retrieval is failing"
+    condition: "inspector_remarks_query_error_rate > 1%"
+    severity: "critical"
+    duration: "2m"
+    thresholds:
+      critical: 1   # 1% error rate
+      warning: 0.5  # 0.5% error rate
+    notification_channels:
+      - email: ["dba-team@company.com", "dev-team@company.com"]
+      - slack: "#database-alerts"
+    message: |
+      CRITICAL: Inspector remarks data retrieval is failing
+      
+      Details:
+      - Query error rate: {{ error_rate }}%
+      - Failed queries: {{ failed_queries }}
+      - Time period: Last 2 minutes
+      
+      SQL Query Affected:
+      LEFT JOIN GT_MEMO_TEXT ON GT_CAL_RECORD.CAL_RECORD_MTSN = GT_MEMO_TEXT.MTSN
+      
+      Investigation Steps:
+      1. Check GT_MEMO_TEXT table accessibility
+      2. Verify join column indexes
+      3. Check for table locks
+      4. Review database connection pool status
+
+  - alert: InspectorRemarksFormattingError
+    description: "Inspector remarks HTML formatting is causing errors"
+    condition: "inspector_remarks_formatting_error_count > 0"
+    severity: "warning"
+    duration: "1m"
+    notification_channels:
+      - email: ["dev-team@company.com"]
+      - slack: "#development-alerts"
+    message: |
+      WARNING: Inspector remarks HTML formatting errors detected
+      
+      Details:
+      - Formatting errors: {{ error_count }}
+      - Time period: Last 1 minute
+      
+      Common Issues:
+      1. Invalid HTML entities in MEMO_TEXT
+      2. JasperReports HTML markup parsing errors
+      3. Character encoding issues
+      
+      Review logs for specific formatting error messages
+
+  # ============================================================================
+  # DATABASE PERFORMANCE ALERTS
+  # ============================================================================
+  
+  - alert: GTMemoTextQueryPerformance
+    description: "GT_MEMO_TEXT queries are performing poorly"
+    condition: "gt_memo_text_query_duration > 5s"
+    severity: "warning"
+    duration: "5m"
+    thresholds:
+      critical: 10  # 10 seconds
+      warning: 5    # 5 seconds
+    notification_channels:
+      - email: ["dba-team@company.com"]
+      - slack: "#database-performance"
+    message: |
+      WARNING: GT_MEMO_TEXT query performance degraded
+      
+      Details:
+      - Average query time: {{ avg_duration }}s
+      - Slowest query: {{ max_duration }}s
+      - Query count: {{ query_count }}
+      
+      Performance Optimization:
+      1. Check index on MTSN column
+      2. Analyze table statistics
+      3. Review execution plans
+      4. Consider table partitioning if volume is high
+
+  - alert: DatabaseConnectionPoolExhaustion
+    description: "Database connection pool is running low"
+    condition: "database_connection_pool_usage > 80%"
+    severity: "warning"
+    duration: "2m"
+    notification_channels:
+      - email: ["production-support@company.com"]
+      - slack: "#production-warnings"
+    message: |
+      WARNING: Database connection pool usage is high
+      
+      Details:
+      - Pool usage: {{ pool_usage }}%
+      - Active connections: {{ active_connections }}
+      - Max connections: {{ max_connections }}
+      
+      This could affect GT certificate generation with inspector remarks
+
+  # ============================================================================
+  # APPLICATION HEALTH ALERTS
+  # ============================================================================
+  
+  - alert: JasperReportsMemoryLeak
+    description: "JasperReports showing memory leak symptoms"
+    condition: "jasper_reports_memory_usage > 85%"
+    severity: "critical"
+    duration: "10m"
+    notification_channels:
+      - email: ["production-support@company.com", "dev-team@company.com"]
+      - slack: "#production-alerts"
+      - pagerduty: "memory-issues"
+    message: |
+      CRITICAL: JasperReports memory usage is critical
+      
+      Details:
+      - Memory usage: {{ memory_usage }}%
+      - Heap size: {{ heap_size }}MB
+      - Time period: Last 10 minutes
+      
+      Inspector remarks with HTML content may be contributing to memory usage
+      
+      Immediate Actions:
+      1. Consider restarting application servers
+      2. Review recent certificate generation volume
+      3. Check for template memory leaks
+      4. Monitor garbage collection patterns
+
+  - alert: CertificateTemplateError
+    description: "GT Certificate template errors detected"
+    condition: "certificate_template_error_count > 0"
+    severity: "critical"
+    duration: "1m"
+    notification_channels:
+      - email: ["dev-team@company.com"]
+      - slack: "#development-alerts"
+    message: |
+      CRITICAL: GT Certificate template errors detected
+      
+      Details:
+      - Template errors: {{ error_count }}
+      - Time period: Last 1 minute
+      
+      Possible Template Issues:
+      1. Inspector remarks section syntax errors
+      2. Parameter binding issues
+      3. JRXML formatting problems
+      4. Missing template resources
+
+# ============================================================================
+# METRICS TO COLLECT
+# ============================================================================
+
+metrics:
+  application_metrics:
+    - name: "certificate_generation_total"
+      description: "Total number of GT certificates generated"
+      type: "counter"
+      labels: ["status", "type"]
+      
+    - name: "certificate_generation_duration_seconds"
+      description: "Time taken to generate GT certificates"
+      type: "histogram"
+      buckets: [1, 5, 10, 30, 60, 120, 300]
+      
+    - name: "inspector_remarks_retrieved_total"
+      description: "Total number of inspector remarks retrieved"
+      type: "counter"
+      labels: ["status"]
+      
+    - name: "inspector_remarks_query_duration_seconds"
+      description: "Time taken to query inspector remarks"
+      type: "histogram"
+      buckets: [0.1, 0.5, 1, 2, 5, 10]
+      
+    - name: "jasper_reports_memory_usage_bytes"
+      description: "JasperReports memory usage"
+      type: "gauge"
+      
+  database_metrics:
+    - name: "gt_memo_text_query_duration_seconds"
+      description: "GT_MEMO_TEXT query execution time"
+      type: "histogram"
+      buckets: [0.1, 0.5, 1, 2, 5, 10, 30]
+      
+    - name: "database_connection_pool_usage_ratio"
+      description: "Database connection pool usage ratio"
+      type: "gauge"
+      
+    - name: "database_query_errors_total"
+      description: "Total database query errors"
+      type: "counter"
+      labels: ["table", "query_type"]
+
+# ============================================================================
+# HEALTH CHECK ENDPOINTS
+# ============================================================================
+
+health_checks:
+  - name: "gt_certificate_generation"
+    endpoint: "/health/gt-certificate"
+    method: "GET"
+    timeout: "30s"
+    interval: "60s"
+    expected_status: 200
+    
+  - name: "database_connectivity"
+    endpoint: "/health/database"
+    method: "GET"
+    timeout: "10s"
+    interval: "30s"
+    expected_status: 200
+    
+  - name: "inspector_remarks_query"
+    endpoint: "/health/inspector-remarks"
+    method: "GET"
+    timeout: "15s"
+    interval: "120s"
+    expected_status: 200
+
+# ============================================================================
+# DASHBOARD CONFIGURATION
+# ============================================================================
+
+dashboards:
+  - name: "GT Certificate Inspector Remarks"
+    panels:
+      - title: "Certificate Generation Rate"
+        type: "graph"
+        metrics: ["certificate_generation_total"]
+        time_range: "1h"
+        
+      - title: "Certificate Generation Duration"
+        type: "heatmap"
+        metrics: ["certificate_generation_duration_seconds"]
+        time_range: "1h"
+        
+      - title: "Inspector Remarks Retrieval"
+        type: "stat"
+        metrics: ["inspector_remarks_retrieved_total"]
+        time_range: "24h"
+        
+      - title: "Database Query Performance"
+        type: "graph"
+        metrics: ["gt_memo_text_query_duration_seconds"]
+        time_range: "1h"
+        
+      - title: "Error Rate"
+        type: "stat"
+        metrics: ["certificate_generation_total{status='error'}"]
+        time_range: "1h"
+        alert_threshold: 5
+
+# ============================================================================
+# LOG MONITORING
+# ============================================================================
+
+log_monitoring:
+  error_patterns:
+    - pattern: "GT_MEMO_TEXT.*ORA-[0-9]+"
+      description: "GT_MEMO_TEXT database errors"
+      severity: "critical"
+      
+    - pattern: "JasperReports.*inspector.*remarks.*error"
+      description: "Inspector remarks JasperReports errors"
+      severity: "warning"
+      
+    - pattern: "Certificate generation failed.*MTSN"
+      description: "Certificate generation failures related to MTSN"
+      severity: "critical"
+      
+    - pattern: "HTML parsing error.*MEMO_TEXT"
+      description: "HTML parsing errors in inspector remarks"
+      severity: "warning"
+
+  log_files:
+    - path: "/var/log/tipqa/application.log"
+      format: "json"
+      
+    - path: "/var/log/tipqa/database.log"
+      format: "text"
+      
+    - path: "/var/log/tipqa/jasper-reports.log"
+      format: "text"
