@@ -175,9 +175,9 @@ public class GtCalStdUsedDAO extends BaseDAO{
 
     public List<GtCalStdUsedReport> getGtStdToolUsedForReport(String businessUnit, long gtsn){
         StringBuilder sql = new StringBuilder(256);
-        sql.append("  SELECT CAL.GTSN, CAL.TOOL_NUM,  MAST.CAL_DUE_DATE, MAST.LAST_CAL_DATE \n" +
+        sql.append("  SELECT CAL.GTSN, CAL.TOOL_NUM, BU.BUSINESS_UNIT_DESC, CAL.DATE_USED, MAST.LAST_CAL_DATE, MAST.CAL_DUE_DATE, CAL.WHO_MODIFIED, CAL.DATE_MODIFIED \n" +
                 "     FROM GT_CAL_STD_USED CAL LEFT JOIN GT_MASTER MAST ON(MAST.TOOL_NUM = CAL.TOOL_NUM \n" +
-                "     AND MAST.BUSINESS_UNIT = CAL.BUSINESS_UNIT) \n" +
+                "     AND MAST.BUSINESS_UNIT = CAL.BUSINESS_UNIT) LEFT JOIN G_BUSINESS_UNIT BU ON (BU.BUSINESS_UNIT = CAL.BUSINESS_UNIT) \n" +
                 "     WHERE (CAL.GTSN = :gtsn) AND (CAL.BUSINESS_UNIT = :businessUnit) ORDER BY CAL.TOOL_NUM");
 
 
