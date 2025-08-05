@@ -440,6 +440,7 @@ public class GtReportService {
             certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
             parameters.put("certReportMemoText", certReportMemoText);
         }
+        parameters.put("inspectorRemarks", gtsnRecord.getInspectorRemarks() != null ? gtsnRecord.getInspectorRemarks() : "");
 
         byte dearr[] = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){
