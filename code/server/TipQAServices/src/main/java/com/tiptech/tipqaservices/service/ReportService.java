@@ -1238,9 +1238,15 @@ public class ReportService {
             }
         }
 
+        
         if (!isNull(customData) && customData.getTextMtsn() > 0L) {
             MemoRequestDTO memoReq = memoService.createMemoRequestDTO("SN", customData.getTextMtsn(), customData.getBusinessUnit());
-            textBoxAndAttachmentTypeDTO.setTextBoxValue(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml()));
+            String memoText = memoService.getMemoText(memoReq, customData.getBusinessUnit()).getMemoHtml();
+            textBoxAndAttachmentTypeDTO.setTextBoxValue(StringHelper.replaceUnsupportedHtmlTagsInJasper(memoText));
+        } else {
+            if (!isNull(customData) && !isNull(customData.getTextValue())) {
+                textBoxAndAttachmentTypeDTO.setTextBoxValue(customData.getTextValue());
+            }
         }
 
         textBoxAndAttachmentTypeDTOList.add(textBoxAndAttachmentTypeDTO);
@@ -1746,6 +1752,7 @@ public class ReportService {
             return null;
         }
 
+
         List<SnCustomData> customDataList = customElementDAO.getSnCustomElementsData(
                 stepSn,
                 0L,
@@ -1755,6 +1762,21 @@ public class ReportService {
                 null
         );
 
-        return (customDataList != null && !customDataList.isEmpty()) ? customDataList.get(0) : null;
+
+        if ((customDataList == null || customDataList.isEmpty()) && !"specificInstructions".equals(screenName)) {
+            customDataList = customElementDAO.getSnCustomElementsData(
+                    stepSn,
+                    0L,
+                    List.of(elementId),
+                    businessUnit,
+                    "specificInstructions",
+                    null
+            );
+        }
+
+
+        SnCustomData result = (customDataList != null && !customDataList.isEmpty()) ? customDataList.get(0) : null;
+        
+        return result;
     }
 }
