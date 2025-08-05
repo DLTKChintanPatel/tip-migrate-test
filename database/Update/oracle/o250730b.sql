@@ -29,10 +29,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------	  
 	  
 	  -- Update incorrect version '17.7' to '10.17.7' and filename for o240404 script
-	  UPDATE SQL_UPDATE 
-	  SET VERSION = '10.17.7',
-	      UPDATE_FILENAME = 'o240404a'
-	  WHERE UPDATE_FILENAME = 'o240404' 
+	  DELETE SQL_UPDATE 
+	  WHERE UPDATE_FILENAME = 'o240404'
 	    AND VERSION = '17.7';
 	  
 	  dbms_output.put_line('Updated version from 17.7 to 10.17.7 and filename from o240404 to o240404a');
