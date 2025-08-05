@@ -37,6 +37,7 @@
 	<parameter name="commonRefNum" class="java.lang.String"/>
 	<parameter name="drawingNum" class="java.lang.String"/>
 	<parameter name="certReportMemoText" class="java.lang.String"/>
+	<parameter name="inspectorRemarks" class="java.lang.String"/>
 	<parameter name="standToolData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="standardAssetHeader" class="java.lang.String"/>
 	<queryString>
@@ -397,6 +398,36 @@
 							<font size="12"/>
 						</textElement>
 						<textFieldExpression><![CDATA[$P{certReportMemoText}]]></textFieldExpression>
+					</textField>
+				</frame>
+				<frame>
+					<reportElement positionType="Float" x="0" y="270" width="554" height="90" isRemoveLineWhenBlank="true" uuid="inspector-remarks-frame">
+						<printWhenExpression><![CDATA[($P{inspectorRemarks} != null && $P{inspectorRemarks}.trim().length() > 0)]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.75"/>
+						<topPen lineWidth="0.75"/>
+						<leftPen lineWidth="0.75"/>
+						<bottomPen lineWidth="0.75"/>
+						<rightPen lineWidth="0.75"/>
+					</box>
+					<staticText>
+						<reportElement positionType="Float" mode="Opaque" x="10" y="1" width="114" height="17" isRemoveLineWhenBlank="true" backcolor="#CCCCCC" uuid="inspector-remarks-header">
+							<printWhenExpression><![CDATA[($P{inspectorRemarks} != null && $P{inspectorRemarks}.trim().length() > 0)]]></printWhenExpression>
+						</reportElement>
+						<textElement verticalAlignment="Middle">
+							<font size="13" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Inspector's Remarks]]></text>
+					</staticText>
+					<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+						<reportElement positionType="Float" x="10" y="21" width="537" height="68" isRemoveLineWhenBlank="true" uuid="inspector-remarks-text">
+							<printWhenExpression><![CDATA[($P{inspectorRemarks} != null && $P{inspectorRemarks}.trim().length() > 0)]]></printWhenExpression>
+						</reportElement>
+						<textElement markup="html">
+							<font size="12"/>
+						</textElement>
+						<textFieldExpression><![CDATA[$P{inspectorRemarks}]]></textFieldExpression>
 					</textField>
 				</frame>
 			</band>
