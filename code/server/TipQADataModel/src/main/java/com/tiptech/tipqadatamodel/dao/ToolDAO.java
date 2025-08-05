@@ -232,9 +232,13 @@ public class ToolDAO extends BaseDAO {
     }
 
     public void saveGtMaster(Session session, GtMaster gtMaster) throws Exception {
+        // Save GTMaster first to ensure it's persisted with correct values
+        session.saveOrUpdate(gtMaster);
+        session.flush(); // Ensure GTMaster is fully persisted
+
+        // Now create history record with the final persisted values
         GtMasterHist gtMasterHist = new GtMasterHist();
         BeanUtils.copyProperties(gtMasterHist, gtMaster);
-        session.saveOrUpdate(gtMaster);
         session.save(gtMasterHist);
     }
     
