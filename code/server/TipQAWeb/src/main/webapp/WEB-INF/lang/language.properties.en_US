@@ -12309,3 +12309,4 @@ DELETE_THE_NEXT_LETTER_BEFORE_CURRENT_LETTER_CA = You must delete the higher let
 LICENSE_COUNT_EXCEEDED_YES_NO=The number of licensed users has been exceeded. Please contact your Administrator as needed. Do you want to continue with the login?
 NO_DATA_TO_EXPORT=There is no data to be exported. Please adjust filters or query and try again.
 NO_RECORDS_SELECTED=No records selected. Please select at least one row or use 'Export All Data' instead.
+PRINT_ONLY_CRITERIA = Print Criteria Only
