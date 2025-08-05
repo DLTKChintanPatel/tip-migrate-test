@@ -4600,7 +4600,7 @@ public class ReceivingInspectionService {
         return response;
     }
 
-    private void insertToolUsageForRI(RiRecord riRecord, RiResultSaveRequestDTO dto) throws Throwable {
+    private void insertToolUsageForRI(RiRecord riRecord, RiResultSaveRequestDTO dto, Session session) throws Throwable {
         RecordToolUsageRequestDTO reqtool = new RecordToolUsageRequestDTO();
         reqtool.setModuleSn(dto.getRisn());
         reqtool.setWhoModified(userInfo.getLoginId());
@@ -4625,7 +4625,7 @@ public class ReceivingInspectionService {
             reqtool.setDeptNumber(acIdsBum.getDeptNum());
         }
 
-        toolUsageService.updateToolUsageRI(reqtool);
+        toolUsageService.updateToolUsageRI(reqtool, session);
     }
 
     public void flowPartNumberCustomDataValueToRiRecord(RiRecord riRecord) throws Exception {
@@ -6699,7 +6699,7 @@ public class ReceivingInspectionService {
                 }
             }
             updateInventoryOnInspectionComplete(riRecord, req.getTransactList(), businessUnit);
-            insertToolUsageForRI(riRecord, req);
+            insertToolUsageForRI(riRecord, req, session);
         }
         riRecord.setWhoModified(userInfo.getLoginId());
         if("T".equals(riRecord.getFromHost())  && !"D365".equals(riRecord.getHostMrpType())) {
