@@ -5,7 +5,6 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
-
 import java.util.List;
 
 /**
@@ -26,6 +25,7 @@ public class ReceivingInspectionRecordRequestDTO  extends BaseDTO{
      private boolean printRelatedAttachments;
      private boolean printBarcodeForEachSN;
      private boolean showSqlQueryOnReport;
+     private boolean printOnlyCriteria;
      private List<Long> risnList;
      
     public ReceivingInspectionRecordRequestDTO() {
@@ -142,7 +142,13 @@ public class ReceivingInspectionRecordRequestDTO  extends BaseDTO{
     public void setRisnList(List<Long> risnList) {
         this.risnList = risnList;
     }
-    
-    
+
+    public boolean getPrintOnlyCriteria() {
+        return printOnlyCriteria;
+    }
+
+    public void setPrintOnlyCriteria(boolean printOnlyCriteria) {
+        this.printOnlyCriteria = printOnlyCriteria;
+    }
 
 }

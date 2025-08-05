@@ -146,8 +146,10 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.SystemUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -1806,7 +1808,13 @@ public class ReceivingInspectionCodeMaintenanceService {
             response = fillJasperReportForAllRi(session, request);
         } else {
             String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + "RIReport_1.jasper";
+            String jasperFileName;
+            if (request.getPrintOnlyCriteria()) {
+                jasperFileName = "RIReport_2.jasper";
+            } else {
+                jasperFileName = "RIReport_1.jasper";
+            }
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + jasperFileName;
             String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"NonConformanceProcReport";
             File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
             String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
@@ -1892,6 +1900,17 @@ public class ReceivingInspectionCodeMaintenanceService {
             risn = scheduleData.get(0).getRisn();
             receiverNu = scheduleData.get(0).getReceiverNum();
             parameters.put("receiverNum", scheduleData.get(0).getReceiverNum());
+            //print only criteria parameters
+            parameters.put("partNumber", scheduleData.get(0).getPartNumber());
+            parameters.put("partRevision", scheduleData.get(0).getPartRevision());
+            parameters.put("partGroup", scheduleData.get(0).getPartGroup());
+            parameters.put("poNumber", scheduleData.get(0).getPoNumber());
+            parameters.put("poLine", scheduleData.get(0).getLineNumber());
+            parameters.put("commodityCode", scheduleData.get(0).getCommRefNum());
+            parameters.put("supplier", scheduleData.get(0).getSupplier());
+            parameters.put("siteCode", scheduleData.get(0).getSiteCode());
+            parameters.put("manufacturer", scheduleData.get(0).getManufacturer());
+
             parameters.put("businessUnit", scheduleData.get(0).getBusinessUnit());
             parameters.put("qtyOpen", scheduleData.get(0).getQtyOpen());
             parameters.put("qtyAccepted", scheduleData.get(0).getQtyAccepted());
@@ -1973,11 +1992,15 @@ public class ReceivingInspectionCodeMaintenanceService {
         RiSetup riSetup = riCriteriaDAO.getRiSetup(request.getBusinessUnit());
         if(retrieveRICriteria) {
             RICriteriaRequestDTO critReq = new RICriteriaRequestDTO();
-
+            boolean isPreview = false;
+            if ("W".equals(riRecord.getInspStatus()) && request.getPrintOnlyCriteria()) {
+                BeanUtils.copyProperties(riRecord, critReq);
+                isPreview = true;
+            }
             critReq.setRisn(risn.longValue());
             critReq.setBusinessUnit(riRecord.getBusinessUnit());
             critReq.setInitialize(false);
-            critReq.setPreview(false);
+            critReq.setPreview(isPreview);
 
             RICriteriaListResponseDTO critResponse = receivingInspectionService.getRiCriteriaList(critReq, false);
             if(critResponse != null) {
