@@ -256,7 +256,15 @@ public class RiMasterDAO extends BaseDAO {
                 "RI_MASTER.PART_FAMILY,\n" +
                 "RI_MASTER.SITE_CODE,\n" +
                 "RI_MASTER.RI_MASTER_PK,\n"
-                + "         G_ITEM_MASTER.PART_CRITICALITY_CODE \n");
+                + "         G_ITEM_MASTER.PART_CRITICALITY_CODE,\n"
+                + "         (SELECT MAX(RI_SKIP_LOT_HIST.REVISION)\n"
+                + "          FROM RI_SKIP_LOT_HIST\n"
+                + "          WHERE RI_SKIP_LOT_HIST.PART_NUMBER = RI_MASTER.PART_NUMBER\n"
+                + "            AND RI_SKIP_LOT_HIST.PART_REVISION = RI_MASTER.PART_REVISION\n"
+                + "            AND RI_SKIP_LOT_HIST.SUPPLIER = RI_MASTER.SUPPLIER\n"
+                + "            AND RI_SKIP_LOT_HIST.MANUFACTURER = RI_MASTER.MANUFACTURER\n"
+                + "            AND RI_SKIP_LOT_HIST.BUSINESS_UNIT = RI_MASTER.BUSINESS_UNIT\n"
+                + "            AND RI_SKIP_LOT_HIST.SITE_CODE = RI_MASTER.SITE_CODE) AS SKIP_LOT_HIST_REVISION \n");
 //        if(isSamplingFieldFilled){
 //            sql.append("        , RI_SAMP_LEVEL.PLAN_CODE,\n"
 //                    + "         RI_SAMP_LEVEL.CURR_LEVEL,\n"

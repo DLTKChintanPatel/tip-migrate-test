@@ -35,6 +35,7 @@ public class RiMasterQueryResultRecordDTO extends RiMaster {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date changeEvent;
+    private Long skipLotHistRevision;
     
     public RiMasterQueryResultRecordDTO(Object[] element, boolean isSamplingFieldFilled) {
         this.partNumber = (String)element[0];
@@ -69,6 +70,7 @@ public class RiMasterQueryResultRecordDTO extends RiMaster {
         this.siteCode = (String)element[29];
         this.riMasterPk = ((Number) element[30]).longValue();
         this.partCriticalityCode = (String)element[31];
+        this.skipLotHistRevision = element[32] != null? ((Number)element[32]).longValue(): null;
         if(isSamplingFieldFilled){
 //            this.planCode = (String)element[32];
 //            this.currLevel = (String)element[33];
@@ -192,9 +194,17 @@ public class RiMasterQueryResultRecordDTO extends RiMaster {
         this.changeEvent = changeEvent;
     }
 
+    public Long getSkipLotHistRevision() {
+        return skipLotHistRevision;
+    }
+
+    public void setSkipLotHistRevision(Long skipLotHistRevision) {
+        this.skipLotHistRevision = skipLotHistRevision;
+    }
+
     @Override
     public String toString() {
-        return "RiMasterQueryResultRecordDTO{" + "partCriticalityCode=" + partCriticalityCode + ", planCode=" + planCode + ", currLevel=" + currLevel + ", prevLevel=" + prevLevel + ", changeDirection=" + changeDirection + ", changeId=" + changeId + ", changeDateSample=" + changeDateSample + ", changeSource=" + changeSource + ", changeReason=" + changeReason + ", currLvlRev=" + currLvlRev + ", useAsSamp=" + useAsSamp + ", discontinue=" + discontinue + ", changeEvent=" + changeEvent + '}';
+        return "RiMasterQueryResultRecordDTO{" + "partCriticalityCode=" + partCriticalityCode + ", planCode=" + planCode + ", currLevel=" + currLevel + ", prevLevel=" + prevLevel + ", changeDirection=" + changeDirection + ", changeId=" + changeId + ", changeDateSample=" + changeDateSample + ", changeSource=" + changeSource + ", changeReason=" + changeReason + ", currLvlRev=" + currLvlRev + ", useAsSamp=" + useAsSamp + ", discontinue=" + discontinue + ", changeEvent=" + changeEvent + ", skipLotHistRevision=" + skipLotHistRevision + '}';
     }
     
     
