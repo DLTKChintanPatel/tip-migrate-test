@@ -1282,7 +1282,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         const inspStatus = this.getInspStatus();
         if (reportOptionSelected && isIncludeInspectionCriteria) {
             if (inspStatus == 'W') {
-                if (criteriaLoaded) {
+                if (criteriaLoaded && this.domain.previewCriteriaLoaded) {
                     this.processReport.printOnlyCriteria = true;
                     this.printOnlyCriteriaDisable = false;
                 } else {
