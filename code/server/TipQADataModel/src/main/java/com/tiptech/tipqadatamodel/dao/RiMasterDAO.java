@@ -142,6 +142,8 @@ public class RiMasterDAO extends BaseDAO {
             }
             if("T".equals(riMaster.getUseAsSkipLot())) {
                 riMaster.setSkipRev(Long.valueOf(1L));
+                riMaster.setSkipDateMod(now);
+                riMaster.setSkipWhoMod(login);
                 skipHist = true;
             }
             // new record
