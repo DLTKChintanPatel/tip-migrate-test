@@ -188,6 +188,9 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
+
 /**
  *
  * @author Dhaivat
@@ -2009,7 +2012,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
             if(measureList != null) {
                 criteriaList = new ArrayList<>();
-                Map<Long, RiReportCriteriaDTO> riResultPkMap = new HashMap<>();
+                Map<Pair<Long, String>, RiReportCriteriaDTO> riResultPkMap = new HashMap<>();
                 Map<String, GOperationStatus> operationStatusMap = new HashMap<>();
                 for(RICriteriaRecordDTO measure: measureList) {
 
@@ -2029,10 +2032,14 @@ public class ReceivingInspectionCodeMaintenanceService {
                     measure.setRevisionDate(dateUtils.convertToBuTimeZone(measure.getRevisionDate(), buTimeZoneId));
 
                     Long riResultPk = (Long) measure.getRiResultPk();
-                    if(riResultPkMap.containsKey(riResultPk)) {
-                        riResultPkMap.get(riResultPk).addMeasure(measure);
+                    Pair<Long, String> resultPkCriteriaKey = new ImmutablePair<>(riResultPk, measure.getCritCode());
+                    if(riResultPkMap.containsKey(resultPkCriteriaKey)) {
+                        riResultPkMap.get(resultPkCriteriaKey).addMeasure(measure);
                     } else {
                         RiReportCriteriaDTO criteria = new RiReportCriteriaDTO();
+                        if (measure.getInstMtsn() == null) {
+                            measure.setInstMtsn(0L);
+                        }
                         copyProperties(measure, criteria);
                         criteria.addMeasure(measure);
                         if(criteria.getResultMtsn() == null) {
@@ -2071,7 +2078,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                             }
                         }
                         criteriaList.add(criteria);
-                        riResultPkMap.put(riResultPk, criteria);
+                        riResultPkMap.put(resultPkCriteriaKey, criteria);
                     }
                 }
             }
