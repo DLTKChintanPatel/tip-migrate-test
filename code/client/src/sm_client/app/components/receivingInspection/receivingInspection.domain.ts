@@ -34,13 +34,13 @@ import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types'
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RiRecord } from '../../common/dataservice/domain/riRecord.model';
 
-export type ReceivingInspectionDomainEventTypes = 
-"CUSTOM_DATE_TIME_MODIFIED" 
-| "RECEIVING_INSPECTION_RECORD_CHANGED" 
-| "SAVE_RECEIVING_INSPECTION_CHANGES" 
-| "CANCEL_RECEIVING_INSPECTION_CHANGES" 
-| "ADD_SI_RECORD" 
-| "RELOAD_PREVIEW_CRITERIA_TAB" 
+export type ReceivingInspectionDomainEventTypes =
+"CUSTOM_DATE_TIME_MODIFIED"
+| "RECEIVING_INSPECTION_RECORD_CHANGED"
+| "SAVE_RECEIVING_INSPECTION_CHANGES"
+| "CANCEL_RECEIVING_INSPECTION_CHANGES"
+| "ADD_SI_RECORD"
+| "RELOAD_PREVIEW_CRITERIA_TAB"
 | "RECEIVING_INSPECTION_INITIALIZE_LAYOUT"
 | "ADD_RI_DATA_SEGMENT"
 | "RELOAD_CRITERIA_TAB"
@@ -97,7 +97,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     drawRedBorderRiIdent: any;
     customElementData: any;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    
+
     displayLabelID: any;
     savedDataConfirmMsgs: any;
     suffixFocusId: string;
@@ -172,7 +172,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     riIdentRec: RIIdentificationRecordDTO;
     modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO;
     initiationCriteria: boolean;
-    previewCriteria: boolean; 
+    previewCriteria: boolean;
     performNextStepParams: any[];
     editClosedComment: string;
     setIdentificationToEditMode: boolean;
@@ -185,6 +185,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     isInitiationCanceled: boolean;
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     gridSettings: any;
+    previewCriteriaLoaded: boolean;
 
     constructor() {
         super();
@@ -326,7 +327,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.clearIdentificationTab();
         this.clearCriteriaTab();
         this.clearResultsTab();
-        
+
         // Handle both active initialization and pending initialization
         this.isInitiationCanceled = this.isInitiationStarted || this.isPendingInitialization;
         console.log("🔴 [Domain] RESETTING isInitiationStarted = false in cancelChanges()", {
@@ -364,12 +365,12 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
             this.isScreenReadOnly = false;
         }
         else if (this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
-           
+
             this.isScreenReadOnly = false;
             //source inspection also needs to be edited 2nd June changed this.recordIsEdited = false to value
             this.recordIsEdited = value;
             // if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S') {
-                
+
             // } else {
             //     this.recordIsEdited = value;
             // }
@@ -378,7 +379,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
             this.recordIsEdited = value;
         }
     }
-    
+
     getOriginalKeyDataGridResult(){
         this.keyDataCurrentData
     }
@@ -395,7 +396,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.currentSelectedKeyDataIndex;
     }
 
-    setCurrentKeyDataGridResult(data): void{    
+    setCurrentKeyDataGridResult(data): void{
         this.currentKeyDataResults= data;
     }
 
@@ -422,7 +423,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     getselectedCriteriaIndex() {
         return this.selectedCriteriaIndex;
     }
-  
+
     setCurrentRiCriteriaGridDataList(currentCriteriaGridData: RICriteriaRecordDTO[]) {
         this.RICriteriaListData = currentCriteriaGridData;
     }
@@ -450,7 +451,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     setCurrentRiTraceableResultList(currentRiTraceableResultList: RiTransactDTO[]) {
         this.currentRITraceableResultList = currentRiTraceableResultList;
     }
-    
+
     getcurrentRiTraceableResultRecord() {
         return this.currentRiTraceableResultRecord;
     }

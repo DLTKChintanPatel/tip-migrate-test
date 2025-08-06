@@ -68,7 +68,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     sortOptions: any = null;
     assignee: string;
     riAssigneeListData: any[];
-  
+
     @ViewChild(ReassigneeFindFormComponent) reAssigneeFindForm: ReassigneeFindFormComponent;
     @ViewChild('massReassign') massReassign: ElementRef;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
@@ -80,7 +80,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     thisContext: ReceivingInspectionList = this;
     doubleClicked: boolean;
 
-    constructor(public domain: ReceivingInspectionDomain, public receivingInspectionListService: ReceivingInspectionListService, 
+    constructor(public domain: ReceivingInspectionDomain, public receivingInspectionListService: ReceivingInspectionListService,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
 		super('receivingInspectionList', receivingInspectionService, domain, notificationService, tipSharedService, true);
 
@@ -109,12 +109,12 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.fromModuleScreen = "RI_ASSIGN";
         this.parentType = this;
 
-        
+
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             this.changeSelectedRow();
             this.initializeRiIdentificationFields();
         });
-        
+
 
         this.autoLoad = (this.domain.receivingInspectionListData.length > 0 || this.passedQuery ) ? false : true;
         this.addCol = {};
@@ -152,19 +152,19 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.domain.firstRILoad = true;
         this.checkRiRecordLockStatus();
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.refreshList();
         });
         if(this.domain.isRecordRefreshing) {
             this.refreshList();
         }
-        
+
     }
 
     ngAfterViewInit(): void {
-        this.receivingInspectionGridHelper = new GridHelper(this.angularDataService, this.receivingInspectionGridContainer, 
+        this.receivingInspectionGridHelper = new GridHelper(this.angularDataService, this.receivingInspectionGridContainer,
             this.receivingInspectionGenericName, this.dataGrid.getGridInstance());
-        
+
         this.mapSource = new DataSource( {
             "store":    this.domain.receivingInspectionListData ? this.domain.receivingInspectionListData.slice() : [],
             "paginate": false,
@@ -173,7 +173,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.setPivotGridConfig();
-        
+
         if (this.passedQuery) {
             this.handleQuery({"params": lodash.cloneDeep(this.passedQuery), "querySource": null});
         }
@@ -457,7 +457,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }
     }
 
-    
+
     checkRiRecordLockStatus() {
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -519,7 +519,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             if (self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0) {
                 if (self.domain.firstRILoad) {
                     self.domain.firstRILoad = false;
-
+                    this.domain.previewCriteriaLoaded = false;
                     self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array.slice();
 
                     if (self.tipSharedService.stateInfoService.getPreviousState().includes("app.dashboard") && self.domain.receivingInspectionListData.length == 1) {
@@ -573,7 +573,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
 
-        
+
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.doubleClicked = false;
