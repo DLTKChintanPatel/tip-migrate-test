@@ -1444,7 +1444,7 @@
 		</band>
 		<band height="81" splitType="Immediate">
 			<subreport>
-				<reportElement positionType="Float" x="2" y="2" width="554" height="38" uuid="57b49bf8-2b9f-4200-a2f8-933290a304bd">
+				<reportElement positionType="Float" x="2" y="2" width="554" height="38" isRemoveLineWhenBlank="true" uuid="57b49bf8-2b9f-4200-a2f8-933290a304bd">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean(!$P{isTraceable})]]></printWhenExpression>
 				</reportElement>
@@ -1527,7 +1527,7 @@
 				<subreportExpression><![CDATA["RIReceivingLotResultsReport.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
-				<reportElement positionType="Float" x="2" y="41" width="554" height="39" uuid="e4d0309a-c527-44d2-9c51-e3380c8c002b">
+				<reportElement positionType="Float" x="2" y="41" width="554" height="39" isRemoveLineWhenBlank="true" uuid="e4d0309a-c527-44d2-9c51-e3380c8c002b">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
