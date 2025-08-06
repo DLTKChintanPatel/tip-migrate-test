@@ -16,7 +16,7 @@
 	<parameter name="partRevision" class="java.lang.String"/>
 	<parameter name="partGroup" class="java.lang.String"/>
 	<parameter name="poNumber" class="java.lang.String"/>
-	<parameter name="poLine" class="java.lang.String"/>
+	<parameter name="poLine" class="java.math.BigDecimal"/>
 	<parameter name="commodityCode" class="java.lang.String"/>
 	<parameter name="supplier" class="java.lang.String"/>
 	<parameter name="siteCode" class="java.lang.String"/>
