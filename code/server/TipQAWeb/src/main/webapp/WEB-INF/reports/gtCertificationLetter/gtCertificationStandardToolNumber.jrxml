@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
+<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtCalibrationLetterSubreport" pageWidth="572" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="572" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
@@ -30,8 +30,8 @@
 	</background>
 	<columnHeader>
 		<band height="19">
-			<textField>
-				<reportElement x="0" y="0" width="100" height="19" uuid="bu-desc-header">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="140" height="19" uuid="924ce39d-4f22-4cc3-95b7-ddcc7fbc65eb">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -42,8 +42,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Business Unit Description"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="100" y="0" width="70" height="19" uuid="asset-num-header">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="140" y="0" width="70" height="19" uuid="dddcf589-bc07-4486-8361-7457e93dd1e6">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -54,8 +54,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Asset Number"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="170" y="0" width="70" height="19" uuid="date-used-header">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="210" y="0" width="70" height="19" uuid="0c61d2c7-4f64-4860-ba09-9747459e65da">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -66,8 +66,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Date Used"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="240" y="0" width="70" height="19" uuid="last-cal-header">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="280" y="0" width="70" height="19" uuid="d312e321-79cd-4590-8c97-e902a907f517">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -78,8 +78,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Last Cal Date"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="310" y="0" width="70" height="19" uuid="cal-due-header">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="350" y="0" width="70" height="19" uuid="633b959a-1389-4e3a-a5a8-ac7b999c89e3">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -90,8 +90,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Cal Due Date"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="380" y="0" width="70" height="19" uuid="recorded-by-header">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="420" y="0" width="70" height="19" uuid="96401dcd-ea38-46e5-8075-cd6c42618b9a">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -102,8 +102,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Recorded By"]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="450" y="0" width="80" height="19" uuid="date-recorded-header">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="490" y="0" width="80" height="19" uuid="fed748bb-32cc-4088-b514-8976eb0dc0dc">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -118,8 +118,8 @@
 	</columnHeader>
 	<detail>
 		<band height="20" splitType="Immediate">
-			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="100" height="20" uuid="bu-desc-field">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="140" height="20" uuid="f283bc2e-36ef-42e0-83e7-332da011dcc4">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -133,8 +133,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{businessUnitDesc}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="100" y="0" width="70" height="20" uuid="asset-num-field">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="140" y="0" width="70" height="20" uuid="7428d94b-5085-4235-93b8-0ce03a51d935">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -148,8 +148,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{stdToolNum}]]></textFieldExpression>
 			</textField>
-			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement x="170" y="0" width="70" height="20" uuid="date-used-field">
+			<textField textAdjust="StretchHeight" pattern="MM/dd/yyyy" isBlankWhenNull="true">
+				<reportElement x="210" y="0" width="70" height="20" uuid="663841ea-0707-4e48-998f-0ec7e12e8f58">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -163,8 +163,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateUsed}]]></textFieldExpression>
 			</textField>
-			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement x="240" y="0" width="70" height="20" uuid="last-cal-field">
+			<textField textAdjust="StretchHeight" pattern="MM/dd/yyyy" isBlankWhenNull="true">
+				<reportElement x="280" y="0" width="70" height="20" uuid="9d2c69b6-3392-4a64-b90c-27ad415db595">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -178,8 +178,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{lastCalDate}]]></textFieldExpression>
 			</textField>
-			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement x="310" y="0" width="70" height="20" uuid="cal-due-field">
+			<textField textAdjust="StretchHeight" pattern="MM/dd/yyyy" isBlankWhenNull="true">
+				<reportElement x="350" y="0" width="70" height="20" uuid="e94dcd7c-a8a9-46a2-ad1f-cdea276a91b6">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -193,8 +193,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{calDueDate}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="380" y="0" width="70" height="20" uuid="recorded-by-field">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="420" y="0" width="70" height="20" uuid="7955dcee-13ff-476f-b5e9-1223afc3fd44">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -208,8 +208,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{recordedBy}]]></textFieldExpression>
 			</textField>
-			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement x="450" y="0" width="80" height="20" uuid="date-recorded-field">
+			<textField textAdjust="StretchHeight" pattern="MM/dd/yyyy" isBlankWhenNull="true">
+				<reportElement x="490" y="0" width="80" height="20" uuid="6c23dce9-2f13-4a56-8e77-1f74a270fd93">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
