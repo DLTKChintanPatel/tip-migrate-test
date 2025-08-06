@@ -141,8 +141,47 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
         this.initGridStateInfo();
     }
 
-    initGridStateInfo() {
-        this.resetGridStateInfo("toolNum");
+    initGridStateInfo(keyOverride?: string | string[]) {
+        const key = keyOverride || "toolNum"; // Default to toolNum for backward compatibility
+        
+        if (keyOverride) {
+            // Use new composite-aware method when dynamic key is provided
+            this.resetGridStateInfoForCompositeKey(key);
+        } else {
+            // Use parent method for backward compatibility
+            this.resetGridStateInfo("toolNum");
+        }
+    }
+
+    /**
+     * GT Process specific method to handle composite keys properly
+     * Does not call parent method to avoid breaking framework functionality
+     * @param rowKeyProperty Single string or composite key array
+     */
+    resetGridStateInfoForCompositeKey(rowKeyProperty: string | string[]): void {
+        const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
+
+        this.gridStateInfo = {};
+        this.gridStateInfo.loadOptions = {};
+        this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
+        this.gridStateInfo.pageData = new Map<number, any[]>();
+        this.gridStateInfo.allSelectedRows = [];		
+        this.isGridUninitializedAfterRecordCreation = false;
+
+        this.gridStateInfo.isGridRowDeletionPerformed = false;
+        this.gridStateInfo.deletedRowMetaData = {};
+
+        this.gridStateInfo.listQueryInitiated = listQueryInitiated;
+        
+        // Store full composite key information for GT Process
+        this.gridStateInfo.compositeKeyProperty = rowKeyProperty;
+        
+        // Store primary key in standard rowKeyProperty for framework compatibility
+        this.gridStateInfo.rowKeyProperty = Array.isArray(rowKeyProperty) ? rowKeyProperty[0] : rowKeyProperty;
+        
+        console.log('GT PROCESS DOMAIN: Reset grid state with composite key:', rowKeyProperty);
+        console.log('GT PROCESS DOMAIN: rowKeyProperty for framework:', this.gridStateInfo.rowKeyProperty);
+        console.log('GT PROCESS DOMAIN: compositeKeyProperty for GT Process:', this.gridStateInfo.compositeKeyProperty);
     }
 
     createRecord() {

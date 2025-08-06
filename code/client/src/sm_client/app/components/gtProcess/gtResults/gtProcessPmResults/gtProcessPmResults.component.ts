@@ -750,7 +750,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                         }
                         
                         // Update allSelectedRows to keep cross-page selection data synchronized
-                        this.updateAllSelectedRowsStatus(this.domain.gtSelectRow.toolNum, this.domain.gtSelectRow);
+                        this.updateAllSelectedRowsStatus(this.generateCurrentRecordKey(this.domain.gtSelectRow), this.domain.gtSelectRow);
                     }
                     if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                         this.unlockRecord(this.domain.gtSelectRow.gtsn);
