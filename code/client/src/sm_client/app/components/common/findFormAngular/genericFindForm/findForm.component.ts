@@ -39,9 +39,10 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 	selectFirstRow: boolean = true;
 	preserveSelection: boolean = false;
 	needCleanUp: boolean = false;
+	listTabGridHeightDifference: number = 0;
 	
-	private readonly GRID_HEIGHT_OFFSET = 150;
-	private readonly SCREEN_BOTTOM_OFFSET = 130;
+	private readonly GRID_HEIGHT_OFFSET = 100;
+	private readonly SCREEN_BOTTOM_OFFSET = 90;
 	private readonly GRID_TOP_POSITION_OFFSET = 160;
 
 	private get modalContent() {
@@ -89,28 +90,20 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 		const host = this.findFormElement?.nativeElement;
 		if (!host) return;
 		const $findForm: any = $(host);
-		// 1) Remove the specific Bootstrap event
+		// Remove the specific Bootstrap event
 		$findForm.off('show.bs.modal');
 
-		// 2) Ensure modal is fully torn down (prevents stuck backdrop/body class)
+		// Ensure modal is fully torn down (prevents stuck backdrop/body class)
 		try { $findForm.modal('hide'); } catch {}
 		try { $findForm.modal('dispose'); } catch {}
 
-		// 3) Destroy jQuery UI behaviors
+		// Destroy jQuery UI behaviors
 		try {
 			if (this.modalContent.length) {
 				(this.modalContent as any).draggable('destroy');
 				(this.modalContent as any).resizable('destroy');
 			}
 		} catch {}
-
-		// 4) Detach DevExtreme callbacks so the service/grid can't hold references to this component
-		const grid = this.findFormService.getGridInstance?.();
-		const inst = grid?.getGridInstance?.();
-		if (inst) {
-			inst.option('onContentReady', undefined);
-			inst.option('onRowClick', undefined);
-		}
 	}
 
 	renderFindForm(needCleanUp: boolean = false) {
@@ -176,10 +169,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 			}
 			this.hideListTab();
 			this.showQueryTab();
-
 			this.preserveSelection = preserveSelection;
-
-			
 		} else {
 			$log.info('Find form is in Grid Only mode, cannot navigate to query tab.');
 		}
@@ -192,10 +182,18 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 			}
 			this.hideQueryTab();
 			this.showListTab();
+			
+			const dataGrid = this.findFormService.getGridInstance();
+			
+			// Calculate list tab height difference for resizing
+			const listTabHeight = $(this.listTabElement.nativeElement).height() || 0;
+			const gridHeight = dataGrid.getGridInstance()?.option('height') as number || 0;
+			this.listTabGridHeightDifference = listTabHeight - gridHeight;
+			this.updateGridHeightOnResize();
+			
 			if(this.needCleanUp) {
 				//select first row if user queries and navigates to list tab and no row is selected
 				this.selectFirstRow = !ignoreSelection;
-				const dataGrid = this.findFormService.getGridInstance();
 				const isSingleSelectionMode = !this.isTipTreeList ? dataGrid.getGridInstance().option('selection.mode') !== 'multiple' : true;
 				const rowSelectionKey = this.findFormService.getSelectionKey();
 				dataGrid.getGridInstance().option("onContentReady", (e) => {
@@ -209,12 +207,12 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 				});
 	
 				dataGrid.getGridInstance().option("onRowClick", (e) => {
-					let dataGrid = this.findFormService.getGridInstance().getGridInstance();
-					if (dataGrid && !e.event.ctrlKey && !isSingleSelectionMode) {
+					let grid = dataGrid.getGridInstance();
+					if (grid && !e.event.ctrlKey && !isSingleSelectionMode) {
 						if (!isNullOrEmpty(rowSelectionKey)) {
-							dataGrid.selectRows([ e.data[rowSelectionKey] ], false);
+							grid.selectRows([ e.data[rowSelectionKey] ], false);
 						} else {
-							dataGrid.selectRows([ e.data ], false);
+							grid.selectRows([ e.data ], false);
 						}
 					} else if(this.isTipTreeList) {
 					        e.component.selectRows([e.data], false);
@@ -227,8 +225,6 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 					setTimeout(() => {
 
 					if(!this.isTipTreeList) {
-						const dataGrid = this.findFormService.getGridInstance();
-						
 						// Clear selection for new queries
 						dataGrid.getGridInstance().clearSelection();
 						
@@ -248,10 +244,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 			} else {
 				$log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
 			}
-		}
-
-			
-
+		}	
 	}
 
 	navigateToAdditionalTab() {
@@ -276,18 +269,19 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 	private updateGridHeightOnResize(): void {
 		const modalContentHeight = this.modalContent.height();
 		const modalHeaderHeight = this.modalContent.find('.modal-header').outerHeight() || 0;
-		const newGridHeight = modalContentHeight - this.GRID_HEIGHT_OFFSET - modalHeaderHeight;
+		const newGridHeight = modalContentHeight - this.GRID_HEIGHT_OFFSET - modalHeaderHeight - this.listTabGridHeightDifference;
 		const gridInstance = this.findFormService.getGridInstance();
 		if (gridInstance && gridInstance.getGridInstance()) {
 			gridInstance.getGridInstance().option('height', newGridHeight);
 		}
-		this.updateModalHeightOnResize(modalContentHeight);
+		this.updateTabHeightOnResize(this.queryTabElement, modalContentHeight, modalHeaderHeight);
+		this.updateTabHeightOnResize(this.additionalTabElement, modalContentHeight, modalHeaderHeight);
 	}
 	
-	private updateModalHeightOnResize(modalContentHeight: number): void {
-		if (this.queryTabElement && this.queryTabElement.nativeElement) {
-			const availableHeight = modalContentHeight - this.SCREEN_BOTTOM_OFFSET;
-			$(this.queryTabElement.nativeElement).css({
+	private updateTabHeightOnResize(tabElement: ElementRef, modalContentHeight: number, modalHeaderHeight: number): void {
+		if (tabElement && tabElement.nativeElement) {
+			const availableHeight = modalContentHeight - modalHeaderHeight - this.SCREEN_BOTTOM_OFFSET;
+			$(tabElement.nativeElement).css({
 				'max-height': availableHeight + 'px',
 				'overflow-y': 'auto',
 				'padding-left': 20,
