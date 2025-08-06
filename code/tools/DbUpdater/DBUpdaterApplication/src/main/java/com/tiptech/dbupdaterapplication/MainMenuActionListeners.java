@@ -217,7 +217,7 @@ public class MainMenuActionListeners implements ActionListener {
 
                     DatabaseConnection.runSQLFile(connectionSettings,
                             serverName,
-                            file);
+                            file, false);
                 }
 
                 Log.appendLog("License  file "
