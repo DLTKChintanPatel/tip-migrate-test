@@ -29,6 +29,7 @@
                 [currentGridState]="domain.gridStateInfo"
                 [allowPrevious]="allowPrevGT()"
                 [allowNext]="allowNextGT()"
+                [keyExtractionMode]="'gtProcess'"
                 (onNavigation)="navigateGtRecord($event)">
             </tip-nav-bar>
             <button id='gtProcessButton10' class="btn" title="Save" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
