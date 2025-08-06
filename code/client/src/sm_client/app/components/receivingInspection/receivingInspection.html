@@ -17,7 +17,7 @@
             <img src="images/icons/black_icons/receiving_inspection_black.png" title="{{vari[0].RECEIVING_INSPECTION}}">
         </span>
     </div>
-    
+
     <!-- <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].RECEIVER_NUMBER}}">{{vari[0].RECEIVER_NUMBER}}
         : &nbsp;</div>
     <div class="blue-text" style="max-width: 30em; display: inline-block;" attr.title="{{domain.currentSelectedRI.receiverNum}}">{{domain.currentSelectedRI.receiverNum}}</div>
@@ -63,8 +63,8 @@
         <button id='receivingInspectionButton14' class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
         <button id='receivingInspectionButton15' class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-        <button class="btn btn-sm btn-primary" type="button" name="button" 
-                (click)="onDoneClick()" 
+        <button class="btn btn-sm btn-primary" type="button" name="button"
+                (click)="onDoneClick()"
                 *ngIf="canClickDone()">
             {{vari[0].DONE}}
         </button>
@@ -194,7 +194,7 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vari[0].INSPECTION_TYPE}}</label>
-                                <select id='receivingInspectionDropdown1' [(ngModel)]="previewCriteriaFields.iitype" class="form-control" 
+                                <select id='receivingInspectionDropdown1' [(ngModel)]="previewCriteriaFields.iitype" class="form-control"
                                 (focus)="helpModalListener(vari[0].INSPECTION_TYPE, 'Inspection_Type', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:9')" >
                                 <option *ngFor="let type of inspectionTypeList" value="{{type}}">{{type}}</option>
                             </select>
@@ -222,7 +222,7 @@
                                 <label>{{vari[0].PART_REVISION}}</label>
                                 <input id='receivingInspection3' type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.partRevision"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:11')" /> 
+                                    (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:11')" />
                             </div>
                         </div>
                     </div>
@@ -367,7 +367,7 @@
         </div>
     </div>
 </div>
-    
+
 <!-- <div class="modal" id="createSourceInspCriteria" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1045">
     <div class="modal-dialog" role="document" style="margin-top: 40px;">
         <div class="modal-content">
@@ -520,7 +520,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vari[0].CLAUSE_ID_NOTES }}</label>
-                                <div id="clauseIdNotesContainer"> 
+                                <div id="clauseIdNotesContainer">
                                     <dx-html-editor id='receivingInspectionHTMLEditor1'
                                     #ClauseNoteEditor
                                     [(value)] = "clauseIdNotesText"
@@ -532,8 +532,8 @@
                         <div class="row">
                             <div class="col-sm-12" style="height:24px;">
                                 <tip-attachment-bar
-                                #ClauseIdNotesAttachmentbar 
-                                class="dropdown" 
+                                #ClauseIdNotesAttachmentbar
+                                class="dropdown"
                                 [vari]="vari"
                                 [(settings)]="clauseAttachSettings"
                                 ></tip-attachment-bar>
@@ -584,8 +584,8 @@
                         </div>
                     <div class="row">
                             <div class="col-sm-12" style="height:24px;">
-                                <tip-attachment-bar 
-                                class="dropdown" 
+                                <tip-attachment-bar
+                                class="dropdown"
                                 [(settings)]="disableAttachSettings"
                                 [vari]="vari"
                                 ></tip-attachment-bar>
@@ -663,8 +663,8 @@
                 <div class="row">
                     <tip-grid
                      #keyDataGrid
-                     [gridContainer]="keyDataGridContainer" 
-                     [gridConfig]="keyDataGridConfig" 
+                     [gridContainer]="keyDataGridContainer"
+                     [gridConfig]="keyDataGridConfig"
                      [results]="domain.keyDataCurrentData"
                      [lang]="vari[0]"
                      [templates]="[
@@ -704,9 +704,9 @@
             </div>
             <div class="modal-body">
                 <!-- TODO -->
-                <!-- <tip-grid 
+                <!-- <tip-grid
                 #invalidInventoryGrid
-                [gridContainer]="invalidInventoryListGridContainer" 
+                [gridContainer]="invalidInventoryListGridContainer"
                 [gridConfig]="invalidInventoryGridConfig"
                 [results]="invalidInventories">
                 </tip-grid> -->
@@ -738,6 +738,7 @@
                                 <div class="col-sm-12">
                                     <label>
                                         <input id='receivingInspection26' type="radio" [(ngModel)]="processReport.reportOption" value="selectedCurRi" name="reportOption"
+                                        (change)="onReportOptionChange()"
                                         (focus)="helpModalListener(vari[0].PRINT_CURRENTLY_SELECTED_RECEIVING_INSPECTION, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:29')" />
                                         {{vari[0].PRINT_CURRENTLY_SELECTED_RECEIVING_INSPECTION}}</label>
                                 </div>
@@ -746,6 +747,7 @@
                                 <div class="col-sm-12">
                                     <label>
                                         <input id='receivingInspection27' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllRi" name="reportOption"
+                                        (change)="onReportOptionChange()"
                                         (focus)="helpModalListener(vari[0].PRINT_LIST_OF_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:30')" />
                                         {{vari[0].PRINT_LIST_OF_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
@@ -754,6 +756,7 @@
                                 <div class="col-sm-12">
                                     <label>
                                         <input id='receivingInspection28' type="radio" [(ngModel)]="processReport.reportOption" value="allRiInCurQuery" name="reportOption"
+                                        (change)="onReportOptionChange()"
                                         (focus)="helpModalListener(vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:31')" />
                                         {{vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
@@ -762,6 +765,7 @@
                                 <div class="col-sm-12">
                                     <label>
                                         <input id='receivingInspection29' type="radio" [(ngModel)]="processReport.reportOption" value="selectedRi" name="reportOption"
+                                         (change)="onReportOptionChange()"
                                         (focus)="helpModalListener(vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:32')" />
                                         {{vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS}}</label>
                                 </div>
@@ -790,6 +794,18 @@
                                                 [(ngModel)]="processReport.includeDetailedMeasurement"
                                                 [disabled]="detailedMeasurementDisable"
                                                 (focus)="helpModalListener(vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:34')"/></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vari[0].PRINT_ONLY_CRITERIA}}
+                                            <input id='receivingInspection311' type="checkbox"
+                                                [(ngModel)]="processReport.printOnlyCriteria"
+                                                [disabled]="printOnlyCriteriaDisable"
+                                                (change)="printOnlyCriteriaChanged()" />
+                                        </label>
                                     </div>
                                 </div>
                             </div>
@@ -840,6 +856,7 @@
                                     <label>{{vari[0].INCLUDE_PURCHASING_DETAIL}}
                                         <input id='receivingInspection35' type="checkbox"
                                             [(ngModel)]="processReport.includePurchasingDetail"
+                                            [disabled]="processReport.printOnlyCriteria"
                                             (focus)="helpModalListener(vari[0].INCLUDE_PURCHASING_DETAIL, 'Include_Purchasing_Detail', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:38')" />
                                     </label>
                                 </div>
@@ -851,6 +868,7 @@
                                     <label>{{vari[0].PRINT_BARCODE_FOR_EACH_SERIAL_NUMBER}}
                                         <input id='receivingInspection36' type="checkbox"
                                             [(ngModel)]="processReport.printBarcodeForEachSN"
+                                            [disabled]="processReport.printOnlyCriteria"
                                             (focus)="helpModalListener(vari[0].PRINT_BARCODE_FOR_EACH_SERIAL_NUMBER, 'Print_Barcode_for_each_SN', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:39')" />
                                     </label>
                                 </div>
@@ -883,7 +901,7 @@
                                     <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}
                                         <input id='receivingInspection39' type="checkbox"
                                             [(ngModel)]="processReport.showSqlQueryOnReport"
-                                            (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:41')" 
+                                            (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:41')"
                                             [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                     </label>
                                 </div>
@@ -899,31 +917,31 @@
 
 <ng-template #keyDataSerialNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.beginningSn" [maxLength]="40" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        <dx-text-box [value]="options.data.beginningSn" [maxLength]="40" [inputAttr]="{'style': 'text-transform: uppercase'}"
         (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
     </div>
 </ng-template>
 <ng-template #keyDataDateCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.dateCode" [maxLength]="20" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        <dx-text-box [value]="options.data.dateCode" [maxLength]="20" [inputAttr]="{'style': 'text-transform: uppercase'}"
         (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
     </div>
 </ng-template>
 <ng-template #keyDataLotCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.lotCode" [maxLength]="50" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        <dx-text-box [value]="options.data.lotCode" [maxLength]="50" [inputAttr]="{'style': 'text-transform: uppercase'}"
         (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
     </div>
 </ng-template>
 <ng-template #keyDataHeatCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.heatCode" [maxLength]="20" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        <dx-text-box [value]="options.data.heatCode" [maxLength]="20" [inputAttr]="{'style': 'text-transform: uppercase'}"
         (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
     </div>
 </ng-template>
 <ng-template #keyDataManufacturerEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.manufacturer" [maxLength]="25" [inputAttr]="{'style': 'text-transform: uppercase'}" 
+        <dx-text-box [value]="options.data.manufacturer" [maxLength]="25" [inputAttr]="{'style': 'text-transform: uppercase'}"
         (onValueChanged)="onKeyDataValueChanged($event, options)"></dx-text-box>
         <i  class="fa fa-ellipsis-v pull-right"
             (click)="openKeyDataManufacturerFindForm(options.rowIndex)"></i>
@@ -939,8 +957,8 @@
 
 
 <ri-traceable-element-select-modal *ngIf="domain.traceableElementSelectModal.componentLoaded"></ri-traceable-element-select-modal>
-<ri-initiation-modal *ngIf="domain.riInitiationModal.componentLoaded" 
-    [lang]="vari[0]" 
+<ri-initiation-modal *ngIf="domain.riInitiationModal.componentLoaded"
+    [lang]="vari[0]"
     (okfunction)="RIInitiationClickOK($event)"
     (RIInitiationClickCancel)="RIInitiationClickCancel($event)">
 </ri-initiation-modal>
@@ -955,8 +973,8 @@
 <tip-manufacturer-find-form [lang]="vari[0]" *ngIf="domain.manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
 <tip-part-family-find-form  [lang]="vari[0]" *ngIf="domain.partFamilyFindForm.componentLoaded" (onOkClicked)="partFamilyFindFormGridClickOK($event)"></tip-part-family-find-form>
 <ri-inventory-master [lang]="vari[0]" *ngIf="domain.riInventoryMasterModal.componentLoaded" (okfunction)="riInventoryMasterClickOk($event)" (cancelfunction)="riInventoryMasterClickCancel($event)"></ri-inventory-master>
-<ri-serial-number-modal [lang]="vari[0]"  
-*ngIf="domain.riSerialModal.componentLoaded" 
+<ri-serial-number-modal [lang]="vari[0]"
+*ngIf="domain.riSerialModal.componentLoaded"
 (saveEvent)="updateSerialList($event)"
 (confirmModalYesEvent)="reinspectRecord($event)"
 (warningModalOkEvent)="reinspectRecord($event)"
@@ -964,7 +982,7 @@
 
 <ri-traceability-modal
 [lang]="vari[0]"
-*ngIf="domain.riTraceabilityModal.componentLoaded" 
+*ngIf="domain.riTraceabilityModal.componentLoaded"
 (saveEvent) ="updateTransactList($event)"
 
 ></ri-traceability-modal>
@@ -991,7 +1009,7 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor id='receivingInspectionHTMLEditor4' 
+                        <dx-html-editor id='receivingInspectionHTMLEditor4'
                             #documentReversalCommentsContainer
                             [(value)]="documentReversalCommentModel"
                         ></dx-html-editor>
@@ -1016,7 +1034,7 @@
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_EDITED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor id='receivingInspectionHTMLEditor5' 
+                        <dx-html-editor id='receivingInspectionHTMLEditor5'
                             #documentEditClosedCommentsContainer
                             [(value)]="documentEditClosedCommentModel"
                         ></dx-html-editor>
