@@ -539,6 +539,13 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         treeListConfig.keyExpr = 'keyId';
         treeListConfig.columns = this.getAssetNumberListGridColumns();
         treeListConfig.parentIdExpr = 'parentIdExpr';
+        treeListConfig.scrolling = {
+            "mode": "virtual",
+            "showScrollbar":   "always",
+            "useNative":       false,
+            "scrollByContent": true,
+            "scrollByThumb":   true
+        };
         let onContentReadySuper = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
             onContentReadySuper(e);
