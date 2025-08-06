@@ -1349,7 +1349,10 @@ public class GtReportsDAO {
         sql.append(" FROM  GT_CAL_RECORD LEFT JOIN \n");
         sql.append(" GT_MASTER ON  (GT_CAL_RECORD.TOOL_NUM=GT_MASTER.TOOL_NUM)  AND   \n");
         sql.append(" (GT_CAL_RECORD.BUSINESS_UNIT=GT_MASTER.BUSINESS_UNIT)  LEFT JOIN GT_TYPE ON   \n");
-        sql.append(" (GT_MASTER.GTYPE=GT_TYPE.GTYPE)  AND  (GT_MASTER.BUSINESS_UNIT=GT_TYPE.BUSINESS_UNIT) LEFT JOIN GT_MEMO_TEXT ON (GT_CAL_RECORD.CAL_RECORD_MTSN = GT_MEMO_TEXT.MTSN) \n");
+        sql.append(" (GT_MASTER.GTYPE=GT_TYPE.GTYPE)  AND  (GT_MASTER.BUSINESS_UNIT=GT_TYPE.BUSINESS_UNIT) \n");
+        sql.append(" LEFT JOIN GT_MEMO_TEXT \n");
+        sql.append(" ON (GT_CAL_RECORD.CAL_RECORD_MTSN = GT_MEMO_TEXT.MTSN \n");
+        sql.append(" AND GT_CAL_RECORD.BUSINESS_UNIT = GT_MEMO_TEXT.BUSINESS_UNIT) \n");
         sql.append(" WHERE (GT_CAL_RECORD.GTSN IS NOT NULL) \n");
         sql.append(" AND  (GT_CAL_RECORD.GTSN = :gtsn) \n");
         sql.append(" AND  (GT_CAL_RECORD.BUSINESS_UNIT IN (:businessUnitList)) \n");        
