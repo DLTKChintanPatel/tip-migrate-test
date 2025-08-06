@@ -190,6 +190,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     gridSettings: any;
     queryBuilderUsed: boolean;
+    previewCriteriaLoaded: boolean;
 
     constructor() {
         super();
