@@ -60,6 +60,8 @@ public class GtProcessItemDTO extends GtMaster implements GtMasterIF {
     private String pmType;
     private Date lastPmDate;
     private Date nextPmDate;
+    @JsonSerialize(using= JsonDateSerializer.class)
+    @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date pmDueDate;
     private String pmStatus;
     private String pmComplete;
