@@ -63,6 +63,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     needRefreshForFormatting: boolean;
     warningMessage: string;
     isGridContentReadyExecuted: boolean;
+    isExporting?: boolean;
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,
         public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
@@ -360,6 +361,11 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         
         gridConfig.columns = this.gtProcessListService.getGtProcessListColumns(this.vari[0]);
         
+        // Set dynamic keyExpr based on current query context
+        gridConfig.keyExpr = this.getDynamicKeyConfiguration();
+        console.log('GT PROCESS DYNAMIC KEY: Grid configuration set with keyExpr:', gridConfig.keyExpr);
+        console.log('GT PROCESS DYNAMIC KEY: Key type description:', this.getKeyTypeDescription());
+        
         const superOnIninitialized = gridConfig.onInitialized;
 		gridConfig.onInitialized = (e) => {
 			superOnIninitialized(e);
@@ -526,6 +532,75 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         return params;
     }
 
+    /**
+     * Determines the appropriate key configuration based on current query context
+     * @returns string for single key, string[] for composite key
+     */
+    getDynamicKeyConfiguration(): string | string[] {
+        const currentStatus = this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus;
+        
+        if (currentStatus === 'W') { // Waiting status
+            if (this.domain.processChoice === 'P') { // PM process
+                // PHASE 3.2: Using GT_PM_SN as unique key for waiting PM records
+                // GT_PM_SN is auto-generated unique identifier for each PM record
+                return "gtPmSn"; 
+                
+                // COMPOSITE KEY LOGIC - PRESERVED FOR FUTURE TESTING - COMMENTED OUT
+                // return ["toolNum", "pmType"]; // Composite key for PM (same tool, different PM types)
+            } else { // Calibration process  
+                return "toolNum"; // Single key for Calibration
+            }
+        } else { // Started/Completed status
+            return "gtsn"; // Single key for Started/Completed records
+        }
+    }
+
+    /**
+     * Returns a human-readable description of the current key type for debugging
+     * @returns string description of key type
+     */
+    getKeyTypeDescription(): string {
+        const keyConfig = this.getDynamicKeyConfiguration();
+        const currentStatus = this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus;
+        const processType = this.domain.processChoice === 'C' ? 'Calibration' : 'PM';
+        
+        if (Array.isArray(keyConfig)) {
+            return `Composite key [${keyConfig.join(', ')}] for Waiting ${processType}`;
+        } else {
+            if (currentStatus === 'W') {
+                return `Single key '${keyConfig}' for Waiting ${processType}`;
+            } else {
+                return `Single key '${keyConfig}' for ${currentStatus === 'S' ? 'Started' : 'Completed'} ${processType}`;
+            }
+        }
+    }
+
+    /**
+     * Validates that the key configuration matches the current query state
+     * @returns boolean indicating if configuration is valid
+     */
+    validateKeyConfiguration(): boolean {
+        const keyConfig = this.getDynamicKeyConfiguration();
+        const currentStatus = this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus;
+        
+        // Validation logic
+        if (currentStatus === 'W' && this.domain.processChoice === 'P') {
+            // PHASE 3.2: Waiting PM should use gtPmSn key
+            return keyConfig === 'gtPmSn';
+            
+            // COMPOSITE KEY LOGIC - PRESERVED FOR FUTURE TESTING - COMMENTED OUT
+            // Waiting PM should use composite key
+            // return Array.isArray(keyConfig) && keyConfig.length === 2 && keyConfig[0] === 'toolNum' && keyConfig[1] === 'pmType';
+        } else if (currentStatus === 'W' && this.domain.processChoice === 'C') {
+            // Waiting Calibration should use single toolNum key
+            return keyConfig === 'toolNum';
+        } else if (currentStatus === 'S' || currentStatus === 'C') {
+            // Started/Completed should use gtsn key
+            return keyConfig === 'gtsn';
+        }
+        
+        return false;
+    }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
         this.gtProcessListGridCustomStore = this.gtProcessDataGrid.setupCustomStoreForQuery(
@@ -533,6 +608,73 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             params, 
             (params) => this.performGtProcessListQuery(params)
         );
+    }
+
+    /**
+     * Creates a CustomStore with dynamic key configuration supporting composite keys
+     * Follows the pattern from poNumberFindForm.component.ts setupCustomStoreWithCompositeKey method
+     * @param params Query parameters for the data load
+     * @returns CustomStore configured with dynamic key
+     */
+    setupCustomStoreWithDynamicKey(params: QueryBuilderQueryType): CustomStore {
+        // Clear session storage like the framework's setupCustomStoreForQuery method
+        const gridComponent = this.gtProcessDataGrid;
+        if (gridComponent?.gridHelper && (!gridComponent.currentGridState || 
+            (gridComponent.currentGridState.listQueryInitiated && !gridComponent.currentGridState.shouldUpdateSelectionOnNextLoad))) {
+            sessionStorage.removeItem(gridComponent.gridHelper.genericConfigName);
+        }
+        
+        // Get dynamic key configuration based on current query context
+        const dynamicKey = this.getDynamicKeyConfiguration();
+        
+        console.log('GT PROCESS DYNAMIC KEY: Setting up CustomStore with key configuration:', dynamicKey);
+        console.log('GT PROCESS DYNAMIC KEY: Key type description:', this.getKeyTypeDescription());
+        
+        // Validate key configuration
+        if (!this.validateKeyConfiguration()) {
+            console.warn('GT PROCESS DYNAMIC KEY: Key configuration validation failed for current query state');
+        }
+        
+        let useParamsFilter = true;
+        const customStore = new CustomStore({
+            "key": dynamicKey,  // Dynamic key (string or string[] based on query type)
+            "load": (loadOptions) => {
+                // Use framework's standard validation and processing
+                if (this.gtProcessDataGrid.isValidLoadOptions(loadOptions)) {
+                    const plainObject = this.gtProcessDataGrid.extractValidLoadOptionsAsPlainObject(loadOptions);
+                    
+                    // Handle filter with useParamsFilter flag (framework pattern)
+                    if (useParamsFilter) {
+                        plainObject.filter = params.loadOptions?.filter;
+                        useParamsFilter = false;
+                    }
+                    
+                    if (plainObject) {
+                        params.loadOptions = plainObject;
+                    }
+                    
+                    // Set standard export and pagination flags
+                    params.exportingData = this.isExporting ? true : false;
+                    params.requireTotalCount = true;
+                    
+                    console.log('GT PROCESS DYNAMIC KEY: Loading data with key configuration:', dynamicKey, 'and params:', params);
+                    
+                    return this.performGtProcessListQuery(params).then((response) => {
+                        // Call framework's doCommonTasksAfterQuery to populate pageData for selection logic
+                        const shouldUpdateGridState = !params.exportingData && !!params.loadOptions?.take && true; // isListGrid = true
+                        if (this.gtProcessDataGrid) {
+                            this.gtProcessDataGrid.doCommonTasksAfterQuery(response, shouldUpdateGridState);
+                        }
+                        return response;
+                    });
+                } else {
+                    console.error('GT PROCESS DYNAMIC KEY: Invalid load options received:', loadOptions);
+                    return Promise.resolve({ data: [], totalCount: 0 });
+                }
+            }
+        });
+        
+        return customStore;
     }
 
     clearGtQuery(): void {
@@ -543,7 +685,12 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         // Initialize grid state for new query  (set listQueryInitiated BEFORE initGridStateInfo)
         $log.info('queryData: START - Setting listQueryInitiated to true');
         this.domain.gridStateInfo.listQueryInitiated = true;
-        this.domain.initGridStateInfo();
+        
+        // Pass dynamic key to initGridStateInfo for composite key support
+        const dynamicKey = this.getDynamicKeyConfiguration();
+        console.log('GT PROCESS DYNAMIC KEY: queryData - initializing grid state with dynamic key:', dynamicKey);
+        this.domain.initGridStateInfo(dynamicKey);
+        
         $log.info('queryData: After initGridStateInfo - listQueryInitiated:', this.domain.gridStateInfo.listQueryInitiated);
         $log.info('queryData: Grid state info:', this.domain.gridStateInfo);
         this.loadGTProcessGrid($event.params, $event.querySource);
@@ -587,9 +734,14 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             params.loadOptions = this.gtProcessDataGrid.extractValidLoadOptionsAsPlainObject(loadOption);
         }
         
-        // Set up CustomStore for pagination 
+        // Set up CustomStore for pagination with dynamic key support
         if (params) {
-            this.setupCustomStoreForQuery(params);
+            // Use new dynamic CustomStore setup instead of framework method
+            this.gtProcessListGridCustomStore = this.setupCustomStoreWithDynamicKey(params);
+            
+            // Refresh grid configuration with new keyExpr after CustomStore creation
+            this.gtProcessGridConfig = this.getGridConfig();
+            console.log('GT PROCESS DYNAMIC KEY: loadGTProcessGrid - updated grid config with keyExpr:', this.gtProcessGridConfig.keyExpr);
         }
         
         // Note: Data loading is now handled by CustomStore through performGtProcessListQuery
@@ -823,19 +975,20 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     // RECONCILIATION: Handle invalid selections based on business rules from flowchart
+    // PHASE 3.3: Enhanced with composite key support
     private async handleInvalidSelections(invalidToolNums: string[], validToolNums: string[]): Promise<void> {
         console.log('RECONCILIATION: Processing invalid selections - Invalid:', invalidToolNums, 'Valid:', validToolNums);
         
         const currentHeader = this.domain.gridStateInfo.selectedHeaderRow;
-        const isHeaderInvalid = invalidToolNums.includes(currentHeader.rowKey);
+        const isHeaderInvalid = this.keyExistsInArray(currentHeader.rowKey, invalidToolNums);
         
         // IMPORTANT: Check selection mode BEFORE filtering - use tip-nav-bar logic
         const wasMultiSelection = this.domain.gridStateInfo.allSelectedRows.length > 1;
         console.log('RECONCILIATION: Original selection mode - wasMultiSelection:', wasMultiSelection, 'originalCount:', this.domain.gridStateInfo.allSelectedRows.length);
         
-        // Remove invalid selections from allSelectedRows
+        // Remove invalid selections from allSelectedRows using composite key-aware filtering
         this.domain.gridStateInfo.allSelectedRows = this.domain.gridStateInfo.allSelectedRows.filter(
-            row => !invalidToolNums.includes(row.rowKey)
+            row => !this.keyExistsInArray(row.rowKey, invalidToolNums)
         );
         
         if (isHeaderInvalid) {
@@ -1084,10 +1237,11 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             }
             
             // Check if current header is still valid after filtering
+            // PHASE 3.4: Enhanced with composite key support
             const currentHeader = this.domain.gridStateInfo.selectedHeaderRow;
             if (currentHeader) {
                 const headerStillValid = this.domain.gridStateInfo.allSelectedRows.some(row => 
-                    row.rowKey === currentHeader.rowKey
+                    this.compareRowKeys(row.rowKey, currentHeader.rowKey)
                 );
                 
                 if (!headerStillValid) {
@@ -1105,10 +1259,11 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 return isValid;
             });
             // Handle single selection case - check if header is still valid
+            // PHASE 3.4: Enhanced with composite key support
             const currentHeader = this.domain.gridStateInfo.selectedHeaderRow;
             if (currentHeader) {
                const headerStillValid = this.domain.gridStateInfo.allSelectedRows.some(row => 
-                    row.rowKey === currentHeader.rowKey
+                    this.compareRowKeys(row.rowKey, currentHeader.rowKey)
                 );
                 if (!headerStillValid) {
                     console.log('CLIENT-SIDE RECONCILIATION: Single selection header is invalid, finding previous record');
@@ -1123,14 +1278,21 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
     // Helper method to get record status
     private getRecordStatus(rowData: any, processChoice: string): string {
+        console.log('GET RECORD STATUS DEBUG: processChoice:', processChoice, 'rowData:', rowData);
+        console.log('GET RECORD STATUS DEBUG: available properties:', Object.keys(rowData || {}));
+        
         if (processChoice === 'C') {
             // if (rowData.calComplete === 'T') return 'C';
             // if (rowData.gtsn != null) return 'S';
             // return 'W';
-            return rowData.inspStatus;
+            const status = rowData.inspStatus;
+            console.log('GET RECORD STATUS DEBUG: Cal inspStatus:', status);
+            return status;
         } else {
-            if (rowData.pmStatus === 'C') return 'C';
-            if (rowData.pmStatus === 'S') return 'S';
+            const pmStatus = rowData.pmStatus;
+            console.log('GET RECORD STATUS DEBUG: PM pmStatus:', pmStatus);
+            if (pmStatus === 'C') return 'C';
+            if (pmStatus === 'S') return 'S';
             return 'W'; 
         }
     }
@@ -1160,4 +1322,5 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         // This is a simplified calculation - may need refinement based on actual pagination logic
         return (rowMetaData.pageIndex * 20) + rowMetaData.rowIndex; // Assuming 20 items per page
     }
+
 }

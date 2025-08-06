@@ -290,7 +290,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 }
                 
                 // Update allSelectedRows to keep status in sync
-                this.updateAllSelectedRowsStatus(this.domain.gtSelectRow.toolNum, this.domain.gtSelectRow);
+                this.updateAllSelectedRowsStatus(this.generateCurrentRecordKey(this.domain.gtSelectRow), this.domain.gtSelectRow);
                 
                 // if (data.toolCriteria.length > 0) {
                 //     this.reloadData(data.toolCriteria[0]);
@@ -860,7 +860,7 @@ export class GtProcessCommonController extends BaseComponentController {
                             revertedRecord.pmStatus = "W";
                         }
                         
-                        this.updateAllSelectedRowsStatus(this.domain.gtSelectRow.toolNum, revertedRecord);
+                        this.updateAllSelectedRowsStatus(this.generateCurrentRecordKey(this.domain.gtSelectRow), revertedRecord);
                         
                         // this.domain.gtSelectRow.inspStatus = "W";
                         // this.domain.gtSelectRow.gtsn = "";
@@ -1238,14 +1238,106 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     // CLIENT-SIDE RECONCILIATION: Update status in allSelectedRows when record status changes
-    updateAllSelectedRowsStatus(toolNum: string, updatedRecord: any): void {
+    // PHASE 3.2: Enhanced with composite key support - updated method signature
+    updateAllSelectedRowsStatus(identifierKey: string | any[], updatedRecord: any): void {
         if (this.domain.gridStateInfo?.allSelectedRows) {
-            const selectedRowIndex = this.domain.gridStateInfo.allSelectedRows.findIndex(row => row.rowKey === toolNum);
+            // Use the provided identifierKey to find the record in allSelectedRows
+            const selectedRowIndex = this.domain.gridStateInfo.allSelectedRows.findIndex(row => 
+                this.compareRowKeys(row.rowKey, identifierKey)
+            );
+            
             if (selectedRowIndex !== -1) {
-                // Update the rowData with new status information
+                // Update the rowData with new status information  
                 this.domain.gridStateInfo.allSelectedRows[selectedRowIndex].rowData = { ...updatedRecord };
-                console.log('CLIENT-SIDE RECONCILIATION: Updated allSelectedRows status for toolNum:', toolNum, 'to status:', updatedRecord.inspStatus);
+                
+                // Generate the new key from the updated record (important for status transitions like W→S)
+                const newRecordKey = this.generateCurrentRecordKey(updatedRecord);
+                this.domain.gridStateInfo.allSelectedRows[selectedRowIndex].rowKey = newRecordKey;
+                
+                console.log('CLIENT-SIDE RECONCILIATION: Updated allSelectedRows status for record:', 
+                    this.keyToString(identifierKey), '→', this.keyToString(newRecordKey), 'status:', updatedRecord.inspStatus);
+            } else {
+                console.warn('CLIENT-SIDE RECONCILIATION: Could not find selected row with key:', 
+                    this.keyToString(identifierKey), 'in allSelectedRows');
             }
         }
+    }
+
+    // PHASE 3.1: Composite Key-Aware Comparison Utilities
+    /**
+     * Compare two row keys that may be single values or composite key arrays
+     * @param rowKey First key (string, number, or array)
+     * @param targetKey Second key (string, number, or array)
+     * @returns true if keys are equal
+     */
+    protected compareRowKeys(rowKey: any, targetKey: any): boolean {
+        // Handle null/undefined cases
+        if (rowKey === targetKey) return true;
+        if (!rowKey || !targetKey) return false;
+        
+        // Both are arrays (composite keys)
+        if (Array.isArray(rowKey) && Array.isArray(targetKey)) {
+            if (rowKey.length !== targetKey.length) return false;
+            return rowKey.every((val, index) => val === targetKey[index]);
+        }
+        
+        // One is array, other is not - not equal
+        if (Array.isArray(rowKey) || Array.isArray(targetKey)) return false;
+        
+        // Both are single values
+        return rowKey === targetKey;
+    }
+
+    /**
+     * Generate the current record key using existing getDynamicKeyConfiguration logic
+     * @param record Record object containing key fields
+     * @returns Single value or composite array key
+     */
+    protected generateCurrentRecordKey(record: any): any {
+        if (!record) return null;
+        
+        try {
+            // Use the existing dynamic key configuration from gtProcessList
+            if (record.inspStatus === 'S' || record.inspStatus === 'C') {
+                return record.gtsn;
+            }
+            if (record.inspStatus === 'W') {
+                if (record.pmType && !isNullOrEmpty(record.pmType)) {
+                    // PHASE 3.2: Using GT_PM_SN as unique key for waiting PM records
+                    return record.gtPmSn;
+                    
+                    // COMPOSITE KEY LOGIC - PRESERVED FOR FUTURE TESTING - COMMENTED OUT
+                    // return [record.toolNum, record.pmType];
+                } else {
+                    return record.toolNum;
+                }
+            }
+            return record.toolNum || record.gtsn;
+        } catch (error) {
+            console.error('GT PROCESS: Error generating record key:', error);
+            return record.toolNum || record.gtsn;
+        }
+    }
+
+    /**
+     * Check if a key exists in an array of keys (handles composite keys)
+     * @param targetKey Key to search for
+     * @param keyArray Array of keys to search in
+     * @returns true if key is found
+     */
+    protected keyExistsInArray(targetKey: any, keyArray: any[]): boolean {
+        return keyArray.some(key => this.compareRowKeys(key, targetKey));
+    }
+
+    /**
+     * Convert key to string for logging purposes
+     * @param key Key to convert (single value or array)
+     * @returns String representation of the key
+     */
+    protected keyToString(key: any): string {
+        if (Array.isArray(key)) {
+            return `[${key.join(', ')}]`;
+        }
+        return String(key);
     }
 }
