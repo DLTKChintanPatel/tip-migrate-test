@@ -13,4 +13,5 @@ export interface RiMasterQueryResultRecordDTO extends RiMaster {
     useAsSamp?: string;
     discontinue?: string;
     changeEvent?: string;
+    skipLotHistRevision?: number;
 }
