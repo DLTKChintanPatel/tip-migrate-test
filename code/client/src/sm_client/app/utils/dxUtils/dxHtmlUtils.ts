@@ -69,55 +69,74 @@ export function getDefaultHtmlEditorConfig() {
 
         // Helper: Apply image dimensions and alt text
         function applyImageDimensions(urlValue: string, widthValue: string, heightValue: string, altValue?: string) {
-            const images = document.querySelectorAll('img[src="' + urlValue + '"]');
-
+            setTimeout(() => {
+                let images = document.querySelectorAll('img[src="' + urlValue + '"]');
+                if (images.length === 0) {
+                    const editorContent = document.querySelector('.dx-htmleditor-content');
+                    if (editorContent) images = editorContent.querySelectorAll('img[src="' + urlValue + '"]');
+                }
+                if (images.length > 0) processImagesInEditor(images, widthValue, heightValue, altValue);
+            }, 500);
+        }
+        // Process images and apply dimensions/alt text
+        function processImagesInEditor(images: NodeListOf<Element>, widthValue: string, heightValue: string, altValue?: string) {
             images.forEach((img: any) => {
                 img.style.pointerEvents = 'auto';
                 img.style.display = 'inline-block';
 
-                if (widthValue && widthValue.trim()) {
+                if (widthValue?.trim()) {
                     const widthPx = widthValue.includes('px') ? widthValue : widthValue + 'px';
                     img.style.width = widthPx;
                     img.setAttribute('width', widthValue.replace('px', ''));
                 }
-
-                if (heightValue && heightValue.trim()) {
+                if (heightValue?.trim()) {
                     const heightPx = heightValue.includes('px') ? heightValue : heightValue + 'px';
                     img.style.height = heightPx;
                     img.setAttribute('height', heightValue.replace('px', ''));
                 }
 
                 // Apply alt text if provided
-                if (altValue && altValue.trim()) {
-                    const currentAlt = img.getAttribute('alt');
+                if (altValue?.trim()) {
                     const newAltValue = altValue.trim();
-
-                    // Only update alt text display if the alt text has actually changed
-                    if (currentAlt !== newAltValue) {
+                    if (img.getAttribute('alt') !== newAltValue) {
                         img.setAttribute('alt', newAltValue);
-                        img.setAttribute('title', newAltValue); // Also set title for tooltip
-
-                        // Bug #2372777: Create visible alt text display (from working log solution)
-                        // Remove any existing alt text displays to prevent duplicates
-                        const existingAltDisplays = img.parentNode?.querySelectorAll('.tip-alt-display');
-                        existingAltDisplays?.forEach((span: any) => span.remove());
-
-                        // Create new alt text display
-                        const altDisplaySpan = document.createElement('span');
-                        altDisplaySpan.className = 'tip-alt-display';
-                        altDisplaySpan.textContent = newAltValue;
-                        altDisplaySpan.style.cssText = 'display: inline-block !important; font-style: italic !important; color: #666 !important; font-size: 12px !important; margin-left: 8px !important; pointer-events: none !important; position: absolute !important; white-space: nowrap !important;';
-
-                        if (img.parentNode) {
-                            img.parentNode.insertBefore(altDisplaySpan, img.nextSibling);
-                        }
+                        img.setAttribute('title', newAltValue);
+                        img.setAttribute('data-alt-display', newAltValue);
+                        document.querySelector(`[data-tip-image-id="${img.src.substring(0, 50)}"]`)?.remove();
+                        let overlayContainer = document.getElementById('tip-alt-overlay-container') || (() => {
+                            const container = document.createElement('div');
+                            container.id = 'tip-alt-overlay-container';
+                            container.style.cssText = 'position:fixed!important;top:0!important;left:0!important;pointer-events:none!important;z-index:999999!important;width:100%!important;height:100%!important';
+                            document.body.appendChild(container);
+                            return container;
+                        })();
+                        const altOverlay = document.createElement('div');
+                        altOverlay.className = 'tip-alt-overlay';
+                        altOverlay.setAttribute('data-tip-image-id', img.src.substring(0, 50));
+                        altOverlay.textContent = newAltValue;
+                        altOverlay.style.cssText = 'position:absolute!important;font-style:italic!important;color:#666!important;font-size:12px!important;font-family:Arial,sans-serif!important;white-space:nowrap!important;pointer-events:none!important';
+                        const updatePos = () => {
+                            if (document.body.contains(img) && document.body.contains(altOverlay)) {
+                                const rect = img.getBoundingClientRect();
+                                altOverlay.style.top = (rect.bottom + 2) + 'px';
+                                altOverlay.style.left = rect.left + 'px';
+                            }
+                        };
+                        overlayContainer.appendChild(altOverlay);
+                        updatePos();
+                        let timeout: any;
+                        const handleUpdate = () => {
+                            if (timeout) clearTimeout(timeout);
+                            timeout = setTimeout(updatePos, 16);
+                        };
+                        window.addEventListener('scroll', handleUpdate, true);
+                        window.addEventListener('resize', handleUpdate);
                     }
                 } else {
-                    // If no alt text provided, remove any existing alt text displays
-                    const existingAltDisplays = img.parentNode?.querySelectorAll('.tip-alt-display');
-                    existingAltDisplays?.forEach((span: any) => span.remove());
+                    img.removeAttribute('data-alt-display');
                     img.removeAttribute('alt');
                     img.removeAttribute('title');
+                    document.querySelector(`[data-tip-image-id="${img.src.substring(0, 50)}"]`)?.remove();
                 }
             });
         }
@@ -195,7 +214,6 @@ export function getDefaultHtmlEditorConfig() {
                 if (textValue && textValue.trim() && textValue !== urlValue) {
                     link.textContent = textValue.trim();
                 }
-                
                 // Set target based on user preference
                 if (openInNewWindow !== undefined) {
                     if (openInNewWindow) {
@@ -219,13 +237,12 @@ export function getDefaultHtmlEditorConfig() {
                 const clickHandler = function() {
                     const urlValue = urlInput.value;
                     const textValue = textInput ? (textInput as HTMLInputElement).value : '';
-                    
                     // Check if "Open in new window" is selected
                     let openInNewWindow = false;
                     if (targetCheckbox) {
                         if (targetCheckbox.type === 'checkbox') {
                             openInNewWindow = (targetCheckbox as HTMLInputElement).checked;
-                        } else if (targetCheckbox.classList.contains('dx-checkbox-checked') || 
+                        } else if (targetCheckbox.classList.contains('dx-checkbox-checked') ||
                                    targetCheckbox.getAttribute('aria-checked') === 'true') {
                             openInNewWindow = true;
                         }
@@ -458,37 +475,13 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
             }
         }),
         setup: (editor) => {
+            console.log('TIP Bug #2372777: TinyMCE image dialog fix loaded and active');
 
-            const update = () => {
-                self.updateSpecificInstructionText();
-            };
-
-            // Covers keystrokes and simple typing
-            editor.on('input', update);
-
-            // Covers Ctrl+X (cut), Ctrl+V (paste), and mouse-based paste
-            editor.on('paste', update);
-
-            // Covers undo and redo manually
-            editor.on('Undo', update);
-            editor.on('Redo', update);
-
-            // Optional: also capture delete key (backspace / delete)
-            editor.on('keydown', (e) => {
-                const key = e.key;
-                if (key === 'Delete' || key === 'Backspace') {
-                    // Wait a tick for DOM to update
-                    setTimeout(update, 0);
-                }
-            });
-
-            editor.on('ExecCommand', (e) => {
-                // Called for toolbar actions like Bold, Italic, etc. except fullScreen
-                if (e.command === 'mceFullScreen' || e.command === 'mceFocus' || e.command === 'SelectAll') return;
-
-                // Only run update if editor has focus
-                if (editor.hasFocus()) {
-                    update();
+            editor.on('input', (event) => {
+                if (self.tinymceFirstLoad) {
+                   self.tinymceFirstLoad = false;
+                } else {
+                    self.updateSpecificInstructionText();
                 }
             });
 
@@ -607,13 +600,6 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
         init_instance_callback: (editor) => {
             self.tinyMceLoaded = true;
 
-            const body = editor.getBody();
-            if (body) {
-                body.addEventListener('cut', () => {
-                    setTimeout(() => self.updateSpecificInstructionText(), 0);
-                });
-            }
-            
             self.tinyMceEditor.editor.off('blur');
         },
         content_style: `
