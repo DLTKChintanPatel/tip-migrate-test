@@ -1011,13 +1011,14 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         let result = true;
         if (this.inspectionData.ipRec.isSerialized === "T") {
             for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                if (this.domain.ipInspectInspectionGridData[i].piece == piece && this.domain.ipInspectInspectionGridData[i].piece != null
+                // Check for duplicate serial numbers on DIFFERENT pieces (this should be flagged as invalid)
+                if (this.domain.ipInspectInspectionGridData[i].piece != piece && this.domain.ipInspectInspectionGridData[i].piece != null
                     && this.domain.ipInspectInspectionGridData[i].piece != "" && this.domain.ipInspectInspectionGridData[i].critCode == critCode
                     && this.domain.ipInspectInspectionGridData[i].serialNumber == serialNumber && this.domain.ipInspectInspectionGridData[i].serialNumber != ""
                     && this.domain.ipInspectInspectionGridData[i].serialNumber != null && this.domain.selectedRowIndex != i && critType != "X" && critType != "I"
                     && this.domain.ipInspectInspectionGridData[i].critType != "X" && this.domain.ipInspectInspectionGridData[i].critType != "I") {
                     result = false;
-                    this.domain.ipInspectInspectionGridData[i].serialNumber = "";
+                    // Don't clear existing serial numbers - just reject the new entry
                     let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
