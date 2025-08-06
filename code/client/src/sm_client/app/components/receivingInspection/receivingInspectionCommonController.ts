@@ -1167,7 +1167,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         const inspStatus = this.getInspStatus();
         if (reportOptionSelected && isIncludeInspectionCriteria) {
             if (inspStatus == 'W') {
-                if (criteriaLoaded) {
+                if (criteriaLoaded && this.domain.previewCriteriaLoaded) {
                     this.processReport.printOnlyCriteria = true;
                     this.printOnlyCriteriaDisable = false;
                 } else {
