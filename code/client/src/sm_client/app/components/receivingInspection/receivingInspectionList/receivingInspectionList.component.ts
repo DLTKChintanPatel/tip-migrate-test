@@ -596,6 +596,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     listGridSelect(rowData: ReceivingInspectionRecordDTO, navigateToPage: boolean): void {
+        this.domain.previewCriteriaLoaded = false;
         this.domain.currentRIIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
         this.domain.setSelectedListRow({ ...rowData });
         this.changeSelectedRow(false);

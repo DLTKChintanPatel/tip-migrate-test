@@ -78,6 +78,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     zoomElement: TipQaUiElement;
     zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
+    printOnlyCriteriaDisable: boolean = false;
 
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
@@ -960,7 +961,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     isHostNumberPopulationRequired() {
         let isTraceFromHostNotEmpty = !isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost);
         let isOracleMrpType = this.domain.modifiedRiIdentRec.riRecord.hostMrpType === 'ORACLE';
-        let sendLotOrSerialToOracle = (this.userData?.businessUnitObj?.oraMaterialLotTransaction == 'T' || 
+        let sendLotOrSerialToOracle = (this.userData?.businessUnitObj?.oraMaterialLotTransaction == 'T' ||
             this.userData?.businessUnitObj?.oraRiSerialTrans == 'T');
         if (isTraceFromHostNotEmpty || (isOracleMrpType && sendLotOrSerialToOracle)) {
             return true;
@@ -1155,6 +1156,47 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             this.detailedMeasurementDisable = true;
         } else {
             this.detailedMeasurementDisable = false;
+        }
+        this.setPrintOnlyCriteriaState();
+    }
+
+    setPrintOnlyCriteriaState(): void {
+        let isIncludeInspectionCriteria: boolean = this.processReport.includeInspectionCriteria == true;
+        const reportOptionSelected: boolean = this.processReport?.reportOption == 'selectedCurRi';
+        let criteriaLoaded: boolean = this.domain.RICriteriaListData && this.domain.RICriteriaListData.length > 0;
+        const inspStatus = this.getInspStatus();
+        if (reportOptionSelected && isIncludeInspectionCriteria) {
+            if (inspStatus == 'W') {
+                if (criteriaLoaded && this.domain.previewCriteriaLoaded) {
+                    this.processReport.printOnlyCriteria = true;
+                    this.printOnlyCriteriaDisable = false;
+                } else {
+                    this.processReport.printOnlyCriteria = false;
+                    this.printOnlyCriteriaDisable = true;
+                }
+            } else if (inspStatus == 'C' || inspStatus == 'S') {
+                this.processReport.printOnlyCriteria = false;
+                this.printOnlyCriteriaDisable = false;
+            }
+            else {
+                this.processReport.printOnlyCriteria = false;
+                this.printOnlyCriteriaDisable = true;
+            }
+        } else {
+            this.processReport.printOnlyCriteria = false;
+            this.printOnlyCriteriaDisable = true;
+        }
+        this.printOnlyCriteriaChanged();
+    }
+
+    onReportOptionChange(): void {
+        this.setPrintOnlyCriteriaState();
+    }
+
+    printOnlyCriteriaChanged(): void {
+        if (this.processReport.printOnlyCriteria) {
+            this.processReport.includePurchasingDetail = false;
+            this.processReport.printBarcodeForEachSN = false;
         }
     }
 
@@ -1433,11 +1475,11 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     updateRiRecordLocally(transactList, hasSerial) {
         // Check if this is a source inspection
         const isSourceInspection = this.domain.currentSelectedRI?.inspOrigin === 'S';
-        
+
         if (hasSerial) {
             // Always update isLotSerial based on current transaction list
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (transactList.length) ? 'T' : 'F';
-            
+
             // Handle isSerialized differently for source vs regular inspections
             if (isSourceInspection) {
                 // For source inspections: preserve original serialized state
@@ -1484,7 +1526,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         }
     }
 
-    
+
     saveChanges() {
         let Promises = [];
         let preventCancelChanges = false;
@@ -1525,7 +1567,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         this.domain.dispatchEvent('RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS');
                         resolve([]);
                         // this.saveCustomElementsData().then(() => {
-                            
+
                         // });
                     }
                 });
@@ -1550,12 +1592,12 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     this.domain.cancelChanges();
                 }, 0);
             }
-            
+
             // SURGICAL FIX: During initiation completion, always save criteria to enable auto-completion retry
             if (this.domain.isInitiationCompleting || !preventCancelChanges) {
                 console.log('🔧 [Auto-Completion] Dispatching SAVE_RECEIVING_INSPECTION_CHANGES event');
                 this.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
-            } 
+            }
         });
     }
 
@@ -1660,7 +1702,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     this.confirmMessage += "\n";
                 }
                 this.confirmMessage += prepareSingularMessage(notFoundFieldLabels, this.vari);
-            } 
+            }
             if(!this.confirmMessage.includes(this.getVariMessage("DO_YOU_WISH_TO_CONTINUE"))) {
                 this.confirmMessage += ("\n" + this.getVariMessage("DO_YOU_WISH_TO_CONTINUE"));
             }
@@ -1878,13 +1920,13 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                             this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                         }
                     });
-                } 
-                
+                }
+
                 this.domain.riAssociatedSubTierSuppliersGridData = [];
                 this.riSelectSIModalHasClosed = false;
                 this.domain.initiationRecordsSavedLocally = true;
                 this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
-                
+
                 this.domain.riInitiationModal.loadComponent().then((element)=>{
                     element.openRIInitiationModal();
                 })
