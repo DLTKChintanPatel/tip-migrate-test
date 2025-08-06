@@ -60,11 +60,8 @@
 			</band>
 		</groupHeader>
 	</group>
-	<title>
-		<band height="0"/>
-	</title>
 	<detail>
-		<band height="370">
+		<band height="300">
 			<textField textAdjust="StretchHeight">
 				<reportElement x="22" y="39" width="100" height="17" uuid="22e238c9-b4c0-4e6e-909c-9702f3b6ebe2">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
@@ -449,8 +446,10 @@
 					<textFieldExpression><![CDATA[$P{inspectorRemarks}]]></textFieldExpression>
 				</textField>
 			</frame>
+		</band>
+		<band height="70">
 			<subreport overflowType="Stretch">
-				<reportElement positionType="Float" x="1" y="300" width="554" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
+				<reportElement positionType="Float" x="1" y="0" width="554" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -458,7 +457,7 @@
 				<subreportExpression><![CDATA["gtCertificationLetterSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField textAdjust="StretchHeight">
-				<reportElement positionType="Float" x="110" y="325" width="340" height="17" uuid="e39f4658-9932-4b4f-9887-940aed365d6d">
+				<reportElement positionType="Float" x="110" y="25" width="340" height="17" uuid="e39f4658-9932-4b4f-9887-940aed365d6d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -467,7 +466,7 @@
 				<textFieldExpression><![CDATA[$P{standardAssetHeader}]]></textFieldExpression>
 			</textField>
 			<subreport overflowType="Stretch">
-				<reportElement positionType="Float" x="0" y="346" width="554" height="20" uuid="75b22a8a-c064-4116-9e55-b98aee468f7a">
+				<reportElement positionType="Float" x="0" y="46" width="554" height="20" uuid="75b22a8a-c064-4116-9e55-b98aee468f7a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
