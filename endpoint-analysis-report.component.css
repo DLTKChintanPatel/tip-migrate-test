@@ -1,0 +1,360 @@
+/* Endpoint Analysis Report Component Styles */
+.endpoint-analysis-report-container {
+    padding: 20px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.report-header {
+    text-align: center;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.report-title {
+    font-size: 2.5em;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+.report-title i {
+    margin-right: 15px;
+    color: #ffd700;
+}
+
+.report-description {
+    font-size: 1.1em;
+    opacity: 0.9;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* Statistics Dashboard */
+.stats-dashboard {
+    margin-bottom: 30px;
+}
+
+.stats-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 20px;
+}
+
+.stat-card {
+    flex: 1;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card.risk-critical {
+    border-left: 5px solid #dc3545;
+}
+
+.stat-card.risk-high {
+    border-left: 5px solid #fd7e14;
+}
+
+.stat-icon {
+    font-size: 2.5em;
+    margin-right: 20px;
+    color: #6c757d;
+    min-width: 60px;
+}
+
+.risk-critical .stat-icon {
+    color: #dc3545;
+}
+
+.risk-high .stat-icon {
+    color: #fd7e14;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #495057;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 1em;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 5px;
+}
+
+/* Generation Section */
+.generation-section {
+    margin-bottom: 30px;
+}
+
+.generation-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.generation-title {
+    color: #495057;
+    margin-bottom: 25px;
+    font-size: 1.5em;
+    font-weight: 500;
+}
+
+.generation-title i {
+    margin-right: 10px;
+    color: #28a745;
+}
+
+.report-features {
+    margin-bottom: 30px;
+}
+
+.feature-list {
+    display: grid;
+    gap: 15px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    font-size: 1.1em;
+}
+
+.feature-item i {
+    margin-right: 15px;
+    font-size: 1.2em;
+}
+
+.text-success {
+    color: #28a745;
+}
+
+/* Progress Section */
+.progress-section {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+}
+
+.progress-status {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.spinner {
+    margin-right: 15px;
+    font-size: 1.2em;
+    color: #007bff;
+}
+
+.progress-text {
+    font-size: 1.1em;
+    color: #495057;
+    font-weight: 500;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #007bff, #0056b3);
+    border-radius: 4px;
+    animation: progress-animation 2s ease-in-out infinite;
+}
+
+@keyframes progress-animation {
+    0% { width: 0%; }
+    50% { width: 70%; }
+    100% { width: 100%; }
+}
+
+/* Action Section */
+.action-section {
+    text-align: center;
+}
+
+.btn-generate {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border: none;
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 250px;
+}
+
+.btn-generate:hover:not(:disabled) {
+    background: linear-gradient(135deg, #20c997, #28a745);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn-generate:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-generate i {
+    margin-right: 10px;
+}
+
+.help-text {
+    margin-top: 15px;
+    color: #6c757d;
+    font-size: 0.9em;
+}
+
+.help-text i {
+    margin-right: 8px;
+    color: #007bff;
+}
+
+.help-text code {
+    background: #f8f9fa;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    color: #e83e8c;
+}
+
+/* Contents Preview */
+.contents-preview {
+    margin-top: 30px;
+}
+
+.preview-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.preview-title {
+    color: #495057;
+    margin-bottom: 25px;
+    font-size: 1.5em;
+    font-weight: 500;
+}
+
+.preview-title i {
+    margin-right: 10px;
+    color: #007bff;
+}
+
+.sheet-preview h4 {
+    color: #28a745;
+    margin: 20px 0 10px 0;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.sheet-preview h4:first-child {
+    margin-top: 0;
+}
+
+.sheet-preview p {
+    color: #6c757d;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .stats-row {
+        flex-wrap: wrap;
+    }
+    
+    .stat-card {
+        min-width: calc(50% - 10px);
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .endpoint-analysis-report-container {
+        padding: 15px;
+    }
+    
+    .report-header {
+        padding: 20px;
+    }
+    
+    .report-title {
+        font-size: 2em;
+    }
+    
+    .stats-row {
+        flex-direction: column;
+    }
+    
+    .stat-card {
+        min-width: 100%;
+    }
+    
+    .generation-card,
+    .preview-card {
+        padding: 20px;
+    }
+    
+    .btn-generate {
+        min-width: 200px;
+        padding: 12px 30px;
+        font-size: 1.1em;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.pulse {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
