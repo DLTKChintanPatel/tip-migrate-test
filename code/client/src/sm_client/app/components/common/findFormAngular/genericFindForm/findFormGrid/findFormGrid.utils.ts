@@ -13,7 +13,7 @@ export class FindFormGridUtils {
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 500;
+        gridConfig.height = 600;
         gridConfig.selection = {
             "mode":                 multiSelect ? 'multiple' : 'single',
             "showCheckBoxesMode":   multiSelect ? 'always' : 'none',
