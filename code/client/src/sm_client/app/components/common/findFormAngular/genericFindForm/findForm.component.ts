@@ -40,8 +40,11 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 	preserveSelection: boolean = false;
 	needCleanUp: boolean = false;
 	listTabGridHeightDifference: number = 0;
+	additionalTabGridHeightDifference: number = 0;
+	additionalTabGridInstance: GridComponent = null;
 	
-	private readonly GRID_HEIGHT_OFFSET = 100;
+	private readonly LIST_GRID_HEIGHT_OFFSET = 100;
+	private readonly ADDITIONAL_GRID_HEIGHT_OFFSET = 100;
 	private readonly SCREEN_BOTTOM_OFFSET = 90;
 	private readonly GRID_TOP_POSITION_OFFSET = 160;
 
@@ -113,9 +116,10 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 		($(this.findFormElement.nativeElement) as any).modal('show');
 	}
 
-	showFindForm(gridInstance: GridComponent, rowSelectionKey: string) {
+	showFindForm(gridInstance: GridComponent, rowSelectionKey: string, additionalGridInstance?: GridComponent) {
 		this.findFormService.setGridInstance(gridInstance);
 		this.findFormService.setSelectionKey(rowSelectionKey ?? "");
+		this.additionalTabGridInstance = additionalGridInstance;
 		this.renderFindForm(true)
 	}
 
@@ -252,6 +256,13 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 			this.hideQueryTab();
 			this.hideListTab();
 			this.showAdditionalTab();
+			
+			// Calculate additional tab height difference for resizing
+			if (this.additionalTabGridInstance) {
+				const additionalTabHeight = $(this.additionalTabElement.nativeElement).height() || 0;
+				const gridHeight = this.additionalTabGridInstance.getGridInstance() ? (this.additionalTabGridInstance.getGridInstance().option('height') as number) : 0;
+				this.additionalTabGridHeightDifference = additionalTabHeight - gridHeight;
+			}
 		} else {
 			$log.info('Find form is in Grid Only mode, cannot navigate to additional tab.');
 		}
@@ -269,13 +280,21 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 	private updateGridHeightOnResize(): void {
 		const modalContentHeight = this.modalContent.height();
 		const modalHeaderHeight = this.modalContent.find('.modal-header').outerHeight() || 0;
-		const newGridHeight = modalContentHeight - this.GRID_HEIGHT_OFFSET - modalHeaderHeight - this.listTabGridHeightDifference;
+		
+		// Update list tab grid with its specific height difference
+		const listGridHeight = modalContentHeight - this.LIST_GRID_HEIGHT_OFFSET - modalHeaderHeight - this.listTabGridHeightDifference;
 		const gridInstance = this.findFormService.getGridInstance();
 		if (gridInstance && gridInstance.getGridInstance()) {
-			gridInstance.getGridInstance().option('height', newGridHeight);
+			gridInstance.getGridInstance().option('height', listGridHeight);
 		}
+		
+		// Update additional tab grid with its specific height difference
+		if (this.additionalTabGridInstance && this.additionalTabGridInstance.getGridInstance()) {
+			const additionalGridHeight = modalContentHeight - this.ADDITIONAL_GRID_HEIGHT_OFFSET - modalHeaderHeight - this.additionalTabGridHeightDifference;
+			this.additionalTabGridInstance.getGridInstance().option('height', additionalGridHeight);
+		}
+		
 		this.updateTabHeightOnResize(this.queryTabElement, modalContentHeight, modalHeaderHeight);
-		this.updateTabHeightOnResize(this.additionalTabElement, modalContentHeight, modalHeaderHeight);
 	}
 	
 	private updateTabHeightOnResize(tabElement: ElementRef, modalContentHeight: number, modalHeaderHeight: number): void {
