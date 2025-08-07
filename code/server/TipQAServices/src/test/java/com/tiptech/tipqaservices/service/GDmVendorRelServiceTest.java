@@ -17,6 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.Date;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
@@ -83,7 +84,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
     private DmType mockDmType;
     private List<DmSupplierDTO> mockSuppliers;
     private List<DmNotifications> mockNotifications;
-    private LocalDateTime mockCurrentDate;
+    private Date mockCurrentDate;
 
     @BeforeEach
     void setUp() {
@@ -92,7 +93,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
     }
 
     private void setupMockData() {
-        mockCurrentDate = LocalDateTime.now();
+        mockCurrentDate = new Date();
         
         // Setup business unit
         mockBusinessUnit = new GBusinessUnit();
@@ -113,7 +114,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
         
         // Setup DM vendor relationship
         mockGDmVendorRel = new GDmVendorRel();
-        mockGDmVendorRel.setGDmVendorRelPk(1L);
+        mockGDmVendorRel.setGDmVendorRelPk(0L); // 0 for new records
         mockGDmVendorRel.setDmsn(12345L);
         mockGDmVendorRel.setSupplier("V001");
         mockGDmVendorRel.setSiteCode("SITE001");
@@ -137,21 +138,38 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
         validSmRequest.setBusinessUnit("BU001");
         validSmRequest.setDmVendorRelList(dmVendorRelList);
         
+        // Setup DM document 
+        mockDmDocument = new DmDocument();
+        mockDmDocument.setDmsn(12345L);
+        mockDmDocument.setDmTypeCode("DOCTYPE001");
+        mockDmDocument.setDmStatus("WA");
+        mockDmDocument.setDocRev("1");
+        mockDmDocument.setBusinessUnit("BU001");
+        
+        // Setup DM type
+        mockDmType = new DmType();
+        mockDmType.setDmTypeCode("DOCTYPE001");
+        mockDmType.setBusinessUnit("BU001");
+        
         // Setup mock lists
         mockSuppliers = new ArrayList<>();
         mockNotifications = new ArrayList<>();
     }
 
     private void setupCommonMocks() {
-        when(userInfo.getLoginId()).thenReturn("TESTUSER");
-        when(userInfo.getDefaultSiteCode()).thenReturn("SITE001");
-        when(dateUtils.getCurrentUTCDate()).thenReturn(mockCurrentDate);
-        when(utilService.getCurrentLoginId()).thenReturn("TESTUSER");
+        lenient().when(userInfo.getLoginId()).thenReturn("TESTUSER");
+        lenient().when(userInfo.getDefaultSiteCode()).thenReturn("SITE001");
+        lenient().when(dateUtils.getCurrentUTCDate()).thenReturn(mockCurrentDate);
+        lenient().when(utilService.getCurrentLoginId()).thenReturn("TESTUSER");
+        lenient().when(dmDocumentDAO.getDmDocument(anyString(), anyLong())).thenReturn(mockDmDocument);
+        lenient().when(dmDocumentDAO.getDmType(anyString(), anyList())).thenReturn(mockDmType);
+        lenient().when(dmNotificationsDAO.getExistingDmNotifications(anyLong(), anyString(), anyList(), anyString(), anyString(), anyString(), anyString())).thenReturn(null);
+        lenient().when(dmDocumentService.getDmWrNotificationList(anyString(), anyLong(), anyString(), anyString(), anyString(), any(), any())).thenReturn(mockNotifications);
     }
 
     @Test
     @DisplayName("Save/Update with auto-association enabled - Success case")
-    void testSaveOrUpdateGDmVendorRel_AutoAssociationEnabled_Success() throws Exception {
+    void testSaveOrUpdateGDmVendorRel_AutoAssociationEnabled_Success() throws Throwable {
         // Arrange
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
         when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(mockVendor);
@@ -161,7 +179,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
         when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
         when(dmDocumentDAO.getDmSupplierList(12345L, "BU001", List.of("BU001"))).thenReturn(mockSuppliers);
         
-        doNothing().when(gDmVendorRelDAO).saveGDmVendorRel(any(GDmVendorRel.class), anyLong());
+        when(gDmVendorRelDAO.saveGDmVendorRel(any(GDmVendorRel.class), anyLong())).thenReturn(true);
         
         // Mock the notification update method to return empty list
         when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001"))
@@ -185,7 +203,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
 
     @Test
     @DisplayName("Auto-association skipped when integration disabled")
-    void testSaveOrUpdateGDmVendorRel_AutoAssociationDisabled_SkipsSupplier() throws Exception {
+    void testSaveOrUpdateGDmVendorRel_AutoAssociationDisabled_SkipsSupplier() throws Throwable {
         // Arrange - Setup supplier category without SM Part Status integration
         SrSetup nonIntegratedSrSetup = new SrSetup();
         nonIntegratedSrSetup.setSrCategory("CAT001");
@@ -210,7 +228,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
 
     @Test
     @DisplayName("Auto-association without flag processes all suppliers")
-    void testSaveOrUpdateGDmVendorRel_NoAutoAssociationFlag_ProcessesAll() throws Exception {
+    void testSaveOrUpdateGDmVendorRel_NoAutoAssociationFlag_ProcessesAll() throws Throwable {
         // Arrange
         validRequest.setAutoAssociateSuppliers(null); // No auto-association flag
         
@@ -222,7 +240,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
         when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
         when(dmDocumentDAO.getDmSupplierList(12345L, "BU001", List.of("BU001"))).thenReturn(mockSuppliers);
         
-        doNothing().when(gDmVendorRelDAO).saveGDmVendorRel(any(GDmVendorRel.class), anyLong());
+        when(gDmVendorRelDAO.saveGDmVendorRel(any(GDmVendorRel.class), anyLong())).thenReturn(true);
         
         when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001"))
             .thenReturn(null)
@@ -242,7 +260,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
 
     @Test
     @DisplayName("Invalid supplier returns error message")
-    void testSaveOrUpdateGDmVendorRel_InvalidSupplier_ReturnsError() throws Exception {
+    void testSaveOrUpdateGDmVendorRel_InvalidSupplier_ReturnsError() throws Throwable {
         // Arrange
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
         when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(null); // Invalid supplier
@@ -261,14 +279,22 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
 
     @Test
     @DisplayName("Duplicate supplier with ignore flag continues processing")
-    void testSaveOrUpdateGDmVendorRel_DuplicateSupplier_IgnoreFlag_Success() throws Exception {
+    void testSaveOrUpdateGDmVendorRel_DuplicateSupplier_IgnoreFlag_Success() throws Throwable {
         // Arrange
         validRequest.setIgnoreDuplicate(true);
+        
+        // Set up a mock with non-zero PK to simulate existing record
+        GDmVendorRel existingGDmVendorRel = new GDmVendorRel();
+        existingGDmVendorRel.setGDmVendorRelPk(1L); // Existing record
+        existingGDmVendorRel.setDmsn(12345L);
+        existingGDmVendorRel.setSupplier("V001");
+        existingGDmVendorRel.setSiteCode("SITE001");
+        existingGDmVendorRel.setBusinessUnit("BU001");
         
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
         when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(mockVendor);
         when(srSetupDAO.getActiveCategory("CAT001", "BU001")).thenReturn(mockSrSetup);
-        when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001")).thenReturn(mockGDmVendorRel); // Existing record
+        when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001")).thenReturn(existingGDmVendorRel); // Existing record
         
         // Act
         GDmVendorRelResponseDTO result = gDmVendorRelService.saveOrUpdateGDmVendorRel(validRequest);
@@ -283,15 +309,24 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
 
     @Test
     @DisplayName("Duplicate supplier without ignore flag returns error")
-    void testSaveOrUpdateGDmVendorRel_DuplicateSupplier_NoIgnoreFlag_ReturnsError() throws Exception {
+    void testSaveOrUpdateGDmVendorRel_DuplicateSupplier_NoIgnoreFlag_ReturnsError() throws Throwable {
         // Arrange
         validRequest.setIgnoreDuplicate(false);
+        // Create existing record with non-zero PK
+        GDmVendorRel existingRecord = new GDmVendorRel();
+        existingRecord.setGDmVendorRelPk(1L); // Existing record
+        existingRecord.setDmsn(12345L);
+        existingRecord.setSupplier("V001");
+        existingRecord.setSiteCode("SITE001");
+        existingRecord.setBusinessUnit("BU001");
+        
+        // But the request list still contains a record with PK=0 (indicating new record attempt)
         mockGDmVendorRel.setGDmVendorRelPk(0); // New record with existing supplier
         
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
         when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(mockVendor);
         when(srSetupDAO.getActiveCategory("CAT001", "BU001")).thenReturn(mockSrSetup);
-        when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001")).thenReturn(mockGDmVendorRel);
+        when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001")).thenReturn(existingRecord);
         
         // Act
         GDmVendorRelResponseDTO result = gDmVendorRelService.saveOrUpdateGDmVendorRel(validRequest);
@@ -306,7 +341,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
 
     @Test
     @DisplayName("Site code validation when required by business unit")
-    void testSaveOrUpdateGDmVendorRel_SiteCodeRequired_InvalidSiteCode_ReturnsError() throws Exception {
+    void testSaveOrUpdateGDmVendorRel_SiteCodeRequired_InvalidSiteCode_ReturnsError() throws Throwable {
         // Arrange
         mockBusinessUnit.setActivateSupplierBySiteCode("T"); // Site code required
         mockGDmVendorRel.setSiteCode(""); // Empty site code
@@ -328,7 +363,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
 
     @Test
     @DisplayName("Delete DM vendor relationships - Success case")
-    void testDeleteGDmVendorRel_Success() throws Exception {
+    void testDeleteGDmVendorRel_Success() {
         // Arrange
         List<GDmVendorRel> vendorRelList = new ArrayList<>();
         vendorRelList.add(mockGDmVendorRel);
@@ -356,7 +391,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
 
     @Test
     @DisplayName("Delete DM vendor relationships - Exception handling")
-    void testDeleteGDmVendorRel_ExceptionThrown_ReturnsError() throws Exception {
+    void testDeleteGDmVendorRel_ExceptionThrown_ReturnsError() {
         // Arrange
         List<GDmVendorRel> vendorRelList = new ArrayList<>();
         vendorRelList.add(mockGDmVendorRel);
@@ -380,13 +415,13 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
 
     @Test
     @DisplayName("Save from SM - Success case")
-    void testSaveGDmVendorRelFromSm_Success() throws Exception {
+    void testSaveGDmVendorRelFromSm_Success() throws Throwable {
         // Arrange
         when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(mockVendor);
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
         when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001")).thenReturn(null); // Doesn't exist
         when(gVendorDAO.getMaxSupplierRevision("V001", "BU001")).thenReturn(1L);
-        doNothing().when(gDmVendorRelDAO).saveGDmVendorRel(any(GDmVendorRel.class), anyLong());
+        when(gDmVendorRelDAO.saveGDmVendorRel(any(GDmVendorRel.class), anyLong())).thenReturn(true);
         
         // Act
         com.tiptech.tipqadatamodel.dto.BaseDTO result = gDmVendorRelService.saveGDmVendorRelFromSm(validSmRequest);
@@ -402,7 +437,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
 
     @Test
     @DisplayName("Save from SM - Skip existing relationship")
-    void testSaveGDmVendorRelFromSm_ExistingRelationship_Skipped() throws Exception {
+    void testSaveGDmVendorRelFromSm_ExistingRelationship_Skipped() throws Throwable {
         // Arrange
         when(gVendorDAO.getGVendor("V001", "BU001")).thenReturn(mockVendor);
         when(businessUnitDAO.getGBusinessUnit("BU001")).thenReturn(mockBusinessUnit);
@@ -421,7 +456,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
 
     @Test
     @DisplayName("Save from SM - Site code validation required")
-    void testSaveGDmVendorRelFromSm_SiteCodeRequired_InvalidSiteCode_ReturnsError() throws Exception {
+    void testSaveGDmVendorRelFromSm_SiteCodeRequired_InvalidSiteCode_ReturnsError() throws Throwable {
         // Arrange
         mockBusinessUnit.setActivateSupplierBySiteCode("T"); // Site code required
         mockGDmVendorRel.setSiteCode(""); // Empty site code
@@ -442,7 +477,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
 
     @Test
     @DisplayName("Multiple suppliers processing with mixed conditions")
-    void testSaveOrUpdateGDmVendorRel_MultipleSuppliers_MixedConditions() throws Exception {
+    void testSaveOrUpdateGDmVendorRel_MultipleSuppliers_MixedConditions() throws Throwable {
         // Arrange
         GDmVendorRel supplier2 = new GDmVendorRel();
         supplier2.setGDmVendorRelPk(0);
@@ -477,7 +512,7 @@ class GDmVendorRelServiceTest extends BaseServiceTest {
         when(businessUnitService.getChildrenOrParentBusinessUnits("BU001")).thenReturn(List.of("BU001"));
         when(dmDocumentDAO.getDmSupplierList(12345L, "BU001", List.of("BU001"))).thenReturn(mockSuppliers);
         
-        doNothing().when(gDmVendorRelDAO).saveGDmVendorRel(any(GDmVendorRel.class), anyLong());
+        when(gDmVendorRelDAO.saveGDmVendorRel(any(GDmVendorRel.class), anyLong())).thenReturn(true);
         
         when(gDmVendorRelDAO.getGDmVendorRel(12345L, "V001", "SITE001", "BU001"))
             .thenReturn(null)
