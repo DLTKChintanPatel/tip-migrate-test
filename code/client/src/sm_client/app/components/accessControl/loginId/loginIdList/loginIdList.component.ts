@@ -178,6 +178,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
           console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.currentSelectedLoginIdRecord);
           this.domain.setCurrentSelectedRecord({ ...rowData });
           console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.currentSelectedLoginIdRecord);
+          this.loadLoginIdDetails();
           this.changeSelectedRow(false, navigateToPage);
       }
     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
