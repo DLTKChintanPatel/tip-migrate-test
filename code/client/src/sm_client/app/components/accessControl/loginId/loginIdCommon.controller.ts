@@ -962,9 +962,6 @@ export class LoginIdCommonController extends BaseComponentController {
                 this.domain.loginIdGridData = lodash.size(data.loginIdList) > 0 ? data.loginIdList : [];
                 this.domain.currentLoginIdGridResults = data.loginIdList || [];
                 this.domain.showingInactiveRecords = !this.domain.loginIdQuery.activeRecords;
-                this.domain.currentSelectedLoginIdRecord = {};
-                this.domain.currentSelectedLoginIdDetail = {};
-                this.domain.currentRecordIndex = 0;
             }
             return Promise.resolve({
                 "data": data.loginIdList || [],

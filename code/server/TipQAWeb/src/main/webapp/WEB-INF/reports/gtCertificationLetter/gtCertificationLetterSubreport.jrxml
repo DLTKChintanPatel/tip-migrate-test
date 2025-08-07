@@ -28,7 +28,7 @@
 	</background>
 	<columnHeader>
 		<band height="20">
-			<textField>
+			<textField textAdjust="StretchHeight">
 				<reportElement x="1" y="0" width="122" height="20" uuid="2bbf99a0-39df-487c-9ec1-a8c5f8f7a34d">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -40,7 +40,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Criteria Code"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField textAdjust="StretchHeight">
 				<reportElement x="127" y="0" width="129" height="20" uuid="b880b6e8-5f97-4f4f-a1ad-6b7227d8a008">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
@@ -53,7 +53,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Criteria Desc"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField textAdjust="StretchHeight">
 				<reportElement x="397" y="0" width="80" height="20" uuid="ad4ae414-c834-4a67-8493-4701795fbeda">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -65,7 +65,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Target"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField textAdjust="StretchHeight">
 				<reportElement x="263" y="0" width="63" height="20" uuid="e5ff46b4-523b-4335-8dc5-f0bca4a7fa06">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
@@ -78,7 +78,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Spec Min"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField textAdjust="StretchHeight">
 				<reportElement x="331" y="0" width="61" height="20" uuid="d9728768-9d08-42bf-af0c-91b2998b85ae">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -90,7 +90,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Spec Max"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField textAdjust="StretchHeight">
 				<reportElement x="482" y="0" width="90" height="20" uuid="2b372c8d-f0b6-4382-b314-75a818783c0f">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
@@ -107,7 +107,7 @@
 	</columnHeader>
 	<detail>
 		<band height="20" splitType="Immediate">
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="1" y="0" width="122" height="20" uuid="9e347a94-9745-40b0-bed7-1fc2c0a6845c">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -122,7 +122,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{critCode}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="127" y="0" width="129" height="20" uuid="09ec6c76-50d9-4ede-bf92-82d6708525d8">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -137,7 +137,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{critDesc}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="397" y="0" width="80" height="20" uuid="8919e0b0-ee2b-4edb-839f-906e5bd8d280">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -152,7 +152,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{target}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="263" y="0" width="63" height="20" uuid="deff3216-af3c-4b91-9856-e0854f5675a6">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -167,7 +167,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{specMin}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="331" y="0" width="61" height="20" uuid="adb6ca75-258e-4a9a-b7cb-8ae45057bac9">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
@@ -182,7 +182,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{specMax}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="482" y="0" width="90" height="20" uuid="c275049f-ee8a-4d21-99fd-e85d85c4f7e8">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
