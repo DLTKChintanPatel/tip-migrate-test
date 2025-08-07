@@ -114,6 +114,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         var self = this;
 
         this.subscribeToEventQueueService(this.domain, 'GT_PROCESS_CHANGED', () => {
+            console.log('TIMING DEBUG: GT_PROCESS_CHANGED event received at:', new Date().toISOString());
             this.changeSelectedRow();
         });
 
@@ -469,7 +470,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                     
                     if (isReturningFromDetailTab) {
                         console.log('CLIENT-SIDE RECONCILIATION: User returned from detail tab, filtering selections');
+                        console.log('TIMING DEBUG: Scheduling clientSideReconciliation at:', new Date().toISOString());
                         setTimeout(() => {
+                            console.log('TIMING DEBUG: About to start clientSideReconciliation at:', new Date().toISOString());
                             this.clientSideReconciliation();
                         }, 100); // Small delay to ensure data is fully processed
                     } else {
@@ -795,12 +798,23 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         if (dataGrid && shouldUpdateDatagrid) {
             // Support multi-selection like NC - GT inherits getAllSelectedListRows from PaginatedGridDomain
             let allSelectedListRows: any[] = this.domain.getAllSelectedListRows();
+            console.log('TIMING DEBUG: changeSelectedRow called with:', {
+                timestamp: new Date().toISOString(),
+                selectedListRows: allSelectedListRows?.map(row => ({ key: row.toolNum || row.gtsn, status: row.inspStatus })),
+                shouldUpdateDatagrid: shouldUpdateDatagrid,
+                selectedRowCount: allSelectedListRows?.length || 0
+            });
+            
             if (allSelectedListRows && allSelectedListRows.length > 1) {
                 // Multi-selection case
+                console.log('TIMING DEBUG: About to call dataGrid.selectRows with:', allSelectedListRows.length, 'records');
                 dataGrid.selectRows(allSelectedListRows, false);
+                console.log('TIMING DEBUG: dataGrid.selectRows completed - selectedRowKeys:', dataGrid.option('selectedRowKeys'));
             } else if (selectedRow) {
                 // Single selection case
+                console.log('TIMING DEBUG: About to call dataGrid.selectRows with single record:', { key: selectedRow.toolNum || selectedRow.gtsn, status: selectedRow.inspStatus });
                 dataGrid.selectRows([selectedRow], false);
+                console.log('TIMING DEBUG: dataGrid.selectRows (single) completed - selectedRowKeys:', dataGrid.option('selectedRowKeys'));
             }
             
             // Use proper pagination-aware scrolling instead of old index approach
@@ -922,119 +936,119 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     // RECONCILIATION: Core method to reconcile selections after query data loads
-    private async reconcileSelectionsAfterQuery(newQueryResults: any[]): Promise<void> {
-        console.log('RECONCILIATION: Starting selection reconciliation check');
-        console.log('RECONCILIATION: newQueryResults length:', newQueryResults?.length);
-        console.log('RECONCILIATION: domain.gridStateInfo:', this.domain.gridStateInfo);
+    // private async reconcileSelectionsAfterQuery(newQueryResults: any[]): Promise<void> {
+    //     console.log('RECONCILIATION: Starting selection reconciliation check');
+    //     console.log('RECONCILIATION: newQueryResults length:', newQueryResults?.length);
+    //     console.log('RECONCILIATION: domain.gridStateInfo:', this.domain.gridStateInfo);
         
-        // Only reconcile if we have existing selections
-        if (!this.domain.gridStateInfo.allSelectedRows || this.domain.gridStateInfo.allSelectedRows.length === 0) {
-            console.log('RECONCILIATION: No selections to reconcile, skipping - allSelectedRows:', this.domain.gridStateInfo.allSelectedRows);
-            return;
-        }
+    //     // Only reconcile if we have existing selections
+    //     if (!this.domain.gridStateInfo.allSelectedRows || this.domain.gridStateInfo.allSelectedRows.length === 0) {
+    //         console.log('RECONCILIATION: No selections to reconcile, skipping - allSelectedRows:', this.domain.gridStateInfo.allSelectedRows);
+    //         return;
+    //     }
 
-        // Check if we have a header record to validate
-        const currentHeader = this.domain.gridStateInfo.selectedHeaderRow;
-        if (!currentHeader) {
-            console.log('RECONCILIATION: No header record to validate, skipping - selectedHeaderRow:', currentHeader);
-            return;
-        }
+    //     // Check if we have a header record to validate
+    //     const currentHeader = this.domain.gridStateInfo.selectedHeaderRow;
+    //     if (!currentHeader) {
+    //         console.log('RECONCILIATION: No header record to validate, skipping - selectedHeaderRow:', currentHeader);
+    //         return;
+    //     }
 
-        console.log('RECONCILIATION: Validating header record:', currentHeader.rowKey);
-        console.log('RECONCILIATION: allSelectedRows count:', this.domain.gridStateInfo.allSelectedRows.length);
+    //     console.log('RECONCILIATION: Validating header record:', currentHeader.rowKey);
+    //     console.log('RECONCILIATION: allSelectedRows count:', this.domain.gridStateInfo.allSelectedRows.length);
         
-        try {
-            // Build validation request with current query parameters
-            const validationRequest = {
-                businessUnit: this.userData.businessUnit,
-                toolNums: this.domain.gridStateInfo.allSelectedRows.map(row => row.rowKey),
-                radioChoice: this.domain.processChoice,
-                status: this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus,
-                strList: this.domain.processChoice === 'P' ? this.domain.pmTypes : undefined,
-                scheduledAssetsOnly: this.domain.previousQueryScheduleAssetOnly,
-                stockRoom: this.domain.gtData?.stockroom,
-                toolType: this.domain.gtData?.gtype
-            };
+    //     try {
+    //         // Build validation request with current query parameters
+    //         const validationRequest = {
+    //             businessUnit: this.userData.businessUnit,
+    //             toolNums: this.domain.gridStateInfo.allSelectedRows.map(row => row.rowKey),
+    //             radioChoice: this.domain.processChoice,
+    //             status: this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus,
+    //             strList: this.domain.processChoice === 'P' ? this.domain.pmTypes : undefined,
+    //             scheduledAssetsOnly: this.domain.previousQueryScheduleAssetOnly,
+    //             stockRoom: this.domain.gtData?.stockroom,
+    //             toolType: this.domain.gtData?.gtype
+    //         };
             
-            console.log('RECONCILIATION: Validation request parameters:', validationRequest);
+    //         console.log('RECONCILIATION: Validation request parameters:', validationRequest);
 
-            // Call server validation
-            const validationResponse = await this.gtProcessService.validateGtProcessSelections(validationRequest).toPromise();
+    //         // Call server validation
+    //         const validationResponse = await this.gtProcessService.validateGtProcessSelections(validationRequest).toPromise();
             
-            if (validationResponse.invalidToolNums && validationResponse.invalidToolNums.length > 0) {
-                $log.info('RECONCILIATION: Found invalid selections:', validationResponse.invalidToolNums);
-                await this.handleInvalidSelections(validationResponse.invalidToolNums, validationResponse.validToolNums);
-            } else {
-                $log.info('RECONCILIATION: All selections are valid, no reconciliation needed');
-            }
+    //         if (validationResponse.invalidToolNums && validationResponse.invalidToolNums.length > 0) {
+    //             $log.info('RECONCILIATION: Found invalid selections:', validationResponse.invalidToolNums);
+    //             await this.handleInvalidSelections(validationResponse.invalidToolNums, validationResponse.validToolNums);
+    //         } else {
+    //             $log.info('RECONCILIATION: All selections are valid, no reconciliation needed');
+    //         }
             
-        } catch (error) {
-            $log.error('RECONCILIATION: Error during selection validation:', error);
-            // Don't fail the entire process if validation fails
-        }
-    }
+    //     } catch (error) {
+    //         $log.error('RECONCILIATION: Error during selection validation:', error);
+    //         // Don't fail the entire process if validation fails
+    //     }
+    // }
 
     // RECONCILIATION: Handle invalid selections based on business rules from flowchart
     // PHASE 3.3: Enhanced with composite key support
-    private async handleInvalidSelections(invalidToolNums: string[], validToolNums: string[]): Promise<void> {
-        console.log('RECONCILIATION: Processing invalid selections - Invalid:', invalidToolNums, 'Valid:', validToolNums);
+    // private async handleInvalidSelections(invalidToolNums: string[], validToolNums: string[]): Promise<void> {
+    //     console.log('RECONCILIATION: Processing invalid selections - Invalid:', invalidToolNums, 'Valid:', validToolNums);
         
-        const currentHeader = this.domain.gridStateInfo.selectedHeaderRow;
-        const isHeaderInvalid = this.keyExistsInArray(currentHeader.rowKey, invalidToolNums);
+    //     const currentHeader = this.domain.gridStateInfo.selectedHeaderRow;
+    //     const isHeaderInvalid = this.keyExistsInArray(currentHeader.rowKey, invalidToolNums);
         
-        // IMPORTANT: Check selection mode BEFORE filtering - use tip-nav-bar logic
-        const wasMultiSelection = this.domain.gridStateInfo.allSelectedRows.length > 1;
-        console.log('RECONCILIATION: Original selection mode - wasMultiSelection:', wasMultiSelection, 'originalCount:', this.domain.gridStateInfo.allSelectedRows.length);
+    //     // IMPORTANT: Check selection mode BEFORE filtering - use tip-nav-bar logic
+    //     const wasMultiSelection = this.domain.gridStateInfo.allSelectedRows.length > 1;
+    //     console.log('RECONCILIATION: Original selection mode - wasMultiSelection:', wasMultiSelection, 'originalCount:', this.domain.gridStateInfo.allSelectedRows.length);
         
-        // Remove invalid selections from allSelectedRows using composite key-aware filtering
-        this.domain.gridStateInfo.allSelectedRows = this.domain.gridStateInfo.allSelectedRows.filter(
-            row => !this.keyExistsInArray(row.rowKey, invalidToolNums)
-        );
+    //     // Remove invalid selections from allSelectedRows using composite key-aware filtering
+    //     this.domain.gridStateInfo.allSelectedRows = this.domain.gridStateInfo.allSelectedRows.filter(
+    //         row => !this.keyExistsInArray(row.rowKey, invalidToolNums)
+    //     );
         
-        if (isHeaderInvalid) {
-            console.log('RECONCILIATION: Header record is invalid, applying business rules');
-            await this.updateHeaderAfterInvalidation(currentHeader, validToolNums, wasMultiSelection);
-        }
+    //     if (isHeaderInvalid) {
+    //         console.log('RECONCILIATION: Header record is invalid, applying business rules');
+    //         await this.updateHeaderAfterInvalidation(currentHeader, validToolNums, wasMultiSelection);
+    //     }
         
-        console.log('RECONCILIATION: Updated allSelectedRows count:', this.domain.gridStateInfo.allSelectedRows.length);
+    //     console.log('RECONCILIATION: Updated allSelectedRows count:', this.domain.gridStateInfo.allSelectedRows.length);
         
-        // Update footer display to reflect new selection count
-        const dataGrid = this.gtProcessDataGrid?.getGridInstance();
-        if (dataGrid) {
-            const newCount = this.domain.gridStateInfo.allSelectedRows.length;
-            dataGrid.option('pager.infoText', this.gtProcessDataGrid.getGridFooterInfoText(newCount));
-            console.log('RECONCILIATION: Updated footer to show Selected Rows:', newCount);
-        }
-    }
+    //     // Update footer display to reflect new selection count
+    //     const dataGrid = this.gtProcessDataGrid?.getGridInstance();
+    //     if (dataGrid) {
+    //         const newCount = this.domain.gridStateInfo.allSelectedRows.length;
+    //         dataGrid.option('pager.infoText', this.gtProcessDataGrid.getGridFooterInfoText(newCount));
+    //         console.log('RECONCILIATION: Updated footer to show Selected Rows:', newCount);
+    //     }
+    // }
 
     // RECONCILIATION: Update header record based on business rules when current header becomes invalid
-    private async updateHeaderAfterInvalidation(invalidHeader: any, validToolNums: string[], wasMultiSelection: boolean): Promise<void> {
-        const remainingSelections = this.domain.gridStateInfo.allSelectedRows;
+    // private async updateHeaderAfterInvalidation(invalidHeader: any, validToolNums: string[], wasMultiSelection: boolean): Promise<void> {
+    //     const remainingSelections = this.domain.gridStateInfo.allSelectedRows;
         
-        console.log('RECONCILIATION: updateHeaderAfterInvalidation - wasMultiSelection:', wasMultiSelection, 'remainingCount:', remainingSelections.length);
+    //     console.log('RECONCILIATION: updateHeaderAfterInvalidation - wasMultiSelection:', wasMultiSelection, 'remainingCount:', remainingSelections.length);
         
-        if (remainingSelections.length === 0) {
-            // No valid selections remain - handle based on original selection mode
-            if (wasMultiSelection) {
-                console.log('RECONCILIATION: Was multi-selection mode - clearing header, no valid selections remain');
-                this.clearHeaderRecord();
-            } else {
-                console.log('RECONCILIATION: Was single selection mode - finding previous record');
-                await this.findAndSetPreviousRecord(invalidHeader);
-            }
-            return;
-        }
+    //     if (remainingSelections.length === 0) {
+    //         // No valid selections remain - handle based on original selection mode
+    //         if (wasMultiSelection) {
+    //             console.log('RECONCILIATION: Was multi-selection mode - clearing header, no valid selections remain');
+    //             this.clearHeaderRecord();
+    //         } else {
+    //             console.log('DEBUG_INITIATION_FIX: FIRST CALL from updateHeaderAfterInvalidation - Was single selection mode - finding previous record');
+    //             await this.findAndSetPreviousRecord(invalidHeader);
+    //         }
+    //         return;
+    //     }
 
-        // We have valid selections - apply business rules based on original selection mode
-        if (wasMultiSelection) {
-            console.log('RECONCILIATION: Was multi-selection mode - applying multi-selection header update rules');
-            await this.handleMultiSelectionHeaderUpdate(invalidHeader, remainingSelections);
-        } else {
-            // Single selection shouldn't have multiple remaining, but handle gracefully
-            console.log('RECONCILIATION: Was single selection mode with remaining selections - setting to first valid');
-            this.setHeaderRecord(remainingSelections[0]);
-        }
-    }
+    //     // We have valid selections - apply business rules based on original selection mode
+    //     if (wasMultiSelection) {
+    //         console.log('RECONCILIATION: Was multi-selection mode - applying multi-selection header update rules');
+    //         await this.handleMultiSelectionHeaderUpdate(invalidHeader, remainingSelections);
+    //     } else {
+    //         // Single selection shouldn't have multiple remaining, but handle gracefully
+    //         console.log('RECONCILIATION: Was single selection mode with remaining selections - setting to first valid');
+    //         this.setHeaderRecord(remainingSelections[0]);
+    //     }
+    // }
 
     // RECONCILIATION: Handle header update for multi-selection mode based on flowchart business rules
     private async handleMultiSelectionHeaderUpdate(invalidHeader: any, remainingSelections: any[]): Promise<void> {
@@ -1061,30 +1075,41 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
     // RECONCILIATION: Find and set previous record for single selection mode
     private async findAndSetPreviousRecord(invalidHeader: any): Promise<void> {
-        console.log('RECONCILIATION: Single selection - finding previous record for invalid header:', invalidHeader);
+        console.log('DEBUG_INITIATION_FIX: Single selection - finding previous record for invalid header:', invalidHeader);
         
         // Get current page data from the grid
         const currentPageData = this.domain.gridStateInfo?.pageData?.get(this.domain.gridStateInfo.currentPageIndex);
         if (!currentPageData || currentPageData.length === 0) {
-            console.log('RECONCILIATION: No current page data available, clearing selection');
+            console.log('DEBUG_INITIATION_FIX: No current page data available, clearing selection');
             this.clearHeaderRecord();
             return;
         }
         
+        console.log('DEBUG_INITIATION_FIX: Current page data length after filtering:', currentPageData.length);
+        console.log('DEBUG_INITIATION_FIX: Current page data toolNums:', currentPageData.map(r => r.toolNum));
+        
         const invalidRowIndex = invalidHeader.rowIndex;
-        console.log('RECONCILIATION: Invalid header was at rowIndex:', invalidRowIndex);
+        console.log('DEBUG_INITIATION_FIX: Invalid header was at OLD rowIndex:', invalidRowIndex);
+        console.log('DEBUG_INITIATION_FIX: Invalid header rowKey (completed record):', invalidHeader.rowKey);
         
         // If the invalid record was NOT the first record (rowIndex > 0), select previous record
         if (invalidRowIndex > 0) {
             const previousRowIndex = invalidRowIndex - 1;
+            console.log('DEBUG_INITIATION_FIX: Calculated previousRowIndex:', previousRowIndex);
+            
             const previousRecord = currentPageData[previousRowIndex];
+            console.log('DEBUG_INITIATION_FIX: Record at previousRowIndex:', previousRecord ? previousRecord.toolNum : 'undefined');
             
             if (previousRecord) {
-                console.log('RECONCILIATION: Selecting previous record at rowIndex:', previousRowIndex, 'toolNum:', previousRecord.toolNum);
+                console.log('DEBUG_INITIATION_FIX: Selecting previous record at rowIndex:', previousRowIndex, 'toolNum:', previousRecord.toolNum);
                 
                 // Create new header record pointing to previous record
+                // COMMENTED OUT: Hard-coded toolNum breaks started calibration which uses gtsn as key
+                // const newHeaderRecord = {
+                //     rowKey: previousRecord.toolNum,
+                const previousRecordKey = this.generateCurrentRecordKey(previousRecord);
                 const newHeaderRecord = {
-                    rowKey: previousRecord.toolNum,
+                    rowKey: previousRecordKey,
                     pageIndex: this.domain.gridStateInfo.currentPageIndex,
                     rowIndex: previousRowIndex,
                     rowData: previousRecord
@@ -1095,7 +1120,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 // Update allSelectedRows to contain the new record with proper structure
                 this.domain.gridStateInfo.allSelectedRows = [];
                 this.domain.gridStateInfo.allSelectedRows.push({
-                    rowKey: previousRecord.toolNum,
+                    // COMMENTED OUT: Hard-coded toolNum breaks started calibration which uses gtsn as key
+                    // rowKey: previousRecord.toolNum,
+                    rowKey: previousRecordKey,
                     pageIndex: this.domain.gridStateInfo.currentPageIndex,
                     rowIndex: previousRowIndex,
                     rowData: previousRecord
@@ -1113,8 +1140,12 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         if (newFirstRecord) {
             console.log('RECONCILIATION: Selecting new first record at rowIndex 0, toolNum:', newFirstRecord.toolNum);
             
+            // COMMENTED OUT: Hard-coded toolNum breaks started calibration which uses gtsn as key
+            // const newHeaderRecord = {
+            //     rowKey: newFirstRecord.toolNum,
+            const newFirstRecordKey = this.generateCurrentRecordKey(newFirstRecord);
             const newHeaderRecord = {
-                rowKey: newFirstRecord.toolNum,
+                rowKey: newFirstRecordKey,
                 pageIndex: this.domain.gridStateInfo.currentPageIndex,
                 rowIndex: 0,
                 rowData: newFirstRecord
@@ -1125,7 +1156,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             // Update allSelectedRows to contain the new record with proper structure
             this.domain.gridStateInfo.allSelectedRows = [];
             this.domain.gridStateInfo.allSelectedRows.push({
-                rowKey: newFirstRecord.toolNum,
+                // COMMENTED OUT: Hard-coded toolNum breaks started calibration which uses gtsn as key
+                // rowKey: newFirstRecord.toolNum,
+                rowKey: newFirstRecordKey,
                 pageIndex: this.domain.gridStateInfo.currentPageIndex,
                 rowIndex: 0,
                 rowData: newFirstRecord
@@ -1150,7 +1183,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         }
         
         if (selectedRecords.length > 0) {
-            const selectedKeys = selectedRecords.map(record => record.toolNum);
+            // COMMENTED OUT: Hard-coded toolNum breaks started calibration which uses gtsn as key
+            // const selectedKeys = selectedRecords.map(record => record.toolNum);
+            const selectedKeys = selectedRecords.map(record => this.generateCurrentRecordKey(record));
             console.log('RECONCILIATION: Setting selected row keys:', selectedKeys);
             
             // Try multiple approaches to ensure selection is properly updated
@@ -1208,6 +1243,16 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
     // CLIENT-SIDE RECONCILIATION: Simple filtering for both single and multi-selection
     private clientSideReconciliation(): void {
+        console.log('DEBUG_INITIATION_FIX: clientSideReconciliation ENTRY - Started at:', new Date().toISOString());
+        console.trace('DEBUG_INITIATION_FIX: clientSideReconciliation CALL STACK');
+        console.log('TIMING DEBUG: clientSideReconciliation started at:', new Date().toISOString());
+        console.log('TIMING DEBUG: allSelectedRows BEFORE filtering:', 
+            this.domain.gridStateInfo.allSelectedRows?.map(row => ({ 
+                key: row.rowKey, 
+                status: row.rowData?.inspStatus,
+                calStatus: row.rowData?.calStatus,
+                pmStatus: row.rowData?.pmStatus
+            })));
         console.log('CLIENT-SIDE RECONCILIATION: Starting simple filtering');
         
         const currentStatus = this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus;
@@ -1262,18 +1307,32 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             // PHASE 3.4: Enhanced with composite key support
             const currentHeader = this.domain.gridStateInfo.selectedHeaderRow;
             if (currentHeader) {
-               const headerStillValid = this.domain.gridStateInfo.allSelectedRows.some(row => 
-                    this.compareRowKeys(row.rowKey, currentHeader.rowKey)
-                );
+                console.log('DEBUG_INITIATION_FIX: clientSideReconciliation - Checking header validity for:', currentHeader.rowKey);
+                console.log('DEBUG_INITIATION_FIX: clientSideReconciliation - allSelectedRows:', this.domain.gridStateInfo.allSelectedRows.map(row => row.rowKey));
+                
+               const headerStillValid = this.domain.gridStateInfo.allSelectedRows.some(row => {
+                    const matches = this.compareRowKeys(row.rowKey, currentHeader.rowKey);
+                    console.log('DEBUG_INITIATION_FIX: clientSideReconciliation - Comparing row.rowKey:', row.rowKey, 'with currentHeader.rowKey:', currentHeader.rowKey, 'matches:', matches);
+                    return matches;
+                });
+                
+                console.log('DEBUG_INITIATION_FIX: clientSideReconciliation - headerStillValid:', headerStillValid);
+                
                 if (!headerStillValid) {
-                    console.log('CLIENT-SIDE RECONCILIATION: Single selection header is invalid, finding previous record');
+                    console.log('DEBUG_INITIATION_FIX: SECOND CALL from clientSideReconciliation - Single selection header is invalid, finding previous record');
                     this.findAndSetPreviousRecord(currentHeader);
                 }
             }
         }
         
-        
-        
+        console.log('TIMING DEBUG: allSelectedRows AFTER filtering:', 
+            this.domain.gridStateInfo.allSelectedRows?.map(row => ({ 
+                key: row.rowKey, 
+                status: row.rowData?.inspStatus,
+                calStatus: row.rowData?.calStatus,
+                pmStatus: row.rowData?.pmStatus
+            })));
+        console.log('TIMING DEBUG: clientSideReconciliation completed at:', new Date().toISOString());
     }
 
     // Helper method to get record status
