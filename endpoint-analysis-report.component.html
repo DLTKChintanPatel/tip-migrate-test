@@ -1,0 +1,177 @@
+<!-- Endpoint Analysis Report Component Template -->
+<div class="endpoint-analysis-report-container">
+    <div class="report-header">
+        <h2 class="report-title">
+            <i class="fa fa-chart-line"></i>
+            Endpoint Analysis Report Generator
+        </h2>
+        <p class="report-description">
+            Generate comprehensive Excel reports analyzing endpoint inventory, service layer usage, 
+            DAO patterns, and security risk assessments for stakeholder review.
+        </p>
+    </div>
+
+    <!-- Report Statistics Dashboard -->
+    <div class="stats-dashboard">
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa fa-plug"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ reportStats.totalEndpoints }}</div>
+                    <div class="stat-label">Total Endpoints</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa fa-cogs"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ reportStats.totalServices }}</div>
+                    <div class="stat-label">Service Classes</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa fa-database"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ reportStats.totalDAOs }}</div>
+                    <div class="stat-label">DAO Classes</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa fa-layer-group"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ reportStats.totalCategories }}</div>
+                    <div class="stat-label">Usage Categories</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card risk-critical">
+                <div class="stat-icon">
+                    <i class="fa fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ reportStats.criticalRiskEndpoints }}</div>
+                    <div class="stat-label">Critical Risk</div>
+                </div>
+            </div>
+            
+            <div class="stat-card risk-high">
+                <div class="stat-icon">
+                    <i class="fa fa-exclamation-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ reportStats.highRiskEndpoints }}</div>
+                    <div class="stat-label">High Risk</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Generation Section -->
+    <div class="generation-section">
+        <div class="generation-card">
+            <h3 class="generation-title">
+                <i class="fa fa-file-excel"></i>
+                Generate Excel Report
+            </h3>
+            
+            <div class="report-features">
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <i class="fa fa-check-circle text-success"></i>
+                        <span>Sheet 1: Endpoint Inventory with URLs, controllers, and risk assessment</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa fa-check-circle text-success"></i>
+                        <span>Sheet 2: Service Layer Usage with dependencies and complexity analysis</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa fa-check-circle text-success"></i>
+                        <span>Sheet 3: DAO Layer Usage with database operations and entity mapping</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa fa-check-circle text-success"></i>
+                        <span>Sheet 4: Usage Categories with risk assessment and recommendations</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa fa-check-circle text-success"></i>
+                        <span>Cross-referenced data linking and sortable/filterable columns</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="progress-section" *ngIf="isGenerating">
+                <div class="progress-status">
+                    <div class="spinner">
+                        <i class="fa fa-spinner fa-spin"></i>
+                    </div>
+                    <span class="progress-text">{{ generationProgress }}</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-section">
+                <button 
+                    class="btn btn-primary btn-generate"
+                    [disabled]="isGenerating"
+                    (click)="generateReport()">
+                    <i class="fa" [class.fa-file-excel]="!isGenerating" [class.fa-spinner]="isGenerating" [class.fa-spin]="isGenerating"></i>
+                    <span *ngIf="!isGenerating">Generate Excel Report</span>
+                    <span *ngIf="isGenerating">Generating...</span>
+                </button>
+                
+                <div class="help-text">
+                    <i class="fa fa-info-circle"></i>
+                    Report will be saved as: <code>{{ currentUser?.loginId || 'user' }}_endpoints_analysis_YYYYMMDD_HHMMSS.xlsx</code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Contents Preview -->
+    <div class="contents-preview">
+        <div class="preview-card">
+            <h3 class="preview-title">
+                <i class="fa fa-eye"></i>
+                Report Contents Preview
+            </h3>
+            
+            <div class="preview-tabs">
+                <div class="tab-content">
+                    <div class="sheet-preview">
+                        <h4>Sheet 1: Endpoint Inventory</h4>
+                        <p>Comprehensive listing of all API endpoints with URL patterns, HTTP methods, 
+                           associated controllers, authentication requirements, and security risk levels.</p>
+                        
+                        <h4>Sheet 2: Service Layer Usage</h4>
+                        <p>Analysis of TypeScript service classes including endpoint counts, dependencies, 
+                           component usage, and complexity metrics for architectural review.</p>
+                        
+                        <h4>Sheet 3: DAO Layer Usage</h4>
+                        <p>Database access object patterns showing table entities, CRUD operations, 
+                           Hibernate query counts, and service layer integration points.</p>
+                        
+                        <h4>Sheet 4: Usage Categories</h4>
+                        <p>Security-focused categorization with risk assessments, threat analysis, 
+                           and detailed recommendations for each category of endpoints.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+{
+  "name": "endpoint-analysis-report-generator",
+  "version": "1.0.0",
+  "description": "Excel report generator for TIP endpoint analysis",
+  "dependencies": {
+    "xlsx": "^0.18.5",
+    "@types/xlsx": "^0.0.36"
+  },
+  "devDependencies": {
+    "@angular/core": "^15.0.0",
+    "@angular/common": "^15.0.0",
+    "@angular/forms": "^15.0.0",
+    "@angular/router": "^15.0.0",
+    "typescript": "^4.8.0",
+    "devextreme": "^22.2.0",
+    "devextreme-angular": "^22.2.0"
+  },
+  "installationNotes": "Add the following dependency to the main TIP application package.json file:",
+  "requiredInstallation": [
+    "npm install xlsx@^0.18.5",
+    "npm install @types/xlsx@^0.0.36"
+  ]
+}
