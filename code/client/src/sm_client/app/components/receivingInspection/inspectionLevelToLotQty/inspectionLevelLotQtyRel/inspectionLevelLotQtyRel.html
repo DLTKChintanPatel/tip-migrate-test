@@ -8,7 +8,7 @@
                         (click)="createNew()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button id='inspectionLevelLotQtyRelButton2' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!domain.currentSelectedRecord || isEmptyObject(domain.currentSelectedRecord) || domain.relationDataEdited  || domain.isScreenReadOnly || currentSelectedRecord.tipDefault == 'T')"
+                    <button id='inspectionLevelLotQtyRelButton2' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!currentSelectedRecord || isEmptyObject(currentSelectedRecord) || domain.relationDataEdited || domain.isScreenReadOnly || currentSelectedRecord.tipDefault == 'T' || domain.inspectionLevelLotQtyRelGridData.length == 0)"
                         (click)="openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>

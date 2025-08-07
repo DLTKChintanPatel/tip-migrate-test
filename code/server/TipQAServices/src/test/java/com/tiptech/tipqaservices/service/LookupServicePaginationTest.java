@@ -4,6 +4,7 @@ import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.ArgumentMatchers.*;
 import static org.assertj.core.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -19,6 +20,8 @@ import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqadatamodel.dao.*;
 import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaservices.service.BusinessUnitService;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 
 import java.util.*;
 
@@ -44,6 +47,12 @@ class LookupServicePaginationTest extends BaseServiceTest {
     @Mock
     private UserInfo userInfo;
     
+    @Mock
+    private BusinessUnitDAO businessUnitDao;
+    
+    @Mock
+    private BusinessUnitService businessUnitService;
+    
     @InjectMocks
     private LookupService lookupService;
 
@@ -53,6 +62,12 @@ class LookupServicePaginationTest extends BaseServiceTest {
         lenient().when(userInfo.getBusinessUnit()).thenReturn("TEST_BU");
         lenient().when(userInfo.getRestrictCustomer()).thenReturn(null);
         // Removed getSupplierSiteCode() - method does not exist
+        
+        // Setup enhanced test mocks
+        GBusinessUnit gBusinessUnit = createMockGBusinessUnit();
+        List<String> businessUnits = Arrays.asList("BU1", "BU2");
+        lenient().when(businessUnitDao.getGBusinessUnit(anyString())).thenReturn(gBusinessUnit);
+        lenient().when(businessUnitService.getBusinessUnitList(anyString())).thenReturn(businessUnits);
     }
 
     @Nested
@@ -161,4 +176,165 @@ class LookupServicePaginationTest extends BaseServiceTest {
     // Note: Complex DAO mocking removed due to method signature mismatches
     // The actual DAO methods require different parameter lists than test expectations
     // This simplified version tests service construction and DTO behavior instead
+
+    @Nested
+    @DisplayName("getPoNumberPerModuleWithPagination Tests")
+    class GetPoNumberPerModuleWithPaginationTests {
+
+        @Test
+        @DisplayName("should return paginated response with total count when data exists")
+        void shouldReturnPaginatedResponseWithTotalCountWhenDataExists() {
+            // Arrange
+            FindFormPoListRequestDTO requestDTO = createMockRequest();
+            List<String> businessUnits = Arrays.asList("BU1", "BU2");
+            Map<Long, List<RiPoLineItemDTO>> daoResult = createMockDAOResult(50L, 2);
+            when(poLineItemDAO.getPoNumberPerModuleWithPagination(eq(businessUnits), eq(requestDTO), anyBoolean()))
+                .thenReturn(daoResult);
+
+            // Act
+            FindFormPoListResponseDTO result = lookupService.getPoNumberPerModuleWithPagination(requestDTO);
+
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getTotalCount()).isEqualTo(50L);
+            assertThat(result.getPoLineItemList()).hasSize(2);
+            assertThat(result.getPoLineItemList().get(0).getPoNumber()).isEqualTo("PO001");
+            assertThat(result.getPoLineItemList().get(1).getPoNumber()).isEqualTo("PO002");
+            
+            verify(businessUnitDao).getGBusinessUnit(requestDTO.getBusinessUnit());
+            verify(businessUnitService).getBusinessUnitList(requestDTO.getBusinessUnit());
+            verify(poLineItemDAO).getPoNumberPerModuleWithPagination(businessUnits, requestDTO, false);
+        }
+
+        @Test
+        @DisplayName("should return empty response when no data exists")
+        void shouldReturnEmptyResponseWhenNoDataExists() {
+            // Arrange
+            FindFormPoListRequestDTO requestDTO = createMockRequest();
+            List<String> businessUnits = Arrays.asList("BU1", "BU2");
+            Map<Long, List<RiPoLineItemDTO>> daoResult = createMockDAOResult(0L, 0);
+            when(poLineItemDAO.getPoNumberPerModuleWithPagination(eq(businessUnits), eq(requestDTO), anyBoolean()))
+                .thenReturn(daoResult);
+
+            // Act
+            FindFormPoListResponseDTO result = lookupService.getPoNumberPerModuleWithPagination(requestDTO);
+
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getTotalCount()).isEqualTo(0L);
+            assertThat(result.getPoLineItemList()).isEmpty();
+            
+            verify(poLineItemDAO).getPoNumberPerModuleWithPagination(businessUnits, requestDTO, false);
+        }
+
+        @Test
+        @DisplayName("should handle activeBySiteCode when GBusinessUnit has activate supplier by site code")
+        void shouldHandleActiveBySiteCodeWhenGBusinessUnitHasActivateSupplierBySiteCode() {
+            // Arrange
+            FindFormPoListRequestDTO requestDTO = createMockRequest();
+            List<String> businessUnits = Arrays.asList("BU1", "BU2");
+            GBusinessUnit gBusinessUnit = createMockGBusinessUnit();
+            gBusinessUnit.setActivateSupplierBySiteCode("T");
+            when(businessUnitDao.getGBusinessUnit(anyString())).thenReturn(gBusinessUnit);
+            
+            Map<Long, List<RiPoLineItemDTO>> daoResult = createMockDAOResult(25L, 1);
+            when(poLineItemDAO.getPoNumberPerModuleWithPagination(eq(businessUnits), eq(requestDTO), eq(true)))
+                .thenReturn(daoResult);
+
+            // Act
+            FindFormPoListResponseDTO result = lookupService.getPoNumberPerModuleWithPagination(requestDTO);
+
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getTotalCount()).isEqualTo(25L);
+            
+            verify(poLineItemDAO).getPoNumberPerModuleWithPagination(businessUnits, requestDTO, true);
+        }
+
+        @Test
+        @DisplayName("should handle null GBusinessUnit gracefully")
+        void shouldHandleNullGBusinessUnitGracefully() {
+            // Arrange
+            FindFormPoListRequestDTO requestDTO = createMockRequest();
+            List<String> businessUnits = Arrays.asList("BU1", "BU2");
+            when(businessUnitDao.getGBusinessUnit(anyString())).thenReturn(null);
+            
+            Map<Long, List<RiPoLineItemDTO>> daoResult = createMockDAOResult(10L, 1);
+            when(poLineItemDAO.getPoNumberPerModuleWithPagination(eq(businessUnits), eq(requestDTO), eq(false)))
+                .thenReturn(daoResult);
+
+            // Act
+            FindFormPoListResponseDTO result = lookupService.getPoNumberPerModuleWithPagination(requestDTO);
+
+            // Assert
+            assertThat(result).isNotNull();
+            assertThat(result.getTotalCount()).isEqualTo(10L);
+            
+            verify(poLineItemDAO).getPoNumberPerModuleWithPagination(businessUnits, requestDTO, false);
+        }
+
+        @Test
+        @DisplayName("should handle exception from business unit service")
+        void shouldHandleExceptionFromBusinessUnitService() {
+            // Arrange
+            FindFormPoListRequestDTO requestDTO = createMockRequest();
+            when(businessUnitService.getBusinessUnitList(anyString())).thenThrow(new RuntimeException("Business unit error"));
+
+            // Act & Assert
+            assertThrows(RuntimeException.class, () -> {
+                lookupService.getPoNumberPerModuleWithPagination(requestDTO);
+            });
+        }
+
+        @Test
+        @DisplayName("should handle null request parameter")
+        void shouldHandleNullRequestParameter() {
+            // Act & Assert
+            assertThrows(NullPointerException.class, () -> {
+                lookupService.getPoNumberPerModuleWithPagination(null);
+            });
+        }
+    }
+
+    // Helper methods for enhanced tests
+    private FindFormPoListRequestDTO createMockRequest() {
+        FindFormPoListRequestDTO request = new FindFormPoListRequestDTO();
+        request.setBusinessUnit("TEST_BU");
+        request.setExportingData(false);
+        request.setRequireTotalCount(true);
+        return request;
+    }
+
+    private GBusinessUnit createMockGBusinessUnit() {
+        GBusinessUnit gbu = new GBusinessUnit();
+        gbu.setBusinessUnit("TEST_BU");
+        gbu.setActivateSupplierBySiteCode("F");
+        return gbu;
+    }
+
+    private Map<Long, List<RiPoLineItemDTO>> createMockDAOResult(Long totalCount, int itemCount) {
+        Map<Long, List<RiPoLineItemDTO>> result = new HashMap<>();
+        result.put(totalCount, createMockPoLineItemList(itemCount));
+        return result;
+    }
+
+    private List<RiPoLineItemDTO> createMockPoLineItemList(int count) {
+        List<RiPoLineItemDTO> items = new ArrayList<>();
+        for (int i = 1; i <= count; i++) {
+            RiPoLineItemDTO item = new RiPoLineItemDTO();
+            item.setPoNumber("PO" + String.format("%03d", i));
+            item.setReleaseNum((long) i);
+            item.setPoLine((long) i);
+            item.setPartNumber("PART" + String.format("%03d", i));
+            item.setSupplier("SUPPLIER" + String.format("%03d", i));
+            item.setRouteCode("ROUTE" + String.format("%03d", i));
+            item.setBusinessUnit("BU" + i);
+            item.setCommodity("COMM" + String.format("%03d", i));
+            item.setPartGroup("GROUP" + String.format("%03d", i));
+            item.setSiteCode("SITE" + String.format("%03d", i));
+            item.setPartRevision("REV" + String.format("%03d", i));
+            items.add(item);
+        }
+        return items;
+    }
 }
