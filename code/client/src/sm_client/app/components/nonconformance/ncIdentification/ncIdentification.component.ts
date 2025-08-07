@@ -1015,7 +1015,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     saveNcDataToDb(cleanup?: boolean): void {
-        this.checkWOMatchedWithNCTraceability().then(() => {
+        this.checkWoPnMatchedWithNCTraceability().then(() => {
             this.validateNcWorkFlowHoldStatus(this.ncRecord, this.serialMasterList).then(() => {
                 TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                     if (this.domain.isNcCreating || this.domain.isNcUpdating || cleanup || !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
@@ -8042,35 +8042,115 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.dmWhereUsedDataChanged = true;
     }
 
-    workOrderMatchedWithNCTraceability(workOrderIsSerialized: boolean): boolean {
-        if (this.serialMasterList && this.serialMasterList.length > 0) {
-            return workOrderIsSerialized ? true : false;
-        } 
-        return workOrderIsSerialized ? false : true;
-    }
-
-    checkWOMatchedWithNCTraceability(): Promise<void> {
+    workOrderMatchedWithNCTraceability(): Promise<boolean> {
         if (!isNullOrEmpty(this.ncRecord.workOrder)) {
             let params = {
                 "workOrder":    this.ncRecord.workOrder,
                 "businessUnit": this.userData.businessUnit,
             };
+
             return firstValueFrom(this.tipSharedService.angularDataService.findSerialAssignList(params)).then(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return Promise.reject();
+                    return false;
                 } else {
                     let workOrderIsSerialized = data.serialAssignList.length > 0 ? true : false;
-                    if (this.ncRecord.workOrder && !this.workOrderMatchedWithNCTraceability(workOrderIsSerialized)) {
-                        let warningMessage = this.getVariMessage("WORK_ORDER_TRACEABILITY_NOT_MATCHED_WITH_BASE_NC_TRACEABILITY");
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        return Promise.reject();
+                    if (this.serialMasterList && this.serialMasterList.length > 0) {
+                        return workOrderIsSerialized ? true : false;
                     } 
-                    return Promise.resolve()
+                    return workOrderIsSerialized ? false : true;
                 }
             }); 
         } else {
+            return Promise.resolve(true);
+        }   
+    }
+
+    itemMasterMatchedWithNCTraceability(): boolean {
+        if (this.partInfo && this.partInfo.isValid) {
+            let itemMasterIsSerialized: boolean = this.itemMasterRequiresTraceability();
+            if (this.serialMasterList && this.serialMasterList.length > 0) {
+                return itemMasterIsSerialized ? true : false;
+            } 
+            return itemMasterIsSerialized ? false : true;
+        } else {
+            return true;
+        }
+    }
+
+    itemMasterRequiresTraceability(): boolean {
+        if (this.partInfo && this.partInfo.isValid) {
+            return this.partInfo.traceByLotCode == 'T' || 
+                   this.partInfo.traceByDateCode == 'T' || 
+                   this.partInfo.traceByHeatCode == 'T' || 
+                   this.partInfo.traceBySerialNumber == 'T';
+        }
+        return false;
+    }
+
+    receiverMatchedWithNCTraceability(): Promise<boolean> {
+        if (!isNullOrEmpty(this.ncRecord.ncRecNum)) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "receiverNum": this.ncRecord.ncRecNum,
+                "isSerialized": true,
+                "isLotControlled": true,
+                "isLotAndSerialized": true
+            };
+            return firstValueFrom(this.tipSharedService.angularDataService.getReceiverTracebility(params)).then(response => {
+                let data = response.body;
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else {
+                    let receiverHasTraceability = data.receiverTraceabilityList && data.receiverTraceabilityList.length > 0;
+                    if (this.serialMasterList && this.serialMasterList.length > 0) {
+                        return receiverHasTraceability ? true : false;
+                    }
+                    return receiverHasTraceability ? false : true;
+                }
+            });
+        } else {
+            return Promise.resolve(true);
+        }
+    }
+
+    checkWoPnMatchedWithNCTraceability(): Promise<void> {
+        if (this.domain.ncType.invokeTraceControl == 'N') {
             return Promise.resolve();
+        }
+
+        return this.workOrderMatchedWithNCTraceability().then(woMatched => {
+            if (!woMatched) {
+                return this.handleTraceabilityMismatch();
+            }
+
+            return this.receiverMatchedWithNCTraceability().then(receiverMatched => {
+                if (!receiverMatched) {
+                    return this.handleTraceabilityMismatch();
+                }
+
+                if (!this.itemMasterMatchedWithNCTraceability()) {
+                    return this.handleTraceabilityMismatch();
+                }
+
+                return Promise.resolve();
+            });
+        });
+    }
+
+    handleTraceabilityMismatch(): Promise<void> {
+        if (this.domain.ncType.invokeTraceControl == 'M') {
+            return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NCTYPE_INVOKE_TRACE_CONTROL_SOFT"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    return Promise.resolve();
+                } else {
+                    return Promise.reject();
+                }
+            });
+        } else {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NCTYPE_INVOKE_TRACE_CONTROL_HARD"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return Promise.reject();
         }
     }
 
