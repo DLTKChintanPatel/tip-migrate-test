@@ -290,7 +290,19 @@ export class GtProcessCommonController extends BaseComponentController {
                 }
                 
                 // Update allSelectedRows to keep status in sync
-                this.updateAllSelectedRowsStatus(this.generateCurrentRecordKey(this.domain.gtSelectRow), this.domain.gtSelectRow);
+                // CRITICAL FIX: Use query context to determine OLD key format instead of NEW record state
+                const identifierKey = this.getKeyBasedOnCurrentQueryContext();
+                console.log('DEBUG_INITIATION_FIX: About to update allSelectedRows with:');
+                console.log('DEBUG_INITIATION_FIX: - Record state:', {
+                    toolNum: this.domain.gtSelectRow.toolNum,
+                    gtsn: this.domain.gtSelectRow.gtsn,
+                    inspStatus: this.domain.gtSelectRow.inspStatus,
+                    pmStatus: this.domain.gtSelectRow.pmStatus,
+                    pmType: this.domain.gtSelectRow.pmType
+                });
+                console.log('DEBUG_INITIATION_FIX: - Using query context key:', identifierKey);
+               console.log('DEBUG_INITIATION_FIX: - Current query keyExpr should be:', this.getDynamicKeyConfiguration());
+                this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow);
                 
                 // if (data.toolCriteria.length > 0) {
                 //     this.reloadData(data.toolCriteria[0]);
@@ -860,7 +872,10 @@ export class GtProcessCommonController extends BaseComponentController {
                             revertedRecord.pmStatus = "W";
                         }
                         
-                        this.updateAllSelectedRowsStatus(this.generateCurrentRecordKey(this.domain.gtSelectRow), revertedRecord);
+                        // Use query context key instead of generateCurrentRecordKey to find record with OLD key
+                        const identifierKey = this.getKeyBasedOnCurrentQueryContext();
+                        console.log('DEBUG_INITIATION_FIX: Revert - Using query context key:', identifierKey);
+                        this.updateAllSelectedRowsStatus(identifierKey, revertedRecord);
                         
                         // this.domain.gtSelectRow.inspStatus = "W";
                         // this.domain.gtSelectRow.gtsn = "";
@@ -1237,30 +1252,71 @@ export class GtProcessCommonController extends BaseComponentController {
         });
     }
 
+    /**
+     * Get the key property name that should be used based on current query context
+     * This determines what key format records should have in allSelectedRows
+     */
+    protected getKeyBasedOnCurrentQueryContext(): string {
+        const currentStatus = this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus;
+        
+        console.log('DEBUG_INITIATION_FIX: getKeyBasedOnCurrentQueryContext - processChoice:', this.domain.processChoice, 'currentStatus:', currentStatus);
+        
+        if (currentStatus === 'W') {
+            // Currently querying waiting records
+            if (this.domain.processChoice === 'P') {
+                console.log('DEBUG_INITIATION_FIX: getKeyBasedOnCurrentQueryContext - Waiting PM, using gtPmSn from record:', this.domain.gtSelectRow.gtPmSn);
+                return this.domain.gtSelectRow.gtPmSn;
+            } else {
+                console.log('DEBUG_INITIATION_FIX: getKeyBasedOnCurrentQueryContext - Waiting Calibration, using toolNum from record:', this.domain.gtSelectRow.toolNum);
+                return this.domain.gtSelectRow.toolNum;
+            }
+        } else {
+            // Currently querying started/completed records  
+            console.log('DEBUG_INITIATION_FIX: getKeyBasedOnCurrentQueryContext - Started/Completed, using gtsn from record:', this.domain.gtSelectRow.gtsn);
+            return this.domain.gtSelectRow.gtsn;
+        }
+    }
+
     // CLIENT-SIDE RECONCILIATION: Update status in allSelectedRows when record status changes
     // PHASE 3.2: Enhanced with composite key support - updated method signature
     updateAllSelectedRowsStatus(identifierKey: string | any[], updatedRecord: any): void {
+        console.log('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - Starting with identifierKey:', identifierKey);
+        console.log('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - allSelectedRows before update:', 
+            this.domain.gridStateInfo?.allSelectedRows?.map(row => ({key: row.rowKey, status: row.rowData?.inspStatus})));
+        
         if (this.domain.gridStateInfo?.allSelectedRows) {
             // Use the provided identifierKey to find the record in allSelectedRows
-            const selectedRowIndex = this.domain.gridStateInfo.allSelectedRows.findIndex(row => 
-                this.compareRowKeys(row.rowKey, identifierKey)
-            );
+            const selectedRowIndex = this.domain.gridStateInfo.allSelectedRows.findIndex(row => {
+                const matches = this.compareRowKeys(row.rowKey, identifierKey);
+                console.log('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - Comparing row.rowKey:', row.rowKey, 'with identifierKey:', identifierKey, 'matches:', matches);
+                return matches;
+            });
+            
+            console.log('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - Found selectedRowIndex:', selectedRowIndex);
             
             if (selectedRowIndex !== -1) {
                 // Update the rowData with new status information  
                 this.domain.gridStateInfo.allSelectedRows[selectedRowIndex].rowData = { ...updatedRecord };
                 
-                // Generate the new key from the updated record (important for status transitions like W→S)
-                const newRecordKey = this.generateCurrentRecordKey(updatedRecord);
-                this.domain.gridStateInfo.allSelectedRows[selectedRowIndex].rowKey = newRecordKey;
+                // COMMENTED OUT: This line breaks started calibration single selection by changing rowKey 
+                // from toolNum to gtsn, but clientSideReconciliation expects keys in current query context format.
+                // The rowKey should remain in the format that matches the current query (toolNum for started records)
+                // while only the rowData gets updated with new status information.
+                // const newRecordKey = this.generateCurrentRecordKey(updatedRecord);
+                // this.domain.gridStateInfo.allSelectedRows[selectedRowIndex].rowKey = newRecordKey;
                 
-                console.log('CLIENT-SIDE RECONCILIATION: Updated allSelectedRows status for record:', 
-                    this.keyToString(identifierKey), '→', this.keyToString(newRecordKey), 'status:', updatedRecord.inspStatus);
+                console.log('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - Successfully updated record:', 
+                    this.keyToString(identifierKey), 'status:', updatedRecord.inspStatus);
             } else {
-                console.warn('CLIENT-SIDE RECONCILIATION: Could not find selected row with key:', 
+                console.warn('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - Could not find selected row with key:', 
                     this.keyToString(identifierKey), 'in allSelectedRows');
             }
+        } else {
+            console.warn('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - No allSelectedRows found in gridStateInfo');
         }
+        
+        console.log('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - allSelectedRows after update:', 
+            this.domain.gridStateInfo?.allSelectedRows?.map(row => ({key: row.rowKey, status: row.rowData?.inspStatus})));
     }
 
     // PHASE 3.1: Composite Key-Aware Comparison Utilities
@@ -1294,27 +1350,43 @@ export class GtProcessCommonController extends BaseComponentController {
      * @returns Single value or composite array key
      */
     protected generateCurrentRecordKey(record: any): any {
-        if (!record) return null;
+        if (!record) {
+            console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Record is null/undefined');
+            return null;
+        }
         
         try {
+            console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Input record state:', {
+                inspStatus: record.inspStatus,
+                pmStatus: record.pmStatus,
+                pmType: record.pmType,
+                toolNum: record.toolNum,
+                gtsn: record.gtsn,
+                gtPmSn: record.gtPmSn
+            });
+            
             // Use the existing dynamic key configuration from gtProcessList
             if (record.inspStatus === 'S' || record.inspStatus === 'C') {
+                console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Record is Started/Completed, using gtsn:', record.gtsn);
                 return record.gtsn;
             }
             if (record.inspStatus === 'W') {
                 if (record.pmType && !isNullOrEmpty(record.pmType)) {
                     // PHASE 3.2: Using GT_PM_SN as unique key for waiting PM records
+                    console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Record is Waiting PM, using gtPmSn:', record.gtPmSn);
                     return record.gtPmSn;
                     
                     // COMPOSITE KEY LOGIC - PRESERVED FOR FUTURE TESTING - COMMENTED OUT
                     // return [record.toolNum, record.pmType];
                 } else {
+                    console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Record is Waiting Calibration, using toolNum:', record.toolNum);
                     return record.toolNum;
                 }
             }
+            console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Fallback case, using toolNum || gtsn:', record.toolNum || record.gtsn);
             return record.toolNum || record.gtsn;
         } catch (error) {
-            console.error('GT PROCESS: Error generating record key:', error);
+            console.error('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Error generating record key:', error);
             return record.toolNum || record.gtsn;
         }
     }
@@ -1339,5 +1411,24 @@ export class GtProcessCommonController extends BaseComponentController {
             return `[${key.join(', ')}]`;
         }
         return String(key);
+    }
+
+    getDynamicKeyConfiguration(): string | string[] {
+        const currentStatus = this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus;
+        
+        if (currentStatus === 'W') { // Waiting status
+            if (this.domain.processChoice === 'P') { // PM process
+                // PHASE 3.2: Using GT_PM_SN as unique key for waiting PM records
+                // GT_PM_SN is auto-generated unique identifier for each PM record
+                return "gtPmSn"; 
+                
+                // COMPOSITE KEY LOGIC - PRESERVED FOR FUTURE TESTING - COMMENTED OUT
+                // return ["toolNum", "pmType"]; // Composite key for PM (same tool, different PM types)
+            } else { // Calibration process  
+                return "toolNum"; // Single key for Calibration
+            }
+        } else { // Started/Completed status
+            return "gtsn"; // Single key for Started/Completed records
+        }
     }
 }

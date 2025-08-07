@@ -908,7 +908,10 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                     }
                     
                     // Update allSelectedRows to keep cross-page selection data synchronized
-                    this.updateAllSelectedRowsStatus(this.generateCurrentRecordKey(this.domain.gtSelectRow), this.domain.gtSelectRow);
+                    // Use query context key instead of generateCurrentRecordKey to find record with OLD key
+                    const identifierKey = this.getKeyBasedOnCurrentQueryContext();
+                    console.log('DEBUG_INITIATION_FIX: Completion - Using query context key:', identifierKey);
+                    this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow);
                 }
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     this.unlockRecord(this.domain.gtSelectRow.gtsn);
