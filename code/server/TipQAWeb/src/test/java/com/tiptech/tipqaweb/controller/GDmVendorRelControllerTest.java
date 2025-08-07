@@ -1,11 +1,15 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqadatamodel.domain.*;
-import com.tiptech.tipqadatamodel.dto.*;
-import com.tiptech.tipqadatamodel.util.*;
-import com.tiptech.tipqaservices.dto.*;
-import com.tiptech.tipqaservices.service.*;
+import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
+import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestFromSmDTO;
+import com.tiptech.tipqadatamodel.dto.GDmVendorRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.service.GDmVendorRelService;
 import com.tiptech.tipqaweb.test.BaseControllerTest;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -20,17 +24,23 @@ import org.springframework.http.converter.json.MappingJackson2HttpMessageConvert
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import jakarta.servlet.http.HttpSession;
-import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 
-import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.lenient;
+import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.mockito.MockedStatic;
 
 /**
