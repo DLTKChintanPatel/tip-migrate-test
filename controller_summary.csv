@@ -1,0 +1,1040 @@
+Controller_Name,File_Path,Base_Mapping,Total_Endpoints,High_Risk_Endpoints,Risk_Percentage
+AuditController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\AuditController.java,", method = RequestMethod.PUT)
+    public @ResponseBody AuditIdentificationResponseDTO getAuditIdentification(@RequestBody AuditIdentificationRequestDTO req){
+        AuditIdentificationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",69,62,89.9%
+CriteriaController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\CriteriaController.java,", method = RequestMethod.PUT)
+    public CommonCriteriaLookupResponseDTO commonCriteriaLookup(@RequestBody CommonCriteriaLookupRequestDTO request) {
+        CommonCriteriaLookupResponseDTO response = null;
+        //This end-point is not being called from front-end
+        try {
+            if (request != null && request.validate()) {
+                //CommonCriteriaLookupResponseDTO response = criteriaService.lookupCommonCriteria(request);
+                response = criteriaService.lookupCommonCriteria(request);
+            }
+        } catch (Exception e) {
+            //System.out.println(request.toString());
+            logger.error(e.getMessage(), e);
+            //CommonCriteriaLookupResponseDTO response = new CommonCriteriaLookupResponseDTO();
+            response = new CommonCriteriaLookupResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = ",12,12,100.0%
+LookUpController,code\server\TipQAWeb\src\main\java\com\tiptech\api\common\LookUpController.java,", method = RequestMethod.PUT)
+    public FindFormNCResponseDTO getNonconformanceList(@RequestBody FindFormNCRequestDTO req) {
+        FindFormNCResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getNonconformanceList(req);
+            }
+
+
+        } catch (Exception e) {
+            logger.error(",3,3,100.0%
+ApplicationHealthController,code\server\TipQAWeb\src\main\java\com\tiptech\api\info\ApplicationHealthController.java,", method = RequestMethod.GET)
+    public @ResponseBody String getDbConnectionInfo() {
+        String response;
+        try {
+            response = ",0,0,0.0%
+VersionInfoController,code\server\TipQAWeb\src\main\java\com\tiptech\api\info\VersionInfoController.java,", method = RequestMethod.PUT)
+    public @ResponseBody VersionInfoResponse getVersionInfo(){
+        VersionInfoResponse response = new VersionInfoResponse();
+        String warPath = context.getRealPath(",0,0,0.0%
+IPInspectionController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\IPInspectionController.java,", method = RequestMethod.PUT)
+    public IpSetupDTO getIpSetup() {
+        IpSetupDTO response = null;
+        //this end-point is not being called from front-end
+        try {
+            response = inspectionService.getIpSetup();
+        } catch (Throwable th) {
+            logger.error(",78,66,84.6%
+OperationcodeController,code\server\TipQAWeb\src\main\java\com\tiptech\api\md\OperationcodeController.java,", method = RequestMethod.PUT)
+    public BaseDTO createOrUpdateOperationToCommonCriteria(@RequestBody OperationToCommonCriteriaRequestDTO request){
+        BaseDTO response = null;
+        Map menuAccessMap = userservice.getMenuAccessMapForApi(request.getLoginId(), request.getBusinessUnit());
+        String[] menuAccessMapValues = {",3,3,100.0%
+NonconformanceController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\NonconformanceController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    NonconformanceDTO createNonconformanceFromLinked(@RequestBody NonconformanceLinkedCreateRequestDTO aRequest) {
+        NonconformanceDTO response = null;
+        //This end-point is not being called from front end
+        try {
+                if (aRequest != null && aRequest.validate()) {
+                    response = nonconformanceService.createNcFromOtherModule(aRequest);
+                }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NonconformanceDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = ",117,96,82.1%
+CommoncodeMaintController,code\server\TipQAWeb\src\main\java\com\tiptech\api\receivinginspection\CommoncodeMaintController.java,", method = RequestMethod.PUT)
+    public ClauseCodeListResponseDTO listClauseCodes(@RequestBody ClauseCodeListRequestDTO req) {
+        ClauseCodeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = commonCodeMaintService.listClauseCodes(req);
+            }
+        } catch (Exception e) {
+            logger.error(",2,2,100.0%
+ReceivingInspectionCodeMaintenanceController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ReceivingInspectionCodeMaintenanceController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(@RequestBody RiCommonCritQueryRequestDTO aRequest) {
+        RiCommonCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",34,31,91.2%
+JwtTestController,code\server\TipQAWeb\src\main\java\com\tiptech\api\security\JwtTestController.java,", method = RequestMethod.PUT)
+    public BaseDTO tipqaLogin(@RequestBody JwtUser tokenRequest) throws Exception, Throwable {
+        BaseDTO response = new BaseDTO();
+        try {
+            JwtUser jwtUser = new JwtUser(tokenRequest.getLoginId(), tokenRequest.getExpirationDate());
+            PropertyUtil.getSystemPropertyObjectAsJSON(context.getRealPath(",1,0,0.0%
+LoginController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\LoginController.java,", method = RequestMethod.PUT)
+//    public UserLoginResponseDTO portalLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
+//        try {  //mob: Added HttpServletRequest to get client ipAddress
+//            userLoginRequestDTO.setRemoteHost(request.getRemoteHost());
+//            UserLoginResponseDTO resp = userService.login(userLoginRequestDTO, true, ",26,18,69.2%
+ShopFloorController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ShopFloorController.java,", method = RequestMethod.PUT)
+    public SFEWorkOrderListResponseDTO getWorkOrderList(@RequestBody QueryRequestDTO req) {
+        SFEWorkOrderListResponseDTO response;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",103,95,92.2%
+SpecificInstructionApiController,code\server\TipQAWeb\src\main\java\com\tiptech\api\sfe\SpecificInstructionApiController.java,", method = RequestMethod.PUT)
+    public SpecificInstructionQueryResponseDTO saveOrUpdateSpecificInstructionFromAPI(@RequestBody SaveSpecificInstructionApiRequestDTO request){
+        SpecificInstructionQueryResponseDTO response = null;
+        try {
+            if(request.validate()) {
+                response = shopFloorService.saveOrUpdateSpecificInstructionFromAPI(request);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new SpecificInstructionQueryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = ",2,2,100.0%
+WorkOrderController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\WorkOrderController.java,", method = RequestMethod.PUT)
+    public WorkOrderSerialsResponseDTO getWorkOrderSerials(@RequestBody WorkOrderRequestDTO woSerialsReqDTO, HttpServletRequest request) {
+        String workOrder = woSerialsReqDTO.getWorkOrder();
+        String businessUnit = woSerialsReqDTO.getBusinessUnit();
+        //this end-point is not being called from front-end
+        WorkOrderSerialsResponseDTO workOrderResponseDTO = null;
+        try {
+            workOrderResponseDTO = workOrderService.getWOSerials(workOrder, businessUnit);
+        } catch (Throwable th) {
+            workOrderResponseDTO = new WorkOrderSerialsResponseDTO();
+            workOrderResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            workOrderResponseDTO.setMessage(",41,39,95.1%
+TcmInventoryController,code\server\TipQAWeb\src\main\java\com\tiptech\api\tcminventory\TcmInventoryController.java,", method = RequestMethod.PUT)
+    public @ResponseBody TCMInventorySaveOrUpdateResponseDTO createInventoryRecord(@RequestBody TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
+        TCMInventorySaveOrUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                req.setFromAPI(true);
+                response = tcmInventoryMasterService.saveOrUpdateInventory(req, false);
+            }
+        } catch (Exception e) {
+            response = new TCMInventorySaveOrUpdateResponseDTO();
+            if (!(e instanceof TIPException)) {
+                logger.error(e.getMessage(), e);
+            }
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = ",5,4,80.0%
+DeviceApprovalController,code\server\TipQAWeb\src\main\java\com\tiptech\api\traceableconfiguration\DeviceApprovalController.java,/api/integration/DeviceApproval,0,0,0.0%
+AccessController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\AccessController.java,", method = RequestMethod.PUT)
+    public SecurityGroupListResponseDTO getSecurityGroupList(@RequestBody SecurityGroupListRequestDTO request) {
+        SecurityGroupListResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",41,16,39.0%
+AccountController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\AccountController.java,", method = RequestMethod.PUT)
+    public LoginIdQueryResponseDTO getLoginIdQueryResult(@RequestBody LoginIdQueryRequestDTO request) {
+        LoginIdQueryResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",33,32,97.0%
+AdvProductQualityController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\AdvProductQualityController.java,", method = RequestMethod.PUT)
+    public ApqListResponseDTO queryAPQList(@RequestBody QueryRequestDTO req) {
+        ApqListResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",28,28,100.0%
+ApprovalGroupController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ApprovalGroupController.java,", method = RequestMethod.PUT)
+    public ApprGroupsListResponseDTO getApprovalGroupsList(@RequestBody ApprGroupsRequestDTO req) {
+        ApprGroupsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",12,12,100.0%
+ApqTypeController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ApqTypeController.java,", method = RequestMethod.PUT)
+    public ApqTypeResponseDTO getApqTypeList(@RequestBody BaseRequestDTO request) {
+        ApqTypeResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",16,16,100.0%
+AssetManagementController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\AssetManagementController.java,", method = RequestMethod.PUT)
+    public LocationCodeResponseListDTO getLocationCodes(@RequestBody LocationCodeRequestDTO req) {
+        LocationCodeResponseListDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",13,8,61.5%
+AttachmentController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\AttachmentController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    List<AttachmentResponseDTO> getAttachmentList(@RequestBody AttachmentRequestDTO req) {
+        List<AttachmentResponseDTO> response = null;
+       //this end-point is being called from tip-attachment-bar-core
+        try {
+            if (req != null && req.validate()) {
+                return attachmentsService.getAttachmentList(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            //List<AttachmentResponseDTO> response = new ArrayList();
+            response = new ArrayList();
+            response.add(new AttachmentResponseDTO());
+            //response.get(0).setMessage(",9,1,11.1%
+AuditTrailController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\AuditTrailController.java,/getAuditTrail,0,0,0.0%
+BusinessUnitController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\BusinessUnitController.java,", method = RequestMethod.PUT)
+    public @ResponseBody BusinessUnitListResponseDTO getAllBusinessUnitList() {
+        BusinessUnitListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+CaTypeController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\CaTypeController.java,", method = RequestMethod.PUT)
+    public @ResponseBody CaTypeListResponseDTO getCaTypeList(@RequestBody CaTypeRequestDTO aRequest) {
+        CaTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+ChangeManagementController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ChangeManagementController.java,", method = RequestMethod.PUT)
+    public CmListResponseDTO queryCmList(@RequestBody QueryRequestDTO req) {
+        CmListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",30,30,100.0%
+CharManagementController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\CharManagementController.java,", method = RequestMethod.PUT)
+    public CharManagementSaveRequestDTO saveOrUpdateCharManagement(@RequestBody CharManagementSaveRequestDTO request) {
+        CharManagementSaveRequestDTO response = new CharManagementSaveRequestDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",10,9,90.0%
+CmTypeController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\CmTypeController.java,", method = RequestMethod.PUT)
+    public CmTypeListResponseDTO getCmTypeList(@RequestBody BaseRequestDTO request) {
+        CmTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",18,18,100.0%
+ComplaintHandlingController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ComplaintHandlingController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChCreateAndUpdateRequestDTO createOrUpdateNc(@RequestBody ChCreateAndUpdateRequestDTO req) {
+        ChCreateAndUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",84,83,98.8%
+ConditionalFormatController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ConditionalFormatController.java,", method = RequestMethod.PUT)
+    public ConditionalFormatListResultDTO getList(@RequestBody ConditionalFormatListRequestDTO request) {
+        ConditionalFormatListResultDTO response;
+        //This end-point is being called from tip-condition-format find-form
+        try {
+            response = conditionalFormatService.getList(request);
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new ConditionalFormatListResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = ",4,4,100.0%
+ConfigurationController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ConfigurationController.java,", method = RequestMethod.PUT)
+    public CapabilityCodesListResponseDTO getCapabilityCodeList(@RequestBody CodeRequestDTO req) {
+        CapabilityCodesListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",25,25,100.0%
+CorrectiveActionController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\CorrectiveActionController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    CaListResponseDTO queryCAList(@RequestBody QueryRequestDTO req) {
+        CaListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",87,87,100.0%
+CustomDataCaptureController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\CustomDataCaptureController.java,", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementActivationResponseDTO getActivationStatus(@RequestBody CustomElementActivationRequestDTO request){
+        CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
+        //this end-point is not being called from front-end
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getActivationStatus(request);
+            }
+        } catch (Exception e) {
+            response = new CustomElementActivationResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = ",36,36,100.0%
+CustomerController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\CustomerController.java,", method = RequestMethod.PUT)
+    public @ResponseBody CustomerResponseDTO getCustomer(@RequestBody CustomerRequestDTO req){
+        CustomerResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",14,14,100.0%
+DashboardController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\DashboardController.java,", method = RequestMethod.PUT)
+    public @ResponseBody List<DashboardResponseDTO> getDatasets() {
+        List<DashboardResponseDTO> queries = Lists.newArrayList();
+        try {
+//            if(((JsonNode)httpSession.getAttribute(",10,0,0.0%
+DbUtilitiesController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\DbUtilitiesController.java,", method = RequestMethod.PUT)
+    public DbUtilitiesDbInfoDTO getDbInfo() {
+        DbUtilitiesDbInfoDTO response = null;
+        //this end-point is not being called from front-end
+        try {
+            response = dbUtilitiesService.getDbInfo();
+        } catch (Throwable th) {
+            logger.error(",1,0,0.0%
+DMCategoryController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\DMCategoryController.java,", method = RequestMethod.PUT)
+    public DMCategoryListResponseDTO getDmCategory(@RequestBody DMCategoryRequestDTO req) {
+        DMCategoryListResponseDTO response = null;
+        //this end-point is being called from tip-dm-document-find-form
+        try {
+            if (req != null && req.validate()) {
+                response = dmCategoryService.getDmCategory(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new DMCategoryListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = ",6,6,100.0%
+DMDocumentController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\DMDocumentController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    DmDocumentListResultDTO getDmDocumentList(@RequestBody DMDocumentQueryRequestDTO req) {
+        //No key available Module DM Viewer
+        DmDocumentListResultDTO response = null;
+        List<DmDocumentResultDTO> resultList = null;
+        try {
+            if (req.validate()) {
+                response = new DmDocumentListResultDTO();
+                resultList = dmDocumentService.getDmDocumentList(req);
+                response.setResultList(resultList);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DmDocumentListResultDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = ",65,56,86.2%
+DmProcessReportController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\DmProcessReportController.java,", method = RequestMethod.PUT)
+    public DmProcessReportResponseDTO saveOrUpdateDmProcessReport(@RequestBody DmProcessReportRequestDTO request) throws Throwable {
+        DmProcessReportResponseDTO  response = new DmProcessReportResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",4,3,75.0%
+DmSubscriptionRelationController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\DmSubscriptionRelationController.java,", method = RequestMethod.PUT)
+    public ResultDTO saveOrUpdateDmSubscriptionRel(@RequestBody DmSubscriptionRelationRequestDTO request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        //this end-point is not being called from front-end
+        try {
+            response = dmSubscriptionRelationService.saveOrUpdateDmSubscriptionRel(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ResultDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = ",3,2,66.7%
+DmTaskCodeController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\DmTaskCodeController.java,", method = RequestMethod.PUT)
+    public DmTaskCodeResponseDTO getDMTaskCode(@RequestBody GTaskCodeRequestDTO req) {
+        DmTaskCodeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",2,2,100.0%
+EmailReportController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\EmailReportController.java,/emailReport,0,0,0.0%
+ExportLicenseController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ExportLicenseController.java,", method = RequestMethod.PUT )
+    public @ResponseBody ExportLicenseListDTO getExportLicenseQueryResult(@RequestBody ExportLicenseQueryRequestDTO req){
+        ExportLicenseListDTO response = new ExportLicenseListDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+FailureModeEffectsController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\FailureModeEffectsController.java,", method = RequestMethod.PUT)
+    public FmeListResponseDTO queryFMEList(@RequestBody QueryRequestDTO req) {
+        FmeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",29,29,100.0%
+FindPersonOrApprGrpController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\FindPersonOrApprGrpController.java,/findPersonOrApprGrp,1,1,100.0%
+FleetManagementReportController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\FleetManagementReportController.java,", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getMtbfReporting(@RequestBody MtbfReportingRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        HttpHeaders headers = new HttpHeaders();
+        byte[] contents = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",1,1,100.0%
+FmeTypeController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\FmeTypeController.java,", method = RequestMethod.PUT)
+    public FmeTypeResponseDTO getFmeTypeList(@RequestBody BaseRequestDTO request) {
+        FmeTypeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",19,19,100.0%
+FracasIdentifierController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\FracasIdentifierController.java,", method = RequestMethod.PUT)
+    public FracasIdentifierListResponseDTO getFracasIdentifierList(@RequestBody FracasIdentifierListRequestDTO req) {
+        FracasIdentifierListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",2,2,100.0%
+GageAndToolController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\GageAndToolController.java,", method = RequestMethod.PUT)
+    public @ResponseBody GtStockRoomListResponse getCustomer(@RequestBody BaseRequestDTO req){
+        GtStockRoomListResponse response = null;
+        //this end-point is being called from  generic component used in app.html (asset-type-stock-room-select)
+        try {
+                if (req != null && req.validate()) {
+                    response = gageAndToolService.getToolTypeToStockRoomLocation(req);
+                }
+        } catch (Throwable e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new GtStockRoomListResponse();
+            response.setMessage(",85,74,87.1%
+GDepartmentsController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\GDepartmentsController.java,", method = RequestMethod.PUT)
+    public ResultDTO updateGDepartments(@RequestBody GDepartmentsRequestDTO req) {
+        ResultDTO response = null;
+        //this end-point is not being called from front-end
+        try {
+            if(req != null && req.validate()) {
+                if (req.getGdepartmentsPk()== 0) {
+                    if (gDepartmentsDAO.checkGDepartNumber(req.getDeptNumber(), req.getBusinessUnit())!=null) {
+                            response.setMessage(",6,6,100.0%
+GDmCustomerRelController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\GDmCustomerRelController.java,", method = RequestMethod.PUT)
+    public ResultDTO saveOrUpdateGDmCustomerRel(@RequestBody GDmCustomerRelRequestDTO request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",3,2,66.7%
+GDmItemMasterController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\GDmItemMasterController.java,", method = RequestMethod.PUT)
+    public ResultDTO saveOrUpdateGDmItemMasterRel(@RequestBody GDmItemMasterRequestDTO request) throws Throwable {
+        ResultDTO response = new ResultDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",4,3,75.0%
+GDmVendorRelController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\GDmVendorRelController.java,", method = RequestMethod.PUT)
+    public GDmVendorRelResponseDTO saveOrUpdateGDmVendorRel(@RequestBody GDmVendorRelRequestDTO request) throws Throwable {
+        GDmVendorRelResponseDTO response = new GDmVendorRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",5,4,80.0%
+GEscalationDocumentController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\GEscalationDocumentController.java,", method = RequestMethod.PUT)
+    public @ResponseBody GEscalationDocumentListResultDTO gEscalationDocumentList(@RequestBody GEscalationDocumentQueryRequestDTO req) {
+        GEscalationDocumentListResultDTO response = null;
+        List<GEscalationDocumentResultDTO> resultList = null;
+        //this end-point is not being called from front-end
+        try {
+            if (req.validate()) {
+                response = new GEscalationDocumentListResultDTO();
+                resultList = gEscalationDocumentService.getGEscalationDocumentList(req);
+                response.setResultList(resultList);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GEscalationDocumentListResultDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    
+    @RequestMapping(value = ",5,5,100.0%
+GlobalProductSetupController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\GlobalProductSetupController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    GSetupDTO getGSetup(HttpServletRequest request) {
+        GSetupDTO response;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+GridLayoutController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\GridLayoutController.java,", method = RequestMethod.PUT)
+    public GridLayoutDTO getGridLayout(@RequestBody GetGridLayoutRequestDTO req){
+        GridLayoutDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                //GridLayoutDTO gridLayoutDTO = gridLayoutService.getGridLayout(req);
+                //return gridLayoutDTO;
+                response = gridLayoutService.getGridLayout(req);
+                return response;
+            }else{
+                throw new IllegalStateException(",5,3,60.0%
+GTaskController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\GTaskController.java,", method = RequestMethod.PUT)
+    public GTaskLoadResponseDTO loadGTask(@RequestBody GTaskLoadRequestDTO request) {
+        GTaskLoadResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",5,3,60.0%
+GTaskPlanTemplateController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\GTaskPlanTemplateController.java,", method = RequestMethod.PUT)
+    public GTaskPlanTemplatesResponseDTO getGTaskPlanTemplates(@RequestBody GTaskPLanTemplateListRequestDTO req) {
+        GTaskPlanTemplatesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",7,5,71.4%
+HandHeldAssetManagementController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\HandHeldAssetManagementController.java,", method = RequestMethod.PUT)
+    public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request) {
+        HandHeldUpdateLocationAndCheckOutResponseDTO response = null;
+        //this end-point is not being called form front-end
+        try {
+            if (req != null && req.validate()) {
+                response = handHeldAssetManagementService.updateLocations(req, request.getRemoteHost(), context.getRealPath(",9,8,88.9%
+ImportExportBuSettingsController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ImportExportBuSettingsController.java,", method = RequestMethod.PUT)
+    public ExportTypeListResponseDTO getCapabilityCodeList(@RequestBody BaseRequestDTO req) {
+        ExportTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",4,3,75.0%
+InfoDrilldownController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\InfoDrilldownController.java,", method = RequestMethod.PUT)
+    public InforDrilldownResponseDTO getInfoDrilldown(@RequestBody InfoDrilldownRequestDTO req) {
+        InforDrilldownResponseDTO response = null;
+        //this end-point is being called from find-form tip-info-drill-down
+        try {
+            if (req != null && req.validate()) {
+                response = drilldownService.getInfoDrilldown(req);
+            }
+        } catch (Exception e) {
+            logger.error(",2,2,100.0%
+InterfaceController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\InterfaceController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    InterfaceProfileListResponseDTO getInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
+        InterfaceProfileListResponseDTO response = new InterfaceProfileListResponseDTO();
+        //this end-point is not being called from front-end
+        try {
+            if (request != null && request.validate()) {
+                List<InterfaceProfileToBuDTO> list = new ArrayList<>();
+                list.add(interfaceService.getInterfaceProfile(request.getProfileName(), request.getBusinessUnit()));
+                response.setInterfaceProfileToBuDTO(list);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = ",3,3,100.0%
+IPInspectionListingController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\IPInspectionListingController.java,", method = RequestMethod.PUT)
+    public @ResponseBody InspectionListingResponseDTO ipInspectionListing(@RequestBody InspectionListingRequestDTO req){
+        InspectionListingResponseDTO response = null;
+        //this end-point is not being called from front-end
+        try {
+            if (req != null && req.validate()) {
+                //InspectionListingResponseDTO response = inspectionListingService.getIPInspectionListingRecords(
+                response = inspectionListingService.getIPInspectionListingRecords(
+                        req.getBusinessUnit(),
+                        req.getMasterBusinessUnit(),
+                        req.getOrderNum(),
+                        req.getOperation(),
+                        req.getStepOrder(),
+                        req.getSubStepOrder(),
+                        req.getIpType(),
+                        req.getSerials());
+                //return response;
+            }
+        } catch (Throwable e) {
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            //InspectionListingResponseDTO response = new InspectionListingResponseDTO();
+            response = new InspectionListingResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = ",0,0,0.0%
+IPInspectResultCSVFileGenerateController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\IPInspectResultCSVFileGenerateController.java,", method = RequestMethod.POST)
+    public ResponseEntity<byte[]> csvGenerate(@ModelAttribute(",2,1,50.0%
+IpProductSetupController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\IpProductSetupController.java,", method = RequestMethod.PUT)
+    public @ResponseBody IpSetupListResponseDTO getIpSetupHistoryList(@RequestBody BaseRequestDTO req){
+        IpSetupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+IpTypeController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\IpTypeController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    IpTypeSaveDeleteRequestDTO saveDeleteIpTypeRecord(@RequestBody IpTypeSaveDeleteRequestDTO aRequest) {
+        IpTypeSaveDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+ItemMasterController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ItemMasterController.java,", method = RequestMethod.PUT)
+    public @ResponseBody ItemMasterResponseDTO getItemMaster(@RequestBody ItemMasterRequestDTO req){
+        ItemMasterResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+ItemMasterHoldController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ItemMasterHoldController.java,", method = RequestMethod.PUT)
+    public @ResponseBody ItemMasterHoldResponseDTO getItemMasterOnHold(@RequestBody ItemMasterHoldRequestDTO req){
+        ItemMasterHoldResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+KeywordController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\KeywordController.java,", method = RequestMethod.PUT)
+//    public @ResponseBody KeywordResponseDTO getKeywordList(){
+//        KeywordResponseDTO response = null;
+//        try {
+//            response = keywordService.getKeywordList();
+//        } catch (Exception e) {
+//            logger.error(e.getMessage(), e);
+//            response = new KeywordResponseDTO();
+//            response.setMessage(e.getMessage());
+//            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//        }
+//        
+//        return response;
+//    }
+    
+     @RequestMapping(value = ",4,4,100.0%
+LabelController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\LabelController.java,")
+public class LabelController {
+    private final TCMInventoryMasterService inventoryService;
+    private final TemperatureControlledMaterialService temperatureControlledMaterialService;
+
+    @Autowired
+    private HttpSession httpSession;
+
+    @Autowired
+    public LabelController(
+            TCMInventoryMasterService inventoryService,
+            TemperatureControlledMaterialService temperatureControlledMaterialService
+    ) {
+        this.inventoryService = inventoryService;
+        this.temperatureControlledMaterialService = temperatureControlledMaterialService;
+    }
+
+    @PutMapping(path = ",6,6,100.0%
+LanguageController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\LanguageController.java,", method = RequestMethod.PUT)
+    public LanguageResponseDTO getLanguages() {
+        LanguageResponseDTO response = null;
+        //this end-point is being called from the app.component
+        try {
+            response = langService.getAllLanguages();
+        } catch (Exception e) {
+            response = new LanguageResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(",6,4,66.7%
+LicenseController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\LicenseController.java,", method = RequestMethod.PUT)
+    public LicenseResponseDTO getLicenseRequirement(@RequestBody LicenseRequestDTO licenseRequestDTO, HttpServletRequest request) {
+        LicenseResponseDTO response = null;
+        //this end-point is not being called from front-end
+        try {
+            if (licenseRequestDTO != null && licenseRequestDTO.validate()) {
+                System.out.println(",1,1,100.0%
+LoggedInUsersController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\LoggedInUsersController.java,", method = RequestMethod.PUT)
+    @Transactional
+    public LoggedInUsersResponseDTO getLoggedInUsers(@RequestBody LoggedInUsersRequestDTO request) {
+        LoggedInUsersResponseDTO response;
+        //this end-point is being called by application periodically for validation purposes
+        try {
+                response = loggedInUsersService.getLoggedInUsersList(request);
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new LoggedInUsersResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = ",5,5,100.0%
+LookupController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\LookupController.java,", method = RequestMethod.PUT)
+    public @ResponseBody FindFormBinLocationResponseDTO findBinLocations(@RequestBody BinLocationDTO req) {
+        FindFormBinLocationResponseDTO response = null;
+        //this end-point is being called from a find-form component tip-bin-location-find-form
+        try {
+            response = lookupService.getBinLocationList(req);
+        } catch (Throwable e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new FindFormBinLocationResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = ",78,76,97.4%
+ManufacturingPlanController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ManufacturingPlanController.java,", method = RequestMethod.PUT)
+    public ManufacturingPlanListResponseDTO getManufacturingPlanList(@RequestBody ManufacturingPlanListRequestDTO request) {
+        ManufacturingPlanListResponseDTO response = null;
+        //this end-point is being called from find-form tip-mfg-plan-find-form
+        try {
+            if(request != null && request.validate()) {
+                response = manufacturingPlanService.getManufacturingPlanList(request);
+            }
+        } catch (Exception e) {
+            response = new ManufacturingPlanListResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = ",41,41,100.0%
+MemoController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\MemoController.java,", method = RequestMethod.PUT)
+    public @ResponseBody MemoResponseDTO getMemo(@RequestBody MemoRequestDTO req) {
+        MemoResponseDTO resp = null;
+        try {
+            if (req != null && req.validate()) {
+                resp = memoService.getMemoText(req, req.getBusinessUnit());
+            }
+        } catch (Exception e) {
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            resp = new MemoResponseDTO();
+            resp.setMessage(e.getMessage());
+        }
+        return resp;
+    }
+    
+    @RequestMapping(value = ",0,0,0.0%
+MRUController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\MRUController.java,", method = RequestMethod.PUT)
+    public MRUResponseDTO getMRUList(){
+        //System.out.println(req);
+        //MRUResponseDTO response = new MRUResponseDTO();
+        MRUResponseDTO response = null;
+        //this end-point is not being called from front-end
+        try {
+            response = mruService.getMRUList();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new MRUResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+     @RequestMapping(value = ",2,1,50.0%
+NcTypeController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\NcTypeController.java,", method = RequestMethod.PUT)
+    public @ResponseBody NcTypeHistoryListResponseDTO getNcTypeHistList(@RequestBody NcTypeRequestDTO aRequest) {
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+NonconformanceClosureController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\NonconformanceClosureController.java,", method = RequestMethod.PUT)
+    public NonconformCloseResponseDTO getNonconformanceClosureInfo(@RequestBody NonconformCloseRequestDTO request) {
+        NonconformCloseResponseDTO response = null;
+        //This end point is not being called from front-end
+        try {
+            if (request != null && request.validate()) {
+                response = nonconformanceClosureService.getNonconformanceClosureInfo(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NonconformCloseResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = ",5,5,100.0%
+NonconformanceDispositionManagerController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\NonconformanceDispositionManagerController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    List<NonconformanceDispositionManagerDTO> getDispositionManagerData(@RequestBody NonconformanceGetRequestDTO aRequest) {
+        List<NonconformanceDispositionManagerDTO> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+NonconformanceGeneralController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\NonconformanceGeneralController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    ContractListResponseDTO getContractList(@RequestBody ContractListRequestDTO req) {
+        ContractListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+NonconformanceListController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\NonconformanceListController.java,", method = RequestMethod.PUT)
+    public NonconformanceListResponseDTO getNonconformanceList(@RequestBody NonconformanceListRequestDTO request) {
+        NonconformanceListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",5,4,80.0%
+NonconformanceTaskController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\NonconformanceTaskController.java,", method = RequestMethod.PUT)
+    public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(@RequestBody NonconformanceTaskLoadRequestDTO request) {
+        NonconformanceTaskLoadResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",7,5,71.4%
+NotificationTemplateController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\NotificationTemplateController.java,", method = RequestMethod.PUT)
+    public @ResponseBody GetNotificationTemplateResponseDTO getNotificationTemplates(@RequestBody GetNotificationTemplateRequestDTO request) {
+        GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+OperationCodeController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\OperationCodeController.java,", method = RequestMethod.PUT)
+    public OperationCodeResponseDTO getOperationCode(@RequestBody OperationCodeRequestDTO request){
+        OperationCodeResponseDTO operationCodeResponseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",14,14,100.0%
+PartReplacementController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\PartReplacementController.java,", method = RequestMethod.PUT)
+    public PartReplacementSnParameterResponseDTO validateSnPrameter(@RequestBody PartReplacementSnParameterRequestDTO requestDTO) throws Exception {
+        PartReplacementSnParameterResponseDTO responseDTO = null;
+        //this end-point is not being called from front-end
+        try {
+            if (requestDTO != null && requestDTO.validate()) {
+                responseDTO = partReplacementService.getSNParameter(requestDTO);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new PartReplacementSnParameterResponseDTO();
+            responseDTO.setMessage(e.getMessage());
+        }
+        return responseDTO;
+    }
+
+    @RequestMapping(value = ",5,5,100.0%
+PopupMigrationController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\PopupMigrationController.java,", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO migrateNcPopup21(@RequestBody PopupMigrationRequestDTO requestDTO) throws Exception {
+        BaseDTO responseDTO = null;
+        //this end-point is not being called from front-end
+        try {
+            responseDTO = popupMigrationService.migrateNcPopup21(requestDTO);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new BaseDTO();
+            responseDTO.setMessage(e.getMessage());
+        }
+        return responseDTO;
+    }
+
+    //NC popup ID 32 => NC Generic Popup(2)
+    @RequestMapping(value = ",0,0,0.0%
+QueryController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\QueryController.java,", method = RequestMethod.PUT)
+    public QuerySetupResponseDTO getQuerySetup(@RequestBody QuerySetupRequestDTO req) {
+        QuerySetupResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = queryService.getQuerySetup(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(),e);
+            response = new QuerySetupResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = ",4,4,100.0%
+ReceivingInspectionController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ReceivingInspectionController.java,", method = RequestMethod.PUT)
+    public RIListResponseDTO queryRiList(@RequestBody QueryRequestDTO req) {
+        RIListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",83,77,92.8%
+RecordLockingController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\RecordLockingController.java,", method = RequestMethod.PUT)
+    public RecordLockingResponseDTO lockRecord(@RequestBody RecordLockingRequestDTO req) {
+        RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",10,10,100.0%
+RiResultCSVFileGenerateController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\RiResultCSVFileGenerateController.java,", method = RequestMethod.POST)
+    public ResponseEntity<byte[]> csvGenerate(@ModelAttribute(",1,0,0.0%
+RiResultLabelGenerateController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\RiResultLabelGenerateController.java,", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadLabel(@RequestBody RiResultSerialLabelGenerateRequestDTO request) {
+        ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",1,1,100.0%
+RiskManagementController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\RiskManagementController.java,", method = RequestMethod.PUT)
+    public RskListResponseDTO queryRSKList(@RequestBody QueryRequestDTO req) {
+        RskListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",30,30,100.0%
+RoutingCodeController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\RoutingCodeController.java,", method = RequestMethod.PUT)
+    public RoutingListResponseDTO getRoutingList(@RequestBody RoutingListRequestDTO req){
+        RoutingListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",10,10,100.0%
+RskTypeController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\RskTypeController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    RskTypeResponseDTO getRskTypeList(@RequestBody RskTypeRequestDTO rRequest) {
+        RskTypeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",19,19,100.0%
+SecurityGroupController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SecurityGroupController.java,", method = RequestMethod.PUT )
+    public @ResponseBody GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(@RequestBody GetItemMasterUiConfigRequestDTO req){
+        GetItemMasterUiConfigResponseDTO response = new GetItemMasterUiConfigResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+SerialController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SerialController.java,", method = RequestMethod.PUT)
+    public SerialListResponseDTO serialDispositionValidation ( @RequestBody SerialDispositionRequestDTO req ) {
+        SerialListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",3,3,100.0%
+SerialNumberRangeController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SerialNumberRangeController.java,", method = RequestMethod.PUT)
+    public @ResponseBody ValidateSerialNumbersResponseDTO validateSerialNumbers(@RequestBody ValidateSerialNumbersRequestDTO req){
+        ValidateSerialNumbersResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",0,0,0.0%
+ServerLogMaintenanceController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ServerLogMaintenanceController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    ServerLogResponseDTO getServerLogs(@RequestBody ServerLogRequestDTO request) {
+        logger.error(",0,0,0.0%
+SFEDashboardController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SFEDashboardController.java,", method = RequestMethod.PUT)
+    public @ResponseBody SFEDashboardOperatorResponseDTO getOperatorStatus(@RequestBody SFEDashboardOperatorRequestDTO req) {
+        SFEDashboardOperatorResponseDTO response = null;
+        try{
+            //if (req != null && req.validate()) {
+//            if(((JsonNode)httpSession.getAttribute(",0,0,0.0%
+SFEQueryController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SFEQueryController.java,", method = RequestMethod.PUT )
+    public SFQuerySetupResponseDTO getSetup ( HttpServletRequest request ) {
+        SFQuerySetupResponseDTO response;
+        String remoteHost = request.getRemoteHost();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",5,2,40.0%
+SkillValidationController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SkillValidationController.java,", method = RequestMethod.PUT)
+    public SkillLevelValidationResponseDTO getSkillLevelValidation(@RequestBody SkillLevelValidationRequestDTO request) {
+        SkillLevelValidationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",3,1,33.3%
+SourceInspectionController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SourceInspectionController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    SiListResponseDTO querySiList(@RequestBody QueryRequestDTO req) {
+        SiListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",14,14,100.0%
+SpecificInstructionController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SpecificInstructionController.java,", method = RequestMethod.PUT)
+    public SpecificInstructionQueryResponseDTO getSpecificInstruction(@RequestBody SFEInstructionDataRequestDTO request) {
+        SpecificInstructionQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",4,4,100.0%
+StandardDispController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\StandardDispController.java,", method = RequestMethod.PUT)
+    public StandardDispResponseDTO getStandardDisp(@RequestBody StandardDispRequestDTO request) {
+        StandardDispResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",1,1,100.0%
+StandardRemarkController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\StandardRemarkController.java,", method = RequestMethod.PUT)
+    public StandardRemarkResponseDTO findPersonOrApprGrp(@RequestBody StandardRemarkRequestDTO request) {
+        StandardRemarkResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",1,1,100.0%
+SubscriptionController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SubscriptionController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcSubscriptionListResponseDTO getNcSubscriptionList(@RequestBody NcSubscriptionListRequestDTO aRequest) {
+        NcSubscriptionListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",24,24,100.0%
+SupplierCategoryController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SupplierCategoryController.java,", method = RequestMethod.PUT)
+    public SrCategoryListResponseDTO getSupplierCategoryList(@RequestBody SrCategoryListRequestDTO request) {
+        SrCategoryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",6,6,100.0%
+SupplierCommunicationController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SupplierCommunicationController.java,", method = RequestMethod.PUT)
+    public SupplierCommunicationResponseDTO getLetterSetupList(@RequestBody BaseRequestDTO request) {
+        SupplierCommunicationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",5,5,100.0%
+SupplierManagementController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SupplierManagementController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    List<PurchasingDetailListResponseDTO> getPurchasingDetailList(@RequestBody PurchasingDetailListRequestDTO req) {
+        List<PurchasingDetailListResponseDTO> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",23,3,13.0%
+SupplierMasterController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SupplierMasterController.java,", method = RequestMethod.PUT )
+    public @ResponseBody
+    SupplierListResponseDTO getSupplierList ( @RequestBody QueryRequestDTO req ) {
+        SupplierListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",84,84,100.0%
+SupplierPerformanceController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\SupplierPerformanceController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    SupplierPerformanceResponseDTO calculateSupplierRating(@RequestBody SupplierPerformanceRequestDTO req) {
+        SupplierPerformanceResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",15,15,100.0%
+TaskPlanController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\TaskPlanController.java,/sendTaskPlanAssignEmails,1,1,100.0%
+TCMInventoryMasterController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\TCMInventoryMasterController.java,", method = RequestMethod.PUT)
+    public TCMInventoryListResponseDTO queryTcmInventoryList(@RequestBody QueryRequestDTO req) {
+        TCMInventoryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",30,26,86.7%
+TCMWORelationController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\TCMWORelationController.java,", method = RequestMethod.PUT)
+    public TCMWORelationsResponseDTO getRelationsList(@RequestBody TCMWORelationsRequestDTO request) {
+        TCMWORelationsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",4,4,100.0%
+TemperatureControlledMaterialController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\TemperatureControlledMaterialController.java,", method = RequestMethod.PUT)
+    public ImSetupListResponseDTO getImSetupRevisionList(@RequestBody BaseRequestDTO req) {
+        ImSetupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",15,14,93.3%
+TestInspectController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\TestInspectController.java,", method = RequestMethod.PUT)
+    public TestInspectCreateSetupResponseDTO getSetup(@RequestBody TestInspectCreateSetupRequestDTO request) {
+        TestInspectCreateSetupResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",33,13,39.4%
+TestInspectionValidateController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\TestInspectionValidateController.java,", method = RequestMethod.PUT)
+    public TestInspectValidationResponseDTO testInspectList(@RequestBody TestInspectValidationRequestDTO request) {
+        TestInspectValidationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",1,1,100.0%
+TestInspectListController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\TestInspectListController.java,", method = RequestMethod.PUT)
+    public TestInspectListResponseDTO testInspectList(@RequestBody TestInspectListRequestDTO req) {
+        TestInspectListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",1,1,100.0%
+TestInspectorCSVFileGenerateController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\TestInspectorCSVFileGenerateController.java,", method = RequestMethod.POST)
+    public ResponseEntity<byte[]> csvGenerate(@ModelAttribute(",1,0,0.0%
+ToolController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ToolController.java,", method = RequestMethod.PUT)
+    public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(@RequestBody ToolNumberEnteredValidateRequestDTO requestDTO) throws Exception {
+        ToolNumberEnteredValidateResponseDTO responseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",2,2,100.0%
+TraceableConfigurationController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\TraceableConfigurationController.java,", method = RequestMethod.PUT)
+    public BaseDTO updateDrillDownOperations(@RequestBody UpdateDrillDownOperationsRequestDTO req) {
+        BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",62,62,100.0%
+TrainingManagementController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\TrainingManagementController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    InspectionSkillLevelResponseDTO getRiCommonCriteriaQueryResult(@RequestBody InspSkillLevelQueryRequestDTO aRequest) {
+        InspectionSkillLevelResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",36,34,94.4%
+UidLabelController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\UidLabelController.java,", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
+    public ResponseEntity<byte[]> generateUidLabel(@ModelAttribute UidLabelRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        //this end-point is being called from tip-uid-form component
+        try {
+            if (req != null && req.validate()) {
+                ReportResponseDTO attachment = uidLabelService.generateUidLabel(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData(",1,1,100.0%
+UiLayoutController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\UiLayoutController.java,", method = RequestMethod.PUT)
+    public LoadLayoutResponseDTO loadLayout(@RequestBody LoadLayoutRequestDTO request) {
+        LoadLayoutResponseDTO response = null;
+        //this end-point is being called from base component
+        try {
+            if (request != null && request.validate()) {
+                response = uiLayoutService.loadUILayout(request);
+//            if(response.getLayoutObject() == null){
+//                response.setMessage(",2,2,100.0%
+UserLayoutCongurationController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\UserLayoutCongurationController.java,", method = RequestMethod.PUT)
+    public SplitterSettingsDTO getSplitterSettings(@RequestBody GetSplitterSettingsRequestDTO req){
+        SplitterSettingsDTO response = null;
+        //this end-point is not being called from front-end
+        try {    
+            if (req != null && req.validate()) {
+            response = userSettingsService.getSplitterSettings(req);
+            return response;
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new SplitterSettingsDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = ",4,2,50.0%
+UserSettingsController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\UserSettingsController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    UserSettingsResponseDTO getUserPreferences(@RequestBody UserSettingsRequestDTO req) {
+        UserSettingsResponseDTO response = null;
+        //this end-point is being called from app.component
+        try {
+            if (req != null && req.validate()) {
+                return userSettingsService.getUserPreferences(req);
+            }
+        } catch (Exception e) {
+            response = new UserSettingsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = ",11,11,100.0%
+UtilController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\UtilController.java,", method = RequestMethod.PUT)
+    public @ResponseBody
+    CurrentDateResponseDTO getCurrentDBTime(){
+        CurrentDateResponseDTO response = new CurrentDateResponseDTO();
+        //this end-point is being called from app.component
+        try {
+            response = utilService.getCurrentUTCDate();
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CurrentDateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+        
+    }
+
+    @RequestMapping(value = ",0,0,0.0%
+ViewConfigurationController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\ViewConfigurationController.java,/viewTracableConfiguration,1,1,100.0%
+WOListController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\WOListController.java,/sfs/worklistquery,1,1,100.0%
+WorkDayController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\WorkDayController.java,", method = RequestMethod.PUT)
+    public DateResponseDTO getNextDateInRange(@RequestBody DateRequestDTO request) {
+        DateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",5,5,100.0%
+WOStatusController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\WOStatusController.java,", method = RequestMethod.PUT)
+    public WOStatusResponseDTO getWOStatus(@RequestBody WOStatusRequestDTO request) {
+        WOStatusResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",2,2,100.0%
+CommonCodeMaintController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\codemaintenance\CommonCodeMaintController.java,", method = RequestMethod.PUT)
+    public GtPwadminResponseDTO getGtPwadmin(@RequestBody GtPwadminRequestDTO req) {
+        GtPwadminResponseDTO response = null;
+        //this end-point is being called from app component
+        try {
+            if(req == null) {
+                response = new GtPwadminResponseDTO();
+                response.setMessage(",275,266,96.7%
+ItemMasterCodeMaintController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\codemaintenance\ItemMasterCodeMaintController.java,", method = RequestMethod.PUT)
+    public @ResponseBody GetItemMasterQueryResponseDTO getItemMasterQueryResult(@RequestBody GetItemMasterQueryRequestDTO req) {
+        GetItemMasterQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",8,8,100.0%
+SpcController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\codemaintenance\SpcController.java,", method = RequestMethod.PUT)
+    public SpcSetupListResponseDTO listSpcSetups(@RequestBody SpcSetupListRequestDTO request) {
+        SpcSetupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",15,15,100.0%
+TCMAllocationStatusController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\codemaintenance\TCMAllocationStatusController.java,", method = RequestMethod.PUT)
+    public TCMAllocationStatusListResponseDTO getAllocationStatusList(@RequestBody TCMAllocationStatusListRequestDTO request) {
+        TCMAllocationStatusListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",5,1,20.0%
+TCMInventoryStatusController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\codemaintenance\TCMInventoryStatusController.java,", method = RequestMethod.PUT)
+    public TCMInventoryStatusListResponseDTO getInventoryStatusList(@RequestBody TCMInventoryStatusListRequestDTO request) {
+        TCMInventoryStatusListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",4,1,25.0%
+TmCodeMaintController,code\server\TipQAWeb\src\main\java\com\tiptech\tipqaweb\controller\codemaintenance\TmCodeMaintController.java,", method = RequestMethod.PUT)
+    public JobTypeListResponseDTO getJobTypeList(@RequestBody JobTypeListRequestDTO request) {
+        JobTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute(",18,18,100.0%
+AboutWindowController,code\tools\SQLViewUtilty\SQLViewUtiltyApplication\src\main\java\com\tiptech\sqlviewutility\controllers\AboutWindowController.java,,0,0,0.0%
+ConnectToDatabaseController,code\tools\DbUpdater\DBUpdaterApplication\src\main\java\com\tiptech\dbupdaterapplication\jfxcontroller\ConnectToDatabaseController.java,,0,0,0.0%
+DataConversionToolController,code\tools\CleanDBTool\CleanDBToolApplication\src\main\java\com\tiptech\cleandbtool\controllers\DataConversionToolController.java,,0,0,0.0%
+LogDetailsController,code\tools\CleanDBTool\CleanDBToolApplication\src\main\java\com\tiptech\cleandbtool\controllers\LogDetailsController.java,,0,0,0.0%
+MainWindowController,code\tools\SQLViewUtilty\SQLViewUtiltyApplication\src\main\java\com\tiptech\sqlviewutility\controllers\MainWindowController.java,,0,0,0.0%
+PartNumberCleanupController,code\tools\CleanDBTool\CleanDBToolApplication\src\main\java\com\tiptech\cleandbtool\controllers\PartNumberCleanupController.java,,0,0,0.0%
+StartController,code\tools\SQLViewUtilty\SQLViewUtiltyApplication\src\main\java\com\tiptech\sqlviewutility\controllers\StartController.java,,0,0,0.0%
+CreateNewDatabaseController,code\tools\DbUpdater\DBUpdaterApplication\src\main\java\com\tiptech\dbupdaterapplication\jfxcontroller\CreateNewDatabaseController.java,,0,0,0.0%
