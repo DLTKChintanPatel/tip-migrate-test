@@ -1,0 +1,1263 @@
+{
+  "parent_class_analysis": {
+    "BaseRequestDTO": {
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/BaseRequestDTO.java",
+      "has_loginId": false,
+      "declaration_details": {
+        "has_direct_declaration": false,
+        "declaration_type": null,
+        "declaration_line": null,
+        "getter_method": false,
+        "setter_method": false
+      }
+    },
+    "CustomElementDTO": {
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/CustomElementDTO.java",
+      "has_loginId": false,
+      "declaration_details": {
+        "has_direct_declaration": false,
+        "declaration_type": null,
+        "declaration_line": null,
+        "getter_method": false,
+        "setter_method": false
+      }
+    },
+    "UserChangePasswordRequestDTO": {
+      "file_path": "./code/server\\TipQAServices\\src\\main\\java\\com\\tiptech\\tipqaservices\\dto\\UserChangePasswordRequestDTO.java",
+      "has_loginId": true,
+      "declaration_details": {
+        "has_direct_declaration": true,
+        "declaration_type": "private",
+        "declaration_line": 12,
+        "getter_method": true,
+        "setter_method": true
+      }
+    },
+    "PaginationRequestDTO": {
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/PaginationRequestDTO.java",
+      "has_loginId": false,
+      "declaration_details": {
+        "has_direct_declaration": false,
+        "declaration_type": null,
+        "declaration_line": null,
+        "getter_method": false,
+        "setter_method": false
+      }
+    },
+    "TestInspectValidationRequestDTO": {
+      "file_path": "./code/server\\TipQAServices\\src\\main\\java\\com\\tiptech\\tipqaservices\\dto\\TestInspectValidationRequestDTO.java",
+      "has_loginId": false,
+      "declaration_details": {
+        "has_direct_declaration": false,
+        "declaration_type": null,
+        "declaration_line": null,
+        "getter_method": false,
+        "setter_method": false
+      }
+    },
+    "RequestDTO": {
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/RequestDTO.java",
+      "has_loginId": false,
+      "declaration_details": {
+        "has_direct_declaration": false,
+        "declaration_type": null,
+        "declaration_line": null,
+        "getter_method": false,
+        "setter_method": false
+      }
+    },
+    "AttachmentRequestDTO": {
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/AttachmentRequestDTO.java",
+      "has_loginId": false,
+      "declaration_details": {
+        "has_direct_declaration": false,
+        "declaration_type": null,
+        "declaration_line": null,
+        "getter_method": false,
+        "setter_method": false
+      }
+    },
+    "GridLayoutDTO": {
+      "file_path": "./code/server\\TipQAServices\\src\\main\\java\\com\\tiptech\\tipqaservices\\dto\\GridLayoutDTO.java",
+      "has_loginId": true,
+      "declaration_details": {
+        "has_direct_declaration": true,
+        "declaration_type": "protected",
+        "declaration_line": 11,
+        "getter_method": true,
+        "setter_method": true
+      }
+    },
+    "BaseDTO": {
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/BaseDTO.java",
+      "has_loginId": false,
+      "declaration_details": {
+        "has_direct_declaration": false,
+        "declaration_type": null,
+        "declaration_line": null,
+        "getter_method": false,
+        "setter_method": false
+      }
+    }
+  },
+  "inheritance_chains": [
+    {
+      "class_name": "ApprovalGroupToLoginDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/ApprovalGroupToLoginDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ApproveDeviceApprovalRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/ApproveDeviceApprovalRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "AttachmentUpdateRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/AttachmentUpdateRequestDTO.java",
+      "extends": "AttachmentRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CaFactoryCodeRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/CaFactoryCodeRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CaLinkedDocumentInsertRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/CaLinkedDocumentInsertRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CaSubscriptionDeleteRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/CaSubscriptionDeleteRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CaSubscriptionListRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/CaSubscriptionListRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CaSubscriptionUpdateRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/CaSubscriptionUpdateRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ChSubscriptionDeleteRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/ChSubscriptionDeleteRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ChSubscriptionListRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/ChSubscriptionListRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ChSubscriptionUpdateRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/ChSubscriptionUpdateRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CollapsiblePanelStateSettingsDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/CollapsiblePanelStateSettingsDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CommCodeLoginIdRelationDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/CommCodeLoginIdRelationDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CommCodeLoginIdRelationUpdateRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/CommCodeLoginIdRelationUpdateRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "DeviceApprovalRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/DeviceApprovalRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "DispositionManagerRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/DispositionManagerRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "DMAttachmentRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/DMAttachmentRequestDTO.java",
+      "extends": "AttachmentRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "DmRecordGetRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/DmRecordGetRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "EndUsePartModelLoginIdRelationUpdateRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/EndUsePartModelLoginIdRelationUpdateRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ExternalClockedInDataRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/ExternalClockedInDataRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "FindFormLoginIdRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/FindFormLoginIdRequestDTO.java",
+      "extends": "PaginationRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "GetCollapsibleStateRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/GetCollapsibleStateRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "GTransactLogRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/GTransactLogRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "GtReprintReceiptsRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/GtReprintReceiptsRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "gtToolCriteriaDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/gtToolCriteriaDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "IpCommodityToCommonCritRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/IpCommodityToCommonCritRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "IpProcessToCommonCriteriaRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/IpProcessToCommonCriteriaRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ListCommCodeRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/ListCommCodeRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ListDMDocumentsRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/ListDMDocumentsRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "LoginIdQueryResponseDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/LoginIdQueryResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "MassUpdateEndUsePartModelLoginRelRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/MassUpdateEndUsePartModelLoginRelRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "MenuItemAccessMapRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/MenuItemAccessMapRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "NcReverseResponseDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/NcReverseResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "NcSubscriptionDeleteRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/NcSubscriptionDeleteRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "NcSubscriptionListRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/NcSubscriptionListRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "NcSubscriptionUpdateRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/NcSubscriptionUpdateRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "OperationToCommonCriteriaRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/OperationToCommonCriteriaRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "PartCriticalityDeleteOrReactivateRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/PartCriticalityDeleteOrReactivateRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "PartGroupToCommonCriteriaRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/PartGroupToCommonCriteriaRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ProgramCodeListRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/ProgramCodeListRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "PurchasingDetailClauseCreateRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/PurchasingDetailClauseCreateRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "PurchasingDetailClauseDeleteRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/PurchasingDetailClauseDeleteRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "PurchasingDetailClauseListRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/PurchasingDetailClauseListRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "pwAdminRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/pwAdminRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "QueryRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/QueryRequestDTO.java",
+      "extends": "RequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "RiPwadminRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/RiPwadminRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SaveChartOrdersInGDashboardUserWebRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/SaveChartOrdersInGDashboardUserWebRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SecGrpToLoginIdListResponseDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/SecGrpToLoginIdListResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "SFEClockRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/SFEClockRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SkillLevelListByLogInIdRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/SkillLevelListByLogInIdRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "SkillPersonnelDataDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/SkillPersonnelDataDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SnProcRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/SnProcRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SupplierDefaultRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/SupplierDefaultRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SupplierLetterDistributionRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/SupplierLetterDistributionRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SupplierPartCertificationsResponseDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/SupplierPartCertificationsResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SupplierProcessCapabilityResponseDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/SupplierProcessCapabilityResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "TmPersonnelJobListDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/TmPersonnelJobListDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "TmPersonnelMasterQueryListRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/TmPersonnelMasterQueryListRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "TmSkillsReportRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/TmSkillsReportRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "WorkOrderApprovalValidationRequestDTO",
+      "file_path": "./code/server/TipQADataModel/src/main/java/com/tiptech/tipqadatamodel/dto/WorkOrderApprovalValidationRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "AmCommToCritSaveOrUpdateRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/AmCommToCritSaveOrUpdateRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "AmPartGroupToCritSaveOrUpdateRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/AmPartGroupToCritSaveOrUpdateRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "AmProcessToCritSaveOrUpdateRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/AmProcessToCritSaveOrUpdateRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ApplyCustomElementChangesToAllBatchInAGroupRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/ApplyCustomElementChangesToAllBatchInAGroupRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ApprovalGroupResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/ApprovalGroupResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "ApqCustomDataSaveRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/ApqCustomDataSaveRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ApqSubscriptionDeleteRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/ApqSubscriptionDeleteRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ApqTaskPlanSaveRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/ApqTaskPlanSaveRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "AssetRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/AssetRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "AssetSaveRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/AssetSaveRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "AssetUsageIpSnResponseListDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/AssetUsageIpSnResponseListDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "BaseLoginIdRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/BaseLoginIdRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "BaseNonconformanceDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/BaseNonconformanceDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CaProcessResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/CaProcessResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "CaReverseResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/CaReverseResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "CaTaskPlanUpdateDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/CaTaskPlanUpdateDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ChRecordGetRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/ChRecordGetRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CmSubscriptionDeleteRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/CmSubscriptionDeleteRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CmTaskPlanSaveRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/CmTaskPlanSaveRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ConsumableTransactionRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/ConsumableTransactionRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CustomDataSaveRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/CustomDataSaveRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CustomElementCreateRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/CustomElementCreateRequestDTO.java",
+      "extends": "CustomElementDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "CustomElementTraceableConfigReqDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/CustomElementTraceableConfigReqDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "DashboardUserTrendDeleteRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/DashboardUserTrendDeleteRequestDTO.java",
+      "extends": "RequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "DmDocumentNextStatusResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/DmDocumentNextStatusResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "EmailNotificationSuccessOrErrorMessageDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/EmailNotificationSuccessOrErrorMessageDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "EnableCustomDataCaptureRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/EnableCustomDataCaptureRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "FindFormLoginIdResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/FindFormLoginIdResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "FindPersonOrApprGrpRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/FindPersonOrApprGrpRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "FmeCustomDataSaveRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/FmeCustomDataSaveRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "FmeSubscriptionDeleteRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/FmeSubscriptionDeleteRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "FmeTaskPlanSaveRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/FmeTaskPlanSaveRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "GetGridLayoutRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/GetGridLayoutRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "GetInventoryRecordForTransactionOutResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/GetInventoryRecordForTransactionOutResponseDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "GetInventoryRecordListForTransactionRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/GetInventoryRecordListForTransactionRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "GetSplitterSettingsRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/GetSplitterSettingsRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "GridConfigDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/GridConfigDTO.java",
+      "extends": "GridLayoutDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": true,
+      "loginId_source": "inherited"
+    },
+    {
+      "class_name": "GridLayoutDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/GridLayoutDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "GSetupDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/GSetupDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "GTransactLogResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/GTransactLogResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "HandHeldCheckInToolGetBUResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/HandHeldCheckInToolGetBUResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "HandHeldToolUsageGetOperationResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/HandHeldToolUsageGetOperationResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "HanHeldCheckInToolGetBUResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/HanHeldCheckInToolGetBUResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "LicenseRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/LicenseRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "LoginIdProgramCodeAccessSaveUpdateDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/LoginIdProgramCodeAccessSaveUpdateDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "LoginIdSupplierAccessAllBusinessUnitsResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/LoginIdSupplierAccessAllBusinessUnitsResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "LoginIdSupplierAccessHistoryResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/LoginIdSupplierAccessHistoryResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "LoginIdSupplierAccessResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/LoginIdSupplierAccessResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "ModelNumberInfoResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/ModelNumberInfoResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "NcBaseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/NcBaseDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "NcTypeRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/NcTypeRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "NonconformanceGetRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/NonconformanceGetRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "NonconformanceTaskSaveRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/NonconformanceTaskSaveRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "NonconformCloseSaveRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/NonconformCloseSaveRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "NonconformProcessToCloseRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/NonconformProcessToCloseRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "OtherUserChangePasswordRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/OtherUserChangePasswordRequestDTO.java",
+      "extends": "UserChangePasswordRequestDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": true,
+      "loginId_source": "inherited"
+    },
+    {
+      "class_name": "PersonnelToSkillRelationQueryRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/PersonnelToSkillRelationQueryRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "QIFUploadDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/QIFUploadDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "RecordLockingRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/RecordLockingRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ReorderDashboardTrendRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/ReorderDashboardTrendRequestDTO.java",
+      "extends": "RequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "RiPriorityUpdateRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/RiPriorityUpdateRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "RskCustomDataSaveRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/RskCustomDataSaveRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "RskSubscriptionDeleteRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/RskSubscriptionDeleteRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "RskTaskPlanSaveRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/RskTaskPlanSaveRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SaveOrUpdateLoginIdSupplierAccessResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/SaveOrUpdateLoginIdSupplierAccessResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": false,
+      "loginId_source": "neither"
+    },
+    {
+      "class_name": "SaveTcmTransactionInRecordRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/SaveTcmTransactionInRecordRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SfeBatchLockRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/SfeBatchLockRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SFEClockedInForWOStepRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/SFEClockedInForWOStepRequestDTO.java",
+      "extends": "RequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SkillRelationListByPersonnelCommonRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/SkillRelationListByPersonnelCommonRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SplitterSettingsDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/SplitterSettingsDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "StandaloneTcCreateRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/StandaloneTcCreateRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SupervisedLoginIdRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/SupervisedLoginIdRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "SupervisorAuthenticateResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/SupervisorAuthenticateResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "TestInspectCreateSetupRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/TestInspectCreateSetupRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "TestInspectSaveRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/TestInspectSaveRequestDTO.java",
+      "extends": "TestInspectValidationRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "TraceableConfigurationApplyChangesRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/TraceableConfigurationApplyChangesRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "TraceableConfigurationUpdateLowerLevelRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/TraceableConfigurationUpdateLowerLevelRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "UpperLowerPartRevRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/UpperLowerPartRevRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "UserChangePasswordRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/UserChangePasswordRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "UserLoginRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/UserLoginRequestDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "UserLoginResponseDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/UserLoginResponseDTO.java",
+      "extends": "BaseDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    },
+    {
+      "class_name": "ValidatePermissionToDeleteRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/ValidatePermissionToDeleteRequestDTO.java",
+      "extends": "BaseRequestDTO",
+      "child_has_direct_loginId": true,
+      "parent_has_loginId": false,
+      "loginId_source": "declared"
+    }
+  ],
+  "truly_inherited_loginid": [
+    {
+      "class_name": "GridConfigDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/GridConfigDTO.java",
+      "extends": "GridLayoutDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": true,
+      "loginId_source": "inherited"
+    },
+    {
+      "class_name": "OtherUserChangePasswordRequestDTO",
+      "file_path": "./code/server/TipQAServices/src/main/java/com/tiptech/tipqaservices/dto/OtherUserChangePasswordRequestDTO.java",
+      "extends": "UserChangePasswordRequestDTO",
+      "child_has_direct_loginId": false,
+      "parent_has_loginId": true,
+      "loginId_source": "inherited"
+    }
+  ],
+  "summary": {
+    "classes_inheriting_loginid": 2,
+    "classes_declaring_own_loginid": 125
+  }
+}
