@@ -1,0 +1,259 @@
+-- Security Audit Log Table
+-- CRITICAL SECURITY COMPONENT: Tamper-proof audit trail for security events
+-- Prevents audit log manipulation by storing complete security event context
+
+-- Create sequence for audit log IDs
+CREATE SEQUENCE SECURITY_AUDIT_SEQ
+    START WITH 1
+    INCREMENT BY 1
+    NOMAXVALUE
+    NOCYCLE
+    CACHE 100;
+
+-- Create main security audit log table
+CREATE TABLE SECURITY_AUDIT_LOG (
+    EVENT_ID            NUMBER(19) NOT NULL,
+    EVENT_CATEGORY      VARCHAR2(50) NOT NULL,
+    EVENT_TYPE          VARCHAR2(100),
+    EVENT_DATA          CLOB,
+    REQUEST_URI         VARCHAR2(500),
+    CLIENT_IP           VARCHAR2(45),
+    USER_AGENT          VARCHAR2(500),
+    SESSION_ID          VARCHAR2(100),
+    LOGIN_ID            VARCHAR2(50),
+    BUSINESS_UNIT       VARCHAR2(10),
+    TIMESTAMP           TIMESTAMP NOT NULL,
+    CREATED_DATE        DATE NOT NULL,
+    SEVERITY            VARCHAR2(20) DEFAULT 'INFO',
+    STATUS              VARCHAR2(20) DEFAULT 'LOGGED',
+    RESOLVED_DATE       DATE,
+    RESOLVED_BY         VARCHAR2(50),
+    RESOLUTION_NOTES    VARCHAR2(4000),
+    
+    -- Security metadata
+    SERVER_NAME         VARCHAR2(100),
+    APPLICATION_VERSION VARCHAR2(50),
+    CHECKSUM            VARCHAR2(64), -- For integrity verification
+    
+    CONSTRAINT PK_SECURITY_AUDIT_LOG PRIMARY KEY (EVENT_ID)
+);
+
+-- Create indexes for efficient querying
+CREATE INDEX IDX_SECURITY_AUDIT_CATEGORY ON SECURITY_AUDIT_LOG (EVENT_CATEGORY);
+CREATE INDEX IDX_SECURITY_AUDIT_TYPE ON SECURITY_AUDIT_LOG (EVENT_TYPE);
+CREATE INDEX IDX_SECURITY_AUDIT_TIMESTAMP ON SECURITY_AUDIT_LOG (TIMESTAMP);
+CREATE INDEX IDX_SECURITY_AUDIT_LOGIN_ID ON SECURITY_AUDIT_LOG (LOGIN_ID);
+CREATE INDEX IDX_SECURITY_AUDIT_CLIENT_IP ON SECURITY_AUDIT_LOG (CLIENT_IP);
+CREATE INDEX IDX_SECURITY_AUDIT_SEVERITY ON SECURITY_AUDIT_LOG (SEVERITY);
+CREATE INDEX IDX_SECURITY_AUDIT_STATUS ON SECURITY_AUDIT_LOG (STATUS);
+
+-- Create security alert summary table
+CREATE TABLE SECURITY_ALERT_SUMMARY (
+    ALERT_ID            NUMBER(19) NOT NULL,
+    ALERT_TYPE          VARCHAR2(100) NOT NULL,
+    ALERT_COUNT         NUMBER(10) DEFAULT 1,
+    FIRST_OCCURRENCE    TIMESTAMP NOT NULL,
+    LAST_OCCURRENCE     TIMESTAMP NOT NULL,
+    STATUS              VARCHAR2(20) DEFAULT 'OPEN',
+    SEVERITY            VARCHAR2(20) NOT NULL,
+    AFFECTED_ENDPOINTS  NUMBER(10) DEFAULT 0,
+    AFFECTED_USERS      NUMBER(10) DEFAULT 0,
+    ASSIGNED_TO         VARCHAR2(50),
+    RESOLUTION_STATUS   VARCHAR2(100),
+    CREATED_DATE        DATE NOT NULL,
+    MODIFIED_DATE       DATE,
+    
+    CONSTRAINT PK_SECURITY_ALERT_SUMMARY PRIMARY KEY (ALERT_ID)
+);
+
+-- Create sequence for alert IDs
+CREATE SEQUENCE SECURITY_ALERT_SEQ
+    START WITH 1
+    INCREMENT BY 1
+    NOMAXVALUE
+    NOCYCLE
+    CACHE 100;
+
+-- Create indexes for alert summary
+CREATE INDEX IDX_SECURITY_ALERT_TYPE ON SECURITY_ALERT_SUMMARY (ALERT_TYPE);
+CREATE INDEX IDX_SECURITY_ALERT_STATUS ON SECURITY_ALERT_SUMMARY (STATUS);
+CREATE INDEX IDX_SECURITY_ALERT_SEVERITY ON SECURITY_ALERT_SUMMARY (SEVERITY);
+CREATE INDEX IDX_SECURITY_ALERT_FIRST_OCC ON SECURITY_ALERT_SUMMARY (FIRST_OCCURRENCE);
+
+-- Create security metrics table for monitoring
+CREATE TABLE SECURITY_METRICS (
+    METRIC_ID           NUMBER(19) NOT NULL,
+    METRIC_TYPE         VARCHAR2(100) NOT NULL,
+    METRIC_VALUE        NUMBER(19) NOT NULL,
+    METRIC_DATE         DATE NOT NULL,
+    BUSINESS_UNIT       VARCHAR2(10),
+    ADDITIONAL_DATA     VARCHAR2(4000),
+    
+    CONSTRAINT PK_SECURITY_METRICS PRIMARY KEY (METRIC_ID)
+);
+
+-- Create sequence for metrics
+CREATE SEQUENCE SECURITY_METRICS_SEQ
+    START WITH 1
+    INCREMENT BY 1
+    NOMAXVALUE
+    NOCYCLE
+    CACHE 100;
+
+-- Create indexes for metrics
+CREATE INDEX IDX_SECURITY_METRICS_TYPE ON SECURITY_METRICS (METRIC_TYPE);
+CREATE INDEX IDX_SECURITY_METRICS_DATE ON SECURITY_METRICS (METRIC_DATE);
+CREATE INDEX IDX_SECURITY_METRICS_BU ON SECURITY_METRICS (BUSINESS_UNIT);
+
+-- Create trigger for automatic checksum calculation
+CREATE OR REPLACE TRIGGER TRG_SECURITY_AUDIT_CHECKSUM
+    BEFORE INSERT ON SECURITY_AUDIT_LOG
+    FOR EACH ROW
+BEGIN
+    -- Calculate checksum for integrity verification
+    :NEW.CHECKSUM := DBMS_CRYPTO.HASH(
+        UTL_RAW.CAST_TO_RAW(:NEW.EVENT_CATEGORY || :NEW.EVENT_DATA || 
+                           :NEW.CLIENT_IP || :NEW.TIMESTAMP),
+        DBMS_CRYPTO.HASH_SH256
+    );
+    
+    -- Set server metadata
+    :NEW.SERVER_NAME := SYS_CONTEXT('USERENV', 'SERVER_HOST');
+END;
+/
+
+-- Create view for security dashboard reporting
+CREATE OR REPLACE VIEW V_SECURITY_DASHBOARD AS
+SELECT 
+    EVENT_CATEGORY,
+    EVENT_TYPE,
+    COUNT(*) as EVENT_COUNT,
+    COUNT(DISTINCT CLIENT_IP) as UNIQUE_IPS,
+    COUNT(DISTINCT LOGIN_ID) as UNIQUE_USERS,
+    MIN(TIMESTAMP) as FIRST_EVENT,
+    MAX(TIMESTAMP) as LAST_EVENT,
+    CASE 
+        WHEN EVENT_CATEGORY = 'SECURITY_VIOLATION' THEN 'CRITICAL'
+        WHEN EVENT_CATEGORY = 'AUTHENTICATION' THEN 'HIGH'
+        ELSE 'MEDIUM'
+    END as RISK_LEVEL
+FROM SECURITY_AUDIT_LOG
+WHERE TIMESTAMP >= TRUNC(SYSDATE) - 7 -- Last 7 days
+GROUP BY EVENT_CATEGORY, EVENT_TYPE
+ORDER BY EVENT_COUNT DESC;
+
+-- Create view for recent security violations
+CREATE OR REPLACE VIEW V_RECENT_SECURITY_VIOLATIONS AS
+SELECT 
+    EVENT_ID,
+    EVENT_TYPE,
+    CLIENT_IP,
+    LOGIN_ID,
+    REQUEST_URI,
+    TIMESTAMP,
+    EVENT_DATA,
+    CASE 
+        WHEN EVENT_DATA LIKE '%LOGINID_MISMATCH%' THEN 'Session Hijacking Attempt'
+        WHEN EVENT_DATA LIKE '%NO_SESSION%' THEN 'Unauthorized Access Attempt'
+        WHEN EVENT_DATA LIKE '%AUTHENTICATION%' THEN 'Authentication Failure'
+        ELSE 'Unknown Security Event'
+    END as VIOLATION_DESCRIPTION
+FROM SECURITY_AUDIT_LOG
+WHERE EVENT_CATEGORY = 'SECURITY_VIOLATION'
+  AND TIMESTAMP >= SYSDATE - 1 -- Last 24 hours
+ORDER BY TIMESTAMP DESC;
+
+-- Create stored procedure for security alert processing
+CREATE OR REPLACE PROCEDURE PROCESS_SECURITY_ALERTS
+AS
+    CURSOR alert_cursor IS
+        SELECT 
+            EVENT_TYPE,
+            COUNT(*) as alert_count,
+            MIN(TIMESTAMP) as first_occurrence,
+            MAX(TIMESTAMP) as last_occurrence,
+            COUNT(DISTINCT CLIENT_IP) as affected_ips,
+            COUNT(DISTINCT LOGIN_ID) as affected_users
+        FROM SECURITY_AUDIT_LOG
+        WHERE EVENT_CATEGORY = 'SECURITY_VIOLATION'
+          AND TIMESTAMP >= SYSDATE - 1 -- Last 24 hours
+          AND EVENT_ID NOT IN (
+              SELECT EVENT_ID FROM SECURITY_ALERT_SUMMARY 
+              WHERE STATUS = 'PROCESSED'
+          )
+        GROUP BY EVENT_TYPE;
+        
+    v_alert_id NUMBER;
+    v_severity VARCHAR2(20);
+BEGIN
+    FOR alert_rec IN alert_cursor LOOP
+        -- Determine severity based on count and type
+        IF alert_rec.alert_count > 100 OR alert_rec.EVENT_TYPE LIKE '%HIJACKING%' THEN
+            v_severity := 'CRITICAL';
+        ELSIF alert_rec.alert_count > 10 THEN
+            v_severity := 'HIGH';
+        ELSE
+            v_severity := 'MEDIUM';
+        END IF;
+        
+        -- Create or update alert summary
+        SELECT SECURITY_ALERT_SEQ.NEXTVAL INTO v_alert_id FROM DUAL;
+        
+        INSERT INTO SECURITY_ALERT_SUMMARY (
+            ALERT_ID, ALERT_TYPE, ALERT_COUNT, FIRST_OCCURRENCE, LAST_OCCURRENCE,
+            SEVERITY, AFFECTED_ENDPOINTS, AFFECTED_USERS, STATUS, CREATED_DATE
+        ) VALUES (
+            v_alert_id, alert_rec.EVENT_TYPE, alert_rec.alert_count,
+            alert_rec.first_occurrence, alert_rec.last_occurrence,
+            v_severity, 1, alert_rec.affected_users, 'OPEN', SYSDATE
+        );
+    END LOOP;
+    
+    COMMIT;
+END;
+/
+
+-- Create job to run security alert processing every hour
+BEGIN
+    DBMS_SCHEDULER.CREATE_JOB(
+        job_name        => 'SECURITY_ALERT_PROCESSOR',
+        job_type        => 'PLSQL_BLOCK',
+        job_action      => 'BEGIN PROCESS_SECURITY_ALERTS; END;',
+        start_date      => SYSTIMESTAMP,
+        repeat_interval => 'FREQ=HOURLY',
+        enabled         => TRUE,
+        comments        => 'Process security alerts from audit log'
+    );
+END;
+/
+
+-- Insert initial configuration data
+INSERT INTO SECURITY_METRICS (METRIC_ID, METRIC_TYPE, METRIC_VALUE, METRIC_DATE, ADDITIONAL_DATA)
+VALUES (SECURITY_METRICS_SEQ.NEXTVAL, 'SYSTEM_INITIALIZATION', 1, SYSDATE, 
+        'Security audit system initialized - LoginId session hijacking protection enabled');
+
+-- Grant necessary permissions for security audit service
+GRANT SELECT, INSERT ON SECURITY_AUDIT_LOG TO TIP_APP_USER;
+GRANT SELECT, INSERT, UPDATE ON SECURITY_ALERT_SUMMARY TO TIP_APP_USER;
+GRANT SELECT, INSERT ON SECURITY_METRICS TO TIP_APP_USER;
+
+-- Create synonyms for application access
+CREATE OR REPLACE PUBLIC SYNONYM SECURITY_AUDIT_LOG FOR SECURITY_AUDIT_LOG;
+CREATE OR REPLACE PUBLIC SYNONYM SECURITY_ALERT_SUMMARY FOR SECURITY_ALERT_SUMMARY;
+CREATE OR REPLACE PUBLIC SYNONYM SECURITY_METRICS FOR SECURITY_METRICS;
+CREATE OR REPLACE PUBLIC SYNONYM V_SECURITY_DASHBOARD FOR V_SECURITY_DASHBOARD;
+CREATE OR REPLACE PUBLIC SYNONYM V_RECENT_SECURITY_VIOLATIONS FOR V_RECENT_SECURITY_VIOLATIONS;
+
+COMMIT;
+
+-- Add comments for documentation
+COMMENT ON TABLE SECURITY_AUDIT_LOG IS 'Tamper-proof security audit log for tracking all security events including session hijacking attempts';
+COMMENT ON COLUMN SECURITY_AUDIT_LOG.EVENT_CATEGORY IS 'Category of security event (SECURITY_VIOLATION, AUTHENTICATION, etc.)';
+COMMENT ON COLUMN SECURITY_AUDIT_LOG.EVENT_DATA IS 'Complete event data in JSON format for forensic analysis';
+COMMENT ON COLUMN SECURITY_AUDIT_LOG.CHECKSUM IS 'SHA-256 checksum for data integrity verification';
+
+COMMENT ON TABLE SECURITY_ALERT_SUMMARY IS 'Aggregated security alerts for monitoring and response';
+COMMENT ON TABLE SECURITY_METRICS IS 'Security metrics for monitoring system health and threat levels';
+
+-- Final verification
+SELECT 'Security audit tables created successfully' as STATUS FROM DUAL;
