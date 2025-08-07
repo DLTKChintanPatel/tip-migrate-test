@@ -12310,3 +12310,4 @@ LICENSE_COUNT_EXCEEDED_YES_NO=The number of licensed users has been exceeded. Pl
 NO_DATA_TO_EXPORT=There is no data to be exported. Please adjust filters or query and try again.
 NO_RECORDS_SELECTED=No records selected. Please select at least one row or use 'Export All Data' instead.
 PRINT_ONLY_CRITERIA = Print Criteria Only
+THE_RECEIVER_TRACEABILITY_DOES_NOT_MATCH_WITH_LINKED_SI_TRACEABILITY_WARN=The Receiver Traceability does not match the Traceability from the linked Source Inspection. Do you wish to continue?
