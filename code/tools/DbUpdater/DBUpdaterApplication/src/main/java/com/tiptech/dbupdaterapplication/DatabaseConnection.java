@@ -135,7 +135,6 @@ public class DatabaseConnection {
     }
 
     public static void runSQLScripts(ConnectionSettings connectionSettings,String databaseType, String directoryName, DbUpdaterSwingWorker swingWorker) throws  Exception {
-        boolean isDefault = "Default".equalsIgnoreCase(directoryName);
         if(connectionSettings == null) {
             return;
         }
@@ -171,7 +170,7 @@ public class DatabaseConnection {
 
             File updatePrepSqlFile = new File(updateSqlPrepFilePath);
             if(updatePrepSqlFile.exists()) {
-                runSQLFile(connectionSettings, serverName, updatePrepSqlFile, isDefault);
+                runSQLFile(connectionSettings, serverName, updatePrepSqlFile);
             } else {
                 Log.appendLog("Unable to execute the update prep SQL file : "+ updatePrepSqlFile.getAbsolutePath()+" \n");
             }
@@ -255,7 +254,7 @@ public class DatabaseConnection {
                     }
                 }
 
-                runSQLFile(connectionSettings, serverName, file, isDefault);
+                runSQLFile(connectionSettings, serverName, file);
                 counter ++;
                 swingWorker.publish(counter);
             }
@@ -287,7 +286,7 @@ public class DatabaseConnection {
         Log.appendLog("Running SQL  Scripts from "+ folderPath + " \n");
         for(File file : listOfFiles) {
             if (file.isFile()) {
-                runSQLFile(connectionSettings, serverName, file, false);
+                runSQLFile(connectionSettings, serverName, file);
                 counter ++;
                 swingWorker.publish(counter);
             }
@@ -396,7 +395,7 @@ public class DatabaseConnection {
     }
 
     public static void runSQLFile(ConnectionSettings connectionSettings,
-                                  String serverName, File file, boolean isDefault) throws Exception {
+                                  String serverName, File file) throws Exception {
         ProcessBuilder processBuilder = new ProcessBuilder();
         String serverNameSQL = serverName.replace(";encrypt=false;", "");
         String sqlCommand;
@@ -481,15 +480,9 @@ public class DatabaseConnection {
                     Log.appendLog(fullOutputString);
                 }
                 System.out.println(fullOutputString);
-                if(isDefault) {
-                    Log.appendLog(fullOutputString);
-                }
             } catch (Throwable ex) {
                 Log.appendLog("Error in Input stream while executing sql file: "+ ex.getMessage(), ex);
                 ex.printStackTrace();
-                if(isDefault) {
-                    Log.appendLog(file.getName() + ": " + ex.getMessage());
-                }
             }
 
             try {
@@ -506,16 +499,10 @@ public class DatabaseConnection {
                 }
                 if(isErrorInErrorStream) {
                     Log.appendLog("Errors in error stream : "+ errorBuilder.toString());
-                    if(isDefault) {
-                        Log.appendLog(file.getName() + ": " + errorBuilder.toString());
-                    }
                 }
             } catch (Throwable ex) {
                 Log.appendLog("Errors in error stream  while executing sql file: "+ ex.getMessage(), ex);
                 ex.printStackTrace();
-                if(isDefault) {
-                    Log.appendLog(file.getName() + ": " + ex.getMessage());
-                }
             }
 
             /*try {
@@ -540,9 +527,6 @@ public class DatabaseConnection {
         } catch (Exception e) {
             Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
             e.printStackTrace();
-            if(isDefault) {
-                Log.appendLog(file.getName() + ": " + e.getMessage());
-            }
             throw e;
         }
     }
