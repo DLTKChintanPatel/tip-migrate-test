@@ -916,7 +916,9 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     emailReport() {
-        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "GtProcessReportRequestDTO", emailParams: this.prepParamsForReport()});
+        let params : GtProcessReportRequestDTO = this.prepParamsForReport();
+        const listContainer = (params.reportOption != "listOfAllToolNumbers") ? "toolNumList" : null;
+        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "GtProcessReportRequestDTO", emailParams: params, listContainer: listContainer});
     }
 
     prepParamsForReport() {

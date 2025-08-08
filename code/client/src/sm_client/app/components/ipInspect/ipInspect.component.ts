@@ -2042,7 +2042,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     async downloadReport(type): Promise<void> {
         if (type == 'Report' && this.isReportRequestValid()) {
-            let params = await this.prepParamsForReport();
+            const params = await this.prepParamsForReport();
             const listContainer = (params.reportOption != "listOfAllIp") ? "ipsnList" : null;
             this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: params, listContainer: listContainer});
         }
@@ -2070,8 +2070,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     async emailReport() {
-        let emailParams = await this.prepParamsForReport();
-        this.tipEmailReportComponent.openEmailReport({emailClass: "IpReportRequestDTO", emailParams: emailParams});
+        const emailParams = await this.prepParamsForReport();
+        const listContainer = (emailParams.reportOption != "listOfAllIp") ? "ipsnList" : null;
+        this.tipEmailReportComponent.openEmailReport({emailClass: "IpReportRequestDTO", emailParams: emailParams, listContainer: listContainer});
     }
 
     async prepParamsForReport(): Promise<IpReportRequestDTO> {

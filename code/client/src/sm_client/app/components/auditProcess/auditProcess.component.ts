@@ -639,7 +639,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     async emailReport() {
         const params = await this.prepParamsForReport();
-        this.tipEmailReportComponent.openEmailReport({emailClass: "AmReportRequestDTO", emailParams: params});
+        const listContainer = (params.reportOption != "listOfAllAm") ? "amsnList" : null;
+        this.tipEmailReportComponent.openEmailReport({emailClass: "AmReportRequestDTO", emailParams: params, listContainer: listContainer});
     }
 
     async downloadProcessReport() {
