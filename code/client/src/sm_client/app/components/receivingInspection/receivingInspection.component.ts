@@ -345,6 +345,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     setRecord(record) {
         this.domain.currentSelectedRI = record ?? {};
         this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
+        this.domain.previewCriteriaLoaded = false;
         this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
     }
 
@@ -1107,6 +1108,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 
                 if (data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
                     this.domain.previewCriteria = !this.domain.isInitiationStarted ? true: this.domain.previewCriteria;
+                    this.domain.previewCriteriaLoaded = this.domain.previewCriteria;
                     this.domain.originalCriteriaGridData = data.riCriteriaRecords;
                     this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
                     if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
@@ -1795,8 +1797,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             'includeImageOnHeader':       true,
             'printRelatedAttachments':    false,
             'printBarcodeForEachSN':      false,
-            'showSqlQueryOnReport':       false
+            'showSqlQueryOnReport':       false,
+            'printOnlyCriteria':          false
         };
+        this.setPrintOnlyCriteriaState();
         ($(this.riProcessReportModal.nativeElement) as any).modal('show');
     }
 

@@ -396,26 +396,19 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     private void addWorkOrderOperationStepsJoinWithWorkOrder(StringBuilder sql) {
-        sql.append("    LEFT JOIN (SELECT gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString());
-        sql.append("        INNER JOIN (SELECT gwoos3.WORK_ORDER, \n");
-        sql.append("            gwoos3.BUSINESS_UNIT, \n");
-        sql.append("            gwoos3.STEP_ORDER, \n");
-        sql.append("            gwoos3.STEP_ORDER_SUB, \n");
-        sql.append("            MAX(gwoos3.ROUTE_REV) ROUTE_REV \n");
-        sql.append("        FROM G_WORK_ORDER_OPERATION_STEPS gwoos3 "+getNolockString());
-        sql.append("        GROUP BY gwoos3.WORK_ORDER, \n");
-        sql.append("        gwoos3.BUSINESS_UNIT, \n");
-        sql.append("        gwoos3.STEP_ORDER, \n");
-        sql.append("        gwoos3.STEP_ORDER_SUB \n");
-        sql.append("        ) gwoos4 ON \n");
-        sql.append("    gwoos4.WORK_ORDER = gwoos2.WORK_ORDER \n");
-        sql.append("    AND gwoos4.BUSINESS_UNIT = gwoos2.BUSINESS_UNIT \n");
-        sql.append("    AND gwoos4.STEP_ORDER = gwoos2.STEP_ORDER \n");
-        sql.append("    AND gwoos4.STEP_ORDER_SUB = gwoos2.STEP_ORDER_SUB \n");
-        sql.append("    AND gwoos4.ROUTE_REV = gwoos2.ROUTE_REV \n");
-        sql.append("    ) gwoos ON \n");
-        sql.append("    gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
-        sql.append("    AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append(" LEFT JOIN (SELECT gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString());
+        sql.append("    WHERE gwoos2.STEP_SN IN \n");
+        sql.append("     ( SELECT MAX(gwoos3.STEP_SN) \n");
+        sql.append("       FROM G_WORK_ORDER_OPERATION_STEPS gwoos3 " + getNolockString() + "\n");
+        sql.append("       INNER JOIN G_WORK_ORDERS gwo ON gwoos3.WORK_ORDER = gwo.WORK_ORDER AND gwoos3.BUSINESS_UNIT = gwo.BUSINESS_UNIT ");
+        sql.append("       WHERE  ");
+        sql.append("       gwoos3.ROUTE_REV <= gwo.ROUTE_REV\n");
+        sql.append("       AND gwoos3.PLAN_APPROVAL_STATUS = 'APPROVED' \n");
+        sql.append("       GROUP BY gwoos3.GROUP_ID, gwoos3.BUSINESS_UNIT) \n");
+        sql.append(" ) gwoos ON \n");
+        sql.append(" gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sql.append(" AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append(" AND gwoos.R_STATUS = 'A' \n");
     }
 
     private void addSfeWorkOrderDashboardJoinsForActionItem(StringBuilder sb) {

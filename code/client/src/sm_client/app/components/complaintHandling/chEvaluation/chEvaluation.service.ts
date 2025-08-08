@@ -13,7 +13,6 @@ import { ChProcessToNextStatusRequestDTO } from "src/sm_client/app/common/datase
 import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
 import { ChSerialProductDTO } from "src/sm_client/app/common/dataservice/dto/chSerialProductDTO.model";
 import { ChSerialProductListDTO } from "src/sm_client/app/common/dataservice/dto/chSerialProductListDTO.model";
-import { CorrectiveActionRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionRequestDTO.model";
 import { CorrectiveActionVerifyRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionVerifyRequestDTO.model";
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
@@ -24,6 +23,7 @@ import { ReassignChRequestDTO } from "src/sm_client/app/common/dataservice/dto/r
 import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { Observable } from "rxjs";
 
 @Injectable({
     providedIn: 'root'
@@ -93,7 +93,7 @@ export class ChEvaluationService {
         return this.angularDataService.deleteChSerialProduct(params).pipe(map(response => response.body));
     }
 
-    saveChEvaluation(params: ChEvaluationListDTO) {
+    saveChEvaluation(params: ChEvaluationListDTO): Observable<ChEvaluationListDTO> {
         return this.angularDataService.saveChEvaluation(params).pipe(map(response => response.body));
     }
 
@@ -143,10 +143,6 @@ export class ChEvaluationService {
 
     updateRecordsToElementsRelation ( params: EnableCustomDataCaptureRequestDTO ) {
         return this.angularDataService.updateRecordsToElementsRelation( params ).pipe(map(response => response.body));
-    }
-
-    getCorrectRecord(params: CorrectiveActionRequestDTO, hideLoadPanel?: boolean) {
-        return this.angularDataService.getCorrectRecord(params, hideLoadPanel).pipe(map(response => response.body));
     }
 
     updateSaveCaLinkedDocument(params: CaLinkedDocumentUpdateRequestDTO) {
