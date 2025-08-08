@@ -114,7 +114,6 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     tinymceFirstLoad: boolean;
     isAuditTrailGridContentReady: boolean;
     isAuditTrailScreen: boolean;
-    loadTinymceCount: number;
     @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
@@ -259,11 +258,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     ngOnDestroy(): void {
-        if(this.isInMfgPlanSpecificInstruction()) {
-              for(let i=0;i<this.loadTinymceCount;i++) {
-                this.hideLoadPanel();
-            }
-        }
         super.onDestroy();
     }
 
@@ -273,7 +267,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
   
     ngOnInit(): void {
         super.onInit();
-        this.loadTinymceCount = 0;
         this.stateParams = this.uiRouter.globals.params;
         if (this.isInMfgPlanSpecificInstruction()) {
             if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
@@ -559,18 +552,16 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     checkIfTinyMceLoaded(): Promise<boolean> {
-        if(this.isInMfgPlanSpecificInstruction()) {
+        if(!this.tinyMceLoaded && this.isInMfgPlanSpecificInstruction()) {
             this.showLoadPanel();
-            this.loadTinymceCount++;
         }
         return new Promise((resolve) => {
             const check = () => {
                 if (this.tinyMceLoaded) {
-                     if(this.isInMfgPlanSpecificInstruction()) {
+                    if(this.isInMfgPlanSpecificInstruction()) {
                          this.hideLoadPanel();
-                         this.loadTinymceCount--;
-                     }
-                     resolve(true);
+                    }
+                    resolve(true);
                 } else {                
                     setTimeout(check, 100); // Adjust the interval as needed
                 }
@@ -2206,6 +2197,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 }
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.specificInstructionRecord?.specInstSn) {
                     this.unsubscribeRecord(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                }
+                if(!this.tinyMceLoaded) {
+                    this.hideLoadPanel();
                 }
                 break;
             case "unloadHandler":
