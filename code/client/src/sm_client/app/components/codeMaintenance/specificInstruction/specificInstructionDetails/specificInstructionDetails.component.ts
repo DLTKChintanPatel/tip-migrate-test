@@ -11,7 +11,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { StateOrName, UIRouter } from '@uirouter/core';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
+import { isNullOrEmpty, isObjectNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
 import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail, shouldRemoveSpanElementIfRedundant } from '../../../../utils/htmlComponentUtils';
 import { delay, map } from 'rxjs/operators';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
@@ -114,6 +114,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     tinymceFirstLoad: boolean;
     isAuditTrailGridContentReady: boolean;
     isAuditTrailScreen: boolean;
+    loadTinymceCount: number;
     @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
@@ -258,6 +259,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     ngOnDestroy(): void {
+        if(this.isInMfgPlanSpecificInstruction()) {
+              for(let i=0;i<this.loadTinymceCount;i++) {
+                this.hideLoadPanel();
+            }
+        }
         super.onDestroy();
     }
 
@@ -267,6 +273,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
   
     ngOnInit(): void {
         super.onInit();
+        this.loadTinymceCount = 0;
         this.stateParams = this.uiRouter.globals.params;
         if (this.isInMfgPlanSpecificInstruction()) {
             if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
@@ -552,11 +559,19 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     checkIfTinyMceLoaded(): Promise<boolean> {
+        if(this.isInMfgPlanSpecificInstruction()) {
+            this.showLoadPanel();
+            this.loadTinymceCount++;
+        }
         return new Promise((resolve) => {
             const check = () => {
                 if (this.tinyMceLoaded) {
-                    resolve(true);
-                } else {
+                     if(this.isInMfgPlanSpecificInstruction()) {
+                         this.hideLoadPanel();
+                         this.loadTinymceCount--;
+                     }
+                     resolve(true);
+                } else {                
                     setTimeout(check, 100); // Adjust the interval as needed
                 }
             };
@@ -1276,6 +1291,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
     }
 
+    showLoadPanel() : void {
+        this.tipSharedService.angularDataService.updateRequests(null, "abcdef");
+    }
+
+    hideLoadPanel() : void {
+        this.angularDataService.updateResponses(null, "xxxx");
+    }
+
     getOperationTimeLapseDataList (customDataCaptureView) {
         if ( customDataCaptureView.isDataModified ) {
             this.isDataModified = true;
@@ -1458,7 +1481,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     
 
     getSnSetUp () {
-        this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
+        if(isObjectNullOrEmpty(this.domain.snSetupObj)) {
+             this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 showModal("#specificInstructionDetailsWarningModal");
@@ -1466,6 +1490,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.domain.snSetupObj = data.snSetup;
             }
         } );
+        }
     }
 
     warningModalClickOk () {
