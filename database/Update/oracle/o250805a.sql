@@ -28,28 +28,50 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  
-	  -- Ensure G_DASHBOARD_USER_WEB_SEQ sequence exists
+	  -- Ensure G_DASHBOARD_USER_WEB_SEQ sequence exists with proper start value
 	  BEGIN
-	    Execute Immediate 'CREATE SEQUENCE G_DASHBOARD_USER_WEB_SEQ MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER NOCYCLE';
-	    dbms_output.put_line('Created G_DASHBOARD_USER_WEB_SEQ sequence');
+	    BEGIN
+	      Execute Immediate 'DROP SEQUENCE G_DASHBOARD_USER_WEB_SEQ';
+	      dbms_output.put_line('Dropped existing G_DASHBOARD_USER_WEB_SEQ sequence');
+	    EXCEPTION WHEN OTHERS THEN 
+	      IF SQLCODE = -2289 THEN
+	        dbms_output.put_line('G_DASHBOARD_USER_WEB_SEQ sequence does not exist');
+	      ELSE
+	        RAISE;
+	      END IF;
+	    END;
+	    
+	    DECLARE seqval NUMBER; 
+	    BEGIN 
+	      SELECT (NVL(MAX(G_DASHBOARD_USER_WEB_PK),0) + 1) INTO seqval FROM G_DASHBOARD_USER_WEB; 
+	      execute immediate('CREATE SEQUENCE G_DASHBOARD_USER_WEB_SEQ MINVALUE 0 START WITH '||seqval||' INCREMENT BY 1 CACHE 20'); 
+	      dbms_output.put_line('Created G_DASHBOARD_USER_WEB_SEQ sequence starting with ' || seqval);
+	    END;
 	  EXCEPTION WHEN OTHERS THEN 
-	    IF SQLCODE = -955 THEN
-	      dbms_output.put_line('G_DASHBOARD_USER_WEB_SEQ sequence already exists');
-	    ELSE
-	      RAISE;
-	    END IF;
+	    RAISE;
 	  END;
 	  
-	  -- Ensure G_DASHBOARD_CONFIG_WEB_SEQ sequence exists
+	  -- Ensure G_DASHBOARD_CONFIG_WEB_SEQ sequence exists with proper start value
 	  BEGIN
-	    Execute Immediate 'CREATE SEQUENCE G_DASHBOARD_CONFIG_WEB_SEQ MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER NOCYCLE';
-	    dbms_output.put_line('Created G_DASHBOARD_CONFIG_WEB_SEQ sequence');
+	    BEGIN
+	      Execute Immediate 'DROP SEQUENCE G_DASHBOARD_CONFIG_WEB_SEQ';
+	      dbms_output.put_line('Dropped existing G_DASHBOARD_CONFIG_WEB_SEQ sequence');
+	    EXCEPTION WHEN OTHERS THEN 
+	      IF SQLCODE = -2289 THEN
+	        dbms_output.put_line('G_DASHBOARD_CONFIG_WEB_SEQ sequence does not exist');
+	      ELSE
+	        RAISE;
+	      END IF;
+	    END;
+	    
+	    DECLARE seqval NUMBER; 
+	    BEGIN 
+	      SELECT (NVL(MAX(G_DASHBOARD_CONFIG_WEB_PK),0) + 1) INTO seqval FROM G_DASHBOARD_CONFIG_WEB; 
+	      execute immediate('CREATE SEQUENCE G_DASHBOARD_CONFIG_WEB_SEQ MINVALUE 0 START WITH '||seqval||' INCREMENT BY 1 CACHE 20'); 
+	      dbms_output.put_line('Created G_DASHBOARD_CONFIG_WEB_SEQ sequence starting with ' || seqval);
+	    END;
 	  EXCEPTION WHEN OTHERS THEN 
-	    IF SQLCODE = -955 THEN
-	      dbms_output.put_line('G_DASHBOARD_CONFIG_WEB_SEQ sequence already exists');
-	    ELSE
-	      RAISE;
-	    END IF;
+	    RAISE;
 	  END;
 	  
 	  -- Drop incorrectly placed triggers first for safety
