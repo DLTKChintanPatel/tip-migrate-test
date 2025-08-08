@@ -12,14 +12,15 @@ import { Enums } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GtMasterReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterReportRequestDTO.model';
 import { denullString } from 'src/sm_client/app/utils/stringUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
-type EmailClassParamsType = { emailClass: "AmReportRequestDTO", emailParams: AmReportRequestDTO }
-  | { emailClass: "CaReportRequestDTO", emailParams: CaReportRequestDTO }
-  | { emailClass: "GtProcessReportRequestDTO", emailParams: GtProcessReportRequestDTO }
-  | { emailClass: "IpReportRequestDTO", emailParams: IpReportRequestDTO }
-  | { emailClass: "NcReportRequestDTO", emailParams: NcReportRequestDTO }
-  | { emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: ReceivingInspectionRecordRequestDTO }
-  | { emailClass: "GtMasterReportRequestDTO", emailParams: GtMasterReportRequestDTO }
+type EmailClassParamsType = { emailClass: "AmReportRequestDTO", emailParams: AmReportRequestDTO, listContainer?: string }
+  | { emailClass: "CaReportRequestDTO", emailParams: CaReportRequestDTO, listContainer?: string }
+  | { emailClass: "GtProcessReportRequestDTO", emailParams: GtProcessReportRequestDTO, listContainer?: string }
+  | { emailClass: "IpReportRequestDTO", emailParams: IpReportRequestDTO, listContainer?: string }
+  | { emailClass: "NcReportRequestDTO", emailParams: NcReportRequestDTO, listContainer?: string }
+  | { emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: ReceivingInspectionRecordRequestDTO, listContainer?: string }
+  | { emailClass: "GtMasterReportRequestDTO", emailParams: GtMasterReportRequestDTO, listContainer?: string }
 
 export type EmailDataType = {
   emailTo?: string,
@@ -60,8 +61,8 @@ export class TipEmailReportComponent implements OnInit {
     this.emailData = emailData ? emailData : {};
   }
 
-  emailReportSendFunction() {
-    if (this.validateInfo()) {
+  async emailReportSendFunction() {
+    if (await this.validateInfoAndConfirmProceed()) {
       let params = this.prepParamsForReport();
       this.angularDataService.emailReport(params)
         .subscribe(data => {
@@ -86,7 +87,7 @@ export class TipEmailReportComponent implements OnInit {
     return true;
   }
 
-  private validateInfo() {
+  private async validateInfoAndConfirmProceed(): Promise<boolean> {
     if (this.emailData.emailTo == null || this.emailData.emailTo == undefined || this.emailData.emailTo == "" || !this.validateEmails(this.emailData.emailTo)) {
       this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_VALID_EMAIL_STRING, this.enums.MESSAGE_DIALOG_BOX.OK);
       return false;
@@ -94,6 +95,17 @@ export class TipEmailReportComponent implements OnInit {
     if (this.emailData.emailCc != null && this.emailData.emailCc != undefined && this.emailData.emailCc != "" && !this.validateEmails(this.emailData.emailCc)) {
       this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_VALID_EMAIL_STRING, this.enums.MESSAGE_DIALOG_BOX.OK);
       return false;
+    }
+
+    // Check for 20+ records warning
+    if (this.emailClassAndParams.listContainer) {
+      const recordCount = this.getRecordCountFromListContainer(this.emailClassAndParams.emailParams, this.emailClassAndParams.listContainer);
+      if (recordCount > 20) {
+        const response = await this.messageDialogBoxService.show(this.vari[0].WAIT_WHILE_TIPQA_PROCESSES_REQUEST, this.enums.MESSAGE_DIALOG_BOX.YESNO);
+        if (response != this.enums.MESSAGE_DIALOG_BOX.YES) {
+          return false;
+        }
+      }
     }
 
     return true;
@@ -175,6 +187,12 @@ export class TipEmailReportComponent implements OnInit {
     }
     this.emailClassAndParams = emailClassAndParams;
     this.initialize(emailData);
+  }
+
+  private getRecordCountFromListContainer(fields: any, listContainer: string): number {
+    if (!fields || !listContainer) return 0;
+    const recordList = fields[listContainer];
+    return Array.isArray(recordList) ? recordList.length : 0;
   }
 
   public openReportOption() {

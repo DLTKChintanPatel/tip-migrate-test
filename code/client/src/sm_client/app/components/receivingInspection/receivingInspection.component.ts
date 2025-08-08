@@ -1900,7 +1900,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     async emailReport() {
         const reportParams = await this.prepParamsForReport();
-        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: reportParams});
+        const listContainer = (reportParams.reportOption != "listOfAllRi") ? "risnList" : null;
+        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: reportParams, listContainer: listContainer});
     }
 
     showReversalCommentModalAndReverseInspection() {

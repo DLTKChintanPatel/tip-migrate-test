@@ -532,7 +532,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.getVendorContactAndSend();
         } else {
             let emailParams = await this.prepParamsForReport("Report");
-            this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams});
+            const listContainer = (emailParams.reportOption != "listOfAllNc") ? "ncsnList" : null;
+            this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams, listContainer: listContainer});
         }
     }
 
@@ -705,7 +706,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         "emailFrom":    this.ncProcessReport.ncHeaderFrom
                     };
                     let emailParams = await this.prepParamsForReport("Report");
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams}, emailData);
+                    const listContainer = (emailParams.reportOption != "listOfAllNc") ? "ncsnList" : null;
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams, listContainer: listContainer}, emailData);
                 }
             } );
     }
