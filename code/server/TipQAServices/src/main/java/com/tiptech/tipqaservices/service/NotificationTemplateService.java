@@ -2522,7 +2522,7 @@ public class NotificationTemplateService {
         if (text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
                 String recordLink = " <baseUrl>?state=app.documentmanagement.dmprocess" +
-                 ".dmlist&dmsn=<dmsn>&businessUnit=<businessUnit> ";
+                 ".dmevaluation.dmparentdocument&dmsn=<dmsn>&businessUnit=<businessUnit> ";
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<dmsn>", String.valueOf(dmRecord.getDmsn()));
                 recordLink = recordLink.replace("<businessUnit>", dmRecord.getBusinessUnit());

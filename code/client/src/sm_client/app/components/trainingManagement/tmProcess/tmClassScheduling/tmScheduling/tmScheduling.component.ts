@@ -321,12 +321,11 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 if (!this.selectedRelationKey.dateAdded) {
                     this.selectedRelationKey.dateAdded = new Date();
                 }
-                if (objectIsEmpty(this.newlyCreatedTmClassSchedulingListData)) {
-                    this.domain.currentSelectedRecord.tmSchedulingDTO = [ this.selectedRelationKey ];
-                    this.domain.currentSelectedRecord.tmSchedulingDTO[0].memoText = this.memoText;
-                } else {
-                    this.domain.currentSelectedRecord.tmSchedulingDTO = this.newlyCreatedTmClassSchedulingListData;
-                    this.domain.currentSelectedRecord.tmSchedulingDTO[0].memoText = this.memoText;
+                this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.tmClassSchedulingListData);
+                // Set memo text for the currently selected row
+                let selectedRowIndex = this.tmClassSchedulingListData.findIndex(row => row === this.selectedRelationKey);
+                if (selectedRowIndex >= 0) {
+                    this.domain.currentSelectedRecord.tmSchedulingDTO[selectedRowIndex].memoText = this.memoText;
                 }
                 this.domain.currentSelectedRecord.numRegistered = this.tmClassSchedulingListData.length;
                 this.domain.currentSelectedRecord.newRelationInserted = this.newRelation;

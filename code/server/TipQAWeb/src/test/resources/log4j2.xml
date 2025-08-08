@@ -22,6 +22,15 @@
             </Policies>
             <DefaultRolloverStrategy max="15"/>
         </RollingFile>
+        
+        <!-- UNIT TEST APPENDERS - ADDED FOR TESTING -->
+        <File name="UnitTestFile" fileName="target/test-logs/unit-tests.log">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+        </File>
+        
+        <File name="UnitTestDbFile" fileName="target/test-logs/unit-test-db-errors.log">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n"/>
+        </File>
     </Appenders>
     <Loggers>
         <Logger name="org.hibernate" level="error" additivity="false">
@@ -37,10 +46,26 @@
         <Logger name="org.hibernate.type.descriptor.sql" level="error" additivity="false">
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>
+
+        <!-- UNIT TEST LOGGERS - ADDED FOR TESTING -->
+        <Logger name="com.tiptech.tipqaservices.service" level="DEBUG" additivity="true">
+            <AppenderRef ref="UnitTestFile" level="INFO"/>
+        </Logger>
+        
+        <Logger name="com.tiptech.tipqadatamodel.dao" level="DEBUG" additivity="true">
+            <AppenderRef ref="UnitTestFile" level="INFO"/>
+            <AppenderRef ref="UnitTestDbFile" level="ERROR"/>
+        </Logger>
+        
+        <Logger name="com.tiptech.tipqaweb.controller" level="DEBUG" additivity="true">
+            <AppenderRef ref="UnitTestFile" level="INFO"/>
+        </Logger>
+
         <Root level="ALL">
             <AppenderRef ref="Console" level="OFF"/>
             <AppenderRef ref="RollingFile" level="ERROR"/>
             <AppenderRef ref="HibernateRollingFile" level="ERROR"/>
+            <AppenderRef ref="UnitTestFile" level="INFO"/>
         </Root>
     </Loggers>
 </Configuration>
