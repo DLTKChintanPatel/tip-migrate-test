@@ -8122,16 +8122,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         return this.workOrderMatchedWithNCTraceability().then(woMatched => {
             if (!woMatched) {
-                return this.handleTraceabilityMismatch();
+                return this.handleTraceabilityMismatch("work order's");
             }
 
             return this.receiverMatchedWithNCTraceability().then(receiverMatched => {
                 if (!receiverMatched) {
-                    return this.handleTraceabilityMismatch();
+                    return this.handleTraceabilityMismatch("receiver's");
                 }
 
                 if (!this.itemMasterMatchedWithNCTraceability()) {
-                    return this.handleTraceabilityMismatch();
+                    return this.handleTraceabilityMismatch("item master's");
                 }
 
                 return Promise.resolve();
@@ -8139,9 +8139,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
     }
 
-    handleTraceabilityMismatch(): Promise<void> {
+    handleTraceabilityMismatch(parameter): Promise<void> {
         if (this.domain.ncType.invokeTraceControl == 'M') {
-            return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NCTYPE_INVOKE_TRACE_CONTROL_SOFT"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            let warningMessage = this.getVariMessage("NCTYPE_INVOKE_TRACE_CONTROL_SOFT");
+            warningMessage = warningMessage.replace("%1%", parameter);
+            return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     return Promise.resolve();
                 } else {
@@ -8149,7 +8151,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             });
         } else {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NCTYPE_INVOKE_TRACE_CONTROL_HARD"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            let warningMessage = this.getVariMessage("NCTYPE_INVOKE_TRACE_CONTROL_HARD");
+            warningMessage = warningMessage.replace("%1%", parameter);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return Promise.reject();
         }
     }
