@@ -1240,7 +1240,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     if (this.ncRecord && this.ncRecord.ncStatus) {
                         if (!this.domain.userHasEditAccess || !this.screenPerm ||
                                 !(this.ncRecord.ncStatus == 'WCL' || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')) ||
-                                this.ncData.recordAlreadyLocked == true || this.domain.readOnlyForSupplierRestrictedUser) {
+                                this.ncData.recordAlreadyLocked == true || this.domain.readOnlyForSupplierRestrictedUser || !this.domain.relatedNcTypeAllowsEdit) {
                             this.setScreenViewOnly();
                         }
                     } else {
