@@ -14,13 +14,13 @@ import { GtMasterReportRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { denullString } from 'src/sm_client/app/utils/stringUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
-type EmailClassParamsType = { emailClass: "AmReportRequestDTO", emailParams: AmReportRequestDTO, listContainer?: string }
-  | { emailClass: "CaReportRequestDTO", emailParams: CaReportRequestDTO, listContainer?: string }
-  | { emailClass: "GtProcessReportRequestDTO", emailParams: GtProcessReportRequestDTO, listContainer?: string }
-  | { emailClass: "IpReportRequestDTO", emailParams: IpReportRequestDTO, listContainer?: string }
-  | { emailClass: "NcReportRequestDTO", emailParams: NcReportRequestDTO, listContainer?: string }
-  | { emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: ReceivingInspectionRecordRequestDTO, listContainer?: string }
-  | { emailClass: "GtMasterReportRequestDTO", emailParams: GtMasterReportRequestDTO, listContainer?: string }
+type EmailClassParamsType = { emailClass: "AmReportRequestDTO", emailParams: AmReportRequestDTO, listContainer: string }
+  | { emailClass: "CaReportRequestDTO", emailParams: CaReportRequestDTO, listContainer: string }
+  | { emailClass: "GtProcessReportRequestDTO", emailParams: GtProcessReportRequestDTO, listContainer: string }
+  | { emailClass: "IpReportRequestDTO", emailParams: IpReportRequestDTO, listContainer: string }
+  | { emailClass: "NcReportRequestDTO", emailParams: NcReportRequestDTO, listContainer: string }
+  | { emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: ReceivingInspectionRecordRequestDTO, listContainer: string }
+  | { emailClass: "GtMasterReportRequestDTO", emailParams: GtMasterReportRequestDTO, listContainer: string }
 
 export type EmailDataType = {
   emailTo?: string,

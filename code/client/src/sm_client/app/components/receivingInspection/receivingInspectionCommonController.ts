@@ -1323,43 +1323,11 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         return isValid;
     }
 
-    // constructDownloadForm(reportType) {
-    //     this.API_BASE_URL = this.angularDataService.API_BASE_URL;
-    //     let url = this.API_BASE_URL + "ri/get" + reportType;
-    //     let form = document.createElement("form");
-    //     form.method = "POST";
-    //     form.action = url;
-    //     form.encoding = "application/x-www-form-urlencoded";
-
-    //     let allowPrint = this.addFieldsToDownloadForm(form);
-
-    //     document.body.appendChild(form);
-
-    //     return {
-    //         form,
-    //         allowPrint
-    //     };
-    // }
-
     emailReport() {
-        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: this.prepParamsForReport()});
+        const reportParams = this.prepParamsForReport();
+        const listContainer = (reportParams.reportOption != "listOfAllRi") ? "risnList" : null;
+        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: reportParams, listContainer: listContainer});
     }
-
-    // addFieldsToDownloadForm(form) {
-    //     let params = this.prepParamsForReport();
-
-    //     Object.keys(params).forEach(function (key) {
-    //         let value = params[key];
-
-    //         let hiddenField = document.createElement("input");
-    //         hiddenField.setAttribute("type", "hidden");
-    //         hiddenField.setAttribute("name", key);
-    //         hiddenField.setAttribute("value", value);
-
-    //         form.appendChild(hiddenField);
-    //     });
-    //     return params && params.risnList && params.risnList.length;
-    // }
 
     prepParamsForReport() {
         let params = {

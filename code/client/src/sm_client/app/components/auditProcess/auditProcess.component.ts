@@ -667,10 +667,11 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     async reportSelectChoice(choice: string) {
         const params = await this.prepParamsForReport();
+        const listContainer = (params.reportOption != "listOfAllAm") ? "amsnList" : null;
         if (choice == 'download') {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: params});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: params, listContainer: listContainer});
         } else if (choice == 'email') {
-            this.tipEmailReportComponent.openEmailReport({emailClass: "AmReportRequestDTO", emailParams: params});
+            this.tipEmailReportComponent.openEmailReport({emailClass: "AmReportRequestDTO", emailParams: params, listContainer: listContainer});
         }
     }
 
