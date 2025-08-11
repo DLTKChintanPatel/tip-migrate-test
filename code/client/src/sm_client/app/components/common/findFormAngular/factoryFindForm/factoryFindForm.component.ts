@@ -137,15 +137,15 @@ export class FactoryFindFormComponent implements OnInit {
 
     clickFactoryOkFunction() {
         let selectedRows: any[] = this.findFormGridComponent.getSelectedRows();
+        this.findFormComponent.hideFindForm();
         if(!listNullOrEmpty(selectedRows)) {
             this.onOkClicked.emit(selectedRows);
         }
-        this.findFormComponent.hideFindForm();
     }
 
     factoryGridClickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
     }
 
     clearFields() {
@@ -155,7 +155,7 @@ export class FactoryFindFormComponent implements OnInit {
 
     showFindForm(type?: string, multiSelect?: boolean, locateCode?: string) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.moduleType = type;
         this.locateCode = locateCode;

@@ -157,7 +157,7 @@ export class StandardTextFindFormComponent implements OnInit {
             "attachmentGrpUpdated": false,
             ...rowdata[0]
         }
-
+        this.findFormComponent.hideFindForm();
         if (this.attachmentSettings.attachmentGrp || this.attachmentGrpTemplate) {
             this.copyAttachments().subscribe(res => {
                 if(res) {
@@ -170,7 +170,6 @@ export class StandardTextFindFormComponent implements OnInit {
         } else {
             this.onOkClicked.emit(okClickEvent);
         }
-        this.findFormComponent.hideFindForm();
     }
 
    
@@ -186,7 +185,7 @@ export class StandardTextFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean, copyToAttachmentDTO?: any, module?: any) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.module = module;
         this.copyToAttachmentDTO = copyToAttachmentDTO;

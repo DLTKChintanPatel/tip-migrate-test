@@ -94,15 +94,15 @@ export class PartGroupFindFormComponent implements OnInit {
 
     partGroupGridClickOK() {
         let selectedRows: any[] = this.findFormGridComponent.getSelectedRows();
+        this.findFormComponent.hideFindForm();
         if(!listNullOrEmpty(selectedRows)) {
             this.onOkClicked.emit(selectedRows);
         }
-        this.findFormComponent.hideFindForm();
     }
 
     partGroupGridClickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
     }
 
     clearFields() {
@@ -115,7 +115,7 @@ export class PartGroupFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
     }
