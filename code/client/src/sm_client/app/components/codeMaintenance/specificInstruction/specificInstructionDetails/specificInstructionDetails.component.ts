@@ -1283,11 +1283,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     showLoadPanel() : void {
-        this.tipSharedService.angularDataService.updateRequests(null, "abcdef");
+        this.tipSharedService.angularDataService.updateRequests(null);
     }
 
     hideLoadPanel() : void {
-        this.angularDataService.updateResponses(null, "xxxx");
+        this.angularDataService.updateResponses(null);
     }
 
     getOperationTimeLapseDataList (customDataCaptureView) {
