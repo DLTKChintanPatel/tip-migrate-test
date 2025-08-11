@@ -444,19 +444,21 @@ public class PaginationUtilDAO extends BaseDAO {
      */
     private String handleGtProcessSpecialFields(JsonNode rootNode, Map<String, Map<String,String>> columnMapping) {
         try {
-            // Check if this is an inspStatus filter
-            if (isSpecialFieldFilter(rootNode, "inspStatus")) {
-                return generateInspStatusFilter(rootNode);
+            // Only handle simple special field filters, let complex filters use standard processing
+            if (rootNode.isArray() && rootNode.size() == 3) {
+                String fieldName = rootNode.get(0).asText();
+                if ("inspStatus".equals(fieldName)) {
+                    return generateInspStatusFilter(rootNode);
+                } else if ("procedureCodeToDisplay".equals(fieldName)) {
+                    return generateProcedureCodeFilter(rootNode);
+                }
             }
-            
-            // Check if this is a procedureCodeToDisplay filter
-            if (isSpecialFieldFilter(rootNode, "procedureCodeToDisplay")) {
-                return generateProcedureCodeFilter(rootNode);
-            }
+            // For complex filters, return null so standard processing handles all fields
+            return null;
         } catch (Exception e) {
             logger.error("Error handling GT Process special fields: " + e.getMessage(), e);
+            return null; // Use standard processing
         }
-        return null; // Use standard processing
     }
 
     /**
