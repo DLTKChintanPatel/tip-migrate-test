@@ -41,11 +41,16 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import java.math.BigDecimal;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.UnaryOperator;
 
 import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static java.util.Objects.isNull;
@@ -686,7 +691,17 @@ public class GtProcessDAO extends BaseDAO {
         String filterString = "";
         if (loadOptions != null && loadOptions.containsKey("filter")) {
             Map<String, Map<String,String>> columnMapping = GtProcessColumns.toMap();
-            filterString = paginationUtilDAO.getFilterStringWithParameterBinding(loadOptions.get("filter"), columnMapping, "GT_PROCESS");
+            
+            // CHANGE: 2025-01-08 11:25 - Pre-process filter JSON to remove problematic numeric column searches
+            String originalFilter = loadOptions.get("filter");
+            String cleanedFilter = removeProblematicNumericFilters(originalFilter);
+            
+            filterString = paginationUtilDAO.getFilterStringWithParameterBinding(cleanedFilter, columnMapping, "GT_PROCESS");
+            
+            // Apply GT Process specific filter clause modifications
+            if (!StringHelper.isNullorEmpty(filterString)) {
+                filterString = getGtProcessFilterClauseModifier(inspType).apply(filterString);
+            }
         }
         
         List<SelectDTO> selects = qOptions.getSelects();
@@ -1045,5 +1060,140 @@ public class GtProcessDAO extends BaseDAO {
         
         resultMap.put(totalCount, records);
         return resultMap;
+    }
+    
+    /**
+     * Get filter clause modifier for GT Process special fields
+     */
+    private UnaryOperator<String> getGtProcessFilterClauseModifier(String inspType) {
+        return filterClause -> {
+            // Replace #inspStatus placeholder with appropriate business logic
+            if (filterClause.contains("#inspStatus")) {
+                // Note: This is a complex replacement that depends on the filter value
+                // For now, we'll handle the most common case and log others
+                if (filterClause.contains("LOWER(#inspStatus) LIKE LOWER(?)")) {
+                    String replacement = getInspStatusReplacementClause(inspType);
+                    filterClause = filterClause.replace("LOWER(#inspStatus) LIKE LOWER(?)", replacement + " LIKE LOWER(?)");
+                } else {
+                    logger.warn("Complex inspStatus filter pattern not handled: " + filterClause);
+                    // For safety, replace with a condition that works but may not be optimal
+                    filterClause = filterClause.replace("#inspStatus", "GT_CAL_RECORD.CAL_COMPLETE");
+                }
+            }
+            
+            // Replace #procedureCodeToDisplay placeholder  
+            if (filterClause.contains("#procedureCodeToDisplay")) {
+                String replacement = "P".equals(inspType) ? "GT_PREVENT_MAINTENANCE.COMM_REF_NUM" : "GT_MASTER.COMM_REF_NUM";
+                filterClause = filterClause.replace("#procedureCodeToDisplay", replacement);
+            }
+            
+            
+            return filterClause;
+        };
+    }
+    
+    /**
+     * Get the SQL expression for inspStatus based on inspection type
+     */
+    private String getInspStatusReplacementClause(String inspType) {
+        return """
+            CASE 
+                WHEN GT_CAL_RECORD.GTSN = 0 OR GT_CAL_RECORD.GTSN IS NULL THEN 'W'
+                WHEN GT_CAL_RECORD.GTSN > 0 AND (GT_CAL_RECORD.CAL_COMPLETE IS NULL OR GT_CAL_RECORD.CAL_COMPLETE != 'Y') THEN 'S'
+                ELSE 'C'
+            END""";
+    }
+    
+    /**
+     * CHANGE: 2025-01-08 11:25 - Remove problematic numeric column searches from filter JSON
+     * Prevents SQL Server conversion errors by filtering out invalid searches on GTSN and NCSN
+     */
+    private String removeProblematicNumericFilters(String filterJson) {
+        if (StringHelper.isNullorEmpty(filterJson)) {
+            return filterJson;
+        }
+        
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode rootNode = mapper.readTree(filterJson);
+            JsonNode cleanedNode = cleanProblematicFilters(rootNode);
+            return mapper.writeValueAsString(cleanedNode);
+        } catch (Exception e) {
+            logger.warn("Failed to clean filter JSON, using original: " + e.getMessage());
+            return filterJson; // Return original if parsing fails
+        }
+    }
+
+    /**
+     * CHANGE: 2025-01-08 11:25 - Recursively clean problematic filters from JSON node
+     */
+    private JsonNode cleanProblematicFilters(JsonNode node) {
+        if (node.isArray()) {
+            ArrayNode arrayNode = JsonNodeFactory.instance.arrayNode();
+            
+            // Check if this is a simple filter: ["fieldName", "operator", "value"]
+            if (node.size() == 3 && node.get(1).isTextual()) {
+                String fieldName = node.get(0).asText();
+                String operator = node.get(1).asText();
+                String value = node.get(2).asText();
+                
+                // Check if this is a problematic numeric column search
+                if (isProblematicNumericFilter(fieldName, operator, value)) {
+                    logger.warn("Replacing problematic numeric filter: " + fieldName + " " + operator + " " + value + " -> " + fieldName + " = 0");
+                    // Keep the same column but replace with safe numeric condition
+                    arrayNode.add(fieldName);  // Keep the original column (gtsn or ncsn)
+                    arrayNode.add("=");        // Change to equality operator
+                    arrayNode.add("0");        // Use 0 as safe value (mimics Oracle behavior)
+                    return arrayNode;
+                }
+            }
+            
+            // Process complex filters recursively
+            for (JsonNode child : node) {
+                arrayNode.add(cleanProblematicFilters(child));
+            }
+            return arrayNode;
+        }
+        
+        return node; // Return as-is for non-array nodes
+    }
+
+    /**
+     * CHANGE: 2025-01-08 11:25 - Check if this is a problematic numeric column filter
+     */
+    private boolean isProblematicNumericFilter(String fieldName, String operator, String value) {
+        // Only target GTSN and NCSN columns
+        if (!"gtsn".equalsIgnoreCase(fieldName) && !"ncsn".equalsIgnoreCase(fieldName)) {
+            return false;
+        }
+        
+        // LIKE operations are always problematic on numeric columns
+        if ("contains".equals(operator) || "startswith".equals(operator) || 
+            "endswith".equals(operator) || "notcontains".equals(operator)) {
+            return true;
+        }
+        
+        // Equality operations are problematic if value is not numeric
+        if ("=".equals(operator) || "<>".equals(operator) || "!=".equals(operator) ||
+            "<".equals(operator) || ">".equals(operator) || "<=".equals(operator) || ">=".equals(operator)) {
+            return !isValidNumeric(value);
+        }
+        
+        return false;
+    }
+
+    /**
+     * CHANGE: 2025-01-08 11:25 - Check if a value is numeric
+     */
+    private boolean isValidNumeric(String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            Double.parseDouble(value.trim());
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 }
