@@ -2965,6 +2965,7 @@ export class AngularDataService {
     messageOfLoad: string;
     lastApiCallTimeInMs: number;
     LOADING_WHEEL_PAUSE_LATENCY: number = 3000;
+    isProcessingLogout: boolean = false;
 
     constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
@@ -3092,6 +3093,9 @@ export class AngularDataService {
     }
     setEditedFilesInDefinedDownloadDirectory(editedFiles) {
         this.editedFiles = editedFiles;
+    }
+    setIsProcessingLogout(value: boolean) {
+        this.isProcessingLogout = value;
     }
 
     preProcessPutRequest(queryData, hideLoadPanel: boolean) {
@@ -3381,7 +3385,7 @@ export class AngularDataService {
     detectNewUserLogin() {
         let firstLoginUser = window.localStorage.getItem('loginId');
 
-        if (this.getUser() && firstLoginUser != this.getUser().getLoginId()) {
+        if (this.getUser() && firstLoginUser != this.getUser().getLoginId() && !this.isProcessingLogout) {
             showModal('#newuserDetectMessage');
         }
     }

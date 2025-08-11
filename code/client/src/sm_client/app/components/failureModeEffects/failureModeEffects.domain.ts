@@ -6,6 +6,7 @@ import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
 import { FmeListResultDTO } from "../../common/dataservice/dto/fmeListResultDTO.model";
 import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
+import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 import { FmePwadmin } from "../../common/dataservice/domain/fmePwadmin.model";
 import { FailureModeEffectsResponseDTO } from "../../common/dataservice/dto/failureModeEffectsResponseDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
@@ -73,6 +74,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     allSelectedFmeListRows: FmeListResultDTO[];
     currentFmeRecordIndex: number;
     query: QueryRequestDTO;
+    qfQuery: QueryBuilderQueryType;
     isFmeCreating: boolean;
     isFmeUpdating: boolean;
     headerInfo: FmeHeaderProcessInfo;

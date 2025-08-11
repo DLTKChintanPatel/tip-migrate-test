@@ -38,6 +38,7 @@ public class CertificationLetterDTO {
     private Date nextCalDate;
     private String frequencyType;
     private String  drawingNumber;
+    private String inspectorRemarks;
 
     public CertificationLetterDTO() {
     }
@@ -61,12 +62,13 @@ public class CertificationLetterDTO {
         this.unitOfMeasure = (String) item[15];
         this.commRefNum = (String) item[16];
         this.manufacturer = (String) item[17];
-        this.certReportMtsn = (item[18] != null) ? ((Number)item[18]).longValue() : null;
-        this.gType = (String) item[19];
-        this.certificateNum = (String) item[20];
-        this.frequency = (item[21] != null) ? ((Number)item[21]).longValue() : null;
-        this.nextCalDate = (Date) item[22];
-        this.frequencyType = (String) item[23];;
+        this.inspectorRemarks = (String) item[18];
+        this.certReportMtsn = (item[19] != null) ? ((Number)item[19]).longValue() : null;
+        this.gType = (String) item[20];
+        this.certificateNum = (String) item[21];
+        this.frequency = (item[22] != null) ? ((Number)item[22]).longValue() : null;
+        this.nextCalDate = (Date) item[23];
+        this.frequencyType = (String) item[24];;
     }
 
     public CertificationLetterDTO(Long gtsn, String toolNum, String loginId, Long calMtsn, Date completeDate, Long tempature, Long humidity, String calPassFail, String calAdjReq, String modelNum, String manufacturerSn, String toolNumDesc, String invRefDoc, String poNumber, String category, String unitOfMeasure, String commRefNum, String manufacturer, Long certReportMtsn) {
@@ -289,5 +291,13 @@ public class CertificationLetterDTO {
 
     public void setFrequencyType(String frequencyType) {
         this.frequencyType = frequencyType;
+    }
+
+    public String getInspectorRemarks() {
+        return inspectorRemarks;
+    }
+
+    public void setInspectorRemarks(String inspectorRemarks) {
+        this.inspectorRemarks = inspectorRemarks;
     }
 }
