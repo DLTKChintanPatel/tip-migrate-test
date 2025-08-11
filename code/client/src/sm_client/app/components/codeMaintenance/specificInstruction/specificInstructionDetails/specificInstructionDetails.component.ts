@@ -2198,7 +2198,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.specificInstructionRecord?.specInstSn) {
                     this.unsubscribeRecord(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
                 }
-                if(!this.tinyMceLoaded) {
+                if(!this.tinyMceLoaded && this.isInMfgPlanSpecificInstruction()) {
                     this.hideLoadPanel();
                 }
                 break;
