@@ -174,6 +174,13 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         treeListConfig.keyExpr = 'toolNum';
         treeListConfig.columns = columns;
         treeListConfig.parentIdExpr = 'parentIdExpr';
+        treeListConfig.scrolling = {
+            "mode": "virtual",
+            "showScrollbar":   "always",
+            "useNative":       false,
+            "scrollByContent": true,
+            "scrollByThumb":   true
+        };
         treeListConfig.selection = {
             "mode": 'multiple',
         };

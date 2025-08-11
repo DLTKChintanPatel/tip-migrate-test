@@ -65,6 +65,7 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     allSelectedRskListRows: RskListResultDTO[];
     currentRskRecordIndex: number;
     query: RskProcessQueryParams;
+    qfQuery: RskProcessQueryParams;
     isRskCreating: boolean;
     isRskUpdating: boolean;
     headerInfo: RskProcessHeaderInfo;

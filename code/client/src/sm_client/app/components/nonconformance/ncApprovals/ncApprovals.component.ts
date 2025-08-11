@@ -803,19 +803,15 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     markAsApprove(clickedYes: boolean = false, approvalGroup: string = ""): void {
         super.lockNc(this.ncRecord.ncsn);
         if (!clickedYes) {
-            if (this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby) {
-                this.warningMessage = "This approval has already been marked.";
-                this.showNcApprovalsWarning();
-            } else {
-                this.apprModelClear();
-                let params: ValidateApprovedGrpRequestDTO = {
-                    "loginid":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "responsibleForAppr": this.selectedRowData.presp,
-                    "moduleName":         "NC",
-                    "moduleSn":           this.ncRecord.ncsn,
-                };
-                this.ncApprovalsService.validateApprovedGrp(params)
+            this.apprModelClear();
+            let params: ValidateApprovedGrpRequestDTO = {
+                "loginid":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "moduleName":         "NC",
+                "moduleSn":           this.ncRecord.ncsn,
+            };
+            this.ncApprovalsService.validateApprovedGrp(params)
                     .subscribe(data => {
                         if (data.message) {
                             this.warningMessage = data.message;
@@ -848,7 +844,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                             }
                         }
                     });
-            }
         } else {
             let params: NcProcessToNextStatusRequestDTO = {
                 "ncsn":           this.ncRecord.ncsn,
@@ -993,19 +988,15 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         //alert('Entering to Mark As Reject');
         super.lockNc(this.ncRecord.ncsn);
         if (!clickedYes) {
-            if (this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby) {
-                this.warningMessage = "This approval has already been marked.";
-                this.showNcApprovalsWarning();
-            } else {
-                this.apprModelClear();
-                let params: ValidateApprovedGrpRequestDTO = {
-                    "loginid":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "responsibleForAppr": this.selectedRowData.presp,
-                    "moduleName":         "NC",
-                    "moduleSn":           this.ncRecord.ncsn,
-                };
-                this.ncApprovalsService.validateApprovedGrp(params)
+            this.apprModelClear();
+            let params: ValidateApprovedGrpRequestDTO = {
+                "loginid":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "responsibleForAppr": this.selectedRowData.presp,
+                "moduleName":         "NC",
+                "moduleSn":           this.ncRecord.ncsn,
+            };
+            this.ncApprovalsService.validateApprovedGrp(params)
                     .subscribe(data => {
                         if (data.message) {
                             this.warningMessage = data.message;
@@ -1036,7 +1027,6 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                             }
                         }
                     });
-            }
         } else {
             let params: NcProcessToNextStatusRequestDTO = {
                 "ncsn":           this.ncRecord.ncsn,
@@ -1295,6 +1285,14 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.tipSharedService.messageDialogBoxService.show(message ? message : this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
 			this.unlockRecord();
 		});
+	}
+
+	isApprovalActionDisabled(): boolean {
+		return !this.domain.userHasEditAccess || 
+			   this.isStatusViewOnly || 
+			   (this.selectedRowData?.revision != this.ncRecord?.ncRev) || 
+			   !this.domain.relatedNcTypeAllowsEdit || 
+			   !!this.selectedRowData?.approvalStatus;
 	}
 
 	showMarkAsApprovedMessage(markAsApprovalMsg: string): void {

@@ -568,8 +568,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             obj.id = obj.name = "";
             this.ncLineItem.subtierSupplierList.push(obj);
             for (let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++) {
-                obj.id = obj.name = this.ncDomainData.subtierSuppliers[i];
-                this.ncLineItem.subtierSupplierList.push(obj);
+                let newObj : ExtendedStringCodes = {};
+                newObj.id = newObj.name = this.ncDomainData.subtierSuppliers[i];
+                this.ncLineItem.subtierSupplierList.push(newObj);
             }
             this.ncLineItem.subtierSupplierList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }

@@ -13,7 +13,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -638,12 +638,12 @@ export class DmProcessCommonController extends BaseComponentController {
         }
     }
 
-    listGridSelect(rowData: DmDocument, nav: boolean = false, override: boolean = false, ignoreRowDataUse = false): void {
+    listGridSelect(rowData: DmDocument, nav: boolean = false, override: boolean = false, ignoreRowDataUse = false): Promise<void> {
         if(this.domain.isFetchingDmRecord) {
             return;
         }
         $log.info('listGridSelect', rowData);
-        if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmDocumentPk != this.domain.dmData.dmRecord.dmDocumentPk || override)) {
+        if (rowData && (isObjectNullOrEmpty(this.domain.dmData.dmRecord) || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
             this.unlockDm();
             let self = this;
             if (!ignoreRowDataUse) {
@@ -662,9 +662,9 @@ export class DmProcessCommonController extends BaseComponentController {
                 "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
             };
             this.domain.isFetchingDmRecord = true;
-            this.dmProcessService.getDmRecord(request)
-                .subscribe(data => {
-                    this.domain.isFetchingDmRecord = false;
+            return firstValueFrom(this.dmProcessService.getDmRecord(request))
+                .then(data => {
+                    this.domain.isFetchingDmRecord = false; 
                     if (data.message && data.messageType === 'WARNING' && ignoreRowDataUse) {
                         this.showWarningMessage(data.message);
                         this.uiRouter.stateService.go('app.dashboard');
@@ -692,7 +692,8 @@ export class DmProcessCommonController extends BaseComponentController {
                 });
         } else if (rowData && nav && this.domain.dmData.dmRecord) {
             this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
-        }
+        } 
+        return Promise.resolve();
     }
 
     //update selected row after unlock from another user.

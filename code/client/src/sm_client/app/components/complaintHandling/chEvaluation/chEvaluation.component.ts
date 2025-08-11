@@ -47,12 +47,11 @@ import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLoc
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { ChLetterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListRequestDTO.model";
-import { CorrectiveActionRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionRequestDTO.model";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { CaLinkedDocumentUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/caLinkedDocumentUpdateRequestDTO.model";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { isNullOrEmpty } from "../../../utils/objectUtils";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
+import { ChEvaluationListDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationListDTO.model";
 
 export type ChEvaluationDateTypes = "dateActualReturn";
 
@@ -120,7 +119,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     hasDependency: boolean;
     canEditWithoutReverse: boolean;
     canEditThisStatus: boolean;
-    dataLoading: boolean;
     savedDataWarningMsgs: WarningMessageType[];
     invalidField: WarningMessageType;
     originalCasn: number;
@@ -233,23 +231,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.canEditThisStatus = false;
         this.domain.isChUpdating = false;
 
-        // $scope.$on( 'tip:logout', () => {
-        //     $log.info( "chEvaluation tip:logout" );
-        //     this.removeOrAddListeners( false );
-        //     var doLogout = this.cleanup( "tip:logout" );
-        //     if ( angular.isUndefined( doLogout ) ) {
-        //         doLogout = true;
-        //     }
-        //     if ( doLogout ) {
-        //         this.logout( true );
-        //     } else {
-        //         this.springlogout();
-        //     }
-        // } );
-
-        let self = this;
-
-
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
             // Activate not needed, state.go reloads the page & data already
@@ -264,8 +245,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.subscribeToEventQueueService(this.domain, "CH_MODIFY_KEY_DATA_UPDATED", () => {
             this.getAllocatedBasedOnLetterForEvaluation();
         });
-
-
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
             this.saveCustomElementsData(this.chEvaluation.chLetter);
@@ -359,8 +338,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     loadData (  ): void {
         // No need to check where it came from, chList always loads current record
-        this.dataLoading = true;
         this.chData = this.domain.getChData();
+        this.synchronizeCaInfoFromProductToEvaluation();
         this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
         this.chRecord = !lodash.isEmpty(this.chData.chRecord) ? this.chData.chRecord : {};
         !lodash.isEmpty(this.chData.chRecord) ? this.chData.chRecord : {};
@@ -385,9 +364,18 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         //         angular.element( '#warningMessChDiscrep' ).modal( 'show' );
         //     }
         // }
-        setTimeout( function () {
-            this.dataLoading = false;
-        }, 250 );
+    }
+
+    synchronizeCaInfoFromProductToEvaluation(): void {
+        if (!this.chData?.chEvaluation || !this.chData.chProductComplaint) {
+            return;
+        }
+
+        for (let i = 0; i < this.chData.chEvaluation.length; i++) {
+            if (i < this.chData.chProductComplaint.length) {
+                this.chData.chEvaluation[i].casn = this.chData.chProductComplaint[i]?.product?.casn;
+            }
+        }
     }
 
     activate (): void {
@@ -930,18 +918,11 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         uiLayoutUtils.assignTypeCodeChangeEvent( this.getCombinedArrayOfAllSection(), this.updateChType.bind(this) );
     }
 
-    isNullOrEmpty ( field: any ): boolean {
-        if ( field == '' || field == null || field == 0 ) {
-            return true;
-        }
-        return false;
-    }
-
     getDefaultContacts (): void {
         if ( this.chRecord && this.chRecord.chSupplier) {
             let params: SupplierDefaultContactRequestDTO = {
                 "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
+                "siteCode":     isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.complainthandlingservice.getSupplierDefaultContacts( params ).subscribe( data =>{
@@ -1023,7 +1004,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     isRequired ( element: TipQaUiElementId, value: any, message: string ): boolean {
         $log.info( "isValidField" );
-        if ( this.lookUpUIElementById.get(element).isRequired && this.isNullOrEmpty( value ) ) {
+        if ( this.lookUpUIElementById.get(element).isRequired && isNullOrEmpty( value ) ) {
             this.lookUpUIElementById.get(element).drawRedBorder = true;
             this.warningMessage = message + ": " + this.chEvaluation.chLetter;
             this.focusId = element as string;
@@ -1038,7 +1019,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     isRequiredQty ( element: TipQaUiElementId, value: any, message: string ): boolean {
         $log.info( "isRequiredQty" );
-        if ( this.lookUpUIElementById.get(element).isRequired && ( this.isNullOrEmpty( value ) || value <= 0 ) ) {
+        if ( this.lookUpUIElementById.get(element).isRequired && ( isNullOrEmpty( value ) || value <= 0 ) ) {
             this.lookUpUIElementById.get(element).drawRedBorder = true;
             this.warningMessage = message + ": " + this.chEvaluation.chLetter;
             this.focusId = element as string;
@@ -1110,7 +1091,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 reject( "chEvaluation validation failed" );
                 return;
             }
-            if ( this.chEvaluation.complaintValid == "F" && this.isNullOrEmpty(this.chEvaluation.commentsText) ) {
+            if ( this.chEvaluation.complaintValid == "F" && isNullOrEmpty(this.chEvaluation.commentsText) ) {
                 // this.checkModifyChEvaluation();
                 this.warningMessage = this.vari[0].ENTER_COMMENT_TO_PROCEED_WITHOUT_VERIFY + ": " + this.chEvaluation.chLetter;
                 this.focusId = "commentsText";
@@ -1196,85 +1177,72 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         })
     }
 
-    saveData ( cleanup?: boolean , currentNumber? : number) {
-        let self = this;
+    saveData(cleanup?: boolean, currentNumber?: number): Promise<void> {
+        if (isNullOrUndefined(currentNumber)) {
+            currentNumber = this.currentNumber;
+        }
 
-        if ( this.chRecord.chsn && this.chData.chEvaluation.length > 0 ) {
-            let chEvaluationList = lodash.cloneDeep( this.chData.chEvaluation );
-            for ( let i = 0; i < chEvaluationList.length; i++ ) {
-                chEvaluationList[i].dateActualReturn = dateToFrmtDate( chEvaluationList[i].dateActualReturn );
-                chEvaluationList[i].canRemoveCa = true;
-                chEvaluationList[i].costWorkType = chEvaluationList[i].costWorkType ? chEvaluationList[i].costWorkType : null;
+        if (this.chRecord.chsn && this.chData.chEvaluation.length > 0) {
+            let chEvaluationList = lodash.cloneDeep(this.chData.chEvaluation);
+            for (const element of chEvaluationList) {
+                element.dateActualReturn = dateToFrmtDate(element.dateActualReturn);
+                element.canRemoveCa = true;
+                element.costWorkType = element.costWorkType ? element.costWorkType : null;
             }
 
-            let params = {
+            const params: ChEvaluationListDTO = {
                 "chEvaluation": chEvaluationList,
                 "chsn":         this.chRecord.chsn,
                 "businessUnit": this.chRecord.businessUnit,
                 "loginId":      this.userData.loginId
             };
-            if ( cleanup ) {
-                super.saveAndCleanup( params, cleanup );
-                return Promise.resolve( [] );
+            if (cleanup) {
+                super.saveAndCleanup(params, cleanup);
+                return Promise.resolve();
             } else {
                 this.updateMemosTextForLetter();
-                return firstValueFrom(this.chEvaluationService.saveChEvaluation( params ))
-                    .then( data => {
-                        console.log( 'Received: ', data );
+                return firstValueFrom(this.chEvaluationService.saveChEvaluation(params))
+                    .then(data => {
                         let message = data.message;
-                        if ( message ) {
+                        if (message) {
                             this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.updateDmWhereUsedList();
                             let casn = this.chEvaluation.casn;
-                            let chProductComplaint = this.getChProductComplaint(this.currentNumber);
+                            let chProductComplaint = this.getChProductComplaint(currentNumber);
                             chProductComplaint.product.casn = casn;
-                            self.chData.chEvaluation = data.chEvaluation;
-                            self.chEvaluation = self.getChEvaluation( self.currentNumber );
-                            self.chEvaluation.casn = casn;
-                            self.resetMemoTextFlags();
+                            this.chData.chEvaluation = data.chEvaluation;
+                            this.synchronizeCaInfoFromProductToEvaluation();
+                            this.chEvaluation = this.getChEvaluation(currentNumber);
+                            this.chEvaluation.casn = casn;
+                            this.resetMemoTextFlags();
                             // this.checkModifyChEvaluation();   //TODO - Need to implement
-                            self.dataLoading = true;
                             this.updateCaDocument();
                             this.chDataWasSaved();
                             this.textLoadedSet.clear();
-                            self.updateViews();
-                            setTimeout( function () {
-                                self.dataLoading = false;
-                            }, 250 );
-                            if ( !self.processClick ) {
-                                self.checkFromState();
+                            this.updateViews();
+                            if (!this.processClick) {
+                                this.checkFromState();
                             }
                             let ncsnRecord:any = {};
-                            let chEvaluationTemp:any = {};
                             let ncsn:any = {};
-                            if(!isNullOrUndefined(currentNumber) && currentNumber >= 0){
-                                chEvaluationTemp = this.getChEvaluation(currentNumber);
-                            }else if(isNullOrUndefined(currentNumber)){
-                                chEvaluationTemp = this.chEvaluation;
-                            }
-                            if(this.serialAssignGridData.length > 0){
-                                ncsnRecord = this.serialAssignGridData.find(obj => obj.chLetter == chEvaluationTemp.chLetter);
+                            if (this.serialAssignGridData.length > 0) {
+                                ncsnRecord = this.serialAssignGridData.find(obj => obj.chLetter == this.chEvaluation.chLetter);
                                 ncsn = ncsnRecord?.ncsn;
                             }
-                            if(this.chRecord?.chSerials == 'F' && this.serialAssignGridData?.length == 0)
-                            {
-                                ncsn = chEvaluationTemp.ncsn;
-                            } 
-                            if (chEvaluationTemp.complaintValid == "T" && (isNullOrEmpty(ncsn) || isNullOrUndefined(ncsn)) && this.chTypeObject.reqNcIfValid == "T" && this.chTypeObject.usingNcTrace == "T" ) {
-                                if(!isNullOrUndefined(currentNumber) && currentNumber >= 0){
-                                    self.createNc(currentNumber);
-                                }else{
-                                    self.createNc(self.currentNumber);
-                                }   
+                            if (this.chRecord?.chSerials == 'F' && this.serialAssignGridData?.length == 0) {
+                                ncsn = this.chEvaluation.ncsn;
+                            }
+                            if (this.chEvaluation.complaintValid == "T" && (isNullOrEmpty(ncsn) || isNullOrUndefined(ncsn)) 
+                                && this.chTypeObject.reqNcIfValid == "T" && this.chTypeObject.usingNcTrace == "T") {
+                                this.createNc(currentNumber);  
                             }
                             this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                         }
-                        return [];
-                    } );
+                    });
             }
         } else {
-            return Promise.resolve( [] );
+            return Promise.resolve();
         }
     }
 
@@ -1292,7 +1260,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
-         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+         || isNullOrEmpty(this.customElementData[element.bindValue]))) { 
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -1682,8 +1650,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.formatDate();
         this.populateCodes();
         this.commentAttachSettings.attachmentGrp = this.chEvaluation.attachmentGrp;
-        if (!this.isNullOrEmpty(this.chEvaluation) && !this.domain.isChUpdating) {
-            this.getCaDetails();
+        if (this.chEvaluation && !this.domain.isChUpdating) {
+            this.originalCasn = this.chEvaluation.casn;
+            super.getCaDetails(this.chEvaluation.casn, this.chEvaluation);
         }
         let promise1 = this.loadMemosForLine( this.currentNumber );
         promise1.then( () => {
@@ -2033,14 +2002,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             self.serialAssignGridData = data.chSerialEvaluationList;
                         }
                     }
-                    self.dataLoading = true;
                     self.updateQuantityBasedOnGrid();
                     if ( !notUpdateViews ) {
                         self.updateViews();
                     }
-                    setTimeout( function () {
-                        self.dataLoading = false;
-                    }, 250 );
                 } );
         } else {
             this.updateViews();
@@ -2274,25 +2239,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if(lodash.size(selectedRows) > 0) {
             this.chEvaluation.defectCode = selectedRows[0].defectCode;
             this.dataModified();
-        }
-    }
-
-    getCaDetails(): void {
-        let chProductComplaint = this.getChProductComplaint(this.currentNumber);
-        this.chEvaluation.casn = chProductComplaint.product.casn;
-        this.originalCasn = chProductComplaint.product.casn;
-        if (this.chEvaluation.casn) {
-            let params: CorrectiveActionRequestDTO = {
-                "casn":         this.chEvaluation.casn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.chEvaluationService.getCorrectRecord(params, true).subscribe(data =>{
-                if(data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else if (data.casn) {
-                    this.chEvaluation.caStatus = data.caStatus;
-                }
-            });
         }
     }
 
