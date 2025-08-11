@@ -352,7 +352,10 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     showFindForm(pageScope?: any, pnValue?: any, multiSelect?: boolean, supplier?: string, siteCode?: string) {
         this.clearFields();
         this.findFormLoaded = true;
-        this.findFormComponent.showFindForm();
+        setTimeout(() => {
+            this.prepareGridInfo();
+        });
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.parentScope = pageScope;
         this.isPartNumReadOnly = false;
@@ -440,6 +443,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     hideFindForm(): void {
         this.findFormComponent.hideFindForm();
         this.findFormLoaded = false;
+        
     }
 }
 

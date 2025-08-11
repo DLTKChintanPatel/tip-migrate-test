@@ -26,6 +26,8 @@ import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservi
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../locationFindForm/locationFindForm.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import dxTreeList, { Row } from 'devextreme/ui/tree_list';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'tip-asset-number-find-form',
@@ -434,8 +436,8 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             "selectedRows": this.selectedRows,
             "multiSelect": this.multiSelect
         }
-        this.onOkClicked.emit(findFormResponse);
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(findFormResponse);
     }
 
     clickCancel() {
@@ -453,8 +455,35 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.selectAllOpenStatus();
     }
 
+    onListTabOpen() {
+        /* 
+        * This method will be called when the List tab is opened and will clear the previous selection
+        * then will select the first record if data exists.
+        */
+        // Clear previous selections and select first record
+        if (this.treeListComponent && this.treeListComponent.getTreeListInstance) {
+            const treeInstance: dxTreeList<any, any> = this.treeListComponent.getTreeListInstance();
+            if (treeInstance) {
+                // Clear all previous selections
+                treeInstance.clearSelection();
+                
+                // Select the first record if data exists
+                const visibleRows: Row<any, any>[] = treeInstance.getVisibleRows();
+                if (visibleRows && visibleRows.length > 0) {
+                    // Get the key of the first row
+                    const firstRowKey = visibleRows[0].key;
+                    if (!isNullOrUndefined(firstRowKey)) {
+                        treeInstance.selectRows([firstRowKey], false);
+                        // Update the selectedRows property for consistency
+                        this.selectedRows = [visibleRows[0].data];
+                    }
+                }
+            }
+        }
+    }
+
     showFindForm(multiSelect?: boolean, gtData?: any, statusObj?: any, toolRecording?: any) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, null);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.gtDataReadOnly = false;
 
@@ -510,6 +539,13 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         treeListConfig.keyExpr = 'keyId';
         treeListConfig.columns = this.getAssetNumberListGridColumns();
         treeListConfig.parentIdExpr = 'parentIdExpr';
+        treeListConfig.scrolling = {
+            "mode": "virtual",
+            "showScrollbar":   "always",
+            "useNative":       false,
+            "scrollByContent": true,
+            "scrollByThumb":   true
+        };
         let onContentReadySuper = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
             onContentReadySuper(e);

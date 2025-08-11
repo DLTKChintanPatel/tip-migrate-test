@@ -244,7 +244,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     ngOnInit(): void{
-        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK", "CM", "SFE" ];
+        this.module = [ "AC", "AM", "APQ", "CA", "CH", "CM", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SFE", "SN", "SPC", "SM", "TM", "TCM" ];
         this.selectedModule = this.module[0];
         this.vari[0].WORK_ORDER = "LOADING...";
         this.vari[0].PART_NUMBER = "LOADING...";
@@ -855,6 +855,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     logout (deleteFiles = true)  {
         $log.info("app.controller logout");
+        this.angularDataService.setIsProcessingLogout(true);
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
             this.sfePreventCheckFrom = "logout";
             this.checkForSfeClockOnPrevention();
@@ -1529,6 +1530,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.setSelectedFavoriteMenu(ldata.amMenu, this.favorite.amMenu);
                 this.setSelectedFavoriteMenu(ldata.caMenu, this.favorite.caMenu);
                 this.setSelectedFavoriteMenu(ldata.chMenu, this.favorite.chMenu);
+                this.setSelectedFavoriteMenu(ldata.cmMenu, this.favorite.cmMenu);
                 this.setSelectedFavoriteMenu(ldata.dmMenu, this.favorite.dmMenu);
                 this.setSelectedFavoriteMenu(ldata.gtMenu, this.favorite.gtMenu);
                 this.setSelectedFavoriteMenu(ldata.ipMenu, this.favorite.ipMenu);
@@ -1543,6 +1545,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.setSelectedFavoriteMenu(ldata.rskMenu, this.favorite.rskMenu);
                 this.setSelectedFavoriteMenu(ldata.fmeMenu, this.favorite.fmeMenu);
                 this.setSelectedFavoriteMenu(ldata.sfeMenu, this.favorite.sfeMenu);
+                this.setSelectedFavoriteMenu(ldata.tcmMenu, this.favorite.tcmMenu);
             } else {
                 this.getDefaultFavoriteMenu();
             }
@@ -1557,10 +1560,12 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.setToSelectedFavoriteMenu(this.favorite.amMenu);
             this.setToSelectedFavoriteMenu(this.favorite.caMenu);
             this.setToSelectedFavoriteMenu(this.favorite.chMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.cmMenu);
             this.setToSelectedFavoriteMenu(this.favorite.dmMenu);
             this.setToSelectedFavoriteMenu(this.favorite.gtMenu);
             this.setToSelectedFavoriteMenu(this.favorite.ipMenu);
             this.setToSelectedFavoriteMenu(this.favorite.riMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.rskMenu);
             this.setToSelectedFavoriteMenu(this.favorite.mdMenu);
             this.setToSelectedFavoriteMenu(this.favorite.apqMenu);
             this.setToSelectedFavoriteMenu(this.favorite.ncMenu);
@@ -1570,6 +1575,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.setToSelectedFavoriteMenu(this.favorite.tmMenu);
             this.setToSelectedFavoriteMenu(this.favorite.fmeMenu);
             this.setToSelectedFavoriteMenu(this.favorite.sfeMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.tcmMenu);
             // save on server
             let loginId = this.angularDataService.getUser().getUserData().loginId;
             let ldata = JSON.stringify(this.favorite);
@@ -2151,7 +2157,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     getTCMMenu() {
         let menu = this.getTemperatureControlledMaterial(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu, "TC");
+        return this.buildFavoritesMenu(menu, "TCM");
     }
 
     getMDMenu() {

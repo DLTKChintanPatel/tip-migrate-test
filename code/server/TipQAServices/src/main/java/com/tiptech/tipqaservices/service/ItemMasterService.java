@@ -334,6 +334,7 @@ public class ItemMasterService {
         GBusinessUnit parentBuObj = getParentBuObject(buObj);
         if("F".equals(buObj.getBuIsMasterBu()) && (buObj.getParentBu() == null || !buObj.getParentBu().equals(buObj.getBusinessUnit())) && "T".equals(parentBuObj.getAllowMassUpdateItemMaster())){
             List<String> businessUnitList = businessUnitService.getChildBusinessUnits(parentBuObj.getBusinessUnit());
+            businessUnitList.remove(buObj.getBusinessUnit());
             List<GItemMaster> allItemMasterFromCBU = itemDAO.getItemMasterListFromAllCBUByPn(businessUnitList, currentRecord.getPartNumber());
             if(!isNull(allItemMasterFromCBU)){
                 for(GItemMaster itemMaster: allItemMasterFromCBU){

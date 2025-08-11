@@ -5,14 +5,12 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../../../utils/observableUtils';
 import { Enums } from '../../../../common/enums-angular';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
-import { SpcPastResultsDetailsComponent } from './spcPastResultsDetails.component';
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 import { DxChartComponent } from 'devextreme-angular';
 import { SpcPastResultsCodeDomain } from './spcPastResultsStandalone.domain';
@@ -113,7 +111,6 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
     adaptiveLayoutRunData: any;
     zoomAndPanRunChart: any;
     adaptiveLayoutRunDataExpanded: any;
-    chartYAxisPadding: number = 0.02;
     domainStandalone: SpcPastResultsCodeDomain;
     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, spcPastResultsCodeDomain:SpcPastResultsCodeDomain){
          this.domain = spcPastResultsDomain;
@@ -367,10 +364,6 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         for (let i = 0; i < this.pointData.length; i++) {
             this.runData.push({ "x": i, "y": this.pointData[i].measure, "extraData": lodash.cloneDeep(this.pointData[i]) });
         }
-        let subgroupCount = this.setup.defaultSubgroups;
-        if (!subgroupCount) {
-            subgroupCount = 25;
-        }
         if (this.subgroupData.length > 0) {
             let lastSubgroup = this.subgroupData[this.subgroupData.length - 1];
             this.xbarBar = lastSubgroup.xbarBar;
@@ -385,8 +378,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             this.xbarGraphMin = ((lastSubgroup.xlcl - lastSubgroup.xbarBar) * 1.2) + lastSubgroup.xbarBar;
             this.rangeGraphMax = ((lastSubgroup.rucl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
             this.rangeGraphMin = ((lastSubgroup.rlcl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
-            if (this.subgroupData.length > subgroupCount) {
-                this.subgroupRange = [ this.subgroupData.length - subgroupCount, this.subgroupData.length - 1 ];
+            if (this.subgroupData.length > this.domain.visibleDataPointLimit) {
+                this.subgroupRange = [ this.subgroupData.length - this.domain.visibleDataPointLimit, this.subgroupData.length - 1 ];
             } else {
                 this.subgroupRange = [ 0, this.subgroupData.length - 1 ];
             }
@@ -475,8 +468,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             for (let i = 0; i < centerBinCount + 2; i++) {
                 this.histogramBins[i].normalY = Math.pow(Math.E, -1 * (Math.pow((this.histogramBins[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
             }
-            if (this.pointData.length > subgroupCount) {
-                this.runRange = [ this.pointData.length - subgroupCount, this.pointData.length - 1 ];
+            if (this.pointData.length > this.domain.visibleDataPointLimit) {
+                this.runRange = [ this.pointData.length - this.domain.visibleDataPointLimit, this.pointData.length - 1 ];
             } else {
                 this.runRange = [ 0, this.pointData.length - 1 ];
             }
@@ -748,11 +741,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                 "type":       'line'
             }
         ];
-        const xValues = this.rangeData.map(p => p.x);
-        const minX = Math.min(...xValues);
-        const maxX = Math.max(...xValues);
         this.argumentAxisRangeData = {
-            "visualRange": [minX, maxX],
+            "visualRange": [this.subgroupRange[0], this.subgroupRange[1]],
             "visualRangeUpdateMode": "reset",
             "valueMarginsEnabled": false
         };
@@ -761,7 +751,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
         const yRange = maxY - minY;
-        const padding = yRange * this.chartYAxisPadding;
+        const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisRangeData = {
             "visualRange": [minY - padding, maxY + padding],
             "valueMarginsEnabled": false,
@@ -858,11 +848,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             }
         ];
 
-        const xValues = this.runData.map(p => p.x);
-        const minX = Math.min(...xValues);
-        const maxX = Math.max(...xValues);
         this.argumentAxisRunData = {
-            "visualRange": [minX, maxX],
+            "visualRange": [this.runRange[0], this.runRange[1]],
             "visualRangeUpdateMode": "reset",
             "valueMarginsEnabled": false
         };
@@ -871,7 +858,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
         const yRange = maxY - minY;
-        const padding = yRange * this.chartYAxisPadding;
+        const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisRunData = {
             "visualRange": [minY - padding, maxY + padding],  
             "valueMarginsEnabled": false, 
@@ -1048,11 +1035,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                 "type":       'line'
             }
         ];
-        const xValues = this.xbarData.map(p => p.x);
-        const minX = Math.min(...xValues);
-        const maxX = Math.max(...xValues);
         this.argumentAxisXbarData = {
-            "visualRange": [minX, maxX],
+            "visualRange": [this.subgroupRange[0], this.subgroupRange[1]],
             "visualRangeUpdateMode": "reset",
             "valueMarginsEnabled": false
         };
@@ -1061,7 +1045,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
         const yRange = maxY - minY;
-        const padding = yRange * this.chartYAxisPadding;
+        const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisXbarData = {
             "visualRange": [minY - padding, maxY + padding],
             "valueMarginsEnabled": false,

@@ -800,7 +800,8 @@ public class CorrectiveActionService extends BaseDAO {
                 userInfo.isActivateSupplierBySiteCode(),
                 request.getLoadOptions(),
                 request.getExportingData(),
-                !isNullorEmpty(userInfo.getRestrictSupplier())
+                !isNullorEmpty(userInfo.getRestrictSupplier()),
+                request.getShowLine()
         );
 
         List<CAListResultDTO> resultList = new ArrayList<>();

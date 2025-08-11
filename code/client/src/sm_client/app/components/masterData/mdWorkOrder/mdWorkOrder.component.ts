@@ -365,6 +365,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                             let warningMessage = data.message;
                             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
+                            let reactivatedWorkOrder = this.domain.selectedListRow.workOrder;
                             let index = this.domain.originalGridData.indexOf(this.domain.selectedListRow);
                             if (index >= 0) {
                                 this.domain.originalGridData.splice(index, 1);
@@ -376,6 +377,8 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                                 }
                             }
                             this.domain.selectedListRow = {};
+                            this.domain.setDeletionPerformed(true, reactivatedWorkOrder);
+                            this.domain.dispatchEvent('RELOAD_WO_LIST');
                             this.tipSharedService.uiRouter.stateService.go("app.masterdata.mdworkorder.wolist");
                         }
                     });

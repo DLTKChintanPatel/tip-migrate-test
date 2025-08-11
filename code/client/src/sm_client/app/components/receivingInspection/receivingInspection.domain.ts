@@ -117,6 +117,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     userData: any;
     tipEmailReportComponent: TipEmailReportComponent;
     riListForDownload: ReceivingInspectionRecordDTO[];
+    updateRiSetup: () => void;
 
     // non-traceable Result
     RINonTraceableResultData: ExtendedLinkedNcDTO[];
@@ -187,6 +188,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
     gridSettings: any;
     queryBuilderUsed: boolean;
+    previewCriteriaLoaded: boolean;
 
     constructor() {
         super();
@@ -506,6 +508,10 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
 
     getAllSelectedListRows(): any[] {
         return super.getAllSelectedListRows();
+    }
+
+    getKeyName(): string {
+        return "risn";
     }
 }
 

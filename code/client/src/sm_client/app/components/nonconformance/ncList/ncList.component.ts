@@ -970,6 +970,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     updatePivotDataSource() {
+        if (isObjectNullOrEmpty(this.domain.lastQuery)) {
+            return;
+        }
 		const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 
 		this.performNcListQuery(params, true).then((data) => {

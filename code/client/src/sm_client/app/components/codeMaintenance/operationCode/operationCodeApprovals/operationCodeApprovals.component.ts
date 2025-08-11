@@ -51,6 +51,7 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
             this.screenIsViewOnly = true;
+            this.domain.deleteDisable = true;
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
@@ -61,7 +62,7 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.domain.clearDomain();
             this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
-            this.uiRouter.stateService.go("app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist");
+            this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
         });
 
         this.viewOnlyCheck();

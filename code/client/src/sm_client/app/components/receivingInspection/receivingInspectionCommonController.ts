@@ -77,6 +77,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
     zoomElement: TipQaUiElement;
     zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
+    printOnlyCriteriaDisable: boolean = false;
 
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
@@ -291,7 +292,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 //todo
-                //this.updateRiSetup(this);
+                this.domain.updateRiSetup();
             };
         }
 
@@ -1271,9 +1272,48 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         } else {
             this.detailedMeasurementDisable = false;
         }
+        this.setPrintOnlyCriteriaState();
     }
 
+    setPrintOnlyCriteriaState(): void {
+        let isIncludeInspectionCriteria: boolean = this.processReport.includeInspectionCriteria == true;
+        const reportOptionSelected: boolean = this.processReport?.reportOption == 'selectedCurRi';
+        let criteriaLoaded: boolean = this.domain.RICriteriaListData && this.domain.RICriteriaListData.length > 0;
+        const inspStatus = this.getInspStatus();
+        if (reportOptionSelected && isIncludeInspectionCriteria) {
+            if (inspStatus == 'W') {
+                if (criteriaLoaded && this.domain.previewCriteriaLoaded) {
+                    this.processReport.printOnlyCriteria = true;
+                    this.printOnlyCriteriaDisable = false;
+                } else {
+                    this.processReport.printOnlyCriteria = false;
+                    this.printOnlyCriteriaDisable = true;
+                }
+            } else if (inspStatus == 'C' || inspStatus == 'S') {
+                this.processReport.printOnlyCriteria = false;
+                this.printOnlyCriteriaDisable = false;
+            }
+            else {
+                this.processReport.printOnlyCriteria = false;
+                this.printOnlyCriteriaDisable = true;
+            }
+        } else {
+            this.processReport.printOnlyCriteria = false;
+            this.printOnlyCriteriaDisable = true;
+        }
+        this.printOnlyCriteriaChanged();
+    }
 
+    onReportOptionChange(): void {
+        this.setPrintOnlyCriteriaState();
+    }
+
+    printOnlyCriteriaChanged(): void {
+        if (this.processReport.printOnlyCriteria) {
+            this.processReport.includePurchasingDetail = false;
+            this.processReport.printBarcodeForEachSN = false;
+        }
+    }
 
     validateRequestData() {
         let isValid = true;

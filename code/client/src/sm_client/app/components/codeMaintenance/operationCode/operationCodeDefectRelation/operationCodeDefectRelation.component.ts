@@ -81,6 +81,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
             this.screenIsViewOnly = true;
+            this.domain.deleteDisable = true;
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
@@ -91,7 +92,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.domain.clearDomain();
             this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
-            this.uiRouter.stateService.go("app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist");
+            this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
         });
     }
 
@@ -140,7 +141,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
        // angular.element( '#defectCodeQuery' ).modal( 'show' );
         let findFormParams = { moduleType : ""};
         findFormParams.moduleType = "SN";
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(false,"");
         //openDefectCodeFindForm( this, findFormParams );
     }
     clickDelete () {

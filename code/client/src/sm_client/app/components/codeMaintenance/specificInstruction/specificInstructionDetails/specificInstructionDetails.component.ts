@@ -11,8 +11,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { StateOrName, UIRouter } from '@uirouter/core';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
-import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail } from '../../../../utils/htmlComponentUtils';
+import { isNullOrEmpty, isObjectNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
+import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail, shouldRemoveSpanElementIfRedundant } from '../../../../utils/htmlComponentUtils';
 import { delay, map } from 'rxjs/operators';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -175,8 +175,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
         this.tinyMceLoaded = false;
+        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
         this.tinymceFirstLoad = true;
         this.isAuditTrailGridContentReady = false;
         this.isAuditTrailScreen = false;
@@ -214,6 +214,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (self.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
                 self.lockStatusCheck(self.domain.currentSelectedSpecificInstructionRecord.specInstSn, self.notificationService, self.domain);
             }
+            this.domain.screenIsViewOnly = false;
             self.initializeVariables();
         });
         
@@ -250,11 +251,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.initAttachmentBars();
             this.getSpecificInstructionForPlan("Details",this);
             this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
-        });
-
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
-            console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
@@ -301,10 +297,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.domain.createNewRecord = false;
             this.createNewSpecificInstruction();
         } else {
-            this.initializeVariables();
-        }
-        if (this.specificInstructionRecord?.specInstSn > 0) {
-            this.lockStatusCheck(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+            this.getAndInitializeRecord();
         }
     }
 
@@ -559,11 +552,17 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     checkIfTinyMceLoaded(): Promise<boolean> {
+        if(!this.tinyMceLoaded && this.isInMfgPlanSpecificInstruction()) {
+            this.showLoadPanel();
+        }
         return new Promise((resolve) => {
             const check = () => {
                 if (this.tinyMceLoaded) {
+                    if(this.isInMfgPlanSpecificInstruction()) {
+                         this.hideLoadPanel();
+                    }
                     resolve(true);
-                } else {
+                } else {                
                     setTimeout(check, 100); // Adjust the interval as needed
                 }
             };
@@ -1115,8 +1114,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             let id = this.getElementIdFromID(elements[i].id);
             if (id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                if(removeSpanElementIfRedundant(saveHtml, id, redundantElementIds, this.customDataCaptureView)) {
-                    redundantElementIds.push(id);
+                if(shouldRemoveSpanElementIfRedundant(id, redundantElementIds, this.customDataCaptureView)) {
+                    saveHtml = removeSpanElementIfRedundant(saveHtml, id);
                     continue;
                 }
                 // remove all divs that is outside of the element span
@@ -1124,6 +1123,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 wrapped.find('div.atchbar').remove();
                 wrapped.find('div#cdc-' + elements[i].id).remove();
                 wrapped.find('div#tle-' + elements[i].id).remove();
+                redundantElementIds.push(id);
                 saveHtml  = wrapped.html();
             }
         }
@@ -1280,6 +1280,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.operationUpdateFormComponent.showOperationUpdateFormWarningModal();
            // openOperationUpdateForm(this, formParams);
         }
+    }
+
+    showLoadPanel() : void {
+        this.tipSharedService.angularDataService.updateRequests(null);
+    }
+
+    hideLoadPanel() : void {
+        this.angularDataService.updateResponses(null);
     }
 
     getOperationTimeLapseDataList (customDataCaptureView) {
@@ -1464,7 +1472,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     
 
     getSnSetUp () {
-        this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
+        if(isObjectNullOrEmpty(this.domain.snSetupObj)) {
+             this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 showModal("#specificInstructionDetailsWarningModal");
@@ -1472,6 +1481,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.domain.snSetupObj = data.snSetup;
             }
         } );
+        }
     }
 
     warningModalClickOk () {
@@ -2188,6 +2198,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.specificInstructionRecord?.specInstSn) {
                     this.unsubscribeRecord(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
                 }
+                if(!this.tinyMceLoaded && this.isInMfgPlanSpecificInstruction()) {
+                    this.hideLoadPanel();
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":
@@ -2475,6 +2488,30 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if(this.specificInstructionRecord.specInstSn > 0) {
             this.lockRecord(this.specificInstructionRecord.specInstSn, this.domain);
         }
+    }
+
+    getAndInitializeRecord() {
+        let params = {
+            "rStatus":       this.domain.currentSelectedSpecificInstructionRecord.RStatus,
+            "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.usingChildren,
+            "specInstSn":    this.domain.currentSelectedSpecificInstructionRecord.specInstSn
+        };
+
+        this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body )).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.specificInstructionList) {
+                    this.domain.currentSelectedSpecificInstructionRecord = data.specificInstructionList[0];
+                }
+            }
+            this.initializeVariables();
+            if (this.specificInstructionRecord?.specInstSn > 0) {
+                this.lockStatusCheck(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+            }
+        });
     }
 
 }   

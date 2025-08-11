@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.lenient;
@@ -14,9 +15,12 @@ import java.util.Arrays;
 import java.util.List;
 
 import com.tiptech.tipqadatamodel.test.BaseDAOTest;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
+import org.hibernate.query.criteria.JpaPath;
+import org.hibernate.query.criteria.JpaPredicate;
+import org.hibernate.query.criteria.JpaCriteriaQuery;
+import org.hibernate.query.criteria.JpaRoot;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -34,16 +38,25 @@ import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 class GVendorDAOTest extends BaseDAOTest {
 
     @Mock
-    private SessionFactory sessionFactory;
-
-    @Mock
-    private Session session;
-
-    @Mock
     private NativeQuery nativeQuery;
 
     @Mock
     private UtilDAO utilDAO;
+
+    @Mock
+    @SuppressWarnings("rawtypes")
+    private JpaCriteriaQuery criteriaQuery;
+
+    @Mock
+    @SuppressWarnings("rawtypes")  
+    private JpaRoot<GVendor> gVendorRoot;
+
+    @Mock
+    @SuppressWarnings("rawtypes")
+    private Query hibernateQuery;
+
+    @Mock
+    private JpaPath mockPath;
 
     @InjectMocks
     private GVendorDAO gVendorDAO;
@@ -59,7 +72,19 @@ class GVendorDAOTest extends BaseDAOTest {
         lenient().when(session.createNativeQuery(anyString())).thenReturn(nativeQuery);
         lenient().when(nativeQuery.setParameter(anyString(), any())).thenReturn(nativeQuery);
         lenient().when(nativeQuery.setParameterList(anyString(), any(List.class))).thenReturn(nativeQuery);
-        lenient().when(utilDAO.getSupplierRestrictSQL(any(), anyString(), anyString(), anyString(), any())).thenReturn("");
+        lenient().when(utilDAO.getSupplierRestrictSQL(any(), anyString(), anyString(), anyString(), anyBoolean())).thenReturn("");
+        
+        // Setup common mocks for Criteria API following working PR pattern
+        lenient().doReturn(criteriaBuilder).when(session).getCriteriaBuilder();
+        lenient().doReturn(criteriaQuery).when(criteriaBuilder).createQuery(any(Class.class));
+        lenient().doReturn(gVendorRoot).when(criteriaQuery).from(any(Class.class));
+        lenient().doReturn(mockPath).when(gVendorRoot).get(anyString());
+        lenient().doReturn(predicate).when(criteriaBuilder).equal(any(JpaPath.class), any());
+        lenient().doReturn(predicate).when(criteriaBuilder).and(any(JpaPredicate[].class));
+        lenient().doReturn(criteriaQuery).when(criteriaQuery).select(any());
+        lenient().doReturn(criteriaQuery).when(criteriaQuery).where(any(JpaPredicate.class));
+        lenient().doReturn(hibernateQuery).when(session).createQuery(criteriaQuery);
+        lenient().doReturn(null).when(hibernateQuery).uniqueResult();
         
         findSupplierRequest = new FindSupplierRequestDTO();
         businessUnitList = Arrays.asList("BU001", "BU002");
@@ -203,22 +228,22 @@ class GVendorDAOTest extends BaseDAOTest {
         @Test
         @DisplayName("Should get vendor by supplier number and business unit")
         void shouldGetVendorBySupplierNumberAndBusinessUnit() {
-            // This is a basic test that verifies the method can be called
-            // In a real environment, you would need to set up proper Hibernate mocks or use an in-memory database
+            // Test the actual method - setup is handled in @BeforeEach
             GVendor result = gVendorDAO.getGVendor("V001", "BU001");
-
-            // The actual result will depend on the database state
-            // In a unit test environment, this would typically return null for a clean database
+            
+            // Verify the result and interactions
+            assertThat(result).isNull();
             verify(sessionFactory).getCurrentSession();
         }
 
         @Test
         @DisplayName("Should get active vendor by supplier number and business unit")
         void shouldGetActiveVendorBySupplierNumberAndBusinessUnit() {
-            // This is a basic test that verifies the method can be called
+            // Test the actual method - setup is handled in @BeforeEach
             GVendor result = gVendorDAO.getActiveGVendor("V001", "BU001");
-
-            // The actual result will depend on the database state
+            
+            // Verify the result and interactions
+            assertThat(result).isNull();
             verify(sessionFactory).getCurrentSession();
         }
     }

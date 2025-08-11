@@ -3849,26 +3849,8 @@ public class InterfaceService {
                 if(req.getSavedOrUpdatedObj().getStgWoPickListData() != null && !req.getSavedOrUpdatedObj().getStgWoPickListData().isEmpty()) {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgWoPickListData());
                 }
-                if(stgWoBomUpperList != null && !stgWoBomUpperList.isEmpty()) {
-                    objects.addAll(stgWoBomUpperList);
-                }
-                if(req.getSavedOrUpdatedObj().getStgBomLowerData() != null && !req.getSavedOrUpdatedObj().getStgBomLowerData().isEmpty()) {
-                    objects.addAll(req.getSavedOrUpdatedObj().getStgBomLowerData());
-                }
 
                 for(StgWorkOrder stgWorkOrderRecord : stgWorkOrderList) {
-                    // Find child STG SBOM Upper records
-                    List<StgBomUpper> childStgBomUpperRecords = stgBomDAO.getBomUppers(stgWorkOrderRecord.getBusinessUnit(), stgWorkOrderRecord.getWorkOrder());
-
-                    for(StgBomUpper stgBomUpperRecord : childStgBomUpperRecords) {
-                        boolean bomUpperRowExists = stgWoBomUpperList.stream()
-                                .anyMatch(item -> item.getBomUpperId() == stgBomUpperRecord.getBomUpperId());
-
-                        if(!bomUpperRowExists) {
-                            stgBomUpperRecord.setrStatus(stgWorkOrderRecord.getrStatus());
-                            stgWoBomUpperList.add(stgBomUpperRecord);
-                        }
-                    }
 
                     // Find and Add child STG WO PickList Records
                     List<StgWoPickList> childStgWoPickListRecords = stgWoPickListDAO.getStgWoPickLists(stgWorkOrderRecord.getWorkOrder(), stgWorkOrderRecord.getBusinessUnit());
@@ -3941,6 +3923,42 @@ public class InterfaceService {
                 List<Object> childBomObjects = populateObjectAccordingtoAgentType(childBomUpperReq);
                 if(childBomObjects != null && !childBomObjects.isEmpty()) {
                     objects.addAll(childBomObjects);
+                }
+
+                for(StgWorkOrder stgWorkOrderRecord : stgWorkOrderList) {
+                    // Find child STG SBOM Upper records
+                    List<StgBomUpper> childStgBomUpperRecords = stgBomDAO.getBomUppers(stgWorkOrderRecord.getBusinessUnit(), stgWorkOrderRecord.getWorkOrder());
+
+                    for (StgBomUpper stgBomUpperRecord : childStgBomUpperRecords) {
+                        boolean bomUpperRowExists = stgWoBomUpperList.stream()
+                                .anyMatch(item -> item.getBomUpperId() == stgBomUpperRecord.getBomUpperId());
+
+                        if (!bomUpperRowExists) {
+                            stgBomUpperRecord.setrStatus(stgWorkOrderRecord.getrStatus());
+                            childBomUpperReq = new SaveAgentGridMaintenanceDataRequestDTO();
+                            childBomUpperReq.setAgentType("BOM");
+                            childBomUpperData = new GetAgentMaintenanceGridGenericDataDTO();
+                            childBomUpperData.setStgBomUpperData(Arrays.asList(stgBomUpperRecord));
+                            childBomUpperReq.setSavedOrUpdatedObj(childBomUpperData);
+                            childBomObjects = populateObjectAccordingtoAgentType(childBomUpperReq);
+                            if(childBomObjects != null && !childBomObjects.isEmpty()) {
+                                objects.addAll(childBomObjects);
+                            }
+                        }
+                    }
+                }
+                List<StgBomLower> childStgBomLowerRecords = req.getSavedOrUpdatedObj().getStgBomLowerData();
+                if(!isNull(childStgBomLowerRecords) && !childStgBomLowerRecords.isEmpty()) {
+                    for (StgBomLower bomStgLowerRecord : childStgBomLowerRecords) {
+                        boolean bomLowerRowExists = objects.stream()
+                                .filter(obj -> obj instanceof StgBomLower)
+                                .map(obj -> (StgBomLower) obj)
+                                .anyMatch(item -> item.getBomLowerId() == bomStgLowerRecord.getBomLowerId());
+
+                        if (!bomLowerRowExists) {
+                            objects.add(bomStgLowerRecord);
+                        }
+                    }
                 }
 
                 // Find and Add child STG Work Order Operation step records

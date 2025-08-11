@@ -675,6 +675,10 @@ export class SourceCreateComponent extends BaseComponentController implements On
 
     cancelSI() {
         this.clearModelFields();
+        // Notify parent component to cleanup modal state
+        if (this.parentScope && this.parentScope.closeSourceCreateModal) {
+            this.parentScope.closeSourceCreateModal();
+        }
     }
 
     updateSiteCode() {

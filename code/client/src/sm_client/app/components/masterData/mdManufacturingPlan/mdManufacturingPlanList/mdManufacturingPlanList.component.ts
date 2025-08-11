@@ -96,7 +96,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             self.updateGridRow();
         });
-        
+        this.domain.lockedSn = 0;
+        this.domain.lockedByOther = false;
     }
 
     ngOnDestroy(): void {

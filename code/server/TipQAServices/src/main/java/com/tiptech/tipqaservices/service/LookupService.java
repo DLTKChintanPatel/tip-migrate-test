@@ -808,9 +808,10 @@ public class LookupService {
             if (loadOptions.containsKey("take")) {
                 take = Integer.parseInt(loadOptions.get("take"));
             }
-            if (loadOptions.containsKey("requireTotalCount")) {
-                requireTotalCount = Boolean.parseBoolean(loadOptions.get("requireTotalCount"));
-            }
+//            if (loadOptions.containsKey("requireTotalCount")) {
+//                requireTotalCount = Boolean.parseBoolean(loadOptions.get("requireTotalCount"));
+//            }
+            requireTotalCount = req.getRequireTotalCount();
         }
         req.setSkipRows((long) skip);
         req.setTakeRows((long) take);

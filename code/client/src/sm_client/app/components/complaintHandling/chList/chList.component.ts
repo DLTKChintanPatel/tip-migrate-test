@@ -103,8 +103,8 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
             this.domain.clearRecordSpecificDomainData();
-            if (this.domain.query) {
-                this.loadChListGrid(this.domain.query);
+            if (this.domain.lastQuery) {
+                this.loadChListGrid(this.domain.lastQuery);
             }
         });
     }
@@ -188,9 +188,9 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         } else if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
             this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.chListDataGrid);
             this.loadChListGrid();
-        } else if (!isObjectNullOrEmpty(this.domain.query)) {
+        } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
             this.queryArg.autoLoad = false;
-            this.loadChListGrid(this.domain.query);
+            this.loadChListGrid(this.domain.lastQuery);
         }
     }
 
@@ -205,7 +205,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             params.loadOptions = this.chListDataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
         }
         
-        this.domain.query = params;
+        this.domain.lastQuery = params;
         this.setupCustomStoreForQuery(params);
     }
     
@@ -254,16 +254,19 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     }
 
     updatePivotDataSource(): void {
-        this.performChListQuery(this.domain.query, true).then((response) => {
+        if (isObjectNullOrEmpty(this.domain.lastQuery)) {;
+            return;
+        }
+        this.performChListQuery(this.domain.lastQuery, true).then((response) => {
             this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(response.data, this.buildAdditionalGridColumns());
         });
     }
 
     refreshData(): void {
-        if (this.domain.query) {
+        if (this.domain.lastQuery) {
             this.queryArg.autoLoad = false;
             this.shouldNavigateToIdentification = true;
-            this.loadChListGrid(this.domain.query);
+            this.loadChListGrid(this.domain.lastQuery);
         }
     }
 
@@ -303,7 +306,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             };
             params.conditions = JSON.stringify(q);
             params.ignoreSupplierRestriction = true;
-            this.domain.query = params;
+            this.domain.lastQuery = params;
         }
         this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
         this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;

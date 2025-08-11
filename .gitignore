@@ -134,3 +134,6 @@ CLAUDE.md
 # powershell and bash scripts
 *.ps1
 *.sh
+
+# clogs folder - Claude Code logs and documentation
+clogs/

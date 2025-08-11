@@ -613,6 +613,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.reportTypeList = [];
         this.processReport.reportType = '';
         this.processReport.onlySelectedLines = false;
+        this.processReport.selectedLetters = [];
         if (this.processReport.reportOption == "listOfAllNc") {
             this.reportTypeDisable = true;
             this.includePopUpInfoDisable = true;
@@ -1261,6 +1262,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             return false;
         }
         return this.domain.getProcessEnabled();
+    }
+
+    isRelatedNCTypeAllowsToProcess () {
+        let isNCTypeAlwToClose: boolean = false;
+        if (this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncStatus == 'WCL') {
+            isNCTypeAlwToClose = this.userData.allowDenyMap.NCTypesClose.includes(this.domain.getNcData().ncRecord.ncType);
+        }
+        return this.domain.relatedNcTypeAllowsEdit || isNCTypeAlwToClose;
     }
 
     isReassignEnabled(): boolean {
@@ -2462,30 +2471,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 return true;
             }
         });
-    }
-
-    createLinkedCaCallback(caRecord: any, selectedLetters: any): Promise<void> {
-        for (let j = 0; j < this.domain.ncData.nclines.length; j++) {
-            for (let i = 0; i < selectedLetters.length; i++) {
-                if (this.domain.ncData.nclines[j].ncLetter == selectedLetters[i].ncLetter) {
-                    this.domain.ncData.nclines[j].canumber = caRecord.canumber;
-                }
-            }
-        }
-        let params_C: NclineListDTO = {
-            "ncLineList":   this.domain.ncData.nclines,
-            "ncsn":         this.domain.ncData.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
-        };
-        return firstValueFrom(this.nonconformanceService.saveNcDiscrepancy(params_C))
-            .then(data2 => {
-                if (data2.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data2.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', {"casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()});
-                }
-            });
     }
 
     createCa(): void {

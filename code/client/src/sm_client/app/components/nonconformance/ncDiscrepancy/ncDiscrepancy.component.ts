@@ -910,7 +910,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "dataSourceName":          "ncLineItem",
                 "bindValue":               "loginid",
                 "isDrilldown":             true,
-                "ngChangeEvent":           this.drilldownRevisedBy.bind(this),
+                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
                 "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
             },
             {

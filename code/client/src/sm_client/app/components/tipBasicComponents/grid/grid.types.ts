@@ -190,7 +190,7 @@ export type TipGridConfigPreparationParams = {
 	"gridContainer"?: string, 
 	"gridHelper"?: GridHelper,
 	"isListGrid"?: boolean,
-	"performTaskAfterQueryFunc": () => void,
+	"performTaskAfterQueryFunc"?: () => void,
 	"onHeaderSelectionChangedFunc"?: (data: any, navigateToRecord: boolean) => void,
 	"isMultiSelect"?: boolean,
 }

@@ -48,12 +48,13 @@ export class OperationCodeCommonController extends  BaseComponentController  {
         || (!objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus());
     }
    
-    refreshOperationCodeRecord() {
+    refreshOperationCodeRecord(isOperationChanged: boolean = false) {
         let params = {
             "operationCode":             this.domain.currentSelectedOperationRecord.operationCode,
-            "rStatus":                   'A',
+            "rStatus":                   this.domain.currentSelectedOperationRecord.rstatus,
             "businessUnit":              this.userData.businessUnit,
             "planNumber":                this.domain.currentSelectedOperationRecord.planNumber,
+            "gOperationPk":              this.domain.currentSelectedOperationRecord.goperationPk,
             "queryLbu":                  this.domain.usingChildren
         };
         this.angularDataService.getOperationCodeQueryResult(params).pipe(map(response => response.body )).subscribe(data =>{
@@ -64,8 +65,14 @@ export class OperationCodeCommonController extends  BaseComponentController  {
                 if (data.operationCodeList && data.operationCodeList.length > 0) {
                     this.domain.currentSelectedOperationRecord = data.operationCodeList[0];
                     this.updateOperationGridLists(this.domain.currentSelectedOperationRecord);
-                    this.domain.dispatchEvent('RECORD_REFRESHED');
+                    if (!isOperationChanged) {
+                        this.domain.dispatchEvent('RECORD_REFRESHED');  
+                    }
                 }
+                if (isOperationChanged) {
+                    this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
+                    this.domain.dispatchEvent('OPERATION_RECORD_CHANGED');
+                } 
             }
         });
     }

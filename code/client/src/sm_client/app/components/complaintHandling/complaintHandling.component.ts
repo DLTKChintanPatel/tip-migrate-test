@@ -37,7 +37,6 @@ import { ChSubscriptionListRequestDTO } from "../../common/dataservice/dto/chSub
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { FindFormLoginIdDTO } from "../../common/dataservice/dto/findFormLoginIdDTO.model";
-import { ChProductComplaintListDTO } from "../../common/dataservice/dto/chProductComplaintListDTO.model";
 import { BusinessUnitOnlyRequestDTO } from "../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
 import { TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
@@ -393,7 +392,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
     
     async loadListForReportDownload(): Promise<ChListDTO[]> {
-        const params = {...this.domain.query, exportingData: true};
+        const params = {...this.domain.lastQuery, exportingData: true};
         const data = await firstValueFrom(this.complainthandlingservice.queryChList(params as QueryRequestDTO));
         if (data.message) {
             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1606,36 +1605,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                 }
             });
         }
-    }
-
-    
-
-    createLinkedCaCallback(caRecord: any , selectedLetters: any): Promise<void> {
-        for (let j = 0; j < this.domain.chData.chProductComplaint.length; j++) {
-            for (let i = 0; i < selectedLetters.length; i++) {
-                if (this.domain.chData.chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter) {
-                    this.domain.chData.chProductComplaint[j].product.casn = caRecord.casn;
-                }
-            }
-        }
-        let params_C: ChProductComplaintListDTO = {
-            "chProductComplaint": this.domain.chData.chProductComplaint,
-            "chsn":               this.domain.chData.chRecord.chsn,
-            "businessUnit":       this.userData.businessUnit,
-            "loginId":            this.userData.loginId
-        };
-        return firstValueFrom(this.complainthandlingservice.saveChProductComplaint(params_C)) 
-            .then(data2 => {
-                if (data2.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data2.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.caIdentificationStateRedirectionParams = {
-                        "casn": caRecord.casn, 
-                        "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()
-                    }
-                    this.tipSharedService.uiRouter.stateService.go("app.correctiveaction.caidentification", this.caIdentificationStateRedirectionParams);
-                }
-            });
     }
 
     caCreateClick(): void {

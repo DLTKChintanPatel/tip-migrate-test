@@ -66,6 +66,26 @@ public class SrSetupDAO extends BaseDAO{
         return srCategories;
     }
     
+    /**
+     * Overloaded method to get active SR category configuration from a list of business units.
+     * This method searches across multiple business units (e.g., parent and child BUs) 
+     * and returns the first matching active SR setup record found.
+     * Used for cross-business unit scenarios where setup might exist in parent BU but not child BU.
+     * 
+     * @param categoryName The SR category name to search for
+     * @param businessUnitList List of business units to search in (e.g., ["MBU", "CBU"])
+     * @return First matching active SrSetup record, or null if none found
+     */
+    public SrSetup getActiveCategory(String categoryName, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", categoryName));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        SrSetup srCategories = querySingle(session, SrSetup.class, conditions);
+        return srCategories;
+    }
+    
     public List<SrSetupHist> getCategoryHistory(String srCategory, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();

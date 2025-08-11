@@ -8,7 +8,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../utils/htmlComponentUtils';
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DepartmentFindFormComponent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { WorkCenterFindFormComponent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
@@ -418,15 +418,6 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                         this.warningMessage = data.message;
                         showModal("#generalRoutingOpWarningModal");
                     } else {
-                        if (this.domain.newRecord == true) {
-                            this.domain.routingList.push(data.routeCode);
-                            this.domain.selectedRouting = data.routeCode;
-                            this.domain.selectedRoutingIndex = (this.domain.routingList.length - 1);
-                        } else {
-                            this.domain.routingList[this.domain.selectedRoutingIndex] = data.routeCode;
-                            this.domain.selectedRouting = data.routeCode;
-                        }
-
                         this.domain.routingData = data;
                         this.opStepListGridData = data.operationSteps;
                         this.domain.newRecord = false;

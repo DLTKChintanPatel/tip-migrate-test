@@ -159,11 +159,37 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
             }
         }),
         setup: (editor) => {
-            editor.on('input', (event) => {
-                if (self.tinymceFirstLoad) {
-                   self.tinymceFirstLoad = false;
-                } else {
-                    self.updateSpecificInstructionText();
+
+            const update = () => {
+                self.updateSpecificInstructionText();
+            };
+
+            // Covers keystrokes and simple typing
+            editor.on('input', update);
+
+            // Covers Ctrl+X (cut), Ctrl+V (paste), and mouse-based paste
+            editor.on('paste', update);
+
+            // Covers undo and redo manually
+            editor.on('Undo', update);
+            editor.on('Redo', update);
+
+            // Optional: also capture delete key (backspace / delete)
+            editor.on('keydown', (e) => {
+                const key = e.key;
+                if (key === 'Delete' || key === 'Backspace') {
+                    // Wait a tick for DOM to update
+                    setTimeout(update, 0);
+                }
+            });
+
+            editor.on('ExecCommand', (e) => {
+                // Called for toolbar actions like Bold, Italic, etc. except fullScreen
+                if (e.command === 'mceFullScreen' || e.command === 'mceFocus' || e.command === 'SelectAll') return;
+
+                // Only run update if editor has focus
+                if (editor.hasFocus()) {
+                    update();
                 }
             });
 
@@ -181,6 +207,13 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
         },
         init_instance_callback: (editor) => {
             self.tinyMceLoaded = true;
+
+            const body = editor.getBody();
+            if (body) {
+                body.addEventListener('cut', () => {
+                    setTimeout(() => self.updateSpecificInstructionText(), 0);
+                });
+            }
             
             self.tinyMceEditor.editor.off('blur');
         },

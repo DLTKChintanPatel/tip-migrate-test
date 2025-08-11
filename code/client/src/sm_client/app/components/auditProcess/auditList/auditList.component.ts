@@ -221,10 +221,10 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         gridConfig.selection = {
             mode: 'multiple',
             allowSelectAll: true,
-            showCheckBoxesMode: 'always'
+            showCheckBoxesMode: 'always',
+            selectAllMode: 'page'
         };
-       
-       
+              
         const superOnSelectionChanged = gridConfig.onSelectionChanged;
         gridConfig.onSelectionChanged = (e) => {
              superOnSelectionChanged(e);
@@ -357,6 +357,9 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     updatePivotDataSource() {
+        if (isObjectNullOrEmpty(this.domain.lastQuery)) {
+            return;
+        }
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 		
 		this.performListQuery(params, true).then((data) => {

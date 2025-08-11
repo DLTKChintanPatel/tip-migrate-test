@@ -566,7 +566,7 @@ public class InspectionCriteriaDTO implements TipQADataModelIF {
     }
 
     public Long getPercentQty() {
-        return percentQty == null ? 0 : percentQty;
+        return percentQty;
     }
 
     public void setPercentQty(Long percentQty) {

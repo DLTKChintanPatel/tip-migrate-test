@@ -31,6 +31,7 @@ import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPla
 import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
 import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
 import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MODULE_NAME } from '../../../common/enums-angular';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing',
@@ -179,24 +180,44 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     subscribeToParentMfgPlanForUpdate (): void {
-        if (this.domain.currentSelectedRecord.planApprovalStatus == "NEW") {
+        let sn: number = this.domain.currentSelectedRecord.planNumber;
+        if (this.domain.currentSelectedRecord.planApprovalStatus != "APPROVED") {
             this.domain.latestManufacturingPlan = {};
-            let sn: number = this.domain.currentSelectedRecord.planNumber;
             let topic: string = this.customTopicCode + sn + this.userData.businessUnit;
             this.subscribeRecordToCustomTopic(topic, this.notificationService, this);
             this.getLatestManufacturingPlan();
         }
+        this.subscribeAndLockStatusCheckOfParentPlan(sn);
+    }
+
+    subscribeAndLockStatusCheckOfParentPlan(sn: number): void {
+        let topic = MODULE_NAME.MFG + sn + this.userData.businessUnit;
+        this.subscribeRecordToCustomTopic(topic, this.notificationService, this);
+
+        this.getRecordLockStatusbyDomain(sn, MODULE_NAME.MFG).then(isLocked => {
+            if (isLocked) {
+                this.domain.lockedByOther = true;
+            } else {
+                this.domain.lockedByOther = false;
+            }
+        }).catch(error => {
+            console.error('Failed to check lock status:', error);
+            // Handle error if needed
+        });
     }
 
     onNotificationArrived(data, topic, domain) {
         let sn: number = this.domain.currentSelectedRecord.planNumber;
         let snTopic: string = this.customTopicCode + sn + this.userData.businessUnit;
+        let snTopicPlan: string = MODULE_NAME.MFG + sn + this.userData.businessUnit;
         if (snTopic == topic) {
             if (!isNullOrUndefined(data.additionalData)) {
                 this.domain.setLatestMfgPlan(data.additionalData as ManufacturingPlanDTO);
             } else {
                 this.getLatestManufacturingPlan();
             }
+        }else if(snTopicPlan == topic){
+            this.domain.lockedByOther = true;
         } else {
             super.onNotificationArrived(data, topic, domain);
         }

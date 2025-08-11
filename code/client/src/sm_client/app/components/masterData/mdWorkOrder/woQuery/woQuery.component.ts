@@ -123,6 +123,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         if (module == "sfeWoPriority" || this.appDomain.currentScreenName === "Work Order Priority") {
             this.domain.fromSfeWoPriorty = true;
             this.domain.screenIsViewOnly = true;
+            this.domain.isReadOnlyFromSfeWoPriority = true;
             if (this.userData.menuAccessMap.SFEfrmWorkOrderPriority822.accessType == "E") {
                 this.domain.isReadOnlyFromSfeWoPriority = false;
             }

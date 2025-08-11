@@ -345,6 +345,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     setRecord(record) {
         this.domain.currentSelectedRI = record ?? {};
         this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
+        this.domain.previewCriteriaLoaded = false;
         this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
     }
 
@@ -1107,6 +1108,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 
                 if (data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
                     this.domain.previewCriteria = !this.domain.isInitiationStarted ? true: this.domain.previewCriteria;
+                    this.domain.previewCriteriaLoaded = this.domain.previewCriteria;
                     this.domain.originalCriteriaGridData = data.riCriteriaRecords;
                     this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
                     if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
@@ -1700,12 +1702,28 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     openSourceCreateModal() {
-        this.findFormLoaded.tipsourcecreate = true;
+        // Force component unload/reload to ensure fresh state
+        this.sourceCreateModal.componentLoaded = false;
+        this.findFormLoaded.tipsourcecreate = false;
+        
+        // Allow DOM to update before reloading
         setTimeout(() => {
-        this.sourceCreateModal.loadComponent().then(element => {
-            element.openSourceCreateModal();
-            })
+            this.findFormLoaded.tipsourcecreate = true;
+            this.sourceCreateModal.componentLoaded = true;
+            
+            // Additional timeout to ensure component initialization completes
+            setTimeout(() => {
+                this.sourceCreateModal.loadComponent().then(element => {
+                    element.openSourceCreateModal();
+                });
+            }, 50);
         }, 0);
+    }
+
+    closeSourceCreateModal() {
+        // Properly cleanup the source create modal component
+        this.sourceCreateModal.componentLoaded = false;
+        this.findFormLoaded.tipsourcecreate = false;
     }
 
     siCreateCallback(siData) {
@@ -1715,6 +1733,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             this.domain.receivingInspectionListData = [ siData ];
         }
         this.domain.currentRIIndex = this.domain.currentRIIndex || this.domain.currentRIIndex === 0 ? this.domain.currentRIIndex + 1 : 0;
+        
+        // Properly cleanup the source create modal after SI creation
+        this.closeSourceCreateModal();
+        
         this.domain.dispatchEvent('ADD_SI_RECORD', siData);
     }
 
@@ -1775,13 +1797,15 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             'includeImageOnHeader':       true,
             'printRelatedAttachments':    false,
             'printBarcodeForEachSN':      false,
-            'showSqlQueryOnReport':       false
+            'showSqlQueryOnReport':       false,
+            'printOnlyCriteria':          false
         };
+        this.setPrintOnlyCriteriaState();
         ($(this.riProcessReportModal.nativeElement) as any).modal('show');
     }
 
     async downloadReport() {
-        if (this.validateRequestData()) {
+        if (await this.validateReportRequestData()) {
             const reportParams = await this.prepParamsForReport();
             if (reportParams.risnList && reportParams.risnList.length > 0) {
                 this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: reportParams});
@@ -1835,21 +1859,46 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         if (params.reportOption == "selectedCurRi") {
             params.risnList = [];
             params.risnList.push(this.domain.currentSelectedRI.risn);
-        } else if (params.reportOption == "selectedRi") {
-            let selectedRows = this.domain.getAllSelectedListRows();
-            params.risnList = selectedRows.map(item => item.risn);
-        } else {
-            // Load all records in current query for download
-            if (this.domain.lastQuery) {
-                await this.loadListForRiReportDownload(this.domain.lastQuery, undefined, true);
-                params.risnList = this.domain.riListForDownload.map(item => item.risn);
-            }
         } 
-
-        if(params.risnList.length > 0){
-            params.risnList = [... new Set(params.risnList)];
-        }
         return params;
+    }
+
+    async validateReportRequestData(): Promise<boolean> {
+        const reportOption = this.processReport.reportOption;
+        const isPrintCurrentRecord = reportOption == "selectedCurRi";
+        const isPrintSelectedRecords = reportOption == "selectedRi";
+        const isPrintAllRecords = 
+            reportOption == "allRiInCurQuery" || 
+            reportOption == "listOfAllRi";
+        const noCurrentRecord = !this.domain.currentSelectedRI?.risn;
+        const selectedRows = this.domain.getAllSelectedListRows();
+        const noSelectedRows = !selectedRows?.length;
+        const noGridData = !this.domain.gridStateInfo?.totalCount;
+
+        if ((noCurrentRecord && isPrintCurrentRecord) || (noSelectedRows && isPrintSelectedRecords)) {
+            this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (noGridData && isPrintAllRecords) {
+            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if(isPrintCurrentRecord){
+            return true;
+        }
+
+        await this.loadListForRiReportDownload(this.domain.lastQuery, undefined, true);
+        if (isPrintSelectedRecords) {
+            this.domain.riListForDownload = this.domain.getAllSelectedListRows().filter(row =>
+                this.domain.riListForDownload.some(ch => ch[this.domain.getKeyName()] == row[this.domain.getKeyName()]));
+            if (!this.domain.riListForDownload?.length) {
+                this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
+        }
+
+        this.processReport.risnList = [...new Set(this.domain.riListForDownload.map(ri => ri.risn))];
+
+
+        return true;
     }
 
     async emailReport() {
@@ -2027,27 +2076,68 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.validMatchingSiWithReceiver = false;
                 this.selectSIDeferResolve();
             } else {
-                let serialOrTraceabilityFailureMessage = this.validatingMatchingSiRecord(data.transactList);
-                if (isNullOrEmpty(serialOrTraceabilityFailureMessage)) {
-                    this.validMatchingSiWithReceiver = true;
-                    this.selectSIDeferResolve();
-                } else {
-                    this.tipShardService.messageDialogBoxService.show(this.getVariMessage(serialOrTraceabilityFailureMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.validatingMatchingSiRecord(data.transactList).then((result) => {
+                    if (result.isValid) {
+                        this.validMatchingSiWithReceiver = true;
+                        this.selectSIDeferResolve();
+                    } else {
                         this.validMatchingSiWithReceiver = false;
                         this.selectSIDeferResolve();
-                    });
-                }
+                    }
+                }).catch(() => {
+                    this.validMatchingSiWithReceiver = false;
+                    this.selectSIDeferResolve();
+                });
             } 
         });
     }
 
-    validatingMatchingSiRecord(siRecTransactList) {
-        let warningMessage = this.compareSerialsNumbersWithMatchingSi(siRecTransactList);
-        if (!isNullOrEmpty(warningMessage)) {
-            return warningMessage;
-        }
-        warningMessage = this.compareTraceabilityWithMatchingSi(siRecTransactList);
-        return warningMessage;
+    validatingMatchingSiRecord(siRecTransactList): Promise<{isValid: boolean}> {
+        return new Promise<{isValid: boolean}>((resolve, reject) => {
+            // Check serial numbers first
+            let serialWarningMessage = this.compareSerialsNumbersWithMatchingSi(siRecTransactList);
+            if (!isNullOrEmpty(serialWarningMessage)) {
+                this.tipShardService.messageDialogBoxService.show(this.getVariMessage(serialWarningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    resolve({isValid: false});
+                });
+                return;
+            }
+
+            // Check traceability
+            let traceabilityWarningMessage = this.compareTraceabilityWithMatchingSi(siRecTransactList);
+            if (isNullOrEmpty(traceabilityWarningMessage)) {
+                resolve({isValid: true});
+                return;
+            }
+
+            // Handle traceability mismatch based on invokeTraceControl
+            const invokeTraceControl = lodash.get(this.domain, 'riSetup.invokeTraceControl', 'N');
+            
+            if (invokeTraceControl.toUpperCase() == 'N') {
+                // No validation required
+                resolve({isValid: true});
+            } else if (invokeTraceControl.toUpperCase() == 'M') {
+                // Show warning with YES/NO - warn and continue if YES
+                const warningMessage = "THE_RECEIVER_TRACEABILITY_DOES_NOT_MATCH_WITH_LINKED_SI_TRACEABILITY_WARN";
+                this.tipShardService.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        resolve({isValid: true}); // Continue with other tasks
+                    } else {
+                        resolve({isValid: false}); // Stop here
+                    }
+                });
+            } else if (invokeTraceControl.toUpperCase() == 'P') {
+                // Show error and stop - prevent action
+                this.tipShardService.messageDialogBoxService.show(this.getVariMessage(traceabilityWarningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    resolve({isValid: false}); // Stop here, no other action
+                });
+            } else {
+                // Default behavior - show error and stop
+                this.tipShardService.messageDialogBoxService.show(this.getVariMessage(traceabilityWarningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    resolve({isValid: false});
+                });
+            }
+        });
     }
 
     compareSerialsNumbersWithMatchingSi(siRecTransactList) {

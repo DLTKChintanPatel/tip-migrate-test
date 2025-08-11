@@ -2214,7 +2214,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         let element: CriteriaDetailsResponseDTOModified[] = [];
         for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
             if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
-                if (this.auditCriteriaGridData[i].amResult.caNumber == null) {
+                if (this.auditCriteriaGridData[i].amResult.caNumber == null || this.auditCriteriaGridData[i].amResult.caNumber == "") {
                     element.push(this.auditCriteriaGridData[i]);
                 }
             }

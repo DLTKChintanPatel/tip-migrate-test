@@ -30,7 +30,7 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
     smRecords: SupplierListResultDTOExt;
     smPwadmin: SrPwadmin;
     dmPwadmin: DmPwadmin;
-    query: QueryBuilderQueryType;
+    lastQuery: QueryBuilderQueryType;
     currentSiteCode: string;
     supplierSelected: boolean;
     supplierReadOnly: boolean;
@@ -65,7 +65,7 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
         this.smRecords = {};
         this.smPwadmin = {};
         this.dmPwadmin = {};
-        this.query = {};
+        this.lastQuery = {};
         this.currentSiteCode = null;
         this.supplierSelected = true;
         this.supplierReadOnly = false;
@@ -158,11 +158,11 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
     }
 
     setQuery(query: QueryBuilderQueryType): void {
-        this.query = query;
+        this.lastQuery = query;
     }
 
     getQuery(): QueryBuilderQueryType {
-        return this.query;
+        return this.lastQuery;
     }
 
     getCurrentSiteCode(): string {

@@ -413,13 +413,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     resetCurrentSelectedRecordAndIndex() {
-        let index = this.domain.currentIpGridResults.findIndex( item => {
-            return item.ipsn == this.domain.ipSelectRow?.ipsn;});
-        if (!this.domain.ipSelectRow || index< 0) {
+        if (isNullOrUndefined(this.domain?.currentIpGridResults) || this.domain?.currentIpGridResults?.length == 0) {
             this.domain.ipSelectRow = null;
             this.domain.currentIpRecordIndex = 0;
-        } else {
-            this.domain.currentIpRecordIndex = index;
         }
     }
 
@@ -511,10 +507,12 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         }
         let inspectionRecord = this.domain.getSelectedListRow();
         if (!isNullOrUndefined(inspectionRecord)) {
-            this.domain.ipSelectRow = inspectionRecord;
             this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.findIndex( item => {
-                return item.ipsn == this.domain.ipSelectRow.ipsn;
+                return item.ipsn == inspectionRecord.ipsn;
             });
+            if(this.domain.currentIpRecordIndex >= 0) {
+                this.domain.ipSelectRow =  lodash.cloneDeep(this.domain.currentIpGridResults[this.domain.currentIpRecordIndex]);
+            }
             if(!isNullOrUndefined(navigateToPage) && navigateToPage){
                 this.navigateToTab();
             }
@@ -544,6 +542,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     updatePivotDataSource() {
+        if (isObjectNullOrEmpty(this.domain.lastQuery)) {
+            return;
+        }
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 
 		this.performIpListQuery(params, true).then((data) => {

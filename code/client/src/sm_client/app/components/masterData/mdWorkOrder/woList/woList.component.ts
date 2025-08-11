@@ -201,7 +201,6 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
                 this.woListGridData = this.domain.getCurrentGridResults();
                 this.domain.setIsWoUpdating(false);
                 this.domain.setIsWoCreating(false);
-                this.domain.active = true;            
                 this.domain.currentWorkOrderData = {};
           }
             return Promise.resolve({

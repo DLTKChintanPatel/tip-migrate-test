@@ -2015,7 +2015,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     getDefaultRepoprtLayoutOption(): string {
-        let typeCode = this.getIPType(this.domain.ipSelectRow.typeCode);
+        let typeCode = this.getIPType(this.domain?.ipSelectRow?.typeCode);
         return typeCode?.defaultReportLayout === "A" ? "abbreviatedSummeryReport" : "standardInspectionReport";
     }
 
@@ -2041,10 +2041,31 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     async downloadReport(type): Promise<void> {
-        if (type == 'Report') {
+        if (type == 'Report' && this.isReportRequestValid()) {
             let params = await this.prepParamsForReport();
             this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: params});
         }
+    }
+
+    isReportRequestValid(): boolean {
+        const reportOption = this.processReport.reportOption;
+        const isPrintCurrentRecord = reportOption == "selectedCurIp";
+        const isPrintSelectedRecords = reportOption == "selectedIp";
+        const isPrintAllRecords =
+            reportOption == "allIpInCq" ||
+            reportOption == "listOfAllIp";
+        const noCurrentRecord = !this.domain?.ipSelectRow?.ipsn;
+        const noSelectedRows = !this.domain?.gridStateInfo?.allSelectedRows?.length;
+        const noGridData = !this.domain.gridStateInfo?.totalCount;
+
+        if ((noCurrentRecord && isPrintCurrentRecord) || (noSelectedRows && isPrintSelectedRecords)) {
+            this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (noGridData && isPrintAllRecords) {
+            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 
     async emailReport() {
@@ -2572,5 +2593,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.domain.dispatchEvent("IP_RECORD_CHANGED");
             }
         }
+    }
+
+    getStatus() {
+        let state = this.stateInfoService.getCurrentState();
+        if(!state.includes("ipinspectlist")) {
+          return this.domain.inspectDetails?.ipRec?.inspStatus ?  this.domain.ipStatus.get(this.domain.inspectDetails.ipRec.inspStatus)
+                 : this.domain.ipStatus.get(this.domain.ipSelectRow?.inspStatus)
+        } 
+        return this.domain.ipStatus.get(this.domain.ipSelectRow?.inspStatus);
     }
 }
