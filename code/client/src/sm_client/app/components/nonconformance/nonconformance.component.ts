@@ -1264,6 +1264,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         return this.domain.getProcessEnabled();
     }
 
+    isRelatedNCTypeAllowsToProcess () {
+        let isNCTypeAlwToClose: boolean = false;
+        if (this.domain.getNcData() && this.domain.getNcData().ncRecord && this.domain.getNcData().ncRecord.ncStatus == 'WCL') {
+            isNCTypeAlwToClose = this.userData.allowDenyMap.NCTypesClose.includes(this.domain.getNcData().ncRecord.ncType);
+        }
+        return this.domain.relatedNcTypeAllowsEdit || isNCTypeAlwToClose;
+    }
+
     isReassignEnabled(): boolean {
         if (this.isShopFloorNcViewOnly()) {
             return false;

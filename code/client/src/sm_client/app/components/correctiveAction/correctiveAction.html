@@ -93,7 +93,7 @@
                 [disabled]="!domain.headerInfo?.caSubscriptionCasn || caStatus == 'VD'"
                 (click)="showCaSubscription()">{{vari[0].SUBSCRIPTION}}</button>
             <button id='correctiveActionButton18' class="btn btn-sm btn-primary" type="button" name="button" (click)="process()"
-                [disabled]="!isProcessEnabled() || !domain.relatedCaTypeAllowsEdit"
+                [disabled]="!isProcessEnabled() || !isRelatedCATypeAllowsToProcess()"
                 *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
             <button id='correctiveActionButton19' class="btn btn-sm btn-primary" type="button" name="button" (click)="returnToParent()"
                 *ngIf="domain.getCaReturnState()" [disabled]="domain.getIsCaUpdating() || domain.getIsCaCreating()">{{vari[0].DONE}}</button>
