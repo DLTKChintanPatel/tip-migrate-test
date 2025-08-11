@@ -599,6 +599,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         this.ncRecord = {};
         this.serialMasterList = [];
+        this.ncData = this.domain.getNcData();
+        this.ncsn ||= this.ncData?.ncsn;
 
         if (this.ncsn) {
             setTimeout(() => {
@@ -643,9 +645,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             });
             this.domain.isNcCreating = false;
         } else {
-            this.ncData = this.domain.getNcData();
             this.serialMasterList = this.ncData.serialMaster;
-            this.ncsn = this.ncData.ncsn;
             this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
             this.setHoldRelData();
             this.serialsAlreadyAssigned = false;
