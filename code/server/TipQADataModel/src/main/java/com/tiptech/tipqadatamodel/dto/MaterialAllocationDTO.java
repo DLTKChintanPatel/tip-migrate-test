@@ -62,6 +62,7 @@ public class MaterialAllocationDTO {
     
     //TCM_INV_STAT
     private String preReleaseState;
+    private String status;
     
     //Additional Fields
     private boolean showSelfLifeExpirationWarning;

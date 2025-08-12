@@ -5,6 +5,7 @@
 	<property name="ireport.zoom" value="1.7715610000000013"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -20,7 +21,7 @@
 					<printWhenExpression><![CDATA[new Boolean($F{fieldLabel} != "barcode")]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Right">
-					<font size="9" isBold="false" pdfFontName="Helvetica-Bold"/>
+					<font size="9" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fieldLabel}]]></textFieldExpression>
 			</textField>
@@ -42,12 +43,15 @@
 					<printWhenExpression><![CDATA[new Boolean($F{attachmentNames} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
-					<font size="9" isBold="false" pdfFontName="Helvetica-Bold"/>
+					<font size="9" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Attachment]]></text>
 			</staticText>
 			<textField textAdjust="StretchHeight">
-				<reportElement positionType="Float" x="0" y="15" width="555" height="15" uuid="af2ace13-0d08-423f-9e0c-caddc4befe82"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="15" width="555" height="20" uuid="af2ace13-0d08-423f-9e0c-caddc4befe82">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textFieldExpression><![CDATA[(String.join(", ", $F{attachmentNames}).length() > 280 ? String.join(", ", $F{attachmentNames}).substring(0, 280) + "...." : String.join(", ", $F{attachmentNames}))]]></textFieldExpression>
 			</textField>
 		</band>

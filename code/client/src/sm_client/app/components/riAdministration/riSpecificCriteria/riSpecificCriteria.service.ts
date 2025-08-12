@@ -17,6 +17,8 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { Observable } from 'rxjs';
 import { RiSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupResponseDTO.model';
 import { RiPwadminResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riPwadminResponseDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { ItemMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -81,6 +83,10 @@ export class RiSpecificCriteriaService {
     saveRiCriteriaRecord(params: SaveDeleteRiSpecCritRequestDTO) {
         return this.angularDataService.saveRiCriteriaRecord(params)
         .pipe(map(response => response.body));
+    }
+
+    getItemMaster(params: ItemMasterRequestDTO): Observable<ItemMasterResponseDTO> {
+        return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
     }
 
     getListGridColumns(lang:  Map<string, string>, errorVisible?: boolean) {

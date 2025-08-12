@@ -64,6 +64,7 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
             "commDesc":     this.domain.queryData.description,
             "commRefNum":   this.domain.queryData.commodityCode ? this.domain.queryData.commodityCode.toUpperCase() : this.domain.queryData.commodityCode,
             "businessUnit": this.userData.businessUnit,
+            "RStatus":      this.domain.active == true ? "A" : "I",
             "queryLbu":     this.domain.queryData.usingChildren
         };
         this.riCommodityQueryService.listCommodityCodes(params)

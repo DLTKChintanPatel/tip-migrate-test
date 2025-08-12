@@ -43,13 +43,19 @@ export class BySupplierService {
 				"id":	'bySupplierGrid5',
                 "alignment": 'center',
                 "dataField": 'riActivity',
-                "caption":   lang.RI_ACTIVITY,
+                "caption":   lang.DELIVERY_ACTIVITY,
             },
             {
 				"id":	'bySupplierGrid6',
                 "alignment": 'center',
                 "dataField": 'riDelivery',
                 "caption":   lang.RI_DELIVERY_RATING,
+            },
+            {
+				"id":	'bySupplierGrid62',
+                "alignment": 'center',
+                "dataField": 'riQualityActivity',
+                "caption":   lang.QUALITY_ACTIVITY,
             },
             {
 				"id":	'bySupplierGrid7',

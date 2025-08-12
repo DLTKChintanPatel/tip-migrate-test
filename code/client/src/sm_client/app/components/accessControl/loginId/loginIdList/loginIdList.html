@@ -10,10 +10,11 @@
             <tip-grid
             [gridContainer]="loginIdListGridContainer"
             [gridConfig]="loginIdListGridConfig"
-            [results]="domain.loginIdGridData"
+            [results]="customStore"
             [stateGenericName]="loginIdListGenericName"
             [gridHelper]="gridHelper"
             [lang]="vari[0]"
+            [currentGridState]="domain.gridStateInfo"
             >
         </tip-grid>
         </div>

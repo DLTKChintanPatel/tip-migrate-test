@@ -61,6 +61,7 @@ import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
+import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
@@ -79,7 +80,7 @@ import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import com.tiptech.tipqaservices.service.utils.AgentInfoException;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.apache.commons.collections.map.HashedMap;
+import org.apache.commons.collections4.map.HashedMap;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -101,6 +102,7 @@ import java.math.BigDecimal;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -3032,6 +3034,9 @@ public class InterfaceToTipQaDataService {
                     if (responseStgWorkOrder && hasSavedWorkOrder) {
                         stgWorkOrdersPairForSn.add(new Pair<>(stgWorkOrder, newRecord));
                     }
+                    if (hasSavedWorkOrder) {
+                        decreaseWorkOrderCallBoardCount(workOrder);
+                    }
                 } else {
                     stgWorkOrder.setrStatus("E");
                     ErrorHandler.handleError(ErrorHandler.getStat(false), "(Work Order: "
@@ -4925,6 +4930,8 @@ public class InterfaceToTipQaDataService {
         String uniqueIdentifier = "";
 
         try {
+            SrValidStatus srUnapporovedStatus = getUnapprovedVendorStatusForAddressChangedVendorSite(businessUnit);
+            String unapprovedSupStatus = !isNull(srUnapporovedStatus) ? srUnapporovedStatus.getSupplierStatus() : "U";
             if (gBusinessUnit == null || isNullorEmpty(gBusinessUnit.getSrCategoryDefault())) {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Unable to start vendor agent due to incorrect setup. The business unit does not have a default " +
@@ -4965,7 +4972,7 @@ public class InterfaceToTipQaDataService {
                             gVendor.setAppliesToFracas("F");
                             gVendor.setFromHost("T");
                             gVendor.setToolMfgOnly("F");
-                            gVendor.setSupplierStatus("U");
+                            gVendor.setSupplierStatus(unapprovedSupStatus);
                             gVendor.setSubtierType("P");
                             gVendor.setCalibrationSupplier("F");
                             gVendor.setSuppressEscalationEmail("F");
@@ -5039,7 +5046,6 @@ public class InterfaceToTipQaDataService {
                     List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
                     Map<String, Boolean> siteCodeExistForSupplier = new HashMap<>();
                     boolean modSupStatChng = "T".equals(gBusinessUnit.getModSupStatChng());
-                    SrValidStatus srUnapporovedStatus = getUnapprovedVendorStatusForAddressChangedVendorSite(businessUnit);
                     
                     for (StgVendorSites stgSites : stgVendorSites) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -5243,7 +5249,7 @@ public class InterfaceToTipQaDataService {
         if (updatesrStatChng) {
             if("F".equals(ASBSC)) {
                 gVendor.setVStatus("U");
-                gVendor.setSupplierStatus("U");
+                gVendor.setSupplierStatus(srValidStatus.getSupplierStatus());
             }
             gVendorDAO.updateSmRecord(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentUTCDate());
         }
@@ -6041,6 +6047,18 @@ public class InterfaceToTipQaDataService {
                     gRouting.setWorkOrder(snSetup.getSubstWorkOrder() != null ? snSetup.getSubstWorkOrder() : "N/A");
                 }
 
+                if (!newRecord) {
+                    RecordLockStatusDTO recordLockStatus = recordLockingService.getRecordLockStatus(gRouting.getGRouteCodePk(),
+                            "RO", businessUnit);
+                    if (recordLockStatus.isIsLocked()) {
+                        Date dateLocked = dateUtils.convertToBuTimeZone(recordLockStatus.getDateLocked(), businessUnitDAO.getBuTimeZone(businessUnit));
+                        String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(dateLocked);
+                        String lockMessage = "Cannot update Routing "+ gRouting.getRouteCode() +" as it is in a locked state by Login "+ recordLockStatus.getLockedBy() +" on "+ formattedDate;
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, lockMessage, logs);
+                        continue;
+                    }
+                }
+
                 if ("A".equals(gRouting.getRStatus())) {
                     /** transType -
                      A=Add
@@ -6063,11 +6081,6 @@ public class InterfaceToTipQaDataService {
                     }
 
                     if (processRC) {
-                        /*
-                            Update G_ROUTE_CODE only if
-                                ROUTE_DESC, MRP_ROUTE_REV, ALTERNATE
-                            are changed
-                        */
                         if (shouldUpdateRouting(newRecord, stgRouting, gRouting, agentInfo)) {
                             propertiesToSkip = getNullPropertyNames(stgRouting);
                             if (newRecord) {
@@ -6299,9 +6312,6 @@ public class InterfaceToTipQaDataService {
                     break;
                 }
 
-                if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                    break;
-                }
                 uniqueIdentifier = "Operation record - Operation Code: " + stgOperation.getOperationCode() + ", Operation Id: " + stgOperation.getOperationId();
 
                 String errorMessage = null;
@@ -6309,6 +6319,17 @@ public class InterfaceToTipQaDataService {
                 GOperation gOperation = stgOperationDAO.getGOperation(stgOperation.getOperationCode(), businessUnits, businessUnit, true);
                 GOperationExt gOperationExt = gOperationDAO.getGRoutingExt(gOperation);
                 Boolean newRecord = !(gOperation.getGOperationPk() > 0L);
+                if (!newRecord) {
+                    RecordLockStatusDTO recordLockStatus = recordLockingService.getRecordLockStatus(gOperation.getGOperationPk(),
+                            "OP", businessUnit);
+                    if (recordLockStatus.isIsLocked()) {
+                        Date dateLocked = dateUtils.convertToBuTimeZone(recordLockStatus.getDateLocked(), businessUnitDAO.getBuTimeZone(businessUnit));
+                        String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(dateLocked);
+                        String lockMessage = "Cannot update Operation Code "+ gOperation.getOperationCode() +" as it is in a locked state by Login "+ recordLockStatus.getLockedBy() +" on "+ formattedDate;
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, lockMessage, logs);
+                        continue;
+                    }
+                }
                 if ("A".equals(gOperation.getRStatus())) {
                     if ("D".equals(stgOperation.getTransType()) && !newRecord) {
                         gOperation.setRStatus("I");
@@ -7478,10 +7499,6 @@ public class InterfaceToTipQaDataService {
         if(itemMaster != null) {
             defaultReceiverData.put("partGroup", itemMaster.getPartGroup());
         }
-
-        if("T".equals(riSetup.getIgnorePartRev())) {
-            defaultReceiverData.put("partRev", riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"N/A");
-        }
         return defaultReceiverData;
     }
 
@@ -7507,10 +7524,6 @@ public class InterfaceToTipQaDataService {
 
         if(isNullorEmpty(riRecord.getPartGroup())) {
             riRecord.setPartGroup(defaultReceiverValues.get("partGroup"));
-        }
-
-        if(isNullorEmpty(riRecord.getPartRevision())) {
-            riRecord.setPartRevision(defaultReceiverValues.get("partRev"));
         }
     }
     private void populateReceiverPriority(RiRecord riRecord, List<String> businessUnits) throws Exception {
@@ -11269,7 +11282,7 @@ stgSpecificCriteria.getSiteCode() : null,
         if(className.equals(GRepairOrders.class)) {
             properties = new String[] {"dateCreated", "dateClosed"};
         } else if(className.equals(RiRecord.class)) {
-            properties = new String[] {"dateRec", "dateCompleted"};
+            properties = new String[] {"dateRec", "dateCompleted", "dueDate"};
         } else if (className.equals(SnBomLower.class)) {
             properties = new String[] {"llEffectStartDate", "llEffectEndDate", "llComponentReleaseDate"};
         } else if(className.equals(GWorkOrders.class)) {
@@ -11282,7 +11295,6 @@ stgSpecificCriteria.getSiteCode() : null,
         for(String property : properties) {
             propertiesMap.put(property, true);
         }
-        propertiesMap.put("hostLastImportDate",true);
         timezoneConversionFieldMap.put(className, propertiesMap);
         return propertiesMap;
     }
@@ -11366,5 +11378,11 @@ stgSpecificCriteria.getSiteCode() : null,
             recordStatus = "Skipped, No Change";
         }
         return recordStatus;
+    }
+
+    private void decreaseWorkOrderCallBoardCount(GWorkOrders workOrder) {
+        if ("CMP".equals(workOrder.getWorkOrderStatus()) || "CLS".equals(workOrder.getWorkOrderStatus())) {
+            dashboardService.decreaseCallBoardCount(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
+        }
     }
 }

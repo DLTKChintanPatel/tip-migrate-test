@@ -3,9 +3,9 @@ export interface AmRecord extends DomainBase {
     amRecordPk?: number;
     amsn?: number;
     auditType?: string;
-    scheduledDate?: string;
-    dateStarted?: string;
-    dateCompleted?: string;
+    scheduledDate?: string | Date;
+    dateStarted?: string | Date;
+    dateCompleted?: string | Date;
     auditStatus?: string;
     supplier?: string;
     project?: string;
@@ -30,12 +30,12 @@ export interface AmRecord extends DomainBase {
     toBeAudited?: string;
     assigneeNotified?: string;
     auditedNotified?: string;
-    nextEscDate?: string;
+    nextEscDate?: string | Date;
     lastEscLoginid?: string;
     businessUnit?: string;
     startedBy?: string;
     whoModified?: string;
-    dateModified?: string;
+    dateModified?: string | Date;
     attachmentGrp2?: number;
     revision?: number;
     isTextRevised?: string;
@@ -50,7 +50,7 @@ export interface AmRecord extends DomainBase {
     scheduleComments?: string;
     auditApproved?: string;
     whoApproved?: string;
-    dateApproved?: string;
+    dateApproved?: string | Date;
     supplierName?: string;
     customerName?: string;
     assignToFullName?: string;

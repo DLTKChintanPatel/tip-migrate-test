@@ -50,7 +50,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
         this.linkingDmTemplate = linkingDmTemplate;
         this.dmDocumentFindForm.loadComponent()
             .then(element => {
-                this.pageNumber = null;
+                this.pageNumber = 1;
                 this.currentSelectedDm = null;
                 element.showFindForm(this.linkingDmTemplate, false, this.linkingDmTemplate);
             });

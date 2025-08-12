@@ -740,7 +740,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               30,
+                "maxlength":               60,
                 "helpdoc_key":             "CERTIFICATE_NUMBER"
             },
             {

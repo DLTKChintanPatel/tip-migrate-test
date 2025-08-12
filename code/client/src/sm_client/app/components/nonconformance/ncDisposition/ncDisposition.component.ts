@@ -170,10 +170,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.reassignFindForm.componentSetter(element);
     }
 
-    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
-    @ViewChild("ncTypeListModal") set ncTypeListModalInit(element: NcTypeListModal) {
-        this.ncTypeListModal.componentSetter(element);
-    }
 
     sortableOptionsGeneralView: TipUiSortableOptions;
     sortableOptionsSubAssyView: TipUiSortableOptions;
@@ -337,7 +333,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>;
     closureCommentsModel: string;
     thisContext: any;
-    readOnlyForSupplierRestrictedUser: boolean;
     dispositionManagerIndex: number;
     splittedWarningMsgs: string[];
     prevClsAttachGrp: number;
@@ -406,7 +401,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         });
 		
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.ncRecordChangedEvent();
         });
 		
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
@@ -513,7 +508,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     updateProcessEnabled(): void {
         this.domain.setProcessEnabled(!this.dispositionManagerIsIncomplete && this.domain.userHasEditAccess
-                && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T' && this.domain.relatedNcTypeAllowsEdit);
+                && this.ncRecord.ncStatus == 'WD' && this.screenPerm && this.ncPwAdmin.allowProcDis == 'T' && this.domain.relatedNcTypeAllowsEdit
+                && !this.domain.readOnlyForSupplierRestrictedUser);
     }
 
     updateNcLineItem(): void {
@@ -918,7 +914,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
 
     enableDisableTaskPlanButton(): void {
-        if (!super.objectIsEmpty(this.ncLineItem) && this.ncLineItem.detailTaskPlanReq == 'T') {
+        if (!super.objectIsEmpty(this.ncLineItem) && this.ncLineItem.detailTaskPlanReq == 'T' && !(this.ncType.applyTaskPlanToEntireNc == 'T' && this.ncLineItem.letterAndLine !== "A1")) {
             this.taskPlanEnable = true;
             this.ncLineItem.deleteTaskPlans = false;
             this.dataModified();
@@ -936,6 +932,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         }
                     });
             } else {
+                if(this.ncType.applyTaskPlanToEntireNc == 'T' && this.ncLineItem.letterAndLine !== "A1") {
+                    this.ncLineItem.detailTaskPlanReq = "F";
+                }
                 this.taskPlanEnable = false;
                 this.dataModified();
             }
@@ -1446,7 +1445,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string, editWoRevValue?: string): void {
-        if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
+        if (readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
             this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
@@ -1518,7 +1517,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
             let validate = "O";
             validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : (this.isFromNcUIConfig ? "O" : "D");
-            this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
+            this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') || (this.ncType.applyTaskPlanToEntireNc == 'T' && this.ncLineItem.letterAndLine !== "A1")? "T" : "F", validate, "F");
             let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
@@ -2519,7 +2518,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     openNcTypeModal() {
-        this.ncTypeListModal.loadComponent().then((element) => {
+        this.domain.ncTypeListModalOkClick = (selectedRows) => this.createChildNc(selectedRows);
+        this.domain.ncTypeListModal.loadComponent().then((element) => {
             let ncTypeListModalParams: NcTypeListParams = {
                 "modLinkFrom": "NC",
                 "typeSrClass": this.domain.isShopFloorNc ? "P" : "",
@@ -3654,7 +3654,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 }
             }
             let canEditThisStatus = (this.screenPerm && this.canEditWithoutReverse);
-            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
+            if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser) || (this.domain.isNCOnHold())) {
                 this.setScreenViewOnly(canEditThisStatus);
             } else {
                 this.setIsStatusViewOnly(false);
@@ -5357,7 +5357,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     cancelDisable(): boolean {
-        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V';
+        let isDisable = !this.userData.menuAccessMap || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'V' || this.userData.menuAccessMap.NCtsDisposition349.accessType == 'V'
+            || this.domain.readOnlyForSupplierRestrictedUser;
         return isDisable;
     }
 

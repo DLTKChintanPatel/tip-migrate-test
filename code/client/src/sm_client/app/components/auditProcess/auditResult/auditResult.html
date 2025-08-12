@@ -460,7 +460,7 @@
 
 <ng-template #scoreEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-number-box [value]="options.data.amResult.score" (onInput)="onScoreValueInput()" (onValueChanged)="onScoreValueChanged($event)" ></dx-number-box>
+        <dx-number-box [step]="0" [value]="options.data.amResult.score" (onInput)="onScoreValueInput()" (onValueChanged)="onScoreValueChanged($event)" ></dx-number-box>
     </div>
 </ng-template>
 

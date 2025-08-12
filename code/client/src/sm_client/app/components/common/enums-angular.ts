@@ -2840,7 +2840,9 @@ export enum MESSAGE_DIALOG_BOX {
   OKCANCEL = "OkCancel",
   WIPE = "Wipe",
   KEEP = "Keep",
-  WIPEKEEPCANCEL = "WipeKeepCancel"
+  WIPEKEEPCANCEL = "WipeKeepCancel",
+  OKCONTINUE = "OkContinue",
+  CONTINUE = "Continue"
 }
 
 export enum CODE_MAINTENANCE_TABS {
@@ -2962,6 +2964,9 @@ export enum MODULE_NAME {
   RSK = 'RSK',
   CM = 'CM',
   SN = 'SN',
+  OP = 'OP',
+  RO = 'RO',
+  MFG = 'MFG'
 }
 
 export enum LOCAL_STORAGE_KEYS {

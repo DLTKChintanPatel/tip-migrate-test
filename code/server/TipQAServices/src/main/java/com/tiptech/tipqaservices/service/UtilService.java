@@ -296,8 +296,10 @@ public class UtilService {
                 MemoTextForReportDTO rptDto = new MemoTextForReportDTO();
                 rptDto.setHtmlTable(tableText);
                 Pair<JasperReport, Collection> dynamicReport = dynamicReportService.createSubReportForHTMLTable(tableText);
-                rptDto.setDynamicReport(dynamicReport.getLeft());
-                rptDto.setDynamicReportData(dynamicReport.getRight());
+                if(dynamicReport != null) {
+                    rptDto.setDynamicReport(dynamicReport.getLeft());
+                    rptDto.setDynamicReportData(dynamicReport.getRight());
+                }
                 memoTextForReportDTOList.add(rptDto);
                 n = closingTag+7;
             } else {

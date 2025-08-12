@@ -73,6 +73,29 @@ public class RoutingCodeController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/getRoutingListWithPagination", method = RequestMethod.PUT)
+    public RoutingListResponseDTO getRoutingListWithPagination(@RequestBody RoutingListRequestDTO req){
+        RoutingListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmSfeWorkInstructions822", "SFEfrmGRouting829"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = routingCodeService.getRoutingListWithPagination(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RoutingListResponseDTO();
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/getRoutingData", method = RequestMethod.PUT)
     public RoutingDataResponseDTO getRoutingData(@RequestBody RoutingDataRequestDTO req){

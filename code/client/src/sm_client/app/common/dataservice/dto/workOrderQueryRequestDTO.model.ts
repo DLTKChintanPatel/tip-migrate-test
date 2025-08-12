@@ -78,4 +78,5 @@ export interface WorkOrderQueryRequestDTO extends BaseDTO {
     selectedWorkOrderStepsSnList?: number[];
     printRelatedAttachments?: boolean;
     printRelatedAttachmentsAndLinkedDm?: boolean;
+    loadOptions?: any;
 }

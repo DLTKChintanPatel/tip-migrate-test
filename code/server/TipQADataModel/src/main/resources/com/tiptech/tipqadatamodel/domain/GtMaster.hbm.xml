@@ -32,7 +32,7 @@
       </column>
     </property>
     <property name="certificateNum" type="string">
-      <column length="30" name="CERTIFICATE_NUM">
+      <column length="60" name="CERTIFICATE_NUM">
         <comment>Certification Number: A user-defined field that can contain alpha numeric values.</comment>
       </column>
     </property>
@@ -65,7 +65,7 @@
       </column>
     </property>
     <property name="manufacturerSn" type="string">
-      <column length="20" name="MANUFACTURER_SN">
+      <column length="40" name="MANUFACTURER_SN">
         <comment>Manufacturer Serial Number. The serial number assigned by the Manufacturer of the Tool or Gauge. The Manufacturer Serial Number may be different than the
                 user assigned Tool Number.</comment>
       </column>

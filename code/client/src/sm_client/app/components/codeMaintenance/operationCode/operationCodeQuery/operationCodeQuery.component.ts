@@ -69,7 +69,6 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     approvalGroup: string;
     inspectApprovalGrp: string;
     alwProcOpenActionItem: string;
-    usingChildren: boolean;
     planRevision: any;
     userData: any;
     approvalGrpField: any;
@@ -195,7 +194,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         this.approvalGroup = "";
         this.inspectApprovalGrp = "";
         this.alwProcOpenActionItem = "";
-        this.usingChildren = false;
+        this.domain.usingChildren = false;
     }
 
     performQuery() {
@@ -229,7 +228,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
             "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm === true ? 'T' : (this.allowProcessPreReleaseTcm === false ? 'F' : this.allowProcessPreReleaseTcm),
             "allowGrpOpCompletion":      this.allowGroupOpCompletion === true ? 'T' : (this.allowGroupOpCompletion === false ? 'F' : this.allowGroupOpCompletion),
             "approvalGroup":             this.approvalGroup,
-            "queryLbu":                  this.usingChildren,
+            "queryLbu":                  this.domain.usingChildren,
             "inspectApprovalGrp":        this.inspectApprovalGrp,
             "alwProcOpenActionItem":     this.alwProcOpenActionItem
         };

@@ -218,7 +218,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         gridConfig.editing = {
             "mode":          'cell',

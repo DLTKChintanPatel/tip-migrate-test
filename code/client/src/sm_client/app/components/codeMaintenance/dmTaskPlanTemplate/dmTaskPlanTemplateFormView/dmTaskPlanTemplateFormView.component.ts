@@ -271,7 +271,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             "allowUpdating": !this.readOnly,
         };
         gridConfig.scrolling = {
-            "mode":            "infinite",
+            "mode":            "standard",
             "showScrollbar":   "always",
             "useNative":       false,
             "scrollByContent": true,

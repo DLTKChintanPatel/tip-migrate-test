@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncFailureLevelPopup" pageWidth="595" pageHeight="300" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="2821260a-ee5c-4170-94f6-adeab75c4c7a">
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -48,7 +49,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[]]></text>
 			</staticText>
@@ -103,11 +104,11 @@
 				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="38" y="33" width="517" height="15" backcolor="#CCCCCC" uuid="1828c013-9f36-47c3-b0d6-15fc4ed2f67d">
+				<reportElement positionType="Float" mode="Opaque" x="38" y="33" width="517" height="18" backcolor="#CCCCCC" uuid="1828c013-9f36-47c3-b0d6-15fc4ed2f67d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Sub-Assembly Level Failure]]></text>
 			</staticText>
@@ -152,7 +153,9 @@
 				<textFieldExpression><![CDATA[$F{subLvlDefectCode}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="264" y="76" width="282" height="18" uuid="6cb15d17-5c58-4b53-8a28-27bde2ea9179"/>
+				<reportElement x="264" y="74" width="282" height="18" uuid="6cb15d17-5c58-4b53-8a28-27bde2ea9179">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
 				<textFieldExpression><![CDATA[$F{subLvlCauseCodeDesc}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
@@ -164,11 +167,11 @@
 				<textFieldExpression><![CDATA[$F{subLvlSerialNum}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="38" y="143" width="517" height="15" backcolor="#CCCCCC" uuid="02095630-584c-446c-aec5-14a2e74844d8">
+				<reportElement positionType="Float" mode="Opaque" x="38" y="143" width="517" height="18" backcolor="#CCCCCC" uuid="02095630-584c-446c-aec5-14a2e74844d8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
-					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Component Level Failure]]></text>
 			</staticText>
@@ -232,7 +235,9 @@
 				<text><![CDATA[Date Code]]></text>
 			</staticText>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
-				<reportElement x="163" y="165" width="99" height="18" uuid="1db15d6d-e338-4be9-adb0-5c5fda64eda0"/>
+				<reportElement x="165" y="165" width="99" height="18" uuid="1db15d6d-e338-4be9-adb0-5c5fda64eda0">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
 				<textFieldExpression><![CDATA[$F{compLvlDefectCode}]]></textFieldExpression>
 			</textField>
 		</band>

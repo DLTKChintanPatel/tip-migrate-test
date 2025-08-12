@@ -64,6 +64,7 @@ public class QueryRequestDTO extends RequestDTO {
     private Boolean requireTotalCount;
     private Map<String, String> loadOptions;
     private Boolean exportingData;
+    private Long subStepOrder;
 
 
     public Long getSkipRows() {
@@ -425,6 +426,14 @@ public class QueryRequestDTO extends RequestDTO {
 
     public void setExportingData(Boolean exportingData) {
         this.exportingData = exportingData;
+    }
+
+    public Long getSubStepOrder() {
+        return subStepOrder;
+    }
+
+    public void setSubStepOrder(Long subStepOrder) {
+        this.subStepOrder = subStepOrder;
     }
 
     @Override

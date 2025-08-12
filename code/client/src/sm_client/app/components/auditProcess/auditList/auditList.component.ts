@@ -8,9 +8,9 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { AuditProcessDomain } from "../auditProcess.domain";
 import DataSource from 'devextreme/data/data_source';
 import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig, TipGridConfigPreparationParams, TipPaginatedGridRowMetaData } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig, TipGridConfigPreparationParams } from '../../tipBasicComponents/grid/grid.types';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
@@ -21,11 +21,11 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from '../../../utils/observableUtils';
-import { LoadOptions } from 'devextreme/data';
 import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from '../../../utils/objectUtils';
 import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
-import { ColumnMappingUtil, ColumnMetadata } from '../../tipBasicComponents/grid/columnMappingUtil.util';
-import dxDataGrid, { ContentReadyEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
+import { ColumnMappingUtil } from '../../tipBasicComponents/grid/columnMappingUtil.util';
+import dxDataGrid from 'devextreme/ui/data_grid';
+import { LoadResultObject } from 'devextreme/common/data';
 
 @Component({
     selector: 'audit-list',
@@ -221,10 +221,10 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         gridConfig.selection = {
             mode: 'multiple',
             allowSelectAll: true,
-            showCheckBoxesMode: 'always'
+            showCheckBoxesMode: 'always',
+            selectAllMode: 'page'
         };
-       
-       
+              
         const superOnSelectionChanged = gridConfig.onSelectionChanged;
         gridConfig.onSelectionChanged = (e) => {
              superOnSelectionChanged(e);
@@ -267,15 +267,12 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         if(!this.domain.isPivotGridUpdated) {
 			this.setPivotGridConfig();
 			this.updatePivotDataSource();
-
-			this.domain.isPivotGridUpdated = true;
 		}
     }
 
     queryData(queryParams: QueryParamsType) {
         this.domain.initGridStateInfo();
         this.domain.gridStateInfo.listQueryInitiated = true;
-        this.domain.isPivotGridUpdated = false;
         this.loadAuditList(queryParams.params, queryParams.querySource);
     }
 
@@ -288,7 +285,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             params = { queryType: 'AM', rStatus: 'A', conditions: '{}' };
         }
 
-        this.domain.isPivotGridUpdated = false;
         this.domain.lastQuery = params;
 
         
@@ -309,20 +305,16 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 		this.customStore = this.auditListGridComponent.setupCustomStoreForQuery("amsn", params, (params) => this.performListQuery(params));
 	}
 
-    performListQuery(params: QueryBuilderQueryType, isPivotGridQuery: boolean = false) {
+    performListQuery(params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
             return firstValueFrom(this.auditListService.queryAuditList(params)).then(data => {
-                // $log.info(`queryNcList received: ${new Date().getTime() - this.domain.startMs}`);
-                // $log.info('loadNcListGrid Received: ', data);
+                this.domain.isPivotGridUpdated = isPivotGridQuery;
                 if (data.message && data.messageType != "INFO") {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (!isPivotGridQuery) {
+                } else if (!isPivotGridQuery && !params.exportingData) {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     this.domain.setQuery(params);
-					const datagrid = this.auditListGridComponent.getGridInstance();
-					this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.auditResponseDTO ? data.auditResponseDTO : []);
-                    this.auditListGridComponent.updateSelectedRowIndex(datagrid.pageIndex());
 					this.domain.currentGridResults = data.auditResponseDTO;
                 }
 
@@ -344,7 +336,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         if ( this.domain.lastQuery ) {
             this.queryArg.autoLoad = false;
             this.loadAuditList(this.domain.lastQuery);
-            this.domain.isPivotGridUpdated = false;
         }
     }
 
@@ -366,6 +357,9 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     updatePivotDataSource() {
+        if (isObjectNullOrEmpty(this.domain.lastQuery)) {
+            return;
+        }
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 		
 		this.performListQuery(params, true).then((data) => {

@@ -116,6 +116,7 @@ public class TcmInventory extends DomainBase {
     private String purchasingUom;
     private Long risn;
     private String inventoryStatusInactive;
+    private String inventoryStatusType;
 
     public TcmInventory() {
     }
@@ -707,5 +708,13 @@ public class TcmInventory extends DomainBase {
 
     public void setHandlingLifeWarningMinutes(Long handlingLifeWarningMinutes) {
         this.handlingLifeWarningMinutes = handlingLifeWarningMinutes;
+    }
+
+    public String getInventoryStatusType() {
+        return inventoryStatusType;
+    }
+
+    public void setInventoryStatusType(String inventoryStatusType) {
+        this.inventoryStatusType = inventoryStatusType;
     }
 }

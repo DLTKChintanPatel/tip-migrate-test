@@ -17,7 +17,7 @@ import { GtProcCalibPmResultsRequestDTO } from 'src/sm_client/app/common/dataser
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LinkedNcCreationParams, LinkedNcCreationParentRecordType, LinkedNcEmittedEventsType, TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
-import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, formatDateWithCurrentTime, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { GtUpdateCaliResultsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestDTO.model';
 import { GtUpdateCaliResultsRequestObj } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
@@ -208,10 +208,10 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     covertDateFieldsForDB(rec: any): any {
         rec = lodash.cloneDeep(rec);
         if (!lodash.isEmpty(rec)) {
-            rec.completeDate = dateToFrmtDate(rec.completeDate);
+            rec.completeDate = formatDateWithCurrentTime(rec.completeDate);
             rec.calDueDate = dateToFrmtDate(rec.calDueDate);
             rec.nextCalDate = dateToFrmtDate(rec.nextCalDate);
-            rec.startDate = dateToFrmtDate(rec.startDate);
+            rec.startDate = formatDateWithCurrentTime(rec.startDate);
         }
         return rec;
     }

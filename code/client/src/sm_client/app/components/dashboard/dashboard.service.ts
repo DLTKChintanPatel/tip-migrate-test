@@ -679,6 +679,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
+                                params["isFromDashboard"] = true;
                                 let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
                                 params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);

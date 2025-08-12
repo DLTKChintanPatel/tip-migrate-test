@@ -90,9 +90,6 @@ public class FmeTypeService {
     @Autowired
     FmeProcessReportDAO fmeProcessReportDAO;
 
-    @Autowired
-    private CorrectiveActionService correctiveActionService;
-
     public FmeTypeResponseDTO getFmeTypeList(BaseRequestDTO request) {
         FmeTypeResponseDTO response = new FmeTypeResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());

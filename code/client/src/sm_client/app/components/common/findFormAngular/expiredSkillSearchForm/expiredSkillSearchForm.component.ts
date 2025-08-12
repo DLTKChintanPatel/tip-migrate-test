@@ -38,7 +38,11 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.getExpiredSkillSearchListGridConfig()
+        
+    }
+
+    ngAfterViewInit(): void {
+        this.getExpiredSkillSearchListGridConfig();
     }
 
     initialize(skillLevel, description, businessUnit) {

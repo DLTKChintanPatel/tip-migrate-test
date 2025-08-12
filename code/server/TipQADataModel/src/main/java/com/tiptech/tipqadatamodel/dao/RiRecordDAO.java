@@ -21,7 +21,11 @@ import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionTraceableElementsReportDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecordListDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.enums.ReceiverNumberFindFromColumns;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -44,7 +48,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.HashMap;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
@@ -60,7 +66,10 @@ public class RiRecordDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
-    
+
+    @Autowired
+    PaginationUtilDAO paginationUtilDAO;
+
     public  List<RiRecordListDTO> querySiRecords(Map<String, Set<String>> supplierSiteCodeMap, String businessUnit, String masterBusinessUnit,
                                                  QueryOptionsDTO qOptions, boolean activeBySiteCode) {
         List<RiRecordListDTO> siRecords = new ArrayList<>();
@@ -404,6 +413,381 @@ public class RiRecordDAO extends BaseDAO{
             BeanUtils.copyProperties(riRecordAudit, siRecord);
             session.saveOrUpdate(siRecord); 
             session.save(riRecordAudit);
+    }
+
+    public void appendSortOptionForSqlSelect(StringBuilder sql, ArrayList<Pair<String, String>> sortOptions) {
+        for (int i = 0; i< sortOptions.size(); i++) {
+            String sortSelector = sortOptions.get(i).getLeft();
+            String sortOrder = sortOptions.get(i).getRight();
+            Map<String, String> columnInfo = ReceiverNumberFindFromColumns.getMappedColumn(sortSelector);
+            sql.append(paginationUtilDAO.getSortQueryString(columnInfo, sortOrder, "RI_RECORD", i == 0));
+            sql.append("\n");
+        }
+    }
+
+    public void appendRiRecordColumnNameForSqlSelect(StringBuilder sql) {
+        sql.append("RI_RECORD.RISN, ");
+        sql.append("RI_RECORD.RECEIVER_NUM, ");
+        sql.append("RI_RECORD.PART_NUMBER, ");
+        sql.append("RI_RECORD.PART_REVISION, ");
+        sql.append("RI_RECORD.SUPPLIER, ");
+        sql.append("RI_RECORD.MANUFACTURER, ");
+        sql.append("RI_RECORD.PO_NUMBER, ");
+        sql.append("RI_RECORD.LINE_NUMBER, ");
+        sql.append("RI_RECORD.R_STATUS, ");
+        sql.append("RI_RECORD.COMM_REF_NUM, ");
+        sql.append("RI_RECORD.INSP_REQUIRED, ");
+        sql.append("RI_RECORD.LOT_QTY, ");
+        sql.append("RI_RECORD.QTY_OPEN, ");
+        sql.append("RI_RECORD.QTY_ACCEPTED, ");
+        sql.append("RI_RECORD.QTY_REJECTED, ");
+        sql.append("RI_RECORD.QTY_SCRAP, ");
+        sql.append("RI_RECORD.QTY_MRB, ");
+        sql.append("RI_RECORD.INSP_BY, ");
+        sql.append("RI_RECORD.DATE_REC, ");
+        sql.append("RI_RECORD.DATE_INSP, ");
+        sql.append("RI_RECORD.DATE_COMPLETED, ");
+        sql.append("RI_RECORD.DUE_DATE, ");
+        sql.append("RI_RECORD.DRAWING_REV, ");
+        sql.append("RI_RECORD.LOT_NUMBER, ");
+        sql.append("RI_RECORD.COUNTRY, ");
+        sql.append("RI_RECORD.SAMPLE_SIZE, ");
+        sql.append("RI_RECORD.WORK_ORDER, ");
+        sql.append("RI_RECORD.LOCATION, ");
+        sql.append("RI_RECORD.WAREHOUSE, ");
+        sql.append("RI_RECORD.IITYPE, ");
+        sql.append("RI_RECORD.WDS_PROJECT, ");
+        sql.append("RI_RECORD.PURCH_PRICE, ");
+        sql.append("RI_RECORD.INSP_PRIORITY, ");
+        sql.append("RI_RECORD.SHELF_LIFE_EXPIRE, ");
+        sql.append("RI_RECORD.TIME_SPENT, ");
+        sql.append("RI_RECORD.PART_GROUP, ");
+        sql.append("RI_RECORD.SN_PATTERN, ");
+        sql.append("RI_RECORD.QTY_STOCKED, ");
+        sql.append("RI_RECORD.LOT_RESULT_MTSN, ");
+        sql.append("RI_RECORD.CURRENT_OPERATION, ");
+        sql.append("RI_RECORD.CURRENT_OPER_DESC, ");
+        sql.append("RI_RECORD.FACTORY_CODE, ");
+        sql.append("RI_RECORD.HOST_ORDER_NUMBER, ");
+        sql.append("RI_RECORD.FROM_HOST, ");
+        sql.append("RI_RECORD.ORIG_LOT_QTY, ");
+        sql.append("RI_RECORD.SRCSN, ");
+        sql.append("RI_RECORD.SRC_DATE_INSERTED, ");
+        sql.append("RI_RECORD.INSP_STATUS, ");
+        sql.append("RI_RECORD.INSP_ORIGIN, ");
+        sql.append("RI_RECORD.IS_SERIALIZED, ");
+        sql.append("RI_RECORD.SRC_TOTAL_QTY_RCVD, ");
+        sql.append("RI_RECORD.SRC_RMAIN_QTY_ACPT, ");
+        sql.append("RI_RECORD.SRC_FULLY_RECEIVED, ");
+        sql.append("RI_RECORD.ATTACHMENT_GRP, ");
+        sql.append("RI_RECORD.BUSINESS_UNIT, ");
+        sql.append("RI_RECORD.SERIALIZED_DATE_CD, ");
+        sql.append("RI_RECORD.STARTED_BY, ");
+        sql.append("RI_RECORD.WHO_MODIFIED, ");
+        sql.append("RI_RECORD.DATE_MODIFIED, ");
+        sql.append("RI_RECORD.REINSPECT, ");
+        sql.append("RI_RECORD.USED_IN_Z14_SAMP, ");
+        sql.append("RI_RECORD.USED_IN_AUTO_SAMP, ");
+        sql.append("RI_RECORD.RELEASE_NUM, ");
+        sql.append("RI_RECORD.AUTO_RECEIVER, ");
+        sql.append("RI_RECORD.REVISION, ");
+        sql.append("RI_RECORD.IS_TEXT_REVISED, ");
+        sql.append("RI_RECORD.IS_ATTACHMENT_REVISED, ");
+        sql.append("RI_RECORD.HAS_DATE_CODES, ");
+        sql.append("RI_RECORD.AUDIT_COMMENTS_MTSN, ");
+        sql.append("RI_RECORD.PROGRAM_CODE, ");
+        sql.append("RI_RECORD.PART_BUYER, ");
+        sql.append("RI_RECORD.IS_KEY_DATA_MODIFIED, ");
+        sql.append("RI_RECORD.ISSUING_AGENCY_CODE, ");
+        sql.append("RI_RECORD.ENTERPRISE_IDENTIFIER, ");
+        sql.append("RI_RECORD.SITE_CODE, ");
+        sql.append("RI_RECORD.HAS_INSPECTOR_ATTACH, ");
+        sql.append("RI_RECORD.DRAWING_NUMBER, ");
+        sql.append("RI_RECORD.ADDITIONAL_CHANGES, ");
+        sql.append("RI_RECORD.RI_FIRST_ARTICLE_ID, ");
+        sql.append("RI_RECORD.MFG_PROCESS_REF, ");
+        sql.append("RI_RECORD.HOST_ORGANIZATION, ");
+        sql.append("RI_RECORD.HOST_PO_KEY, ");
+        sql.append("RI_RECORD.IS_LOT_CONTROLLED, ");
+        sql.append("RI_RECORD.USE_INVT_ABBRV, ");
+        sql.append("RI_RECORD.IS_LOT_SERIAL, ");
+        sql.append("RI_RECORD.PURCH_DETAIL_VIEWED, ");
+        sql.append("RI_RECORD.PURCH_NOTES_MTSN, ");
+        sql.append("RI_RECORD.PURCH_ATTACHMENT_GRP, ");
+        sql.append("RI_RECORD.QTY_DESTROYED, ");
+        sql.append("RI_RECORD.ARD_NUMBER, ");
+        sql.append("RI_RECORD.MFG_PART_NUMBER, ");
+        sql.append("RI_RECORD.HOST_INSP_ID, ");
+        sql.append("RI_RECORD.WHO_RESP, ");
+        sql.append("RI_RECORD.COUNTRY_OF_MELT, ");
+        sql.append("RI_RECORD.DATE_CREATED, ");
+        sql.append("RI_RECORD.SUPPLIER_PART_NUMBER, ");
+        sql.append("RI_RECORD.PART_FAMILY, ");
+        sql.append("RI_RECORD.UNIT_OF_MEASURE, ");
+        sql.append("RI_RECORD.AUTO_RECEIVED_METHOD, ");
+        sql.append("RI_RECORD.PART_CRITICALITY_CODE, ");
+        sql.append("RI_RECORD.STEP_ORDER, ");
+        sql.append("RI_RECORD.STEP_ORDER_DESC, ");
+        sql.append("RI_RECORD.SALES_ORDER_NUMBER, ");
+        sql.append("RI_RECORD.SALES_ORDER_LINE_NUMBER, ");
+        sql.append("RI_RECORD.HOST_MRP_TYPE, ");
+        sql.append("RI_RECORD.HOST_LAST_IMPORT_DATE, ");
+        sql.append("RI_RECORD.CUSTOMER_NUMBER, ");
+        sql.append("RI_RECORD.PURCHASING_UOM, ");
+        sql.append("RI_RECORD.INVENTORY_UOM, ");
+        sql.append("RI_RECORD.PTI_UOM_CONV_FACTOR, ");
+        sql.append("RI_RECORD.PTI_UOM_CONV_METHOD, ");
+        sql.append("RI_RECORD.PTI_INV_UOM_CONV_ROUNDING, ");
+        sql.append("RI_RECORD.CONTRACT, ");
+        sql.append("RI_RECORD.RECEIPT_LINE, ");
+        sql.append("RI_RECORD.RI_RECORD_PK, ");
+        sql.append("RI_RECORD.MFG_CAGE_CODE, ");
+        sql.append("RI_RECORD.USED_IN_1916_SAMP, ");
+        sql.append("RI_RECORD.TRACE_FROM_HOST, ");
+        sql.append("RI_RECORD.DATE_SOURCE_INSP_DUE, ");
+        sql.append("RI_RECORD.APPROVED_BY, ");
+        sql.append("RI_RECORD.DATE_APPROVED, ");
+        sql.append("RI_RECORD.RI_APPROVED, ");
+        sql.append("RI_RECORD.LOCATION_ACCEPT, ");
+        sql.append("RI_RECORD.EDIT_REVERSAL_MTSN, ");
+        sql.append("RI_RECORD.RECEIPT_NUM ");
+    }
+
+    public  Map<Long, List<RiRecord>> getReceiverListWithPagination(FindFormReceiverRequestDTO req, List<String> businessUnits,
+                                                                        Map<String, String>loadOptions, Boolean exportingData) {
+        String receiverNumber = req.getReceiverNumber();
+        Long skipRows = 0L;
+        Long takeRows =  0L;
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+            takeRows = Long.parseLong(loadOptions.get("take"));
+        }
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+            skipRows = Long.parseLong(loadOptions.get("skip"));
+        }
+        Long totalCount = 0L;
+        String filterString = "";
+        ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
+        if (loadOptions.containsKey("sort")) {
+            sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
+        }
+        if (loadOptions.containsKey("filter")) {
+            String filterOptions = loadOptions.get("filter");
+            Map<String, Map<String,String>> result = ReceiverNumberFindFromColumns.toMap();
+            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+        }
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT \n");
+        appendRiRecordColumnNameForSqlSelect(sql);
+        sql.append(", COUNT(*) OVER () AS totalCount FROM RI_RECORD " + getNolockString() + "\n");
+        sql.append("WHERE\n");
+        sql.append("    BUSINESS_UNIT IN (:businessUnit)\n");
+        if(!isNullorEmpty(req.getReceiverNumber())){
+            if(req.getReceiverNumber().contains("%") || req.getReceiverNumber().contains("_")){
+                sql.append("    AND RECEIVER_NUM LIKE :receiverNum \n");
+            } else{
+                sql.append("    AND RECEIVER_NUM = :receiverNum \n");
+            }
+        }
+        if(!isNullorEmpty(req.getPartNumber())){
+            if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
+                sql.append("    AND PART_NUMBER LIKE :partNumber \n");
+            } else{
+                sql.append("    AND PART_NUMBER = :partNumber \n");
+            }
+        }
+        if(!isNullorEmpty(req.getPoNumber())){
+            if(req.getPoNumber().contains("%") || req.getPoNumber().contains("_")){
+                sql.append("    AND PO_NUMBER LIKE :poNumber \n");
+            } else{
+                sql.append("    AND PO_NUMBER = :poNumber \n");
+            }
+        }
+        if(req.getPoLineNumber() != null){
+            sql.append("    AND LINE_NUMBER = :lineNumber \n");
+        }
+        if(!isNullorEmpty(req.getSupplier())){
+            if(req.getSupplier().contains("%") || req.getSupplier().contains("_")){
+                sql.append("    AND SUPPLIER LIKE :supplier \n");
+            } else{
+                sql.append("    AND SUPPLIER = :supplier \n");
+            }
+        }
+        if(!isNullorEmpty(req.getSiteCode())){
+            sql.append("    AND SITE_CODE = :siteCode \n");
+        }
+        if(!isNullorEmpty(req.getInspectedBy())){
+            if(req.getInspectedBy().contains("%") || req.getInspectedBy().contains("_")){
+                sql.append("    AND UPPER(INSP_BY) LIKE UPPER(:inspBy) \n");
+            } else{
+                sql.append("    AND UPPER(INSP_BY) = UPPER(:inspBy) \n");
+            }
+        }
+        if(!isNullorEmpty(req.getProject())){
+            if(req.getProject().contains("%") || req.getProject().contains("_")){
+                sql.append("    AND WDS_PROJECT LIKE :wdsProject \n");
+            } else{
+                sql.append("    AND WDS_PROJECT = :wdsProject \n");
+            }
+        }
+        if(req.getDateDue() != null){
+            sql.append("    AND (DUE_DATE >= :dueDate1 AND DUE_DATE < :dueDate2)");
+        }
+        if(req.getDateCompleted()!= null){
+            sql.append("    AND (DATE_COMPLETED >= :dateCompleted1 AND DATE_COMPLETED < :dateCompleted2)");
+
+        }
+        if(req.getDateModified()!= null){
+            sql.append("    AND (DATE_MODIFIED >= :dateModified1 AND DATE_MODIFIED < :dateModified2)");
+        }
+        if(!isNullorEmpty(req.getCommodityCode())){
+            if(req.getCommodityCode().contains("%") || req.getCommodityCode().contains("_")){
+                sql.append("    AND COMM_REF_NUM LIKE :commRefNum \n");
+            } else{
+                sql.append("    AND COMM_REF_NUM = :commRefNum \n");
+            }
+        }
+        if(!isNullorEmpty(req.getPartGroup())){
+            if(req.getPartGroup().contains("%") || req.getPartGroup().contains("_")){
+                sql.append("    AND PART_GROUP LIKE :partGroup \n");
+            } else{
+                sql.append("    AND PART_GROUP = :partGroup \n");
+            }
+        }
+        if(!isNullorEmpty(req.getProgramCode())){
+            if(req.getProgramCode().contains("%") || req.getProgramCode().contains("_")){
+                sql.append("    AND PROGRAM_CODE LIKE :programCode \n");
+            } else{
+                sql.append("    AND PROGRAM_CODE = :programCode \n");
+            }
+        }
+        if(!isNullorEmpty(req.getPartCriticalityCode())){
+            if(req.getPartCriticalityCode().contains("%") || req.getPartCriticalityCode().contains("_")){
+                sql.append("    AND PART_CRITICALITY_CODE LIKE :partCriticalityCode \n");
+            } else{
+                sql.append("    AND PART_CRITICALITY_CODE = :partCriticalityCode \n");
+            }
+        }
+        if(!isNullorEmpty(req.getCustomer())){
+            if(req.getCustomer().contains("%") || req.getCustomer().contains("_")){
+                sql.append("    AND CUSTOMER_NUMBER LIKE :customerNumber \n");
+            } else{
+                sql.append("    AND CUSTOMER_NUMBER = :customerNumber \n");
+            }
+        }
+        if(req.isIsLotControlled() || req.isIsNotTraceble() || req.isIsSerialized()){
+            if(req.isIsSerialized() && req.isIsLotControlled()){
+                sql.append("    AND IS_LOT_SERIAL = 'T' \n");
+            }
+            else if(req.isIsSerialized() && !req.isIsLotControlled()){
+                sql.append("    AND IS_SERIALIZED = 'T' \n");
+            }
+            else if(!req.isIsSerialized() && req.isIsLotControlled()){
+                sql.append("    AND IS_LOT_CONTROLLED = 'T' \n");
+            }
+        }
+        if(req.getDateCompletedCheck() != null) {
+            if(req.getDateCompletedCheck()) {
+                sql.append(" AND DATE_COMPLETED IS NOT NULL \n");
+            } else {
+                sql.append(" AND DATE_COMPLETED IS NULL \n");
+            }
+        }
+        sql.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "RI_RECORD", "supplier", "siteCode", true));
+        if(!isNull(req.getSupplierSiteCodeMap()) && !req.getSupplierSiteCodeMap().isEmpty()) {
+            sql.append(" AND INSP_ORIGIN <> 'R'\n");
+        }
+        sql.append(" AND R_STATUS = 'A'\n");
+        if(!filterString.isEmpty()){
+            sql.append(" AND ( \n");
+            sql.append(filterString);
+            sql.append(" )\n");
+        }
+        if(isListNullOrEmpty(sortOptions)) {
+            sql.append("ORDER BY RI_RECORD_PK DESC \n");
+        } else {
+            appendSortOptionForSqlSelect(sql, sortOptions);
+        }
+        if(exportingData != null && !exportingData) {
+            paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if(!isNullorEmpty(req.getReceiverNumber())){
+            query.setParameter("receiverNum", req.getReceiverNumber());
+        }
+        if(!isNullorEmpty(req.getPartNumber())) {
+            query.setParameter("partNumber", req.getPartNumber());
+        }
+        if(!isNullorEmpty(req.getPoNumber())){
+            query.setParameter("poNumber", req.getPoNumber());
+        }
+        if(req.getPoLineNumber() != null){
+            query.setParameter("lineNumber", req.getPoLineNumber());
+        }
+        if(!isNullorEmpty(req.getSupplier())){
+            query.setParameter("supplier", req.getSupplier());
+        }
+        if(!isNullorEmpty(req.getSiteCode())){
+            query.setParameter("siteCode", req.getSiteCode());
+        }
+        if(!isNullorEmpty(req.getInspectedBy())){
+            query.setParameter("inspBy", req.getInspectedBy());
+        }
+        if(!isNullorEmpty(req.getProject())){
+            query.setParameter("wdsProject", req.getProject());
+        }
+        if(req.getDateDue() != null){
+            query.setParameter("dueDate1", req.getDateDue());
+            query.setParameter("dueDate2", DateUtils.addDays(req.getDateDue(), 1));
+        }
+        if(req.getDateCompleted()!= null){
+            query.setParameter("dateCompleted1", req.getDateCompleted());
+            query.setParameter("dateCompleted2", DateUtils.addDays(req.getDateCompleted(), 1));
+        }
+        if(req.getDateModified()!= null){
+            query.setParameter("dateModified1", req.getDateModified());
+            query.setParameter("dateModified2", DateUtils.addDays(req.getDateModified(), 1));
+        }
+        if(!isNullorEmpty(req.getPartGroup())){
+            query.setParameter("partGroup", req.getPartGroup());
+        }
+        if(!isNullorEmpty(req.getCommodityCode())){
+            query.setParameter("commRefNum", req.getCommodityCode());
+        }
+        if(!isNullorEmpty(req.getProgramCode())){
+            query.setParameter("programCode", req.getProgramCode());
+        }
+        if(!isNullorEmpty(req.getPartCriticalityCode())){
+            query.setParameter("partCriticalityCode", req.getPartCriticalityCode());
+        }
+        if(!isNullorEmpty(req.getCustomer())){
+            query.setParameter("customerNumber", req.getCustomer());
+        }
+        if(!isNullorEmpty(req.getSupplier())){
+            query.setParameter("supplier", req.getSupplier());
+        }
+        if(!isNullorEmpty(req.getSiteCode())){
+            query.setParameter("siteCode", req.getSiteCode());
+        }
+        if(exportingData != null && !exportingData) {
+            query.setParameter("skipRows", skipRows);
+            if(takeRows != null && takeRows > 0) {
+                query.setParameter("takeRows", takeRows);
+            }
+        }
+        if (!isNullorEmpty(req.getBusinessUnit() )) {
+            query.setParameter("businessUnit", req.getBusinessUnit());
+        }
+        List<Object[]> resultList = query.list();
+        List<RiRecord> riRecordList = new ArrayList<>();
+        for(Object item[]:resultList) {
+            RiRecord riRecord = new RiRecord(item);
+            riRecordList.add(riRecord);
+        }
+        Map<Long, List<RiRecord>> resultMap = new HashMap<>();
+        totalCount = resultList.size() > 0 ? riRecordList.get(0).getTotalCount() : 0;
+        resultMap.put(totalCount, riRecordList);
+        return resultMap;
     }
 
     public List<RiRecord> getReceiverList(FindFormReceiverRequestDTO req, List<String> businessUnits) {

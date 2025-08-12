@@ -11,16 +11,28 @@ import ar.com.fdvs.dj.domain.constants.HorizontalTextAlign;
 import ar.com.fdvs.dj.domain.constants.VerticalTextAlign;
 import ar.com.fdvs.dj.domain.entities.columns.AbstractColumn;
 import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqaservices.dto.DynamicReportColumnDTO;
+import com.tiptech.tipqaservices.dto.DynamicReportDataDTO;
+import com.tiptech.tipqaservices.dto.DynamicReportRequestDTO;
+import jakarta.servlet.ServletContext;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.util.JRLoader;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import java.io.File;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,7 +40,11 @@ import java.util.Map;
 @Service(value = "DynamicReportService")
 public class DynamicReportService {
 
-    final static Logger logger = LogManager.getLogger(com.tiptech.tipqaservices.service.DynamicReportService.class);
+    private static final Logger logger = LogManager.getLogger(com.tiptech.tipqaservices.service.DynamicReportService.class);
+    private static final int SEPARATOR_COLUMN_WIDTH = 5;
+    
+    @Autowired
+    private ServletContext servletContext;
 
     public Pair<JasperReport, Collection> createSubReportForHTMLTable(String htmlTable) {
         try {
@@ -139,5 +155,214 @@ public class DynamicReportService {
         columnStyles.setFont(new Font(10, "SansSerif", false, false, false)); // Defining font for each column
 
         return new Pair<>(columnWidths, columnStyles);
+    }
+
+    public JasperPrint createDynamicTableReport(DynamicReportRequestDTO reportRequest) {
+        try {
+            if (reportRequest == null || reportRequest.getColumns() == null || reportRequest.getColumns().isEmpty()) {
+                return null;
+            }
+
+            // Step 1: Load the main report template
+            JasperReport mainReport = loadMainReport();
+            if (mainReport == null) {
+                return null;
+            }
+
+            // Step 2: Create dynamic subreport from column definitions
+            Pair<JasperReport, Collection<Map<String, Object>>> subreportResult = createDynamicSubreport(reportRequest);
+            if (subreportResult == null) {
+                return null;
+            }
+
+            // Step 3: Set up parameters for main report
+            Map<String, Object> parameters = new HashMap<>();
+            parameters.put("REPORT_HEADER", reportRequest.getReportHeader() != null ? reportRequest.getReportHeader() : "Dynamic Report");
+            parameters.put("REPORT_FOOTER", reportRequest.getReportFooter());
+            parameters.put("dynamicSubreport", subreportResult.getLeft());
+            parameters.put("ItemDataSource", new JRBeanCollectionDataSource(subreportResult.getRight()));
+
+            // Step 4: Fill and return the main report
+            List<Map<String, Object>> mainData = new ArrayList<>();
+            mainData.add(new HashMap<>()); // Empty data for main report
+            JRBeanCollectionDataSource mainDataSource = new JRBeanCollectionDataSource(mainData);
+            
+            return JasperFillManager.fillReport(mainReport, parameters, mainDataSource);
+        } catch (Exception e) {
+            logger.error(String.format("Error creating dynamic table report: %s", e.getMessage()), e);
+            return null;
+        }
+    }
+
+    private JasperReport loadMainReport() {
+        try {
+            String webAppContextPath = servletContext.getRealPath("/");
+            String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" +
+                    File.separator + "dynamicReport" + File.separator + "dynamicTableReport.jasper";
+            
+            return (JasperReport) JRLoader.loadObjectFromFile(compiledReportFilePath);
+        } catch (Exception e) {
+            logger.error(String.format("Error loading main report template: %s", e.getMessage()), e);
+            return null;
+        }
+    }
+
+    private Pair<JasperReport, Collection<Map<String, Object>>> createDynamicSubreport(DynamicReportRequestDTO reportRequest) {
+        try {
+            List<DynamicReportColumnDTO> columns = reportRequest.getColumns();
+            DynamicReportBuilder reportBuilder = new DynamicReportBuilder();
+            
+            Integer totalBandWidth = reportRequest.getTotalBandWidth() != null ? reportRequest.getTotalBandWidth() : 700;
+            calculateColumnWidths(columns, totalBandWidth);
+
+            Style defaultColumnStyle = createDefaultColumnStyle();
+
+            for (int i = 0; i < columns.size(); i++) {
+                DynamicReportColumnDTO column = columns.get(i);
+                if (column.getVisible() != null && !column.getVisible()) {
+                    continue;
+                }
+                
+                HorizontalTextAlign alignment = getAlignment(column.getAlignment());
+                Style cellStyle = createCellStyle(defaultColumnStyle, alignment);
+                
+                // Create the data column with border under header
+                AbstractColumn columnBuilder = ColumnBuilder.getNew()
+                        .setColumnProperty(column.getFieldName(), getColumnClass(column.getDataType()))
+                        .setTitle(column.getColumnHeader())
+                        .setWidth(column.getColumnWidth())
+                        .setStyle(cellStyle)
+                        .setHeaderStyle(createHeaderStyle())
+                        .build();
+                reportBuilder.addColumn(columnBuilder);
+                
+                // Add separator column between data columns (except after the last column)
+                if (i < columns.size() - 1) {
+                    AbstractColumn separatorColumn = ColumnBuilder.getNew()
+                            .setColumnProperty("separator_" + i, String.class.getName())
+                            .setTitle("") // Empty title
+                            .setWidth(SEPARATOR_COLUMN_WIDTH) // Small width for separator
+                            .setStyle(defaultColumnStyle)
+                            .setHeaderStyle(defaultColumnStyle)
+                            .build();
+                    reportBuilder.addColumn(separatorColumn);
+                }
+            }
+
+            DynamicReport dynamicReport = reportBuilder.build();
+            Collection<Map<String, Object>> reportData = convertToReportDataWithSeparators(reportRequest.getData(), columns);
+            
+            JasperReport jasperReport = DynamicJasperHelper.generateJasperReport(dynamicReport, new ClassicLayoutManager(), new HashMap<>());
+            return new Pair<>(jasperReport, reportData);
+        } catch (Exception e) {
+            logger.error(String.format("Error creating dynamic subreport: %s", e.getMessage()), e);
+            return null;
+        }
+    }
+
+    private void calculateColumnWidths(List<DynamicReportColumnDTO> columns, Integer totalBandWidth) {
+        List<DynamicReportColumnDTO> columnsWithoutWidth = new ArrayList<>();
+        int usedWidth = 0;
+        int visibleColumnCount = 0;
+
+        for (DynamicReportColumnDTO column : columns) {
+            if (column.getVisible() != null && !column.getVisible()) {
+                continue;
+            }
+            visibleColumnCount++;
+            if (column.getColumnWidth() != null && column.getColumnWidth() > 0) {
+                usedWidth += column.getColumnWidth();
+            } else {
+                columnsWithoutWidth.add(column);
+            }
+        }
+
+        if (!columnsWithoutWidth.isEmpty()) {
+            int usableBandWidth = totalBandWidth - SEPARATOR_COLUMN_WIDTH * (visibleColumnCount - 1); // Subtract width for separators between columns
+            int remainingWidth = usableBandWidth - usedWidth;
+            int autoWidth = remainingWidth / columnsWithoutWidth.size();
+            
+            if (autoWidth <= 0) {
+                // If the remaining width is not enough to distribute evenly among the columns, use the minimum width for all columns
+                autoWidth = usableBandWidth / visibleColumnCount;
+                for (DynamicReportColumnDTO column : columns) {
+                    if (column.getVisible() == null || column.getVisible()) {
+                        column.setColumnWidth(autoWidth);
+                    }
+                }
+            } else {
+                for (DynamicReportColumnDTO column : columnsWithoutWidth) {
+                    column.setColumnWidth(autoWidth);
+                }
+            }
+        }
+    }
+
+    private Style createDefaultColumnStyle() {
+        Style style = new Style();
+        style.setVerticalTextAlign(VerticalTextAlign.MIDDLE);
+        style.setHorizontalTextAlign(HorizontalTextAlign.CENTER);
+        style.setFont(new Font(10, "SansSerif", false, false, false));
+        return style;
+    }
+    
+    private Style createHeaderStyle() {
+        Style style = new Style();
+        style.setVerticalTextAlign(VerticalTextAlign.MIDDLE);
+        style.setHorizontalTextAlign(HorizontalTextAlign.CENTER);
+        style.setFont(new Font(10, "SansSerif", true, false, false));
+        style.setBorderBottom(Border.PEN_1_POINT()); // Line under data column headers
+        return style;
+    }
+
+    private Style createCellStyle(Style baseStyle, HorizontalTextAlign alignment) {
+        Style cellStyle = new Style();
+        cellStyle.setVerticalTextAlign(baseStyle.getVerticalTextAlign());
+        cellStyle.setHorizontalTextAlign(alignment);
+        cellStyle.setFont(baseStyle.getFont());
+        return cellStyle;
+    }
+
+    private HorizontalTextAlign getAlignment(String alignment) {
+        if (alignment == null) {
+            return HorizontalTextAlign.CENTER;
+        }
+        return switch (alignment.toUpperCase()) {
+            case "RIGHT" -> HorizontalTextAlign.RIGHT;
+            case "LEFT" -> HorizontalTextAlign.LEFT;
+            default -> HorizontalTextAlign.CENTER;
+        };
+    }
+
+    private String getColumnClass(String dataType) {
+        if (dataType == null) {
+            return String.class.getName();
+        }
+        return switch (dataType.toLowerCase()) {
+            case "integer", "int" -> Integer.class.getName();
+            case "long" -> Long.class.getName();
+            case "double" -> Double.class.getName();
+            case "boolean" -> Boolean.class.getName();
+            case "date" -> Date.class.getName();
+            case "bigdecimal" -> BigDecimal.class.getName();
+            default -> String.class.getName();
+        };
+    }
+    
+    private Collection<Map<String, Object>> convertToReportDataWithSeparators(List<DynamicReportDataDTO> data, List<DynamicReportColumnDTO> columns) {
+        Collection<Map<String, Object>> reportData = new ArrayList<>();
+        if (data != null) {
+            for (DynamicReportDataDTO dataRow : data) {
+                if (dataRow.getRowData() != null) {
+                    Map<String, Object> rowData = new HashMap<>(dataRow.getRowData());
+                    // Add empty values for separator columns
+                    for (int i = 0; i < columns.size() - 1; i++) {
+                        rowData.put("separator_" + i, "");
+                    }
+                    reportData.add(rowData);
+                }
+            }
+        }
+        return reportData;
     }
 }

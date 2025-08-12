@@ -6,13 +6,16 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button id='tmPersonnelMasterButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button id='tmPersonnelMasterButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button id='tmPersonnelMasterButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button id='tmPersonnelMasterButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button id='tmPersonnelMasterButton5' class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly || deptEmpty() || domain.tmPwadmin?.personnelAccess == 0"
+                <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
+                    [lang]="vari[0]"
+                    [currentGridState]="domain.gridStateInfo"
+                    [allowPrevious]="!isEditingRecord()"
+                    [allowNext]="!isEditingRecord()"
+                    (onNavigation)="setDataOnNavigation($event)">
+                </tip-nav-bar>
+                <button id='tmPersonnelMasterButton5' class="btn" title="New" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" [disabled]="domain.recordEdited || domain.viewOnly || deptEmpty() || domain.tmPwadmin?.personnelAccess == 0"
                     (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button id='tmPersonnelMasterButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.RStatus != 'A' || (domain.currentSelectedRecord.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit)"
+                <button id='tmPersonnelMasterButton6' class="btn" title="Delete" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" [disabled]="domain.recordEdited || domain.viewOnly || !domain.currentSelectedRecord || domain.currentSelectedRecord.RStatus != 'A' || (domain.currentSelectedRecord.businessUnit != null && domain.currentSelectedRecord.businessUnit != userData.businessUnit)"
                      (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='tmPersonnelMasterButton7' class="btn" title="Save"
                     [disabled]="isSaveCancelDisabled()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>

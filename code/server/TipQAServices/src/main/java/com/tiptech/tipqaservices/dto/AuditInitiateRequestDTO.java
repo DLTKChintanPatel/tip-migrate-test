@@ -22,6 +22,7 @@ public class AuditInitiateRequestDTO {
     private String businessUnit;
     private String partNumber;
     private boolean isPreview;
+    private boolean userAcceptedAllWarnings;
 
     public String getSupplier() {
         return supplier;
@@ -110,9 +111,15 @@ public class AuditInitiateRequestDTO {
     public void setIsPreview(boolean isPreview) {
         this.isPreview = isPreview;
     }
-    
-    
-    
+
+    public boolean isUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

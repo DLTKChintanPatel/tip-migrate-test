@@ -13,7 +13,7 @@ import { Marvin, MarvinImage } from "marvinj-angular/marvinj";
 import createPanZoom from "panzoom";
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import * as createjs from 'createjs-module';
-import { isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridComponent, gridGetSelectedRowsDataAll } from '../../tipBasicComponents/grid/grid.component';
@@ -370,7 +370,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
 
     loadPartNumbersOfHeader() {
-        if (!this.objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
+        if (!objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
             let params : CharManagementDataRequestDTO = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
                 "businessUnit":     this.charManagementRecord.businessUnit,
@@ -1681,7 +1681,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             return [];
         }
         const newIds = partNumbers.map(part => {
-            part.partRevision = this.checkIgnorePartRev() ? this.getSubstPartRev(this.charManagementRecord.inspectionType) : part.partRevision;
+            part.partRevision = this.getPartRevision(this.charManagementRecord.inspectionType, part.partRevision);
             return this.addPartNumberToHeader(part);
         });
         this.headerPartNumberRelationGridUpdated();
@@ -1738,7 +1738,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     loadDrawingFile() {
         let self = this;
-        if (!this.objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
+        if (!objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
             if (this.charManagementRecord.xAxisSegmentStart && this.charManagementRecord.xAxisSegmentEnd
                 && this.charManagementRecord.yAxisSegmentStart && this.charManagementRecord.yAxisSegmentEnd) {
                 this.xAxisSegCnt = Math.abs(this.charManagementRecord.xAxisSegmentStart - this.charManagementRecord.xAxisSegmentEnd) + 1;
@@ -1773,7 +1773,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     loadBubbles() {
         let self = this;
-        if (!this.objectIsEmpty(this.charManagementRecord)
+        if (!objectIsEmpty(this.charManagementRecord)
             && this.charManagementRecord.gCharManagementPk && !this.pageChanging && !this.toggledOverlay) {
             let params : CharManagementDataRequestDTO = {
                 "charManagementPk": this.charManagementRecord.gCharManagementPk,
@@ -3962,6 +3962,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         };
         gridConfig.editing = {
             "mode": "cell",
+            "allowUpdating": true
         }
 
         delete gridConfig.height;
@@ -3983,7 +3984,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         gridConfig.onEditorPreparing = (e) => {
             if ((e.dataField == "partNumber" || e.dataField == "partRevision") && e.parentType === "dataRow") {
                 if (!this.isThePartNumberAssociatedToAcceptedBubbles(e.row.data)
-                        && !(e.dataField == "partRevision" && this.checkIgnorePartRev())) {
+                        && !(e.dataField == "partRevision" && this.checkIgnorePartRev(this.charManagementRecord.inspectionType))) {
                     e.editorOptions.onValueChanged = (args) => {
                         const previousValue = args.previousValue;
                         const newValue = lodash.toUpper(args.value);
@@ -4346,8 +4347,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     getPartRevisionForPartNumber(partNumber) {
-        if (this.checkIgnorePartRev()) {
-            return Promise.resolve(this.getSubstPartRev(this.charManagementRecord.inspectionType));
+        const substPartRev = this.getSubstPartRev(this.charManagementRecord.inspectionType);
+        if (this.checkIgnorePartRev(this.charManagementRecord.inspectionType)) {
+            return Promise.resolve(substPartRev);
         }
         let params = {
             "partNumber":   partNumber,
@@ -4357,12 +4359,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
             if (data.message) {
                 this.showWarningMessage(data.message);
                 return null;
-            } else if (this.objectIsEmpty(data.itemMaster)) {
+            } else if (objectIsEmpty(data.itemMaster) && !substPartRev) {
                 this.showWarningMessage("PART_NUMBER_NOT_FOUND_PART_REV_NOT_AUTOMATICALLY_SET");
                 return null;
-            } else {
-                return data.itemMaster.partRevision;
             }
+            return this.getPartRevision(this.charManagementRecord.inspectionType, data.itemMaster?.partRevision);
         });
     }
 
@@ -4375,10 +4376,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (rowIndex > -1) {
             this.partNumberHeaderInfo.partNumberList[rowIndex].partRevision = partRevision;
         }
-    }
-
-    checkIgnorePartRev() {
-        return this.domain.getIpRiSetup(this.charManagementRecord.inspectionType).ignorePartRev == "T";
     }
 
     makeCharDimTextEditable() {

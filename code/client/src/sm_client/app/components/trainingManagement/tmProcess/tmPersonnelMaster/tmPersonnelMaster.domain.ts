@@ -10,6 +10,7 @@ import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicCompo
 import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin.model';
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { PaginatedGridDomain } from '../../../tipBasicComponents/grid/paginatedGrid.domain';
 
 export type TmPersonnelMasterDomainEventTypes = DOMAIN_EVENT_TYPES.RECORD_CHANGED |
                                                 DOMAIN_EVENT_TYPES.CREATE_RECORD |
@@ -27,7 +28,7 @@ export type RevisionInfo = {
 @Injectable({
     providedIn: 'root',
 })
-export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMasterDomainEventTypes, any> implements DomainInterface {
+export class TmPersonnelMasterDomain extends PaginatedGridDomain<TmPersonnelDTO, TmPersonnelMasterDomainEventTypes>implements DomainInterface {
     businessUnit: string;
     originalGridData: (TmPersonnelDTO) [];
     currentGridResults: (TmPersonnelDTO) [];
@@ -69,6 +70,7 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
     }
 
     clear () {
+        this.initGridStateInfo();
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
@@ -191,5 +193,14 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
         })
 
         return allowedTransition;
+    }
+
+    getKeyName(): string {
+        return "pisn";
+    }
+
+
+    initGridStateInfo() {
+        this.resetGridStateInfo(this.getKeyName());
     }
 }

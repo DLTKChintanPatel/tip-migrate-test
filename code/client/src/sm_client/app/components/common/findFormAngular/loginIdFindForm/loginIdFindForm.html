@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle={{lang.FIND_LOGIN_ID}} >
+<find-form [lang]="lang"  modalTitle={{lang.FIND_LOGIN_ID}}>
 
     <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
@@ -72,7 +72,7 @@
         <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
             (onOkClicked)="clickOK()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"
+        <find-form-grid *ngIf="findFormLoaded" [gridInfo]="gridInfo" [multiSelect]="multiSelect"
                         [templates]="[
                             {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
                             {templateName: 'partBuyerViewTemplate', template: partBuyerViewTemplate},

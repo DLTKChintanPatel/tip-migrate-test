@@ -98,6 +98,9 @@ import com.tiptech.tipqaservices.dto.SiStdLinesResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.DTOHelper;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CalculationHelper;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
@@ -159,6 +162,9 @@ public class SourceInspectionService {
 
     @Autowired
     private UserService userService;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
 
     @Autowired
     private DateUtils dateUtils;
@@ -357,6 +363,17 @@ public class SourceInspectionService {
             return response;
         }
 
+        if ("T".equals(siConfig.getAppliesToSiPoNumber())) {
+            ValidationType validationType = ValidationType.fromString(siConfig.getPoNumberValidate());
+            String usePoLine = ("F".equals(siConfig.getReqPoLineNumSi())) ? "F" : "T";
+            resultPair = validationService.validatePO(request.getPoNumber(), request.getLineNumber(), request.getReleaseNum(), request.getBusinessUnit(), usePoLine, validationType, false);
+            if(resultPair != null && !resultPair.isSuccessful) {
+                response.setMessage("PO_SET_VALID_REQUIRED");
+                response.setIsSuccess(false);
+                return response;
+            }
+        }
+
         Set<String> warnSet = new HashSet<>();
         if(org.apache.maven.shared.utils.StringUtils.isNotEmpty(siConfig.getSrStatusNotify())) {
             warnSet.add(siConfig.getSrStatusNotify());
@@ -445,9 +462,6 @@ public class SourceInspectionService {
             siRecord.setOrigLotQty(BigDecimal.ZERO);
             if ( siRecord.getIsSerialized() == null ) {
                 siRecord.setIsSerialized("F");
-            }
-            if ("T".equals(siConfig.getIgnorePartRev())) {
-                siRecord.setPartRevision(siConfig.getSubstPartRev());
             }
 
             boolean isSuccess = riRecordDAO.createSIRecord(siRecord);
@@ -1396,11 +1410,10 @@ public class SourceInspectionService {
             siInitiateResponseDTO.setCopiedOffline("F");
             siInitiateResponseDTO.setMrpStatus("O");
             siInitiateResponseDTO.setDateInsp(dateUtils.getCurrentUTCDate());
-
             List<RiCriteria> ipCriteriaList = criteriaDAO.getSpecificCritForSourceInspection(businessUnits, siInitiateRequestDTO.getSupplier(), siInitiateRequestDTO.getSiteCode(),
                     siInitiateRequestDTO.getPartNumber(), !isNull(siInitiateRequestDTO.getPoLine()) ? siInitiateRequestDTO.getPoLine() : 0,
                     siInitiateRequestDTO.getPoNumber(), siInitiateRequestDTO.getPartRevision(),
-                    riSetup.getIgnorePartRev(), siInitiateRequestDTO.getIsCriteriaCert());
+                    riSetup.getIgnorePartRev(), riSetup.getSubstPartRev(), siInitiateRequestDTO.getIsCriteriaCert());
 
             siCriteriaDTOList = filterSpecificCriteria(ipCriteriaList, siInitiateResponseDTO.getLotQty(), riSetup, siInitiateRequestDTO.getBusinessUnit());
 
@@ -1770,6 +1783,7 @@ public class SourceInspectionService {
         return criteriaList;
     }
 
+    @Transactional
     public SaveSourceInspectionRowResponseDTO saveInspectionRow(SaveSourceInspectionRowRequestDTO saveInspectionRowRequestDTO) throws IllegalAccessException, InvocationTargetException, Exception {
         SaveSourceInspectionRowResponseDTO response = new SaveSourceInspectionRowResponseDTO();
         if (isNull(saveInspectionRowRequestDTO)) {
@@ -1886,7 +1900,8 @@ public class SourceInspectionService {
                     req.setDeptNumber(acIdsBum.getDeptNum());
                 }
 
-                toolUsageService.updateToolUsageRI(req);
+                Session session = sessionFactory.getCurrentSession();
+                toolUsageService.updateToolUsageRI(req, session);
             }
         }
 

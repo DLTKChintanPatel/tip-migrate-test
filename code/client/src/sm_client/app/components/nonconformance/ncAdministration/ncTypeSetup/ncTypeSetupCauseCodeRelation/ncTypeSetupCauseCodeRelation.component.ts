@@ -123,14 +123,13 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
                 "moduleType":    "NC",
                 "businessUnit":  this.userData.businessUnit
             };
-            firstValueFrom(this.relationService.findCauseCodeList(params)).then(data =>{
+            return firstValueFrom(this.relationService.findCauseCodeList(params)).then(data =>{
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.causeCodeList = data.causeCodeList;
                 }
-                return Promise.resolve();
             });
         } else {
             return Promise.resolve();

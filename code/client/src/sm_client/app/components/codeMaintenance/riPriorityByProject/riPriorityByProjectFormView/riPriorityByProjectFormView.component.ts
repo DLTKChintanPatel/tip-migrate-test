@@ -8,12 +8,13 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import lodash from 'lodash';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
-import { ProjectFindFormComponent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { RiPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityUpdateRequestDTO.model';
 
 @Component({
     selector: 'ri-priority-by-project-form-view',
@@ -26,7 +27,7 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     newRiPriorityByProjectRecord: any;
-    record: any;
+    record: RiPriorityWithNamesDTO;
     vari: any[];
     readOnly: boolean;
     projectMRUValues: string[];
@@ -73,8 +74,6 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
         return newItem;
     }
 
-   
-
     convertDataForUI(item) {
         item.clearDateText = dateToFrmtDateYyyyMmDd(item.clearDate);
     }
@@ -84,14 +83,14 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
             return;
         }
         this.updateMRUs();
-        let params = {
+        let params: RiPriorityUpdateRequestDTO = {
             "riPriorityRecord": this.copyAndConvertDataForServer(this.record),
             "businessUnit":     this.record.businessUnit,
             "isNew":            this.domain.newRecord
         };
         this.riPriorityByProjectFormViewService.saveOrUpdateRiPriority(params).subscribe(data => {
-            if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+            if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data.riPriorityRecord) {
                 this.record = data.riPriorityRecord;
@@ -121,8 +120,8 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
         };
 
         this.riPriorityByProjectFormViewService.updateRiRecordsPriority(params).subscribe(data => {
-            if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+            if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
+                let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -146,12 +145,10 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
         }
      }
  
-     projectFindFormGridClickOK(selectedRows) {
-         if (selectedRows != null && selectedRows[0] != null) {
-             this.record.project = selectedRows[0].project;
-             this.record.queryData.contract = selectedRows[0].contract;
-             this.record.queryData.priority = selectedRows[0].priorityRating;
-         }
+     projectFindFormGridClickOK(selectedRows: ProjectFindFormEvent) {
+        if (selectedRows != null && selectedRows[0] != null) {
+            this.record.project = selectedRows[0].project;
+        }
         
      }
 

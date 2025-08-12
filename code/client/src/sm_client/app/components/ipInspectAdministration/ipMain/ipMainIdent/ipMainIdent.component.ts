@@ -930,14 +930,14 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             if (data.message) {
                 if (data.message == "DUPLICATE_WARNING") {
                     let ipInspectMessage = "";
-                    if (data.duplicateWarning.DuplicateWarning == "NO_REMAINING_QTY_TO_INSPECT") {
+                    if (data.duplicateWarning.duplicateWarning == "NO_REMAINING_QTY_TO_INSPECT") {
                         ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace("%1%", this.domain.inspectDetails.ipRec.operationCode);
-                    } else if (data.duplicateWarning.DuplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION") {
+                    } else if (data.duplicateWarning.duplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION") {
                         ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace("%1%", data.duplicateWarning.reinspectionWarnData);
-                    } else if (data.duplicateWarning.DuplicateWarning == "IP_DUPLICATE_NON_REINSPECT") {
+                    } else if (data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT") {
                         ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace("%1%", data.duplicateWarning.reinspectionWarnData);
                     } else {
-                        ipInspectMessage = this.getVariMessage(data.duplicateWarning.DuplicateWarning); // to do
+                        ipInspectMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
                     }
                     this.tipSharedService.messageDialogBoxService.show(ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message == "TRACEABLE_WARNING") {
@@ -1214,7 +1214,8 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "currentOperation",
                 "ngChangeEvent":  this.valChanged.bind(this),
-                "helpdoc_key":       "CURRENT_OPERATION"
+                "helpdoc_key":       "CURRENT_OPERATION",
+                "maxlength":               20
             },
             {
                 "id":                "currentOperDesc",
@@ -1493,7 +1494,8 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "ngClickEvent":   this.openOperationFind.bind(this),
                 "ngBlurEvent":    this.getOperationCodeData.bind(this),
                 "ngChangeEvent":  this.operationCodeChanged.bind(this),
-                "helpdoc_key":       "OPERATION_CODE"
+                "helpdoc_key":       "OPERATION_CODE",
+                "maxlength":               15,
             },
             {
                 "id":                "stepOrder",

@@ -51,7 +51,11 @@ public class GPartGroupDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!isNullorEmpty(partGroup)) {
-            conditions.add(new QueryCondition(ConditionType.EQ, "partGroup", partGroup));
+            if(partGroup.contains("%") || partGroup.contains("_")){
+                conditions.add(new QueryCondition(ConditionType.LIKE, "partGroup", partGroup));
+            }else{
+                conditions.add(new QueryCondition(ConditionType.EQ, "partGroup", partGroup));
+            }
         }
         if(!isNullorEmpty(partGroupDesc)){
             conditions.add(new QueryCondition(ConditionType.LIKE, "partGroupDesc", partGroupDesc));
@@ -304,10 +308,10 @@ public class GPartGroupDAO extends BaseDAO{
         if(!isNullorEmpty(req.getPartGroupDesc())){
             if(req.getPartGroupDesc().contains("_") || req.getPartGroupDesc().contains("%"))
             {
-                predicates.add(builder.like(root.get("partGroupDesc"), req.getPartGroupDesc()));
+                predicates.add(builder.like(builder.lower(root.get("partGroupDesc")), req.getPartGroupDesc().toLowerCase()));
             }
             else{
-                predicates.add(builder.equal(root.get("partGroupDesc"), req.getPartGroupDesc()));
+                predicates.add(builder.equal(builder.lower(root.get("partGroupDesc")), req.getPartGroupDesc().toLowerCase()));
             }
         }
         if(!isNullorEmpty(req.getRStatus())) {

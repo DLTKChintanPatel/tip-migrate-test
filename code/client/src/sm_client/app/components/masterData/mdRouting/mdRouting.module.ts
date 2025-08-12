@@ -12,6 +12,7 @@ import { MdRoutingListModule } from "./mdRoutingList/mdRoutingList.module";
 import { MdRoutingOpStepModule } from "./mdRoutingOpStep/mdRoutingOpStep.module";
 import { MdRoutingQueryModule } from "./mdRoutingQuery/mdRoutingQuery.module";
 import { MdRoutingRouteModule } from "./mdRoutingRoute/mdRoutingRoute.module";
+import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
 
 @NgModule({
     imports: [
@@ -24,6 +25,7 @@ import { MdRoutingRouteModule } from "./mdRoutingRoute/mdRoutingRoute.module";
       MdRoutingOpStepModule,
       MdRoutingQueryModule,
       MdRoutingRouteModule,
+      TipNavigationBarModule,
       UIRouterModule.forChild({
         states: [
           mdRoutingState

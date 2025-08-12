@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
@@ -169,6 +170,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqadatamodel.util.ListUtils;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -205,6 +207,9 @@ import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
 import com.tiptech.tipqaservices.dto.VendorContactInfoRequestDTO;
+import com.tiptech.tipqaservices.dto.DynamicReportColumnDTO;
+import com.tiptech.tipqaservices.dto.DynamicReportDataDTO;
+import com.tiptech.tipqaservices.dto.DynamicReportRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -213,6 +218,11 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+
+import java.math.RoundingMode;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+
 import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -295,6 +305,9 @@ public class SupplierMasterService {
 
     @Autowired
     private GVendorSubtiersDAO gVendorSubtierDAO;
+
+    @Autowired
+    private DynamicReportService dynamicReportService;
 
     @Autowired
     private MemoService memoService;
@@ -570,19 +583,14 @@ public class SupplierMasterService {
         }
         removeSiteCodeJoins(qOptions, buInfo);
 
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int) setup.getMaxRecordCount();
-        int maxplus = 0;
-        if (max > 0) {
-            maxplus = max + 1;
-        }
         List<String> businessUnits = new ArrayList<>();
         String businessUnit = userInfo.getBusinessUnit();
         businessUnits.add(businessUnit);
         if (Boolean.TRUE.equals(req.getQueryLbu())) {
             businessUnits.addAll(businessUnitService.getChildBusinessUnits(businessUnit));
         }
-        List<SupplierListResultDTO> temp = supplierMasterDAO.getSupplierList(businessUnits, buInfo, qOptions, req, maxplus);
+        Pair<Long, List<SupplierListResultDTO>> resultPair = supplierMasterDAO.getSupplierList(businessUnits, buInfo, qOptions, req);
+        List<SupplierListResultDTO> temp = resultPair.getRight();
         List<SupplierListResultDTO> supList = new ArrayList<>();
 
         for ( SupplierListResultDTO result : temp ) {
@@ -598,15 +606,10 @@ public class SupplierMasterService {
         }
 
         SupplierListResponseDTO response = new SupplierListResponseDTO();
-        if (!supList.isEmpty() && max > 0 && supList.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-            supList.subList(max, supList.size()).clear();
-        }
-
+        response.setTotalCount(resultPair.getLeft());
         response.setSupplierListResponseDTO( supList );
         response.setBusinessUnit( userInfo.getBusinessUnit() );
-        response.setActivateSupplierBySiteCode( ( ( buInfo != null ) ? buInfo.getActivateSupplierBySiteCode() : null ) );
+        response.setActivateSupplierBySiteCode(buInfo.getActivateSupplierBySiteCode());
 
         return response;
     }
@@ -623,13 +626,6 @@ public class SupplierMasterService {
             }
         }
         qOptions.setJoins(joins);
-    }
-
-    public List<String> getVNumbers ( QueryRequestDTO req ) throws Throwable {
-        QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
-        List<String> businesUnits = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
-        List<String> temp = supplierMasterDAO.getVNumbers( businesUnits, qOptions, userInfo.getBusinessUnit() );
-        return temp;
     }
 
     public SupplierDefaultResponseDTO getDefaultVNumbers () throws Throwable {
@@ -1199,6 +1195,8 @@ public class SupplierMasterService {
         VendorSurveyCreateOrUpdateResponseDTO response = new VendorSurveyCreateOrUpdateResponseDTO();
         response.setIsSuccess( false );
 
+        SrSetup srSetup = srSetupDAO.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
+
         boolean isSuccess = false;
         boolean canSave = false;
 
@@ -1218,6 +1216,14 @@ public class SupplierMasterService {
         } else if ( "T".equalsIgnoreCase( request.getIsSmCreating() ) ) {
             smRecord = new GVendorSurvey();
             canSave = true;
+        }
+
+        String errorMsg = validateSurveyRecord(request, srSetup);
+        if (!isNullorEmpty(errorMsg)) {
+            response.setMessage(errorMsg);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setValidationFailed(true);
+            return response;
         }
 
         this.updateVendorSurveyMemoText( request );
@@ -1599,11 +1605,11 @@ public class SupplierMasterService {
         //Insert record in SR_STAT_CHANGE
         SupplierStatusDTO supplierStatusDto = req.getSupplierStatus();
         SrStatChange supplierStatus = new SrStatChange();
+        supplierStatusDto.setVNumber( req.getSupplierNumber() );
+        supplierStatusDto.setCDatetime( dateUtils.getCurrentUTCDate() );
+        supplierStatusDto.setLoginid( req.getLoginId() );
+        supplierStatusDto.setSiteCode( req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode() );
         BeanUtils.copyProperties( supplierStatusDto, supplierStatus, PropertyHelper.getNullPropertyNames(supplierStatusDto));
-        supplierStatus.setVNumber( req.getSupplierNumber() );
-        supplierStatus.setCDatetime( dateUtils.getCurrentUTCDate() );
-        supplierStatus.setLoginid( req.getLoginId() );
-        supplierStatus.setSiteCode( req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode() );
         long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(supplierStatus.getVNumber(), supplierStatus.getBusinessUnit());
         Boolean success = supplierStatusCodesDao.createOrUpdateSupplierStatus(supplierStatus, latestSupplierRevision);
 
@@ -1623,10 +1629,15 @@ public class SupplierMasterService {
         if ( success ) {
             this.updateGHostVendorStatus( supplierStatus, supplierStatusDto, req, vendor );
         }
+        supplierStatusDto.setVNumber( req.getSupplierNumber() );
+        supplierStatusDto.setCDatetime( dateUtils.getCurrentUTCDate() );
+        supplierStatusDto.setLoginid( req.getLoginId() );
+        List<SupplierStatusDTO> supplierStatusDtoList = new ArrayList<>();
+        supplierStatusDtoList.add(supplierStatusDto);
 
-//        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
-        //return getSupplierStatusList(req);
-        return new SupplierStatusListResponseDTO();
+        SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
+        response.setSupplierStatusList( supplierStatusDtoList );
+        return response;
     }
 
     private void updateGHostVendorStatus ( SrStatChange supplierStatus, SupplierStatusDTO supplierStatusDto, SupplierStatusUpdateRequestDTO req, GVendor gVendor ) throws SQLException {
@@ -2571,12 +2582,85 @@ public class SupplierMasterService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierMasterReport" + File.separator + "supplierMaster.jasper";
-        if ("allSmInCq".equals(request.getReportOption()) && !request.isIncludeAllInOneReport()) {
+        if ("listOfAllSm".equals(request.getReportOption())) {
+            response = this.generateDynamicSupplierListReport(request);
+        } else if (("allSmInCq".equals(request.getReportOption()) || "allSelectedSm".equals(request.getReportOption()))
+                && !request.isIncludeAllInOneReport()) {
             response = this.fillJasperReportForAllSupplier(compiledReportFilePath, request);
         } else {
             response = this.fillSupplierMasterReport(compiledReportFilePath, request);
         }
         return response;
+    }
+
+    private ReportResponseDTO generateDynamicSupplierListReport(GVendorRequestDTO request)  {
+        ReportResponseDTO response = new ReportResponseDTO();
+
+        try {
+            DynamicReportRequestDTO dynamicRequest = new DynamicReportRequestDTO();
+            dynamicRequest.setReportHeader("Supplier Master List Report");
+            dynamicRequest.setReportFooter("Rating information is based on the 3 Month Blended Ratings");
+
+            List<DynamicReportColumnDTO> columns = new ArrayList<>();
+            columns.add(new DynamicReportColumnDTO("supplier", "Supplier", "string"));
+            columns.add(new DynamicReportColumnDTO("supplierName", "Supplier Name", "string"));
+            columns.add(new DynamicReportColumnDTO("supplierStatus", "Supplier Status", "string"));
+            columns.add(new DynamicReportColumnDTO("siteCode", "Site Code", "string"));
+            columns.add(new DynamicReportColumnDTO("quality3Month", "Quality Rating", "bigdecimal"));
+            columns.add(new DynamicReportColumnDTO("delivery3Month", "Delivery Rating", "bigdecimal"));
+            columns.add(new DynamicReportColumnDTO("lastReceipt", "Date Last Received", "string"));
+
+            dynamicRequest.setColumns(columns);
+            dynamicRequest.setData(getReportData(request.getSmListJson()));
+
+            JasperPrint jasperPrint = dynamicReportService.createDynamicTableReport(dynamicRequest);
+            if (jasperPrint != null) {
+                reportService.exportToPdf(jasperPrint, response, "Supplier Master List Report.pdf");
+            } else {
+                response.setMessage("Failed to generate Supplier Master List Report");
+            }
+        } catch (Exception e) {
+            response.setMessage("Error generating report: " + e.getMessage());
+        }
+
+        return response;
+    }
+
+    private List<DynamicReportDataDTO> getReportData(String smListJson) throws JsonProcessingException {
+        List<DynamicReportDataDTO> reportData = new ArrayList<>();
+        ObjectMapper mapper = new ObjectMapper();
+        List<SupplierListResultDTO> smDetailList = mapper.readValue(smListJson, new TypeReference<>() {});
+
+        for (SupplierListResultDTO supplier : smDetailList) {
+            Map<String, Object> rowData = new HashMap<>();
+            rowData.put("supplier", supplier.getSupplier());
+            rowData.put("supplierName", supplier.getSupplierName());
+            rowData.put("supplierStatus", supplier.getSupplierStatus());
+            rowData.put("siteCode", supplier.getSiteCode());
+
+            BigDecimal quality3Month = supplier.getQuality3Month();
+            if (quality3Month != null) {
+                quality3Month = quality3Month.setScale(2, RoundingMode.HALF_UP);
+            }
+            rowData.put("quality3Month", quality3Month);
+
+            BigDecimal delivery3Month = supplier.getDelivery3Month();
+            if (delivery3Month != null) {
+                delivery3Month = delivery3Month.setScale(2, RoundingMode.HALF_UP);
+            }
+            rowData.put("delivery3Month", delivery3Month);
+
+            DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+            String lastReceipt = "";
+            if(supplier.getLastReceipt() != null) {
+                lastReceipt = df.format(supplier.getLastReceipt());
+            }
+            rowData.put("lastReceipt", lastReceipt);
+
+            reportData.add(new DynamicReportDataDTO(rowData));
+        }
+
+        return reportData;
     }
 
     public ReportResponseDTO fillJasperReportForAllSupplier(String compiledReportFilePath, GVendorRequestDTO request) throws JRException, SQLException, IOException, IllegalAccessException {
@@ -2765,7 +2849,7 @@ public class SupplierMasterService {
             long start = System.currentTimeMillis();
             System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
             String outPutFileName = ( ("allSmInCq".equals(request.getReportOption()) && request.isIncludeAllInOneReport()) ? "" : request.getVnumber()+"_") + "Supplier_Master_Report.pdf";
-            reportService.exportToPdfCustomFont(reportList, response, outPutFileName, "Source Han Sans");
+            reportService.exportToPdf(reportList, response, outPutFileName);
         }
         return response;
     }
@@ -2975,7 +3059,7 @@ public class SupplierMasterService {
     public BaseSupplierHistoryListResponseDTO getSupplierCurrentRatingBySupplierRevision(BaseSupplierChildHistoryRequestDTO req) {
         BaseSupplierHistoryListResponseDTO response = new BaseSupplierHistoryListResponseDTO();
         List<SmCurrentRatingHistory> historyList = supplierMasterHistDAO.getSupplierCurrentRatingBySupplierRevision(req.getSupplierNumber(),
-                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit());
+                req.getSiteCode(), req.getSupplierRevision(), req.getBusinessUnit(), req.isActivateSupplierBySiteCode());
         for(SmCurrentRatingHistory hist: historyList) {
             response.addHistoryRecord(hist);
         }
@@ -3014,6 +3098,28 @@ public class SupplierMasterService {
         resultPair = validationService.validateSupplier(request.getParentVNumber(), businessUnit, validationType);
         if (addThisFailure(resultPair, validationType, userAcceptAllWarning)) {
             fails.put("parentSupplierID", validationType.getText());
+        }
+
+        String tempMessage = "";
+        if (fails.size() > 0) {
+            tempMessage = new ObjectMapper().writeValueAsString(fails);
+        }
+
+        return tempMessage.trim();
+    }
+
+    private String validateSurveyRecord(VendorSurveyCreateOrUpdateRequestDTO request, SrSetup srSetup) throws JsonProcessingException {
+        Map<String, String> fails = new HashMap<>();
+        String businessUnit = request.getBusinessUnit();
+        boolean userAcceptAllWarning = request.isAcceptWarning();
+        ResultAndMessage resultPair;
+        ValidationType validationType;
+
+
+        validationType = ValidationType.fromString(srSetup.getSurveyByValidate());
+        resultPair = validationService.validateSurveyBy(request.getSurveyBy(), businessUnit, validationType);
+        if (addThisFailure(resultPair, validationType, userAcceptAllWarning)) {
+            fails.put("surveyBy", validationType.getText());
         }
 
         String tempMessage = "";

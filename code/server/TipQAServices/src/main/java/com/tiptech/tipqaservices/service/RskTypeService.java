@@ -108,9 +108,6 @@ public class RskTypeService {
     @Autowired
     private UserService userService;
 
-    @Autowired
-    private CorrectiveActionService correctiveActionService;
-
     public RskTypeResponseDTO getRskTypeList(BaseRequestDTO request) {
         RskTypeResponseDTO response = new RskTypeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());

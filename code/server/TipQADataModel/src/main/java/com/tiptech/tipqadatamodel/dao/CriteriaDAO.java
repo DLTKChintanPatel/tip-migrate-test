@@ -353,7 +353,9 @@ public class CriteriaDAO extends BaseDAO{
         return siComnPgrpCrit;
     }
 
-    public List<RiCriteria> getSpecificCritForSourceInspection(List<String> businessUnits, String supplier, String siteCode,String partNumber, long poLine, String poNumber, String partRevision, String ignorePartRev, String criteriaCert){
+    public List<RiCriteria> getSpecificCritForSourceInspection(List<String> businessUnits, String supplier, String siteCode,
+                                                               String partNumber, long poLine, String poNumber, String partRevision, 
+                                                               String ignorePartRev, String substPartRev, String criteriaCert) {
 
         List<RiCriteria> response = new ArrayList<>();
         if (businessUnits == null) {
@@ -377,10 +379,19 @@ public class CriteriaDAO extends BaseDAO{
                 sql.append(" OR (RI_CRITERIA.PART_NUMBER IS NULL)) ");
             }
 
-            if (("F".equals(ignorePartRev)) && !isNullorEmpty(partRevision)) {
-                sql.append(" AND ((RI_CRITERIA.PART_REVISION = :partRevision) ");
-                sql.append(" OR (RI_CRITERIA.PART_REVISION IS NULL)) ");
+            if (isNullorEmpty(partRevision)) {
+                sql.append(" AND (RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
+            } else {
+                sql.append(" AND (RI_CRITERIA.PART_REVISION = :partRevision");
+                if ("T".equals(ignorePartRev)) {
+                    sql.append(" OR RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
+                }
             }
+            if (!isNullorEmpty(substPartRev)) {
+                sql.append(" OR RI_CRITERIA.PART_REVISION = :substPartRev");
+            }
+            sql.append(")\n");
+
             if (!isNullorEmpty(supplier)) {
                 sql.append(" AND ((RI_CRITERIA.SUPPLIER = :supplier) ");
                 sql.append(" OR (RI_CRITERIA.SUPPLIER IS NULL)) ");
@@ -420,9 +431,11 @@ public class CriteriaDAO extends BaseDAO{
             query.addEntity(RiCriteria.class);
             //Add parameters in:
             query.setParameterList("businessUnits", businessUnits);
-
-            if (("F".equals(ignorePartRev)) && !isNullorEmpty(partRevision)) {
+            if (!isNullorEmpty(partRevision)) {
                 query.setParameter("partRevision", partRevision);
+            }
+            if (!isNullorEmpty(substPartRev)) {
+                query.setParameter("substPartRev", substPartRev);
             }
             if (!isNullorEmpty(supplier)) {
                 query.setParameter("supplier", supplier);

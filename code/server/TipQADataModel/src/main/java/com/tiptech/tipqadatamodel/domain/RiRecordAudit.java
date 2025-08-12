@@ -5,8 +5,6 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -141,8 +139,8 @@ public class RiRecordAudit  extends DomainBase {
      private String salesOrderNumber;
      private String salesOrderLineNumber;
      private String hostMrpType;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date hostLastImportDate;
      private String customerNumber;
      private String purchasingUom;
@@ -156,8 +154,8 @@ public class RiRecordAudit  extends DomainBase {
      private String mfgCageCode;
      private String usedIn1916Samp;
      private String traceFromHost;
-     @JsonSerialize(using=JsonDateDetailedSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=UTCDateSerializer.class)
+     @JsonDeserialize(using=UTCDateDeserializer.class)
      private Date dateSourceInspDue;
     private String locationAccept;
     private Long editReversalMtsn;

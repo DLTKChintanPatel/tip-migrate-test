@@ -16,7 +16,6 @@ import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
-import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
@@ -353,54 +352,6 @@ public class LookupControllerTest {
             System.out.println(testGetLocationCodesListBasedOnModule_LocationCodeRequestDTO + emptyRequest + testPassed);
         } catch (AssertionError e) {
             fail(testGetLocationCodesListBasedOnModule_LocationCodeRequestDTO + emptyRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getFactoryCodesListBasedOnModule method, of class
-     * LookupController.
-     */
-    //@Ignore
-    @Test
-    public void testGetFactoryCodesListBasedOnModule() {
-        try {
-            //Arrange
-            FactoryCodeListRequestDTO req = null;
-            LookupController instance = new LookupController();
-            FactoryCodeListResponseDTO expResult = null;
-
-            //Act
-            FactoryCodeListResponseDTO result = instance.getFactoryCodesListBasedOnModule(req);
-
-            //Assert
-            assertEquals(expResult, result);
-            System.out.println(testGetFactoryCodesListBasedOnModule + nullRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetFactoryCodesListBasedOnModule + nullRequest + testFailed + e);
-        }
-    }
-
-    /**
-     * Test of getFactoryCodesListBasedOnModule method, of class
-     * LookupController.
-     */
-    //@Ignore
-    @Test
-    public void testGetFactoryCodesListBasedOnModule_EmptyRequest() {
-        try {
-            //Arrange
-            FactoryCodeListRequestDTO req = new FactoryCodeListRequestDTO();
-            LookupController instance = new LookupController();
-
-            //Act
-            FactoryCodeListResponseDTO result = instance.getFactoryCodesListBasedOnModule(req);
-            resultValue = result.getMessage();
-
-            //Assert
-            assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetFactoryCodesListBasedOnModule + emptyRequest + testPassed);
-        } catch (AssertionError e) {
-            fail(testGetFactoryCodesListBasedOnModule + emptyRequest + testFailed + e);
         }
     }
 

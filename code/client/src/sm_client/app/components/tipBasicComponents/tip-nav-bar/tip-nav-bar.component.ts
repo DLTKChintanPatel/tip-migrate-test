@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TipPaginatedGridStateInfo } from '../grid/grid.types';
 import lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -16,7 +16,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 	@Input() allowPrevious: boolean;
 	@Input() allowNext: boolean;
 
-	@Output() onNavigation = new EventEmitter<any>();
+	@Output() onNavigation = new EventEmitter<TipNavigationEvent>();
 
 
 	constructor() { }
@@ -170,11 +170,17 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		this.currentGridState.selectedHeaderRowIndex = rowIndex;
 		this.currentGridState.selectedHeaderRowPageIndex = pageIndex;
 	
-		let data = {
+		const data: TipNavigationEvent = {
 			"index": rowIndex,
 			"record": record,
 			"currentGridState": this.currentGridState
 		}
 		this.onNavigation.emit(data);
 	}
-} 
+}
+
+export type TipNavigationEvent = {
+	index?: number,
+	record?: any,
+	currentGridState?: TipPaginatedGridStateInfo
+}

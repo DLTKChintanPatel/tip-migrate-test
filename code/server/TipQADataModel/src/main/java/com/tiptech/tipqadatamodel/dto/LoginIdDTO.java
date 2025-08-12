@@ -34,7 +34,9 @@ public class LoginIdDTO {
     private String showPartCost;
     private String printPartCost;
     private String RStatus;
-    
+    private String allowBuAccess;
+
+    public LoginIdDTO() {}
     public LoginIdDTO(Object[] element) {
         this.acIdsPk = ((Number)element[0]).longValue();
         this.loginid = (String)element[1];
@@ -237,5 +239,13 @@ public class LoginIdDTO {
 
     public String getRStatus() {
         return RStatus;
+    }
+
+    public String getAllowBuAccess() {
+        return allowBuAccess;
+    }
+
+    public void setAllowBuAccess(String allowBuAccess) {
+        this.allowBuAccess = allowBuAccess;
     }
 }

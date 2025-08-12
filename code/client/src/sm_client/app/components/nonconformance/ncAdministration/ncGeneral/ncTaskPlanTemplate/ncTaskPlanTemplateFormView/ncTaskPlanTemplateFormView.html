@@ -65,6 +65,7 @@
                         {templateName: 'ncTaskCodeEditTemplate', template: ncTaskCodeEditTemplate},
                         {templateName: 'assignToViewTemplate', template: assignToViewTemplate},
                         {templateName: 'assignToEditTemplate', template: assignToEditTemplate},
+                        {templateName: 'taskDescEditTemplate', template: taskDescEditTemplate},
                     ]"
                     [lang]="vari[0]">
                 </tip-grid>
@@ -132,6 +133,14 @@
         </i>
     </div>
 </ng-template>
+
+<ng-template #taskDescEditTemplate let-options="options">
+         <div>
+           <dx-text-box [value]="options.data.taskDesc" [maxLength]="80" (onValueChanged)="onTaskDescValueChanged($event, options)" (onFocusIn)="domain.relationDataEdited = true" [disabled]="readOnly || domain.isRecordEdited()" >
+             </dx-text-box>
+        </div>
+    </ng-template>
+   
 
 <tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" [lang]="vari[0]" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="this"></tip-reassignee-find-form>
 <tip-nc-task-code-find-form *ngIf="ncTaskCodeFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="ncTaskCodeGridClickOK($event)"></tip-nc-task-code-find-form>

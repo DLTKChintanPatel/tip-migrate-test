@@ -78,7 +78,6 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     reqPoLineSI: boolean;
     siPoLineLock: boolean;
     appliesToSiPoNumber: boolean;
-    editPartRev: boolean;
     siPomfgPartNumber: string;
     disManDropDown: boolean;
     invalidSiteCode: boolean;
@@ -310,11 +309,6 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         } else {
             this.appliesToSiPoNumber = false;
         }
-        if (this.siConfigData.allowModPartRev == "T") {
-            this.editPartRev = true;
-        } else {
-            this.editPartRev = false;
-        }
         if (this.supplier && this.siConfigData.autofillManWSup == "T") {
             this.siPomfgPartNumber = this.supplier;
         } else {
@@ -416,12 +410,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                     this.domain.setShipmentList(this.shipmentList);
                     this.siScheduleDate = this.siScheduleDate ? this.siScheduleDate : this.siPoRecord.scheduleDate;
                     this.formatDate();
-                    if (this.siPoRecord.partRevision) {
-                        this.siPoPartRevision = this.siPoRecord.partRevision;
-                    } else {
-                        this.siPoPartRevision = this.siConfigData.substPartRev;
-                    }
-
+                    this.siPoPartRevision = this.siPoRecord.partRevision;
                     this.internalContact = this.userData.loginId;
                     this.invalidInput = false;
                     this.invalidPO = false;

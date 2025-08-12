@@ -558,16 +558,17 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.showCaApprovalsWarning(this.warningMessage)
 			} else {
 				this.caData.caResults = data.caRecord;
-				this.domain.setSelectedListRow( this.caData.caResults );
                 this.domain.setHeaderInfo( this.caData.caResults );
-				this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
-				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex]);
-				if (this.getMenuAccessMatch('CAtsFollowup336') == 'N') {
-					this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
-				} else {
-					this.domain.canLoadFollowUpCommentData = true;
-					this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cafollowup', params);
-				}
+				this.setCurrentRecord( this.caData.caResults, true).then(response => {
+					if(response) {
+						if (this.getMenuAccessMatch('CAtsFollowup336') == 'N') {
+							this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+						} else {
+							this.domain.canLoadFollowUpCommentData = true;
+							this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cafollowup', params);
+						}
+					}
+				});
 			}
 		});
 	}
@@ -773,7 +774,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     changeAppr(): void {
         if ( !this.ApprUserName && !this.ApprPassword ) {
 			hideModal('#changeApprovalModel');
-            this.warningMessage = "Please enter a valid login and Password combination before continuing.";
+            this.warningMessage = this.vari[0].INVALID_LOGIN_CREDENTIAL;
 			this.showCaApprovalsWarning(this.warningMessage);
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
@@ -804,8 +805,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 								this.showMarkAsApprovedMessage(markAsApprovalMsg);
                             }
                         } else {
+                            hideModal('#changeApprovalModel');
+                            this.warningMessage = this.vari[0].INVALID_LOGIN_CREDENTIAL;
+							this.showCaApprovalsWarning(this.warningMessage);
                             this.apprModelClear();
-                            showModal('#changeApprovalModel');
                         }
                     }
                 } );
@@ -1140,9 +1143,9 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     }
 
 	getHistory() {
-		if (this.domain.selectedListRow) {
+		if (this.domain.caData?.caResults) {
 			let params = {
-				"casn": this.domain.selectedListRow.casn,
+				"casn": this.domain.caData.caResults.casn,
 				"businessUnit": this.userData.businessUnit
 			};
 			this.caApprovalsService.getCorrectHistList(params).subscribe(data => {

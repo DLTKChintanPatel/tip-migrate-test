@@ -27,8 +27,6 @@ public class AuditIdentificationResponseDTO extends BaseDTO{
      private List< AmAuditToProcTabDTO > amAuditToProcTabDTO;
      private List< AmAuditToPartNumTabDTO> amAuditToPartNumTabDTO;
      private AmType amType;
-     private List<String> locationCodesList;
-     private List<String> factoryCodesList;
      private List<String> fracasIdentifierList;
 
     public AmRecordAndDescriptionDTO getAmRecord() {
@@ -119,22 +117,6 @@ public class AuditIdentificationResponseDTO extends BaseDTO{
         this.amType = amType;
     }
 
-    public List<String> getLocationCodesList() {
-        return locationCodesList;
-    }
-
-    public void setLocationCodesList(List<String> locationCodesList) {
-        this.locationCodesList = locationCodesList;
-    }
-
-    public List<String> getFactoryCodesList() {
-        return factoryCodesList;
-    }
-
-    public void setFactoryCodesList(List<String> factoryCodesList) {
-        this.factoryCodesList = factoryCodesList;
-    }
-
     public List<String> getFracasIdentifierList() {
         return fracasIdentifierList;
     }
@@ -145,7 +127,7 @@ public class AuditIdentificationResponseDTO extends BaseDTO{
 
     @Override
     public String toString() {
-        return "AuditIdentificationResponseDTO{" + "amRecord=" + amRecord + ", partGroupTabVisible=" + partGroupTabVisible + ", commCodeTabVisible=" + commCodeTabVisible + ", procCodeTabVisible=" + procCodeTabVisible + ", partNumTabVisible=" + partNumTabVisible + ", objCommentText=" + objCommentText + ", amAuditToPgrpTabDTO=" + amAuditToPgrpTabDTO + ", amAuditToCommCodeTabDTO=" + amAuditToCommCodeTabDTO + ", amAuditToProcTabDTO=" + amAuditToProcTabDTO + ", amAuditToPartNumTabDTO=" + amAuditToPartNumTabDTO + ", amType=" + amType + ", locationCodesList=" + locationCodesList + ", factoryCodesList=" + factoryCodesList + ", fracasIdentifierList=" + fracasIdentifierList + '}';
+        return "AuditIdentificationResponseDTO{" + "amRecord=" + amRecord + ", partGroupTabVisible=" + partGroupTabVisible + ", commCodeTabVisible=" + commCodeTabVisible + ", procCodeTabVisible=" + procCodeTabVisible + ", partNumTabVisible=" + partNumTabVisible + ", objCommentText=" + objCommentText + ", amAuditToPgrpTabDTO=" + amAuditToPgrpTabDTO + ", amAuditToCommCodeTabDTO=" + amAuditToCommCodeTabDTO + ", amAuditToProcTabDTO=" + amAuditToProcTabDTO + ", amAuditToPartNumTabDTO=" + amAuditToPartNumTabDTO + ", amType=" + amType + ", fracasIdentifierList=" + fracasIdentifierList + '}';
     }
 
     

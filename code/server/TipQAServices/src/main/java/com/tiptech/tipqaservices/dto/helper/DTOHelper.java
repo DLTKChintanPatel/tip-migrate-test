@@ -29,7 +29,7 @@ public class DTOHelper {
         ipResult.setOriginatingBusinessUnit(inspectionCriteriaDTO.getOriginatingBusinessUnit());
         ipResult.setPassQty(inspectionCriteriaDTO.getPassQty());
         ipResult.setPlanCode(inspectionCriteriaDTO.getPlanCode());
-        ipResult.setPercentQty(inspectionCriteriaDTO.getPercentQty());
+        ipResult.setPercentQty(inspectionCriteriaDTO.getPercentQty() == null ? 0L : inspectionCriteriaDTO.getPercentQty());
         inspectionCriteriaDTO.setResultAttachmentGrp(inspectionCriteriaDTO.getResultAttachmentGrp() == null ? 0L : inspectionCriteriaDTO.getResultAttachmentGrp());
         ipResult.setResultAttachmentGrp(inspectionCriteriaDTO.getResultAttachmentGrp());
         inspectionCriteriaDTO.setResultMtsn(inspectionCriteriaDTO.getResultMtsn() == null ? 0L : inspectionCriteriaDTO.getResultMtsn());

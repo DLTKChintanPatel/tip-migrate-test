@@ -739,7 +739,23 @@ export  class ReceivingInspectionCriteriaService {
             "dataField":    'mean',
             "caption":      lang['MEAN'],
             "allowEditing": false,
-            "cssClass":     'readonly'
+            "cssClass":     'readonly',
+            "cellTemplate": (cellElement, options) => {
+                const container = $(cellElement);
+                if (options.data && options.data.measurementType == 'V' ) {
+                    container[0].innerText = isNullOrUndefined(options.data.mean) ? 
+                                                options.data.mean : options.data.mean.toFixed(6);
+                } else {
+                    container[0].innerText = '';
+                }
+            },
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'percentQty',
+            "cssClass":     'readonly',
+            "allowEditing": false,
+            "caption":      lang['QUANTITY_OR_PERCENTAGE']
         }
         ];
         return columns;

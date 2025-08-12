@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { Component, EventEmitter, Input, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -7,16 +7,18 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
-import {FindFormProjectListRequestDTO} from "../../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { prepareCheckboxParams, triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
+import { FindFormProjectListRequestDTO } from "../../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
+import CustomStore from 'devextreme/data/custom_store';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
   selector: 'tip-contract-find-form',
   templateUrl: './contractFindForm.html'
 })
 
-export class ContractFindFormComponent implements OnInit {
+export class ContractFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ContractFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any[]>();
@@ -29,6 +31,8 @@ export class ContractFindFormComponent implements OnInit {
     isOkButtonDisable: boolean;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    contractFindFormCustomStore: CustomStore;
+    private readonly FIND_FORM_GRID_ROW_KEY: string = "project";
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -38,22 +42,42 @@ export class ContractFindFormComponent implements OnInit {
         this.angularDataService = angularDataService;
 	}
 
-    ngOnInit(): void {
-        this.prepareGridInfo()
+    ngAfterViewInit(): void {
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
-		let gridContainer = 'contractFindFormGridContainer';
+        let gridContainer = 'contractFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
-                                            this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridContainer": gridContainer,
+            "gridConfig": this.getGridConfig(gridContainer),
+            "gridData": this.contractFindFormCustomStore
         }
     }
 
+   getGridConfig(gridContainer: string): TipGridConfig<GProject> {
+      const gridConfig = new FindFormGridUtils()
+          .getDefaultGridConfigWithPagination(
+                this.findFormGridComponent.dataGrid,
+                this.prepareGetGridConfigParams(gridContainer),
+                this.getGridColumns(),
+                this.multiSelect,
+                this.clickOK.bind(this)
+          );
+
+      return gridConfig;
+  }
+
+    prepareGetGridConfigParams(gridContainer: string): TipGridConfigPreparationParams {
+        return {
+            "isListGrid": false,
+            "dataSource": this.contractFindFormCustomStore,
+            "gridContainer": gridContainer,
+            "performTaskAfterQueryFunc": () => {}
+        } as TipGridConfigPreparationParams;
+    }
+
     getGridColumns() {
-        // Add grid columns here
         let columns : TipGridColumn[] = [
             {
                 "alignment": 'center',
@@ -96,27 +120,58 @@ export class ContractFindFormComponent implements OnInit {
     }
 
     queryFindFormData() {
-        this.gridInfo.gridData = [];
+        const params = this.getFindContractQueryParams();
+        this.gridInfo.gridData = this.getCustomStoreForContractQuery(params);
+        this.gridInfo.rowSelectionKey = this.FIND_FORM_GRID_ROW_KEY;
+        this.findFormComponent.navigateToListTab();
+    }
 
-        let params : FindFormProjectListRequestDTO = {
-            "project":         this.findFormData.project,
-            "description":     this.findFormData.description,
-            "businessUnit":    this.userData.businessUnit,
-            "appliesToFracas": this.findFormData.fracas == true ? 'T' : (this.findFormData.fracas == false ? 'F' : this.findFormData.fracas),
-            "contract":        this.findFormData.contract,
-            "priorityRating":  this.findFormData.priorityRating,
-            "contractType":    this.findFormData.contractType,
-            "fromContractFindForm": true
+    getFindContractQueryParams(): FindFormProjectListRequestDTO {
+        const params: FindFormProjectListRequestDTO = {
+            "project": this.findFormData.project,
+            "description": this.findFormData.description,
+            "businessUnit": this.userData.businessUnit,
+            "appliesToFracas": prepareCheckboxParams(this.findFormData, "fracas"),
+            "contract": this.findFormData.contract,
+            "priorityRating": this.findFormData.priorityRating,
+            "contractType": this.findFormData.contractType,
+            "fromContractFindForm": true,
+            // Initialize with empty loadOptions to prevent previous filters from persisting
+            "loadOptions": {}
         };
 
-        this.angularDataService.getProjectList(params).subscribe(data => {
+        return params;
+    }
+
+    getCustomStoreForContractQuery(params: FindFormProjectListRequestDTO): CustomStore {
+        const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery(
+            this.FIND_FORM_GRID_ROW_KEY,
+            params,
+            (params) => {
+                return this.performContractQuery(params);
+            }
+        );
+
+        return customStore;
+    }
+
+    performContractQuery(params: FindFormProjectListRequestDTO) {
+        return firstValueFrom(this.angularDataService.getProjectListWithPagination(params)).then((data) => {
             if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.gridInfo.gridData = data.projectList;
-                this.findFormComponent.navigateToListTab();
             }
+
+            return Promise.resolve({
+                "data": data.projectList || [],
+                "totalCount": data.totalCount || 0
+            });
+        }).catch(err => {
+            this.messageDialogBoxService.show(err, new Enums().MESSAGE_DIALOG_BOX.OK);
+            return Promise.resolve({
+                "data": [],
+                "totalCount": 0
+            });
         });
     }
 
@@ -129,21 +184,21 @@ export class ContractFindFormComponent implements OnInit {
     clickCancel() {
         this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
-        this.clearFields();
+        //this.clearFields();
     }
 
     clearFields() {
         this.findFormData = {};
-        this.gridInfo.gridData = [];
     }
 
     showFindForm(multiSelect?: boolean) {
+        this.clearFields(); 
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 
     isOkDisable() {
-        return !(this.gridInfo?.gridData?.length > 0);
+        return !this.gridInfo?.gridData;
     }
 
     checkBoxToggled(event: any): void {

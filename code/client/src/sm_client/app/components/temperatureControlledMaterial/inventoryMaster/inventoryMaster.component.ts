@@ -29,6 +29,8 @@ import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice
 import { GRID_CONTAINERS_GENERIC_NAMES, INVENTORY_STATUS_TYPES } from '../../common/enums-angular';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { TCMInventoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryReportRequestDTO.model';
+import { TcmLabelDTO } from 'src/sm_client/app/common/dataservice/dto/tcmLabelDTO.model';
 
 const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;
 
@@ -138,7 +140,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     downloadReport(reportType: string) {
         if (this.validateRequestData()) {
             let selectedInventoryList = this.prepParamsForReport();
-            let params =  {
+            let params: TCMInventoryReportRequestDTO =  {
                 "inventoryList": selectedInventoryList,
                 "businessUnit":  this.userData.businessUnit
             };
@@ -154,7 +156,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         }
     }
 
-    prepParamsForReport() {
+    prepParamsForReport(): TcmLabelDTO[] {
         this.selectedInventoryData = [];
         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('inventorymasterlist')) {
             let currentInventoryMasterRecord = lodash.cloneDeep(this.domain.currentSelectedIM);
@@ -163,31 +165,32 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             this.selectedInventoryData = lodash.cloneDeep(this.domain.curretnlySelectedInventoryMasterRows);
         }
         let selectedInventorySize = lodash.size(this.selectedInventoryData);
-        let inventoryList = [];
+        let inventoryList: TcmLabelDTO[] = [];
         for (let inventoryItem = 0; inventoryItem < selectedInventorySize; inventoryItem++) {
-            let params = {
-                "inventoryItemNumber": this.selectedInventoryData[inventoryItem].inventoryItemNumber,
-                "description": this.selectedInventoryData[inventoryItem].partDesc ? this.selectedInventoryData[inventoryItem].partDesc : '',
-                "supplier": this.selectedInventoryData[inventoryItem].supplier ? this.selectedInventoryData[inventoryItem].supplier : '',
-                "siteCode": this.selectedInventoryData[inventoryItem].siteCode ? this.selectedInventoryData[inventoryItem].siteCode : '',
-                "partNumber": this.selectedInventoryData[inventoryItem].partNumber ? this.selectedInventoryData[inventoryItem].partNumber : '',
-                "dateOfInventory": this.selectedInventoryData[inventoryItem].dateOfInventory ? moment(this.selectedInventoryData[inventoryItem].dateOfInventory).format("MM/DD/YYYY HH:mm").toString() : '',
-                "supplierLotCode": this.selectedInventoryData[inventoryItem].lotCode ? this.selectedInventoryData[inventoryItem].lotCode : '',
-                "container": this.selectedInventoryData[inventoryItem].container ? this.selectedInventoryData[inventoryItem].container : '',
-                "materialExpirationDate": this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate ? moment(this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '',
-                "businessUnit": this.userData.businessUnit,
-                "remainingRoomMinutes": this.selectedInventoryData[inventoryItem].remainingRoomMinutes === null ? '' : this.selectedInventoryData[inventoryItem].remainingRoomMinutes,
-                "workOrder": this.selectedInventoryData[inventoryItem].workOrder ? this.selectedInventoryData[inventoryItem].workOrder : '',
-                "poLineNumber": this.selectedInventoryData[inventoryItem].poLine,
-                "poNumber": this.selectedInventoryData[inventoryItem].poNumber,
-                "receiverNumber": this.selectedInventoryData[inventoryItem].receiverNumber ? this.selectedInventoryData[inventoryItem].receiverNumber : '',
-                "requalificationLimit": this.selectedInventoryData[inventoryItem].requalificationLimit? this.selectedInventoryData[inventoryItem].requalificationLimit : null,
-                "requalificationPerformed": this.selectedInventoryData[inventoryItem].reqLimitByPerformed? this.selectedInventoryData[inventoryItem].reqLimitByPerformed : 0,
-                "storageLifeExpirationDate":this.selectedInventoryData[inventoryItem].storageLifeExpirationDate? moment(this.selectedInventoryData[inventoryItem].storageLifeExpirationDate).format("MM/DD/YYYY").toString() : '', 
-                "remainingHandlingLifeMinutes":this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes ? this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes : '',
-                "remainingContainerQty":this.selectedInventoryData[inventoryItem].remainingContainerQty ? this.selectedInventoryData[inventoryItem].remainingContainerQty : '',
-                "handlingLifeMinutes":this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes : '', 
-                "shelfLifeCalcDateType": this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType ? this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType : ''
+            let params: TcmLabelDTO = {
+                "inventoryItemNumber":          this.selectedInventoryData[inventoryItem].inventoryItemNumber,
+                "description":                  this.selectedInventoryData[inventoryItem].partDesc ?? '',
+                "supplier":                     this.selectedInventoryData[inventoryItem].supplier ?? '',
+                "supplierName":                 this.selectedInventoryData[inventoryItem].supplierName ?? '',
+                "siteCode":                     this.selectedInventoryData[inventoryItem].siteCode ?? '',
+                "partNumber":                   this.selectedInventoryData[inventoryItem].partNumber ?? '',
+                "dateOfInventory":              this.selectedInventoryData[inventoryItem].dateOfInventory ? moment(this.selectedInventoryData[inventoryItem].dateOfInventory).format("MM/DD/YYYY HH:mm").toString() : '',
+                "supplierLotCode":              this.selectedInventoryData[inventoryItem].lotCode ?? '',
+                "container":                    this.selectedInventoryData[inventoryItem].container ?? '',
+                "materialExpirationDate":       this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate ? moment(this.selectedInventoryData[inventoryItem].shelfLifeExpirationDate).format("MM/DD/YYYY").toString() : '',
+                "businessUnit":                 this.userData.businessUnit,
+                "remainingRoomMinutes":         this.selectedInventoryData[inventoryItem].remainingRoomMinutes ? this.selectedInventoryData[inventoryItem].remainingRoomMinutes.toString() : '',
+                "workOrder":                    this.selectedInventoryData[inventoryItem].workOrder ?? '',
+                "poLineNumber":                 this.selectedInventoryData[inventoryItem].poLine ? this.selectedInventoryData[inventoryItem].poLine.toString() : null,
+                "poNumber":                     this.selectedInventoryData[inventoryItem].poNumber,
+                "receiverNumber":               this.selectedInventoryData[inventoryItem].receiverNumber ?? '',
+                "requalificationLimit":         this.selectedInventoryData[inventoryItem].requalificationLimit ? this.selectedInventoryData[inventoryItem].requalificationLimit.toString() : null,
+                "requalificationPerformed":     this.selectedInventoryData[inventoryItem].reqLimitByPerformed ? this.selectedInventoryData[inventoryItem].reqLimitByPerformed.toString() : '0',
+                "storageLifeExpirationDate":    this.selectedInventoryData[inventoryItem].storageLifeExpirationDate? moment(this.selectedInventoryData[inventoryItem].storageLifeExpirationDate).format("MM/DD/YYYY").toString() : '', 
+                "remainingHandlingLifeMinutes": this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes ? this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes.toString() : '',
+                "remainingContainerQty":        this.selectedInventoryData[inventoryItem].remainingContainerQty ? this.selectedInventoryData[inventoryItem].remainingContainerQty.toString() : '',
+                "handlingLifeMinutes":          this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes.toString() : '', 
+                "shelfLifeCalcDateType":        this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType ? this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType : ''
                // "dateOfReceiptCompletion": this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : ''
             };
             inventoryList.push(params);

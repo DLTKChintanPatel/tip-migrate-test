@@ -1,10 +1,6 @@
 package com.tiptech.tipqadatamodel.enums;
 
-import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
-
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 

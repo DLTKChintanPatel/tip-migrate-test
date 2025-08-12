@@ -12,7 +12,7 @@ import java.util.Date;
  *
  * @author rs
  */
-public class FindFormReceiverRequestDTO extends BaseRequestDTO{
+public class FindFormReceiverRequestDTO extends PaginationRequestDTO{
     private String receiverNumber;
     private String partNumber;
     private String poNumber;

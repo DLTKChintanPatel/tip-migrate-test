@@ -14,6 +14,7 @@ import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdQueryService } from "./loginIdQuery.service";
+import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
 
 
 @Component({
@@ -110,7 +111,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
             this.angularDataService.addMRUEntry('supplierMRU', this.domain.loginIdQuery.supplier);
         }
 
-        let params = {
+        let params : LoginIdQueryRequestDTO  = {
             "loginid":                  this.domain.loginIdQuery.loginid,
             "personnelId":              this.domain.loginIdQuery.personnelId,
             "loginidAlias":             this.domain.loginIdQuery.loginidAlias,
@@ -133,10 +134,15 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
             "project":                  this.domain.loginIdQuery.project,
             "rStatus":                  this.domain.loginIdQuery.activeRecords == true ? "A" : (this.domain.loginIdQuery.activeRecords == false ? "I" : this.domain.loginIdQuery.activeRecords)
         };
-
         this.domain.savedQuery = lodash.cloneDeep(params);
         this.domain.gridRefreshClicked = false;
-        this.performQuery(params);
+        this.domain.initGridStateInfo();
+		this.domain.gridStateInfo.listQueryInitiated = true;
+        if (this.domain.gridRefreshClicked) {
+            this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.loginid.loginidlist', {}, { "reload":'app.accesscontrol.loginid.loginidlist' });
+        } else {
+            this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginidlist");
+        }
     }
 
    

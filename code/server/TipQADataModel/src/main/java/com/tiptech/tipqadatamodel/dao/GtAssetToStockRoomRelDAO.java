@@ -71,6 +71,7 @@ public class GtAssetToStockRoomRelDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(stockRoom)) {
             sql.append(" AND A.STOCK_ROOM = :stockRoom ");
         }
+        sql.append("ORDER BY A.GT_ASSET_TO_STOCK_ROOM_REL_PK");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());

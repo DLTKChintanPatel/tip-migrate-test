@@ -3,16 +3,16 @@
     <div id="CACauseParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
-                <button id='caCauseCorrectiveActionButton1' class="btn btn-default" (click)="clickFirst()" [disabled]="isFromCaUIConfig" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='caCauseCorrectiveActionButton1' class="btn btn-default" (click)="clickFirst()" [disabled]="!allowFirst() || isFromCaUIConfig" attr.title="{{vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button id='caCauseCorrectiveActionButton2' class="btn btn-default" (click)="clickPrevious()" [disabled]="isFromCaUIConfig" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='caCauseCorrectiveActionButton2' class="btn btn-default" (click)="clickPrevious()" [disabled]="!allowPrevious() || isFromCaUIConfig" attr.title="{{vari[0].PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button id='caCauseCorrectiveActionButton3' class="btn btn-default" (click)="clickNext()" [disabled]="isFromCaUIConfig" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='caCauseCorrectiveActionButton3' class="btn btn-default" (click)="clickNext()" [disabled]="!allowNext() || isFromCaUIConfig" attr.title="{{vari[0].NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button id='caCauseCorrectiveActionButton4' class="btn btn-default" (click)="clickLast()" [disabled]="isFromCaUIConfig" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='caCauseCorrectiveActionButton4' class="btn btn-default" (click)="clickLast()" [disabled]="!allowLast() || isFromCaUIConfig" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button id='caCauseCorrectiveActionButton5' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly" attr.title="{{vari[0].CANCEL}}">

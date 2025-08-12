@@ -335,6 +335,42 @@ public class AccessControlService {
         return response;
     }
 
+    public LoginIdQueryResponseDTO getLoginIdListQueryResult(LoginIdQueryRequestDTO request) {
+        LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
+        Map<String, String> loadOptions = request.getLoadOptions();
+
+        // Check if pagination is requested through loadOptions
+//        boolean isPaginationRequested = loadOptions != null &&
+//                (loadOptions.containsKey("skip") ||
+//                        loadOptions.containsKey("take") ||
+//                        loadOptions.containsKey("requireTotalCount"));
+
+        //if (isPaginationRequested) {
+            // Use pagination approach
+            Map<Long, List<LoginIdDTO>> resultMap = accessControlDAO.getLoginIdListQueryResultWithPagination(request);
+
+            // Extract results and total count
+            Long totalCount = 0L;
+            List<LoginIdDTO> resultList = new ArrayList<>();
+            if (!resultMap.isEmpty()) {
+                Map.Entry<Long, List<LoginIdDTO>> entry = resultMap.entrySet().iterator().next();
+                totalCount = entry.getKey();
+                resultList = entry.getValue();
+            }
+
+            response.setLoginIdList(resultList);
+
+            // Set total count if required
+            boolean requireTotalCount = loadOptions != null &&
+                    Boolean.parseBoolean(loadOptions.getOrDefault("requireTotalCount", "false"));
+            if (requireTotalCount) {
+                response.setTotalCount(totalCount);
+            }
+       // }
+
+        return response;
+    }
+
     public LoginIdSupplierAccessResponseDTO getLoginIdSupplierAccess(BaseLoginIdRequestDTO request) {
         String loginId = request.getLoginId();
         String businessUnit = userInfo.getBusinessUnit();

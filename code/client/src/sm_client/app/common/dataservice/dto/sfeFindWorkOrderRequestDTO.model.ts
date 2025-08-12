@@ -1,6 +1,7 @@
 import { BaseRequestDTO } from './baseRequestDTO.model';
+import { PaginatedGridQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 
-export interface SfeFindWorkOrderListRequestDTO extends BaseRequestDTO {
+export interface SfeFindWorkOrderListRequestDTO extends BaseRequestDTO, PaginatedGridQueryType {
     workOrder?: string;
     partNumber?: string;
     serialnum?: string;

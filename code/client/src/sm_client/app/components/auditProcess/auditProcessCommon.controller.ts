@@ -4,7 +4,7 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { AmRecordAndDescriptionDTOModified, AuditProcessDomain } from "./auditProcess.domain";
 import { AuditProcessService } from "./auditProcess.service";
-import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateDetailedToDate, frmtDateToDate } from '../../utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -19,20 +19,14 @@ import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { NotificationService } from '../../common/notification/notification.service';
 import { AmTypeDomain } from '../auditAdministration/amType/amType.domain';
-import { LocationCodeRequestDTO } from '../../common/dataservice/dto/locationCodeRequestDTO.model';
-import { FactoryCodeListRequestDTO } from '../../common/dataservice/dto/factoryCodeListRequestDTO.model';
 import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
 import { AmCustomDataGetRequestDTO } from '../../common/dataservice/dto/amCustomDataGetRequestDTO.model';
 import { AmCustomData } from '../../common/dataservice/domain/amCustomData.model';
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 import { EnableCustomDataCaptureRequestDTO } from '../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
 import { AmCustomDataSaveRequestDTO } from '../../common/dataservice/dto/amCustomDataSaveRequestDTO.model';
-import { viewAllocationsState } from '../temperatureControlledMaterial/viewAllocations/viewAllocations.state';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStatusDTO.model';
-import { ViewChild } from '@angular/core';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
-import { Subscription } from 'rxjs';
 import { PopupAdditionalParamsType } from '../tipBasicComponents/tip-popup/tip-popup.component';
 import { AmRecord } from '../../common/dataservice/domain/amRecord.model';
 
@@ -179,44 +173,6 @@ export class AuditProcessCommonController extends BaseComponentController {
         let setup = this.domain.amPwadmin;
         let currentLoginId = this.userData.loginId;
         return !(record && setup && currentLoginId && record.amsn && setup.alwAssignedToEditOnly == 'T' && currentLoginId != record.assignedTo);
-    }
-
-    loadAndPopulateCodesInDomain() {
-        this.loadLocationCodes();
-        this.loadFactoryCodes();
-        this.loadFracasIdentifier();
-    }
-
-    loadLocationCodes() {
-        let params: LocationCodeRequestDTO = {
-            "appliesToAm":  "T",
-            "businessUnit": this.userData.businessUnit
-        };
-        if (this.domain.locationCodes && this.domain.locationCodes.length <= 0) {
-            return this.auditProcessService.getLocationCodeList(params).subscribe(data => {
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.locationCodes = data.locationCodesStringList;
-                }
-            });
-        }
-    }
-
-    loadFactoryCodes() {
-        let params: FactoryCodeListRequestDTO = {
-            "appliesToAm":  "T",
-            "businessUnit": this.userData.businessUnit
-        };
-        if (this.domain.factoryCodes && this.domain.factoryCodes.length <= 0) {
-            return this.auditProcessService.getFactoryCodeList(params).subscribe(data => {
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.factoryCodes = data.factoryCodesStringList;
-                }
-            });
-        }
     }
 
     loadFracasIdentifier() {
@@ -610,7 +566,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                             break;
                         case 'date':
                         case 'datetime':
-                            data.dateValue = this.customElementData[key] ? frmtDateDetailedToDate(this.customElementData[key], true) : null;
+                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
                         case 'timeControlled'://TODO
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;

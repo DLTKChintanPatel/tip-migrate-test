@@ -253,7 +253,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                     "screenName":   this.name,
                     "typeCode":     this.domain.getCmType().type,
                     "typeRev":      this.domain.getCmType().typeRev,
-                    "businessUnit": this.userData.businessUnit
+                    "businessUnit": this.domain.getCmType().businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
                     if (result && lodash.isString(result.layoutObject)) {

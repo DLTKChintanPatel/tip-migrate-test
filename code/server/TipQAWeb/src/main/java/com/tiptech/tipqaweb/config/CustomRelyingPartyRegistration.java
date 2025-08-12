@@ -26,8 +26,8 @@ import java.util.Map;
 
 public class CustomRelyingPartyRegistration  implements RelyingPartyRegistrationRepository, Iterable<RelyingPartyRegistration>   {
 
-    private final  Map<String, RelyingPartyRegistration> byRegistrationId;
-    private final Map<String, List<RelyingPartyRegistration>> byAssertingPartyEntityId;
+    private  Map<String, RelyingPartyRegistration> byRegistrationId = new LinkedHashMap<>();
+    private  Map<String, List<RelyingPartyRegistration>> byAssertingPartyEntityId  = new LinkedHashMap<>();
 
     private  String applicationBaseUrl = PropertyUtil.getSystemPropertiesValue("application.base.url");
 
@@ -45,9 +45,10 @@ public class CustomRelyingPartyRegistration  implements RelyingPartyRegistration
     public CustomRelyingPartyRegistration(SamlEncryptedPasswordsKeyManager samlEncryptedPasswordsKeyManager)  {
 
         RelyingPartyRegistration registration = getRelyingPartyRegistration(samlEncryptedPasswordsKeyManager);
-
-        this.byRegistrationId = createMappingToIdentityProvider(Arrays.asList(registration));
-        this.byAssertingPartyEntityId = createMappingByAssertingPartyEntityId(Arrays.asList(registration));
+        if (registration != null) {
+            this.byRegistrationId = createMappingToIdentityProvider(Arrays.asList(registration));
+            this.byAssertingPartyEntityId = createMappingByAssertingPartyEntityId(Arrays.asList(registration));
+        }
 
     }
 

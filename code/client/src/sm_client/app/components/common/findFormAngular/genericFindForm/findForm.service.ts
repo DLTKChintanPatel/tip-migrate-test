@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { FindFormGridInfo } from './findForm.types';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FindFormService {
   private gridInstance: GridComponent;
+  private gridInfo: FindFormGridInfo<any>;
 
   setGridInstance(grid: GridComponent): void {
     this.gridInstance = grid;
@@ -13,5 +15,13 @@ export class FindFormService {
 
   getGridInstance(): GridComponent {
     return this.gridInstance;
+  }
+
+  setGridInfo(gridInfo: FindFormGridInfo<any>): void {
+    this.gridInfo = gridInfo;
+  }
+
+  getGridInfo(): FindFormGridInfo<any> {
+    return this.gridInfo;
   }
 }

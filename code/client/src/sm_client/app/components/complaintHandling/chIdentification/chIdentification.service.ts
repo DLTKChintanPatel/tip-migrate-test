@@ -16,9 +16,7 @@ import { ReassignChRequestDTO } from "src/sm_client/app/common/dataservice/dto/r
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import { SourceCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/sourceCodeListRequestDTO.model";
 import { SrCategoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
-import { ValidatePartRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartRequestDTO.model";
 import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateSerialNumbersRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/woSerialNumbersRequestDTO.model";
@@ -50,10 +48,6 @@ export class ChIdentificationService {
 
     validatePO ( params: PartNumberRequestDTO ) {
         return this.angularDataService.validatePO( params ).pipe(map(response => response.body));
-    }
-
-    getPartDetail ( params: ValidatePartRequestDTO ) {
-        return this.angularDataService.getPartDetail( params ).pipe(map(response => response.body));
     }
 
     getWorkOrder ( params: WorkOrderRequestDTO ) {

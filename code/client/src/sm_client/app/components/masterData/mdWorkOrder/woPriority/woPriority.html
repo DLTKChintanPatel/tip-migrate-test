@@ -3,10 +3,10 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <button id='woPriorityButton1' class="btn" title="New" [disabled]="isEditable() || recordEdited || !getCurrentSelectedWorkOrder() || isSfePriorityExist()" (click)="addNewSfeWoPriority()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button id='woPriorityButton2' class="btn" title="Delete" [disabled]="isEditable() || recordEdited || !getCurrentSelectedWorkOrder() || !isSfePriorityExist()" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button id='woPriorityButton3' class="btn" title="Save" [disabled]="isEditable() || !getCurrentSelectedWorkOrder() || !recordEdited" (click)="saveSfePriorityRecord()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button id='woPriorityButton4' class="btn" title="Cancel" [disabled]="isEditable() || !getCurrentSelectedWorkOrder() || !recordEdited" (mousedown)="cancelChange()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='woPriorityButton1' class="btn" title="New" [disabled]="isViewOnlyWorkOrder() || recordEdited || !getCurrentSelectedWorkOrder() || isSfePriorityExist()" (click)="addNewSfeWoPriority()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='woPriorityButton2' class="btn" title="Delete" [disabled]="isViewOnlyWorkOrder() || recordEdited || !getCurrentSelectedWorkOrder() || !isSfePriorityExist()" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='woPriorityButton3' class="btn" title="Save" [disabled]="isViewOnlyWorkOrder() || !getCurrentSelectedWorkOrder() || !recordEdited" (click)="saveSfePriorityRecord()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='woPriorityButton4' class="btn" title="Cancel" [disabled]="isViewOnlyWorkOrder() || !getCurrentSelectedWorkOrder() || !recordEdited" (mousedown)="cancelChange()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -15,7 +15,7 @@
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{vari[0].SFE_WORK_ORDER_PRIORITY}}"> {{vari[0].SFE_WORK_ORDER_PRIORITY}} </label>
-                <select id='woPriorityDropdown1' class="form-control input-sm" [disabled]="isEditable() || !getCurrentSelectedWorkOrder() || (!isSfePriorityExist() && !recordEdited )"
+                <select id='woPriorityDropdown1' class="form-control input-sm" [disabled]="isViewOnlyWorkOrder() || !getCurrentSelectedWorkOrder() || (!isSfePriorityExist() && !recordEdited )"
                 [(ngModel)]="sfePriority.priority" (ngModelChange)="dataChanged()" 
                 (focus)="helpModalListener(vari[0].SFE_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:0')" >
              <option *ngFor="let sfeWOPriority of domain.sfeWorkOrderPriorityList">{{sfeWOPriority}}</option>
@@ -53,7 +53,7 @@
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{vari[0].WORK_ORDER_PRIORITY}}">{{vari[0].WORK_ORDER_PRIORITY}}</label>
-                <input id='woPriority5' type="text"  maxlength="20" class="form-control" [disabled]="isViewOnlyWorkOrder() || isEditable()" (ngModelChange)="dataChangedForWO()" [(ngModel)]="workOrderData.woPriority" capitalize="true"/>
+                <input id='woPriority5' type="text"  maxlength="20" class="form-control" [disabled]="isViewOnlyWorkOrder()" (ngModelChange)="dataChangedForWO()" [(ngModel)]="workOrderData.woPriority" capitalize="true"/>
             </div>
         </div>
     </div>
@@ -95,8 +95,8 @@
                         <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
                             <label for="project">{{vari[0].PROJECT}}</label>
                             <input id='woPriority9' class="form-control input-sm" maxlength="50" (ngModelChange)="dataChangedForWO()"
-                                   [disabled]="isViewOnlyWorkOrder() || isEditable()" (blur)="getProjectData(true)" [(ngModel)]="workOrderData.project"/>
-                            <span [hidden]="isViewOnlyWorkOrder() || isEditable()" (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                   [disabled]="isViewOnlyWorkOrder()" (blur)="getProjectData(true)" [(ngModel)]="workOrderData.project"/>
+                            <span [hidden]="isViewOnlyWorkOrder()" (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -113,8 +113,8 @@
                         <div class="col-sm-12 col-md-12 col-lg-12 has-feedback">
                             <label for="contract">{{vari[0].CONTRACT}}</label>
                             <input id='woPriority11' class="form-control  input-sm" maxlength="130" (ngModelChange)="dataChangedForWO()"
-                                   [disabled]="isViewOnlyWorkOrder() || isEditable()" [(ngModel)]="workOrderData.contract" capitalize="true"/>
-                            <span [hidden]="isViewOnlyWorkOrder() || isEditable()" (click)="openContractFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                   [disabled]="isViewOnlyWorkOrder()" [(ngModel)]="workOrderData.contract" capitalize="true"/>
+                            <span [hidden]="isViewOnlyWorkOrder()" (click)="openContractFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>

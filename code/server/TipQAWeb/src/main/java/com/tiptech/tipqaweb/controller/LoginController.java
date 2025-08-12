@@ -326,7 +326,32 @@ public class LoginController {
             logger.info("Failure in autoLogin", e);
             return response;
         } catch (Exception e) {
-            e.printStackTrace();
+            response.setIsAuthenticated(false);
+            String errorMessage = e.getMessage();
+            String userMessage;
+
+            // Initializing language properties to ensure they're loaded
+            try {
+                PropertyUtil.getAllPropertyObjectsAsJSON(context.getRealPath(""), null);
+            } catch (Exception propEx) {
+                logger.warn("Failed to reload language properties", propEx);
+            }
+
+            if (errorMessage != null && errorMessage.toLowerCase().contains("invalid column")) {
+                userMessage = PropertyUtil.getString("LOGIN_INVALID_DB_STRUCTURE_ERROR");
+            } else if (errorMessage != null && errorMessage.toLowerCase().contains("connection")) {
+                userMessage = PropertyUtil.getString("LOGIN_DB_CONNECTION_ERROR");
+            } else if (errorMessage != null && errorMessage.toLowerCase().contains("timeout")) {
+                userMessage = PropertyUtil.getString("LOGIN_TIMEOUT_ERROR");
+            } else if (errorMessage != null && errorMessage.toLowerCase().contains("table") &&
+                    (errorMessage.toLowerCase().contains("not found") || errorMessage.toLowerCase().contains("doesn't exist"))) {
+                userMessage = PropertyUtil.getString("LOGIN_INVALID_DB_STRUCTURE_ERROR");
+            } else {
+                userMessage = PropertyUtil.getString("LOGIN_UNEXPECTED_SYSTEM_ERROR");
+            }
+            response.setMessage(userMessage);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(userMessage + " for user: {}", userLoginRequestDTO.getLoginId(), e);
             return response;
         }
         logger.info("response: "+ response);
@@ -335,7 +360,6 @@ public class LoginController {
     
    @RequestMapping(value = "/sqm/getUser", method = RequestMethod.PUT)
     public UserLoginResponseDTO sqmGetUser(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
-
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserLoginResponseDTO response = new UserLoginResponseDTO();
         logger.info("sessionId :"+request.getSession().getId());
@@ -345,20 +369,32 @@ public class LoginController {
         String applicationId = null;
         boolean samlAuthEnabled = false;
         String userParams = null;
-        try {
-            Saml2Authentication saml2Authentication = (Saml2Authentication)authentication;
+        if(authentication instanceof Saml2Authentication) {
             Saml2AuthenticatedPrincipal principal = (Saml2AuthenticatedPrincipal) authentication.getPrincipal();
-            logger.info("credential loginid:"+ principal.getFirstAttribute("loginid"));
-            requestDTO.setLoginId(principal.getFirstAttribute("loginid"));
+            String loginId = null;
+            boolean foundKey = false;
+            for(Map.Entry<String, List<Object>> entry: principal.getAttributes().entrySet()) {
+                if(entry.getKey().equalsIgnoreCase("loginid") && !entry.getValue().isEmpty() && !isNull(entry.getValue().get(0))) {
+                    loginId = (String) entry.getValue().get(0);
+                    foundKey = true;
+                    break;
+                }
+            }
+            if(!foundKey) {
+                response.setMessage("Login ID Key does not exist in SSO response");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+            logger.info("credential loginid:"+ loginId);
+            requestDTO.setLoginId(loginId);
             String relayState = principal.getFirstAttribute("relayState");
             logger.info("SAML Login Enabled");
             samlAuthEnabled = true;
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
                 //when switching to SFE from TIPQA
-            requestDTO.setModuleId(userLoginRequestDTO.getModuleId());
-            applicationId = userLoginRequestDTO.getModuleId();
-          }
-            else if(isNullorEmpty(relayState)) {
+                requestDTO.setModuleId(userLoginRequestDTO.getModuleId());
+                applicationId = userLoginRequestDTO.getModuleId();
+            } else if(isNullorEmpty(relayState)) {
                 //saml/login
                 requestDTO.setModuleId(principal.getFirstAttribute("moduleId"));
                 applicationId = principal.getFirstAttribute("moduleId");
@@ -374,8 +410,7 @@ public class LoginController {
                 }
             }
             addTipInfoToAuth = true;
-        } catch(Exception e){
-            logger.info(e.getMessage());
+        } else {
             requestDTO.setLoginId(authentication.getName());
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getModuleId())) {
                 applicationId = userLoginRequestDTO.getModuleId();
@@ -447,6 +482,9 @@ public class LoginController {
             }
 
             if (addTipInfoToAuth) {
+                if(StringHelper.isNullorEmpty(requestDTO.getLoginId())) {
+                    throw new Exception("Login ID Key has no value");
+                }
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 final UserDetails principal = new TipUser(
                         response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(),
@@ -458,7 +496,8 @@ public class LoginController {
             }
         } catch (Throwable e) {
             e.printStackTrace();
-            throw new AuthenticationServiceException(e.getMessage());
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

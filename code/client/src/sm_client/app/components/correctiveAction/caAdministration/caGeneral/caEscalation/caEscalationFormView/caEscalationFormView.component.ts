@@ -82,7 +82,7 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
             allowUpdating: !this.readOnly,
         };
         gridConfig.scrolling = {
-            "mode": 'infinite',
+            "mode": 'standard',
         };
         gridConfig.height = 400;
         gridConfig.paging = {

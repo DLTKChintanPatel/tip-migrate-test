@@ -1149,7 +1149,7 @@ public class DMDocumentController {
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
-                    response = dmDocumentService.queryDmDocList(req);
+                    response = dmDocumentService.queryDmDocListPagination(req);
                 } else {
                     response = new DmDocumentListResultDTO();
                     response.setMessage("Missing/Null parameters");

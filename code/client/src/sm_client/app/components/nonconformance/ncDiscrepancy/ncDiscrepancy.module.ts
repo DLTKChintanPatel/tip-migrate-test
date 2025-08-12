@@ -16,7 +16,7 @@ import { NcDiscrepancyComponent } from "./ncDiscrepancy.component";
 import { NcDiscrepancyState } from "./ncDiscrepancy.state";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListModal.module";
+import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule({
     imports: [
@@ -36,7 +36,7 @@ import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListMo
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
         DxTextBoxModule,
-        NcTypeListModalModule,
+        TipInfoDrilldownModule,
         UIRouterModule.forChild({
           states: [
             NcDiscrepancyState

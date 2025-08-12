@@ -985,6 +985,9 @@ public class AttachmentsDAO extends BaseDAO {
             entry.setDmrsn((BigDecimal)row[9]);
             entry.setBusinessUnit((String)row[10]);
             entry.setDmStatus((String)row[11]);
+            if(!isNull(row[12])) {
+                entry.setDocumentIdentifier((String) row[12]);
+            }
             if(isNull(row[28])) {
                 entry.setReleasedFileName((String) row[3]);
             } else {

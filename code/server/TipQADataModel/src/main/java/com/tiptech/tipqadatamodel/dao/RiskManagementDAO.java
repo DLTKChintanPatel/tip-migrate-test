@@ -303,7 +303,9 @@ public class RiskManagementDAO extends BaseDAO {
         if(!isNullorEmpty(response.getCustomerNumber())) {
             List<String> businessUnitList = businessUnitDAO.getBusinessUnitList( businessUnit );
             GCustomer gCustomer = customerDAO.getCustomerRecord(response.getCustomerNumber(), businessUnitList);
-            response.setCustomerName(gCustomer.getCustomerName());
+            if(!isNull(gCustomer)) {
+                response.setCustomerName(gCustomer.getCustomerName());
+            }
         }
 
         if(response != null) {

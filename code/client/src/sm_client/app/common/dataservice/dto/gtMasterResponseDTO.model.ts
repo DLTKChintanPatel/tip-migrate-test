@@ -67,10 +67,10 @@ export interface GtMasterResponseDTO extends BaseDTO {
     contractAuthDoc?: string;
     contractAuthDate?: string;
     contractPostDate?: string;
-    invDate?: string;
+    invDate?: Date;
     invRefDoc?: string;
-    invRefDocDate?: string;
-    invPostDate?: string;
+    invRefDocDate?: Date;
+    invPostDate?: Date;
     toolClass?: string;
     unitOfMeasure?: string;
     toolQuantity?: number;

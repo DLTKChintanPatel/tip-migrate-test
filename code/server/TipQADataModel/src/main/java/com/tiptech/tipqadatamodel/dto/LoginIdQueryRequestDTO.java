@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
+import java.util.Map;
 
 
 public class LoginIdQueryRequestDTO {
@@ -35,7 +36,9 @@ public class LoginIdQueryRequestDTO {
     private String restrictAccessToCustomer;
     private String project;
     private String rStatus;
+    private Map<String, String> loadOptions;
 
+    private Boolean exportingData;
     public void setrStatus(String rStatus) {
         this.rStatus = rStatus;
     }
@@ -202,5 +205,21 @@ public class LoginIdQueryRequestDTO {
 
     public void setDepartmentNumber(String departmentNumber) {
         this.departmentNumber = departmentNumber;
+    }
+
+    public Map<String, String> getLoadOptions() {
+        return loadOptions;
+    }
+
+    public void setLoadOptions(Map<String, String> loadOptions) {
+        this.loadOptions = loadOptions;
+    }
+
+    public Boolean getExportingData() {
+        return exportingData;
+    }
+
+    public void setExportingData(Boolean exportingData) {
+        this.exportingData = exportingData;
     }
 }

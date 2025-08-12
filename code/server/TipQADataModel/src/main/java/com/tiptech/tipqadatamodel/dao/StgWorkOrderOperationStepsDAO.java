@@ -104,7 +104,7 @@ public class StgWorkOrderOperationStepsDAO extends BaseDAO {
         } else {
             sql.append(" SELECT TOP 1 * \n");
         }
-        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos "+getNolockString()+"\n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos "+getNolockString());
         sql.append(" WHERE gwoos.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" AND gwoos.R_STATUS = 'A' \n");
         sql.append(" AND gwoos.WORK_ORDER = :workOrder \n");
@@ -112,7 +112,7 @@ public class StgWorkOrderOperationStepsDAO extends BaseDAO {
         sql.append(" AND gwoos.STEP_ORDER_SUB = :stepOrderSub \n");
         sql.append(" AND gwoos.HOST_ITEMID = :hostItemId \n");
         sql.append(" AND gwoos.STEP_SN in (SELECT MAX(STEP_SN) \n");
-        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString()+"\n");
+        sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString());
         sql.append(" WHERE gwoos2.WORK_ORDER = gwoos.WORK_ORDER \n");
         sql.append(" AND gwoos2.STEP_ORDER = gwoos.STEP_ORDER \n");
         sql.append(" AND gwoos2.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
@@ -154,10 +154,16 @@ public class StgWorkOrderOperationStepsDAO extends BaseDAO {
     }
 
     public List<StgWorkOrderOperationSteps> getStgWoOperationSteps(long routeHeaderId, String businessUnit) {
+        return getStgWoOperationSteps(routeHeaderId, businessUnit, Boolean.TRUE);
+    }
+
+    public List<StgWorkOrderOperationSteps> getStgWoOperationSteps(long routeHeaderId, String businessUnit, Boolean includeRStatus) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        if(Boolean.TRUE.equals(includeRStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        }
         String transType[] = {"A", "U", "D"};
         conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrderRouteHeaderId", routeHeaderId));

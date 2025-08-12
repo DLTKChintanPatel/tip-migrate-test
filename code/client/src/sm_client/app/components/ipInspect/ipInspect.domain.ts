@@ -47,6 +47,7 @@ import { ProductGroupFindFormComponent } from '../common/findFormAngular/product
 import { ProductSubGroupFindFormComponent } from '../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { IpSetup } from '../../common/dataservice/domain/ipSetup.model';
+import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
@@ -83,7 +84,7 @@ export interface IPInspectionResponseDTOExtended extends Omit<IPInspectionRespon
 @Injectable({
     providedIn: "root"
 })
-export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> implements DomainInterface {
+export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDomainEvents> implements DomainInterface {
     stateToReturn: string;
     sessionSn: number;
     ipsn: number;
@@ -217,6 +218,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     wasRecordLockedByOther: boolean = false;
+    ipListForDownload: IPInspectRecord[];
 
     constructor () {
         super();
@@ -228,6 +230,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
         this.origDetails = {};
         this.ipSelectRow = {};
         this.ipInspectListGridData = [];
+        this.currentIpGridResults = [];
         this.flagChange = false;
         this.lockedSn = 0;
         this.ncPwAdmin = {};
@@ -266,6 +269,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
         };
         this.inspectDetails = { "ipRec": {} };
         this.ipPwadmin = {};
+        this.clear();
     }
 
     onBusinessUnitUpdated(userData: any): void {
@@ -289,6 +293,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
         this.clearQueryCheckBoxData();
         this.processCodeByOperationStep = null;
         this.allAttachmentBars = [];
+        this.initGridStateInfo();
     }
 
     clearQueryCheckBoxData() {
@@ -408,6 +413,10 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
 
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
+    }
+
+    initGridStateInfo() {
+		this.resetGridStateInfo("ipsn");
     }
 
 }

@@ -21,6 +21,8 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
     dataChanged: boolean;
     currentSelectedRecord: ExtendedTmSetup;
     originalRecord: ExtendedTmSetup;
+    // Keeps the very first original record for edge cases where multiple cancellations occur
+    savedOriginalRecord: ExtendedTmSetup;
     currentRecordIndex: number;
     recordNotEditing: boolean;
     firstLoad: boolean;
@@ -53,6 +55,7 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
         this.dataChanged = false;
         this.currentSelectedRecord = null;
         this.originalRecord = null;
+        this.savedOriginalRecord = null;
         this.currentRecordIndex = 0;
         this.recordNotEditing = true;
         this.firstLoad = true;
@@ -92,8 +95,9 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
     }
 
     setCurrentSelectedRecord(record: ExtendedTmSetup) {
-        this.currentSelectedRecord = record;
-        this.originalSelectedRecord =lodash.cloneDeep(this.currentSelectedRecord);
+        // CRITICAL FIX: Always use deep clone to prevent reference sharing
+        this.currentSelectedRecord = lodash.cloneDeep(record);
+        this.originalSelectedRecord = lodash.cloneDeep(this.currentSelectedRecord);
     }
 
     setCurrentRecordIndex(index: number) {

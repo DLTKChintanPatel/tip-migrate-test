@@ -301,6 +301,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CapabilityCodesListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToSourceDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeClassificationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChangeClassificationListResponseDTO;
@@ -465,6 +466,7 @@ import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginIdRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MassUpdateEndUsePartModelLoginRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.JoinInfoDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
@@ -552,6 +554,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.assetInventoryDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
+import com.tiptech.tipqadatamodel.enums.TableRelationInfo;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -761,7 +764,7 @@ import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
-import org.apache.commons.collections.map.MultiKeyMap;
+import org.apache.commons.collections4.map.MultiKeyMap;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
@@ -4375,6 +4378,10 @@ public class CommonCodeMaintService {
         } else {
             businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         }
+        // Ensure only active procedure codes are returned by setting status to "A" if not specified
+        if (StringHelper.isNullorEmpty(req.getStatus())) {
+            req.setStatus("A");
+        }
         List<GtCommCode> commcode = gtCommCodeDAO.getProcedureCode(businessUnits, req);
         List<GtCommCodeReponseDTO> commcodeList = new ArrayList<GtCommCodeReponseDTO>();
         for (GtCommCode cc : commcode) {
@@ -5596,36 +5603,34 @@ public class CommonCodeMaintService {
         if (userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int) setup.getMaxRecordCount();
-        int maxplus = 0;
-        if (max > 0) {
-            maxplus = max + 1;
-        }
         List<String> securityGroups = userInfo.getSecurityGroups();
 
         String active = "A";
         if (StringUtils.isNotEmpty(req.getrStatus())) {
             active = req.getrStatus();
         }
-        List<GtMasterDTO> tlist = gtMasterDAO.queryGtMaster(buList, qOptions, active, req.getStockRoom(), req.getToolType(), securityGroups, userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes(), maxplus);
-        if (tlist != null && max > 0 && tlist.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-        }
+        com.tiptech.tipqadatamodel.util.Pair<Long, List<GtMasterDTO>> resultPair = gtMasterDAO.queryGtMasterPagination(
+                                                    buList,
+                                                    qOptions,
+                                                    req,
+                                                    active,
+                                                    req.getStockRoom(),
+                                                    req.getToolType(),
+                                                    securityGroups,
+                                                    userInfo.getConsolidatedSecurityGroup().getAllowCombAccessToTooltypes(),
+                                                    userInfo.getLoginId()
+                                                    );
+
         List<GtMasterResponseDTO> reslist = new ArrayList<>();
+        List<GtMasterDTO> tlist = resultPair.getRight();
 
         for (GtMasterDTO rec : tlist) {
-            if (StringUtils.isEmpty(rec.getPartNumber()) || !exportLicenseSvc.exportRestricted(rec.getPartNumber(), "", Boolean.TRUE)) {
-                GtMasterResponseDTO dto = new GtMasterResponseDTO();
-                copyProperties(rec, dto);
-                reslist.add(dto);
-            }
-        }
-        if (max > 0 && reslist.size() > max) {
-            reslist.subList(max, reslist.size()).clear();
+            GtMasterResponseDTO dto = new GtMasterResponseDTO();
+            copyProperties(rec, dto);
+            reslist.add(dto);
         }
         response.setGtMasterResponseList(reslist);
+        response.setTotalCount(resultPair.getLeft());
 
         return response;
 
@@ -8012,6 +8017,11 @@ public class CommonCodeMaintService {
             public void run() {
                 try {
                     logger.debug("Starting Clone Data Export. ");
+                    /*
+                      Convert fieldName (column name) to uppercase since database column names are stored in uppercase
+                      in our system, ensuring case-insensitive matching when querying metadata
+                    */
+                    request.upperCaseFieldName();
                     List<String> tableList = tablesNameDAO.getAllTablesName(request.getFieldName());
                     logger.debug(tableList.size() + " tables found to process. ");
                     boolean isOkToProcess = false;
@@ -8030,6 +8040,12 @@ public class CommonCodeMaintService {
                         if (isOkToProcess) {
                             logger.debug("Processing table: " + tableName);
                             tablesNameDAO.generateCsvFile(tableName, request.getFieldName(), request.getFieldValue(), request.getFileLocation());
+                        }
+                    }
+                    if ("BUSINESS_UNIT".equals(request.getFieldName())) {
+                        Map<String, JoinInfoDTO> ListOfTablesNotHavingBu = TableRelationInfo.toMap();
+                        for (Map.Entry<String, JoinInfoDTO> entry : ListOfTablesNotHavingBu.entrySet()) {
+                            tablesNameDAO.generateCsvFile(entry.getKey(), request.getFieldName(), request.getFieldValue(), request.getFileLocation(), ListOfTablesNotHavingBu);
                         }
                     }
                     logger.debug("Clone Data Export Completed. ");

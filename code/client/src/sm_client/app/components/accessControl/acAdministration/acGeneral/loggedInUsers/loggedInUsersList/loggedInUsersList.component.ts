@@ -14,6 +14,7 @@ import { LoggedInUsersDomain, LoggedInUsersDomainEventTypes } from "../loggedInU
 import { LoggedInUsersCommonController } from "../loggedInUsersCommon.controller";
 import { LoggedInUsersListService } from "./loggedInUsersList.service";
 import { LoggedInUsersCountDTO } from "src/sm_client/app/common/dataservice/dto/loggedInUsersCountDTO.model";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 
 @Component({
@@ -121,7 +122,10 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
     }
 
     loadModuleLicenseUsageData(): void {
-        this.loggedInUsersListService.getModuleLicenseUsageData().subscribe(data => {
+        let params: BaseRequestDTO = {
+            businessUnit: this.domain.showAllBu ? "!!!" : this.userData.businessUnit
+        }
+        this.loggedInUsersListService.getModuleLicenseUsageData(params).subscribe(data => {
             if (data["message"]) {
                 this.warningMessage = data["message"];
                 this.showWarningMessage(this.warningMessage);

@@ -5,7 +5,6 @@ import { GSubscriptionIdent } from "../../common/dataservice/domain/gSubscriptio
 import { BusinessUnitOnlyRequestDTO } from "../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
 import { ChCustomDataGetRequestDTO } from "../../common/dataservice/dto/chCustomDataGetRequestDTO.model";
 import { ChCustomDataSaveRequestDTO } from "../../common/dataservice/dto/chCustomDataSaveRequestDTO.model";
-import { ChProductComplaintListDTO } from "../../common/dataservice/dto/chProductComplaintListDTO.model";
 import { ChRecordGetRequestDTO } from "../../common/dataservice/dto/chRecordGetRequestDTO.model";
 import { ChReverseRequestDTO } from "../../common/dataservice/dto/chReverseRequestDTO.model";
 import { ChSerialProductDTO } from "../../common/dataservice/dto/chSerialProductDTO.model";
@@ -26,6 +25,13 @@ import { SubscriptionIdentifierListRequestDTO } from "../../common/dataservice/d
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { dateToFrmtDate } from "../../utils/dateUtils";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { Observable } from "rxjs";
+import { ComplaintHandlingDTO } from "../../common/dataservice/dto/complaintHandlingDTO.model";
+import { ChListResponseDTO } from "../../common/dataservice/dto/chListResponseDTO.model";
+import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
+import { ChTypeReportListsResponseDTO } from "../../common/dataservice/dto/chTypeReportListsResponseDTO.model";
+import { CorrectiveActionRequestDTO } from "../../common/dataservice/dto/correctiveActionRequestDTO.model";
+import { Correct } from "../../common/dataservice/domain/correct.model";
 
 @Injectable({
     providedIn: "root"
@@ -102,20 +108,16 @@ export class ComplaintHandlingService {
         return this.angularDataService.saveAndCleanupCh(params, cleanup).pipe(map(response => response.body));
     }
 
-    getChTypeReportLists(params: BusinessUnitOnlyRequestDTO) {
+    getChTypeReportLists(params: BusinessUnitOnlyRequestDTO): Observable<ChTypeReportListsResponseDTO> {
         return this.angularDataService.getChTypeReportLists(params).pipe(map(response => response.body));
     }
 
-    getChRecord(params: ChRecordGetRequestDTO) {
+    getChRecord(params: ChRecordGetRequestDTO): Observable<ComplaintHandlingDTO> {
         return this.angularDataService.getChRecord(params).pipe(map(response => response.body));
     }
 
     reassignCh(params: ReassignChRequestDTO) {
         return this.angularDataService.reassignCh(params).pipe(map(response => response.body));
-    }
-
-    saveChProductComplaint(params: ChProductComplaintListDTO) {
-        return this.angularDataService.saveChProductComplaint(params).pipe(map(response => response.body));
     }
 
     getAllocatedBasedOnLetterForEvaluation(params: ChSerialProductDTO) {
@@ -144,6 +146,14 @@ export class ComplaintHandlingService {
 
     getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
         return this.angularDataService.getSupplierDefaultContacts(params).pipe(map(response => response.body));
+    }
+    
+    queryChList(params: QueryRequestDTO): Observable<ChListResponseDTO> {
+        return this.angularDataService.queryChList(params).pipe(map(response => response.body));
+    }
+    
+    getCorrectRecord(params: CorrectiveActionRequestDTO, hideLoadPanel?: boolean): Observable<Correct> {
+        return this.angularDataService.getCorrectRecord(params, hideLoadPanel).pipe(map(response => response.body));
     }
 
     getChTypeListGridColumns ( lang: Map<string, string> ): TipGridColumn[] {

@@ -9,6 +9,7 @@
                     </div>
                     <div class="col-sm-9 col-md-9">
                         <dx-check-box
+                        (onOptionChanged)="textBoxValueChanged($event)"
                         (onValueChanged)="buAccessChange($event)"
                         id="allowBuAccessValue" 
                         name="allowBuAccessValue"
@@ -53,7 +54,7 @@
                         <div class="col-sm-2 col-md-2">
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="acTraceValue" 
                             name="acTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -67,7 +68,7 @@
                         <div class="col-sm-2 col-md-2">
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="caTraceValue" 
                             name="caTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -81,7 +82,7 @@
 
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="gtTraceValue" 
                             name="gtTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -98,7 +99,7 @@
 
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="ncTraceValue" 
                             name="ncTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -115,7 +116,7 @@
                           
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="snTraceValue" 
                             name="snTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -133,7 +134,7 @@
                        
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="srTraceValue" 
                             name="srTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -153,7 +154,7 @@
                          
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="amTraceValue" 
                             name="amTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -170,7 +171,7 @@
                     
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()"  
+                            (onValueChanged)="checkBoxValueChanged($event)"  
                             id="chTraceValue" 
                             name="chTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -184,7 +185,7 @@
                         <div class="col-sm-2 col-md-2">
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="ipTraceValue" 
                             name="ipTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -201,7 +202,7 @@
                         
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="riTraceValue" 
                             name="riTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -218,7 +219,7 @@
                     
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="dmTraceValue" 
                             name="dmTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -235,7 +236,7 @@
                           
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="spcTraceValue" 
                             name="spcTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -256,7 +257,7 @@
                           
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="sfeTraceValue" 
                             name="sfeTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -271,7 +272,7 @@
                          
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="mdAccessValue" 
                             name="mdAccessValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -286,7 +287,7 @@
                       
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                              id="tmTraceValue" 
                              name="tmTraceValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -300,7 +301,7 @@
                        
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="tcmAccessValue" 
                             name="tcmAccessValue"
                             [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.tcm"
@@ -315,7 +316,7 @@
                     
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="apqAccessValue" 
                             name="apqAccessValue"
                             [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.apq"
@@ -330,7 +331,7 @@
                           
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="rskAccessValue" 
                             name="rskAccessValue"
                             [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.rsk"
@@ -347,7 +348,7 @@
                         
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()"  
+                            (onValueChanged)="checkBoxValueChanged($event)"  
                             id="fmeAccessValue" 
                             name="fmeAccessValue"
                             [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.fme"
@@ -362,7 +363,7 @@
                         
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="cmAccessValue" 
                             name="cmAccessValue"
                             [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.cm"
@@ -383,7 +384,7 @@
                     
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="showPartCostValue" 
                             name="showPartCostValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -399,7 +400,7 @@
 
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="printPartCostValue" 
                             name="printPartCostValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -531,7 +532,7 @@
                           
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="webAdministratorValue" 
                             name="webAdministratorValue"
                             [disabled]="domain.isScreenReadOnly"
@@ -550,7 +551,7 @@
                           
                             <dx-check-box
                             (onOptionChanged)="textBoxValueChanged($event)" 
-                            (onValueChanged)="currentBusinessUnitDataChanged()" 
+                            (onValueChanged)="checkBoxValueChanged($event)" 
                             id="dmViewerOnlyValue" 
                             name="dmViewerOnlyValue"
                             [disabled]="domain.isScreenReadOnly"

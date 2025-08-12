@@ -748,8 +748,13 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         },
         {
             "alignment": 'center',
-            "caption":   lang['RI_ACTIVITY'],
+            "caption":   lang['DELIVERY_ACTIVITY'],
             "dataField": "riActivity",
+        },
+        {
+            "alignment": 'center',
+            "caption":   lang['QUALITY_ACTIVITY'],
+            "dataField": "riQualityActivity",
         },
         {
             "alignment": 'center',

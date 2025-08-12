@@ -340,6 +340,8 @@ export class ReassigneeFindFormComponent implements OnInit {
                 this.PersonApprovalFindFormComponent.hideFindForm();
             } else if (this.fromModuleScreen == "CM_APPROVAL") {
                 this.parentScope.approvalGroupFindFormGridClickCancel();
+            } else if(this.fromModuleScreen == "RSK_APPROVAL") {
+                this.parentScope.approvalGroupFindFormGridClickCancel();
             }
         } else if (this.fromModuleScreen.startsWith("QB-") || this.fromModuleScreen == "SINGLE_LOGIN_OR_APPROVAL_GROUP") {
             if (this.parentScope.approvalGroupFindFormGridClickCancel) {

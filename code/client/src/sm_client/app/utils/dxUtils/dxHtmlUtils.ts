@@ -7,7 +7,6 @@ import lodash from 'lodash';
 export function getDefaultHtmlEditorConfig() {
     let editorConfig: Properties = {
         "height":        500,
-        "valueType":     'html',
         "mediaResizing": {
             "allowedTargets": [ 'images' ],
             "enabled":        true
@@ -117,11 +116,16 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
         menubar: false,
         plugins: [
             'advlist', 'autolink', 'link', 'image', 'lists', 
-            'searchreplace', 'fullscreen', 'media'
+            'searchreplace', 'fullscreen', 'media', 'table'
           ],
         toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor backcolor | alignleft aligncenter alignright alignjustify | ' +
             'bullist numlist outdent indent | link image media fullscreen',
         font_size_formats: "8px 9px 10px 11px 12px 14px 18px 24px 36px",
+        paste_data_images: true, // if you want to support inline images
+        paste_enable_default_filters: false,
+        paste_webkit_styles: 'all',
+        paste_merge_formats: true,
+        paste_retain_style_properties: 'all',
         image_title: true,
         automatic_uploads: true,
         file_picker_types: 'image',
@@ -129,38 +133,63 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
             const input = document.createElement('input');
             input.setAttribute('type', 'file');
             input.setAttribute('accept', 'image/*');
-            //event listeners
-            input.addEventListener('change', (e) => {
-            const file = (e.target as HTMLInputElement).files[0];
-
-            const reader = new FileReader();
-            reader.addEventListener('load', () => {
-            //handle data processing with a blob
-            const id = 'blobid' + (new Date()).getTime();
-            const blobCache =  self.tinyMceEditor.editor.editorUpload.blobCache;
-            let base64;
-            if (typeof reader.result === 'string') {
-                base64 = reader.result.split(',')[1];
-              } else {
-                base64 = "";
-                console.error('FileReader result is not a string.');
-              }
-            const blobInfo = blobCache.create(id, file, base64);
-            blobCache.add(blobInfo);
-        
-            cb(blobInfo.blobUri(), { title: file.name });
-            });
-            reader.readAsDataURL(file);
-            });
-        
+            input.onchange = () => {
+                const file = input.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        cb(reader.result as string, { title: file.name });
+                    };
+                    reader.onerror = () => { 
+                        $log.error('Image uploading or loading failed');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
             input.click();
         },
+        images_upload_handler: (blobInfo, progress) => new Promise((resolve, reject) => {
+            try {
+                // blobInfo.blob() gives the blob
+                // blobInfo.base64() gives the base64 string data
+                const base64str = `data:${blobInfo.blob().type};base64,${blobInfo.base64()}`;
+                resolve(base64str); // Resolve the promise with the base64 data URI
+            } catch (e) {
+                reject({ message: "Image to base64 conversion failed: " + e.message, remove: true });
+            }
+        }),
         setup: (editor) => {
-            editor.on('change', (event) => {
-                if (self.tinymceFirstLoad) {
-                   self.tinymceFirstLoad = false;
-                } else {
-                    self.updateSpecificInstructionText();
+
+            const update = () => {
+                self.updateSpecificInstructionText();
+            };
+
+            // Covers keystrokes and simple typing
+            editor.on('input', update);
+
+            // Covers Ctrl+X (cut), Ctrl+V (paste), and mouse-based paste
+            editor.on('paste', update);
+
+            // Covers undo and redo manually
+            editor.on('Undo', update);
+            editor.on('Redo', update);
+
+            // Optional: also capture delete key (backspace / delete)
+            editor.on('keydown', (e) => {
+                const key = e.key;
+                if (key === 'Delete' || key === 'Backspace') {
+                    // Wait a tick for DOM to update
+                    setTimeout(update, 0);
+                }
+            });
+
+            editor.on('ExecCommand', (e) => {
+                // Called for toolbar actions like Bold, Italic, etc. except fullScreen
+                if (e.command === 'mceFullScreen' || e.command === 'mceFocus' || e.command === 'SelectAll') return;
+
+                // Only run update if editor has focus
+                if (editor.hasFocus()) {
+                    update();
                 }
             });
 
@@ -178,10 +207,30 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
         },
         init_instance_callback: (editor) => {
             self.tinyMceLoaded = true;
+
+            const body = editor.getBody();
+            if (body) {
+                body.addEventListener('cut', () => {
+                    setTimeout(() => self.updateSpecificInstructionText(), 0);
+                });
+            }
             
             self.tinyMceEditor.editor.off('blur');
         },
-        content_style: 'body { padding: 10px; font-family: "Open Sans", sans-serif; overflow-x: auto;}'
+        content_style: `
+            body {
+                padding: 10px;
+                font-family: "Open Sans", sans-serif;
+                overflow-x: auto;
+            }
+            table, th, td {
+                border: 1px solid black;
+                border-collapse: collapse;
+            }
+            th, td {
+                padding: 5px;
+            }
+            `
     };
     if (isReadOnly) {
         editorConfig.readonly = true;

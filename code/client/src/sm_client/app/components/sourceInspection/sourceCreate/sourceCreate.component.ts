@@ -70,7 +70,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
     reqPoLineSI: boolean;
     siPoLineLock: boolean;
     appliesToSiPoNumber: boolean;
-    editPartRev: boolean;
     siPomfgPartNumber: string;
     disManDropDown: boolean;
     siPartTraceBySerialNumber: string;
@@ -81,7 +80,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     invalidPO: boolean;
     invalidPOLine: boolean;
     invalidInput: boolean;
-    siPartRecord: GItemMaster;
+    siPartRecord: GItemMaster | ItemMasterDTO;
     shipmentList: RiPoLineShipment[];
     createdQty: number;
     zeroQty: boolean;
@@ -246,8 +245,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
         } else {
             this.appliesToSiPoNumber = false;
         }
-       
-        this.editPartRev = true;
       
         if (this.supplier && this.siConfigData.autofillManWSup == "T") {
             this.siPomfgPartNumber = this.supplier;
@@ -272,6 +269,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.siPartTraceBySerialNumber = itemMasterRecord.traceBySerialNumber;
         this.isLotControlled = (itemMasterRecord.traceByHeatCode == 'T' || itemMasterRecord.traceByLotCode == 'T'
                 || itemMasterRecord.traceByDateCode == 'T') ? 'T' : 'F';
+        this.siPartRecord = itemMasterRecord;;
     }
 
     openNcSupplierFindForm() {
@@ -358,11 +356,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                     this.createdQty = data.createdQty;
                     this.siScheduleDate = this.siScheduleDate ? this.siScheduleDate : this.siPoRecord.scheduleDate;
                     this.formatDate();
-                    if (this.siPoRecord.partRevision) {
-                        this.siPoPartRevision = this.siPoRecord.partRevision;
-                    } else {
-                        this.siPoPartRevision = this.siConfigData.substPartRev;
-                    }
+                    this.siPoPartRevision = this.siPoRecord.partRevision;
 
                     this.internalContact = this.userData.loginId;
                     this.invalidInput = false;
@@ -681,6 +675,10 @@ export class SourceCreateComponent extends BaseComponentController implements On
 
     cancelSI() {
         this.clearModelFields();
+        // Notify parent component to cleanup modal state
+        if (this.parentScope && this.parentScope.closeSourceCreateModal) {
+            this.parentScope.closeSourceCreateModal();
+        }
     }
 
     updateSiteCode() {
@@ -759,12 +757,53 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    updatePartTraceBySerialNum() {
-        if (this.siPartTraceBySerialNumber == "F" && this.siPartRecord.traceBySerialNumber == "T") {
+    validatePartTraceBySerialNum() {
+        let message = ""
+        if (this.siPartTraceBySerialNumber == "F" && this.siPartRecord?.traceBySerialNumber == "T") {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
-                case "M":
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NON_SERIALIZED_WARN_MSG, this.enums.MESSAGE_DIALOG_BOX.OK);
+                case "P":
+                    message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
+                    message = message.replace("%1%", this.vari[0].SERIAL_NUMBERS);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.siPartTraceBySerialNumber = "T";
+                    });
                     break;
+                case "M":
+                    message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
+                    message = message.replace("%1%", this.vari[0].SERIAL_NUMBERS);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.siPartTraceBySerialNumber = "T";
+                        }
+                    });
+                    break; 
+            }
+        }
+    }
+
+    validatePartTraceByLot() {
+        let message = ""
+        if (this.isLotControlled == "F" && (this.siPartRecord?.traceByHeatCode == 'T' || this.siPartRecord?.traceByLotCode == 'T'
+            || this.siPartRecord?.traceByDateCode == 'T')) {
+            switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
+                case "P":
+                    message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
+                    message = message.replace("%1%", this.vari[0].LOT_HEAT_DATE);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
+                        this.isLotControlled = "T";
+                    });
+                    break;
+                case "M":
+                    message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
+                    message = message.replace("%1%", this.vari[0].LOT_HEAT_DATE);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.isLotControlled = "T";
+                        }
+                    });
+                    break; 
             }
         }
     }
@@ -830,8 +869,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent) {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.siPoPartNumber = selectedRow[0].partNumber;
-            this.siPoPartRevision = lodash.get(this.siConfigData, "ignorePartRev", "F") == "F" ? 
-                selectedRow[0].partRevision : null;
+            this.siPoPartRevision = selectedRow[0].partRevision;
             this.setDefaultSerialLotTraceability(selectedRow[0]);
         }
     }
@@ -888,6 +926,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
             "partNumber":   this.siPoPartNumber
         };
         this.sourceCreateService.getItemMaster( params ).subscribe( (data) => {
+            this.siPoPartRevision = data.itemMaster?.partRevision;
             this.setDefaultSerialLotTraceability(data.itemMaster);
         });
     }

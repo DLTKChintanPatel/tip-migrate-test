@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{lang.FIND_RECEIVER}}" >
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_RECEIVER}}">
 
     <div query (keyup)="$event.keyCode == 13 && findReceiver()">
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="receiverGridClickCancel()" 
@@ -23,7 +23,7 @@
                 <label for="Receiver">{{lang.PART_NUMBER}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm2' type="text" list="partNumberMRUList" class="form-control input-sm " [disabled]="isPartNumReadOnly" [readonly]="isPartNumReadOnly" [(ngModel)]="findFormData.partNumber"  name="none" autocomplete="off"/>
+                <input id='receiverFindForm2' type="text" list="partNumberMRUList" class="form-control input-sm " [disabled]="isPartNumReadOnly" [readonly]="isPartNumReadOnly" [(ngModel)]="findFormData.partNumber"  name="none" autocomplete="off" capitalize="true"/>
                 <datalist id="partNumberMRUList">
                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                 </datalist>
@@ -42,7 +42,7 @@
                 <label for="Receiver">{{lang.PO_LINE_NUMBER}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm4' type="text" class="form-control input-sm " [(ngModel)]="findFormData.poLineNumber"  name="none" autocomplete="off"/>
+                <input id='receiverFindForm4' type="text" validate-number  makeValidFloatingPointData [integerLen]="10" [floatLen]="0" class="form-control input-sm " [(ngModel)]="findFormData.poLineNumber"  name="none" autocomplete="off"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -50,7 +50,7 @@
                 <label for="Receiver">{{lang.SUPPLIER}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm5' type="text" class="form-control input-sm " [readonly]="isSupplierReadOnly || readOnlySupplierAndSite" list="supplierMRUList" [(ngModel)]="findFormData.supplier"  name="none" autocomplete="off"/>
+                <input id='receiverFindForm5' type="text" class="form-control input-sm " [readonly]="isSupplierReadOnly || readOnlySupplierAndSite" list="supplierMRUList" [(ngModel)]="findFormData.supplier"  name="none" autocomplete="off" capitalize="true"/>
                 <datalist id="supplierMRUList">
                     <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
                 </datalist>
@@ -80,7 +80,7 @@
                 <label for="Receiver">{{lang.PROJECT}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm8' type="text" class="form-control input-sm " [(ngModel)]="findFormData.project"  name="none" autocomplete="off"/>
+                <input id='receiverFindForm8' type="text" class="form-control input-sm " [(ngModel)]="findFormData.project"  name="none" autocomplete="off" capitalize="true"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -140,7 +140,7 @@
                 <label for="Receiver">{{lang.PART_GROUP}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm13' type="text" class="form-control input-sm " [(ngModel)]="findFormData.partGroup"  name="none" autocomplete="off"/>
+                <input id='receiverFindForm13' type="text" class="form-control input-sm " [(ngModel)]="findFormData.partGroup"  name="none" autocomplete="off" capitalize="true"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -148,7 +148,7 @@
                 <label for="Receiver">{{lang.COMMODITY_CODE}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm14' type="text" class="form-control input-sm " list="commodityCodeMRUList" [(ngModel)]="findFormData.commodityCode"  name="none" autocomplete="off"/>
+                <input id='receiverFindForm14' type="text" class="form-control input-sm " list="commodityCodeMRUList" [(ngModel)]="findFormData.commodityCode"  name="none" autocomplete="off" capitalize="true"/>
                 <datalist id="commodityCodeMRUList">
                     <option *ngFor="let commodityCodeMRUData of commodityCodeMRUValues" value="{{commodityCodeMRUData}}"></option>
                 </datalist>
@@ -159,7 +159,7 @@
                 <label for="Receiver">{{lang.PROGRAM_CODE}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm15' type="text" class="form-control input-sm " [(ngModel)]="findFormData.programCode"  name="none" autocomplete="off"/>
+                <input id='receiverFindForm15' type="text" class="form-control input-sm " [(ngModel)]="findFormData.programCode"  name="none" autocomplete="off" capitalize="true"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -167,7 +167,7 @@
                 <label for="Receiver">{{lang.PART_CRITICALITY_CODE}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm16' type="text" class="form-control input-sm " [(ngModel)]="findFormData.partCriticalityCode"  name="none" autocomplete="off"/>
+                <input id='receiverFindForm16' type="text" class="form-control input-sm " [(ngModel)]="findFormData.partCriticalityCode"  name="none" autocomplete="off" capitalize="true"/>
             </div>
         </div>
         <div class="row margin-btn-rows">
@@ -175,7 +175,7 @@
                 <label for="Receiver">{{lang.CUSTOMER}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">
-                <input id='receiverFindForm17' type="text" class="form-control input-sm " list="customerNumberMRUList" [(ngModel)]="findFormData.customer"  name="none" autocomplete="off"/>
+                <input id='receiverFindForm17' type="text" class="form-control input-sm " list="customerNumberMRUList" [(ngModel)]="findFormData.customer"  name="none" autocomplete="off" capitalize="true"/>
                 <datalist id="customerNumberMRUList">
                     <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
                 </datalist>
@@ -188,7 +188,7 @@
         <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="receiverGridClickCancel()"
             (onOkClicked)="receiverGridClickOK()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid *ngIf="findFormLoaded" [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
         <!-- <find-form-text-attachment></find-form-text-attachment>-->
     </div>
 

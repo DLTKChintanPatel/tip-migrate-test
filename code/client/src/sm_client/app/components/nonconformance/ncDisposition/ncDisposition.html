@@ -16,11 +16,11 @@
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button id='ncDispositionButton5' class="btn btn-default" [disabled]="!canEditThisStatus || !domain.relatedNcTypeAllowsEdit 
-                    || readOnlyForSupplierRestrictedUser || domain.lockedByOther || domain.isNcUpdating"  (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
+                    || domain.readOnlyForSupplierRestrictedUser || domain.lockedByOther || domain.isNcUpdating"  (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
                 <button id='ncDispositionButton6' class="btn btn-default" [disabled]="cannotDelete || !canEditThisStatus || !domain.relatedNcTypeAllowsEdit
-                    || readOnlyForSupplierRestrictedUser || domain.lockedByOther || domain.isNcUpdating"  (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
+                    || domain.readOnlyForSupplierRestrictedUser || domain.lockedByOther || domain.isNcUpdating"  (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
                 <!-- TWJ-9435 - Commented this button it is not needed anymore in web since user can use cancle button in header to cancel changes. -->
@@ -1026,10 +1026,3 @@
             class="glyphicon glyphicon-info-sign show-pointert" (click)="openNonconformance(options.rowIndex)"></i>
     </div>
 </ng-template>
-
-<tip-nc-type-list-modal 
-    #ncTypeListModal 
-    [lang]="vari[0]" 
-    *ngIf="ncTypeListModal.componentLoaded" 
-    (onOkClicked)="createChildNc($event)"
-></tip-nc-type-list-modal>

@@ -219,7 +219,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         if ( this.chRecord ) {
             this.loadCHApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.chRecord.attachGrpAppr;
-            this.updateWithChRecord(this.chRecord);
+            this.setHeaderInfo(this.chRecord);
             this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
                 if (!this.objectIsEmpty(data)) {
                     if (data.message) {
@@ -275,9 +275,6 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
         this.setupAttachBars( this.commentsAttachSettings );
         this.setupAttachBars( this.updatecommentsAttachSettings );
-        this.domain.allAttachmentBarSettings = [ this.updatecommentsAttachSettings ];
-        this.domain.allAttachmentBarComponents.push(this.commentsAttachmentComponent);
-        this.domain.allAttachmentBarComponents.push(this.commentsAttachmentFormModalComponent);
     }
 
     allowAccess(): void {
@@ -568,7 +565,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                             } else {
                                 this.domain.setChData( chData );
                                 this.chRecord = chData.chRecord;
-                                this.updateWithChRecord(this.chRecord);
+                                this.setHeaderInfo(this.chRecord);
                                 // this.eraseRedBorders();
                                 // Based on CH status change the state
                                 this.changeState();
@@ -616,7 +613,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             } else {
                 hideModal('#findAssigneeModel');
                 this.chData.chRecord = data.chRecord;
-                this.updateWithChRecord( this.chData.chRecord );
+                this.setHeaderInfo( this.chData.chRecord );
                 super.navigateToPage( 'chapprovals', {}, true )
             }
         } );

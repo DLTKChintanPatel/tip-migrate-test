@@ -29,6 +29,7 @@ import java.io.IOException;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -213,6 +214,8 @@ public class CustomElementMigrationService extends BaseMigrationService {
                 importTracker.logException("Ui Custom Record", typeCode + ", " + typeRevForCustomRecord, customRecordOperationType, ex);
             }
 
+            String[] modulesToSaveRevision = {"shopData", "specificInstructions", "logEvents", "logEventsViewEvent", "tcDetail",  "ipCommonCriteriaDetail", "ipSpecificCriteriaDetail",
+                                              "riCommonCriteriaDetail", "riSpecificCriteriaDetail", "cmIdentification", "cmProcessing", "cmClosure", "itemMasterPartNumber", "specificCriteriaDetail"};
             // Custom Record To Elements
             if (customRecordSaved) {
                 for (GUiRecordsToElements recToElem : gUiRecordsToElements) {
@@ -224,7 +227,7 @@ public class CustomElementMigrationService extends BaseMigrationService {
                             RecordAndStatus<CustomElementDTO> recordAndStatus = importTracker.getRecordMapForImport().getCustomElementMap().get(Long.toString(recToElem.getGUiElementsPk()));
                             if (isRecordStatusPassed(recordAndStatus)) {
                                 recToElem.setGUiElementsPk(newID);
-                                recToElem.setgUiElementsRevision(1L);
+                                recToElem.setgUiElementsRevision(Arrays.stream(modulesToSaveRevision).anyMatch(recToElem.getScreenName()::equals) ? 1L : null);
                                 recToElem.setGUiCustomRecordsPk(gUiCustomRecords.getGUiCustomRecordsPk());
                                 customElementDAO.saveOrUpdate(recToElem);
                                 skipped = false;

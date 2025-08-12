@@ -125,7 +125,7 @@
                             <div class="col-sm-12 controls">
                                 <button id='mdManufacturingPlanApprovalButton8' type="submit" class="btn btn-success" (click)="changeAppr()"
                                     attr.title="{{vari[0].OK }}">{{vari[0].OK}}</button>
-                                <button id='mdManufacturingPlanApprovalButton9' type="button" class="btn btn-primary" (click)="apprModelClear()"
+                                <button id='mdManufacturingPlanApprovalButton9' type="button" class="btn btn-primary" (click)="apprModelClear(); unlockRecord(domain.currentSelectedRecord.planNumber, domain);"
                                     data-dismiss="modal"
                                     attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
                             </div>

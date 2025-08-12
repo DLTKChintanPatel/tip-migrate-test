@@ -6,6 +6,7 @@
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
 	<parameter name="VNumber" class="java.lang.String"/>
@@ -180,7 +181,9 @@
 				<textFieldExpression><![CDATA[$P{poYrToDateAmt}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="166" y="10" width="245" height="20" backcolor="#A1A1A1" uuid="11012712-e0a7-47d9-be41-0b71c92a4e32"/>
+				<reportElement positionType="Float" mode="Opaque" x="166" y="7" width="245" height="23" backcolor="#A1A1A1" uuid="11012712-e0a7-47d9-be41-0b71c92a4e32">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="15" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>

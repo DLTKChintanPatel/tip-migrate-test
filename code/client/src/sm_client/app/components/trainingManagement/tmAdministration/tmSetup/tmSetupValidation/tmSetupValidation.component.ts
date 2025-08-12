@@ -4,6 +4,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
 import { TmSetupValidationService } from './tmSetupValidation.service';
+import lodash from 'lodash';
 
 
 @Component({
@@ -34,6 +35,12 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
                 this.vari = this.angularDataService.returnLanguage();
             });
         }
+        
+        // Subscribe to record change events to ensure UI updates
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
+            $log.info("Validation tab received RECORD_CHANGED_OR_SAVED_OR_CANCELED event");
+            // No need to do anything special, just ensure the component renders with current data
+        });
     }
     ngOnDestroy(): void {
         super.onDestroy();

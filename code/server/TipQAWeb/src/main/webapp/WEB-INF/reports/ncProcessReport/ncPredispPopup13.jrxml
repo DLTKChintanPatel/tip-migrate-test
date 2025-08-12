@@ -2,6 +2,7 @@
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncPredispPopup2" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="959d062c-1395-4252-88a4-4affeceffb75">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -20,9 +21,6 @@
 	<field name="workCenterResp" class="java.lang.String"/>
 	<field name="emailSent" class="java.lang.String"/>
 	<field name="dateEmailSent" class="java.sql.Date"/>
-	<background>
-		<band height="180" splitType="Stretch"/>
-	</background>
 	<detail>
 		<band height="450" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout"/>

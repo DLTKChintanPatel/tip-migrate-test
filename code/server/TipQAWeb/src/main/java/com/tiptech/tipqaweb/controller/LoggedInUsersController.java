@@ -1,6 +1,7 @@
 // LINT_TAG DED755D1366FCC67305B8611F659F919AACBB2434EC56693BD41F23AF6CA3C4E
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoggedInUsersHistResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO;
@@ -96,13 +97,13 @@ public class LoggedInUsersController {
     }
 
     @RequestMapping(value = "/getModuleLicenseUsageData", method = RequestMethod.PUT)
-    public LoggedInUsersResponseDTO getModuleLicenseUsage() {
+    public LoggedInUsersResponseDTO getModuleLicenseUsage(@RequestBody BaseRequestDTO request) {
         LoggedInUsersResponseDTO response;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"ACfrmLoggedInUser326"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                response = loggedInUsersService.getModuleLicenseUsageData();
+                response = loggedInUsersService.getModuleLicenseUsageData(request);
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }

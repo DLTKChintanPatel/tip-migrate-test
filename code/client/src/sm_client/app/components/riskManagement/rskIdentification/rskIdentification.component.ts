@@ -24,6 +24,7 @@ import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../common/fin
 import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -38,11 +39,14 @@ import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
+import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
+import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
 
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
+    _customerNamePromise?: Promise<void>,
 }
 @Component({
     templateUrl: './rskIdentification.html',
@@ -60,6 +64,12 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     updating: boolean;
     rskRecord: RskIdentificationRskRecord;
     isOwnerValid: boolean;
+    warningMessage: string;
+    originalPONumber: string;
+    originalPOLineNumber: number;
+    originalReleaseNumber: number;
+    oldPartNumber: string;
+
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
@@ -117,6 +127,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             element.handleAdminUIPaneOpenClose('RSKIdentificationParentId', false);
         }
     }
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskIdentificationService: RskIdentificationService1,
         public notificationService: NotificationService, public changeManagementService: RiskManagementService, public rskTypeDomain: RskTypeDomain) {
@@ -138,6 +149,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.isFromUIConfig = true;
             this.domain.clear();
             this.rskRecord = {};
+            this.oldPartNumber = "";
             this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
         }
@@ -154,8 +166,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.saveData(false);
         });
 
-        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
-            this.subscribeForRecordLockNotification();
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {          
             this.initializeRskIdentificationFields();
         });
 
@@ -208,6 +219,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.enableDisableField();
             if (this.isFromUIConfig) {
                 this.rskRecord = {};
+                this.oldPartNumber = "";
                 this.uiConfigSetup();
             } else {
                 this.loadCustomElementsData(this.rskRecord);
@@ -220,6 +232,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             }
             this.populateSupplierSiteCodes(lodash.get(this, "lookUpUIElementById.rskSupplier.isReadOnly", false));
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            this.subscribeForRecordLockNotification();
+            this.setSupplierAndSiteCodeReadOnlyBasedOnPO();
         });
     }
 
@@ -487,6 +501,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     getRskRecordForIdentification(): void {
         this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord() ? this.domain.getRskRecord() : {});
+        this.oldPartNumber = this.rskRecord.rskPn;
     }
 
     setDefaultValues(): void {
@@ -511,6 +526,19 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             return;
         }
 
+        // Optionally trigger customer lookup but don't block save if it fails
+        if (this.rskRecord.customerNumber && !this.rskRecord.customerName) {
+            populateCustomerName(this.rskRecord, this.angularDataService).catch(() => {
+                // Ignore customer lookup errors - don't block save
+            }).finally(() => {
+                this.performSave(userAcceptedAllWarnings);
+            });
+        } else {
+            this.performSave(userAcceptedAllWarnings);
+        }
+    }
+
+    private performSave(userAcceptedAllWarnings: boolean): void {
         let rskRecordParams: RskCreateOrUpdateRequestDTO = {
             "rskRecord":               this.getReadOnlyRskRecordOnThisScreen() as RskRecord,
             "isCreating":              this.domain.isRskCreating,
@@ -536,8 +564,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 if(data && data.rskData) {
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
-                this.subscribeForRecordLockNotification();
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
+                this.oldPartNumber = this.rskRecord.rskPn;
                 if (this.dmWhereUsedDataChanged) {
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "RSK", this.rskRecord.rsksn, 
                         this.rskRecord.rsksn, this.rskRecord.rskPn);
@@ -629,7 +657,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     validateSupplierAndGetSiteCodes(): void {
-        if (this.rskRecord && this.rskRecord.rskSupplier) {
+        if (this.rskRecord?.rskSupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.rskRecord.rskSupplier
@@ -637,7 +665,12 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
                 .then(result => result.body)
                 .then(data => {
-                    const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                    let siteCodeList = [];
+                    if (data.siteCodeList) {
+                        siteCodeList = data.siteCodeList;
+                    } else if (this.rskRecord.siteCode) {
+                        siteCodeList = [this.rskRecord.siteCode];
+                    }
                     if (siteCodeList && this.rskRecord.siteCode && siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
                         this.rskRecord.siteCode = "";
                     }
@@ -659,6 +692,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.rskRecord.rskLn = selectedRows[0].poLine;
             this.rskRecord.releaseNum = selectedRows[0].releaseNum;
             this.rskRecord.rskPn = selectedRows[0].partNumber;
+            this.rskRecord.rskSupplier = selectedRows[0].supplier;
+            this.rskRecord.siteCode = selectedRows[0].siteCode;
+            this.updateSiteCode(false);      
+            this.setSupplierAndSiteCodeReadOnly();
             this.loadPartNumberDetails(this.rskRecord.rskPn);
             this.partNumberChanged();
             this.focusId = "rskPo";
@@ -708,7 +745,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
-            this.partInfoFromItemMaster(selectedRow[0]);
+            this.loadPartNumberDetails(selectedRow[0].partNumber);
         }
         this.partNumberChanged();
         this.focusId = "rskPn";
@@ -732,7 +769,22 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.rskRecord.rskDrawNum = rec.drawingNumber;
             this.rskRecord.planner = rec.partPlanner;
             this.rskRecord.rskBuyer = rec.partBuyer;
+
         }
+    }
+
+    flowItemMasterCustomDataToRskRec(flowableCustomElementsData) {
+        let customElementIdArray = [];
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    customElementIdArray.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
+        
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, true, true);
     }
 
     
@@ -891,15 +943,21 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     loadPartNumberDetails(partNumber: string) {
-        if (partNumber) {
+        if (partNumber && partNumber != this.oldPartNumber) {
+            this.oldPartNumber = partNumber;
             let params: ItemMasterRequestDTO = {
                 "partNumber":   partNumber,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             return firstValueFrom(this.tipSharedService.angularDataService.getItemMaster(params)).then(data => {
-                if (data.body.itemMaster) {
+                if (data.body?.itemMaster) {
                     this.partInfoFromItemMaster(data.body.itemMaster);
+                    if (data.body.flowableCustomElements && data.body.flowableCustomElements.length > 0) {
+                        this.flowItemMasterCustomDataToRskRec(data.body.flowableCustomElements);
+                    }
                 }
+
             });
         }
         return Promise.resolve();
@@ -930,6 +988,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 .then(() => this.dataModified());
         } else {
             this.partInfoFromItemMaster({});
+            this.oldPartNumber = isNullOrEmptyZeroAsNotNull(this.rskRecord?.rskPn) ?  "" : this.rskRecord.rskPn;
         }
     }
 
@@ -1075,6 +1134,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "bindValue":               "rskPo",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "ngClickEvent":            this.openPoNumberFindForm.bind(this),
+                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
+                "ngBlurEvent":             this.lookUpPODetails.bind(this),
                 "maxlength":               20,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1094,6 +1155,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "dataSource":              this.rskRecord,
                 "bindValue":               "rskLn",
                 "ngChangeEvent":           this.dataModified.bind(this),
+                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
+                "ngBlurEvent":             this.lookUpPODetails.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1113,6 +1176,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "dataSource":              this.rskRecord,
                 "bindValue":               "releaseNum",
                 "ngChangeEvent":           this.dataModified.bind(this),
+                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
+                "ngBlurEvent":             this.lookUpPODetails.bind(this),
                 "minimum":                 0,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1634,7 +1699,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "bindValue":               "customerNumber",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
-                "ngBlurEvent":             () => populateCustomerName(this.rskRecord, this.angularDataService),
+                "ngBlurEvent":             () => this.dataModified(),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1704,5 +1769,127 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     partNumberChanged(): void {
         this.dmWhereUsedDataChanged = true;
         this.dataModified();
+    }
+
+    setSupplierAndSiteCodeReadOnly() {
+        if (this.validatePoValues()) {
+            if (this.lookUpUIElementById.has("rskSupplier")) {
+                this.lookUpUIElementById.get("rskSupplier").isReadOnly = true;
+            }
+            if (this.lookUpUIElementById.has("siteCode")) {
+                this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+            }
+        }
+    }
+
+    validatePoValues(): boolean {
+        return (this.rskRecord?.rskPo && this.rskRecord.rskLn != null && this.rskRecord.releaseNum != null);
+    }
+
+    lookUpPODetails() {
+        if (this.isPoValuesUpdated()) {
+            if (this.validatePoValues()) {
+                this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getRskType()?.poNumberValidate));
+            } else {
+                this.rskRecord.rskSupplier = "";
+                this.rskRecord.siteCode = "";
+                this.updateSupplierAndSiteCodeStatus();
+            }
+        }
+    }
+
+    updateSupplierAndSiteCodeStatus() {
+        if (this.lookUpUIElementById.has("rskSupplier")) {
+            this.lookUpUIElementById.get("rskSupplier").isReadOnly = this.readOnlyBasedOnSupplier("rskSupplier") || this.isIdentificationViewOnly();
+        }
+        if (this.lookUpUIElementById.has("siteCode")) {
+            this.lookUpUIElementById.get("siteCode").isReadOnly = this.readOnlyBasedOnSupplier("siteCode") || this.isIdentificationViewOnly();
+        }
+    }
+    
+    loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
+        let params: PartNumberRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "poNumber": (this.rskRecord.rskPo).toUpperCase(),
+            "poLine": this.rskRecord.rskLn,
+            "releaseNum": this.rskRecord.releaseNum
+        };
+
+        this.rskIdentificationService.validatePO(params)
+            .subscribe(data => {
+                let message = data.message;
+                if (message) {
+                    if (shouldDisplayValidation) {  
+                        if (message.indexOf("exception") >= 0) {
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.poValidationFailure();
+                        } else {
+                            this.clearSupplierAndSiteCode();
+                            let warningMessage = "";
+                            if (this.domain.getRskType()?.poNumberValidate === 'L') {
+                                warningMessage = this.getVariMessage(message) + " " + this.getVariMessage('WOULD_YOU_LIKE_TO_CONTINUE');
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                    .then(response => {
+                                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                            this.poValidationSuccess(data);
+                                        } else {
+                                            this.poValidationFailure();
+                                        }
+                                    });
+                            } else {
+                                warningMessage = this.getVariMessage(message) + " " + this.getVariMessage('PLEASE_ENTER_CORRECT_INFO');
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.poValidationFailure();
+                            }
+                        }
+                    } else if (message == "PART_NOT_FOUND") {
+                        this.poValidationFailure();
+                    } else {
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    this.poValidationSuccess(data);
+                }
+            });
+    }
+
+    lookUpPODetailsBeforeUpdate() {
+        this.originalPONumber = this.rskRecord.rskPo;
+        this.originalPOLineNumber = this.rskRecord.rskLn;
+        this.originalReleaseNumber = this.rskRecord.releaseNum;
+    }
+
+    isPoValuesUpdated(): boolean {
+        return (this.rskRecord.rskPo != this.originalPONumber || this.rskRecord.rskLn != this.originalPOLineNumber || this.rskRecord.releaseNum != this.originalReleaseNumber);
+    }
+
+    poValidationSuccess(data: PartNumberResponseDTO) {
+        this.rskRecord.rskSupplier = data.supplier;
+        this.rskRecord.siteCode = data.siteCode;
+        this.updateSiteCode(false);
+        this.setSupplierAndSiteCodeReadOnly();
+        if (data.partNumber && data.partNumber !== this.rskRecord.rskPn) {
+            this.rskRecord.rskPn = data.partNumber;
+            this.loadPartNumberDetails(this.rskRecord.rskPn);
+            this.partNumberChanged();
+        }
+    }
+
+    poValidationFailure(): void {
+        this.clearSupplierAndSiteCode();
+    }
+
+    clearSupplierAndSiteCode() {
+        this.rskRecord.rskSupplier = "";
+        this.rskRecord.siteCode = "";
+        this.updateSupplierAndSiteCodeStatus();
+    }
+
+    setSupplierAndSiteCodeReadOnlyBasedOnPO() {
+        if (this.validatePoValues()) {
+            this.setSupplierAndSiteCodeReadOnly();
+        } else {
+            this.updateSupplierAndSiteCodeStatus();
+        }
     }
 }

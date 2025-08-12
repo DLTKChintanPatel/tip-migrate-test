@@ -53,7 +53,7 @@
         <column name="CAL_INT_OR_EXT" length="1" not-null="true" default="'I'"/>
     </property>
     <property name="certificateNum" type="string">
-        <column name="CERTIFICATE_NUM" length="30"/>
+        <column name="CERTIFICATE_NUM" length="60"/>
     </property>
     <property name="frequency" type="java.lang.Long">
         <column name="FREQUENCY" precision="10" scale="0"/>
@@ -89,7 +89,7 @@
         <column name="MANUFACTURER" length="25"/>
     </property>
     <property name="manufacturerSn" type="string">
-        <column name="MANUFACTURER_SN" length="20"/>
+        <column name="MANUFACTURER_SN" length="40"/>
     </property>
     <property name="modelNum" type="string">
         <column name="MODEL_NUM" length="50"/>

@@ -65,6 +65,11 @@
         <comment>NC Rating Last Calculated: Activity.</comment>
       </column>
     </property>
+    <property name="riQualityActivity" type="string">
+      <column length="1" name="RI_QUALITY_ACTIVITY">
+        <comment>Receiving Quality Rating Last Calculated: Activity.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

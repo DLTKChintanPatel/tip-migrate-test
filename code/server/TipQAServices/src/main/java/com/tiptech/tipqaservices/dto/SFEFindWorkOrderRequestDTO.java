@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.PaginationRequestDTO;
+
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
@@ -15,7 +17,7 @@ import java.util.Set;
  *
  * @author Paul
  */
-public class SFEFindWorkOrderRequestDTO {
+public class SFEFindWorkOrderRequestDTO extends PaginationRequestDTO {
 
     private String workOrder;
     private String partNumber;
@@ -60,6 +62,8 @@ public class SFEFindWorkOrderRequestDTO {
     private String fromScreen;
     private Long routeNumber;
     private Map<String, Set<String>> supplierSiteCodeMap;
+
+
 
     public SFEFindWorkOrderRequestDTO () {
     }

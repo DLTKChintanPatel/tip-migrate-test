@@ -62,6 +62,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
+
 //import jakarta.persistence.criteria.CriteriaBuilder;
 //import jakarta.persistence.criteria.CriteriaQuery;
 //import jakarta.persistence.criteria.Predicate;
@@ -1651,5 +1652,29 @@ public class InterfaceDAO extends BaseDAO {
         query.setParameter("businessUnit", agentMaintenanceGridDataQueryDTO.getBusinessUnit());
 
         return query.list();
+    }
+
+    public Boolean deleteAgentGridMaintenanceData(List<? extends Object> objects){
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(5000);
+            for (Object object: objects) {
+                session.remove(object);
+            }
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 }

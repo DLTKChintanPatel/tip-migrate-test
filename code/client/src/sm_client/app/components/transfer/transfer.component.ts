@@ -95,6 +95,9 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
         if(!isNullOrEmpty(overageCountExceededMessage)) {
             this.licenseWarningMessage = overageCountExceededMessage;
+            if (this.licenseWarningMessage === "User Count Exceeded") {
+                this.licenseWarningMessage = this.getVariMessage("LICENSE_COUNT_EXCEEDED_YES_NO");
+            }
             showModal('#licenseWarnOk');
             if(overageDelayInSeconds && overageDelayInSeconds > 0) {
                 this.shouldPreventGeneralWarnOk = true;
@@ -102,6 +105,20 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     this.shouldPreventGeneralWarnOk = false;
                 },overageDelayInSeconds*1000);
             }
+        }
+
+        //mob: A delayed Warning and continue
+        // - "License is expired with an Expiration date". Still within 30 days grace period without overageDelay (3 seconds hardcoded, overageDelayInSeconds = 0)
+        // - "Overage Count Exceeded" with an overage delay of 3 or more seconds (overageDelayInSeconds >= 3 seconds )
+        if ((this.userData && this.userData.message && this.userData.messageType === "INFO") || (this.userData.overageDelayInSeconds > 0)){
+                showModal('#licenseVerificationMessage');
+                $('#licenseVerificationMessage').find('#body').html(this.userData.message);
+                this.shouldPreventGeneralWarnOk = true;
+                setTimeout(() => {
+                    hideModal('#licenseVerificationMessage');
+                    this.shouldPreventGeneralWarnOk =false;
+                    this.forceChangePasswordOrDoTransfer();
+                }, (this.userData.overageDelayInSeconds > 0 ? this.userData.overageDelayInSeconds * 1000 : 3000));
         }
 
 		let hasLangObj = this.angularDataService.getUser() ?  this.angularDataService.getUser().getUserData().hasLangObj : false;
@@ -304,9 +321,8 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         }
                     });
                     return;
-                } else if (window.localStorage.getItem("moduleName") && (window.localStorage.getItem("moduleName") == "TCM_TRANSACTION_OUT_SUPERVISOR_OVERRIDE" ||
-                    window.localStorage.getItem("moduleName") == "TCM_TRANSACTION_IN_SUPERVISOR_OVERRIDE" ||
-                    window.localStorage.getItem("moduleName") == "SFE_MAT_ALLOC_SUPERVISOR_OVERRIDE")) {
+                } else if (window.localStorage.getItem("moduleName") && 
+                    window.localStorage.getItem("moduleName") == "SFE_MAT_ALLOC_SUPERVISOR_OVERRIDE") {
                     console.log("Module = " + window.localStorage.getItem("moduleName"));
                     this.expirationWarningFromMaterialAllocationLoad = true;
                     let params: any = {
@@ -324,27 +340,6 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         } else {
                             this.supervisorAuthenticateSuccess = true;
 							showModal('#supervisorOverride');
-                        }
-                    });
-                    return;
-                } else if (window.localStorage.getItem("moduleName") && window.localStorage.getItem("moduleName") == "TCM_MAT_ALLOC_OVERRIDE") {
-                    console.log("Module = " + window.localStorage.getItem("moduleName"));
-                    this.overConsumptionAuthorizationFromTransactionModal =  true;
-                    let params: any = {
-                        "loginId":                   this.userData.loginId,
-                        "validateSuperviseOverride": localStorage.getItem('validateSuperviseOverride'),
-                        "ssoUser":                   true
-                    };
-
-                    this.angularDataService.supervisorAuthenticateForSamlUsers(params).subscribe(data => {
-                        console.log ("Data" + data);
-                        if ( data.message) {
-                            this.warningMessage =  this.getVariMessage(data.message);
-                            console.log(data.message);
-                            showModal('#generalWarnOk');
-                        } else {
-                            this.supervisorAuthenticateSuccess = true;
-                            showModal('#supervisorOverride');
                         }
                     });
                     return;
@@ -622,59 +617,6 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     }
                 });
             });
-        }  else if (window.localStorage.getItem("moduleName") == "TCM_TRANSACTION_OUT_SUPERVISOR_OVERRIDE" && this.overrideComments) {
-            let inventoryOverrideItemNumbers = window.localStorage.getItem('inventoryOverrideTransactionOutItemNumbers') != null ? JSON.parse(window.localStorage.getItem('inventoryOverrideTransactionOutItemNumbers')) : [];
-            let inventoryItemNumberList: any = window.localStorage.getItem("inventoryItemNumbersTransactionOut");
-            let record: any = {};
-            record.overrideComments = this.overrideComments;
-            record.attachmentGrp = this.skillLevelResultsAttachSettings.attachmentGrp;
-            inventoryItemNumberList.forEach(inventory => {
-                record.inventoryItemNumber = inventory.inventoryItemNumber;
-                inventoryOverrideItemNumbers.push(record);
-            });
-            inventoryOverrideItemNumbers.push(record);
-
-            window.localStorage.setItem('whoApproved', this.userData.loginId);
-            window.localStorage.setItem('inventoryOverrideTransactionOutItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
-			hideModal("#supervisorOverride");
-            this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
-			showModal("#generalWarnOk");
-			setTimeout(() => {
-                this.clearMaterialExpLocalStorage();
-            }, 300);
-        } else if (window.localStorage.getItem("moduleName") == "TCM_TRANSACTION_IN_SUPERVISOR_OVERRIDE" && this.overrideComments) {
-            let inventoryOverrideItemNumbers = window.localStorage.getItem('inventoryOverrideTransactionInItemNumbers') != null ? JSON.parse(window.localStorage.getItem('inventoryOverrideTransactionInItemNumbers')) : [];
-            let inventoryItemNumberList: any = window.localStorage.getItem("inventoryItemNumbersTransactionIn");
-            let record: any = {};
-            record.overrideComments = this.overrideComments;
-            record.attachmentGrp = this.skillLevelResultsAttachSettings.attachmentGrp;
-            inventoryItemNumberList.forEach(inventory => {
-                record.inventoryItemNumber = inventory.inventoryItemNumber;
-                inventoryOverrideItemNumbers.push(record);
-            });
-            window.localStorage.setItem('whoApproved', this.userData.loginId);
-            window.localStorage.setItem('inventoryOverrideTransactionInItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
-			hideModal("#supervisorOverride");
-            this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
-			showModal("#generalWarnOk");
-			setTimeout(() => {
-                this.clearMaterialExpLocalStorage();
-            }, 300);
-        } else if (window.localStorage.getItem("moduleName") == "TCM_MAT_ALLOC_OVERRIDE" && this.overrideComments) {
-            let inventoryOverrideItemNumbers = window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers') != null ? JSON.parse(window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers')) : [];
-            let record: any = {};
-            record.inventoryItemNumber = window.localStorage.getItem("inventoryItemNumberTcmMatAlloc");
-            record.overrideComments = this.overrideComments;
-            record.attachmentGrp = this.skillLevelResultsAttachSettings.attachmentGrp;
-            inventoryOverrideItemNumbers.push(record);
-            window.localStorage.setItem('inventoryOverrideTcmMatAllocItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
-            window.localStorage.setItem('whoApproved', this.userData.loginId);
-			hideModal("#supervisorOverride");
-            this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
-            showModal("#generalWarnOk");
-			setTimeout(() => {
-                this.clearMaterialExpLocalStorage();
-            }, 300);
         } else if (window.localStorage.getItem("moduleName") == "SFE_MAT_ALLOC_SUPERVISOR_OVERRIDE" && this.overrideComments) {
             let inventoryOverrideItemNumbers = window.localStorage.getItem('sfeMatAllocationItemNumbers') != null ? JSON.parse(window.localStorage.getItem('sfeMatAllocationItemNumbers')) : [];
             let record: any = {};
@@ -1370,16 +1312,21 @@ export class TransferComponent extends BaseComponentController implements OnInit
         this.infoDrillDown.showInfoDrilldown(caption, params);
     }
 
-    licenseWarnOkClicked(): void {
+    licenseWarnYesClicked(): void {
         if(!this.shouldPreventGeneralWarnOk) {
             hideModal('#licenseWarnOk');
             this.forceChangePasswordOrDoTransfer();
         }
     }
 
+    licenseWarnNoClicked(): void {
+        hideModal('#licenseWarnOk');
+        this.tipSharedService.appDomain.dispatchEvent("LOGOUT");
+    }
+
     licenseHandleKeydown(event): void {
         if (event.key === 'Escape') {
-          this.licenseWarnOkClicked();
+          this.licenseWarnYesClicked();
       }
     }
 

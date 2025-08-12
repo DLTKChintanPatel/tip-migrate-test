@@ -290,12 +290,16 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                     "businessUnit": this.rskRecord.businessUnit,
                 };
                 this.rskApprovalsService.updateRskApprovalCommentsAndAttach(params).subscribe(data => {
-                    this.setRskRecordAndHeader(data.rskRecord);
                     this.unlockRsk(this.rskRecord.rsksn);
                     this.commentsAttachSettings.attachmentGrp = this.rskRecord.attachGrpAppr;
                     hideModal('#approvalCommentsModal');
                     this.updateDmWhereUsedList();
+                    setTimeout( () => {
+                        this.setRskRecordAndHeader(data.rskRecord);
+                    },100);
                 });
+            } else {
+                this.unlockRsk(this.rskRecord.rsksn);
             }
         });
     }
@@ -331,7 +335,9 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
             this.rskApprovalsService.validateApprovedGrp(params).subscribe(data => {
                 if (data.message) {
                     this.changeApprovalCancel();
-                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then( () => {
+                        this.unlockRsk(this.rskRecord.rsksn);
+                    });
                 } else {
                     if (data.isValid) {
                         hideModal('#changeApprovalModal');
@@ -340,6 +346,8 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                         this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 this.markAsApproved(true);
+                            } else {
+                                this.unlockRsk(this.rskRecord.rsksn);
                             }
                         });
                     } else {
@@ -356,6 +364,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
         hideModal('#changeApprovalModal');
         this.ApprUserName = null;
         this.ApprPassword = null;
+        this.unlockRsk(this.rskRecord.rsksn);
     }
 
     setRskRecordAndHeader(rskRecord: RskRecord): void {
@@ -366,18 +375,22 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     }
 
     markNotApplicable(userConfirmed?: boolean): void {
+        this.lockRskRecord(this.rskRecord.rsksn);
         if (this.selectedRowData.datetimeAppr) {
-            this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", MESSAGE_DIALOG_BOX.OK);
+            this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", MESSAGE_DIALOG_BOX.OK).then( () => {
+                this.unlockRsk(this.rskRecord.rsksn);
+            });
         } else if (!userConfirmed) {
             this.warningMessage = this.getVariMessage("MARK_NOT_APPLICABLE_WARN");
             this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
             this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.markNotApplicable(true);
+                } else {
+                    this.unlockRsk(this.rskRecord.rsksn);
                 }
             });
         } else {
-            this.lockRskRecord(this.rskRecord.rsksn);
             let reassignTo: string = this.getReassignTo();
             let params: RskApprovalsCreateOrUpdateRequestDTO = {
                 "rskAppr":      this.selectedRowData,
@@ -391,14 +404,16 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                     this.unlockRsk(this.rskRecord.rsksn);
                 } else {
                     this.rskApprovalsGridData = data.rskApprList;
-                    if (data.rskRecord) {
-                        this.setRskRecordAndHeader(data.rskRecord);
-                    }
                     if (!reassignTo) {
                         this.processToNextStatus();
                     } else {
                         this.unlockRsk(this.rskRecord.rsksn);
                         this.selectNextApprovalRecord(reassignTo);
+                    }
+                    if (data.rskRecord) {
+                        setTimeout(() => {
+                            this.setRskRecordAndHeader(data.rskRecord);                           
+                        },100);
                     }
                 }
             });
@@ -410,8 +425,11 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     }
 
     markAsApproved(userConfirmed?: boolean): void {
+        this.lockRskRecord(this.rskRecord.rsksn);
         if (this.selectedRowData.datetimeAppr) {
-            this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", MESSAGE_DIALOG_BOX.OK);
+            this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", MESSAGE_DIALOG_BOX.OK).then( () => {
+                this.unlockRsk(this.rskRecord.rsksn);
+            });
         } else if (!userConfirmed) {
             let params: ValidateApprovedGrpRequestDTO = {
                 "loginid":            this.userData.loginId,
@@ -421,7 +439,9 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
             };
             this.rskApprovalsService.validateApprovedGrp(params).subscribe(data => {
                 if (data.message) {
-                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then( () => {
+                        this.unlockRsk(this.rskRecord.rsksn);
+                    });
                 } else {
                     if (data.isValid) {
                         this.warningMessage = this.getVariMessage("MARK_LINE_AS_APPROVED");
@@ -429,6 +449,8 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                         this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 this.markAsApproved(true);
+                            } else {
+                                this.unlockRsk(this.rskRecord.rsksn);
                             }
                         });
                     } else {
@@ -437,7 +459,6 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                 }
             });
         } else {
-            this.lockRskRecord(this.rskRecord.rsksn);
             let reassignTo: string = this.getReassignTo();
             let params: RskApprovalsCreateOrUpdateRequestDTO = {
                 "rskAppr":      this.selectedRowData,
@@ -451,14 +472,16 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
                     this.unlockRsk(this.rskRecord.rsksn);
                 } else {
                     this.rskApprovalsGridData = data.rskApprList;
-                    if (data.rskRecord) {
-                        this.setRskRecordAndHeader(data.rskRecord);
-                    }
                     if (!reassignTo) {
                         this.processToNextStatus();
                     } else {
                         this.unlockRsk(this.rskRecord.rsksn);
                         this.selectNextApprovalRecord(reassignTo);
+                    }
+                    if (data.rskRecord) {
+                        setTimeout(() => {
+                            this.setRskRecordAndHeader(data.rskRecord);                           
+                        },100);
                     }
                 }
             });
@@ -466,18 +489,22 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     }
 
     markAsReject(userConfirmed?: boolean): void {
+        this.lockRskRecord(this.rskRecord.rsksn);
         if (this.selectedRowData.datetimeAppr) {
-            this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", MESSAGE_DIALOG_BOX.OK);
+            this.showMessageBox("APPROVAL_HAS_ALREADY_BEEN_MARKED", MESSAGE_DIALOG_BOX.OK).then( () => {
+                this.unlockRsk(this.rskRecord.rsksn);
+            });
         } else if (!userConfirmed) {
             this.warningMessage = this.getVariMessage("MARK_LINE_AS_REJECT");
             this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
             this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.markAsReject(true);
+                } else {
+                    this.unlockRsk(this.rskRecord.rsksn);
                 }
             });
         } else {
-            this.lockRskRecord(this.rskRecord.rsksn);
             let params: RskApprovalsCreateOrUpdateRequestDTO = {
                 "rskAppr":      this.selectedRowData,
                 "businessUnit": this.userData.businessUnit

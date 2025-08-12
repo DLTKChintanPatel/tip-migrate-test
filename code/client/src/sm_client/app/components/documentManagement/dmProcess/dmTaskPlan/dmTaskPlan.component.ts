@@ -123,6 +123,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     reasonDateExtended: string;
     isSaveButtonClicked: boolean;
     isRowFocusedAfterWarning: boolean = false;
+    islastSelectedTypeOpen: boolean;
+    editableColumns: string[] = [];
 
 	constructor(private dmTaskPlanService: DmTaskPlanService, dmProcessDomain: DmProcessDomain,
         dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
@@ -299,6 +301,25 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 		}
 		//Load default config for Task Plan Grid Component
 		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<DmTaskPlanComponent, GTaskPlanDTO>(params);
+        gridConfig.onEditingStart = ( e ) => {
+            if (e.data && this.isTaskCompleted(e.data)) {
+                e.cancel = true;
+                return;
+            }
+        }
+
+        gridConfig.onCellPrepared = (e) => {
+            if (e.rowType == "data" && e.data) {
+                this.editableColumns = GridHelper.getEditableColumns(params.columns);
+                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
+                let currentSelectedRows = GridHelper.getSelectedRowsData<GTaskPlanDTO>(this.dmTaskPlanGrid);
+                GridHelper.disableCheckboxes(
+                    e,
+                    currentSelectedRows,
+                    (row) => this.isTaskCompleted(row)
+                );
+            }
+        }
         
         gridConfig.onCellClick = (clickedCell) =>{
             $log.info('onCellClick ', clickedCell);
@@ -310,13 +331,15 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             if (clickedCell.rowType == 'data' && clickedCell.column.dataField == 'assignTo') {
                 clickedCell.component.columnOption("assignTo", "allowEditing", clickedCell.data.header == 'F');
             }
+            this.editableColumns = GridHelper.getEditableColumns(params.columns);
+            GridHelper.addRemoveReadOnly(clickedCell, this.editableColumns, (data) => this.isTaskCompleted(data));
         };
         
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            var keys = e.component.getSelectedRowKeys();
+            const keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
             }
@@ -325,9 +348,14 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
+                e,
+                (row) => this.isTaskCompleted(row),
+                this.islastSelectedTypeOpen,
+            );
             if (e.currentDeselectedRowKeys[0] && !this.isRowFocusedAfterWarning) {
-                if (e.currentDeselectedRowKeys[0].isTaskResultTextRevised == "T" || e.currentDeselectedRowKeys[0].isTaskPlanTextRevised == "T" || this.isRowUpdated) {
-                    this.saveTaskPlans(true);
+                if (this.isRowUpdated) {
+                    e.component.saveEditData().then(() => this.saveTaskPlans(true));
                 }
             }
 
@@ -1147,6 +1175,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
+        this.zoomElement.isReadOnly = this.isSelectedTaskViewOnly();
         this.zoomMemoForm.openZoomMemoForm(element)
     }
 
@@ -1181,6 +1210,13 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     disableTextArea(): boolean {
         if (this.dmTaskPlanGrid) {
+            if(this.isSelectedTaskViewOnly()) {
+                this.taskPlanComments.readOnly = true;
+                this.resultsComments.readOnly = true;
+                this.dispoTaskInsAttachSettings.isViewOnly = true;
+                this.taskResultsAttachSettings.isViewOnly = true;
+                return true;
+            }
             let isDisabled = false;
             this.dispoTaskInsAttachSettings.isViewOnly = false;
             this.taskResultsAttachSettings.isViewOnly = false;
@@ -1290,5 +1326,23 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         return true;
     }
 
+    completeDisabled(): boolean {
+        return TaskPlanUtil.isCompleteDisabled(this.dmTaskPlanGrid, this.addDeleteDisable, (row) => this.isTaskCompleted(row));
+    }
 
+    deleteDisabled(): boolean {
+        return TaskPlanUtil.isDeleteDisabledForMultiple(this.dmTaskPlanGrid, this.addDeleteDisable, (row) => this.isTaskCompleted(row));
+    }
+    
+    isSelectedTaskViewOnly(): boolean {
+        return TaskPlanUtil.isSelectedTaskViewOnly(this.dmTaskPlanGrid, false, (row) => this.isTaskCompleted(row));
+    }
+    
+    isTaskEditable(row: GTaskPlanDTO): boolean {
+        return TaskPlanUtil.isTaskEditable(row, true, (row) => this.isTaskCompleted(row));
+    }
+
+    isTaskCompleted(row: GTaskPlanDTO): boolean {
+        return Boolean(row?.dateVerified && row?.verifiedBy);
+    }
 }

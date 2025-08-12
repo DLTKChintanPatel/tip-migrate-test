@@ -22,6 +22,7 @@ import { map } from 'rxjs/operators';
 import DataSource from 'devextreme/data/data_source';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 @Component({
 	selector: 'specific-instruction-list',
     templateUrl: './specificInstructionList.html'
@@ -45,8 +46,8 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     specificInstructionListGridCanEdit: boolean;
     specificInstructionGridHelper: any;
     
-    constructor(specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter) {
-        super("specificinstructionlist", angularDataService, specificInstructionDomain, uiRouter,  tipSharedService, mdManufacturingPlanDomain, specificInstructionListService);
+    constructor(specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, public notificationService: NotificationService) {
+        super("specificinstructionlist", angularDataService, specificInstructionDomain, uiRouter,  tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService);
         super.activate();
         this.specificInstructionListService = specificInstructionListService;
         this.angularDataService = angularDataService;
@@ -106,6 +107,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.performPostNavigationOperationOnMfgPlan();
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {

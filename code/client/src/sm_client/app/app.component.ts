@@ -244,7 +244,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     ngOnInit(): void{
-        this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK", "CM", "SFE" ];
+        this.module = [ "AC", "AM", "APQ", "CA", "CH", "CM", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SFE", "SN", "SPC", "SM", "TM", "TCM" ];
         this.selectedModule = this.module[0];
         this.vari[0].WORK_ORDER = "LOADING...";
         this.vari[0].PART_NUMBER = "LOADING...";
@@ -297,6 +297,10 @@ export default class AppComponent extends BaseComponentController implements OnI
 
         this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.getUserFavorites();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "LOGOUT", () => {
+            this.logout();
         });
 
         this.subscribeToEventQueueService(this.domain, "BUSINESS_UNIT_CHANGED", () => {
@@ -851,6 +855,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     logout (deleteFiles = true)  {
         $log.info("app.controller logout");
+        this.angularDataService.setIsProcessingLogout(true);
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
             this.sfePreventCheckFrom = "logout";
             this.checkForSfeClockOnPrevention();
@@ -899,7 +904,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.angularDataService.deleteLoggedInUsers(this.userData.loginId, this.userData.businessUnit);
             this.angularDataService.getUserFromServerWhenChangeBusinessUnit(buObj).pipe(map(response => response.body)).subscribe(result => {
                 console.log("NEW User Data", result);
-                if (result.message) {
+                if (result.message && result.messageType != 'INFO') {
                     hideModal("#selectBU");
                     hideModal("#buChangeFailed");
                 } else {
@@ -978,13 +983,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                         window.localStorage.removeItem('validateSuperviseOverride');
                         window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
                         window.localStorage.removeItem('overConsumptionWarningDetail');
-                        window.localStorage.removeItem('inventoryItemNumbersTransactionIn');
                         window.localStorage.removeItem('whoApproved');
-                        window.localStorage.removeItem('inventoryItemNumbersTransactionOut');
                         window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
-                        window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
-                        window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
-                        window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                     }
                     let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                     let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
@@ -1198,13 +1198,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                     window.localStorage.removeItem('validateSuperviseOverride');
                     window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
                     window.localStorage.removeItem('overConsumptionWarningDetail');
-                    window.localStorage.removeItem('inventoryItemNumbersTransactionIn');
                     window.localStorage.removeItem('whoApproved');
-                    window.localStorage.removeItem('inventoryItemNumbersTransactionOut');
                     window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
-                    window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
-                    window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
-                    window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
                 }
                 self.disableGT = true;
                 self.loadGtAllAccessItem = true;
@@ -1535,6 +1530,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.setSelectedFavoriteMenu(ldata.amMenu, this.favorite.amMenu);
                 this.setSelectedFavoriteMenu(ldata.caMenu, this.favorite.caMenu);
                 this.setSelectedFavoriteMenu(ldata.chMenu, this.favorite.chMenu);
+                this.setSelectedFavoriteMenu(ldata.cmMenu, this.favorite.cmMenu);
                 this.setSelectedFavoriteMenu(ldata.dmMenu, this.favorite.dmMenu);
                 this.setSelectedFavoriteMenu(ldata.gtMenu, this.favorite.gtMenu);
                 this.setSelectedFavoriteMenu(ldata.ipMenu, this.favorite.ipMenu);
@@ -1549,6 +1545,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.setSelectedFavoriteMenu(ldata.rskMenu, this.favorite.rskMenu);
                 this.setSelectedFavoriteMenu(ldata.fmeMenu, this.favorite.fmeMenu);
                 this.setSelectedFavoriteMenu(ldata.sfeMenu, this.favorite.sfeMenu);
+                this.setSelectedFavoriteMenu(ldata.tcmMenu, this.favorite.tcmMenu);
             } else {
                 this.getDefaultFavoriteMenu();
             }
@@ -1563,10 +1560,12 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.setToSelectedFavoriteMenu(this.favorite.amMenu);
             this.setToSelectedFavoriteMenu(this.favorite.caMenu);
             this.setToSelectedFavoriteMenu(this.favorite.chMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.cmMenu);
             this.setToSelectedFavoriteMenu(this.favorite.dmMenu);
             this.setToSelectedFavoriteMenu(this.favorite.gtMenu);
             this.setToSelectedFavoriteMenu(this.favorite.ipMenu);
             this.setToSelectedFavoriteMenu(this.favorite.riMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.rskMenu);
             this.setToSelectedFavoriteMenu(this.favorite.mdMenu);
             this.setToSelectedFavoriteMenu(this.favorite.apqMenu);
             this.setToSelectedFavoriteMenu(this.favorite.ncMenu);
@@ -1576,6 +1575,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.setToSelectedFavoriteMenu(this.favorite.tmMenu);
             this.setToSelectedFavoriteMenu(this.favorite.fmeMenu);
             this.setToSelectedFavoriteMenu(this.favorite.sfeMenu);
+            this.setToSelectedFavoriteMenu(this.favorite.tcmMenu);
             // save on server
             let loginId = this.angularDataService.getUser().getUserData().loginId;
             let ldata = JSON.stringify(this.favorite);
@@ -2157,7 +2157,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     getTCMMenu() {
         let menu = this.getTemperatureControlledMaterial(this.vari[0]).megaMenu.menuItem;
-        return this.buildFavoritesMenu(menu, "TC");
+        return this.buildFavoritesMenu(menu, "TCM");
     }
 
     getMDMenu() {
@@ -5046,6 +5046,13 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.fmetype.fmetypelist",
                                         "parentName": "app.fmetype",
                                         "accessType": this.getMenuAccessMatch('FMEfrmFmeType')
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('FMEfrmNotificationTemplate1111'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.fmenotificationtemplate",
+                                        "parentName": "app.fmenotificationtemplate",
+                                        "accessType": this.getMenuAccessMatch('FMEfrmNotificationTemplate1111')
                                     }
                                 ]
                             }
@@ -5144,6 +5151,13 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.rsktype.rsktypelist",
                                         "parentName": "app.rsktype",
                                         "accessType": this.userData && this.userData.menuAccessMap.RSKfrmRskType1124 ? this.userData.menuAccessMap.RSKfrmRskType1124.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('RSKfrmNotificationTemplate1124'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.rskNotificationTemplate",
+                                        "parentName": "app.rskNotificationTemplate",
+                                        "accessType": this.getMenuAccessMatch('RSKfrmNotificationTemplate1124')
                                     }
                                 ]
                             }

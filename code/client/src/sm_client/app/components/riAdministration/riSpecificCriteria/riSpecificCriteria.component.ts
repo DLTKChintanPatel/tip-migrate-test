@@ -2,7 +2,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
-import {RiSpecificCriteriaDomain} from './riSpecificCriteria.domain';
+import {RiSpecificCriteriaCopyWizardData, RiSpecificCriteriaDomain} from './riSpecificCriteria.domain';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { RiSpecificCriteriaService } from './riSpecificCriteria.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -30,6 +30,7 @@ import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { SaveDeleteRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
 import { RiSpecCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecCriteriaRequestDTO.model';
 import { ValidateRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateRiSpecCritRequestDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 
 let inputElem = null;
 @Component({
@@ -373,9 +374,6 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     clearNewHeader() {
         this.domain.newHeaderObj = {};
-        if (this.domain.riSetup?.ignorePartRev == 'T') {
-            this.domain.newHeaderObj.partRevision = this.domain.riSetup.substPartRev;
-        }
     }
 
     openCopyCritResult() {
@@ -620,18 +618,39 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
      
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
-        if (rows && rows.length > 0 && rows[0]?.partNumber) {
-            if (this.findFormTarget == 'main') {
-                this.domain.record.partNumber = rows[0].partNumber;
-            } else if (this.findFormTarget == 'copyCriteria') {
-                this.domain.copyWizQuery.partNumber = rows[0].partNumber;
-            } else if (this.findFormTarget == 'newHeader') {
-                this.domain.newHeaderObj.partNumber = rows[0].partNumber;
-                if (this.domain.riSetup.ignorePartRev != 'T') {
-                    this.domain.newHeaderObj.partRevision = rows[0].partRevision;
-                }
-            }
+        if (this.findFormTarget == 'main') {
+            this.domain.record.partNumber = rows[0].partNumber;
+            this.domain.record.partRevision = this.getPartRevision(rows[0].partRevision);
+        } else if (this.findFormTarget == 'copyCriteria') {
+            this.domain.copyWizQuery.partNumber = rows[0].partNumber;
+        } else if (this.findFormTarget == 'newHeader') {
+            this.domain.newHeaderObj.partNumber = rows[0].partNumber;
+            this.domain.newHeaderObj.partRevision = this.getPartRevision(rows[0].partRevision);
         }
+    }
+
+    getPartRevision(partRevision: string): string {
+        return this.domain.riSetup.ignorePartRev == "T" || !partRevision?.trim()
+            ? this.domain.riSetup.substPartRev
+            : partRevision;
+    }
+
+    getPartDetail(critRecord: RiCriteria | RiSpecificCriteriaCopyWizardData): void {
+        if (!critRecord.partNumber) {
+            critRecord.partRevision = null;
+            return;
+        }
+        if (this.domain.riSetup.ignorePartRev == "T") {
+            critRecord.partRevision = this.domain.riSetup.substPartRev;
+            return;
+        }
+        const params: ItemMasterRequestDTO = {
+            "partNumber":   critRecord.partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.riSpecificCriteriaService.getItemMaster(params).subscribe(data => {
+            critRecord.partRevision = this.getPartRevision(data.itemMaster?.partRevision);
+        });
     }
 
     openCustomerFindForm () {

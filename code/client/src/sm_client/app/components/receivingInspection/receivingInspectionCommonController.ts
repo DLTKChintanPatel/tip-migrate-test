@@ -6,7 +6,7 @@ import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { TipQaUiElement, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
@@ -20,7 +20,6 @@ import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LocationCodeListRequestDTO } from '../../common/dataservice/dto/locationCodeListRequestDTO.model';
@@ -78,6 +77,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
     zoomElement: TipQaUiElement;
     zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
+    printOnlyCriteriaDisable: boolean = false;
 
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
@@ -292,7 +292,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 //todo
-                //this.updateRiSetup(this);
+                this.domain.updateRiSetup();
             };
         }
 
@@ -802,14 +802,14 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         return false;
     }
 
-    checkLeavingStateToSaveModifiedData (leavingState: string) {
+    checkStateToSaveModifiedData (leavingState: string, goingCheck?: boolean) {
         let tabs = [ "receivinginspectionidentification", "receivinginspectioncriteria", "nontraceableresult", "traceableresult" ];
         for( let i = 0 ; i < tabs.length; i++ ) {
             if(leavingState.includes(tabs[i])) {
-                return this.domain.recordIsEdited;;
+                return goingCheck ? false : this.domain.recordIsEdited;
             }
         }
-        return false;
+        return goingCheck ? this.domain.recordIsEdited : false;
     }
 
     subscribeRecordLockUpdate(record) {
@@ -975,8 +975,8 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 $log.info("leavingState=", transitionInfo.leavingState);
-                if(!this.domain.isInitiationStarted) {
-                    if (this.checkLeavingStateToSaveModifiedData(transitionInfo.leavingState)) {
+                if(!this.domain.isInitiationStarted || this.checkStateToSaveModifiedData(transitionInfo.goingToState, true)) {
+                    if (this.checkStateToSaveModifiedData(transitionInfo.leavingState, false)) {
                         doLogout = false;
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         this.openSaveCancelWarningModal();
@@ -1272,9 +1272,48 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         } else {
             this.detailedMeasurementDisable = false;
         }
+        this.setPrintOnlyCriteriaState();
     }
 
+    setPrintOnlyCriteriaState(): void {
+        let isIncludeInspectionCriteria: boolean = this.processReport.includeInspectionCriteria == true;
+        const reportOptionSelected: boolean = this.processReport?.reportOption == 'selectedCurRi';
+        let criteriaLoaded: boolean = this.domain.RICriteriaListData && this.domain.RICriteriaListData.length > 0;
+        const inspStatus = this.getInspStatus();
+        if (reportOptionSelected && isIncludeInspectionCriteria) {
+            if (inspStatus == 'W') {
+                if (criteriaLoaded && this.domain.previewCriteriaLoaded) {
+                    this.processReport.printOnlyCriteria = true;
+                    this.printOnlyCriteriaDisable = false;
+                } else {
+                    this.processReport.printOnlyCriteria = false;
+                    this.printOnlyCriteriaDisable = true;
+                }
+            } else if (inspStatus == 'C' || inspStatus == 'S') {
+                this.processReport.printOnlyCriteria = false;
+                this.printOnlyCriteriaDisable = false;
+            }
+            else {
+                this.processReport.printOnlyCriteria = false;
+                this.printOnlyCriteriaDisable = true;
+            }
+        } else {
+            this.processReport.printOnlyCriteria = false;
+            this.printOnlyCriteriaDisable = true;
+        }
+        this.printOnlyCriteriaChanged();
+    }
 
+    onReportOptionChange(): void {
+        this.setPrintOnlyCriteriaState();
+    }
+
+    printOnlyCriteriaChanged(): void {
+        if (this.processReport.printOnlyCriteria) {
+            this.processReport.includePurchasingDetail = false;
+            this.processReport.printBarcodeForEachSN = false;
+        }
+    }
 
     validateRequestData() {
         let isValid = true;
@@ -1331,13 +1370,14 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             params.risnList = [];
             params.risnList.push(this.domain.currentSelectedRI.risn);
         } else if (this.processReport.reportOption == "selectedRi") {
-            let selectedRows = this.domain.allSelectedListRows;
+            let selectedRows = this.domain.getAllSelectedListRows();
             params.risnList = selectedRows.map(item => item.risn);
         } else {
             params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
         }
         return params;
     }
+
 
     validateAssociatedSubTierSuppliers() {
         let partStatusRequestDTO = {
@@ -1439,7 +1479,7 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             params.riRecord.srcDateInserted = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.srcDateInserted);
         }
         params.validationNotRequired = true;
-        params.calculatedShelfLifeExpirationDate = dateToFrmtDate(new Date(params.calculatedShelfLifeExpirationDate));
+        params.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailedWithoutAmPm(params.calculatedShelfLifeExpirationDate);
         return firstValueFrom(this.receivingInspectionService.updateRiIdentificationRecord(params)).then(data => {
             if (data.message) {
                 return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
@@ -1594,14 +1634,20 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
     showEditClosedCommentModalAndInitiateAndSaveChanges() {
         if(this.getInspStatus() == 'C') {
             this.domain.dispatchEvent('SHOW_EDIT_CLOSED_COMMENT_MODAL');
-        } else if(this.domain.isInitiationStarted) {
+        }else if(this.domain.isInitiationStarted) {
             this.domain.dispatchEvent('START_RI_INITIATION');
         } else {
             this.saveChanges();
         }
     }
 
+    
     saveChanges() {
+        console.log('🔧 [DEBUG] saveChanges() called', {
+            isInitiationCompleting: this.domain.isInitiationCompleting,
+            isIdentificationTabEdited: this.domain.isIdentificationTabEdited,
+            timestamp: new Date().toISOString()
+        });
         let Promises = [];
         let preventCancelChanges = false;
         // this.domain.isResultsTabEdited removed. Saves on this tab will be processed by the dipatched event regardless.
@@ -1610,10 +1656,10 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             let params: RIIdentificationRecordDTO = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
             this.domain.suffixFocusId = '';
             this.saveFunction = this.saveChanges;
-            params.riRecord.dateInsp = dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
-            params.riRecord.dateCreated = dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
-            params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
-            params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+            params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateInsp);
+            params.riRecord.dateCreated = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateCreated);
+            params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(params.riRecord.srcDateInserted);
+            params.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailedWithoutAmPm(params.calculatedShelfLifeExpirationDate);
             if(this.domain.editClosedComment) {
                 params.editClosedComment = lodash.cloneDeep(this.domain.editClosedComment);
                 this.domain.editClosedComment = "";
@@ -1655,17 +1701,25 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
             });
             Promises.push(promise);
         }
+        console.log('🔧 [DEBUG] About to call Promise.all', {
+            promisesCount: Promises.length,
+            preventCancelChanges: preventCancelChanges,
+            isInitiationCompleting: this.domain.isInitiationCompleting
+        });
         Promise.all(Promises).then(results => {
             if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
                 setTimeout(()=>{
                     this.domain.cancelChanges();
                 }, 0);
             }
-            if (!preventCancelChanges) {
+            
+            // SURGICAL FIX: During initiation completion, always save criteria to enable auto-completion retry
+            if (this.domain.isInitiationCompleting || !preventCancelChanges) {
+                console.log('🔧 [Auto-Completion] Dispatching SAVE_RECEIVING_INSPECTION_CHANGES event');
                 this.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
-            }
+            } 
         });
-    }
+    } 
         // Validation part
 
     handleValidationErrors(message, isFromRiIdentificationSave?: any, lookUpValidation?: boolean) {

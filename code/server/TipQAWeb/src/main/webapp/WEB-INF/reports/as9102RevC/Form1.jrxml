@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Form1" pageWidth="752" pageHeight="554" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="a5c947d3-63ae-4f17-91dd-947d4d00550c">
+	<style name="DefaultFont" isDefault="true" fontName="Source Han Sans"/>
 	<parameter name="partNumber" class="java.lang.String" isForPrompting="false"/>
 	<parameter name="partDesc" class="java.lang.String"/>
 	<parameter name="serialNum" class="java.lang.String"/>
@@ -37,10 +38,10 @@
 		<band splitType="Stretch"/>
 	</background>
 	<pageHeader>
-		<band height="15" splitType="Prevent">
+		<band height="20" splitType="Prevent">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement x="0" y="0" width="752" height="15" uuid="87932141-18c0-45ff-8382-4b2673654047">
+				<reportElement x="0" y="0" width="752" height="20" uuid="87932141-18c0-45ff-8382-4b2673654047">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -88,7 +89,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{partNumber}]]></textFieldExpression>
@@ -102,7 +103,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 2. Part Name]]></text>
 			</staticText>
@@ -117,7 +118,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph firstLineIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{partDesc}]]></textFieldExpression>
@@ -131,7 +132,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 3. Serial Number]]></text>
 			</staticText>
@@ -146,7 +147,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{serialNum}]]></textFieldExpression>
@@ -160,7 +161,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 4. FAIR Identifier]]></text>
 			</staticText>
@@ -175,7 +176,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{sn}]]></textFieldExpression>
@@ -192,7 +193,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 5. Part Revision Level]]></text>
 			</staticText>
@@ -205,7 +206,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 6. Drawing Number]]></text>
 			</staticText>
@@ -218,7 +219,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 7. Drawing Revision Level]]></text>
 			</staticText>
@@ -231,7 +232,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 8. Additional Changes]]></text>
 			</staticText>
@@ -248,7 +249,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{partRevision}]]></textFieldExpression>
@@ -265,7 +266,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{drawingNumber}]]></textFieldExpression>
@@ -281,7 +282,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{drawingRev}]]></textFieldExpression>
@@ -297,7 +298,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{additionalChanges}]]></textFieldExpression>
@@ -314,7 +315,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 9. Manufacturing Process Reference]]></text>
 			</staticText>
@@ -327,7 +328,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 10. Organization Name]]></text>
 			</staticText>
@@ -340,7 +341,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 11. Supplier Code]]></text>
 			</staticText>
@@ -353,7 +354,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 12. Purchase Order Number]]></text>
 			</staticText>
@@ -370,7 +371,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{mfgProcessRef}]]></textFieldExpression>
@@ -386,7 +387,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{organizationName}]]></textFieldExpression>
@@ -402,7 +403,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{vNumber}]]></textFieldExpression>
@@ -418,7 +419,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{poNumber}]]></textFieldExpression>
@@ -434,7 +435,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[  13. Detail FAI]]></text>
 			</staticText>
@@ -450,7 +451,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[  Assembly FAI]]></text>
 			</staticText>
@@ -463,14 +464,14 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[  14. Full FAI]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="370" y="94" width="68" height="30" uuid="a46be36b-1932-4fa4-b3ce-18fb3c2f1d60"/>
 				<textElement verticalAlignment="Middle">
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Partial FAI]]></text>
 			</staticText>
@@ -483,7 +484,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[         Baseline Part Number (including revision level):]]></text>
 			</staticText>
@@ -496,7 +497,7 @@
 					<rightPen lineWidth="1.0"/>
 				</box>
 				<textElement>
-					<font isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[         Reason for Full / Partial FAI:]]></text>
 			</staticText>
@@ -563,7 +564,7 @@
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
 				<textElement>
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reason}]]></textFieldExpression>
@@ -651,7 +652,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ 22. FAIR Approved/Reviewed By]]></text>
 			</staticText>
@@ -789,7 +790,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{completedBy}]]></textFieldExpression>
 			</textField>
@@ -799,7 +800,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{completedByName}]]></textFieldExpression>
 			</textField>
@@ -815,7 +816,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reviewedBy}]]></textFieldExpression>
 			</textField>
@@ -824,7 +825,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reviewedByName}]]></textFieldExpression>
 			</textField>
@@ -851,7 +852,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement markup="html">
-					<font fontName="Source Han Sans"/>
+					<font size="10"/>
 					<paragraph leftIndent="2" spacingBefore="0" spacingAfter="0"/>
 				</textElement>
 				<textFieldExpression><![CDATA["<b>26. Comments:</b> " + $P{f1Comments}]]></textFieldExpression>

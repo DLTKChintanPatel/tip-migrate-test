@@ -474,15 +474,11 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         if (!exists) {
             this.angularDataService.updateSecGrpToApprRel(params).pipe(map(response => response.body )).subscribe(result => {
                 if (result.message) {
-                    if (result.message == "PLEASE_ENTER_VALID_APPROVAL_GROUP") {
-                        let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        if (this.oldRecord.gsecToApprGrpPk != 0) {
-                            this.loadSecGrpToApprRelationGridData();
-                        }
+                    this.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    if (this.oldRecord.gsecToApprGrpPk != 0) {
+                        this.loadSecGrpToApprRelationGridData();
                     } else {
-                        let warningMessage = result.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.setParamOnError();
                     }
                 } else {
                     if (this.multiSelectFindForm) {

@@ -251,7 +251,7 @@ export class TipUidFormComponent implements OnInit {
     }
 
     downloadLabel () {
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'generateUidLabel', fields: this.prepParamsForLabel()});
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'ri/generateUidLabel', fields: this.prepParamsForLabel()});
     }
 
     // constructDownloadForm () {
@@ -607,7 +607,11 @@ export class TipUidFormComponent implements OnInit {
     clickUidOkFunction() {
        // angular.element('#uidForm').modal('hide');
         hideModal('#uidForm');
-        parentScope.uidFormGridClickOK();
+        try{
+            parentScope.uidFormGridClickOK();
+        }catch{
+            $log.info('parentScope not found');  
+        }
     }
 
     openCustomerFindForm () {

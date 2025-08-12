@@ -13,6 +13,7 @@ import java.util.List;
  */
 public class DmDocumentListResultDTO extends BaseDTO {
     private List<DmDocumentResultDTO> resultList;
+    private Long totalCount;
 
     public DmDocumentListResultDTO() {
     }
@@ -23,5 +24,13 @@ public class DmDocumentListResultDTO extends BaseDTO {
 
     public void setResultList(List<DmDocumentResultDTO> resultList) {
         this.resultList = resultList;
+    }
+
+    public Long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
     }
 }
