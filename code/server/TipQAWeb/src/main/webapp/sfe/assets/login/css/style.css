@@ -1,3 +1,7 @@
+/* CSS Version: v20250812_114545 - Red Login Button Deployment */
+/* Last Updated: Tue Aug 12 11:45:45 CDT 2025 */
+/* Cache Buster: ?v=20250812_114545 */
+
 html {
     width: 100%;
     height: 100%;
@@ -104,6 +108,17 @@ body {
     color: white;
     text-decoration: none;
     margin-bottom: 30px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.login-wrapper .signin-btn:hover {
+    background: #c7342a;
+}
+
+.login-wrapper .signin-btn:active {
+    background: #b02e25;
 }
 
 .login-wrapper .forgot-link {
