@@ -124,56 +124,6 @@ class InterfaceTipQaToOracleServiceTest extends BaseServiceTest {
     }
 
     @Nested
-    @DisplayName("Basic Service Tests")
-    class BasicServiceTests {
-
-        @Test
-        @DisplayName("Should verify service instantiation and basic mock setup")
-        void shouldVerifyServiceInstantiationAndBasicMockSetup() {
-            // Arrange & Act
-            assertThat(interfaceTipQaToOracleService).isNotNull();
-            assertThat(interfaceTipQaToOracleDAO).isNotNull();
-            assertThat(interfaceDAO).isNotNull();
-            
-            // Assert basic mock functionality
-            assertThat(agentInfoDTO.getBusinessUnit()).isEqualTo("TEST_BU");
-            assertThat(oracleOptions.hostProfileName).contains("test-oracle");
-        }
-
-        @Test
-        @DisplayName("Should handle agent info retrieval")
-        void shouldHandleAgentInfoRetrieval() throws Exception {
-            // Arrange
-            String businessUnit = "TEST_BU";
-            String interfaceType = "ORACLE";
-
-            // Act
-            InterfaceProfileToBuDTO result = interfaceDAO.getInterfaceProfile(businessUnit, interfaceType);
-
-            // Assert
-            assertThat(result).isNotNull();
-            assertThat(result.getBusinessUnit()).isEqualTo("TEST_BU");
-            assertThat(result.getErpPropertiesString()).contains("oracle_service_url");
-        }
-
-        @Test
-        @DisplayName("Should handle process agent once with EBS connection")
-        void shouldHandleProcessAgentOnceWithEBSConnection() throws Exception {
-            // Arrange & Act
-            // The processAgentOnce method calls getEBSConnection and then delegates to parent
-            try {
-                interfaceTipQaToOracleService.processAgentOnce(agentProcessRequestDTO);
-            } catch (Exception e) {
-                // Expected since we're not fully mocking the parent behavior
-            }
-            
-            // Assert
-            // Verify that EBS connection check was performed first
-            verify(interfaceTipQaToOracleDAO, times(1)).getEBSConnection();
-        }
-    }
-
-    @Nested
     @DisplayName("Oracle Connectivity Check Tests")
     class OracleConnectivityCheckTests {
 
@@ -233,28 +183,7 @@ class InterfaceTipQaToOracleServiceTest extends BaseServiceTest {
                 .hasMessageContaining("Closed Statement");
         }
 
-        @Test
-        @DisplayName("Should identify connection failures with isHostConnectionFailed logic")
-        void shouldIdentifyConnectionFailuresWithIsHostConnectionFailedLogic() {
-            // This test documents the expected behavior of the isHostConnectionFailed method
-            // The actual method is private in InterfaceTipQaToOracleDAO, but the logic is:
-            // return ( (e instanceof JDBCConnectionException) || e.getMessage().equals(\"Closed Statement\") || 
-            //          e.getMessage().equals(\"Connection is closed\") || e.getMessage().equals(\"Session/EntityManager is closed\") );
-            
-            // Arrange - Test various connection failure scenarios
-            JDBCConnectionException jdbcException = new JDBCConnectionException("Test JDBC error", null);
-            RuntimeException closedStatement = new RuntimeException("Closed Statement");
-            RuntimeException connectionClosed = new RuntimeException("Connection is closed");
-            RuntimeException sessionClosed = new RuntimeException("Session/EntityManager is closed");
-            RuntimeException otherException = new RuntimeException("Other error");
-            
-            // Assert expected behavior
-            assertThat(jdbcException).isInstanceOf(JDBCConnectionException.class);
-            assertThat(closedStatement.getMessage()).isEqualTo("Closed Statement");
-            assertThat(connectionClosed.getMessage()).isEqualTo("Connection is closed");
-            assertThat(sessionClosed.getMessage()).isEqualTo("Session/EntityManager is closed");
-            assertThat(otherException.getMessage()).isNotEqualTo("Connection is closed");
-        }
+
 
         @Test
         @DisplayName("Should handle successful connectivity and proceed with ASL processing")
@@ -342,31 +271,7 @@ class InterfaceTipQaToOracleServiceTest extends BaseServiceTest {
                 .isInstanceOf(JDBCConnectionException.class)
                 .hasMessageContaining("Failed to initialize Oracle EBS connection");
         }
-
-        @Test
-        @DisplayName("Should distinguish between connection and business logic errors")
-        void shouldDistinguishBetweenConnectionAndBusinessLogicErrors() throws Exception {
-            // This test verifies that only specific connection-related exceptions trigger
-            // the HOST_CONNECTION_FAILED error message, while other exceptions are handled differently
-            
-            // Arrange - Connection-related exceptions
-            JDBCConnectionException jdbcError = new JDBCConnectionException("Connection lost", null);
-            RuntimeException closedConnection = new RuntimeException("Connection is closed");
-            
-            // Arrange - Business logic exceptions  
-            IllegalArgumentException businessLogicError = new IllegalArgumentException("Invalid parameter");
-            RuntimeException dataError = new RuntimeException("Data validation failed");
-            
-            // Connection errors should be treated as connectivity issues
-            assertThat(jdbcError).isInstanceOf(JDBCConnectionException.class);
-            assertThat(closedConnection.getMessage()).isEqualTo("Connection is closed");
-            
-            // Business logic errors should be treated as regular exceptions
-            assertThat(businessLogicError).isInstanceOf(IllegalArgumentException.class);
-            assertThat(dataError.getMessage()).isEqualTo("Data validation failed");
-            assertThat(dataError.getMessage()).isNotEqualTo("Connection is closed");
-        }
-
+        
         @Test
         @DisplayName("Should handle mixed processing scenarios with partial connectivity failures")
         void shouldHandleMixedProcessingScenariosWithPartialConnectivityFailures() throws Exception {

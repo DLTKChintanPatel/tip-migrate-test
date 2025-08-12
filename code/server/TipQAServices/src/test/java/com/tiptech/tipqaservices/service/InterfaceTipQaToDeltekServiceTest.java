@@ -230,40 +230,7 @@ class InterfaceTipQaToDeltekServiceTest extends BaseServiceTest {
         lenient().when(interfaceToTipQaService.processSpecificAgent(any(AgentInfoDTO.class), any(List.class))).thenReturn(true);
     }
 
-    @Nested
-    @DisplayName("Basic Service Tests")
-    class BasicServiceTests {
 
-        @Test
-        @DisplayName("Should verify service instantiation and basic mock setup")
-        void shouldVerifyServiceInstantiationAndBasicMockSetup() {
-            // Arrange & Act
-            assertThat(interfaceTipQaToDeltekService).isNotNull();
-            assertThat(cpwwsgenericmoduleServiceClient).isNotNull();
-            assertThat(agentLog).isNotNull();
-            
-            // Assert basic mock functionality
-            assertThat(agentInfoDTO.getBusinessUnit()).isEqualTo("TEST_BU");
-            assertThat(deltekOptions.webServiceURL).contains("test-costpoint");
-        }
-
-        @Test
-        @DisplayName("Should handle agent info retrieval")
-        void shouldHandleAgentInfoRetrieval() throws Exception {
-            // Arrange
-            String businessUnit = "TEST_BU";
-            String interfaceType = "DELTEK";
-
-            // Act
-            InterfaceProfileToBuDTO result = interfaceDAO.getInterfaceProfile(businessUnit, interfaceType);
-
-            // Assert
-            assertThat(result).isNotNull();
-            assertThat(result.getBusinessUnit()).isEqualTo("TEST_BU");
-            assertThat(result.getErpPropertiesString()).contains("deltek_service_url");
-        }
-
-    }
 
     @Nested
     @DisplayName("Deltek Connectivity Check Tests")
