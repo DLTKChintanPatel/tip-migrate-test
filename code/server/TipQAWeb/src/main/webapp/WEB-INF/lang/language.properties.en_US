@@ -12350,3 +12350,4 @@ NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA=No required custom data cal
 NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL=No required custom data calculation exists for this Criteria. Record cannot be marked as Ready for Approval
 PRINT_ONLY_CRITERIA = Print Criteria Only
 PART_NUMBER_ECR_TYPES=Part Number (ECR Types Only)
+THE_RECEIVER_TRACEABILITY_DOES_NOT_MATCH_WITH_LINKED_SI_TRACEABILITY_WARN=The Receiver Traceability does not match the Traceability from the linked Source Inspection. Do you wish to continue?
