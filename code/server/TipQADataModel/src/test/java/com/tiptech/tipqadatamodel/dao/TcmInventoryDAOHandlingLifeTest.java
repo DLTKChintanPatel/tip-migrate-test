@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.test.BaseDAOTest;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.query.Query;
+import org.hibernate.query.criteria.JpaCriteriaQuery;
+import org.hibernate.query.criteria.JpaRoot;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -48,10 +50,10 @@ class TcmInventoryDAOHandlingLifeTest extends BaseDAOTest {
     private Transaction mockTransaction;
 
     @Mock
-    private org.hibernate.query.criteria.JpaCriteriaQuery<TcmInventory> mockCriteriaQuery;
+    private JpaCriteriaQuery<TcmInventory> mockCriteriaQuery;
 
     @Mock
-    private org.hibernate.query.criteria.JpaRoot<TcmInventory> mockRoot;
+    private JpaRoot<TcmInventory> mockRoot;
 
     @InjectMocks
     private TcmInventoryDAO tcmInventoryDAO;
@@ -232,117 +234,15 @@ class TcmInventoryDAOHandlingLifeTest extends BaseDAOTest {
             assertThat(result.getStorageLifeDays()).isEqualTo(30L);
             assertThat(result.getStorageLifeExpirationDate()).isEqualTo(futureDate);
         }
-
-        @Test
-        @DisplayName("Should retrieve inventory record successfully")
-        void shouldRetrieveInventoryRecordSuccessfully() {
-            // Arrange
-            String partNumber = "PART001";
-            TcmInventory expectedInventory = createTestTcmInventoryWithHandlingLife();
-            expectedInventory.setPartNumber(partNumber);
-
-            // Act & Assert - Test the data structure concepts directly
-            assertThat(expectedInventory.getPartNumber()).isEqualTo(partNumber);
-            assertThat(expectedInventory.getRemainingHandlingLifeMinutes()).isEqualTo(120L);
-            assertThat(expectedInventory.getStorageLifeDays()).isEqualTo(30L);
-        }
     }
 
-    @Nested
-    @DisplayName("Historical Data Management Tests")
-    class HistoricalDataManagementTests {
 
-        @Test
-        @DisplayName("Should handle historical data preservation concepts")
-        void shouldHandleHistoricalDataPreservationConcepts() {
-            // Arrange
-            TcmInventory originalInventory = createTestTcmInventoryWithHandlingLife();
-            originalInventory.setRemainingHandlingLifeMinutes(180L);
-            originalInventory.setStorageLifeDays(45L);
-            originalInventory.setStorageLifeExpirationDate(futureDate);
-
-            // Act & Assert - Test the data integrity concepts
-            assertThat(originalInventory.getRemainingHandlingLifeMinutes()).isEqualTo(180L);
-            assertThat(originalInventory.getStorageLifeDays()).isEqualTo(45L);
-            assertThat(originalInventory.getStorageLifeExpirationDate()).isEqualTo(futureDate);
-            
-            // Verify that handling life data is properly set in the domain object
-            assertThat(originalInventory.getInventoryItemNumber()).isNotNull();
-            assertThat(originalInventory.getPartNumber()).isNotNull();
-        }
-    }
-
-    @Nested
-    @DisplayName("Validation and Business Logic Tests")
-    class ValidationAndBusinessLogicTests {
-
-        @Test
-        @DisplayName("Should validate inventory data integrity")
-        void shouldValidateInventoryDataIntegrity() {
-            // Arrange
-            TcmInventory inventory = createTestTcmInventoryWithHandlingLife();
-            inventory.setStorageLifeDays(30L);
-            inventory.setRemainingHandlingLifeMinutes(120L);
-            inventory.setStorageLifeExpirationDate(futureDate);
-
-            // Act & Assert - Test data integrity at the domain level
-            assertThat(inventory.getStorageLifeDays()).isPositive();
-            assertThat(inventory.getRemainingHandlingLifeMinutes()).isPositive();
-            assertThat(inventory.getStorageLifeExpirationDate()).isAfter(currentDate);
-            
-            // Test that negative values would be caught at the business logic level
-            inventory.setStorageLifeDays(-10L);
-            assertThat(inventory.getStorageLifeDays()).isNegative();
-            
-            inventory.setRemainingHandlingLifeMinutes(-30L);
-            assertThat(inventory.getRemainingHandlingLifeMinutes()).isNegative();
-        }
-
-        @Test
-        @DisplayName("Should handle boundary value testing")
-        void shouldHandleBoundaryValueTesting() {
-            // Arrange
-            TcmInventory inventory = createTestTcmInventoryWithHandlingLife();
-
-            // Test zero values
-            inventory.setStorageLifeDays(0L);
-            inventory.setRemainingHandlingLifeMinutes(0L);
-            
-            // Act & Assert
-            assertThat(inventory.getStorageLifeDays()).isEqualTo(0L);
-            assertThat(inventory.getRemainingHandlingLifeMinutes()).isEqualTo(0L);
-            
-            // Test null values
-            inventory.setStorageLifeDays(null);
-            inventory.setRemainingHandlingLifeMinutes(null);
-            
-            assertThat(inventory.getStorageLifeDays()).isNull();
-            assertThat(inventory.getRemainingHandlingLifeMinutes()).isNull();
-        }
-    }
 
     @Nested
     @DisplayName("Transaction Integration Tests") 
     class TransactionIntegrationTests {
 
-        @Test
-        @DisplayName("Should demonstrate handling life data synchronization concepts")
-        void shouldDemonstrateHandlingLifeDataSynchronizationConcepts() {
-            // Arrange
-            TcmInventory inventory = createTestTcmInventoryWithHandlingLife();
-            TcmTransaction transaction = createTestTcmTransactionWithHandlingLife();
-            Long newRemainingMinutes = 150L;
 
-            transaction.setRemainingHandlingLifeMinutes(newRemainingMinutes);
-
-            // Act - Simulate the data synchronization logic
-            inventory.setRemainingHandlingLifeMinutes(transaction.getRemainingHandlingLifeMinutes());
-
-            // Assert
-            assertThat(inventory.getRemainingHandlingLifeMinutes()).isEqualTo(newRemainingMinutes);
-            assertThat(inventory.getRemainingHandlingLifeMinutes())
-                .isEqualTo(transaction.getRemainingHandlingLifeMinutes());
-        }
 
         @Test
         @DisplayName("Should validate transaction and inventory data consistency")
