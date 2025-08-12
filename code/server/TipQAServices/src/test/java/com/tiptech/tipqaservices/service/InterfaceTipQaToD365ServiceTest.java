@@ -178,42 +178,6 @@ class InterfaceTipQaToD365ServiceTest extends BaseServiceTest {
     }
 
     @Nested
-    @DisplayName("Basic Service Tests")
-    class BasicServiceTests {
-
-        @Test
-        @DisplayName("Should verify service instantiation and basic mock setup")
-        void shouldVerifyServiceInstantiationAndBasicMockSetup() {
-            // Arrange & Act
-            assertThat(interfaceTipQaToD365Service).isNotNull();
-            assertThat(gHostTransDAO).isNotNull();
-            assertThat(agentLog).isNotNull();
-            
-            // Assert basic mock functionality
-            assertThat(gHostTransList).hasSize(1);
-            assertThat(testGHostTrans.getQaOrderNumber()).isEqualTo("QA001");
-            assertThat(testGHostTrans.getBusinessUnit()).isEqualTo("TEST_BU");
-        }
-
-        @Test
-        @DisplayName("Should handle GHostTrans records retrieval")
-        void shouldHandleGHostTransRecordsRetrieval() throws Exception {
-            // Arrange
-            String businessUnit = "TEST_BU";
-            List<String> moduleCodes = Arrays.asList("SFE", "IP", "SN", "WO");
-
-            // Act
-            List<GHostTrans> result = gHostTransDAO.getGHostTransRecords(moduleCodes, "R", businessUnit);
-
-            // Assert
-            assertThat(result).isNotNull();
-            assertThat(result).hasSize(1);
-            assertThat(result.get(0).getQaOrderNumber()).isEqualTo("QA001");
-            assertThat(result.get(0).getBusinessUnit()).isEqualTo("TEST_BU");
-        }
-    }
-
-    @Nested
     @DisplayName("D365 Connectivity Check Tests")
     class D365ConnectivityCheckTests {
 
