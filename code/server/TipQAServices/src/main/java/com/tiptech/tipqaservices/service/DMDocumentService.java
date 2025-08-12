@@ -1469,6 +1469,12 @@ public class DMDocumentService {
                 saveDocument.setDocTitle(temp.getFilename());
             }
             PropertyHelper.copyProperties(req.getDmDocument(), saveDocument, PropertyHelper.getNullPropertyNames(req.getDmDocument()));
+            
+            // This ensures mass uploaded documents inherit template capability from their DM Type
+            if("T".equals(dmType.getUseAsFillInTemplate())){
+                saveDocument.setIsFillInTemplate("T");
+            }
+            
             saveDocument.setFilename(temp.getFilename());
             saveDocument.setDateModified(dateUtils.getCurrentUTCDate());
             saveDocument.setDateCreate(dateUtils.getCurrentUTCDate());
