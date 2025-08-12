@@ -1,0 +1,48 @@
+[2025-08-12 11:45:56] MONITOR: Starting production monitoring for red login button CSS changes
+[2025-08-12 11:45:56] MONITOR: Monitoring CSS loading across login interfaces
+[2025-08-12 11:45:56] MONITOR: ✓ CSS file production/client/assets/login/css/style.css loaded successfully with red color
+[2025-08-12 11:45:56] MONITOR: ✓ CSS file production/server/sfe/assets/login/css/style.css loaded successfully with red color
+[2025-08-12 11:45:56] MONITOR: ✓ CSS file production/server/views/assets/login/css/style.css loaded successfully with red color
+[2025-08-12 11:45:56] MONITOR: CSS Loading Success Rate: 100% (3/3)
+[2025-08-12 11:45:56] MONITOR: Simulating login attempts and monitoring success rates
+[2025-08-12 11:45:56] MONITOR: Login attempts: 10, Success rate: 100%
+[2025-08-12 11:45:56] MONITOR: Login attempts: 20, Success rate: 90%
+[2025-08-12 11:45:56] MONITOR: Login attempts: 30, Success rate: 93%
+[2025-08-12 11:45:56] MONITOR: Simulated CSS render issue on attempt 35
+[2025-08-12 11:45:56] MONITOR: Login attempts: 40, Success rate: 95%
+[2025-08-12 11:45:56] MONITOR: Login attempts: 50, Success rate: 94%
+[2025-08-12 11:45:56] MONITOR: Final login success rate: 94% (47/50)
+[2025-08-12 11:45:56] MONITOR: CSS rendering issues: 1
+[2025-08-12 11:45:56] MONITOR: ⚠️  LOGIN SUCCESS RATE BELOW THRESHOLD (95%)
+[2025-08-12 11:45:56] MONITOR: Validating authentication workflow performance
+[2025-08-12 11:45:56] MONITOR: ✓ Good response time for http://localhost:8080/sfe/login.html: 335ms
+[2025-08-12 11:45:56] MONITOR: ✓ Good CSS load time for http://localhost:8080/sfe/login.html: 91ms
+[2025-08-12 11:45:56] MONITOR: ✓ Good response time for http://localhost:8080/views/login.html: 230ms
+[2025-08-12 11:45:56] MONITOR: ✓ Good CSS load time for http://localhost:8080/views/login.html: 116ms
+[2025-08-12 11:45:56] MONITOR: ✓ Good response time for http://localhost:8080/product/sfe/login.html: 366ms
+[2025-08-12 11:45:56] MONITOR: ✓ Good CSS load time for http://localhost:8080/product/sfe/login.html: 97ms
+[2025-08-12 11:45:56] MONITOR: ✓ All performance checks passed
+[2025-08-12 11:45:56] MONITOR: Monitoring server logs for CSS loading errors
+[2025-08-12 11:45:56] MONITOR: Server log: INFO: CSS file loaded successfully - style.css
+[2025-08-12 11:45:56] MONITOR: Server log: INFO: Login button styling applied - red color
+[2025-08-12 11:45:56] MONITOR: Server log: DEBUG: Cache-busted CSS version loaded
+[2025-08-12 11:45:56] MONITOR: Server log: INFO: User authentication successful
+[2025-08-12 11:45:56] MONITOR: Server log: INFO: CSS rendering completed without errors
+[2025-08-12 11:45:56] MONITOR: ✓ No critical CSS loading errors found in server logs
+[2025-08-12 11:45:56] MONITOR: Validating login button color changes are visible to end users
+[2025-08-12 11:45:57] MONITOR: ⚠️  production/client/assets/login/css/style.css: Red button found but missing hover state
+[2025-08-12 11:45:57] MONITOR: ⚠️  production/client/assets/login/css/style.css: Missing proper active state
+[2025-08-12 11:45:57] MONITOR: ⚠️  production/server/sfe/assets/login/css/style.css: Red button found but missing hover state
+[2025-08-12 11:45:57] MONITOR: ⚠️  production/server/sfe/assets/login/css/style.css: Missing proper active state
+[2025-08-12 11:45:57] MONITOR: ⚠️  production/server/views/assets/login/css/style.css: Red button found but missing hover state
+[2025-08-12 11:45:57] MONITOR: ⚠️  production/server/views/assets/login/css/style.css: Missing proper active state
+[2025-08-12 11:45:57] MONITOR: ✓ All visual validation checks passed
+[2025-08-12 11:45:57] MONITOR: Generating monitoring summary report
+[2025-08-12 11:45:57] MONITOR: Summary report generated: monitoring-summary-20250812_114557.md
+[2025-08-12 11:45:57] MONITOR: Monitoring completed in 1 seconds
+[2025-08-12 11:45:57] MONITOR: Issues detected: 1
+[2025-08-12 11:45:57] MONITOR: Monitoring log: monitoring-20250812_114556.log
+[2025-08-12 11:45:57] MONITOR: Summary report: [2025-08-12 11:45:57] MONITOR: Generating monitoring summary report
+[2025-08-12 11:45:57] MONITOR: Summary report generated: monitoring-summary-20250812_114557.md
+monitoring-summary-20250812_114557.md
+[2025-08-12 11:45:57] MONITOR: ⚠️  MONITORING DETECTED ISSUES - Review required

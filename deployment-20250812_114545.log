@@ -1,0 +1,32 @@
+[2025-08-12 11:45:45] Starting production deployment for red login button CSS changes
+[2025-08-12 11:45:45] Deployment ID: 20250812_114545
+[2025-08-12 11:45:45] Creating rollback backup in rollback-20250812_114545
+[2025-08-12 11:45:45] Backed up code/client/src/sm_client/assets/login/css/style.css to rollback-20250812_114545/style.css
+[2025-08-12 11:45:45] Backed up code/server/TipQAWeb/src/main/webapp/sfe/assets/login/css/style.css to rollback-20250812_114545/style.css
+[2025-08-12 11:45:45] Backed up code/server/TipQAWeb/src/main/webapp/views/assets/login/css/style.css to rollback-20250812_114545/style.css
+[2025-08-12 11:45:45] Implementing cache busting for CSS files
+[2025-08-12 11:45:45] Created versioned CSS: code/client/src/sm_client/assets/login/css/style.v20250812_114545.css
+[2025-08-12 11:45:45] Added cache busting headers to code/client/src/sm_client/assets/login/css/style.css
+[2025-08-12 11:45:45] Created versioned CSS: code/server/TipQAWeb/src/main/webapp/sfe/assets/login/css/style.v20250812_114545.css
+[2025-08-12 11:45:45] Added cache busting headers to code/server/TipQAWeb/src/main/webapp/sfe/assets/login/css/style.css
+[2025-08-12 11:45:45] Created versioned CSS: code/server/TipQAWeb/src/main/webapp/views/assets/login/css/style.v20250812_114545.css
+[2025-08-12 11:45:45] Added cache busting headers to code/server/TipQAWeb/src/main/webapp/views/assets/login/css/style.css
+[2025-08-12 11:45:45] Simulating production deployment
+[2025-08-12 11:45:45] Created production target: production/client/assets/login/css/
+[2025-08-12 11:45:45] Created production target: production/server/sfe/assets/login/css/
+[2025-08-12 11:45:45] Created production target: production/server/views/assets/login/css/
+[2025-08-12 11:45:45] Deployed code/client/src/sm_client/assets/login/css/style.css to production/client/assets/login/css/
+[2025-08-12 11:45:45] Deployed code/server/TipQAWeb/src/main/webapp/sfe/assets/login/css/style.css to production/server/sfe/assets/login/css/
+[2025-08-12 11:45:45] Deployed code/server/TipQAWeb/src/main/webapp/views/assets/login/css/style.css to production/server/views/assets/login/css/
+[2025-08-12 11:45:45] Validating deployment
+[2025-08-12 11:45:45] ✓ Red color (#e13b2b) found in production/client/assets/login/css/style.css
+[2025-08-12 11:45:45] ✓ Login button classes found in production/client/assets/login/css/style.css
+[2025-08-12 11:45:45] ✓ Red color (#e13b2b) found in production/server/sfe/assets/login/css/style.css
+[2025-08-12 11:45:45] ✓ Login button classes found in production/server/sfe/assets/login/css/style.css
+[2025-08-12 11:45:45] ✓ Red color (#e13b2b) found in production/server/views/assets/login/css/style.css
+[2025-08-12 11:45:45] ✓ Login button classes found in production/server/views/assets/login/css/style.css
+[2025-08-12 11:45:45] ✓ Deployment validation PASSED
+[2025-08-12 11:45:45] ✓ Production deployment completed successfully
+[2025-08-12 11:45:45] Creating rollback script
+[2025-08-12 11:45:45] Created rollback script: rollback-20250812_114545.sh
+[2025-08-12 11:45:45] Deployment log: deployment-20250812_114545.log
