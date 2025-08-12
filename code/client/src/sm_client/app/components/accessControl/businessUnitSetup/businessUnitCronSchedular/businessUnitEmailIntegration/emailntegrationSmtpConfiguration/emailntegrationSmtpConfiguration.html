@@ -27,20 +27,6 @@
                 </span>
             </div>
         </div>
-        <!-- <div class="row margin-btn-rows">
-
-            <div class="col-sm-2 col-md-2" style="text-align:right; padding-top:8px">
-                <label class="wrap-lablel" style="width:170px;"
-                    attr.title="{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}">{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}</label>
-            </div>
-            <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                <input id='emailntegrationSmtpConfiguration1' type="text" validate-number class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
-                (focus)="helpModalListener(vari[0].PURGE_SENT_RECORDS_OLDER_THAN, 'PURGE_SENT_RECORDS_OLDER_THAN')" ></div>
-            </div>
-            <div class="col-sm-1 col-md-1" style="padding-left: 0; padding-top:8px">
-                <label class="wrap-lablel" style="width:170px;">{{vari[0].DAYS}}</label>
-            </div>
-        </div> -->
         <div class="row margin-btn-rows">
             <div class="col-md-2">
                 <label
@@ -75,9 +61,11 @@
                             <label style="float:right">{{vari[0].SMTP_SERVER}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input id="smtpServer" type="input" class="form-control" [disabled]="screenIsViewOnly"
+                            <select id="smtpServer" class="form-control" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPServer" (ngModelChange)="valueChanged()"
-                                (focus)="helpModalListener(vari[0].SMTP_SERVER, 'SMTP_SERVER', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:4')"/>
+                                (focus)="helpModalListener(vari[0].SMTP_SERVER, 'SMTP_SERVER', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:3')">
+                                <option *ngFor="let select of smtpServers" value="{{select}}">{{select}}</option>
+                            </select>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -92,20 +80,32 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-3"></div>
-                        <div class="col-md-3 col-sm-3">
+                        <div class="col-md-2 col-sm-2">
                             <label>{{vari[0].USE_TLS}}</label>
                             <input id="smtpUseTLS" type="checkbox" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPUseTLS" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].USE_TLS, 'USE_TLS', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:6')">
                         </div>
-                        <div class="col-md-4 col-sm-4">
+                        <div class="col-md-3 col-sm-3" style="margin-left:-25px">
                             <label>{{vari[0].USE_SMTP_AUTHENTICATION}}</label>
                             <input id="smtpUseAuth" type="checkbox" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPUserAuth" tipTrueFalseValue trueValue="T" falseValue="F"
                                 (ngModelChange)="valueChanged()" (focus)="helpModalListener(vari[0].USE_SMTP_AUTHENTICATION, 'USE_SMTP_AUTHENTICATION', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:7')">
                         </div>
+                        <div class="col-md-4 col-sm-4">
+                            <div class="col-md-3" style="text-align:right; padding-top:8px">
+                                <label class="wrap-lablel" attr.title="{{vari[0].AUTH_METHOD}}">{{vari[0].AUTH_METHOD}}</label>
+                            </div>
+                            <div class="col-md-9">
+                                <select id="authMethod" style="margin-left:20px" class="form-control" [disabled]="screenIsViewOnly"
+                                    [(ngModel)]="TEmailOptions.AuthMethod" (ngModelChange)="valueChanged()"
+                                    (focus)="helpModalListener(vari[0].AUTH_METHOD, 'AUTH_METHOD', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db39f451:3')">
+                                    <option *ngFor="let select of authMethods" value="{{select}}">{{select}}</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
-                    <div class="row margin-btn-rows">
+                    <div class="row margin-btn-rows" *ngIf="isBasicAuth()">
                         <div class="col-md-3 col-sm-5 col-xs-3">
                             <label style="float:right">{{vari[0].USERNAME}}</label>
                         </div>
@@ -115,7 +115,7 @@
                                 (focus)="helpModalListener(vari[0].USERNAME, 'USERNAME', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:8')"/>
                         </div>
                     </div>
-                    <div class="row margin-btn-rows">
+                    <div class="row margin-btn-rows" *ngIf="isBasicAuth()">
                         <div class="col-md-3 col-sm-5 col-xs-3">
                             <label style="float:right">{{vari[0].PASSWORD}}</label>
                         </div>
@@ -123,6 +123,48 @@
                             <input id="smtpPassword" type="password" class="form-control" [(ngModel)]="TEmailOptions.SMTPPwd"
                                 [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()"
                                 (focus)="helpModalListener(vari[0].PASSWORD, 'Password', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:9')"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" *ngIf="isOAuth()">
+                        <div class="col-md-3 col-sm-5 col-xs-3">
+                            <label style="float:right">{{vari[0].CLIENT_ID}}</label>
+                        </div>
+                        <div class="col-md-5 col-sm-6">
+                            <input id="smtpClientId" type="input" class="form-control" [disabled]="screenIsViewOnly"
+                                [(ngModel)]="TEmailOptions.ClientId" (ngModelChange)="valueChanged()"
+                                (focus)="helpModalListener(vari[0].CLIENT_ID, 'CLIENT_ID', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:8')"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" *ngIf="isOAuth()">
+                        <div class="col-md-3 col-sm-5 col-xs-3">
+                            <label style="float:right">{{vari[0].CLIENT_SECRET}}</label>
+                        </div>
+                        <div class="col-md-5 col-sm-6">
+                            <input id="smtpClientSecret" type="password" class="form-control" [disabled]="screenIsViewOnly"
+                                [(ngModel)]="TEmailOptions.ClientSecret" (ngModelChange)="valueChanged()"
+                                (focus)="helpModalListener(vari[0].CLIENT_SECRET, 'CLIENT_SECRET', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:8')"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" *ngIf="isOAuth() && isOutlookServer()">
+                        <div class="col-md-3 col-sm-5 col-xs-3">
+                            <label style="float:right">{{vari[0].TENANT_ID}}</label>
+                        </div>
+                        <div class="col-md-5 col-sm-6">
+                            <input id="smtpTenantId" type="input" class="form-control" [disabled]="screenIsViewOnly"
+                                [(ngModel)]="TEmailOptions.TenantId" (ngModelChange)="valueChanged()"
+                                (focus)="helpModalListener(vari[0].TENANT_ID, 'TENANT_ID', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:8')"/>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows" *ngIf="isOAuth()">
+                        <div class="col-md-3 col-sm-5 col-xs-3"></div>
+                        <div class="col-md-5 col-sm-6">
+                            <button id="authorizeOAuthButton" type="button" class="btn btn-primary" [disabled]="screenIsViewOnly || !isOAuthConfigValid()"
+                                attr.title="Test and Authorize OAuth Configuration" (click)="authorizeOAuth()">
+                                Test & Authorize OAuth
+                            </button>
+                            <div *ngIf="oAuthStatus" class="alert alert-info" style="margin-top: 10px;">
+                                {{oAuthStatus}}
+                            </div>
                         </div>
                     </div>
                 </fieldset>

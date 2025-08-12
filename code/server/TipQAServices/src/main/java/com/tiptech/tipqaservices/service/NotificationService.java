@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
+import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import org.apache.commons.exec.LogOutputStream;
 import org.apache.commons.validator.EmailValidator;
 import org.apache.logging.log4j.LogManager;
@@ -121,6 +122,9 @@ public class NotificationService {
 
     @Autowired
     EmailMsgWebDAO emailMsgWebDAO;
+    
+    @Autowired
+    OAuthSmtpEmailService oAuthSmtpEmailService;
     
     public final long RETRY_LIMIT = 3;
     
@@ -375,11 +379,7 @@ public class NotificationService {
         return session;
     }
     
-    public static String testSmtpConnection(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
-        return testSmtpConnection(smtpHost, smtpPort, smtpUserName, smtpPassword, true, true);
-    }
-    
-    public static String testSmtpConnection(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword, boolean userAuth, boolean useTls) {
+    public static String testSmtpConnection(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword, boolean userAuth, boolean useTls, String clientId, String clientSecret, String tenantId) {
         Session session = createEmailSession(smtpHost, smtpPort, smtpUserName, smtpPassword, userAuth, useTls);
         String statusMessage = "CONNECTION_SUCCESS";
         try {
@@ -398,6 +398,66 @@ public class NotificationService {
             logger.error(ex);
         }
         return statusMessage;
+    }
+    
+    /**
+     * Tests SMTP connection with OAuth or Basic authentication support
+     * @param request SMTP connection test request containing all necessary parameters
+     * @return Status message indicating success or failure
+     */
+    public String testSmtpConnection(SmtpConnectionTestRequestDTO request) {
+        logger.info("Testing SMTP connection for server: {}", request.getSmtpServer());
+        
+        try {
+            // Create TEmailOptions from request for OAuth processing
+            TEmailOptions emailOptions = new TEmailOptions();
+            emailOptions.smtpServer = request.getSmtpServer();
+            emailOptions.smtpPort = request.getSmtpPort();
+            emailOptions.smtpUserName = request.getSmtpUsername();
+            emailOptions.smtpPwd = request.getSmtpPassword();
+            emailOptions.smtpUserAuth = request.isSmtpUserAuth() ? "T" : "F";
+            emailOptions.smtpUseTLS = request.isSmtpUseTls() ? "T" : "F";
+            emailOptions.clientId = request.getClientId();
+            emailOptions.clientSecret = request.getClientSecret() != null ? emailOptions.encryptPassword(request.getClientSecret()) : null;
+            emailOptions.tenantId = request.getTenantId();
+            
+            // Determine if this is OAuth or Basic Auth
+            boolean isOAuth = (request.getClientId() != null && !request.getClientId().isEmpty() && 
+                             request.getClientSecret() != null && !request.getClientSecret().isEmpty());
+            
+            if (isOAuth) {
+                logger.info("Testing OAuth SMTP connection");
+                
+                // Validate OAuth configuration
+                if (!oAuthSmtpEmailService.isValidOAuthConfiguration(emailOptions)) {
+                    return "INVALID_OAUTH_CONFIGURATION";
+                }
+                
+                // Test OAuth connection
+                boolean success = oAuthSmtpEmailService.testOAuthConnection(emailOptions);
+                return success ? "CONNECTION_SUCCESS" : "OAUTH_CONNECTION_FAILED";
+                
+            } else {
+                logger.info("Testing Basic Auth SMTP connection");
+                
+                // Use existing basic auth method
+                return testSmtpConnection(
+                    request.getSmtpServer(),
+                    request.getSmtpPort().toString(),
+                    request.getSmtpUsername(),
+                    request.getSmtpPassword(),
+                    request.isSmtpUserAuth(),
+                    request.isSmtpUseTls(),
+                    request.getClientId(),
+                    request.getClientSecret(),
+                    request.getTenantId()
+                );
+            }
+            
+        } catch (Exception e) {
+            logger.error("SMTP connection test failed", e);
+            return "CONNECTION_TEST_ERROR: " + e.getMessage();
+        }
     }
     
     /** 

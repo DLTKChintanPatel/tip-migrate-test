@@ -255,6 +255,9 @@ public class InterfaceService {
 
     @Autowired
     private StgNonconformDAO stgNonconformDAO;
+    
+    @Autowired
+    private NotificationService notificationService;
 
     @Autowired
     private StgGtCalRecordDAO stgGtCalRecordDAO;
@@ -798,13 +801,7 @@ public class InterfaceService {
     
     public BaseDTO testSMTPConnection(SmtpConnectionTestRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        response.setMessage(NotificationService.testSmtpConnection(request.getSmtpServer(),
-                Long.toString(request.getSmtpPort()),
-                request.getSmtpUsername(),
-                request.getSmtpPassword(),
-                request.isSmtpUserAuth(),
-                request.isSmtpUseTls()
-        ));
+        response.setMessage(notificationService.testSmtpConnection(request));
         return response;
     }
 

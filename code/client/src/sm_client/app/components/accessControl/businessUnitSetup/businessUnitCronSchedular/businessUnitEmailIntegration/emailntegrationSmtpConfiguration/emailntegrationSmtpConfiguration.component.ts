@@ -34,12 +34,14 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     agentServer: string;
     screenIsViewOnly: boolean;
     enableEmailAgent: boolean;
+    authMethods: string[];
+    smtpServers: string[];
+    oAuthStatus: string;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
     }
-    
 
     constructor(private emailIntegrationSmtpConfigurationService: EmailIntegrationSmtpConfigurationService, 
         public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain,
@@ -47,15 +49,17 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
            super("emailIntegrationSmtpConfiguration", domain, businessSetupDomain, tipSharedService);
        }
 
-
     ngOnInit(): void {
         super.onInit();
-    
-
         this.agentServer = null;
         this.agentServerList = [];
         this.agentInfoListEmail = {};
-        this.TEmailOptions = {};
+        this.authMethods = [ "Basic Authentication", "Open Authorization" ];
+        this.smtpServers = [ "smtp.deltek.com", "smtp.gmail.com" ];
+        this.TEmailOptions = {
+            SMTPServer: this.smtpServers[0],
+            AuthMethod: this.authMethods[0]
+        };
 
         this.subscribeToEventQueueService( this.businessSetupDomain, 'RECORD_CHANGED', () => {
             this.getAgentDetailForEmail();
@@ -125,6 +129,11 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         this.agentInfoListEmail = lodash.cloneDeep(this.queryData);
         this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
         this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
+        
+        // Ensure default AuthMethod is set if not present
+        if (!this.TEmailOptions.AuthMethod) {
+            this.TEmailOptions.AuthMethod = this.authMethods[0]; // "Basic Authentication"
+        }
     }
 
     getAgentServerList() {
@@ -153,9 +162,17 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                 this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
                 this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
                 this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
+                
+                // Set default AuthMethod if not present
+                if (!this.TEmailOptions.AuthMethod) {
+                    this.TEmailOptions.AuthMethod = this.authMethods[0]; // "Basic Authentication"
+                }
             } else {
                 this.agentInfoListEmail = {};
-                this.TEmailOptions = {};
+                this.TEmailOptions = {
+                    SMTPServer: this.smtpServers[0],
+                    AuthMethod: this.authMethods[0] // "Basic Authentication" as default
+                };
             }
         });
     }
@@ -200,6 +217,9 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             "smtpPassword": this.TEmailOptions.SMTPPwd,
             "smtpUserAuth": this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth),
             "smtpUseTls":   this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS),
+            "clientId":     this.TEmailOptions.ClientId,
+            "clientSecret": this.TEmailOptions.ClientSecret,
+            "tenantId":     this.TEmailOptions.TenantId
         };
         this.emailIntegrationSmtpConfigurationService.testSMTPConnection(params)
             .subscribe(data => {
@@ -233,4 +253,98 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         return true;
     }
 
+    isBasicAuth() {
+        return this.TEmailOptions.AuthMethod == this.authMethods[0];
+    }
+
+    isOAuth() {
+        return this.TEmailOptions.AuthMethod == this.authMethods[1];
+    }
+
+    isOutlookServer() {
+        return this.TEmailOptions.SMTPServer == this.smtpServers[0];
+    }
+
+    isOAuthConfigValid() {
+        if (!this.isOAuth()) {
+            return false;
+        }
+        
+        const hasClientId = this.TEmailOptions.ClientId && this.TEmailOptions.ClientId.trim() !== '';
+        const hasClientSecret = this.TEmailOptions.ClientSecret && this.TEmailOptions.ClientSecret.trim() !== '';
+        const hasUsername = this.TEmailOptions.SMTPUserName && this.TEmailOptions.SMTPUserName.trim() !== '';
+        
+        if (this.isOutlookServer()) {
+            const hasTenantId = this.TEmailOptions.TenantId && this.TEmailOptions.TenantId.trim() !== '';
+            return hasClientId && hasClientSecret && hasUsername && hasTenantId;
+        } else {
+            return hasClientId && hasClientSecret && hasUsername;
+        }
+    }
+
+    authorizeOAuth() {
+        if (!this.isOAuthConfigValid()) {
+            this.showWarningMessage("Please fill in all required OAuth fields before authorization.");
+            return;
+        }
+
+        this.oAuthStatus = "Testing OAuth configuration...";
+        
+        // Test OAuth connection to validate credentials and generate tokens
+        // The service account flow in OAuthSmtpEmailService will handle token generation automatically
+        this.testOAuthConnection();
+    }
+
+    private testOAuthConnection() {
+        let params: SmtpConnectionTestRequestDTO = {
+            "smtpServer":   this.TEmailOptions.SMTPServer,
+            "smtpPort":     this.TEmailOptions.SMTPPort,
+            "smtpUsername": this.TEmailOptions.SMTPUserName,
+            "smtpPassword": "", // Not needed for OAuth
+            "smtpUserAuth": true, // Always true for OAuth
+            "smtpUseTls":   true, // Always true for OAuth
+            "clientId":     this.TEmailOptions.ClientId,
+            "clientSecret": this.TEmailOptions.ClientSecret,
+            "tenantId":     this.TEmailOptions.TenantId
+        };
+
+        this.oAuthStatus = "Validating OAuth credentials and generating access token...";
+
+        this.emailIntegrationSmtpConfigurationService.testSMTPConnection(params)
+            .subscribe(data => {
+                if (data.message === "CONNECTION_SUCCESS") {
+                    this.oAuthStatus = "✅ OAuth authorization successful! Access tokens have been generated and stored securely. Your email configuration is ready to use.";
+                    
+                    // Mark configuration as authorized
+                    this.TEmailOptions.AccessToken = "authorized"; // Placeholder - real token is managed by service
+                    this.valueChanged(); // Mark form as changed to enable save
+                } else if (data.message === "INVALID_OAUTH_CONFIGURATION") {
+                    this.oAuthStatus = "❌ Invalid OAuth configuration. Please check your Client ID, Client Secret" + 
+                                     (this.isOutlookServer() ? ", and Tenant ID" : "") + ".";
+                } else if (data.message === "OAUTH_CONNECTION_FAILED") {
+                    this.oAuthStatus = "❌ OAuth connection failed. This could be due to:\n" +
+                                     "• Invalid Client ID or Client Secret\n" +
+                                     (this.isOutlookServer() ? "• Invalid Tenant ID\n" : "") +
+                                     "• OAuth application not properly configured\n" +
+                                     "• Network connectivity issues\n\n" +
+                                     "Please verify your OAuth application settings and try again.";
+                } else {
+                    this.oAuthStatus = "❌ OAuth authorization failed: " + data.message;
+                }
+            },
+            error => {
+                this.oAuthStatus = "❌ OAuth authorization failed due to network error. Please try again.";
+                console.error("OAuth authorization error:", error);
+            });
+    }
+
+    private generateStateParameter(): string {
+        // Generate a random state parameter for CSRF protection
+        return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    }
+
+    private getOAuthRedirectUri(): string {
+        // This should be configured based on your application's OAuth callback endpoint
+        return window.location.origin + '/oauth/callback';
+    }
 }

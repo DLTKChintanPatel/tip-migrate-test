@@ -6,4 +6,7 @@ export interface SmtpConnectionTestRequestDTO extends BaseRequestDTO {
     smtpPassword?: string;
     smtpUserAuth?: boolean;
     smtpUseTls?: boolean;
+    clientId?: string;
+    clientSecret?: string;
+    tenantId?: string;
 }

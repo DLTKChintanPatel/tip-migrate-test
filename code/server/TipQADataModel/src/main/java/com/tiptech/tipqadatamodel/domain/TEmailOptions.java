@@ -98,6 +98,24 @@ public class TEmailOptions {
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
     
+    @JsonProperty("AuthMethod")
+    public String authMethod;
+    
+    @JsonProperty("ClientId")
+    public String clientId;
+    
+    @JsonProperty("ClientSecret")
+    public String clientSecret;
+    
+    @JsonProperty("TenantId")
+    public String tenantId;
+    
+    @JsonProperty("AccessToken")
+    public String accessToken;
+    
+    @JsonProperty("RefreshToken")
+    public String refreshToken;
+    
     @JsonIgnore
     public String DASHBOARD;
 
@@ -147,7 +165,7 @@ public class TEmailOptions {
 
     @Override
     public String toString() {
-        return "TEmailOptions{" + " smtpServer=" + smtpServer + ", smtpPort=" + smtpPort + ", smtpUserName=" + smtpUserName + ", smtpPwd=" + smtpPwd + ", smtpUserAuth=" + smtpUserAuth + ", smtpUseTLS=" + smtpUseTLS + ", smtpEmailPurgeDays=" + smtpEmailPurgeDays + ", smtpEmailAttachUnZip=" + smtpEmailAttachUnZip + ", smtpIncludeHttpEmailLink=" + smtpIncludeHttpEmailLink + ", smtpHttpEmailOverrideServer=" + smtpHttpEmailOverrideServer + ", ac=" + ac + ", am=" + am + ", ca=" + ca + ", ch=" + ch + ", dm=" + dm + ", gt=" + gt + ", ip=" + ip + ", nc=" + nc + ", ri=" + ri + ", riwarn=" + riwarn + ", sn=" + sn + ", spr=" + spr + ", sr=" + sr + ", srwarn=" + srwarn + ", tm=" + tm + ", scheduleInterval=" + scheduleInterval + ", scheduleType=" + scheduleType + ", logFileSize=" + logFileSize + ", adminLoginId=" + adminLoginId + ", errorLoggingName=" + errorLoggingName + '}';
+        return "TEmailOptions{" + " smtpServer=" + smtpServer + ", smtpPort=" + smtpPort + ", smtpUserName=" + smtpUserName + ", smtpPwd=" + smtpPwd + ", smtpUserAuth=" + smtpUserAuth + ", smtpUseTLS=" + smtpUseTLS + ", smtpEmailPurgeDays=" + smtpEmailPurgeDays + ", smtpEmailAttachUnZip=" + smtpEmailAttachUnZip + ", smtpIncludeHttpEmailLink=" + smtpIncludeHttpEmailLink + ", smtpHttpEmailOverrideServer=" + smtpHttpEmailOverrideServer + ", ac=" + ac + ", am=" + am + ", ca=" + ca + ", ch=" + ch + ", dm=" + dm + ", gt=" + gt + ", ip=" + ip + ", nc=" + nc + ", ri=" + ri + ", riwarn=" + riwarn + ", sn=" + sn + ", spr=" + spr + ", sr=" + sr + ", srwarn=" + srwarn + ", tm=" + tm + ", scheduleInterval=" + scheduleInterval + ", scheduleType=" + scheduleType + ", logFileSize=" + logFileSize + ", adminLoginId=" + adminLoginId + ", errorLoggingName=" + errorLoggingName + ", authMethod=" + authMethod + ", clientId=" + clientId + ", clientSecret=" + clientSecret + ", tenantId=" + tenantId + ", accessToken=" + accessToken + ", refreshToken=" + refreshToken + '}';
     }
 
 }

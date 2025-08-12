@@ -31,4 +31,8 @@ export interface TEmailOptions {
     LogFileSize?: number;
     AdminLoginId?: string;
     ErrorLoggingName?: string;
+    AuthMethod?: string;
+    ClientId?: string;
+    ClientSecret?: string;
+    TenantId?: string;
 }

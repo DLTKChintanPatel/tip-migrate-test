@@ -43,6 +43,9 @@ public class EmailSendingService implements Callable<Boolean> {
 
     @Autowired
     EmailMsgWebDAO emailMsgWebDAO;
+    
+    @Autowired
+    OAuthSmtpEmailService oAuthSmtpEmailService;
 
     final static Logger logger = LogManager.getLogger(EmailSendingService.class);
 
@@ -91,14 +94,36 @@ public class EmailSendingService implements Callable<Boolean> {
     
     private void getEmailSession(TEmailOptions emailOptions) {
         if(emailOptions != null) {
-            this.emailSession = NotificationService.createEmailSession(
-                    emailOptions.smtpServer,
-                    emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(), 
-                    emailOptions.smtpUserName,
-                    emailOptions.decryptPassword(emailOptions.smtpPwd), 
-                    Boolean.parseBoolean(emailOptions.smtpUserAuth),
-                    Boolean.parseBoolean(emailOptions.smtpUseTLS)
-            );
+            // Check authentication method and create appropriate session
+            boolean isOAuth = "Open Authorization".equals(emailOptions.authMethod);
+            
+            if (isOAuth) {
+                logger.info("Creating OAuth email session for server: {}", emailOptions.smtpServer);
+                try {
+                    this.emailSession = oAuthSmtpEmailService.createOAuthSession(emailOptions);
+                } catch (Exception e) {
+                    logger.error("Failed to create OAuth email session, falling back to basic auth", e);
+                    // Fallback to basic auth
+                    this.emailSession = NotificationService.createEmailSession(
+                            emailOptions.smtpServer,
+                            emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(), 
+                            emailOptions.smtpUserName,
+                            emailOptions.decryptPassword(emailOptions.smtpPwd), 
+                            Boolean.parseBoolean(emailOptions.smtpUserAuth),
+                            Boolean.parseBoolean(emailOptions.smtpUseTLS)
+                    );
+                }
+            } else {
+                logger.info("Creating basic auth email session for server: {}", emailOptions.smtpServer);
+                this.emailSession = NotificationService.createEmailSession(
+                        emailOptions.smtpServer,
+                        emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(), 
+                        emailOptions.smtpUserName,
+                        emailOptions.decryptPassword(emailOptions.smtpPwd), 
+                        Boolean.parseBoolean(emailOptions.smtpUserAuth),
+                        Boolean.parseBoolean(emailOptions.smtpUseTLS)
+                );
+            }
         } else {
             this.emailSession = null;
         }
