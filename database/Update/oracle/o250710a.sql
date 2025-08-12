@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2025
     mods by: Enosis
        date: 07/10/2025
-   versions: 10.18.1
+   versions: 10.19.5
       issue: 2210389
        desc: Populating all TYPE_EXT and TYPE_EXT_HIST tables with missing records.
 */
@@ -13,7 +13,7 @@ DECLARE
   res NUMBER;
 BEGIN
   filename := 'o250710a';
-  res := update_begin_step(filename, '10.18.1');
+  res := update_begin_step(filename, '10.19.5');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
