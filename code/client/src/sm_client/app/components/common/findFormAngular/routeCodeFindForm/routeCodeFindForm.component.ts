@@ -418,7 +418,7 @@ export class RouteCodeFindFormComponent implements OnInit {
     // Also ensure list grid is active when form is shown
     showFindForm(currentBusinessUnitOnly?: boolean, multiSelect?: boolean) {
         this.clearFields();
-        this.findFormComponent.showFindForm(this.findFormListGridComponent.dataGrid, this.listGridInfo?.rowSelectionKey);
+        this.findFormComponent.showFindForm(this.findFormListGridComponent.dataGrid, this.listGridInfo?.rowSelectionKey, this.findFormRelationGridComponent.dataGrid);
         this.currentBusinessUnitOnly = currentBusinessUnitOnly;
         this.multiSelect = multiSelect ? multiSelect : false;
     }
