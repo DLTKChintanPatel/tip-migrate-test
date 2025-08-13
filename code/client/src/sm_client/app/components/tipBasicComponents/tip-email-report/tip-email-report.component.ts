@@ -12,7 +12,6 @@ import { Enums } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GtMasterReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterReportRequestDTO.model';
 import { denullString } from 'src/sm_client/app/utils/stringUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 type EmailClassParamsType = { emailClass: "AmReportRequestDTO", emailParams: AmReportRequestDTO, listContainer: string }
   | { emailClass: "CaReportRequestDTO", emailParams: CaReportRequestDTO, listContainer: string }

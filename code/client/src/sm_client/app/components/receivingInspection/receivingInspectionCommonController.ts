@@ -1323,30 +1323,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         return isValid;
     }
 
-    emailReport() {
-        const reportParams = this.prepParamsForReport();
-        const listContainer = (reportParams.reportOption != "listOfAllRi") ? "risnList" : null;
-        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: reportParams, listContainer: listContainer});
-    }
-
-    prepParamsForReport() {
-        let params = {
-            ...this.processReport,
-            'businessUnit': this.userData.businessUnit
-        };
-        if (this.processReport.reportOption == "selectedCurRi") {
-            params.risnList = [];
-            params.risnList.push(this.domain.currentSelectedRI.risn);
-        } else if (this.processReport.reportOption == "selectedRi") {
-            let selectedRows = this.domain.getAllSelectedListRows();
-            params.risnList = selectedRows.map(item => item.risn);
-        } else {
-            params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
-        }
-        return params;
-    }
-
-
     validateAssociatedSubTierSuppliers() {
         let partStatusRequestDTO = {
             "partNumber":     this.domain.currentSelectedRI.partNumber,
