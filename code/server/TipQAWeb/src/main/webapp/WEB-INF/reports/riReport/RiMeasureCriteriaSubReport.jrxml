@@ -62,83 +62,113 @@
 	<detail>
 		<band height="58" splitType="Stretch">
 			<rectangle>
-				<reportElement x="3" y="15" width="546" height="37" backcolor="#CCCCCC" uuid="e8b640d2-699a-47b4-b91f-51fdfbca4c05"/>
+				<reportElement stretchType="ContainerHeight" x="3" y="15" width="546" height="39" backcolor="#CCCCCC" uuid="e8b640d2-699a-47b4-b91f-51fdfbca4c05">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 			</rectangle>
-			<staticText>
-				<reportElement x="27" y="19" width="84" height="16" uuid="f8ab0141-78fb-45d8-8f84-a851239409fb"/>
-				<textElement>
-					<font size="11" isBold="true" isItalic="false"/>
-				</textElement>
-				<text><![CDATA[Criteria Code]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="27" y="36" width="84" height="17" uuid="ea75876e-d75c-4631-8bf6-168a0673a69b"/>
-				<textElement>
-					<font size="11" isBold="true" isItalic="false"/>
-				</textElement>
-				<text><![CDATA[Defect Location]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="215" y="19" width="94" height="16" uuid="f4b960fd-3196-43e0-b318-dd522c2b02e8"/>
-				<textElement>
-					<font size="11" isBold="true" isItalic="false"/>
-				</textElement>
-				<text><![CDATA[Revision]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="215" y="36" width="94" height="18" uuid="16de67aa-4e84-4c83-be4d-08f8c5ef075f"/>
-				<textElement>
-					<font size="11" isBold="true" isItalic="false"/>
-				</textElement>
-				<text><![CDATA[Reference Location]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="389" y="19" width="105" height="17" uuid="0a472e6f-c25c-481d-b23a-d5c1f5e8bb1c"/>
-				<textElement>
-					<font size="11" isBold="true" isItalic="false"/>
-				</textElement>
-				<text><![CDATA[Classification Code]]></text>
-			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="111" y="19" width="99" height="16" uuid="4f58fac0-248a-4a51-a66a-0e74ea92b76f"/>
-				<textElement>
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{critCode}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="111" y="36" width="99" height="17" uuid="8af2dbf4-4e2e-4f45-9236-afd1dc071743"/>
-				<textElement>
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{defectLocation}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="494" y="19" width="60" height="17" uuid="0a3aef06-cb6b-46de-9d24-cef9d78d3e4d"/>
-				<textElement>
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{classification}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="310" y="20" width="79" height="15" uuid="f24d85a0-5af1-405b-b917-e39e387629a0"/>
-				<textElement>
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{critRev}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="310" y="36" width="113" height="15" uuid="6576adea-6286-4534-9027-ebfee98cb8da"/>
-				<textElement>
-					<font size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{referenceLocation}]]></textFieldExpression>
-			</textField>
+			<frame>
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="15" y="17" width="532" height="17" uuid="6c132e20-31c8-422f-b3d1-8664a537fab1">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<staticText>
+					<reportElement positionType="Float" stretchType="ContainerHeight" x="0" y="0" width="84" height="16" uuid="f8ab0141-78fb-45d8-8f84-a851239409fb"/>
+					<textElement>
+						<font size="11" isBold="true" isItalic="false"/>
+					</textElement>
+					<text><![CDATA[Criteria Code]]></text>
+				</staticText>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement stretchType="ContainerHeight" x="84" y="0" width="132" height="16" uuid="4f58fac0-248a-4a51-a66a-0e74ea92b76f">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{critCode}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement positionType="Float" stretchType="ContainerHeight" x="220" y="0" width="62" height="16" uuid="f4b960fd-3196-43e0-b318-dd522c2b02e8"/>
+					<textElement>
+						<font size="11" isBold="true" isItalic="false"/>
+					</textElement>
+					<text><![CDATA[Revision]]></text>
+				</staticText>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement stretchType="ContainerHeight" x="283" y="0" width="79" height="16" uuid="f24d85a0-5af1-405b-b917-e39e387629a0">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{critRev}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement positionType="Float" stretchType="ContainerHeight" x="362" y="0" width="105" height="16" uuid="0a472e6f-c25c-481d-b23a-d5c1f5e8bb1c">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="11" isBold="true" isItalic="false"/>
+					</textElement>
+					<text><![CDATA[Classification Code]]></text>
+				</staticText>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement stretchType="ContainerHeight" x="467" y="0" width="64" height="16" uuid="0a3aef06-cb6b-46de-9d24-cef9d78d3e4d">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{classification}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" stretchType="ContainerHeight" x="15" y="35" width="532" height="17" uuid="c72c4fce-999c-404e-abf5-38c3e1dbf041">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<staticText>
+					<reportElement positionType="Float" stretchType="ContainerHeight" x="0" y="0" width="88" height="16" uuid="ea75876e-d75c-4631-8bf6-168a0673a69b">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="11" isBold="true" isItalic="false"/>
+					</textElement>
+					<text><![CDATA[Defect Location]]></text>
+				</staticText>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement positionType="Float" stretchType="ContainerHeight" x="89" y="0" width="126" height="16" uuid="8af2dbf4-4e2e-4f45-9236-afd1dc071743">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{defectLocation}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement positionType="Float" stretchType="ContainerHeight" x="220" y="0" width="108" height="16" uuid="16de67aa-4e84-4c83-be4d-08f8c5ef075f">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="11" isBold="true" isItalic="false"/>
+					</textElement>
+					<text><![CDATA[Reference Location]]></text>
+				</staticText>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement positionType="Float" stretchType="ContainerHeight" x="329" y="0" width="189" height="16" uuid="6576adea-6286-4534-9027-ebfee98cb8da">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement>
+						<font size="11"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{referenceLocation}]]></textFieldExpression>
+				</textField>
+			</frame>
 		</band>
 		<band height="60" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="1" y="0" width="54" height="27" uuid="65d9edfe-7a69-4d0b-adf7-98845f4cc680"/>
+				<reportElement x="1" y="0" width="54" height="27" uuid="65d9edfe-7a69-4d0b-adf7-98845f4cc680"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
@@ -159,7 +189,7 @@
 				<text><![CDATA["C"]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="256" y="0" width="45" height="27" uuid="c3484f9a-0357-4441-835a-77e871aee7f0"/>
+				<reportElement x="256" y="0" width="45" height="27" uuid="c3484f9a-0357-4441-835a-77e871aee7f0"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
@@ -187,14 +217,14 @@
 				<text><![CDATA[Method]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="131" y="0" width="43" height="27" uuid="57cf9ddf-6215-43f3-893d-3b1e3eec44ec"/>
+				<reportElement x="131" y="0" width="43" height="27" uuid="57cf9ddf-6215-43f3-893d-3b1e3eec44ec"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Sample Size]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="210" y="0" width="46" height="27" uuid="0a047673-1d87-4ebd-bd98-edd83b1a43ee">
+				<reportElement x="210" y="0" width="46" height="27" uuid="0a047673-1d87-4ebd-bd98-edd83b1a43ee">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -210,7 +240,7 @@
 				<text><![CDATA[Status]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" x="341" y="0" width="74" height="27" uuid="d6a4a911-db6d-4418-965f-3c8d5b14065b"/>
+				<reportElement x="341" y="0" width="74" height="27" uuid="d6a4a911-db6d-4418-965f-3c8d5b14065b"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>

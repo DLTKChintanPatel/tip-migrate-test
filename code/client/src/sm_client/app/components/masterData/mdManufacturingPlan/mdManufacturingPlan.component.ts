@@ -824,11 +824,6 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         window.localStorage.setItem(LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE, this.domain.includeGraphicImage);
     }
 
-    workOrderFindFormClickOk(data: WorkOrderFindFormEvent) {
-      //  this.findFormData.workOrder = data.workOrder;
-        this.findFormComponent.showFindForm();
-    }
-
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
        // this.recordChanged();
