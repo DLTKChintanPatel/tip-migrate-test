@@ -1808,7 +1808,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         if (await this.validateReportRequestData()) {
             const reportParams = await this.prepParamsForReport();
             if (reportParams.risnList && reportParams.risnList.length > 0) {
-                this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: reportParams});
+                const listContainer = (reportParams.reportOption != "listOfAllRi") ? "risnList" : null;
+                this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'ri/getRiReport', fields: reportParams, listContainer: listContainer});
             }
         }
     }
@@ -1903,7 +1904,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     async emailReport() {
         const reportParams = await this.prepParamsForReport();
-        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: reportParams});
+        const listContainer = (reportParams.reportOption != "listOfAllRi") ? "risnList" : null;
+        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: reportParams, listContainer: listContainer});
     }
 
     showReversalCommentModalAndReverseInspection() {
