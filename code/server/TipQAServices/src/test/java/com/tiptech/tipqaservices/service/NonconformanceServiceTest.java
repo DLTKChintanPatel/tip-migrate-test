@@ -39,7 +39,14 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 
 // Data Transfer Objects (DTOs)
-import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcLineDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcReverseResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
+import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 
 // Service DTOs
 import com.tiptech.tipqaservices.dto.NcReverseRequestDTO;
