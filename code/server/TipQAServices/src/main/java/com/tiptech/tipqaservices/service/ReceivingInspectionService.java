@@ -2718,6 +2718,9 @@ public class ReceivingInspectionService {
                         }
                         critRec.setGdtPrimary(dto.getGdtPrimary());
                         critRec.setGdtDescription(dto.getGdtDescription());
+                        critRec.setClassification(dto.getClassification());
+                        critRec.setReferenceLocation(dto.getReferenceLocation());
+                        critRec.setDefectLocation(dto.getDefectLocation());
                         recList.add(critRec);
                     }
                 }
