@@ -350,7 +350,7 @@ export class TipDownloadFileComponent implements OnInit {
     if (downloadParams.listContainer) {
       const recordCount = this.getRecordCountFromListContainer(downloadParams.fields, downloadParams.listContainer);
       if (recordCount > 20) {
-        const response = await this.messageDialogBoxService.show(this.vari[0].WAIT_WHILE_TIPQA_PROCESSES_REQUEST, this.enums.MESSAGE_DIALOG_BOX.YESNO);
+        const response = await this.messageDialogBoxService.show(this.vari[0].REPORT_GENERATION_DELAY_CONFIRMATION, this.enums.MESSAGE_DIALOG_BOX.YESNO);
         if (response != this.enums.MESSAGE_DIALOG_BOX.YES) {
           return;
         }
