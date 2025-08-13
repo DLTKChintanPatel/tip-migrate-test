@@ -58,6 +58,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -1335,7 +1336,7 @@ public class GtReportsDAO {
         return sql;
     }
     
-    public CertificationLetterDTO certificationLetter(GtCertificationLetterDTO req, List<String> businuessUnitList){
+    public CertificationLetterDTO certificationLetter(GtCertificationLetterDTO req, List<String> businuessUnitList) throws SQLException, IOException {
         StringBuilder sql = new StringBuilder(1024);
         
         sql.append(" SELECT  GT_CAL_RECORD.GTSN, GT_CAL_RECORD.TOOL_NUM, GT_CAL_RECORD.END_LOGINID, \n");

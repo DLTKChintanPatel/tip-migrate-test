@@ -6,7 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.Date;
+
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 
 /**
  *
@@ -43,7 +48,7 @@ public class CertificationLetterDTO {
     public CertificationLetterDTO() {
     }
     
-    public CertificationLetterDTO(Object item[]) {
+    public CertificationLetterDTO(Object item[]) throws SQLException, IOException {
         this.gtsn = (item[0] != null) ? ((Number)item[0]).longValue() : null;
         this.toolNum = (String) item[1];
         this.loginId = (String) item[2];
@@ -62,7 +67,12 @@ public class CertificationLetterDTO {
         this.unitOfMeasure = (String) item[15];
         this.commRefNum = (String) item[16];
         this.manufacturer = (String) item[17];
-        this.inspectorRemarks = (String) item[18];
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            this.inspectorRemarks = TipUtils.clobToString(item[18]);
+        }
+        else {
+            this.inspectorRemarks = (String) item[18];
+        }
         this.certReportMtsn = (item[19] != null) ? ((Number)item[19]).longValue() : null;
         this.gType = (String) item[20];
         this.certificateNum = (String) item[21];
