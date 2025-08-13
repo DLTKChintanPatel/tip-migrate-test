@@ -25,12 +25,6 @@
                     (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-
-                <!-- TWJ-9435 - Commented this button it is not needed anymore in web since user can use cancle button in header to cancel changes. -->
-                <!-- <button id='ncDiscrepancyButton7' class="btn btn-default" [disabled]="isStatusViewOnly || hasDependency || !domain.relatedNcTypeAllowsEdit || domain.lockedByOther" [hidden]="ncRecord?.ncStatus == 'WPD'"
-                    (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
-                    <span class="glyphicon glyphicon-remove"></span>
-                </button> -->
             </div>
 
             <div class="col-sm-8">
