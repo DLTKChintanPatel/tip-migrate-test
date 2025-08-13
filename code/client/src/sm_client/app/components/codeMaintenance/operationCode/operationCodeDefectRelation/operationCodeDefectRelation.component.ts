@@ -141,7 +141,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
        // angular.element( '#defectCodeQuery' ).modal( 'show' );
         let findFormParams = { moduleType : ""};
         findFormParams.moduleType = "SN";
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(false,"");
         //openDefectCodeFindForm( this, findFormParams );
     }
     clickDelete () {
