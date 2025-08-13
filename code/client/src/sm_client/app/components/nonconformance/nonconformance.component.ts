@@ -499,39 +499,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     async downloadReport(reportType: string): Promise<void> {
         if (this.validateRequestData(reportType)) {
             let fields = await this.prepParamsForReport(reportType);
-            this.confirmDownload().then( proceed => {
-                if (proceed) {
-                    this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields});
-                }
-            });
+            const listContainer = (fields.reportOption != "listOfAllNc") ? "ncsnList" : null;
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'nc/get' + reportType, fields: fields, listContainer: listContainer});
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("REQUESTED_FILE_CAN_NOT_BE_GENERATED_AS_NO_RECORD_IN_HEADER"), this.enums.MESSAGE_DIALOG_BOX.OK)
-        }
-    }
-
-    confirmDownload(): Promise<boolean> {
-
-        let ncsnList = [];
-        if (this.processReport.reportOption == "selectedNc") {
-            let selectedRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
-            ncsnList = selectedRows.map(item => item.ncsn);
-        } else if (this.processReport.reportOption == "allNcInCq") {
-            ncsnList = this.domain.ncResults.map(item => item.ncsn);
-        }
-
-        if (ncsnList.length > 10) {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].MAX_10_REPORT_ARE_ALLOWDED, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return Promise.resolve(false);
-        } else if (ncsnList.length >= 2) {
-            return this.tipSharedService.messageDialogBoxService.show(this.vari[0].GENERATE_REPORT_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    return true;
-                } else {
-                    return false;
-                }
-            });
-        } else {
-            return Promise.resolve(true);
         }
     }
 
@@ -556,17 +527,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         return isValid;
     }
 
-    emailReport() {
-        this.confirmDownload().then( async proceed => {
-            if (proceed) {
-                if (this.processReport.useEmail) {
-                    this.getVendorContactAndSend();
-                } else {
-                    let emailParams = await this.prepParamsForReport("Report");
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams});
-                }
-            }
-        });
+    async emailReport() {
+        if (this.processReport.useEmail) {
+            this.getVendorContactAndSend();
+        } else {
+            let emailParams = await this.prepParamsForReport("Report");
+            const listContainer = (emailParams.reportOption != "listOfAllNc") ? "ncsnList" : null;
+            this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams, listContainer: listContainer});
+        }
     }
 
     populateLineNumReqParams (params: NcReportRequestDTO) {
@@ -739,7 +707,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         "emailFrom":    this.ncProcessReport.ncHeaderFrom
                     };
                     let emailParams = await this.prepParamsForReport("Report");
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams}, emailData);
+                    const listContainer = (emailParams.reportOption != "listOfAllNc") ? "ncsnList" : null;
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams, listContainer: listContainer}, emailData);
                 }
             } );
     }

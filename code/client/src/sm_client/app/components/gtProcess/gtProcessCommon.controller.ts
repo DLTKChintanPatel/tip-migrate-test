@@ -900,8 +900,8 @@ export class GtProcessCommonController extends BaseComponentController {
         if (this.validateRequestData()) {
             let params : GtProcessReportRequestDTO = this.prepParamsForReport();
             if (params && params.toolNumList && params.toolNumList.length) {
-                this.domain.tipDownloadFileComponent
-                .downloadFileFromServer({method: 'POST', name: 'gt/getGtProcessReport', fields: this.prepParamsForReport()});
+                const listContainer = (params.reportOption != "listOfAllToolNumbers") ? "toolNumList" : null;
+                this.domain.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'gt/getGtProcessReport', fields: params, listContainer: listContainer});
             }
         }
         return;
@@ -916,7 +916,9 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     emailReport() {
-        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "GtProcessReportRequestDTO", emailParams: this.prepParamsForReport()});
+        let params : GtProcessReportRequestDTO = this.prepParamsForReport();
+        const listContainer = (params.reportOption != "listOfAllToolNumbers") ? "toolNumList" : null;
+        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "GtProcessReportRequestDTO", emailParams: params, listContainer: listContainer});
     }
 
     prepParamsForReport() {

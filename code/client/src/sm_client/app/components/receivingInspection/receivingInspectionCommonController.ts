@@ -1323,62 +1323,6 @@ import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.mode
         return isValid;
     }
 
-    // constructDownloadForm(reportType) {
-    //     this.API_BASE_URL = this.angularDataService.API_BASE_URL;
-    //     let url = this.API_BASE_URL + "ri/get" + reportType;
-    //     let form = document.createElement("form");
-    //     form.method = "POST";
-    //     form.action = url;
-    //     form.encoding = "application/x-www-form-urlencoded";
-
-    //     let allowPrint = this.addFieldsToDownloadForm(form);
-
-    //     document.body.appendChild(form);
-
-    //     return {
-    //         form,
-    //         allowPrint
-    //     };
-    // }
-
-    emailReport() {
-        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: this.prepParamsForReport()});
-    }
-
-    // addFieldsToDownloadForm(form) {
-    //     let params = this.prepParamsForReport();
-
-    //     Object.keys(params).forEach(function (key) {
-    //         let value = params[key];
-
-    //         let hiddenField = document.createElement("input");
-    //         hiddenField.setAttribute("type", "hidden");
-    //         hiddenField.setAttribute("name", key);
-    //         hiddenField.setAttribute("value", value);
-
-    //         form.appendChild(hiddenField);
-    //     });
-    //     return params && params.risnList && params.risnList.length;
-    // }
-
-    prepParamsForReport() {
-        let params = {
-            ...this.processReport,
-            'businessUnit': this.userData.businessUnit
-        };
-        if (this.processReport.reportOption == "selectedCurRi") {
-            params.risnList = [];
-            params.risnList.push(this.domain.currentSelectedRI.risn);
-        } else if (this.processReport.reportOption == "selectedRi") {
-            let selectedRows = this.domain.getAllSelectedListRows();
-            params.risnList = selectedRows.map(item => item.risn);
-        } else {
-            params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
-        }
-        return params;
-    }
-
-
     validateAssociatedSubTierSuppliers() {
         let partStatusRequestDTO = {
             "partNumber":     this.domain.currentSelectedRI.partNumber,

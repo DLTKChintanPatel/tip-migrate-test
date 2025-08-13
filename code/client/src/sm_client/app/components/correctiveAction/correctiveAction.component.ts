@@ -610,8 +610,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     downloadReport () {
         if ( this.isReportRequestValid() ) {
             const reportParams = this.prepParamsForReport();
-            this.tipDownloadFileComponent
-            .downloadFileFromServer({method: "POST", name: 'ca/getReport', fields: reportParams});
+            const listContainer = (reportParams.reportOption != "listOfAllCa") ? "casnList" : null;
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'ca/getReport', fields: reportParams, listContainer: listContainer});
         }
     }
 
@@ -621,7 +621,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                this.getVendorContactAndSend();
             } else {
                 const reportParams = this.prepParamsForReport();
-                this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: reportParams});
+                const listContainer = (reportParams.reportOption != "listOfAllCa") ? "casnList" : null;
+                this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: reportParams, listContainer: listContainer});
             }
         }
     }
@@ -1538,7 +1539,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         "emailFrom":    this.caProcessReport.caHeaderFrom
                     };
                     const reportParams = this.prepParamsForReport();
-                    this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: reportParams}, emailData);
+                    const listContainer = (reportParams.reportOption != "listOfAllCa") ? "casnList" : null;
+                    this.tipEmailReportComponent.openEmailReport({emailClass: "CaReportRequestDTO", emailParams: reportParams, listContainer: listContainer}, emailData);
                 }
             } );
     }
