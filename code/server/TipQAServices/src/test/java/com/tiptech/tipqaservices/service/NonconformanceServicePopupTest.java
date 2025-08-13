@@ -3,6 +3,8 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.*;
+import com.tiptech.tipqaservices.dto.GetLinkedNCCountResponseDTO;
+import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
@@ -573,6 +575,98 @@ class NonconformanceServicePopupTest extends BaseServiceTest {
             }
             
             verify(codeMaintenanceUtilDAO, times(1)).getTipPopupData(eq(NcCaPopup.class), any(Map.class), anyString(), anyLong());
+        }
+    }
+
+    @Nested
+    @DisplayName("getTotalLinkedNC() method tests")
+    class GetTotalLinkedNCTests {
+
+        @Test
+        @DisplayName("Should return linked NC count when valid request provided")
+        void shouldReturnLinkedNCCount_WhenValidRequest() {
+            // Given
+            GetTotalNcQtyForLinkedNCRequestDTO request = new GetTotalNcQtyForLinkedNCRequestDTO();
+            request.setBusinessUnit("TEST_BU");
+            request.setModLinkSN(12345L);
+            request.setModLinkFrom("IP");
+
+            Long expectedCount = 3L;
+            when(nonconformanceDAO.getTotalLinkedNC("TEST_BU", "IP", 12345L))
+                    .thenReturn(expectedCount);
+
+            // When
+            GetLinkedNCCountResponseDTO result = nonconformanceService.getTotalLinkedNC(request);
+
+            // Then
+            assertThat(result).isNotNull();
+            assertThat(result.getLinkedNcCount()).isEqualTo(expectedCount);
+            verify(nonconformanceDAO, times(1)).getTotalLinkedNC("TEST_BU", "IP", 12345L);
+        }
+
+        @Test
+        @DisplayName("Should return zero count when no linked NCs exist")
+        void shouldReturnZeroCount_WhenNoLinkedNCsExist() {
+            // Given
+            GetTotalNcQtyForLinkedNCRequestDTO request = new GetTotalNcQtyForLinkedNCRequestDTO();
+            request.setBusinessUnit("TEST_BU");
+            request.setModLinkSN(99999L);
+            request.setModLinkFrom("RI");
+
+            Long expectedCount = 0L;
+            when(nonconformanceDAO.getTotalLinkedNC("TEST_BU", "RI", 99999L))
+                    .thenReturn(expectedCount);
+
+            // When
+            GetLinkedNCCountResponseDTO result = nonconformanceService.getTotalLinkedNC(request);
+
+            // Then
+            assertThat(result).isNotNull();
+            assertThat(result.getLinkedNcCount()).isEqualTo(expectedCount);
+            verify(nonconformanceDAO, times(1)).getTotalLinkedNC("TEST_BU", "RI", 99999L);
+        }
+
+        @Test
+        @DisplayName("Should handle different module link types correctly")
+        void shouldHandleDifferentModuleLinkTypes() {
+            // Given
+            GetTotalNcQtyForLinkedNCRequestDTO request = new GetTotalNcQtyForLinkedNCRequestDTO();
+            request.setBusinessUnit("PROD_BU");
+            request.setModLinkSN(54321L);
+            request.setModLinkFrom("WO");
+
+            Long expectedCount = 5L;
+            when(nonconformanceDAO.getTotalLinkedNC("PROD_BU", "WO", 54321L))
+                    .thenReturn(expectedCount);
+
+            // When
+            GetLinkedNCCountResponseDTO result = nonconformanceService.getTotalLinkedNC(request);
+
+            // Then
+            assertThat(result).isNotNull();
+            assertThat(result.getLinkedNcCount()).isEqualTo(expectedCount);
+            verify(nonconformanceDAO, times(1)).getTotalLinkedNC("PROD_BU", "WO", 54321L);
+        }
+
+        @Test
+        @DisplayName("Should return response with null count when DAO returns null")
+        void shouldReturnResponseWithNullCount_WhenDAOReturnsNull() {
+            // Given
+            GetTotalNcQtyForLinkedNCRequestDTO request = new GetTotalNcQtyForLinkedNCRequestDTO();
+            request.setBusinessUnit("TEST_BU");
+            request.setModLinkSN(12345L);
+            request.setModLinkFrom("IP");
+
+            when(nonconformanceDAO.getTotalLinkedNC("TEST_BU", "IP", 12345L))
+                    .thenReturn(null);
+
+            // When
+            GetLinkedNCCountResponseDTO result = nonconformanceService.getTotalLinkedNC(request);
+
+            // Then
+            assertThat(result).isNotNull();
+            assertThat(result.getLinkedNcCount()).isNull();
+            verify(nonconformanceDAO, times(1)).getTotalLinkedNC("TEST_BU", "IP", 12345L);
         }
     }
 }

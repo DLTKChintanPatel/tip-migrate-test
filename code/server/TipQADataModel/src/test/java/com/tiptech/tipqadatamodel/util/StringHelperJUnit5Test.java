@@ -332,4 +332,160 @@ class StringHelperJUnit5Test extends BaseUnitTest {
             assertThat(result).isNull();
         }
     }
+
+    @Nested
+    @DisplayName("removeFirstBrTagFromText() method tests")
+    class RemoveFirstBrTagFromTextTests {
+        
+        @Test
+        @DisplayName("Should return empty string for null input")
+        void shouldReturnEmptyString_ForNullInput() {
+            // When
+            String result = StringHelper.removeFirstBrTagFromText(null);
+            
+            // Then
+            assertThat(result).isEmpty();
+        }
+        
+        @Test
+        @DisplayName("Should return empty string for empty input")
+        void shouldReturnEmptyString_ForEmptyInput() {
+            // When
+            String result = StringHelper.removeFirstBrTagFromText("");
+            
+            // Then
+            assertThat(result).isEmpty();
+        }
+        
+        @Test
+        @DisplayName("Should remove first <br> tag from text")
+        void shouldRemoveFirstBrTag() {
+            // When
+            String result = StringHelper.removeFirstBrTagFromText("<br>Some text");
+            
+            // Then
+            assertThat(result).isEqualTo("Some text");
+        }
+        
+        @Test
+        @DisplayName("Should remove only first <br> tag when multiple exist")
+        void shouldRemoveOnlyFirstBrTag() {
+            // When
+            String result = StringHelper.removeFirstBrTagFromText("<br>First line<br>Second line");
+            
+            // Then
+            assertThat(result).isEqualTo("First line<br>Second line");
+        }
+        
+        @Test
+        @DisplayName("Should return unchanged text when no <br> tag exists")
+        void shouldReturnUnchanged_WhenNoBrTag() {
+            // Given
+            String text = "Text without br tag";
+            
+            // When
+            String result = StringHelper.removeFirstBrTagFromText(text);
+            
+            // Then
+            assertThat(result).isEqualTo(text);
+        }
+        
+        @Test
+        @DisplayName("Should handle text with <br> in middle")
+        void shouldRemoveFirstBrTag_InMiddle() {
+            // When
+            String result = StringHelper.removeFirstBrTagFromText("Start<br>Middle<br>End");
+            
+            // Then
+            assertThat(result).isEqualTo("StartMiddle<br>End");
+        }
+    }
+
+    @Nested
+    @DisplayName("removeTrailingBrTagsFromText() method tests")
+    class RemoveTrailingBrTagsFromTextTests {
+        
+        @Test
+        @DisplayName("Should return empty string for null input")
+        void shouldReturnEmptyString_ForNullInput() {
+            // When
+            String result = StringHelper.removeTrailingBrTagsFromText(null);
+            
+            // Then
+            assertThat(result).isEmpty();
+        }
+        
+        @Test
+        @DisplayName("Should return empty string for empty input")
+        void shouldReturnEmptyString_ForEmptyInput() {
+            // When
+            String result = StringHelper.removeTrailingBrTagsFromText("");
+            
+            // Then
+            assertThat(result).isEmpty();
+        }
+        
+        @Test
+        @DisplayName("Should remove single trailing <br> tag")
+        void shouldRemoveSingleTrailingBrTag() {
+            // When
+            String result = StringHelper.removeTrailingBrTagsFromText("Some text<br>");
+            
+            // Then
+            assertThat(result).isEqualTo("Some text");
+        }
+        
+        @Test
+        @DisplayName("Should remove multiple trailing <br> tags")
+        void shouldRemoveMultipleTrailingBrTags() {
+            // When
+            String result = StringHelper.removeTrailingBrTagsFromText("Some text<br><br><br>");
+            
+            // Then
+            assertThat(result).isEqualTo("Some text");
+        }
+        
+        @Test
+        @DisplayName("Should remove trailing <BR> tags case insensitive")
+        void shouldRemoveTrailingBrTags_CaseInsensitive() {
+            // When
+            String result = StringHelper.removeTrailingBrTagsFromText("Some text<BR><br><Br>");
+            
+            // Then
+            assertThat(result).isEqualTo("Some text");
+        }
+        
+        @Test
+        @DisplayName("Should not remove <br> tags in middle of text")
+        void shouldNotRemoveBrTags_InMiddle() {
+            // When
+            String result = StringHelper.removeTrailingBrTagsFromText("Start<br>Middle text<br><br>");
+            
+            // Then
+            assertThat(result).isEqualTo("Start<br>Middle text");
+        }
+        
+        @Test
+        @DisplayName("Should return unchanged text when no trailing <br> tags")
+        void shouldReturnUnchanged_WhenNoTrailingBrTags() {
+            // Given
+            String text = "Text without trailing br tags";
+            
+            // When
+            String result = StringHelper.removeTrailingBrTagsFromText(text);
+            
+            // Then
+            assertThat(result).isEqualTo(text);
+        }
+        
+        @Test
+        @DisplayName("Should handle only trailing <br> tags")
+        void shouldHandleOnlyTrailingBrTags() {
+            // When
+            String result = StringHelper.removeTrailingBrTagsFromText("<br><br><br>");
+            
+            // Then
+            assertThat(result).isEmpty();
+        }
+    }
 }
