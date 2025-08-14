@@ -29,16 +29,17 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                    "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
                }, {
                    "id":                   "dateRevised",
-                   "elementType":          "tippopupdate",
+                   "elementType":          "tippopupdatetime",
                    "displayLabelID":       "DATE_REVISED",
                    "isVisible":            true,
                    "isReadOnly":           true,
                    "dataSource":           dataSource,
                    "dataSourceName":       dataSourceName,
                    "bindValue":            "dateModified",
-                   "cssClass":             "col-sm-6 tip-pop-up-box-2 form-control",
+                   "cssClass":             "col-sm-6 form-control",
+                   "cssStyle":             {'width': '150px !important'},
                    "cssClassLabel":        "col-sm-6",
-                   "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                   "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
                },{
                    "id":                   "revisedBy",
                    "elementType":          "tippopupinput",
@@ -50,7 +51,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                    "bindValue":            "whoModified",
                    "cssClass":             "col-sm-6 tip-pop-up-box-1 form-control",
                    "cssClassLabel":        "col-sm-6",
-                   "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                   "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                }, {
                    "id":                   "manufacturerDate",
                    "elementType":          "tippopupdate",
@@ -64,40 +65,40 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                    "cssClassLabel":        "col-sm-6",
                    "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
                },{
-                "id":                   "complaintCodeGroup",
-                "elementType":          "tippopupgroupbox",
-                "displayGrouBoxTitle":  "COMPLAINT_CODE",
-                "isVisible":            true,
-                "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
-                "subElements":          [
-                    {
-                        "id":                   "complaintCode",
-                        "elementType":          "tippopupinput",
-                        "isVisible":            true,
-                        "drawRedBorder":        false,
-                        "isReadOnly":           true,
-                        "dataSource":           dataSource,
-                        "dataSourceName":       dataSourceName,
-                        "bindValue":            "complaintCode",
-                        "ngChangeEvent":        self.dataModified.bind(self),
-                        "maxlength":            9,
-                        "cssClass":             "col-sm-12 tip-pop-up-box-2   form-control",
-                        "cssClassParent":       "col-sm-4   form-inline"
-                    
-                    },
-                    {
-                        "id":                   "complaintDesc",
-                        "elementType":          "tippopupinput",
-                        "isVisible":            true,
-                        "isReadOnly":           true,
-                        "dataSource":           dataSource,
-                        "dataSourceName":       dataSourceName,
-                        "bindValue":            "complaintDesc",
-                        "ngChangeEvent":        self.dataModified.bind(self),
-                        "cssClass":             "col-sm-12 tip-pop-up-box-3   form-control",
-                        "cssClassParent":       "col-sm-8   form-inline"
-                    }
-                ]
+                    "id":                   "complaintCodeGroup",
+                    "elementType":          "tippopupgroupbox",
+                    "displayGrouBoxTitle":  "COMPLAINT_CODE",
+                    "isVisible":            true,
+                    "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
+                    "subElements":          [
+                        {
+                            "id":                   "complaintCode",
+                            "elementType":          "tippopupinput",
+                            "isVisible":            true,
+                            "drawRedBorder":        false,
+                            "isReadOnly":           true,
+                            "dataSource":           dataSource,
+                            "dataSourceName":       dataSourceName,
+                            "bindValue":            "complaintCode",
+                            "ngChangeEvent":        self.dataModified.bind(self),
+                            "maxlength":            9,
+                            "cssClass":             "col-sm-12 tip-pop-up-box-2   form-control",
+                            "cssClassParent":       "col-sm-4   form-inline"
+                        
+                        },
+                        {
+                            "id":                   "complaintDesc",
+                            "elementType":          "tippopupinput",
+                            "isVisible":            true,
+                            "isReadOnly":           true,
+                            "dataSource":           dataSource,
+                            "dataSourceName":       dataSourceName,
+                            "bindValue":            "complaintDesc",
+                            "ngChangeEvent":        self.dataModified.bind(self),
+                            "cssClass":             "col-sm-12 tip-pop-up-box-3   form-control",
+                            "cssClassParent":       "col-sm-8   form-inline"
+                        }
+                    ]
             }, {
                    "id":                   "expirationDate",
                    "elementType":          "tippopupdate",
@@ -128,17 +129,17 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                     "cssStyleParent":       {'padding-left': '200px'},
                     "iconPosition":         "icon-position-4"
             }, {
-                "id":                   "investigationRequired",
-                "elementType":          "tippopupcheckbox",
-                "displayLabelID":       "INVESTIGATION_REQUIRED",
-                "isVisible":            true,
-                "isReadOnly":           self.screenIsViewOnly,
-                "ngChangeEvent":        self.dataModified.bind(self),
-                "dataSource":           dataSource,
-                "dataSourceName":       dataSourceName,
-                "bindValue":            "investRequired",
-                "cssClassLabel":        "col-sm-10",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                    "id":                   "investigationRequired",
+                    "elementType":          "tippopupcheckbox",
+                    "displayLabelID":       "INVESTIGATION_REQUIRED",
+                    "isVisible":            true,
+                    "isReadOnly":           self.screenIsViewOnly,
+                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "dataSource":           dataSource,
+                    "dataSourceName":       dataSourceName,
+                    "bindValue":            "investRequired",
+                    "cssClassLabel":        "col-sm-10",
+                    "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
             }, {
                    "id":                   "dateAssigned",
                    "elementType":          "tippopupdate",
@@ -154,22 +155,22 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                    "cssStyleParent":      {'padding-left': '360px'},
                    "iconPosition":         "icon-position-4"
             }, {
-                "id":                   "comments",
-                "elementType":          "tippopuptextarea",
-                "displayLabelID":       "COMMENTS",
-                "isVisible":            true,
-                "isReadOnly":           self.screenIsViewOnly,
-                "dataSource":           dataSource,
-                "dataSourceName":       dataSourceName,
-                "bindValue":            "commentsText",
-                "ngChangeEvent":        self.dataModified.bind(self),
-                "cssClass":             "col-sm-1",
-                "cssClassLabel":        "col-sm-12",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
-                "cssStyleLabel":        {'text-align': 'left'},
-                "cssStyle":             {'width': '100%'},
-                "height":               "120px",
-                "cssStyleParent":       {'padding': '0px 15px 0px 120px'}
+                    "id":                   "comments",
+                    "elementType":          "tippopuptextarea",
+                    "displayLabelID":       "COMMENTS",
+                    "isVisible":            true,
+                    "isReadOnly":           self.screenIsViewOnly,
+                    "dataSource":           dataSource,
+                    "dataSourceName":       dataSourceName,
+                    "bindValue":            "commentsText",
+                    "ngChangeEvent":        self.dataModified.bind(self),
+                    "cssClass":             "col-sm-1",
+                    "cssClassLabel":        "col-sm-12",
+                    "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                    "cssStyleLabel":        {'text-align': 'left'},
+                    "cssStyle":             {'width': '100%'},
+                    "height":               "120px",
+                    "cssStyleParent":       {'padding': '0px 15px 0px 120px'}
             },
 
         ];
@@ -191,6 +192,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                 "alignment":    "center",
                 "dataField":    "manufactureDate",
                 "caption":      lang['MANUFACTURER_DATE'],
+                "format":       "MM/dd/yyyy",
                 "allowEditing": false
             },
             {
@@ -198,6 +200,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                 "alignment":    "center",
                 "dataField":    "expirationDate",
                 "caption":      lang['EXPIRATION_DATE'],
+                "format":       "MM/dd/yyyy",
                 "allowEditing": false
             },
             {
@@ -220,6 +223,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                 "dataField":    "dateInvestAssigned",
                 "dataType":     "date",
                 "caption":      lang['DATE_ASSIGNED'],
+                "format":       "MM/dd/yyyy",
                 "allowEditing": false
             },
             {
@@ -234,6 +238,7 @@ export const ncDeviceHistoryPopup: TipPopupUiElement = {
                 "alignment":    "center",
                 "dataField":    "dateModified",
                 "caption":      lang['DATE_REVISED'],
+                "format":       "MM/dd/yyyy hh:mm:ss a",
                 "allowEditing": false
             }
         ];
