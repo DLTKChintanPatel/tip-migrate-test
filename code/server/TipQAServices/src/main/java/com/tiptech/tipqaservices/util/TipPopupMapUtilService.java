@@ -68,6 +68,7 @@ public class TipPopupMapUtilService {
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_WORK_CENTER_POPUP.getValue(), nonconformanceService::getNcWorkCenterPopupData);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue(), nonconformanceService::getNcGenericPopup7Data);
         tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue(), auditService::getAmMarineLocationPopupData);
+        tipPopupDataFetchFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue(), nonconformanceService::getNcDeviceHistoryPopupData);
         // Add more Tip popup data fetch function map entries as needed.
         return tipPopupDataFetchFunctionMap;
     }
@@ -104,6 +105,7 @@ public class TipPopupMapUtilService {
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_WORK_CENTER_POPUP.getValue(), nonconformanceService::saveNcWorkCenterPopupData);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue(), nonconformanceService::saveNcGenericPopup7Data);
         tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue(), auditService::saveAmMarineLocationPopupData);
+        tipPopupDataSaveFunctionMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue(), nonconformanceService::saveNcDeviceHistoryPopupData);
         // Add more Tip popup data save function map entries as needed.
         return tipPopupDataSaveFunctionMap;
     }
@@ -164,6 +166,7 @@ public class TipPopupMapUtilService {
 
         String[] menuAccessKeyListForNcWorkCenterPopup = {"NCfrmNcProcess65", "NCtsCreatePrePredis349", "NCtsDisposition349", "NCtsClosure349"};
         String[] menuAccessKeyListForAmMarineLocationPopup = {"AMfrmAMAudit384"};
+        String[] menuAccessKeyListForNcDeviceHistoryPopup = {"NCfrmNcProcess65", "NCtsCreatePrePredis349"};
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_CA_POPUP.getValue(), menuAccessKeyListForNcCaPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_2.getValue(), menuAccessKeyListForNcPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_3.getValue(), menuAccessKeyListForNcPopup);
@@ -194,6 +197,7 @@ public class TipPopupMapUtilService {
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DISP_POPUP_7.getValue(), menuAccessKeyListForNcDisPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue(), menuAccessKeyListForNcFailureLevelPopup);
         tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.AM_MARINE_LOCATION_POPUP.getValue(), menuAccessKeyListForAmMarineLocationPopup);
+        tipPopupMenuAccessKeyListMap.put(EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue(), menuAccessKeyListForNcDeviceHistoryPopup);
         return tipPopupMenuAccessKeyListMap;
         // Add more NC popup menu Access keys as needed.
     }
