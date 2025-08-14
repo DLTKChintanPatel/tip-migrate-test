@@ -11748,4 +11748,77 @@ public class NonconformanceService {
         }
         response.setContainsDefault(containsDefault);
     }
+
+    public TipPopupRequestResponseDTO getNcDeviceHistoryPopupData(TipPopupRequestDTO request) {
+        TipPopupRequestResponseDTO response = new TipPopupRequestResponseDTO();
+        List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList;
+        
+        if(!isNull(request.getFromAuditTrail()) && request.getFromAuditTrail()) {
+            Map<String, BaseDAO.OrderType> orderList = new HashMap<>();
+            orderList.put("revision", BaseDAO.OrderType.ORDER_BY_DESC);
+            List<NcDeviceHistoryPopupHist> ncDeviceHistoryPopupHistList = codeMaintenanceUtilDAO.getTipPopupData(
+                    NcDeviceHistoryPopupHist.class,
+                    tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                    "ncsn",
+                    request.getModuleSn(),
+                    orderList);
+            if(!ListUtils.isListNullOrEmpty(ncDeviceHistoryPopupHistList)){
+                ncDeviceHistoryPopupList = new ArrayList<>();
+                for(NcDeviceHistoryPopupHist ncDeviceHistoryPopupHist: ncDeviceHistoryPopupHistList){
+                    NcDeviceHistoryPopup ncDeviceHistoryPopup = new NcDeviceHistoryPopup();
+                    copyProperties(ncDeviceHistoryPopupHist, ncDeviceHistoryPopup);
+                    ncDeviceHistoryPopupList.add(ncDeviceHistoryPopup);
+                }
+                populateNcDeviceHistoryPopupComments(ncDeviceHistoryPopupList);
+                response.setNcDeviceHistoryPopupList(ncDeviceHistoryPopupList);
+            }
+            return response;
+        }
+        
+        ncDeviceHistoryPopupList = codeMaintenanceUtilDAO.getTipPopupData(NcDeviceHistoryPopup.class,
+                tipPopupMapUtilService.getCommonNcPopupDataFetchMap(request),
+                "ncsn", request.getModuleSn());
+        if (ListUtils.isListNullOrEmpty(ncDeviceHistoryPopupList)) {
+            NcDeviceHistoryPopup ncDeviceHistoryPopup = new NcDeviceHistoryPopup();
+            if (!request.isFromReport()) {
+                ncDeviceHistoryPopup.setNcLetter(request.getLetter());
+                ncDeviceHistoryPopup.setBusinessUnit(request.getBusinessUnit());
+                ncDeviceHistoryPopup.setNcsn(request.getModuleSn());
+            }
+            ncDeviceHistoryPopupList = new ArrayList<>();
+            ncDeviceHistoryPopupList.add(ncDeviceHistoryPopup);
+        }
+        populateNcDeviceHistoryPopupComments(ncDeviceHistoryPopupList);
+        response.setNcDeviceHistoryPopupList(ncDeviceHistoryPopupList);
+        return response;
+    }
+
+    public void populateNcDeviceHistoryPopupComments(List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList) {
+        for (NcDeviceHistoryPopup ncDeviceHistoryPopup : ncDeviceHistoryPopupList) {
+            if (ncDeviceHistoryPopup.getCommentsMtsn() != null && ncDeviceHistoryPopup.getCommentsMtsn() > 0) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO("NC", "A", ncDeviceHistoryPopup.getCommentsMtsn(), ncDeviceHistoryPopup.getBusinessUnit());
+                ncDeviceHistoryPopup.setCommentsText(memoService.getMemoText(memoRequestDTO, ncDeviceHistoryPopup.getBusinessUnit()).getText());
+            }
+        }
+    }
+
+    public BaseDTO saveNcDeviceHistoryPopupData(TipPopupRequestResponseDTO request) {
+        List<NcDeviceHistoryPopup> ncDeviceHistoryPopupList = request.getNcDeviceHistoryPopupList();
+
+        for (NcDeviceHistoryPopup ncDeviceHistoryPopup : ncDeviceHistoryPopupList) {
+            NcDeviceHistoryPopupHist ncDeviceHistoryPopupHist = new NcDeviceHistoryPopupHist();
+            ncDeviceHistoryPopup.setRevision(ncDeviceHistoryPopup.getRevision() + 1);
+            ncDeviceHistoryPopup.setDateModified(dateUtils.getCurrentUTCDate());
+            ncDeviceHistoryPopup.setWhoModified(userInfo.getLoginId());
+            
+            if("T".equalsIgnoreCase(ncDeviceHistoryPopup.getIsCommentsRevised())){
+                ncDeviceHistoryPopup.setCommentsMtsn(memoService.saveMemo(request.getModuleType(), ncDeviceHistoryPopup.getBusinessUnit(), ncDeviceHistoryPopup.getCommentsText(), 0L));
+            }
+
+            codeMaintenanceUtilDAO.saveOrUpdate(ncDeviceHistoryPopup);
+            copyProperties(ncDeviceHistoryPopup, ncDeviceHistoryPopupHist);
+            codeMaintenanceUtilDAO.saveOrUpdate(ncDeviceHistoryPopupHist);
+        }
+        return new BaseDTO();
+    }
 }
