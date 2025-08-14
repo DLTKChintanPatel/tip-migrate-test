@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.dto;
 import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.jupiter.api.DisplayName;
 import java.util.Date;
 
 /**
@@ -19,6 +20,7 @@ import java.util.Date;
  *
  * @author Claude Code - Generated Unit Test for PBI 2226795
  */
+@DisplayName("CA Task Plan DTO - reasonDateExtended Field Tests")
 public class CaTaskPlanDTODateExtensionTest {
 
     private CaTaskPlanDTO caTaskPlanDTO;
@@ -35,6 +37,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates core functionality of the new field
      */
     @Test
+    @DisplayName("Basic getter/setter functionality should work for reasonDateExtended field")
     public void testBasicGetterSetter() {
         // Arrange
         String expectedReason = "Extended due to vendor delays";
@@ -52,6 +55,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates null handling
      */
     @Test
+    @DisplayName("Null values should be handled properly for reasonDateExtended field")
     public void testSetNullHandling() {
         // Arrange & Act
         caTaskPlanDTO.setReasonDateExtended(null);
@@ -66,6 +70,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates empty string handling
      */
     @Test
+    @DisplayName("Empty string values should be handled properly")
     public void testSetEmptyStringHandling() {
         // Arrange & Act
         caTaskPlanDTO.setReasonDateExtended("");
@@ -80,6 +85,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates handling of maximum field length (255 characters per database schema)
      */
     @Test
+    @DisplayName("Long text should be handled within database limits of 255 characters")
     public void testLongTextHandling() {
         // Arrange - Create 255 character string (database limit)
         String longReason = "Extended due to resource constraints and vendor delays. " +
@@ -101,6 +107,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates handling of special characters and unicode
      */
     @Test
+    @DisplayName("Special characters should be preserved in comments")
     public void testSpecialCharacters() {
         // Arrange
         String specialReason = "Extended due to client's request & new requirements (50% change in scope) - see ticket #12345";
@@ -118,6 +125,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates support for comments longer than 20 characters
      */
     @Test
+    @DisplayName("View More/View Less functionality should work for comments longer than 20 characters")
     public void testViewMoreViewLessSupport() {
         // Arrange
         String shortComment = "Short reason";
@@ -137,6 +145,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates that both fields work together properly in CA workflow
      */
     @Test
+    @DisplayName("Date extension and comment fields should work together in CA modal workflow")
     public void testModalWorkflowIntegration() {
         // Arrange - Simulate CA modal dialog workflow
         String modalReason = "CA task extended due to resource constraints";
@@ -146,8 +155,8 @@ public class CaTaskPlanDTODateExtensionTest {
         caTaskPlanDTO.setReasonDateExtended(modalReason);
         
         // Assert
-        assertEquals("CA date extended should be set", testDate, caTaskPlanDTO.getDateExtended());
-        assertEquals("CA modal reason should be set", modalReason, caTaskPlanDTO.getReasonDateExtended());
+        assertEquals("CA dateExtended should be set", testDate, caTaskPlanDTO.getDateExtended());
+        assertEquals("CA reasonDateExtended should be set", modalReason, caTaskPlanDTO.getReasonDateExtended());
     }
 
     /**
@@ -155,6 +164,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Simulates the business logic where clearing date extension should clear reason
      */
     @Test
+    @DisplayName("Comment should be cleared when date extension is removed")
     public void testClearReasonWhenDateCleared() {
         // Arrange - Set both fields initially
         caTaskPlanDTO.setDateExtended(testDate);
@@ -174,6 +184,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates that all extension-related fields work together
      */
     @Test
+    @DisplayName("All extension-related fields should work together properly")
     public void testAllExtensionFieldsIntegration() {
         // Arrange
         String extendedBy = "testuser";
@@ -185,9 +196,9 @@ public class CaTaskPlanDTODateExtensionTest {
         caTaskPlanDTO.setReasonDateExtended(reason);
         
         // Assert
-        assertEquals("Date extended should be set", testDate, caTaskPlanDTO.getDateExtended());
-        assertEquals("Extended by should be set", extendedBy, caTaskPlanDTO.getExtendedBy());
-        assertEquals("Reason should be set", reason, caTaskPlanDTO.getReasonDateExtended());
+        assertEquals("dateExtended field should be set", testDate, caTaskPlanDTO.getDateExtended());
+        assertEquals("extendedBy field should be set", extendedBy, caTaskPlanDTO.getExtendedBy());
+        assertEquals("reasonDateExtended should be set", reason, caTaskPlanDTO.getReasonDateExtended());
     }
 
     /**
@@ -195,6 +206,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates handling of leading/trailing whitespace
      */
     @Test
+    @DisplayName("Leading and trailing whitespace should be preserved")
     public void testWhitespacePreservation() {
         // Arrange
         String reasonWithWhitespace = "  Extended due to resource constraints  ";
@@ -212,6 +224,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates handling of multiline text
      */
     @Test
+    @DisplayName("Multiline text with line breaks should be preserved")
     public void testMultilineTextHandling() {
         // Arrange
         String multilineReason = "Extended due to:\n1. Vendor delays\n2. Resource constraints\n3. Client requirement changes";
@@ -229,6 +242,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates initial state of new field
      */
     @Test
+    @DisplayName("Default value should be null for new DTO instances")
     public void testDefaultValueIsNull() {
         // Arrange - Use fresh DTO instance
         CaTaskPlanDTO freshDTO = new CaTaskPlanDTO();
@@ -245,6 +259,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates field can be updated multiple times
      */
     @Test
+    @DisplayName("Field should handle multiple sequential updates correctly")
     public void testMultipleUpdates() {
         // Arrange & Act
         caTaskPlanDTO.setReasonDateExtended("First reason");
@@ -262,12 +277,13 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates field is properly handled in object copying operations
      */
     @Test
+    @DisplayName("Field values should be preserved when copying between DTOs")
     public void testDTOCopying() {
         // Arrange
         String originalReason = "Original extension reason";
         caTaskPlanDTO.setReasonDateExtended(originalReason);
         caTaskPlanDTO.setDateExtended(testDate);
-        caTaskPlanDTO.setExtendedBy("testuser");
+        caTaskPlanDTO.setExtendedBy("testUser");
         
         // Act - Simulate copying to another DTO (common in service layer)
         CaTaskPlanDTO copiedDTO = new CaTaskPlanDTO();
@@ -276,9 +292,9 @@ public class CaTaskPlanDTODateExtensionTest {
         copiedDTO.setExtendedBy(caTaskPlanDTO.getExtendedBy());
         
         // Assert
-        assertEquals("Copied reason should match original", originalReason, copiedDTO.getReasonDateExtended());
-        assertEquals("Copied date should match original", testDate, copiedDTO.getDateExtended());
-        assertEquals("Copied extended by should match original", "testuser", copiedDTO.getExtendedBy());
+        assertEquals("Copied reasonDateExtended field value should match original", originalReason, copiedDTO.getReasonDateExtended());
+        assertEquals("Copied dateExtended field value should match original", testDate, copiedDTO.getDateExtended());
+        assertEquals("Copied extendedBy field value should match original", "testuser", copiedDTO.getExtendedBy());
     }
 
     /**
@@ -286,6 +302,7 @@ public class CaTaskPlanDTODateExtensionTest {
      * Validates handling of exactly 255 character limit
      */
     @Test
+    @DisplayName("Field should handle exactly 255 character boundary length")
     public void testBoundaryLengthHandling() {
         // Arrange - Create exactly 255 character string
         StringBuilder reasonBuilder = new StringBuilder();

@@ -6,6 +6,7 @@ import static org.junit.Assert.*;
 import com.tiptech.tipqadatamodel.dto.*;
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.jupiter.api.DisplayName;
 
 import java.util.*;
 
@@ -22,6 +23,7 @@ import java.util.*;
  *
  * @author Claude Code - Generated Unit Test for PBI 2226795
  */
+@DisplayName("Corrective Action Service - Date Extension Comment Features")
 public class CorrectiveActionServiceDateExtensionTest {
 
     private List<CaTaskPlanDTO> testCaTaskPlans;
@@ -65,6 +67,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates modal dialog comment requirement when CA Type checkbox is enabled
      */
     @Test
+    @DisplayName("Modal dialog should prompt for comment when CA Type requires it")
     public void testModalDialogPrompt() {
         // Arrange - CA Type with comment requirement enabled
         CaTypeHistDTO caType = new CaTypeHistDTO();
@@ -88,6 +91,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates that reason is cleared when date extension is removed
      */
     @Test
+    @DisplayName("reasonDateExtended should be cleared when dateExtended is empty")
     public void testReasonClearedWhenDateNotExtended() {
         // Arrange
         CaTaskPlanDTO taskPlanDTO = new CaTaskPlanDTO();
@@ -96,9 +100,9 @@ public class CorrectiveActionServiceDateExtensionTest {
         taskPlanDTO.setExtendedBy(null);
         
         // Act & Assert
-        assertNull("Date extended should be null", taskPlanDTO.getDateExtended());
-        assertEquals("Reason should be empty string when date not extended", "", taskPlanDTO.getReasonDateExtended());
-        assertNull("Extended by should be null when date not extended", taskPlanDTO.getExtendedBy());
+        assertNull("DateExtended should be null", taskPlanDTO.getDateExtended());
+        assertEquals("reasonDateExtended should be empty string when dateExtended is empty", "", taskPlanDTO.getReasonDateExtended());
+        assertNull("extendedBy should be null when dateExtended is empty", taskPlanDTO.getExtendedBy());
     }
 
     /**
@@ -106,6 +110,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates the configuration flag that enables the feature
      */
     @Test
+    @DisplayName("requireCommentOnDateExtended flag should control comment requirement feature")
     public void testConfigurationFlag() {
         // Arrange & Act - Test enabled state
         CaTypeHistDTO caTypeEnabled = new CaTypeHistDTO();
@@ -134,6 +139,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Simulates the validation logic that would be implemented in the service
      */
     @Test
+    @DisplayName("Business validation should enforce comment requirements correctly")
     public void testDateExtensionValidation() {
         // Test scenario 1: Comment required and provided
         CaTypeHistDTO testCaTypeHistObj = new CaTypeHistDTO();
@@ -167,6 +173,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates maximum length constraint of 255 characters
      */
     @Test
+    @DisplayName("Field should handle maximum length constraint of 255 characters")
     public void testFieldConstraints() {
         // Arrange - Create 255 character string
         StringBuilder reasonBuilder = new StringBuilder();
@@ -191,6 +198,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates handling of business text with special characters
      */
     @Test
+    @DisplayName("Special characters should be preserved in business text")
     public void testSpecialCharactersPreserved() {
         // Arrange
         String specialReason = "Extended due to client's request & new requirements (50% change) - ticket #12345";
@@ -201,7 +209,7 @@ public class CorrectiveActionServiceDateExtensionTest {
         String result = taskPlanDTO.getReasonDateExtended();
         
         // Assert
-        assertEquals("Special characters should be preserved", specialReason, result);
+        assertEquals("Special characters should be preserved in reasonDateExtended field", specialReason, result);
     }
 
     /**
@@ -209,20 +217,22 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates handling of various edge cases
      */
     @Test
+    @DisplayName("Edge cases should be handled properly for date extension scenarios")
     public void testEdgeCases() {
         // Test case 1: Task plan with null dates
         CaTaskPlanDTO taskPlanWithNullDates = new CaTaskPlanDTO();
         taskPlanWithNullDates.setDateExtended(null);
         taskPlanWithNullDates.setReasonDateExtended(null);
         
-        assertNull("Date extended should be null", taskPlanWithNullDates.getDateExtended());
-        assertNull("Reason should be null", taskPlanWithNullDates.getReasonDateExtended());
+        assertNull("DateExtended should be null", taskPlanWithNullDates.getDateExtended());
+        assertNull("reasonDateExtended should be null", taskPlanWithNullDates.getReasonDateExtended());
         
         // Test case 2: Empty reason string
         CaTaskPlanDTO taskPlanWithEmptyReason = new CaTaskPlanDTO();
         taskPlanWithEmptyReason.setReasonDateExtended("");
         
-        assertEquals("Empty reason should be handled", "", taskPlanWithEmptyReason.getReasonDateExtended());
+        assertEquals("Empty reasonDateExtended field should be handled", "",
+                taskPlanWithEmptyReason.getReasonDateExtended());
     }
 
     /**
@@ -230,11 +240,12 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates that all extension-related fields work together correctly
      */
     @Test
+    @DisplayName("Extension-related fields should work together seamlessly")
     public void testExtensionFieldsIntegration() {
         // Arrange
         CaTaskPlanDTO taskPlan = new CaTaskPlanDTO();
         String extendedBy = "testuser";
-        String reason = "Extended due to vendor delays";
+        String reason = "Date Extended due to vendor delays";
         
         // Act
         taskPlan.setDateExtended(testExtendedDate);
@@ -242,18 +253,18 @@ public class CorrectiveActionServiceDateExtensionTest {
         taskPlan.setReasonDateExtended(reason);
         
         // Assert - All fields should work together
-        assertNotNull("Date extended should be set", taskPlan.getDateExtended());
-        assertEquals("Extended by should be set", extendedBy, taskPlan.getExtendedBy());
-        assertEquals("Reason should be set", reason, taskPlan.getReasonDateExtended());
+        assertNotNull("dateExtended should be set", taskPlan.getDateExtended());
+        assertEquals("extendedBy should be set", extendedBy, taskPlan.getExtendedBy());
+        assertEquals("reasonDateExtended should be set", reason, taskPlan.getReasonDateExtended());
         
         // Test clearing all extension fields
         taskPlan.setDateExtended(null);
         taskPlan.setExtendedBy(null);
         taskPlan.setReasonDateExtended("");
         
-        assertNull("Date extended should be cleared", taskPlan.getDateExtended());
-        assertNull("Extended by should be cleared", taskPlan.getExtendedBy());
-        assertEquals("Reason should be empty", "", taskPlan.getReasonDateExtended());
+        assertNull("DateExtended should be cleared", taskPlan.getDateExtended());
+        assertNull("extendedBy should be cleared", taskPlan.getExtendedBy());
+        assertEquals("reasonDateExtended should be empty", "", taskPlan.getReasonDateExtended());
     }
 
     /**
@@ -261,28 +272,32 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates behavior across different module configurations
      */
     @Test
+    @DisplayName("Different CA Type configurations should behave correctly")
     public void testDifferentConfigurations() {
         // Test CA Type with comment requirement enabled
         CaTypeHistDTO enabledCAType = new CaTypeHistDTO();
         enabledCAType.setRequireCommentOnDateExtended("T");
         enabledCAType.setSendTaskEmailPrior("T");
         enabledCAType.setStatusForTaskEmail("W");
-        
-        assertTrue("Should require comments", "T".equals(enabledCAType.getRequireCommentOnDateExtended()));
+
+        assertEquals("Should require comments", "T",
+                enabledCAType.getRequireCommentOnDateExtended());
         
         // Test CA Type with comment requirement disabled
         CaTypeHistDTO disabledCAType = new CaTypeHistDTO();
         disabledCAType.setRequireCommentOnDateExtended("F");
         disabledCAType.setSendTaskEmailPrior("F");
         disabledCAType.setStatusForTaskEmail("P");
-        
-        assertFalse("Should not require comments", "T".equals(disabledCAType.getRequireCommentOnDateExtended()));
+
+        assertNotEquals("Should not require comments", "T",
+                disabledCAType.getRequireCommentOnDateExtended());
         
         // Test CA Type with default configuration (null)
         CaTypeHistDTO defaultCAType = new CaTypeHistDTO();
         defaultCAType.setRequireCommentOnDateExtended(null);
-        
-        assertFalse("Should not require comments by default", "T".equals(defaultCAType.getRequireCommentOnDateExtended()));
+
+        assertNotEquals("Should not require comments by default", "T",
+                defaultCAType.getRequireCommentOnDateExtended());
     }
 
     /**
@@ -290,26 +305,42 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates robust handling of null and empty values
      */
     @Test
+    @DisplayName("Null and empty values for reasonDateExtended and requireCommentOnDateExtended fields should be handled robustly")
     public void testNullAndEmptyHandling() {
         // Test null handling
         CaTaskPlanDTO taskPlan1 = new CaTaskPlanDTO();
         taskPlan1.setReasonDateExtended(null);
-        assertNull("Should handle null reason", taskPlan1.getReasonDateExtended());
+        assertNull("reasonDateExtended Should handle null reason", taskPlan1.getReasonDateExtended());
         
         // Test empty string handling
         CaTaskPlanDTO taskPlan2 = new CaTaskPlanDTO();
         taskPlan2.setReasonDateExtended("");
-        assertEquals("Should handle empty string", "", taskPlan2.getReasonDateExtended());
+        assertEquals("reasonDateExtended Should handle empty string", "",
+                taskPlan2.getReasonDateExtended());
         
         // Test whitespace handling
         CaTaskPlanDTO taskPlan3 = new CaTaskPlanDTO();
         taskPlan3.setReasonDateExtended("   ");
-        assertEquals("Should preserve whitespace", "   ", taskPlan3.getReasonDateExtended());
+        assertEquals("reasonDateExtended Should preserve whitespace", "   ",
+                taskPlan3.getReasonDateExtended());
         
         // Test configuration flag null handling
-        CaTypeHistDTO caType = new CaTypeHistDTO();
-        caType.setRequireCommentOnDateExtended(null);
-        assertNull("Should handle null configuration", caType.getRequireCommentOnDateExtended());
+        CaTypeHistDTO caType1 = new CaTypeHistDTO();
+        caType1.setRequireCommentOnDateExtended(null);
+        assertNull("requrieCommentOnDateExtended Should handle null configuration",
+                caType1.getRequireCommentOnDateExtended());
+
+        // Test empty string handling
+        CaTypeHistDTO caType2 = new CaTypeHistDTO();
+        caType2.setRequireCommentOnDateExtended("");
+        assertEquals("requrieCommentOnDateExtended Should handle empty string", "",
+                caType2.getRequireCommentOnDateExtended());
+
+        // Test whitespace handling
+        CaTypeHistDTO caType3 = new CaTypeHistDTO();
+        caType3.setRequireCommentOnDateExtended("   ");
+        assertEquals("requrieCommentOnDateExtended Should preserve whitespace", "   ",
+                caType3.getRequireCommentOnDateExtended());
     }
 
     /**
@@ -317,28 +348,29 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Simulates how the field would be used in business validation
      */
     @Test
+    @DisplayName("Business validation scenarios should work as expected for requireCommentOnDateExtended field")
     public void testBusinessValidationScenarios() {
         CaTypeHistDTO caType = new CaTypeHistDTO();
         
         // Scenario 1: Comment required - enabled
         caType.setRequireCommentOnDateExtended("T");
-        assertTrue("Should require comment when T", 
-                   "T".equals(caType.getRequireCommentOnDateExtended()));
+        assertEquals("Should require comment when T", "T",
+                caType.getRequireCommentOnDateExtended());
         
         // Scenario 2: Comment not required - disabled
         caType.setRequireCommentOnDateExtended("F");
-        assertFalse("Should not require comment when F", 
-                    "T".equals(caType.getRequireCommentOnDateExtended()));
+        assertNotEquals("Should not require comment when F", "T",
+                caType.getRequireCommentOnDateExtended());
         
         // Scenario 3: Comment not required - null (default)
         caType.setRequireCommentOnDateExtended(null);
-        assertFalse("Should not require comment when null", 
-                    "T".equals(caType.getRequireCommentOnDateExtended()));
+        assertNotEquals("Should not require comment when null", "T",
+                caType.getRequireCommentOnDateExtended());
         
         // Scenario 4: Comment not required - empty
         caType.setRequireCommentOnDateExtended("");
-        assertFalse("Should not require comment when empty", 
-                    "T".equals(caType.getRequireCommentOnDateExtended()));
+        assertNotEquals("Should not require comment when empty", "T",
+                caType.getRequireCommentOnDateExtended());
     }
 
     /**
@@ -346,6 +378,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates field updates during typical configuration changes
      */
     @Test
+    @DisplayName("Configuration state transitions should update fields correctly")
     public void testStateTransitions() {
         CaTypeHistDTO caType = new CaTypeHistDTO();
         
