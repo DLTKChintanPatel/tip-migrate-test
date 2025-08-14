@@ -31,7 +31,7 @@ public class CaTypeHistDTODateExtensionTest {
      * Validates DTO support for CA Type configuration to enable modal dialog
      */
     @Test
-    @DisplayName("DTO should support enabled CA modal configuration")
+    @DisplayName("DTO should support enabled CA modal when requireCommentOnDateExtended is set to 'T'")
     public void testEnabledConfigurationSupportsModal() {
         // Arrange & Act - CA Type configuration enabled
         caTypeHistDTO.setRequireCommentOnDateExtended("T");
@@ -45,7 +45,7 @@ public class CaTypeHistDTODateExtensionTest {
      * Validates DTO support for CA Type configuration to disable modal dialog
      */
     @Test
-    @DisplayName("DTO should support disabled CA modal configuration")
+    @DisplayName("DTO should support disabled CA modal when requireCommentOnDateExtended is set to 'F'")
     public void testDisabledConfigurationNoModal() {
         // Arrange & Act - CA Type configuration disabled
         caTypeHistDTO.setRequireCommentOnDateExtended("F");
