@@ -31,7 +31,7 @@ public class CaTypeDomainDateExtensionTest {
      * Validates CA Type Activation Tab checkbox when checked triggers modal dialog
      */
     @Test
-    @DisplayName("When CA Type checkbox is enabled, it should trigger modal dialog")
+    @DisplayName("When CA Type requireCommentOnDateExtended checkbox is enabled, it should trigger modal dialog")
     public void testCheckboxEnabledTriggersModal() {
         // Arrange & Act - Simulate CA Type Activation Tab checkbox checked
         caType.setRequireCommentOnDateExtended("T");
@@ -45,7 +45,7 @@ public class CaTypeDomainDateExtensionTest {
      * Validates CA Type Activation Tab checkbox when unchecked does not trigger modal
      */
     @Test
-    @DisplayName("When CA Type checkbox is disabled, no modal dialog should appear")
+    @DisplayName("When CA Type checkbox requireCommentOnDateExtended is disabled, no modal dialog should appear")
     public void testCheckboxDisabledNoModal() {
         // Arrange & Act - Simulate CA Type Activation Tab checkbox unchecked
         caType.setRequireCommentOnDateExtended("F");

@@ -67,7 +67,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates modal dialog comment requirement when CA Type checkbox is enabled
      */
     @Test
-    @DisplayName("Modal dialog should prompt for comment when CA Type requires it")
+    @DisplayName("Modal dialog should prompt for comment when CA Type requires it i.e. requireCommentOnDateExtended is set to 'T'")
     public void testModalDialogPrompt() {
         // Arrange - CA Type with comment requirement enabled
         CaTypeHistDTO caType = new CaTypeHistDTO();
@@ -139,7 +139,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Simulates the validation logic that would be implemented in the service
      */
     @Test
-    @DisplayName("Business validation should enforce comment requirements correctly")
+    @DisplayName("Business validation should enforce comment requirements correctly for requireCommentOnDateExtended field value")
     public void testDateExtensionValidation() {
         // Test scenario 1: Comment required and provided
         CaTypeHistDTO testCaTypeHistObj = new CaTypeHistDTO();
@@ -173,7 +173,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates maximum length constraint of 255 characters
      */
     @Test
-    @DisplayName("Field should handle maximum length constraint of 255 characters")
+    @DisplayName("reasonDateExtended field should handle maximum length constraint of 255 characters")
     public void testFieldConstraints() {
         // Arrange - Create 255 character string
         StringBuilder reasonBuilder = new StringBuilder();
@@ -198,7 +198,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates handling of business text with special characters
      */
     @Test
-    @DisplayName("Special characters should be preserved in business text")
+    @DisplayName("Special characters should be preserved in business text (reasonDateExtended field)")
     public void testSpecialCharactersPreserved() {
         // Arrange
         String specialReason = "Extended due to client's request & new requirements (50% change) - ticket #12345";
@@ -217,7 +217,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates handling of various edge cases
      */
     @Test
-    @DisplayName("Edge cases should be handled properly for date extension scenarios")
+    @DisplayName("Edge cases should be handled properly for when user populates dateExtended field")
     public void testEdgeCases() {
         // Test case 1: Task plan with null dates
         CaTaskPlanDTO taskPlanWithNullDates = new CaTaskPlanDTO();
@@ -378,7 +378,7 @@ public class CorrectiveActionServiceDateExtensionTest {
      * Validates field updates during typical configuration changes
      */
     @Test
-    @DisplayName("Configuration state transitions should update fields correctly")
+    @DisplayName("requConfiguration state transitions should update requireCommentOnDateExtended field correctly")
     public void testStateTransitions() {
         CaTypeHistDTO caType = new CaTypeHistDTO();
         
