@@ -12349,6 +12349,5 @@ SUPPLIER_STATUS_IS_CURRENTLY_X=The Supplier MRP Status is currently %1%.
 INSPECTION_IS_NOT_ALLOWED=Inspection is not allowed.
 PRINT_ONLY_CRITERIA = Print Criteria Only
 NC_DEVICE_HISTORY_POPUP = Nc Pop Up ID 45 - NC Device History Popup
-NC_DEVICE_HISTORY_POPUP = NC Device History Popup History
 MANUFACTURER_DATE = Manufacturer Date
 INVESTIGATION_REQUIRED = Investigation Required
