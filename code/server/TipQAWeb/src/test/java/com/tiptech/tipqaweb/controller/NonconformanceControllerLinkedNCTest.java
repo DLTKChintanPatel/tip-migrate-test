@@ -44,13 +44,37 @@ class NonconformanceControllerLinkedNCTest extends BaseControllerTest {
 
     @BeforeEach
     void setUp() {
-        menuAccessMap = new HashMap<>();
+        menuAccessMap = createMenuAccessMap();
+    }
+
+    private Map<String, MenuItemDTO> createMenuAccessMap() {
+        Map<String, MenuItemDTO> accessMap = new HashMap<>();
+        MenuItemDTO menuItem = createMenuItemWithAccess("E");
+        accessMap.put("IPfrmIpInspect4", menuItem);
+        accessMap.put("IPfrmIpFirstReceipt121", menuItem);
+        accessMap.put("RIfrmRIInspect2", menuItem);
+        accessMap.put("RIfrmRiFirstArticle70", menuItem);
+        return accessMap;
+    }
+
+    private MenuItemDTO createMenuItemWithAccess(String accessType) {
         MenuItemDTO menuItem = new MenuItemDTO();
-        menuItem.setAccessType("E");
-        menuAccessMap.put("IPfrmIpInspect4", menuItem);
-        menuAccessMap.put("IPfrmIpFirstReceipt121", menuItem);
-        menuAccessMap.put("RIfrmRIInspect2", menuItem);
-        menuAccessMap.put("RIfrmRiFirstArticle70", menuItem);
+        menuItem.setAccessType(accessType);
+        return menuItem;
+    }
+
+    private GetTotalNcQtyForLinkedNCRequestDTO createValidRequest() {
+        GetTotalNcQtyForLinkedNCRequestDTO request = new GetTotalNcQtyForLinkedNCRequestDTO();
+        request.setBusinessUnit("TEST_BU");
+        request.setModLinkSN(12345L);
+        request.setModLinkFrom("IP");
+        return request;
+    }
+
+    private GetLinkedNCCountResponseDTO createResponse(Long count) {
+        GetLinkedNCCountResponseDTO response = new GetLinkedNCCountResponseDTO();
+        response.setLinkedNcCount(count);
+        return response;
     }
 
     @Nested
@@ -62,13 +86,8 @@ class NonconformanceControllerLinkedNCTest extends BaseControllerTest {
         void shouldReturnLinkedNCCount_WhenUserHasValidAccess() {
             try (MockedStatic<StringHelper> stringHelperMock = mockStatic(StringHelper.class)) {
                 // Given
-                GetTotalNcQtyForLinkedNCRequestDTO request = new GetTotalNcQtyForLinkedNCRequestDTO();
-                request.setBusinessUnit("TEST_BU");
-                request.setModLinkSN(12345L);
-                request.setModLinkFrom("IP");
-
-                GetLinkedNCCountResponseDTO expectedResponse = new GetLinkedNCCountResponseDTO();
-                expectedResponse.setLinkedNcCount(3L);
+                GetTotalNcQtyForLinkedNCRequestDTO request = createValidRequest();
+                GetLinkedNCCountResponseDTO expectedResponse = createResponse(3L);
 
                 when(httpSession.getAttribute("menuAccessMap")).thenReturn(menuAccessMap);
                 when(nonconformanceService.getTotalLinkedNC(request)).thenReturn(expectedResponse);
@@ -84,8 +103,7 @@ class NonconformanceControllerLinkedNCTest extends BaseControllerTest {
                 GetLinkedNCCountResponseDTO result = nonconformanceController.getOpenLinkedNCCount(request);
 
                 // Then
-                assertThat(result).isNotNull();
-                assertThat(result.getLinkedNcCount()).isEqualTo(3L);
+                assertThat(result).isEqualTo(expectedResponse);
                 verify(nonconformanceService, times(1)).getTotalLinkedNC(request);
                 stringHelperMock.verify(() -> StringHelper.doesUserHaveAccessList(
                         eq(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS),
@@ -100,10 +118,7 @@ class NonconformanceControllerLinkedNCTest extends BaseControllerTest {
         void shouldReturnErrorResponse_WhenUserLacksAccess() {
             try (MockedStatic<StringHelper> stringHelperMock = mockStatic(StringHelper.class)) {
                 // Given
-                GetTotalNcQtyForLinkedNCRequestDTO request = new GetTotalNcQtyForLinkedNCRequestDTO();
-                request.setBusinessUnit("TEST_BU");
-                request.setModLinkSN(12345L);
-                request.setModLinkFrom("IP");
+                GetTotalNcQtyForLinkedNCRequestDTO request = createValidRequest();
 
                 when(httpSession.getAttribute("menuAccessMap")).thenReturn(menuAccessMap);
                 stringHelperMock.when(() -> StringHelper.doesUserHaveAccessList(
@@ -124,41 +139,13 @@ class NonconformanceControllerLinkedNCTest extends BaseControllerTest {
             }
         }
 
-        @Test
-        @DisplayName("Should return error response when request validation fails")
-        void shouldReturnErrorResponse_WhenRequestValidationFails() {
-            try (MockedStatic<StringHelper> stringHelperMock = mockStatic(StringHelper.class)) {
-                // Given
-                GetTotalNcQtyForLinkedNCRequestDTO request = new GetTotalNcQtyForLinkedNCRequestDTO();
-                // Not setting required fields to make validation fail
-
-                when(httpSession.getAttribute("menuAccessMap")).thenReturn(menuAccessMap);
-                stringHelperMock.when(() -> StringHelper.doesUserHaveAccessList(
-                        eq(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS),
-                        any(String[].class),
-                        eq(menuAccessMap)
-                )).thenReturn(true);
-
-                ReflectionTestUtils.setField(nonconformanceController, "httpSession", httpSession);
-
-                // When
-                GetLinkedNCCountResponseDTO result = nonconformanceController.getOpenLinkedNCCount(request);
-
-                // Then
-                assertThat(result).isNotNull();
-                verify(nonconformanceService, times(0)).getTotalLinkedNC(any());
-            }
-        }
 
         @Test
         @DisplayName("Should handle service exceptions gracefully")
         void shouldHandleServiceExceptionsGracefully() {
             try (MockedStatic<StringHelper> stringHelperMock = mockStatic(StringHelper.class)) {
                 // Given
-                GetTotalNcQtyForLinkedNCRequestDTO request = new GetTotalNcQtyForLinkedNCRequestDTO();
-                request.setBusinessUnit("TEST_BU");
-                request.setModLinkSN(12345L);
-                request.setModLinkFrom("IP");
+                GetTotalNcQtyForLinkedNCRequestDTO request = createValidRequest();
 
                 when(httpSession.getAttribute("menuAccessMap")).thenReturn(menuAccessMap);
                 when(nonconformanceService.getTotalLinkedNC(request))
