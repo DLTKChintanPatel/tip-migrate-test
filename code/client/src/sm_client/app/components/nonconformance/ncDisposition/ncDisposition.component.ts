@@ -513,7 +513,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     updateNcLineItem(): void {
-        let currentNumber = (this.currentNumber && this.currentNumber > -1) ? 
+        let currentNumber = ( !isNullOrUndefined(this.currentNumber) && this.currentNumber > -1) ? 
             this.currentNumber : 
             (this.domain.currentSelectedLetter) ? 
                 this.getCurrentSelectedLetterIndex() : 0;
@@ -1497,7 +1497,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     enableDisableFields(): void {
         if (this.lookUpUIElementById) {
             this.setElementState("costOfQuality", "F", "O", this.ncType.forceCostOfQuality);
-            this.setElementState("disposition", "F", "O", this.ncType.fillDisWd, this.ncType.editDispOnDispTab);
+            this.setElementState("disposition", this.hasChildNc() ? 'T' : 'F', "O", this.ncType.fillDisWd, this.ncType.editDispOnDispTab);
             this.setElementState("causeCode", "F", "O", this.ncType.fillCcWd, this.ncType.editCauseOnDispTab);
             this.setElementState("subtierSupplier", "F", this.ncType.subtierSupplierValidate, "F");
             this.setElementState("dispDescription", "F", "O", "F", this.ncType.editDispInstOnDispTab);
@@ -3866,13 +3866,43 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.updateMemoFields(data);
                 }
                 this.dispositionCode = data.disposition;
-                this.disableDisposition = ((data.ncLine.length == 1) ||
-                    (data.taskCode == "A" && data.actionCompleteBool) ||
-                    (data.taskCode == "I" && data.inspectionCompleteBool) ||
-                    (data.taskCode == "B" && data.actionCompleteBool && data.inspectionCompleteBool) ||
-                    this.ncRecord.ncStatus != 'WD' ||
-                    !this.domain.userHasEditAccess ||
-                    !this.domain.relatedNcTypeAllowsEdit);
+                
+                // Find corresponding row in ncData.nclinesD based on selectedDisposition
+                if (this.selectedDisposition && this.ncData.nclinesD) {
+                    const matchingIndex = this.ncData.nclinesD.findIndex(nclineD => 
+                        nclineD.ncLetter === this.selectedDisposition.ncLetter && 
+                        nclineD.lineNumber === this.selectedDisposition.lineNumber
+                    );
+                    
+                    if (matchingIndex !== -1) {
+                        // Match found - update currentNumber with the index
+                        this.currentNumber = matchingIndex;
+                        this.updateNcLineItem();
+                    } else {
+                        // No matching record found - update ncLineItem from dispositionManagerData
+                        const dispositionData = this.ncDispositionManagerData?.find(dmData => 
+                            dmData.ncLetter === this.selectedDisposition.ncLetter && 
+                            dmData.lineNumber === this.selectedDisposition.lineNumber
+                        );
+                        
+                        if (dispositionData) {
+                            // Create an NcLineItem from disposition manager data
+                            this.ncLineItem = {
+                                ncLetter: dispositionData.ncLetter,
+                                lineNumber: dispositionData.lineNumber,
+                                letterAndLine: dispositionData.ncLine,
+                                disposition: dispositionData.disposition,
+                                businessUnit: dispositionData.businessUnit,
+                                // Add other properties as needed
+                                ncDesc: this.getNcDescription(dispositionData.ncLetter)
+                            };
+                            // Load child NC data if available
+                            // this.getChildNc();
+                        }
+                        // Still call updateNcLineItem even if no disposition data found
+                        // this.updateNcLineItem();
+                    }
+                }
             }
             if(deslectedRowCnt > 0) {
                 this.domain.isNcUpdating = false;
@@ -4484,6 +4514,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 c.attachmentGrp = this.ncDescriptionAttachSettings.attachmentGrp;
             }
         });
+        this.ncLineItem.ncLetter = data.ncLetter;
+        this.ncLineItem.lineNumber = data.lineNumber;
         return this.saveExistingNCData(this.ncData, cleanup).then(() => {
             let docRevision = this.getDocRevision(this.ncLineItem, this.ncData.nclinesD);
             return this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber, null, docRevision);
@@ -6260,6 +6292,53 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     canEditPopupWithoutrevesing(status: string): boolean {
         return this.ncType.editPopupWoReverseWd === 'T' 
             && this.doesPwAdminAllowEditWithoutRevese(status);
+    }
+
+    hasChildNc(): boolean {
+        return !!(this.ncLineItem?.childDocNcsn && this.ncLineItem.childDocNcsn > 0) ||
+               !!(this.ncLineItem?.childNc);
+    }
+
+    /**
+     * Determines if the disposition dropdown should be disabled based on the current disposition code.
+     * This method finds the matching row in ncDispositionManagerData by comparing the disposition code
+     * and applies the disable logic.
+     * 
+     * @param dispositionCodeValue The current disposition code from ngModel
+     * @returns boolean indicating if the dropdown should be disabled
+     */
+    isDispositionDropdownDisabled(dispositionCodeValue?: string): boolean {
+        // Use the provided value or fall back to the current dispositionCode
+        const currentDispositionCode = dispositionCodeValue || this.dispositionCode;
+        
+        // Find the matching row in ncDispositionManagerData
+        let matchingData: ExtendedNcDispositionManager = null;
+        if (this.ncDispositionManagerData && this.ncDispositionManagerData.length > 0 && currentDispositionCode) {
+            matchingData = this.ncDispositionManagerData.find(data => 
+                data && data.disposition === currentDispositionCode
+            );
+        }
+        
+        // If no matching data found, fall back to selectedDisposition or return base conditions
+        const data = matchingData || this.selectedDisposition;
+        
+        if (!data) {
+            // Return base disable conditions when no disposition data is available
+            return this.ncRecord?.ncStatus !== 'WD' ||
+                   !this.domain?.userHasEditAccess ||
+                   !this.domain?.relatedNcTypeAllowsEdit ||
+                   this.hasChildNc();
+        }
+        
+        // Apply the full disable logic (same as original disableDisposition logic)
+        return ((data.ncLine && data.ncLine.length == 1) ||
+                (data.taskCode == "A" && data.actionCompleteBool) ||
+                (data.taskCode == "I" && data.inspectionCompleteBool) ||
+                (data.taskCode == "B" && data.actionCompleteBool && data.inspectionCompleteBool) ||
+                this.ncRecord?.ncStatus !== 'WD' ||
+                !this.domain?.userHasEditAccess ||
+                !this.domain?.relatedNcTypeAllowsEdit ||
+                this.hasChildNc());
     }
 
     popupDataOkclicked(): void {
