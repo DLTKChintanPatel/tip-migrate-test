@@ -86,6 +86,13 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
     }
 
 	getRowMetaDataByRowKey(key: any): TipPaginatedGridRowMetaData {
+		// Check if we have composite key information
+		if (this.gridStateInfo.compositeKeyProperty && Array.isArray(this.gridStateInfo.compositeKeyProperty)) {
+			console.log('PAGINATED GRID DOMAIN: Using composite key lookup for key:', key);
+			return this.getRowMetaDataByCompositeKey(key, this.gridStateInfo.compositeKeyProperty);
+		}
+
+		// Standard single key handling
 		const keyString = this.gridStateInfo.rowKeyProperty;
 
 		let rowData = this.gridStateInfo.allSelectedRows?.find(row => row.rowKey == key);
@@ -103,5 +110,104 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 		}
 
 		return rowData;
+	}
+
+	/**
+	 * Gets row metadata using composite key comparison
+	 * @param key The composite key (array or single value)
+	 * @param keyExpr Array of property names for composite key
+	 * @returns Row metadata for composite key
+	 */
+	getRowMetaDataByCompositeKey(key: any, keyExpr: string[]): TipPaginatedGridRowMetaData {
+		console.log('PAGINATED GRID DOMAIN: Searching for composite key:', key, 'using keyExpr:', keyExpr);
+		
+		// First, try to find in selected rows
+		let rowData = this.gridStateInfo.allSelectedRows?.find(row => 
+			this.compareCompositeKeyValues(row.rowData, keyExpr, key)
+		);
+
+		if (isObjectNullOrEmpty(rowData)) {
+			// Search in header page results
+			const headerIndex = this.getListGridHeaderPageResults().findIndex(row => 
+				this.compareCompositeKeyValues(row, keyExpr, key)
+			);
+			
+			if (headerIndex >= 0) {
+				const compositeKeyValue = this.extractCompositeKeyValue(this.getListGridHeaderPageResults()[headerIndex], keyExpr);
+				rowData = {
+					rowKey: compositeKeyValue,
+					rowData: this.getListGridHeaderPageResults()[headerIndex],
+					rowIndex: headerIndex,
+					pageIndex: this.gridStateInfo.selectedHeaderRow.pageIndex
+				};
+				console.log('PAGINATED GRID DOMAIN: Found row with composite key at index:', headerIndex);
+			}
+		}
+
+		return rowData;
+	}
+
+	/**
+	 * Compares composite key values between record and target key
+	 * @param record The data record
+	 * @param keyExpr Array of property names for composite key
+	 * @param targetKey The key to compare against
+	 * @returns true if keys match
+	 */
+	private compareCompositeKeyValues(record: any, keyExpr: string[], targetKey: any): boolean {
+		if (!record || !keyExpr || !Array.isArray(keyExpr)) {
+			return false;
+		}
+
+		try {
+			const recordKey = this.extractCompositeKeyValue(record, keyExpr);
+			
+			// Handle different target key formats
+			if (Array.isArray(targetKey) && Array.isArray(recordKey)) {
+				// Both are arrays - compare element by element
+				if (targetKey.length !== recordKey.length) {
+					return false;
+				}
+				return targetKey.every((val, index) => val === recordKey[index]);
+			} else if (Array.isArray(recordKey)) {
+				// Record key is array, target key is single value - compare with first element
+				return recordKey.length > 0 && recordKey[0] === targetKey;
+			} else {
+				// Both single values
+				return recordKey === targetKey;
+			}
+		} catch (error) {
+			console.error('PAGINATED GRID DOMAIN: Error comparing composite keys:', error);
+			return false;
+		}
+	}
+
+	/**
+	 * Extracts composite key value from record data
+	 * @param record The data record
+	 * @param keyExpr Array of property names for composite key
+	 * @returns Composite key value (array)
+	 */
+	private extractCompositeKeyValue(record: any, keyExpr: string[]): any {
+		if (!record || !keyExpr || !Array.isArray(keyExpr)) {
+			console.warn('PAGINATED GRID DOMAIN: Invalid parameters for composite key extraction');
+			return null;
+		}
+
+		try {
+			const keyValues = keyExpr.map(prop => record[prop]);
+			console.log('PAGINATED GRID DOMAIN: Extracted composite key:', keyValues, 'from keyExpr:', keyExpr);
+			return keyValues;
+		} catch (error) {
+			console.error('PAGINATED GRID DOMAIN: Error extracting composite key:', error);
+			return null;
+		}
+	}
+
+	updateSelectedHeaderRowData(record: any) {
+		if(this.getListGridHeaderPageResults().length > this.gridStateInfo.selectedHeaderRowIndex) {
+			this.getListGridHeaderPageResults()[this.gridStateInfo.selectedHeaderRowIndex] = record;
+        	this.gridStateInfo.selectedHeaderRow.rowData = record;
+		}
 	}
 }

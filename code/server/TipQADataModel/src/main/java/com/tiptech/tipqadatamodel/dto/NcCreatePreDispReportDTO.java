@@ -14,8 +14,8 @@ import java.util.List;
 public class NcCreatePreDispReportDTO {
     private String letter;
     private List<LabelValuePairDTO> letterContents;
-    private String descriptionText1;
-    private String descriptionText2;
+    private List<MemoTextForReportDTO> description1Content;
+    private List<MemoTextForReportDTO> description2Content;
     private List<String> attachmentNames1;
     private List<String> attachmentNames2;
     private List<String> traceableItems;
@@ -44,12 +44,20 @@ public class NcCreatePreDispReportDTO {
         this.traceableItems = traceableItems;
     }
 
-    public String getDescriptionText1() {
-        return descriptionText1;
+    public List<MemoTextForReportDTO> getDescription1Content() {
+        return description1Content;
     }
 
-    public void setDescriptionText1(String descriptionText1) {
-        this.descriptionText1 = descriptionText1;
+    public void setDescription1Content(List<MemoTextForReportDTO> description1Content) {
+        this.description1Content = description1Content;
+    }
+
+    public List<MemoTextForReportDTO> getDescription2Content() {
+        return description2Content;
+    }
+
+    public void setDescription2Content(List<MemoTextForReportDTO> description2Content) {
+        this.description2Content = description2Content;
     }
 
     public List<String> getAttachmentNames1() {
@@ -58,14 +66,6 @@ public class NcCreatePreDispReportDTO {
 
     public void setAttachmentNames1(List<String> attachmentNames1) {
         this.attachmentNames1 = attachmentNames1;
-    }
-
-    public String getDescriptionText2() {
-        return descriptionText2;
-    }
-
-    public void setDescriptionText2(String descriptionText2) {
-        this.descriptionText2 = descriptionText2;
     }
 
     public List<String> getAttachmentNames2() {

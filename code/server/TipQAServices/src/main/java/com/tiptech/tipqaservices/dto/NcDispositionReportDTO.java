@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.NcCustInterfacePopup2ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcFailureLevelPopupDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -47,8 +48,10 @@ public class NcDispositionReportDTO {
     private long revision;
     private BigDecimal costOfQuality;
     private String investigation;
+    private List<MemoTextForReportDTO> investigationContent;
     private String investigationAttachment;
     private String dispInst;
+    private List<MemoTextForReportDTO> dispositionInstructionContent;
     private String attachment;
     private String traceableItemsAlloc;
     private String dispositionDesc;
@@ -189,6 +192,14 @@ public class NcDispositionReportDTO {
         this.dispInst = dispInst;
     }
 
+    public List<MemoTextForReportDTO> getDispositionInstructionContent() {
+        return dispositionInstructionContent;
+    }
+
+    public void setDispositionInstructionContent(List<MemoTextForReportDTO> dispositionInstructionContent) {
+        this.dispositionInstructionContent = dispositionInstructionContent;
+    }
+
     public String getAttachment() {
         return attachment;
     }
@@ -210,6 +221,14 @@ public class NcDispositionReportDTO {
 
     public void setInvestigation(String investigation) {
         this.investigation = investigation;
+    }
+
+    public List<MemoTextForReportDTO> getInvestigationContent() {
+        return investigationContent;
+    }
+
+    public void setInvestigationContent(List<MemoTextForReportDTO> investigationContent) {
+        this.investigationContent = investigationContent;
     }
 
     public String getInvestigationAttachment() {

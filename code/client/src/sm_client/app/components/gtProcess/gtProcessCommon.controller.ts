@@ -33,7 +33,7 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
 import { GtProcessReportRequestDTO } from '../../common/dataservice/dto/gtProcessReportRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { dateToFrmtDate } from '../../utils/dateUtils';
-import { isNullOrEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
 
  
 type PmType = {
@@ -275,6 +275,35 @@ export class GtProcessCommonController extends BaseComponentController {
                 self.domain.setToolCriteria(data.toolCriteria);
                 this.domain.gtSelectRow.inspStatus = "S";
                 this.domain.gtSelectRow.gtsn = data.gtCalRecord.gtsn;
+                
+                // Set PM-specific fields for PM records
+                if (this.domain.processChoice === 'P') {
+                    this.domain.gtSelectRow.pmStatus = "S";
+                }
+                
+                // Update gridStateInfo.pageData to keep it synchronized with the updated record
+                if (this.domain.gridStateInfo?.pageData && !isNullOrUndefined(this.domain.gridStateInfo.currentPageIndex)) {
+                    const currentPageData = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.currentPageIndex);
+                    if (currentPageData && this.domain.currentGtRecordIndex !== undefined && this.domain.currentGtRecordIndex < currentPageData.length) {
+                        currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow;
+                    }
+                }
+                
+                // Update allSelectedRows to keep status in sync
+                // CRITICAL FIX: Use query context to determine OLD key format instead of NEW record state
+                const identifierKey = this.getKeyBasedOnCurrentQueryContext();
+                console.log('DEBUG_INITIATION_FIX: About to update allSelectedRows with:');
+                console.log('DEBUG_INITIATION_FIX: - Record state:', {
+                    toolNum: this.domain.gtSelectRow.toolNum,
+                    gtsn: this.domain.gtSelectRow.gtsn,
+                    inspStatus: this.domain.gtSelectRow.inspStatus,
+                    pmStatus: this.domain.gtSelectRow.pmStatus,
+                    pmType: this.domain.gtSelectRow.pmType
+                });
+                console.log('DEBUG_INITIATION_FIX: - Using query context key:', identifierKey);
+               console.log('DEBUG_INITIATION_FIX: - Current query keyExpr should be:', this.getDynamicKeyConfiguration());
+                this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow);
+                
                 // if (data.toolCriteria.length > 0) {
                 //     this.reloadData(data.toolCriteria[0]);
                 // }
@@ -595,20 +624,18 @@ export class GtProcessCommonController extends BaseComponentController {
     allowPrevGT() {
         if (this.domain.recordEdited) {
             return false;
-        }
-        let result = (this.domain.currentGtRecordIndex > 0 ? true : false);
-        return result;
+        }else{
+            return true;
+        }   
     }
 
     allowNextGT() {
         if (this.domain.recordEdited) {
             return false;
         }
-        let result = false;
-        if ( this.domain.currentGtGridResults ) {
-            result = (this.domain.currentGtRecordIndex < (this.domain.currentGtGridResults.length - 1) ? true : false);
+        else{
+            return true;
         }
-        return result;
     }
 
     //navigation
@@ -835,6 +862,21 @@ export class GtProcessCommonController extends BaseComponentController {
                     if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.gtprocess")) {
                         let gtsn = lodash.cloneDeep(this.domain.gtSelectRow.gtsn);
                         this.domain.gtProcessListGridData = this.domain.gtProcessListGridData.filter(element => element.gtsn != gtsn);
+                        
+                        // Update allSelectedRows with reverted status (W) without modifying gtSelectRow
+                        // gtSelectRow will be refreshed by the reload anyway
+                        const revertedRecord = { ...this.domain.gtSelectRow, inspStatus: "W", gtsn: null };
+                        
+                        // Clear PM-specific fields for PM records
+                        if (this.domain.processChoice === 'P') {
+                            revertedRecord.pmStatus = "W";
+                        }
+                        
+                        // Use query context key instead of generateCurrentRecordKey to find record with OLD key
+                        const identifierKey = this.getKeyBasedOnCurrentQueryContext();
+                        console.log('DEBUG_INITIATION_FIX: Revert - Using query context key:', identifierKey);
+                        this.updateAllSelectedRowsStatus(identifierKey, revertedRecord);
+                        
                         // this.domain.gtSelectRow.inspStatus = "W";
                         // this.domain.gtSelectRow.gtsn = "";
                         this.uiRouter.stateService.go( "app.gtprocess.gtprocesslist", {},  { "reload": 'app.gtprocess.gtprocesslist' } );
@@ -871,6 +913,93 @@ export class GtProcessCommonController extends BaseComponentController {
             });
     }
 
+    loadGtProcessData(): void {
+        let self = this;
+        
+        // Clear cached data to ensure fresh load
+        this.domain.selectedGtProcessData = null;
+        this.domain.gtCalRecord = null;
+        
+        if (this.domain.gtSelectRow) {
+            // Initialize gtProcessIdent for identification tab
+            this.initializeGtProcessIdent();
+            
+            // Only make server call if we have a gtsn (records in "Waiting Calibration" state don't have gtsn yet)
+            if (this.domain.gtSelectRow.gtsn) {
+                let request: GtProcessRequestDTO = {
+                    businessUnit: this.userData.businessUnit,
+                    gtsn: this.domain.gtSelectRow.gtsn
+                };
+                
+                this.gtProcessService.getgtProcessData(request)
+                    .subscribe(data => {
+                        $log.info("loadGtProcessData getgtProcessData: ", data);
+                        if (data.message) {
+                            this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            // Store the detailed data in domain for use by other components
+                            self.domain.selectedGtProcessData = data;
+                            if (!lodash.isEmpty(data.gtCalRecord)) {
+                                self.domain.gtCalRecord = data.gtCalRecord;
+                                self.domain.gtCalRecord.businessUnit = self.userData.businessUnit;
+                            }
+                            self.domain.setToolCriteria(data.toolCriteria);
+                            self.domain.setOperationStatusList(data.operationStatusList);
+                            self.domain.gtToolUsageData = lodash.isEmpty(data.gtToolUsage) ? [] : data.gtToolUsage;
+                            self.domain.gtCritRequiredTools = lodash.isEmpty(data.requiredTools) ? [] : data.requiredTools;
+                            
+                            // Re-initialize gtProcessIdent with the detailed data
+                            self.initializeGtProcessIdent();
+                            
+                            // Dispatch event to notify all tab components
+                            self.domain.dispatchEvent('GT_PROCESS_CHANGED');
+                        }
+                    });
+            } else {
+                // For records without gtsn (Waiting Calibration), clear data and dispatch event
+                self.domain.setToolCriteria([]); // Clear tool criteria for records without gtsn
+                self.domain.setOperationStatusList([]); // Clear operation status options
+                self.domain.gtToolUsageData = []; // Clear tool usage data
+                self.domain.gtCritRequiredTools = []; // Clear required tools data
+                self.domain.dispatchEvent('GT_PROCESS_CHANGED');
+            }
+        }
+    }
+
+    public initializeGtProcessIdent(): void {
+        if (this.domain.gtSelectRow) {
+            if (this.domain.gtCalRecord) {
+                this.domain.gtProcessIdent = lodash.cloneDeep(this.domain.gtCalRecord);
+            } else {
+                // Initialize as empty object first, then assign properties
+                this.domain.gtProcessIdent = {};
+                this.domain.gtProcessIdent.gtsn = this.domain.gtSelectRow.gtsn;
+                this.domain.gtProcessIdent.toolNum = this.domain.gtSelectRow.toolNum;
+                this.domain.gtProcessIdent.businessUnit = this.domain.gtSelectRow.businessUnit;
+                this.domain.gtProcessIdent.calDueDate = this.domain.gtSelectRow.calDueDate;
+            }
+            this.domain.gtProcessIdent.priority = this.domain.gtSelectRow.priority;
+            this.domain.gtProcessIdent.toolCriticalityCode = this.domain.gtSelectRow.toolCriticalityCode;
+            this.domain.gtProcessIdent.gtStatusCode = this.domain.gtSelectRow.gtStatusCode;
+            this.domain.gtProcessIdent.owningDepartment = this.domain.gtSelectRow.owningDepartment;
+            this.domain.gtProcessIdent.modelNum = this.domain.gtSelectRow.modelNum;
+            this.domain.gtProcessIdent.toolFamily = this.domain.gtSelectRow.toolFamily;
+            this.domain.gtProcessIdent.custodian = this.domain.gtSelectRow.custodian;
+            this.domain.gtProcessIdent.calStatus = this.domain.gtSelectRow.calStatus;
+            this.domain.gtProcessIdent.commRefNum = this.domain.gtSelectRow.commRefNum;
+            this.domain.gtProcessIdent.locationCode = this.domain.gtSelectRow.locationCode;
+            this.domain.gtProcessIdent.category = this.domain.gtSelectRow.category;
+            this.domain.gtProcessIdent.location = this.domain.gtSelectRow.location;
+            this.domain.gtProcessIdent.toolNumDesc = this.domain.gtSelectRow.toolNumDesc;
+            if (this.domain.gtProcessIdent.gtsn
+                && (this.domain.gtSelectRow.inspStatus != 'C'
+                || (this.domain.currentProcessChoice == 'P' && this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.allowEditClosedPm == 'T')
+                || (this.domain.currentProcessChoice == 'C' && this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.editClosedCal == 'T'))) {
+                // Note: sro (readonly) flag is handled by individual components
+            }
+        }
+    }
+
     openReportModal() {
         this.processReport = {
             'reportOption':                           'currentToolNumber',
@@ -896,12 +1025,20 @@ export class GtProcessCommonController extends BaseComponentController {
         }
     }
 
-    downloadReport() {
-        if (this.validateRequestData()) {
-            let params : GtProcessReportRequestDTO = this.prepParamsForReport();
-            if (params && params.toolNumList && params.toolNumList.length) {
-                const listContainer = (params.reportOption != "listOfAllToolNumbers") ? "toolNumList" : null;
-                this.domain.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'gt/getGtProcessReport', fields: params, listContainer: listContainer});
+    async downloadReport() {
+        if (this.validateRequestData() && await this.isReportRequestValid()) {
+            // Handle async loading for allToolNumbers and listOfAllToolNumbers
+            if (this.processReport.reportOption == "allToolNumbers" || 
+                this.processReport.reportOption == "listOfAllToolNumbers") {
+                this.loadDataForReportAndDownload();
+            } else {
+                // For other report options, use synchronous prepParamsForReport
+                let params : GtProcessReportRequestDTO = this.prepParamsForReport();
+                if (params && params.toolNumList && params.toolNumList.length) {
+                    const listContainer = (params.reportOption != "listOfAllToolNumbers") ? "toolNumList" : null;
+                    this.domain.tipDownloadFileComponent
+                    .downloadFileFromServer({method: 'POST', name: 'gt/getGtProcessReport', fields: params, listContainer: listContainer});
+                }
             }
         }
         return;
@@ -915,10 +1052,69 @@ export class GtProcessCommonController extends BaseComponentController {
         return isValid;
     }
 
-    emailReport() {
-        let params : GtProcessReportRequestDTO = this.prepParamsForReport();
-        const listContainer = (params.reportOption != "listOfAllToolNumbers") ? "toolNumList" : null;
-        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "GtProcessReportRequestDTO", emailParams: params, listContainer: listContainer});
+    async emailReport() {
+        if (await this.isReportRequestValid()) {
+            // Handle async loading for allToolNumbers and listOfAllToolNumbers
+            if (this.processReport.reportOption == "allToolNumbers" || 
+                this.processReport.reportOption == "listOfAllToolNumbers") {
+                this.loadDataForReportAndEmail();
+            } else {
+                // For other report options, use synchronous prepParamsForReport
+                let params : GtProcessReportRequestDTO = this.prepParamsForReport();
+                const listContainer = (params.reportOption != "listOfAllToolNumbers") ? "toolNumList" : null;
+                this.domain.tipEmailReportComponent.openEmailReport({emailClass: "GtProcessReportRequestDTO", emailParams: params, listContainer: listContainer});
+            }
+        }
+    }
+
+    async loadListForGtReportDownload(query: any): Promise<any[]> {
+        try {
+            // Create a copy of the query without pagination to get all records
+            let reportQuery = lodash.cloneDeep(query);
+            reportQuery.exportingData = true;
+            // reportQuery.skip = 0;
+            // reportQuery.take = null; // Get all records for report
+            
+            const response =  await firstValueFrom(this.angularDataService.queryGtProcessList(reportQuery).pipe(map(result => result.body)));
+            
+            if (response && response.records) {
+                $log.info("loadListForGtReportDownload loaded", response.records.length, "records");
+                return response.records;
+            } else {
+                $log.warn("loadListForGtReportDownload: No data received");
+                return [];
+            }
+        } catch (error) {
+            $log.error("Error loading GT list for report download:", error);
+            return [];
+        }
+    }
+
+    async loadDataForReportAndDownload() {
+        if (this.domain.lastQuery) {
+            try {
+                this.domain.gtListForReportDownload = await this.loadListForGtReportDownload(this.domain.lastQuery);
+                let params : GtProcessReportRequestDTO = this.prepParamsForReport();
+                if (params && params.toolNumList && params.toolNumList.length) {
+                    this.domain.tipDownloadFileComponent
+                    .downloadFileFromServer({method: 'POST', name: 'gt/getGtProcessReport', fields: params});
+                }
+            } catch (error) {
+                $log.error("Error loading data for report download:", error);
+            }
+        }
+    }
+
+    async loadDataForReportAndEmail() {
+        if (this.domain.lastQuery) {
+            try {
+                this.domain.gtListForReportDownload = await this.loadListForGtReportDownload(this.domain.lastQuery);
+                let params : GtProcessReportRequestDTO = this.prepParamsForReport();
+                this.domain.tipEmailReportComponent.openEmailReport({emailClass: "GtProcessReportRequestDTO", emailParams: params});
+            } catch (error) {
+                $log.error("Error loading data for report email:", error);
+            }
+        }
     }
 
     prepParamsForReport() {
@@ -927,23 +1123,70 @@ export class GtProcessCommonController extends BaseComponentController {
             'businessUnit': this.userData.businessUnit
         };
         if (this.processReport.reportOption == "currentToolNumber") {
+            // For current tool printing, use the header row directly
+            const headerRowData = !isNullOrUndefined(this.domain.gridStateInfo?.selectedHeaderRow?.rowData) ? this.domain.gridStateInfo?.selectedHeaderRow?.rowData :  this.domain?.gtSelectRow;
             params.toolNumList = [];
-            params.toolNumList.push(this.domain.gtSelectRow.toolNum);
+            if(headerRowData?.toolNum) {  
+                params.toolNumList.push(headerRowData.toolNum);
+            }
             params.gtsnList = [];
-            params.gtsnList.push(this.domain.gtSelectRow.gtsn);
+            if(headerRowData?.gtsn){
+                params.gtsnList.push(headerRowData.gtsn);
+            }
+            return params;
         } else if (this.processReport.reportOption == "selectedToolNumbers") {
-            let selectedRows = this.domain.allSelectedListRows;
-            params.toolNumList = selectedRows.map(item => item.toolNum);
-            if (this.domain.gtSelectRow.inspStatus != 'W') {
-                params.gtsnList = selectedRows.map(item => item.gtsn);
+            let selectedRows = this.domain.gridStateInfo?.allSelectedRows;
+            params.toolNumList = selectedRows.map(item => item.rowData.toolNum);  
+            if (this.domain.gridStateInfo?.selectedHeaderRow?.rowData.inspStatus != 'W') {
+                params.gtsnList = selectedRows.map(item => item.rowData.gtsn);
             }
-        } else {
-            params.toolNumList = this.domain.allSelectedListRows.map(item => item.toolNum);
-            if (this.domain.gtSelectRow.inspStatus != 'W') {
-                params.gtsnList = this.domain.allSelectedListRows.map(item => item.gtsn);
+            return params;
+         } else if (this.processReport.reportOption == "allToolNumbers" || 
+                   this.processReport.reportOption == "listOfAllToolNumbers") {
+            // For these options, data should be pre-loaded by calling methods
+            // Use the pre-loaded data from domain
+            if (this.domain.gtListForReportDownload && this.domain.gtListForReportDownload.length > 0) {
+                params.toolNumList = this.domain.gtListForReportDownload.map(item => item.toolNum);
+                // Backend handles gtsn logic based on reportOption and inspection status
+                if (this.domain.gtListForReportDownload[0].inspStatus != 'W') {
+                    params.gtsnList = this.domain.gtListForReportDownload.map(item => item.gtsn).filter(gtsn => gtsn);
+                } else {
+                    params.gtsnList = [];
+                }
+            } else {
+                params.toolNumList = [];
+                params.gtsnList = [];
             }
-        }
+            return params;
+        }    
         return params;
+    }
+
+    isReportRequestValid = async (): Promise<boolean> => {
+        const reportOption = this.processReport.reportOption;
+        
+        // Define validation flags
+        const isPrintCurrentTool = reportOption === "currentToolNumber";
+        const isPrintSelectedTools = reportOption === "selectedToolNumbers";  
+        const isPrintAllTools = reportOption === "allToolNumbers" || reportOption === "listOfAllToolNumbers";
+        
+        // Check data availability
+        const noCurrentRecord = !this.domain.gtSelectRow?.toolNum;
+        const noSelectedRows = !this.domain.gridStateInfo?.allSelectedRows?.length;
+        const noGridData = !this.domain.gridStateInfo?.totalCount;
+        
+        // Combined condition - both scenarios require record selection
+        if ((noCurrentRecord && isPrintCurrentTool) || (noSelectedRows && isPrintSelectedTools)) {
+            this.messageDialogBoxService.show(this.getVariMessage('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT'), MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        
+        if (noGridData && isPrintAllTools) {
+            this.messageDialogBoxService.show(this.getVariMessage('NO_DATA_TO_PRINT'), MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        
+        return true;
     }
 
     clearStatusList() {
@@ -956,6 +1199,16 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     updatePwAdminForGt() {
+        // Check if required data is available before making API call
+        if (!this.userData.businessUnit || !this.domain.gtData.gtype || !this.domain.gtData.stockroom) {
+            $log.warn('Skipping getGtPwadmin call - missing required data:', {
+                businessUnit: this.userData.businessUnit,
+                gtype: this.domain.gtData.gtype, 
+                stockroom: this.domain.gtData.stockroom
+            });
+            return Promise.resolve(); // Skip the call and return resolved promise
+        }
+        
         let params: any = {};
         params.businessUnit = this.userData.businessUnit;
         params.gtype = this.domain.gtData.gtype;
@@ -1000,5 +1253,185 @@ export class GtProcessCommonController extends BaseComponentController {
                 self.domain.dispatchEvent('RECORD_REFRESHED');
             }
         });
-}
+    }
+
+    /**
+     * Get the key property name that should be used based on current query context
+     * This determines what key format records should have in allSelectedRows
+     */
+    protected getKeyBasedOnCurrentQueryContext(): string {
+        const currentStatus = this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus;
+        
+        console.log('DEBUG_INITIATION_FIX: getKeyBasedOnCurrentQueryContext - processChoice:', this.domain.processChoice, 'currentStatus:', currentStatus);
+        
+        if (currentStatus === 'W') {
+            // Currently querying waiting records
+            if (this.domain.processChoice === 'P') {
+                console.log('DEBUG_INITIATION_FIX: getKeyBasedOnCurrentQueryContext - Waiting PM, using gtPmSn from record:', this.domain.gtSelectRow.gtPmSn);
+                return this.domain.gtSelectRow.gtPmSn;
+            } else {
+                console.log('DEBUG_INITIATION_FIX: getKeyBasedOnCurrentQueryContext - Waiting Calibration, using toolNum from record:', this.domain.gtSelectRow.toolNum);
+                return this.domain.gtSelectRow.toolNum;
+            }
+        } else {
+            // Currently querying started/completed records  
+            console.log('DEBUG_INITIATION_FIX: getKeyBasedOnCurrentQueryContext - Started/Completed, using gtsn from record:', this.domain.gtSelectRow.gtsn);
+            return this.domain.gtSelectRow.gtsn;
+        }
+    }
+
+    // CLIENT-SIDE RECONCILIATION: Update status in allSelectedRows when record status changes
+    // PHASE 3.2: Enhanced with composite key support - updated method signature
+    updateAllSelectedRowsStatus(identifierKey: string | any[], updatedRecord: any): void {
+        console.log('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - Starting with identifierKey:', identifierKey);
+        console.log('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - allSelectedRows before update:', 
+            this.domain.gridStateInfo?.allSelectedRows?.map(row => ({key: row.rowKey, status: row.rowData?.inspStatus})));
+        
+        if (this.domain.gridStateInfo?.allSelectedRows) {
+            // Use the provided identifierKey to find the record in allSelectedRows
+            const selectedRowIndex = this.domain.gridStateInfo.allSelectedRows.findIndex(row => {
+                const matches = this.compareRowKeys(row.rowKey, identifierKey);
+                console.log('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - Comparing row.rowKey:', row.rowKey, 'with identifierKey:', identifierKey, 'matches:', matches);
+                return matches;
+            });
+            
+            console.log('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - Found selectedRowIndex:', selectedRowIndex);
+            
+            if (selectedRowIndex !== -1) {
+                // Update the rowData with new status information  
+                this.domain.gridStateInfo.allSelectedRows[selectedRowIndex].rowData = { ...updatedRecord };
+                
+                // COMMENTED OUT: This line breaks started calibration single selection by changing rowKey 
+                // from toolNum to gtsn, but clientSideReconciliation expects keys in current query context format.
+                // The rowKey should remain in the format that matches the current query (toolNum for started records)
+                // while only the rowData gets updated with new status information.
+                // const newRecordKey = this.generateCurrentRecordKey(updatedRecord);
+                // this.domain.gridStateInfo.allSelectedRows[selectedRowIndex].rowKey = newRecordKey;
+                
+                console.log('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - Successfully updated record:', 
+                    this.keyToString(identifierKey), 'status:', updatedRecord.inspStatus);
+            } else {
+                console.warn('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - Could not find selected row with key:', 
+                    this.keyToString(identifierKey), 'in allSelectedRows');
+            }
+        } else {
+            console.warn('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - No allSelectedRows found in gridStateInfo');
+        }
+        
+        console.log('DEBUG_INITIATION_FIX: updateAllSelectedRowsStatus - allSelectedRows after update:', 
+            this.domain.gridStateInfo?.allSelectedRows?.map(row => ({key: row.rowKey, status: row.rowData?.inspStatus})));
+    }
+
+    // PHASE 3.1: Composite Key-Aware Comparison Utilities
+    /**
+     * Compare two row keys that may be single values or composite key arrays
+     * @param rowKey First key (string, number, or array)
+     * @param targetKey Second key (string, number, or array)
+     * @returns true if keys are equal
+     */
+    protected compareRowKeys(rowKey: any, targetKey: any): boolean {
+        // Handle null/undefined cases
+        if (rowKey === targetKey) return true;
+        if (!rowKey || !targetKey) return false;
+        
+        // Both are arrays (composite keys)
+        if (Array.isArray(rowKey) && Array.isArray(targetKey)) {
+            if (rowKey.length !== targetKey.length) return false;
+            return rowKey.every((val, index) => val === targetKey[index]);
+        }
+        
+        // One is array, other is not - not equal
+        if (Array.isArray(rowKey) || Array.isArray(targetKey)) return false;
+        
+        // Both are single values
+        return rowKey === targetKey;
+    }
+
+    /**
+     * Generate the current record key using existing getDynamicKeyConfiguration logic
+     * @param record Record object containing key fields
+     * @returns Single value or composite array key
+     */
+    protected generateCurrentRecordKey(record: any): any {
+        if (!record) {
+            console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Record is null/undefined');
+            return null;
+        }
+        
+        try {
+            console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Input record state:', {
+                inspStatus: record.inspStatus,
+                pmStatus: record.pmStatus,
+                pmType: record.pmType,
+                toolNum: record.toolNum,
+                gtsn: record.gtsn,
+                gtPmSn: record.gtPmSn
+            });
+            
+            // Use the existing dynamic key configuration from gtProcessList
+            if (record.inspStatus === 'S' || record.inspStatus === 'C') {
+                console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Record is Started/Completed, using gtsn:', record.gtsn);
+                return record.gtsn;
+            }
+            if (record.inspStatus === 'W') {
+                if (record.pmType && !isNullOrEmpty(record.pmType)) {
+                    // PHASE 3.2: Using GT_PM_SN as unique key for waiting PM records
+                    console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Record is Waiting PM, using gtPmSn:', record.gtPmSn);
+                    return record.gtPmSn;
+                    
+                    // COMPOSITE KEY LOGIC - PRESERVED FOR FUTURE TESTING - COMMENTED OUT
+                    // return [record.toolNum, record.pmType];
+                } else {
+                    console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Record is Waiting Calibration, using toolNum:', record.toolNum);
+                    return record.toolNum;
+                }
+            }
+            console.log('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Fallback case, using toolNum || gtsn:', record.toolNum || record.gtsn);
+            return record.toolNum || record.gtsn;
+        } catch (error) {
+            console.error('DEBUG_INITIATION_FIX: generateCurrentRecordKey - Error generating record key:', error);
+            return record.toolNum || record.gtsn;
+        }
+    }
+
+    /**
+     * Check if a key exists in an array of keys (handles composite keys)
+     * @param targetKey Key to search for
+     * @param keyArray Array of keys to search in
+     * @returns true if key is found
+     */
+    protected keyExistsInArray(targetKey: any, keyArray: any[]): boolean {
+        return keyArray.some(key => this.compareRowKeys(key, targetKey));
+    }
+
+    /**
+     * Convert key to string for logging purposes
+     * @param key Key to convert (single value or array)
+     * @returns String representation of the key
+     */
+    protected keyToString(key: any): string {
+        if (Array.isArray(key)) {
+            return `[${key.join(', ')}]`;
+        }
+        return String(key);
+    }
+
+    getDynamicKeyConfiguration(): string | string[] {
+        const currentStatus = this.domain.processChoice === 'C' ? this.domain.calStatus : this.domain.pmStatus;
+        
+        if (currentStatus === 'W') { // Waiting status
+            if (this.domain.processChoice === 'P') { // PM process
+                // PHASE 3.2: Using GT_PM_SN as unique key for waiting PM records
+                // GT_PM_SN is auto-generated unique identifier for each PM record
+                return "gtPmSn"; 
+                
+                // COMPOSITE KEY LOGIC - PRESERVED FOR FUTURE TESTING - COMMENTED OUT
+                // return ["toolNum", "pmType"]; // Composite key for PM (same tool, different PM types)
+            } else { // Calibration process  
+                return "toolNum"; // Single key for Calibration
+            }
+        } else { // Started/Completed status
+            return "gtsn"; // Single key for Started/Completed records
+        }
+    }
 }
