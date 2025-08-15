@@ -47,7 +47,8 @@
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": false,
     "skipLibCheck": true,
-    "useDefineForClassFields": false
+    "useDefineForClassFields": false,
+    "isolatedModules": false
   },
   "compileOnSave": true,
   "angularCompilerOptions": { 
@@ -55,7 +56,11 @@
     "strictInputAccessModifiers": false,
     "strictTemplates": false,
     "preserveWhitespaces": true,
-    "enableI18nLegacyMessageIdFormat": false
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInputTypes": false,
+    "strictOutputEventTypes": false,
+    "strictAttributeTypes": false,
+    "strictDomEventTypes": false
   },
   "include": [
     "./src/**/*.ts",
