@@ -60,7 +60,9 @@
     "strictInputTypes": false,
     "strictOutputEventTypes": false,
     "strictAttributeTypes": false,
-    "strictDomEventTypes": false
+    "strictDomEventTypes": false,
+    "enableOptimizeGeneratedCode": true,
+    "enableLocalizePolyfill": false
   },
   "include": [
     "./src/**/*.ts",
