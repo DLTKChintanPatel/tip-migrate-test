@@ -1,0 +1,4 @@
+[2025-08-15 16:04:05] [INFO] Checking Git repository status...
+[2025-08-15 16:04:06] [INFO] Current branch: feature/production-safety-and-rollback-management-specialist
+[2025-08-15 16:04:06] [INFO] Uncommitted changes:        4 files
+[2025-08-15 16:04:06] [WARNING] Uncommitted changes detected - may affect rollback capability
