@@ -17,6 +17,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { ExtendedRiSetup } from '../../../riAdministration/riParameters/riParameters.domain';
 import { Column } from 'devextreme/ui/data_grid';
+import { isNullOrUndefined } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'ri-audit-trail-modal',
@@ -142,7 +143,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            if((e?.currentSelectedRowKeys?.length > 0) && e.currentSelectedRowKeys[0].editReversalMtsn) {
+            if((e?.currentSelectedRowKeys?.length > 0) && !isNullOrUndefined(e.currentSelectedRowKeys[0].editReversalMtsn)) {
                 this.loadEditReversalCommentMemo(e.currentSelectedRowKeys[0].editReversalMtsn);
             } else {
                 this.editReversalCommentMemoText = "";
