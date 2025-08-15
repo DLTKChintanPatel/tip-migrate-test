@@ -51,12 +51,11 @@
   },
   "compileOnSave": true,
   "angularCompilerOptions": { 
-    "entryModule": "./src/sm_client/app/app.module#AppNgModule",
     "strictInjectionParameters": false,
     "strictInputAccessModifiers": false,
     "strictTemplates": false,
-    "fullTemplateTypeCheck": false,
-    "preserveWhitespaces": true
+    "preserveWhitespaces": true,
+    "enableI18nLegacyMessageIdFormat": false
   },
   "include": [
     "./src/**/*.ts",
