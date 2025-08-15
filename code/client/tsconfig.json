@@ -48,7 +48,9 @@
     "forceConsistentCasingInFileNames": false,
     "skipLibCheck": true,
     "useDefineForClassFields": false,
-    "isolatedModules": false
+    "isolatedModules": false,
+    "importHelpers": true,
+    "downlevelIteration": true
   },
   "compileOnSave": true,
   "angularCompilerOptions": { 
@@ -62,7 +64,10 @@
     "strictAttributeTypes": false,
     "strictDomEventTypes": false,
     "enableOptimizeGeneratedCode": true,
-    "enableLocalizePolyfill": false
+    "enableLocalizePolyfill": false,
+    "optimizeForSize": true,
+    "experimentalMinifyTemplateHtml": false,
+    "experimentalGuards": false
   },
   "include": [
     "./src/**/*.ts",
