@@ -1358,6 +1358,8 @@ public class NonconformanceReportService {
             letter.setNcGenericPop7List(popupData.getNcGenericPop7List());
         } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_FAILURE_LEVEL_POPUP.getValue()) {
             letter.setNcFailureLevelPopupDTOList(popupData.getNcFailureLevelPopupDTOList());
+        } else if (popupId == EnumTypes.TIP_POPUPS_TYPES.NC_DEVICE_HISTORY_POPUP.getValue()) {
+            letter.setNcDeviceHistoryPopupList(popupData.getNcDeviceHistoryPopupList());
         }
     }
     
