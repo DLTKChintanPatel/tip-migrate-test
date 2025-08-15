@@ -15,6 +15,13 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 	@Input() currentGridState: TipPaginatedGridStateInfo;
 	@Input() allowPrevious: boolean;
 	@Input() allowNext: boolean;
+	
+	/**
+	 * Key extraction mode for record navigation
+	 * - 'standard': Uses currentGridState.rowKeyProperty directly (default, backward compatible)
+	 * - 'gtProcess': Uses smart key extraction for GT Process dynamic keys
+	 */
+	@Input() keyExtractionMode?: 'standard' | 'gtProcess' = 'standard';
 
 	@Output() onNavigation = new EventEmitter<TipNavigationEvent>();
 
@@ -117,7 +124,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 
 		let record = this.currentGridState.pageData.get(this.currentGridState.currentPageIndex)[currentIndex];
 		this.currentGridState.selectedHeaderRowIndex = currentIndex; 
-		let rowKey = record[this.currentGridState.rowKeyProperty as keyof typeof record];
+		let rowKey = this.extractRowKey(record);
 		this.currentGridState.allSelectedRows = [{rowKey: rowKey, pageIndex: this.currentGridState.currentPageIndex, rowIndex: currentIndex, rowData: record}];
 		this.currentGridState.selectedHeaderRow = {rowKey: rowKey, pageIndex: this.currentGridState.currentPageIndex, rowIndex: currentIndex, rowData: record};
 		let data = {
@@ -165,7 +172,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		let rowIndex = selectedRowIndex % 100;
 		let pageIndex = Math.floor(selectedRowIndex / 100);
 		let record = this.currentGridState.pageData.get(pageIndex)[rowIndex] as Object;
-		let rowKey = record[this.currentGridState.rowKeyProperty as keyof typeof record];
+		let rowKey = this.extractRowKey(record);
 		this.currentGridState.selectedHeaderRow = { rowKey: rowKey, pageIndex: pageIndex, rowIndex: rowIndex, rowData: record };
 		this.currentGridState.selectedHeaderRowIndex = rowIndex;
 		this.currentGridState.selectedHeaderRowPageIndex = pageIndex;
@@ -176,6 +183,63 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 			"currentGridState": this.currentGridState
 		}
 		this.onNavigation.emit(data);
+	}
+
+	/**
+	 * Extracts row key from record based on keyExtractionMode
+	 * @param record The data record
+	 * @returns Extracted key value (string, number, or array for composite keys)
+	 */
+	private extractRowKey(record: any): any {
+		if (this.keyExtractionMode === 'gtProcess') {
+			return this.extractGtProcessKey(record);
+		}
+		
+		// Standard mode: use rowKeyProperty directly (backward compatible)
+		return record[this.currentGridState.rowKeyProperty as keyof typeof record];
+	}
+
+	/**
+	 * Smart key extraction for GT Process dynamic keys
+	 * @param record The GT Process data record
+	 * @returns Appropriate key based on record type and status
+	 */
+	private extractGtProcessKey(record: any): any {
+		try {
+			// For Started/Completed records (inspStatus 'S' or 'C'): use gtsn
+			if (record.inspStatus === 'S' || record.inspStatus === 'C') {
+				console.log('TIP-NAV-BAR: Extracting gtsn key for Started/Completed record:', record.gtsn);
+				return record.gtsn;
+			}
+			
+			// For Waiting records (inspStatus 'W')
+			if (record.inspStatus === 'W') {
+				// If has pmType, it's a Waiting PM record - use gtPmSn key
+				if (record.pmType && !isNullOrEmpty(record.pmType)) {
+					// PHASE 3.2: Using GT_PM_SN as unique key for waiting PM records
+					console.log('TIP-NAV-BAR: Extracting gtPmSn key for Waiting PM record:', record.gtPmSn);
+					return record.gtPmSn;
+					
+					// COMPOSITE KEY LOGIC - PRESERVED FOR FUTURE TESTING - COMMENTED OUT
+					// const compositeKey = [record.toolNum, record.pmType];
+					// console.log('TIP-NAV-BAR: Extracting composite key for Waiting PM record:', compositeKey);
+					// return compositeKey;
+				} else {
+					// Waiting Calibration record - use single toolNum
+					console.log('TIP-NAV-BAR: Extracting toolNum key for Waiting Calibration record:', record.toolNum);
+					return record.toolNum;
+				}
+			}
+			
+			// Fallback: use toolNum or gtsn
+			const fallbackKey = record.toolNum || record.gtsn;
+			console.log('TIP-NAV-BAR: Using fallback key:', fallbackKey);
+			return fallbackKey;
+			
+		} catch (error) {
+			console.error('TIP-NAV-BAR: Error extracting GT Process key, falling back to toolNum:', error);
+			return record.toolNum || record.gtsn;
+		}
 	}
 }
 

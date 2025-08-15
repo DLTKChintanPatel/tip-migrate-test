@@ -1235,7 +1235,11 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                             if (option.selector == "agentStat") {
                                 this.agentStatSort = option;
                             } else {
-                                params.sortOptions.push(option);
+                                    params.sortOptions.push({
+                                        ...option,
+                                        selector:
+                                        this.convertFieldNamesForFilter(option?.selector??"")
+                                    });
                             }
                         });
                     }
