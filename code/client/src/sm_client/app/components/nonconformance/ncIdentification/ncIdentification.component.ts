@@ -1842,27 +1842,20 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.domain.isNcCreateInit) {
             if ((this.domain.isShopFloorNc || !this.stateParams.isCreateFromOtherMod)
                 && this.partInfo && this.partInfo.traceByLotCode === 'T'
-                && this.domain.ncType.invokeTraceControl != 'N'
                 && !isNullOrEmpty(this.ncRecord.workOrder)
                 && !isNullOrEmpty(this.ncRecord.lotCode)) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("LOT_CODE_EXISTS_FOR_WO_WISH_TO_ALLOCATE_TO_NC"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        let element = {
-                            "serialNumber": null,
-                            "lotCode":      this.ncRecord.lotCode,
-                            "dateCode":     null,
-                            "heatCode":     null,
-                            "quantity":     this.ncRecord.ncQtyNc,
-                            "transactSn":   0
-                        };
-                        this.traceByLotGridData = [];
-                        this.traceByLotGridData.push(element);
-                        this.workOrderLotInteg = true;
-                        this.assignTracebility();
-                    } else {
-                        this.assignTracebility();
-                    }
-                });
+                let element = {
+                    "serialNumber": null,
+                    "lotCode":      this.ncRecord.lotCode,
+                    "dateCode":     null,
+                    "heatCode":     null,
+                    "quantity":     this.ncRecord.ncQtyNc,
+                    "transactSn":   0
+                };
+                this.traceByLotGridData = [];
+                this.traceByLotGridData.push(element);
+                this.workOrderLotInteg = true;
+                this.assignTracebility();
             } else {
                 this.assignTracebility();
             }
@@ -8064,6 +8057,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.dmWhereUsedDataChanged = true;
     }
 
+    public hasAnyNonEmptySerial(): boolean {
+        const list = this.serialMasterList;
+        if (!Array.isArray(list) || list.length === 0) return false;
+        return list.some(item => ((item?.serialNumber ?? '').trim().length > 0));
+    }
+
     workOrderMatchedWithNCTraceability(): Promise<boolean> {
         if (!isNullOrEmpty(this.ncRecord.workOrder)) {
             let params = {
@@ -8077,7 +8076,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     return false;
                 } else {
                     let workOrderIsSerialized = data.serialAssignList.length > 0 ? true : false;
-                    if (this.serialMasterList && this.serialMasterList.length > 0) {
+                    if (this.hasAnyNonEmptySerial()) {
                         return workOrderIsSerialized ? true : false;
                     } 
                     return workOrderIsSerialized ? false : true;
