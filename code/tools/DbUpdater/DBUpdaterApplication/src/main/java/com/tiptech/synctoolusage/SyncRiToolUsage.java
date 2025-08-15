@@ -113,7 +113,7 @@ public class SyncRiToolUsage {
                         zNextIdBuMap.put(gtMasterUsage.getBusinessUnit(), zNextId);
                     }
                     gtMasterUsage.setGtUsageSn(usageSn);
-                    session.persist(gtMasterUsage);
+                    this.insertGtMasterUsageWithRawSql(gtMasterUsage);
                 }
                 session.flush();
                 session.clear();
@@ -126,6 +126,47 @@ public class SyncRiToolUsage {
             }
             throw exception;
         }
+    }
+
+    private void insertGtMasterUsageWithRawSql(GtMasterUsage gtMasterUsage) {
+        String insertSql = """
+                INSERT INTO GT_MASTER_USAGE (
+                    GT_USAGE_SN, MODULE_SN, MODULE, TOOL_NUM, RECEIVER_NUM, PART_NUMBER,
+                    DATE_USED, LOGINID, CRIT_CODE, BUSINESS_UNIT, WORK_ORDER, OPERATION,
+                    STEP_ORDER, PROJECT, FACTORY_CODE, LOCATE_CODE, WORK_CENTER,
+                    DEPT_NUMBER, CONTRACT, PROGRAM_CODE, STEP_ORDER_SUB
+                ) VALUES (
+                    :gtUsageSn, :moduleSn, :module, :toolNum, :receiverNum, :partNumber,
+                    :dateUsed, :loginid, :critCode, :businessUnit, :workOrder, :operation,
+                    :stepOrder, :project, :factoryCode, :locateCode, :workCenter,
+                    :deptNumber, :contract, :programCode, :stepOrderSub
+                )
+                """;
+
+        NativeQuery insertQuery = session.createNativeQuery(insertSql);
+        insertQuery.setParameter("gtUsageSn", gtMasterUsage.getGtUsageSn());
+        insertQuery.setParameter("moduleSn", gtMasterUsage.getModuleSn());
+        insertQuery.setParameter("module", gtMasterUsage.getModule());
+        insertQuery.setParameter("toolNum", gtMasterUsage.getToolNum());
+        insertQuery.setParameter("receiverNum", gtMasterUsage.getReceiverNum());
+        insertQuery.setParameter("partNumber", gtMasterUsage.getPartNumber());
+        insertQuery.setParameter("dateUsed", gtMasterUsage.getDateUsed());
+        insertQuery.setParameter("loginid", gtMasterUsage.getLoginid());
+        insertQuery.setParameter("critCode", gtMasterUsage.getCritCode());
+        insertQuery.setParameter("businessUnit", gtMasterUsage.getBusinessUnit());
+        insertQuery.setParameter("workOrder", gtMasterUsage.getWorkOrder());
+        insertQuery.setParameter("operation", gtMasterUsage.getOperation());
+        insertQuery.setParameter("stepOrder", gtMasterUsage.getStepOrder());
+        insertQuery.setParameter("project", gtMasterUsage.getProject());
+        insertQuery.setParameter("factoryCode", gtMasterUsage.getFactoryCode());
+        insertQuery.setParameter("locateCode", gtMasterUsage.getLocateCode());
+        insertQuery.setParameter("workCenter", gtMasterUsage.getWorkCenter());
+        insertQuery.setParameter("deptNumber", gtMasterUsage.getDeptNumber());
+        insertQuery.setParameter("contract", gtMasterUsage.getContract());
+        insertQuery.setParameter("programCode", gtMasterUsage.getProgramCode());
+        insertQuery.setParameter("stepOrderSub", gtMasterUsage.getStepOrderSub());
+        
+        insertQuery.executeUpdate();
     }
 
     private void saveZNextId(Map<String, ZNextId> zNextIdBuMap) throws Exception {
