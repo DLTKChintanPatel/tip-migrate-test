@@ -1,0 +1,22 @@
+
+> tipiframe@0.0.0 build
+> npm run ng-build
+
+
+> tipiframe@0.0.0 ng-build
+> node --max-old-space-size=20480 node_modules/@angular/cli/bin/ng.js build --configuration production
+
+node:internal/modules/cjs/loader:1148
+  throw err;
+  ^
+
+Error: Cannot find module '/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-environment-preparation-backup-agent/code/client/node_modules/@angular/cli/bin/ng.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1145:15)
+    at Module._load (node:internal/modules/cjs/loader:986:27)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:174:12)
+    at node:internal/main/run_main_module:28:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v20.15.0
