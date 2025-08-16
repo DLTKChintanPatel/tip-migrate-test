@@ -31,7 +31,7 @@ import {AttachmentCopyRequestDTO} from "../../../common/dataservice/dto/attachme
 import $log from "hlog";
 import {Nonconform} from "../../../common/dataservice/domain/nonconform.model";
 import {ChSerialEvaluation} from "../../../common/dataservice/domain/chSerialEvaluation.model";
-import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
+import { ChEvaluationDTO } from '../../../common/dataservice/dto/chEvaluationDTO.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 

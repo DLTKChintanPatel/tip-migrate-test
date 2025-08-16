@@ -1,16 +1,16 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { RskTypeDomain } from './rskType.domain';
 import { RskTypeService } from './rskType.svc';
-import { RskTypeHist } from 'src/sm_client/app/common/dataservice/domain/rskTypeHist.model';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { RskTypeHist } from '../../../../../common/dataservice/domain/rskTypeHist.model';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { GNotificationTemplate } from 'src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model';
-import { GetNotificationTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model';
-import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
+import { GNotificationTemplate } from '../../../../../common/dataservice/domain/gNotificationTemplate.model';
+import { GetNotificationTemplateRequestDTO } from '../../../../../common/dataservice/dto/getNotificationTemplateRequestDTO.model';
+import { LocalizationService } from '../../../../../common/localizationService/localizationService';
+import { LocalizationServiceType } from '../../../../../common/localizationService/localizationService.type';
 
 export class RskTypeCommonController extends BaseComponentController {
     templateList: GNotificationTemplate[];

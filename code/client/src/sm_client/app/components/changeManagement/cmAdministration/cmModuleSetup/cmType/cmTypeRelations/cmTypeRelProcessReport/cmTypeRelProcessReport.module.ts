@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
 import { CmTypeRelProcessReportComponent } from './cmTypeRelProcessReport.component';
 import { cmTypeRelProcessReportState } from './cmTypeRelProcessReport.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { GridModule } from '../../../../../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
   imports: [

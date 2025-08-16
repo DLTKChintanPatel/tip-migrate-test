@@ -4,7 +4,7 @@ import {UIRouter} from '@uirouter/angular';
 import {ApqVoidDomain} from './apqVoid.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 
  
  

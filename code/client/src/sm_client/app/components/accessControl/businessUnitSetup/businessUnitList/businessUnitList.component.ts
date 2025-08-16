@@ -1,5 +1,5 @@
 import { OnInit, AfterViewInit, OnDestroy, Component, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitListService } from "./businessUnitList.service";
@@ -7,7 +7,7 @@ import $log from 'hlog';
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { TipTreeListComponent } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipTreeListConfig } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
-import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
+import { BusinessUnitDTO } from "../../../../common/dataservice/dto/businessUnitDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 

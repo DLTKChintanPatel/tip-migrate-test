@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
-import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
-import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { BaseRequestDTO } from "../../../common/dataservice/dto/baseRequestDTO.model";
+import { pwAdminRequestDTO } from "../../../common/dataservice/dto/pwAdminRequestDTO.model";
+import { SaveWorkOrderDataRequestDTO } from "../../../common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
+import { WorkOrderQueryRequestDTO } from "../../../common/dataservice/dto/workOrderQueryRequestDTO.model";
+import { WorkOrderRequestDTO } from "../../../common/dataservice/dto/workOrderRequestDTO.model";
 
 
 

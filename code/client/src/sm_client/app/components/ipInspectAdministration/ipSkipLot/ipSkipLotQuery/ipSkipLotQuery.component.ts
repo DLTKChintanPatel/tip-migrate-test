@@ -3,17 +3,17 @@
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { IpSkipLotListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotListRequestDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { IpSkipLotListRequestDTO } from '../../../../common/dataservice/dto/ipSkipLotListRequestDTO.model';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
 import { IpSkipLotQueryService } from './ipSkipLotQuery.service';
 import lodash from 'lodash';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({

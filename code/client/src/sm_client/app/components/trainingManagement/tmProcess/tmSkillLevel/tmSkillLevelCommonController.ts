@@ -1,20 +1,20 @@
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { TmSkillLevelDomain } from "./tmSkillLevel.domain";
 import lodash from 'lodash';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { TmSkillLevelService } from "./tmSkillLevel.service";
-import { TmParametersRequestDTO } from "src/sm_client/app/common/dataservice/dto/tmParametersRequestDTO.model";
-import { TmParametersResponseDTO } from "src/sm_client/app/common/dataservice/dto/tmParametersResponseDTO.model";
+import { TmParametersRequestDTO } from "../../../../common/dataservice/dto/tmParametersRequestDTO.model";
+import { TmParametersResponseDTO } from "../../../../common/dataservice/dto/tmParametersResponseDTO.model";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import $log from 'hlog';
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { removeHeadAndBodyTagsFromHTML } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { TmSkillLevelSaveUpdateDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model";
-import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { removeHeadAndBodyTagsFromHTML } from "../../../../utils/dxUtils/dxHtmlUtils";
+import { TmSkillLevelSaveUpdateDeleteRequestDTO } from "../../../../common/dataservice/dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model";
+import { GInspSkillLevel } from "../../../../common/dataservice/domain/gInspSkillLevel.model";
+import { getAdditionalDmWhereUsedData } from "../../../../utils/tipUtils";
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
 
 export interface DeleteOrReactivateEventPayload {
     isReactivating?: boolean;

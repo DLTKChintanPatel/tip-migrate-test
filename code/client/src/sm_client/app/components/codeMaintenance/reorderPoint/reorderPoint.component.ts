@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {ReorderPointService} from './reorderPoint.service';
@@ -9,10 +9,10 @@ import BaseComponentController from '../../baseComponent.controller';
 import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { ConsumableInventoryFindFormComponent } from '../../common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined } from '../../../utils/objectUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { GtReorderPointReportDTO } from 'src/sm_client/app/common/dataservice/dto/gtReorderPointReportDTO.model';
-import { GtInventory } from 'src/sm_client/app/common/dataservice/domain/gtInventory.model';
+import { GtReorderPointReportDTO } from '../../../common/dataservice/dto/gtReorderPointReportDTO.model';
+import { GtInventory } from '../../../common/dataservice/domain/gtInventory.model';
 
 @Component({
 	selector: 'reorder-point',

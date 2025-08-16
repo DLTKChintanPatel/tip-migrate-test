@@ -2,11 +2,11 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { MemoRequestDTO } from "../../../../../../common/dataservice/dto/memoRequestDTO.model";
+import { MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import { RskTypeDomain } from "../rskType.domain";
 import { RskTypeService } from "../rskType.svc";
 import { RskTypeCommonController } from "../rskTypeCommon.controller";

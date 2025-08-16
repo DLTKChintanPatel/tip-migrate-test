@@ -3,7 +3,7 @@ import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
 
 @Component({
   selector: 'find-form',

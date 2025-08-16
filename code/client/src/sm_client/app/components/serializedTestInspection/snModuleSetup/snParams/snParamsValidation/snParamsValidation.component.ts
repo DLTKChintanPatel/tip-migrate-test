@@ -1,12 +1,12 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { SnParamsValidationService } from './snParamsValidation.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { SnParamsService } from '../snParams.service';
-import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { BasicDropdownElement } from '../../../../../types/tipBasicTypes';
 
 @Component({
 	selector: 'sn-params-validation',

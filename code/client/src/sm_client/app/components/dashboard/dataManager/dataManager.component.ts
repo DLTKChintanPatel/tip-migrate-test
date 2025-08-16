@@ -1,31 +1,31 @@
 import { OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import BaseComponentController from "../../baseComponent.controller";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { DataManagerService } from "./dataManager.service";
 import $log from 'hlog';
-import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed } from "../../../utils/dateUtils";
+import { isNullOrEmptyString } from '../../../utils/objectUtils';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
+import { DashboardResponseDTO } from "../../../common/dataservice/dto/dashboardResponseDTO.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { DefaultDashboardNotificationTemplateDTO } from "src/sm_client/app/common/dataservice/dto/defaultDashboardNotificationTemplateDTO.model";
+import { DefaultDashboardNotificationTemplateDTO } from "../../../common/dataservice/dto/defaultDashboardNotificationTemplateDTO.model";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { CellClickEvent } from "devextreme/ui/data_grid";
-import { QueryTypeDTO } from "src/sm_client/app/common/dataservice/dto/queryTypeDTO.model";
-import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
-import { QueryCriteria } from "src/sm_client/app/common/dataservice/util/queryCriteria.model";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
+import { QueryTypeDTO } from "../../../common/dataservice/dto/queryTypeDTO.model";
+import { QFieldDTO } from "../../../common/dataservice/dto/qFieldDTO.model";
+import { QueryCriteria } from "../../../common/dataservice/util/queryCriteria.model";
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
+import { DashboardQueryDTO } from "../../../common/dataservice/dto/dashboardQueryDTO.model";
 import Globalize from "jquery/globalize";
-import { QueryOperationDTO } from "src/sm_client/app/common/dataservice/dto/queryOperationDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { QuerySetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/querySetupResponseDTO.model";
+import { QueryOperationDTO } from "../../../common/dataservice/dto/queryOperationDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { QuerySetupResponseDTO } from "../../../common/dataservice/dto/querySetupResponseDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/util/gDashboardConfigWebQuery.model";
+import { GDashboardConfigWebQuery } from "../../../common/dataservice/util/gDashboardConfigWebQuery.model";
 
 
 

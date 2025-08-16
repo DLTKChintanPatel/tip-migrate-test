@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { IpMainDomain } from "./ipMain.domain";
 import { IpMainService } from "./ipMain.service";
 import { IpMainCommonController } from "./ipMainCommon.controller";

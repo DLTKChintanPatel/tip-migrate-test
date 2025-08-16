@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import {WorkInstructionCommonController} from "./workInstructionCommon.controller"
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { ChangeEventMassUpdateDTO, WorkInstructionDomain } from "./workInstruction.domain";
 import { workInstructionService } from "./workInstruction.service"
 import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
@@ -16,9 +16,9 @@ import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.component';
 import { StepOrderFindFormComponent } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
 import { TipDownloadFileComponent} from "../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/WorkOrderQueryRequestDTO.model";
-import { GPlanningApprovalTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/GPlanningApprovalTypeListRequestDTO.model";
-import { WorkInstChangeEventResponseDTO } from "src/sm_client/app/common/dataservice/dto/WorkInstChangeEventResponseDTO.model";
+import { WorkOrderQueryRequestDTO } from "../../common/dataservice/dto/WorkOrderQueryRequestDTO.model";
+import { GPlanningApprovalTypeListRequestDTO } from "../../common/dataservice/dto/GPlanningApprovalTypeListRequestDTO.model";
+import { WorkInstChangeEventResponseDTO } from "../../common/dataservice/dto/WorkInstChangeEventResponseDTO.model";
 import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import lodash, { cloneDeep } from 'lodash';

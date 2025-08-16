@@ -1,13 +1,13 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { DmTaskPlanTemplateDomain } from '../dmTaskPlanTemplate.domain';
-import { GTaskPlanTemplateLowerListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateLowerListResponseDTO.model';
-import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { GTaskPlanTemplateUpperResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperResponseDTO.model';
+import { GTaskPlanTemplateLowerListResponseDTO } from '../../../../common/dataservice/dto/gTaskPlanTemplateLowerListResponseDTO.model';
+import { GTaskPlanTemplateUpperRequestDTO } from '../../../../common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { GTaskPlanTemplateUpperResponseDTO } from '../../../../common/dataservice/dto/gTaskPlanTemplateUpperResponseDTO.model';
 import { Observable } from 'rxjs';
 
 @Injectable({

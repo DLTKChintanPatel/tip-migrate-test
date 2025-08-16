@@ -6,7 +6,7 @@ import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
-import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
+import { GDefectCodes } from '../../../common/dataservice/domain/gDefectCodes.model';
 
 
 export type DefectCodeDomainEventTypes = 

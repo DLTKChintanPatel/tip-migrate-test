@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
-import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
+import { DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
+import { GLocationCodes } from '../../../../../common/dataservice/domain/gLocationCodes.model';
 
 @Injectable({
     providedIn: 'root',

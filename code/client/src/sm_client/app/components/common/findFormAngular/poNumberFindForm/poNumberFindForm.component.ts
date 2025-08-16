@@ -10,7 +10,7 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import {FindFormPoListRequestDTO} from "../../../../common/dataservice/dto/findFormPoListRequestDTO.model";
 import {RiPoLineItemDTO} from "../../../../common/dataservice/domain/riPoLineItemDTO.model";
 import CustomStore from 'devextreme/data/custom_store';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 
 @Component({
   selector: 'tip-po-number-find-form',

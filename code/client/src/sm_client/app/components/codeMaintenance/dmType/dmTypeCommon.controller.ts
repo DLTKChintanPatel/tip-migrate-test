@@ -1,13 +1,13 @@
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
-import { DmTypeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeDeleteRequestDTO.model";
+import { DmTypeDeleteRequestDTO } from "../../../common/dataservice/dto/dmTypeDeleteRequestDTO.model";
 import { DmTypeService } from "./dmType.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { DmTypeDomain } from "./dmType.domain";
-import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
+import { getVariMessage } from "../../../utils/tipUtils";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { frmtDateToDate } from "../../../utils/dateUtils";
 
 export class DmTypeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;

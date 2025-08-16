@@ -2,11 +2,11 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { AdvProductQualityRequestDTO } from "src/sm_client/app/common/dataservice/dto/advProductQualityRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AdvProductQualityRequestDTO } from "../../../common/dataservice/dto/advProductQualityRequestDTO.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipQaDropDownSelectOptions, TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality.domain";
@@ -14,11 +14,11 @@ import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqTypeDomain } from "../apqAdministration/moduleSetup/apqType/apqType.domain";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { ApqCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model";
-import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
+import { frmtDateToDate } from "../../../utils/dateUtils";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { ApqCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/apqCreateOrUpdateRequestDTO.model";
+import { ApqRecord } from "../../../common/dataservice/domain/apqRecord.model";
+import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from '../../../utils/objectUtils';
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
@@ -32,12 +32,12 @@ import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMe
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
+import { InfoDrilldownRequestDTO } from "../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { LoadLayoutResponseDTO } from "../../../common/dataservice/dto/loadLayoutResponseDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
+import { populateCustomerName } from "../../../utils/customerUtils";
 
 interface ApqIdentificationApqRecord extends ExtendedApqRecord {
     supplierList?: TipQaDropDownSelectOptions[],

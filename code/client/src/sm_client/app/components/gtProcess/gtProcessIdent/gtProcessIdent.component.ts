@@ -2,12 +2,12 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import $log from 'hlog';
 import { GtProcessIdentService } from './gtProcessIdent.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import {  MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
@@ -15,9 +15,9 @@ import { GtProcessService } from '../gtProcess.service';
 import lodash from 'lodash';
 import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { map } from 'rxjs/operators';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
+import { frmtDateToDate } from '../../../utils/dateUtils';
+import { NotificationService } from '../../../common/notification/notification.service';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 

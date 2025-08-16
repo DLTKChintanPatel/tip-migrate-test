@@ -1,16 +1,16 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
 import { ViewMonthlyResultsDomain } from "../viewMonthlyResults.domain";
 import { BySupplierService } from "./bySupplier.service";
 import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supplierRating.model";
+import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { SupplierRating } from "../../../../common/dataservice/domain/supplierRating.model";
 
 @Component({
     selector: 'by-supplier',

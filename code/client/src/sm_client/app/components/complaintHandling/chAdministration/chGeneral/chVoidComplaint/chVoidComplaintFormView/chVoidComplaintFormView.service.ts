@@ -3,7 +3,7 @@
 import { map } from 'rxjs/operators'
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { VoidChIdentificationStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/voidChIdentificationStatusRequestDTO.model';
+import { VoidChIdentificationStatusRequestDTO } from '../../../../../../common/dataservice/dto/voidChIdentificationStatusRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

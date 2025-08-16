@@ -4,7 +4,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import {

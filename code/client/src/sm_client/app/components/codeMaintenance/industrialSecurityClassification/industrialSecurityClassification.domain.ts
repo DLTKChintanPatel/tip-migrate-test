@@ -5,7 +5,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIndustrialSecClassResponseDTO.model';
+import { GtIndustrialSecClassResponseDTO } from '../../../common/dataservice/dto/gtIndustrialSecClassResponseDTO.model';
 
 export type IndustrialSecurityClassificationDomainEventTypes = DomainEventTypes;
 

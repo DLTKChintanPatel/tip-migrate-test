@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { RiSkipLotTmplListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSkipLotTmplListRequestDTO.model';
+import { RiSkipLotTmplListRequestDTO } from '../../../../common/dataservice/dto/riSkipLotTmplListRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({

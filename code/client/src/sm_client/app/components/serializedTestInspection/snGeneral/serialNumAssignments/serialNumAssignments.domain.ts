@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import { DomainEventTypes } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
-import { SnPwadmin } from "src/sm_client/app/common/dataservice/domain/snPwadmin.model";
+import { EventQueueService } from "../../../../appEvent/event.queue.service";
+import { SerialNumberAssignmentsQueryResultObj } from "../../../../common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
+import { SnPwadmin } from "../../../../common/dataservice/domain/snPwadmin.model";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 

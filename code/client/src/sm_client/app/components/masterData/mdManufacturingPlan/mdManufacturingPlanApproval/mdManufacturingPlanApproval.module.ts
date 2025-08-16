@@ -2,7 +2,7 @@
 
 'use strict';
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -13,7 +13,7 @@ import { OperationFindFormModule } from "../../../common/findFormAngular/operati
 import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
 
 @NgModule({

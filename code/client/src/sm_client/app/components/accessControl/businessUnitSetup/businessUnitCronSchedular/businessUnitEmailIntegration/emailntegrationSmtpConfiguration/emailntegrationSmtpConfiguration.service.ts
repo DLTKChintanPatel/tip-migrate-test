@@ -1,10 +1,10 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
-import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
-import { SmtpConnectionTestRequestDTO } from "src/sm_client/app/common/dataservice/dto/smtpConnectionTestRequestDTO.model";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { AgentsInfoRequestDTO } from "../../../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
+import { NcBaseDTO } from "../../../../../../common/dataservice/dto/ncBaseDTO.model";
+import { SmtpConnectionTestRequestDTO } from "../../../../../../common/dataservice/dto/smtpConnectionTestRequestDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "../../../../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 
 
 

@@ -8,7 +8,7 @@ import { GtMasterTestStationComponent } from "./gtMasterTestStation.component";
 import { DevExtremeModule, DxCheckBoxModule } from "devextreme-angular";
 import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [

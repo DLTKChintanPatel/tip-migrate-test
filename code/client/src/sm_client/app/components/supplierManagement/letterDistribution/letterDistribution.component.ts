@@ -2,8 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component, ViewChild } from '@angular/core';
-import { SaveOrUpdateSrLetterDistributionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { SaveOrUpdateSrLetterDistributionRequestDTO } from '../../../common/dataservice/dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { LetterDistributionDomain, LetterDistributionGridDataType } from './letterDistribution.domain';
 import { LetterDistributionService } from './letterDistribution.svc';

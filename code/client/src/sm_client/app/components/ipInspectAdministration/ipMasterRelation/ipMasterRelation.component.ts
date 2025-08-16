@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
@@ -14,8 +14,8 @@ import { OperationFindFormComponent, OperationFindFormEvent } from '../../common
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { IpMasterRelationCommonController } from './ipMasterRelationCommon.controller';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { InfoDrilldownRequestDTO } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 
 @Component({
 	selector: 'ip-master-relation',

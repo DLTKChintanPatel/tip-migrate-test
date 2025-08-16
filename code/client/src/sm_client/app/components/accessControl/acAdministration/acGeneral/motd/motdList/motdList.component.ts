@@ -1,14 +1,14 @@
 import { ExtendedGMotd } from './../motd.domain';
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component, AfterViewInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { MotdDomain } from '../motd.domain';
 import { MotdCommonController } from '../motdCommon.controller';
 import { MotdListService } from './motdList.service';
-import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent, gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 
 @Component({

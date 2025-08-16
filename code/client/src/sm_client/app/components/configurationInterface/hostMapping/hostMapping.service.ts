@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { UpdateHostOrganizationRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateHostOrganizationRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { UpdateHostOrganizationRequestDTO } from "../../../common/dataservice/dto/updateHostOrganizationRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'

@@ -13,7 +13,7 @@ import { TCMWORelationDTO } from './../../../../common/dataservice/dto/tCMWORela
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GridHelper } from './../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent, gridDoubleClick } from './../../../tipBasicComponents/grid/grid.component';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'tcm-work-order-relation-list',

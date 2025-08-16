@@ -1,13 +1,13 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
-import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
-import { GVendorResultDTO } from "src/sm_client/app/common/dataservice/dto/gVendorResultDTO.model";
-import { SmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/smCreateOrUpdateRequestDTO.model";
-import { SrQICRanksPreviewRequestDTO } from "src/sm_client/app/common/dataservice/dto/srQICRanksPreviewRequestDTO.model";
-import { SupplierListRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierListRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { CodeRequestDTO } from "../../../common/dataservice/dto/codeRequestDTO.model";
+import { GVendorRequestDTO } from "../../../common/dataservice/dto/gVendorRequestDTO.model";
+import { GVendorResultDTO } from "../../../common/dataservice/dto/gVendorResultDTO.model";
+import { SmCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/smCreateOrUpdateRequestDTO.model";
+import { SrQICRanksPreviewRequestDTO } from "../../../common/dataservice/dto/srQICRanksPreviewRequestDTO.model";
+import { SupplierListRequestDTO } from "../../../common/dataservice/dto/supplierListRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

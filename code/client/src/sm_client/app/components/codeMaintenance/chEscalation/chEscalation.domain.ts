@@ -8,7 +8,7 @@ import { ChIdentification } from '../../../common/dataservice/domain/ChIdentific
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
+import { ChType } from '../../../common/dataservice/domain/ChType.model';
 
 export type ChEscalationDomainEventTypes = DomainEventTypes;
 

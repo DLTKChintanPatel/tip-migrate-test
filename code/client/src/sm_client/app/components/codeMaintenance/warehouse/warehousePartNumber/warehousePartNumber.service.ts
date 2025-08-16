@@ -1,8 +1,8 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GetWarehouseItemRelationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getWarehouseItemRelationListRequestDTO.model';
-import { WarehouseMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/warehouseMassUpdateRequestDTO.model';
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { GetWarehouseItemRelationListRequestDTO } from '../../../../common/dataservice/dto/getWarehouseItemRelationListRequestDTO.model';
+import { WarehouseMassUpdateRequestDTO } from '../../../../common/dataservice/dto/warehouseMassUpdateRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

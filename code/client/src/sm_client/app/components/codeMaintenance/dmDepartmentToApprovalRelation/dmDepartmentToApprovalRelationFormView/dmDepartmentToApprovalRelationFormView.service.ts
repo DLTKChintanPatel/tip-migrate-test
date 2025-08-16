@@ -2,9 +2,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { GDepartmentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentsRequestDTO.model';
-import { GDepartmentToAprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentToAprovalRequestDTO.model';
-import { UpdateDerpartmentToApprovalRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateDerpartmentToApprovalRelationRequestDTO.model';
+import { GDepartmentsRequestDTO } from '../../../../common/dataservice/dto/gDepartmentsRequestDTO.model';
+import { GDepartmentToAprovalRequestDTO } from '../../../../common/dataservice/dto/gDepartmentToAprovalRequestDTO.model';
+import { UpdateDerpartmentToApprovalRelationRequestDTO } from '../../../../common/dataservice/dto/updateDerpartmentToApprovalRelationRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { DmDepartmentToApprovalRelationFormView } from './dmDepartmentToApprovalRelationFormView.component';

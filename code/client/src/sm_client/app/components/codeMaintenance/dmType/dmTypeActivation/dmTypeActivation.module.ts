@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
@@ -8,7 +8,7 @@ import { NotificationTemplateFindFormModule } from "../../../common/findFormAngu
 import { DmTypeActivation }  from './dmTypeActivation.component';
 import { dmTypeActivationState } from './dmTypeActivation.state';
 import { BrowserModule } from "@angular/platform-browser";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({

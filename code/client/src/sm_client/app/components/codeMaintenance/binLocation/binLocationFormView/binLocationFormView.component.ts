@@ -4,12 +4,12 @@ import $log from 'hlog';
 import { BinLocationCommonController } from '../binLocationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { BinLocationFormViewService } from './binLocationFormView.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
-import {  GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model.js';
+import {  GBinLocationCodes } from '../../../../common/dataservice/domain/gBinLocationCodes.model.js';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import lodash from "lodash"
 

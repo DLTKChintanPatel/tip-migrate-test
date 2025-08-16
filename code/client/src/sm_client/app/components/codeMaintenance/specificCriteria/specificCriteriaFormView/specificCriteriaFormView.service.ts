@@ -1,15 +1,15 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
-import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
-import { IpCriteriaBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaBaseRequestDTO.model';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { IpCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaReqToolListRequestDTO.model';
-import { SaveIpCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveIpCriteriaRequestDTO.model';
+import { DefaultListsForCriteriaRequestDTO } from '../../../../common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
+import { GetAQLListRequestDTO } from '../../../../common/dataservice/dto/getAQLListRequestDTO.model';
+import { IpCriteriaBaseRequestDTO } from '../../../../common/dataservice/dto/ipCriteriaBaseRequestDTO.model';
+import { CustomElementGetRequestDTO } from '../../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { IpCriteriaReqToolListRequestDTO } from '../../../../common/dataservice/dto/ipCriteriaReqToolListRequestDTO.model';
+import { SaveIpCriteriaRequestDTO } from '../../../../common/dataservice/dto/saveIpCriteriaRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

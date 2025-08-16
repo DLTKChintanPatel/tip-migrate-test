@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
+import { QueryRequestDTO } from "../../../common/dataservice/dto/queryRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'

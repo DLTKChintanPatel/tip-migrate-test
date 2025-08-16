@@ -7,9 +7,9 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
-import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
-import { GtCommToCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommToCritResponseDTO.model';
+import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { GtCommCodeReponseDTO } from '../../../common/dataservice/dto/gtCommCodeReponseDTO.model';
+import { GtCommToCritResponseDTO } from '../../../common/dataservice/dto/gtCommToCritResponseDTO.model';
 
 
 export type ProcedureToCommonRelationDomainEventTypes = DomainEventTypes | 'PROCEDURE_CHANGED';

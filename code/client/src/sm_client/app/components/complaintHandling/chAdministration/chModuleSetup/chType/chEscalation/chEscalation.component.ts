@@ -3,9 +3,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ChTypeDomain } from '../chType.domain';
 import { ChTypeService } from '../chType.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { ChEscalationService } from './chEscalation.service';
 import lodash from 'lodash';

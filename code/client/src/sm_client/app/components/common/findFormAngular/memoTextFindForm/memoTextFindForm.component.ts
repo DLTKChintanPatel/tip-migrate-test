@@ -12,9 +12,9 @@ import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAtta
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { map } from 'rxjs/operators';
-import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { AttachmentRequestDTO } from '../../../../common/dataservice/dto/attachmentRequestDTO.model';
+import { AttachmentCopyRequestDTO } from '../../../../common/dataservice/dto/attachmentCopyRequestDTO.model';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 
 export interface MemoTextFindFormResponse {
     memoText?: string,

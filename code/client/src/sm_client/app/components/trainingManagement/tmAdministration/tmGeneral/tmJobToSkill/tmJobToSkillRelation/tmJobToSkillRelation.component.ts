@@ -1,26 +1,26 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmJobToSkillRelationService } from './tmJobToSkillRelation.service';
 import { TmJobToSkillDomain } from '../tmJobToSkill.domain';
 import $log from 'hlog';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../../../../baseComponent.controller';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GetJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getJobCodeToSkillRelRequestDTO.model';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { GetJobCodeToSkillRelRequestDTO } from '../../../../../../common/dataservice/dto/getJobCodeToSkillRelRequestDTO.model';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import DataSource from 'devextreme/data/data_source';
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { TmJobCodeToSkillLevelRelationDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/tmJobCodeToSkillLevelRelationDetailsDTO.model';
-import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveJobCodeToSkillRelRequestDTO.model';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TmJobCodeToSkillLevelRelationDetailsDTO } from '../../../../../../common/dataservice/dto/tmJobCodeToSkillLevelRelationDetailsDTO.model';
+import { SaveJobCodeToSkillRelRequestDTO } from '../../../../../../common/dataservice/dto/saveJobCodeToSkillRelRequestDTO.model';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { isObjectNullOrEmpty } from '../../../../../../utils/objectUtils';
 
 
 @Component({

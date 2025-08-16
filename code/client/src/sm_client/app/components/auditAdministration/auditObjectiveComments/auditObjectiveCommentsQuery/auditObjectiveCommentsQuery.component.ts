@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AuditObjectiveCommentsQueryService } from './auditObjectiveCommentsQuery.service';
@@ -13,7 +13,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { AmObjectiveCommentsRequestDTO } from '../../../../common/dataservice/dto/amObjectiveCommentsRequestDTO.model';
 import $log from 'hlog';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'audit-objective-comments-query',

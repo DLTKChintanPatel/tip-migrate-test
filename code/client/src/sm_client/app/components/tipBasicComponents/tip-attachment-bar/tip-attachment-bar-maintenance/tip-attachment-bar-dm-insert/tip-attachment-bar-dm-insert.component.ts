@@ -1,16 +1,16 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
-import { DmDocumentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component';
+import { DmDocumentFindFormComponent } from '../../../../common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component';
 import $log from 'hlog';
-import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
+import { DMDocumentDTO } from '../../../../../common/dataservice/dto/dmDocumentDTO.model';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
-import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { removeNegativeTabIndexFromExistingModals } from '../../../../../utils/htmlComponentUtils';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipAttachmentBarService } from '../../tip-attachment-bar.service';
 import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
-import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyDMTemplateRequestDTO.model';
+import { ApplyDMTemplateRequestDTO } from '../../../../../common/dataservice/dto/applyDMTemplateRequestDTO.model';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { first } from 'rxjs/operators'
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'tip-attachment-bar-dm-insert',

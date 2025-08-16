@@ -3,7 +3,7 @@ import lodash from "lodash";
 import { QueryType, MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import  $log from 'hlog';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { ContractFindFormComponent, ContractFindFormEvent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
 import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
@@ -12,15 +12,15 @@ import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
 import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDate } from "../../../../utils/dateUtils";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
 import { WOQueryService } from "./woQuery.service";
-import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
-import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model";
-import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { WorkOrderQueryRequestDTO } from "../../../../common/dataservice/dto/workOrderQueryRequestDTO.model";
+import { WorkOrderQueryResult } from "../../../../common/dataservice/dto/workOrderQueryResult.model";
+import { InfoDrilldownRequestDTO, InfoDrillDownType } from "../../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 

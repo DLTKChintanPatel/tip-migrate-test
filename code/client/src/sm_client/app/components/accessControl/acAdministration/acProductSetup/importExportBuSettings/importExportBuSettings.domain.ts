@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { ExportBuSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/exportBuSettingsRequestDTO.model";
-import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { EventQueueService } from "../../../../../appEvent/event.queue.service";
+import { ExportBuSettingsRequestDTO } from "../../../../../common/dataservice/dto/exportBuSettingsRequestDTO.model";
+import { TipQaUiElement } from "../../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 
 
 export type ImportExportBuSettingsDomainEventTypes = 'UPDATE_LANG'

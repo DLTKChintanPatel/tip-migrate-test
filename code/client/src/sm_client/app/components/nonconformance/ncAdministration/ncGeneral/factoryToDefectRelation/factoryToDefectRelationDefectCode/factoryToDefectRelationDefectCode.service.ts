@@ -3,8 +3,8 @@ import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
-import { DefectFactoryRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelSaveRequestDTO.model';
-import { DefectFactoryRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
+import { DefectFactoryRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/defectFactoryRelSaveRequestDTO.model';
+import { DefectFactoryRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

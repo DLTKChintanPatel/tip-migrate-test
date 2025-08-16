@@ -2,8 +2,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { InspSkillLevelQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/inspSkillLevelQueryRequestDTO.model';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { InspSkillLevelQueryRequestDTO } from '../../../../../common/dataservice/dto/inspSkillLevelQueryRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

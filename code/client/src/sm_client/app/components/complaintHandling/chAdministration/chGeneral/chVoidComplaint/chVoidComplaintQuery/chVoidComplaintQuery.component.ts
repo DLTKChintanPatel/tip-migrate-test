@@ -5,7 +5,7 @@ import moment from 'moment';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ChVoidComplaintQueryService } from './chVoidComplaintQuery.service';
@@ -14,12 +14,12 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { GetChVoidComplaintRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getChVoidComplaintRequestDTO.model';
+import { GetChVoidComplaintRequestDTO } from '../../../../../../common/dataservice/dto/getChVoidComplaintRequestDTO.model';
 
-import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { SourceCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/sourceCodeFindForm/sourceCodeFindForm.component';
-import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ComplaintFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/complaintFindForm/complaintFindForm.component';
+import { PartNumberFindFormComponent } from '../../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { SourceCodeFindFormComponent } from '../../../../../common/findFormAngular/sourceCodeFindForm/sourceCodeFindForm.component';
+import { CustomerFindFormComponent } from '../../../../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ComplaintFindFormComponent } from '../../../../../common/findFormAngular/complaintFindForm/complaintFindForm.component';
 
 @Component({
 	selector: 'ch-void-complaint-query',

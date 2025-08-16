@@ -1,8 +1,8 @@
-import lodash from 'lodash';import { GtProgramToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProgramToLoginRequestDTO.model';
-import { GtProgramToLoginResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProgramToLoginResponseDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import lodash from 'lodash';import { GtProgramToLoginRequestDTO } from '../../../common/dataservice/dto/gtProgramToLoginRequestDTO.model';
+import { GtProgramToLoginResponseDTO } from '../../../common/dataservice/dto/gtProgramToLoginResponseDTO.model';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { objectIsEmpty } from '../../../utils/objectUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ProgramToNotificationRelationDomain } from './programToNotificationRelation.domain';

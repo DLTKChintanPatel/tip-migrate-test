@@ -7,7 +7,7 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GInspSkillClass } from 'src/sm_client/app/common/dataservice/domain/gInspSkillClass.model';
+import { GInspSkillClass } from '../../../../common/dataservice/domain/gInspSkillClass.model';
 
 @Component({
   selector: 'tip-skill-classification-find-form',

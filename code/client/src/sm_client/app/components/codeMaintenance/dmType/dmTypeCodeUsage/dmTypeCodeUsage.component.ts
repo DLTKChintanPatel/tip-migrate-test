@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCodeUsageService } from './dmTypeCodeUsage.service';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';

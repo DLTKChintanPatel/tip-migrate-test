@@ -3,7 +3,7 @@
 
 
 import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';

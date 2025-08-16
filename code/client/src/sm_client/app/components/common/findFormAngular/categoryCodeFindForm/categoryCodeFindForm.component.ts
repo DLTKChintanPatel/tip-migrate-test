@@ -8,7 +8,7 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { MDCategoryCodeQueryRequestDTO } from '../../../../common/dataservice/dto/mdCategoryCodeQueryRequestDTO.model';
-import { GCategory } from 'src/sm_client/app/common/dataservice/domain/GCategory.model';
+import { GCategory } from '../../../../common/dataservice/domain/GCategory.model';
 
 @Component({
   selector: 'tip-category-code-find-form',

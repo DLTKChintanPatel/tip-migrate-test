@@ -8,7 +8,7 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GtLocationRequestDTO } from '../../../../common/dataservice/dto/gtLocationRequestDTO.model';
-import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
+import { GtLocationResponseDTO } from '../../../../common/dataservice/dto/gtLocationResponseDTO.model';
 
 @Component({
   selector: 'tip-stock-room-loc-find-form',

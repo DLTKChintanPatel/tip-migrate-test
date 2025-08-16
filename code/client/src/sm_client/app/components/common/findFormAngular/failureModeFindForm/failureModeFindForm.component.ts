@@ -7,7 +7,7 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeFailureMode.model';
+import { FmeFailureMode } from '../../../../common/dataservice/domain/fmeFailureMode.model';
 
 @Component({
   selector: 'tip-failure-mode-find-form',

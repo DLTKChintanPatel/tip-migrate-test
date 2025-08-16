@@ -8,13 +8,13 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 // import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import lodash from 'lodash';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
-import { GInspSkillClass } from 'src/sm_client/app/common/dataservice/domain/gInspSkillClass.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
+import { GInspSkillClass } from '../../../../common/dataservice/domain/gInspSkillClass.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 @Component({
     selector: 'tm-skill-classification-form-view',

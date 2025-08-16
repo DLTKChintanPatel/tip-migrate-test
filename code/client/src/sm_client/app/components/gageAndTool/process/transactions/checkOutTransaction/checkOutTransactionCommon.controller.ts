@@ -1,19 +1,19 @@
 import { Injectable, ViewChild } from "@angular/core";
 import dxTreeList from "devextreme/ui/tree_list";
 import lodash from "lodash";
-import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
-import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
+import { GtTransUseInfoObj } from "../../../../../common/dataservice/domain/gtTransUseInfoObj.model";
+import BaseComponentController from "../../../../baseComponent.controller";
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import { TipTreeListComponent } from "../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component";
+import { TipTreeListColumn, TipTreeListConfig } from "../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "../../../../../utils/dateUtils";
 import { PartNumberInfoRequestDTO } from "../../../../../common/dataservice/dto/partNumberInfoRequestDTO.model";
 import { CheckOutTransactionDomain } from "./checkOutTransaction.domain";
 import { CheckOutTransactionService } from "./checkOutTransaction.service";
-import { DateOfExpectedReturnForGtCheckOutRequestDTO } from "src/sm_client/app/common/dataservice/dto/dateOfExpectedReturnForGtCheckOutRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { DateOfExpectedReturnForGtCheckOutRequestDTO } from "../../../../../common/dataservice/dto/dateOfExpectedReturnForGtCheckOutRequestDTO.model";
+import { firstValueFrom } from "../../../../../utils/observableUtils";
 
 @Injectable({
     providedIn: 'root',

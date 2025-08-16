@@ -6,11 +6,11 @@ import {ExportLicenseDomain} from './exportLicense.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { ExportLicenseService } from './exportLicense.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { ExportLicenseCommonController } from './exportLicenseCommon.controller';
-import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
-import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acExportLicense.model';
+import { ExportLicenseUpdateRequestDTO } from '../../../common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
+import { AcExportLicense } from '../../../common/dataservice/domain/acExportLicense.model';
 
 @Component({
 	selector: 'export-license',

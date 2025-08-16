@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CommodityCodeClauseCodeRelationService } from './commodityCodeClauseCodeRelation.service';
@@ -9,20 +9,20 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
+import { GCommCode } from '../../../../common/dataservice/domain/gCommCode.model';
 import lodash from 'lodash';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClauseCode.model';
-import { CommCodeClauseCodeRelationDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationDTO.model';
-import { CommCodeClauseCodeRelationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationUpdateRequestDTO.model';
-import { ClauseCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/clauseCodeListRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { CommCodeClauseCodeRelationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationListRequestDTO.model';
+import { GClauseCode } from '../../../../common/dataservice/domain/gClauseCode.model';
+import { CommCodeClauseCodeRelationDTO } from '../../../../common/dataservice/dto/commCodeClauseCodeRelationDTO.model';
+import { CommCodeClauseCodeRelationUpdateRequestDTO } from '../../../../common/dataservice/dto/commCodeClauseCodeRelationUpdateRequestDTO.model';
+import { ClauseCodeListRequestDTO } from '../../../../common/dataservice/dto/clauseCodeListRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { CommCodeClauseCodeRelationListRequestDTO } from '../../../../common/dataservice/dto/commCodeClauseCodeRelationListRequestDTO.model';
 
 @Component({
     selector: 'commodity-code-form-view',

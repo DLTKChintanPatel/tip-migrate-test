@@ -8,8 +8,8 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
-import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
+import { FindCustomElementsRequestDTO } from '../../../../common/dataservice/dto/findCustomElementsRequestDTO.model';
+import { CustomElementDTO } from '../../../../common/dataservice/dto/customElementDTO.model';
 import { isNullOrEmpty } from './../../../../utils/objectUtils';
 @Component({
   selector: 'tip-data-segment-find-form',

@@ -5,11 +5,11 @@ import { ExportLicenseListService } from './exportLicenseList.service';
 import {ExportLicenseDomain, ExportLicenseDomainEventTypes} from '../exportLicense.domain';
 import {UIRouter} from '@uirouter/angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/AcExportLicense.model';
+import { AcExportLicense } from '../../../../common/dataservice/domain/AcExportLicense.model';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 

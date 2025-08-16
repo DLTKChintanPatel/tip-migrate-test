@@ -4,16 +4,16 @@ import $log from 'hlog';
 
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { RiMaintenanceSerialNumberService } from './riMaintenanceSerialNumber.service';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import lodash from 'lodash';
-import { getSerialsFromFile } from 'src/sm_client/app/utils/fileReadUtils';
+import { getSerialsFromFile } from '../../../utils/fileReadUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
-import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
+import { RiTransact } from '../../../common/dataservice/domain/riTransact.model';
+import { TraceableElementDTO } from '../../../common/dataservice/dto/traceableElementDTO.model';
 let childScope;
 @Component({
     selector: 'tip-ri-maintenance-serial-number',

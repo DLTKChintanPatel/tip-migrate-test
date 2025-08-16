@@ -1,13 +1,13 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
-import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
-import { SiteDetailsCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsCreateOrUpdateRequestDTO.model";
-import { SiteDetailsCreateOrUpdateResponseDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsCreateOrUpdateResponseDTO.model";
-import { SiteDetailsReactivateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsReactivateRequestDTO.model";
-import { SiteDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { BaseSupplierRequestDTO } from "../../../common/dataservice/dto/baseSupplierRequestDTO.model";
+import { NcBaseDTO } from "../../../common/dataservice/dto/ncBaseDTO.model";
+import { SiteDetailsCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/siteDetailsCreateOrUpdateRequestDTO.model";
+import { SiteDetailsCreateOrUpdateResponseDTO } from "../../../common/dataservice/dto/siteDetailsCreateOrUpdateResponseDTO.model";
+import { SiteDetailsReactivateRequestDTO } from "../../../common/dataservice/dto/siteDetailsReactivateRequestDTO.model";
+import { SiteDetailsRequestDTO } from "../../../common/dataservice/dto/siteDetailsRequestDTO.model";
 
 @Injectable({
     providedIn: "root"

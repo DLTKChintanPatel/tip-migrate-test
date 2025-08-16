@@ -9,8 +9,8 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { GStandardDisp } from '../../../../common/dataservice/domain/gStandardDisp.model';
 
 @Component({
 	selector: 'standard-disposition-list',

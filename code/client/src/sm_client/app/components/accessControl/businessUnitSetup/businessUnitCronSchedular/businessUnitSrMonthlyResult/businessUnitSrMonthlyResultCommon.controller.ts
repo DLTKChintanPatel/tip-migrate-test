@@ -1,11 +1,11 @@
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../../baseComponent.controller";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSrMonthlyResultDomain } from "./businessUnitSrMonthlyResult.domain";
 import { BusinessUnitSrMonthlyResultService } from "./businessUnitSrMonthlyResult.service";
 import $log from 'hlog';
-import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
-import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
+import { ChangeAgentStatusRequestDTO } from "../../../../../common/dataservice/dto/changeAgentStatusRequestDTO.model";
+import { AgentsInfoRequestDTO } from "../../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
 
 
 const SERVICE_TYPE = 'CRONS';

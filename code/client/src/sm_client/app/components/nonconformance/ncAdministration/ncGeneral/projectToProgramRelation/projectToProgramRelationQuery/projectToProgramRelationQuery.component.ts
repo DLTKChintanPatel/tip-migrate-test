@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ProjectToProgramRelationQueryService } from './projectToProgramRelationQuery.service';
 import {ProjectToProgramRelationDomain} from '../projectToProgramRelation.domain';
@@ -12,10 +12,10 @@ import { AngularDataService } from "../../../../../../common/dataservice/angular
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
 import { ProjectToProgramRelationCommonController } from '../projectToProgramRelationCommon.controller';
 import { ProjectToProgramRelationService } from '../projectToProgramRelation.service';
-import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ProjectFindFormComponent } from '../../../../../common/findFormAngular/projectFindForm/projectFindForm.component';
 import lodash from 'lodash';
 import $log from 'hlog'
-import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
+import { ProjectListRequestDTO } from '../../../../../../common/dataservice/dto/projectListRequestDTO.model';
 
 
 @Component({

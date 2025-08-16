@@ -7,8 +7,8 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
+import { dateToFrmtDateYyyyMmDd } from '../../../utils/dateUtils';
+import { RiPriorityWithNamesDTO } from '../../../common/dataservice/dto/riPriorityWithNamesDTO.model';
 
 export type RiPriorityByProjectDomainEventTypes = DomainEventTypes;
 

@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
-import { IpCommCrit } from "src/sm_client/app/common/dataservice/domain/ipCommCrit.model";
-import { IpCritRequiredTools } from "src/sm_client/app/common/dataservice/domain/ipCritRequiredTools.model";
-import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
-import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
-import { IpCommCritWithText } from "src/sm_client/app/common/dataservice/dto/ipCommCritWithText.model";
+import { IpCommCrit } from "../../../common/dataservice/domain/ipCommCrit.model";
+import { IpCritRequiredTools } from "../../../common/dataservice/domain/ipCritRequiredTools.model";
+import { IpSetup } from "../../../common/dataservice/domain/ipSetup.model";
+import { CustomElementDTO } from "../../../common/dataservice/dto/customElementDTO.model";
+import { IpCommCritWithText } from "../../../common/dataservice/dto/ipCommCritWithText.model";
 import { EventQueueService } from "../../../appEvent/event.queue.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 

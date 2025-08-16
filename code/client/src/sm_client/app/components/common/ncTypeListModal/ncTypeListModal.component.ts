@@ -3,16 +3,16 @@ import $log from 'hlog';
 import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from "@angular/core";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../enums-angular";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { NcTypeExtDTO } from "../../../common/dataservice/dto/ncTypeExtDTO.model";
+import { listNullOrEmpty } from '../../../utils/listUtils';
+import { NcTypeRequestDTO } from '../../../common/dataservice/dto/ncTypeRequestDTO.model';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
 
 @Component({
     selector: "tip-nc-type-list-modal",

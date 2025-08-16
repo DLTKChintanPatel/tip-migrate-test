@@ -1,8 +1,8 @@
 import { HiddenEvent, ShownEvent } from "devextreme/ui/popup";
 import { GridComponent } from "../../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../../../tipBasicComponents/grid/grid.types";
-import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
-import { calculateTimeDifferenceInSeconds } from "src/sm_client/app/utils/dateUtils";
+import { removeNegativeTabIndexFromExistingModals } from '../../../../../utils/htmlComponentUtils';
+import { calculateTimeDifferenceInSeconds } from "../../../../../utils/dateUtils";
 import { GridHelper } from "../../../../tipBasicComponents/grid/gridHelper.util";
 import { Enums } from "../../../enums-angular";
 

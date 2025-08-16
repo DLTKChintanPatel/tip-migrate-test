@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {ImSetupDomain} from '../imSetup.domain';
 import {ImSetupCommonController} from "../imSetupCommon.controller";
 import {GtLocationRequestDTO} from "../../../../common/dataservice/dto/gtLocationRequestDTO.model";

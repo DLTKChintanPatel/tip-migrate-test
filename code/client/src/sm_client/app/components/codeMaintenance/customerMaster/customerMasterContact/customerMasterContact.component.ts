@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -16,7 +16,7 @@ import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import $log from "hlog";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { listNullOrEmpty } from '../../../../utils/listUtils';
 
 @Component({
     selector: 'customer-master-contact',

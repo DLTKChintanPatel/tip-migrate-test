@@ -1,12 +1,12 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { WorkInstructionQueryService } from "./workInstructionQuery.service";
 import $log from 'hlog';
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { dateToFrmtDate } from "../../../utils/dateUtils";
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
@@ -30,10 +30,10 @@ import { FindFormWarehouseResponseDTO } from "../../../common/dataservice/dto/fi
 import { showModal } from "../../../utils/htmlComponentUtils";
 import { InfoDrillDownType } from "../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { triStateCheckBoxToggled } from "../../../utils/dxUtils/dxCheckboxUtils";
 import lodash from 'lodash';
 import { map } from "rxjs/operators";
-import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
+import { GWarehouse } from "../../../common/dataservice/domain/gWarehouse.model";
 
 
 @Component({

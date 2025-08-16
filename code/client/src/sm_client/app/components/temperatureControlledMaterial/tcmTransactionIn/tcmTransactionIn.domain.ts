@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
-import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
-import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
+import { GtLocationResponseDTO } from '../../../common/dataservice/dto/gtLocationResponseDTO.model';
+import { SupplierRestrictionObj } from '../../../types/tipBasicTypes';
 
 @Injectable({
     providedIn: 'root'

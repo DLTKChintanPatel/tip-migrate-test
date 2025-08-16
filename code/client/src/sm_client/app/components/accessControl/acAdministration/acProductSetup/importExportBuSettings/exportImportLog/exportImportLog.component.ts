@@ -3,19 +3,19 @@
 
 import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import CustomStore from "devextreme/data/custom_store";
-import { BaseCursorRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseCursorRequestDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
+import { BaseCursorRequestDTO } from "../../../../../../common/dataservice/dto/baseCursorRequestDTO.model";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from "../../../../../tipBasicComponents/grid/grid.types";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import { showModal } from '../../../../../../utils/htmlComponentUtils';
+import { firstValueFrom } from "../../../../../../utils/observableUtils";
+import { getVariMessage } from "../../../../../../utils/tipUtils";
 import { ImportExportBuSettingsDomain } from "../importExportBuSettings.domain";
 import { ImportExportBuSettingsService } from "../importExportbuSettings.service";
 import { ExportImportLogService } from "./exportImportLog.service";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "../../../../../tipBasicComponents/grid/gridHelper.util";
 
 const ModalId = "exportImportLogModal";
 @Component({

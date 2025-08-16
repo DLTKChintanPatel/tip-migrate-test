@@ -1,15 +1,15 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { Correct } from "src/sm_client/app/common/dataservice/domain/correct.model";
-import { CaCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/caCreateOrUpdateRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { Correct } from "../../../common/dataservice/domain/correct.model";
+import { CaCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/caCreateOrUpdateRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { StandardTextListRequestDTO } from "../../../common/dataservice/dto/standardTextListRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { Observable } from "rxjs";
-import { StandardTextListResponseDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListResponseDTO.model";
+import { StandardTextListResponseDTO } from "../../../common/dataservice/dto/standardTextListResponseDTO.model";
 
 @Injectable({
     providedIn: "root"

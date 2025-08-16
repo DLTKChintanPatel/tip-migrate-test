@@ -1,16 +1,16 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { WhyPopUpAuditService } from "./5whyAuditTrail.service";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { showModal } from '../../utils/htmlComponentUtils';
+import { Get5WhyPopupRequestDTO } from "../../common/dataservice/dto/get5WhyPopupRequestDTO.model";
+import { isNullOrEmpty } from '../../utils/objectUtils';
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import lodash from "lodash";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 
 @Component({
     selector: 'tip-5why-audit-trail',

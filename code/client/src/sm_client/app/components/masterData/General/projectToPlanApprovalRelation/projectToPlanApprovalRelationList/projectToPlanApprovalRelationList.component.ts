@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { ProjectToPlanApprovalRelationListService } from './projectToPlanApprovalRelationList.service';
 import {ProjectToPlanApprovalRelationDomain, ProjectToPlanApprovalRelationDomainEventTypes} from '../projectToPlanApprovalRelation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -12,7 +12,7 @@ import {GenericCodeMaintenanceUtils} from "../../../../codeMaintenance/genericCo
 import {CodeMaintenanceGridInfo} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../common/enums-angular";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
-import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
+import { GProject } from '../../../../../common/dataservice/domain/gProject.model';
 
 @Component({
 	selector: 'project-to-plan-approval-relation-list',

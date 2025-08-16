@@ -1,7 +1,7 @@
 // LINT_TAG 6C1C8C25D54D0118574C2DF1CF0ADE8597FF4323E64598396A1D61A5F9DE5F9F
 'use strict';
 import BaseComponentController from "../../baseComponent.controller";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { ProductSubgroupDomain } from "./productSubgroup.domain";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";

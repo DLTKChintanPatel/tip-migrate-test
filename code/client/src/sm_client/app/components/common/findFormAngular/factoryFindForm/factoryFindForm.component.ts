@@ -7,8 +7,8 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GFactoryCode } from 'src/sm_client/app/common/dataservice/domain/gFactoryCode.model';
-import { FindFormFactoryCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormFactoryCodeRequestDTO.model';
+import { GFactoryCode } from '../../../../common/dataservice/domain/gFactoryCode.model';
+import { FindFormFactoryCodeRequestDTO } from '../../../../common/dataservice/dto/findFormFactoryCodeRequestDTO.model';
 
 @Component({
   selector: 'tip-factory-find-form',

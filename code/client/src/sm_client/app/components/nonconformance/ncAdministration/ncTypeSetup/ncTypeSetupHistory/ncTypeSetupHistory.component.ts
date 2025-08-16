@@ -3,15 +3,15 @@
 
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupHistoryService } from './ncTypeSetupHistory.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { NcTypeHist } from 'src/sm_client/app/common/dataservice/domain/ncTypeHist.model';
-import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { GenericHistory } from 'src/sm_client/app/components/tipTypeParameterComponents/genericHistory/genericHistory.component';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { NcTypeHist } from '../../../../../common/dataservice/domain/ncTypeHist.model';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
+import { GenericHistory } from '../../../../tipTypeParameterComponents/genericHistory/genericHistory.component';
 
 @Component({
 	selector: 'nc-type-setup-history',

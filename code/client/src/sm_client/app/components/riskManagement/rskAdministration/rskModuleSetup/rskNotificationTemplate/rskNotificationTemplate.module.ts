@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { RskNotificationTemplateComponent } from "./rskNotificationTemplate.component";
 import { rskNotificationTemplateState } from "./rskNotificationTemplate.state";
-import { GenericNotificationTemplateModule } from "src/sm_client/app/components/codeMaintenance/genericNotificationTemplate/genenricNotificationTemplate.module";
+import { GenericNotificationTemplateModule } from "../../../../codeMaintenance/genericNotificationTemplate/genenricNotificationTemplate.module";
 import { UIRouterModule } from "@uirouter/angular";
 
 @NgModule({

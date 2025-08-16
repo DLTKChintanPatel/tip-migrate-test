@@ -6,9 +6,9 @@ import { DevExtremeModule } from "devextreme-angular";
 
 import { ChTypeRelProductSubgroupComponent } from './ChTypeRelProductSubgroup.component';
 import { chTypeRelProductSubgroupState } from './ChTypeRelProductSubGroup.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { ProductSubGroupFindFormModule } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.module";
+import { GridModule } from '../../../../../../tipBasicComponents/grid/grid.module';
+import { TipAttributeDirectivesModule } from "../../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { ProductSubGroupFindFormModule } from "../../../../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.module";
 
 @NgModule({
   imports: [

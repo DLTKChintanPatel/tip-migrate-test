@@ -1,9 +1,9 @@
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { EventQueueService } from "../../../appEvent/event.queue.service";
 import { TipPaginatedGridRowMetaData, TipPaginatedGridStateInfo } from "./grid.types";
 import lodash from 'lodash';
-import { isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from '../../../utils/objectUtils';
 import { GridComponent } from "./grid.component";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { listNullOrEmpty } from '../../../utils/listUtils';
 
 export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<EventType, any> {
 	isPivotGridUpdated?: boolean;

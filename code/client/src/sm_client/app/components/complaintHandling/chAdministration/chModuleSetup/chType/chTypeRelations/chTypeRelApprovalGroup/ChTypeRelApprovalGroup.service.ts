@@ -3,14 +3,14 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { ChTypeToApprovalGroupDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToApprovalGroupDeleteRequestDTO.model';
-import { ChTypeToApprovalGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToApprovalGroupListRequestDTO.model';
-import { ChTypeToApprovalGroupListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToApprovalGroupListResponseDTO.model';
-import { ChTypeToApprovalGroupSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToApprovalGroupSaveUpdateRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
+import { AngularDataService } from '../../../../../../../common/dataservice/angularDataService.service';
+import { BaseDTO } from '../../../../../../../common/dataservice/dto/baseDTO.model';
+import { ChTypeToApprovalGroupDeleteRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToApprovalGroupDeleteRequestDTO.model';
+import { ChTypeToApprovalGroupListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToApprovalGroupListRequestDTO.model';
+import { ChTypeToApprovalGroupListResponseDTO } from '../../../../../../../common/dataservice/dto/chTypeToApprovalGroupListResponseDTO.model';
+import { ChTypeToApprovalGroupSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToApprovalGroupSaveUpdateRequestDTO.model';
+import { TipGridColumn } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
     providedIn: 'root',

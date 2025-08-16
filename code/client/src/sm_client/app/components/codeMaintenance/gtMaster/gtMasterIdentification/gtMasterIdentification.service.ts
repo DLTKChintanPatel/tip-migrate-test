@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GtCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCategoryRequestDTO.model";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { GtCategoryRequestDTO } from "../../../../common/dataservice/dto/gtCategoryRequestDTO.model";
+import { ItemMasterRequestDTO } from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
+import { MemoRequestDTO } from "../../../../common/dataservice/dto/memoRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'

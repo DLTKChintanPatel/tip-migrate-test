@@ -11,7 +11,7 @@ import { prepareCheckboxParams, triStateCheckBoxToggled } from "../../../../util
 import { GProject } from "../../../../common/dataservice/domain/gProject.model";
 import {FindFormProjectListRequestDTO} from "../../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
 import CustomStore from 'devextreme/data/custom_store';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 
 @Component({
   selector: 'tip-project-find-form',

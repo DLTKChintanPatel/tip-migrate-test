@@ -1,17 +1,17 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { AuditScheduleCalendarReportCommonController } from "./auditScheduleCalendarReportCommon.controller";
 import { AuditScheduleCalendarReportDomain } from "./auditScheduleCalendarReport.domain";
 import { AuditScheduleCalendarReportService } from "./auditScheduleCalendarReport.service";
-import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
+import { AmType } from "../../../common/dataservice/domain/amType.model";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { AmTypeToCommCritAuditListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToCommCritAuditListRequestDTO.model";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import { AmTypeToCommCritAuditListRequestDTO } from "../../../common/dataservice/dto/amTypeToCommCritAuditListRequestDTO.model";
+import { dateToFrmtDate } from "../../../utils/dateUtils";
+import { SupplierNameRequestDTO } from "../../../common/dataservice/dto/supplierNameRequestDTO.model";
 
 import { FactoryFindFormComponent } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
 import { LocationFindFormComponent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";

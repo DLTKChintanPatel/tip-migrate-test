@@ -3,14 +3,14 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { ChTypeToProductSubgroupDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProductSubgroupDeleteRequestDTO.model';
-import { ChTypeToProductSubgroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProductSubgroupListRequestDTO.model';
-import { ChTypeToProductSubgroupListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProductSubgroupListResponseDTO.model';
-import { ChTypeToProductSubgroupSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProductSubgroupSaveUpdateRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
+import { AngularDataService } from '../../../../../../../common/dataservice/angularDataService.service';
+import { BaseDTO } from '../../../../../../../common/dataservice/dto/baseDTO.model';
+import { ChTypeToProductSubgroupDeleteRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProductSubgroupDeleteRequestDTO.model';
+import { ChTypeToProductSubgroupListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProductSubgroupListRequestDTO.model';
+import { ChTypeToProductSubgroupListResponseDTO } from '../../../../../../../common/dataservice/dto/chTypeToProductSubgroupListResponseDTO.model';
+import { ChTypeToProductSubgroupSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProductSubgroupSaveUpdateRequestDTO.model';
+import { TipGridColumn } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
     providedIn: 'root',

@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ActiveDirectoryConnectionTestReqDTO } from "src/sm_client/app/common/dataservice/dto/activeDirectoryConnectionTestReqDTO.model";
-import { ActiveDirectoryStgTableMapReqDTO } from "src/sm_client/app/common/dataservice/dto/activeDirectoryStgTableMapReqDTO.model";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { ActiveDirectoryConnectionTestReqDTO } from "../../../common/dataservice/dto/activeDirectoryConnectionTestReqDTO.model";
+import { ActiveDirectoryStgTableMapReqDTO } from "../../../common/dataservice/dto/activeDirectoryStgTableMapReqDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 

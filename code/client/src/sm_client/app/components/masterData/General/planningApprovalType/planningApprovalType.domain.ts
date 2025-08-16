@@ -2,8 +2,8 @@
 'use strict';
 
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { GPlanningApprovalType } from "src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model";
+import { EventQueueService } from "../../../../appEvent/event.queue.service";
+import { GPlanningApprovalType } from "../../../../common/dataservice/domain/gPlanningApprovalType.model";
 
 interface QueryModel {
     active: boolean,

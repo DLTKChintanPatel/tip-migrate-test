@@ -1,11 +1,11 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { AssetFamilyFindFormComponent } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
@@ -15,26 +15,26 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBa
 import { IpCommonCriteriaController } from "../ipCommonCriteriaController";
 import { IpCommonCriteriaDetailService } from "./ipCommonCriteriaDetail.service";
 import $log from 'hlog'
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { IpCommonCriteriaDomain } from "../ipCommonCriteria.domain";
 import { IpCommonCriteriaService } from "../ipCommonCriteria.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
-import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
-import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
-import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";
-import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/GSampleLevels.model";
-import { IpCommCritHist } from "src/sm_client/app/common/dataservice/domain/ipCommCritHist.model";
+import { GInspSkillLevel } from "../../../../common/dataservice/domain/gInspSkillLevel.model";
+import { GClassCode } from "../../../../common/dataservice/domain/gClassCode.model";
+import { GDefectLocation } from "../../../../common/dataservice/domain/gDefectLocation.model";
+import { GSamplePlans } from "../../../../common/dataservice/domain/GSamplePlans.model";
+import { GSampleLevels } from "../../../../common/dataservice/domain/GSampleLevels.model";
+import { IpCommCritHist } from "../../../../common/dataservice/domain/ipCommCritHist.model";
 import dxHtmlEditor from "devextreme/ui/html_editor";
-import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
+import { GtToolFamilyResponseDTO } from "../../../../common/dataservice/dto/gtToolFamilyResponseDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { CommonCriteriaValidationInterface } from "src/sm_client/app/interfaces/commonCriteriaValidation.interface";
-import { ExtendedIpCommCrit } from "src/sm_client/app/common/dataservice/domain/ipCommCrit.model";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { dateToFrmtDate } from "../../../../utils/dateUtils";
+import { CommonCriteriaValidationInterface } from "../../../../interfaces/commonCriteriaValidation.interface";
+import { ExtendedIpCommCrit } from "../../../../common/dataservice/domain/ipCommCrit.model";
+import { listNullOrEmpty } from '../../../../utils/listUtils';
+import { isNullOrEmptyString } from '../../../../utils/objectUtils';
 
 
 

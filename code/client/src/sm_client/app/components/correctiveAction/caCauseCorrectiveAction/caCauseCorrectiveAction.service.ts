@@ -1,13 +1,13 @@
 // LINT_TAG D9839E283AF929DA47068A0FF75B736AA8FB4ADB0E4B60ADC806E4E6AC6831A2
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CalineCaCoListDTO } from "src/sm_client/app/common/dataservice/dto/calineCaCoListDTO.model";
-import { CaTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/caTaskPlanUpdateDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { CalineCaCoListDTO } from "../../../common/dataservice/dto/calineCaCoListDTO.model";
+import { CaTaskPlanUpdateDTO } from "../../../common/dataservice/dto/caTaskPlanUpdateDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { StandardTextListRequestDTO } from "../../../common/dataservice/dto/standardTextListRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

@@ -7,7 +7,7 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AssetLimitationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/AssetLimitationResponseDTO.model';
+import { AssetLimitationResponseDTO } from '../../../../common/dataservice/dto/AssetLimitationResponseDTO.model';
 
 @Component({
   selector: 'tip-asset-limitation-find-form',

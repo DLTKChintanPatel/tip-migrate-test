@@ -1,14 +1,14 @@
 import DataSource from "devextreme/data/data_source";
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { firstValueFrom } from '../../../utils/observableUtils';
 import BaseComponentController from "../../baseComponent.controller";
 import { TraceableBOMDomain } from "./traceableBOM.domain";
 import { TraceableBOMService } from "./traceableBOM.service";
-import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpper.model";
-import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
-import { TcBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMRequestDTO.model";
-import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { SnBomUpper } from '../../../common/dataservice/domain/snBomUpper.model';
+import { SnBomLower } from '../../../common/dataservice/domain/snBomLower.model';
+import { TcBOMRequestDTO } from '../../../common/dataservice/dto/tcBOMRequestDTO.model';
+import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
 
 
 

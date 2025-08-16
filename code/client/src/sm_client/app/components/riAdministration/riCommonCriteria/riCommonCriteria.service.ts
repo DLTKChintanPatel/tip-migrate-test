@@ -2,12 +2,12 @@ import { TipGridColumn } from './../../tipBasicComponents/grid/grid.types';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from './../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
-import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
-import { ValidatePermissionToDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
-import { SaveDeleteRiCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiCommonCritRequestDTO.model';
-import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
+import { BusinessUnitOnlyRequestDTO } from '../../../common/dataservice/dto/businessUnitOnlyRequestDTO.model';
+import { ValidatePermissionToDeleteRequestDTO } from '../../../common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
+import { SaveDeleteRiCommonCritRequestDTO } from '../../../common/dataservice/dto/saveDeleteRiCommonCritRequestDTO.model';
+import { RiCriteriaReqToolListRequestDTO } from '../../../common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
+import { CustomElementGetRequestDTO } from '../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { RiCommonCritQueryRequestDTO } from '../../../common/dataservice/dto/riCommonCritQueryRequestDTO.model';
 
 @Injectable({
     providedIn: "root"

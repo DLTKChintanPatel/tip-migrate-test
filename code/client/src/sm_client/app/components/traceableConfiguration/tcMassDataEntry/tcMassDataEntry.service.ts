@@ -1,11 +1,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
-import { TcFilterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcFilterRequestDTO.model';
-import { TraceableConfigurationUpdateLowerLevelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationUpdateLowerLevelRequestDTO.model';
-import { TraceableIndenturedViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedViewRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { TcFilterRequestDTO } from '../../../common/dataservice/dto/tcFilterRequestDTO.model';
+import { TraceableConfigurationUpdateLowerLevelRequestDTO } from '../../../common/dataservice/dto/traceableConfigurationUpdateLowerLevelRequestDTO.model';
+import { TraceableIndenturedViewRequestDTO } from '../../../common/dataservice/dto/traceableIndenturedViewRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 @Injectable({
     providedIn: 'root' 

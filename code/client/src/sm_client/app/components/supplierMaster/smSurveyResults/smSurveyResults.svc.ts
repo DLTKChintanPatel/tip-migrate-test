@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { FindFormSurveyApprovalListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSurveyApprovalListRequestDTO.model";
-import { VendorSurveyCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyCreateOrUpdateRequestDTO.model";
-import { VendorSurveyRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { FindFormSurveyApprovalListRequestDTO } from "../../../common/dataservice/dto/findFormSurveyApprovalListRequestDTO.model";
+import { VendorSurveyCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/vendorSurveyCreateOrUpdateRequestDTO.model";
+import { VendorSurveyRequestDTO } from "../../../common/dataservice/dto/vendorSurveyRequestDTO.model";
 
 
 @Injectable({

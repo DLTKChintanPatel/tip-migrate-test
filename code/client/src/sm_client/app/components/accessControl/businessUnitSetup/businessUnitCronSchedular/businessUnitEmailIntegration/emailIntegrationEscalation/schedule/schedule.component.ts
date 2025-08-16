@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { UpdateAgentStatusViewRequestDTO } from "../../../../../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LazyLoadedChildHelper } from "../../../../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../../../../sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../../businessUnitEmailIntegration.domain";
 import { EmailIntegrationEscalationService } from "../emailIntegrationEscalation.service";

@@ -1,18 +1,18 @@
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
-import { BaseSupplierRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model';
-import { CapabilityCodesListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/capabilityCodesListResponseDTO.model';
-import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
-import { ProcessCapabilityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processCapabilityUpdateRequestDTO.model';
-import { ProcessCapabilityUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/processCapabilityUpdateResponseDTO.model';
-import { ProcessCodeListDTO } from 'src/sm_client/app/common/dataservice/dto/processCodeListDTO.model';
-import { SupplierProcessCapabilityListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierProcessCapabilityListResponseDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from '../../../common/dataservice/dto/memoResponseDTO.model';
+import { BaseSupplierRequestDTO } from '../../../common/dataservice/dto/baseSupplierRequestDTO.model';
+import { CapabilityCodesListResponseDTO } from '../../../common/dataservice/dto/capabilityCodesListResponseDTO.model';
+import { CodeRequestDTO } from '../../../common/dataservice/dto/codeRequestDTO.model';
+import { ProcessCapabilityUpdateRequestDTO } from '../../../common/dataservice/dto/processCapabilityUpdateRequestDTO.model';
+import { ProcessCapabilityUpdateResponseDTO } from '../../../common/dataservice/dto/processCapabilityUpdateResponseDTO.model';
+import { ProcessCodeListDTO } from '../../../common/dataservice/dto/processCodeListDTO.model';
+import { SupplierProcessCapabilityListResponseDTO } from '../../../common/dataservice/dto/supplierProcessCapabilityListResponseDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { SrPCodeStatus } from 'src/sm_client/app/common/dataservice/domain/srPCodeStatus.model';
+import { SrPCodeStatus } from '../../../common/dataservice/domain/srPCodeStatus.model';
 
 @Injectable({
     providedIn: 'root',

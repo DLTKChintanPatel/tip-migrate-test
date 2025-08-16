@@ -4,10 +4,10 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
-import { SecGrpToGtTypeRelResponseDTO } from "src/sm_client/app/common/dataservice/dto/secGrpToGtTypeRelResponseDTO.model";
-import { TipTreeListColumn } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { SecGrpRelListRequestDTO } from "../../../../../../common/dataservice/dto/secGrpRelListRequestDTO.model";
+import { SecGrpToGtTypeRelResponseDTO } from "../../../../../../common/dataservice/dto/secGrpToGtTypeRelResponseDTO.model";
+import { TipTreeListColumn } from "../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 
 @Injectable({
     providedIn: 'root',

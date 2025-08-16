@@ -5,8 +5,8 @@ import $log from 'hlog';
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridDataSource } from "../../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { CodeMaintenanceDomainInterface } from "../../../interfaces/codeMaintenanceDomain.interface";
 
 export class GenericCodeMaintenanceUtils {
     constructor() {

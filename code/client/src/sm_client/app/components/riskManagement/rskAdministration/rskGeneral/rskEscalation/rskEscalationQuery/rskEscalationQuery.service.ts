@@ -3,8 +3,8 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { RskListForEscRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskListForEscRequestDTO.model';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { RskListForEscRequestDTO } from '../../../../../../common/dataservice/dto/rskListForEscRequestDTO.model';
+import { BaseRequestDTO } from '../../../../../../common/dataservice/dto/baseRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

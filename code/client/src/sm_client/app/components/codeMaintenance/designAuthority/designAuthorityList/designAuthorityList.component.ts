@@ -5,8 +5,8 @@ import { UIRouter } from "@uirouter/angular";
 import $log from 'hlog';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
 import { DesignAuthorityListService } from './designAuthorityList.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityDomain } from '../designAuthority.domain';
 import { GridComponent, gridDoubleClick } from './../../../tipBasicComponents/grid/grid.component';
@@ -14,7 +14,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import DevExpress from 'devextreme';
-import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
+import { GDesignAuthority } from '../../../../common/dataservice/domain/gDesignAuthority.model';
 
 @Component({
     selector: 'design-authority-list',

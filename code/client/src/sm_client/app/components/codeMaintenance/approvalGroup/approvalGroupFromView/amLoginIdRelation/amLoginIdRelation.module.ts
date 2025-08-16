@@ -6,9 +6,9 @@ import { DevExtremeModule, DxTextBoxModule } from "devextreme-angular";
 
 import { AmLoginIdRelationComponent } from './amLoginIdRelation.component';
 import { amLoginIdRelationState } from './amLoginIdRelation.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { GridModule } from '../../../../tipBasicComponents/grid/grid.module';
+import { LoginIdFindFormModule } from "../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { TipInfoDrilldownModule } from "../../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule({
   imports: [

@@ -2,11 +2,11 @@
 import { Injectable } from '@angular/core';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { BidCalculatorRating } from 'src/sm_client/app/common/dataservice/domain/bidCalculatorRating.model';
-import { BidCalculatorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/bidCalculatorRequestDTO.model';
-import { GItemMasterPartInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gItemMasterPartInfoRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { BidCalculatorRating } from '../../../common/dataservice/domain/bidCalculatorRating.model';
+import { BidCalculatorRequestDTO } from '../../../common/dataservice/dto/bidCalculatorRequestDTO.model';
+import { GItemMasterPartInfoRequestDTO } from '../../../common/dataservice/dto/gItemMasterPartInfoRequestDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

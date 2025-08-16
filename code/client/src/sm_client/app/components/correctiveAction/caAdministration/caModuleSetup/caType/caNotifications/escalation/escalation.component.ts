@@ -3,13 +3,13 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { NotificationTemplateFindFormComponent } from '../../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
 import CaTypeCommonController from '../../caTypeCommonController';
 import { CaEscalationService } from './escalation.service';
-import { convertToNonnegativeInteger } from 'src/sm_client/app/utils/numberUtils';
+import { convertToNonnegativeInteger } from '../../../../../../../utils/numberUtils';
 
 @Component({
 	selector: 'escalation',

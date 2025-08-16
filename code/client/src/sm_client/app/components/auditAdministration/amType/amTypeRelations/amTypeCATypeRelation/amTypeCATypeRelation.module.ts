@@ -6,7 +6,7 @@ import { DevExtremeModule } from "devextreme-angular";
 
 import { AmTypeCATypeRelationComponent } from './amTypeCATypeRelation.component';
 import { amTypeCATypeRelationState } from './amTypeCATypeRelation.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { GridModule } from '../../../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
   imports: [

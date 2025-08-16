@@ -2,26 +2,26 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TmClassSchedulingService } from './tmClassScheduling.service';
 import { TmClassSchedulingDomain } from './tmClassScheduling.domain';
 import { TmClassSchedulingCommonController } from './tmClassSchedulingCommon.controller';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { BaseRequestDTO } from '../../../../common/dataservice/dto/baseRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TmTrainingClassHist } from 'src/sm_client/app/common/dataservice/domain/tmTrainingClassHist.model';
+import { showModal } from '../../../../utils/htmlComponentUtils';
+import { TmTrainingClassHist } from '../../../../common/dataservice/domain/tmTrainingClassHist.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { TmClassHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassHistRequestDTO.model';
-import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
-import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
+import { TmClassHistRequestDTO } from '../../../../common/dataservice/dto/tmClassHistRequestDTO.model';
+import { TmClassScheduleDTO } from '../../../../common/dataservice/dto/tmClassScheduleDTO.model';
+import { SaveClassSchedulingRequestDTO } from '../../../../common/dataservice/dto/saveClassSchedulingRequestDTO.model';
 import { Properties } from 'devextreme/ui/html_editor';
-import { TmParametersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmParametersRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { TmPersonnelMasterQueryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterQueryListRequestDTO.model';
+import { TmParametersRequestDTO } from '../../../../common/dataservice/dto/tmParametersRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { TmPersonnelMasterQueryListRequestDTO } from '../../../../common/dataservice/dto/tmPersonnelMasterQueryListRequestDTO.model';
 
 @Component({
     selector: 'tm-class-scheduling',

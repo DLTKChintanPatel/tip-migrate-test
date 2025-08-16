@@ -2,27 +2,27 @@
 
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { DmTypeCommonController } from "./dmTypeCommon.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { DmTypeDomain, ExtendedDmType } from "./dmType.domain";
 import { DmTypeService } from "./dmType.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { getAdditionalDmWhereUsedData, getVariMessage } from "src/sm_client/app/utils/tipUtils";
+import { dateToFrmtDate } from "../../../utils/dateUtils";
+import { getAdditionalDmWhereUsedData, getVariMessage } from "../../../utils/tipUtils";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
-import { DmTypeHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeHistoryRequestDTO.model";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { DmTypeHistoryRequestDTO } from "../../../common/dataservice/dto/dmTypeHistoryRequestDTO.model";
+import { listNullOrEmpty } from '../../../utils/listUtils';
 import $log from 'hlog';
-import { DmTypePageHeaderRequestDTO } from "src/sm_client/app/common/dataservice/domain/dmTypePageHeaderRequestDTO.model";
-import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
-import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
+import { DmTypePageHeaderRequestDTO } from "../../../common/dataservice/domain/dmTypePageHeaderRequestDTO.model";
+import { LocalizationServiceType } from "../../../common/localizationService/localizationService.type";
+import { LocalizationService } from "../../../common/localizationService/localizationService";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { DmTypeHist } from "src/sm_client/app/common/dataservice/domain/dmTypeHist.model";
-import { DmTypeExt } from "src/sm_client/app/common/dataservice/domain/dmTypeExt.model";
-import { DmTypeExtHist } from "src/sm_client/app/common/dataservice/domain/dmTypeExtHist.model";
-import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
-import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { DmTypeHist } from "../../../common/dataservice/domain/dmTypeHist.model";
+import { DmTypeExt } from "../../../common/dataservice/domain/dmTypeExt.model";
+import { DmTypeExtHist } from "../../../common/dataservice/domain/dmTypeExtHist.model";
+import { isNullOrEmptyZeroAsNotNull } from '../../../utils/objectUtils';
+import { NcBaseDTO } from "../../../common/dataservice/dto/ncBaseDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
 @Component({
 	selector: 'dm-type',
     templateUrl: './dmType.html'

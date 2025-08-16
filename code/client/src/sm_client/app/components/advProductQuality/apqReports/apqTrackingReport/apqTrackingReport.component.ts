@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { UIRouter } from "@uirouter/core";
 import { ApqTrackingReportService } from "./apqTrackingReport.service";
 import { ApqReportsDomain } from "../apqReports.domain";
@@ -8,9 +8,9 @@ import {ApqReportsService} from "../apqReports.service";
 import lodash from "lodash";
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import {TipDownloadFileComponent} from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
-import {dateToFrmtDate} from "src/sm_client/app/utils/dateUtils";
-import { ApqTrackingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTrackingReportRequestDTO.model';
-import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import {dateToFrmtDate} from "../../../../utils/dateUtils";
+import { ApqTrackingReportRequestDTO } from '../../../../common/dataservice/dto/apqTrackingReportRequestDTO.model';
+import {isNullOrEmpty} from '../../../../utils/objectUtils';
 
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
@@ -59,7 +59,7 @@ import {AssigneeRecordDataDTO} from "../../../../common/dataservice/dto/assignee
 import {GModelNumber} from "../../../../common/dataservice/domain/gModelNumber.model";
 import {LoginIdFindFormComponent} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import {RiskAssessmentLevelListRequestDTO} from "../../../../common/dataservice/dto/riskAssessmentLevelListRequestDTO.model";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import { ItemMasterRequestDTO } from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
 
 @Component({
     selector: 'apq-tracking-report',

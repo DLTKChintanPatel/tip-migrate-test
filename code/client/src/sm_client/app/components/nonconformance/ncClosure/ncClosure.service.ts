@@ -1,21 +1,21 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
-import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { NcCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCustomDataGetRequestDTO.model";
-import { NcCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCustomDataSaveRequestDTO.model";
-import { NclineClsListDTO } from "src/sm_client/app/common/dataservice/dto/nclineClsListDTO.model";
-import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
-import { NcSerialClsListDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialClsListDTO.model";
-import { NcSerialCreateDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialCreateDTO.model";
-import { ReassignNcRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignNcRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { ApprovalGroupRequestDTO } from "../../../common/dataservice/dto/approvalGroupRequestDTO.model";
+import { CustomElementGetRequestDTO } from "../../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { NcCustomDataGetRequestDTO } from "../../../common/dataservice/dto/ncCustomDataGetRequestDTO.model";
+import { NcCustomDataSaveRequestDTO } from "../../../common/dataservice/dto/ncCustomDataSaveRequestDTO.model";
+import { NclineClsListDTO } from "../../../common/dataservice/dto/nclineClsListDTO.model";
+import { NcProcessToNextStatusRequestDTO } from "../../../common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
+import { NcSerialClsListDTO } from "../../../common/dataservice/dto/ncSerialClsListDTO.model";
+import { NcSerialCreateDTO } from "../../../common/dataservice/dto/ncSerialCreateDTO.model";
+import { ReassignNcRequestDTO } from "../../../common/dataservice/dto/reassignNcRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { UserSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model";
-import { UserSettingsResponseDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsResponseDTO.model";
+import { UserSettingsRequestDTO } from "../../../common/dataservice/dto/userSettingsRequestDTO.model";
+import { UserSettingsResponseDTO } from "../../../common/dataservice/dto/userSettingsResponseDTO.model";
 import { Observable } from "rxjs";
 
 @Injectable({

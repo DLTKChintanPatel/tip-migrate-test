@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { PartGroupFormViewService } from './partGroupFormView.service';
@@ -9,13 +9,13 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { PartGroup } from 'src/sm_client/app/common/dataservice/domain/partGroup.model';
-import { PartGroupUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupUpdateRequestDTO.model';
+import { PartGroup } from '../../../../common/dataservice/domain/partGroup.model';
+import { PartGroupUpdateRequestDTO } from '../../../../common/dataservice/dto/partGroupUpdateRequestDTO.model';
 import lodash from 'lodash';
-import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupDTO.model';
-import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
+import { PartGroupDTO } from '../../../../common/dataservice/dto/partGroupDTO.model';
+import { isNullOrEmptyZeroAsNotNull } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'part-group-form-view',

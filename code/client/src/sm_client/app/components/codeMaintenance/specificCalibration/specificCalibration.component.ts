@@ -5,19 +5,19 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SpecificCalibrationCommonController } from './specificCalibrationCommon.controller';
 import { SpecificCalibrationService } from './specificCalibration.service';
 import { GtCalCriteriaExt, GtCalCriteriaSpecificCalibrationRequestDTOExt, SpecificCalibrationDomain } from './specificCalibration.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
+import { showModal } from '../../../utils/htmlComponentUtils';
+import { GtCalCriteriaSpecificCalibrationRequestDTO } from '../../../common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { StateTransitionInfo } from '../../baseComponent.controller';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { openSpecificCalibrationCopyWizard } from './specificCalibrationCopyWizardModal/specificCalibrationCopyWizardModal.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
+import { isNullOrEmptyZeroAsNotNull } from '../../../utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
+import { listNullOrEmpty } from '../../../utils/listUtils';
 
 @Component({
     selector: 'specific-calibration',

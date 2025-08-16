@@ -2,14 +2,14 @@ import { Component, Input, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
-import { ApqTaskPlan } from 'src/sm_client/app/common/dataservice/domain/apqTaskPlan.model';
-import { LabelValuePairDTO } from 'src/sm_client/app/common/dataservice/dto/labelValuePairDTO.model';
-import { Enums } from 'src/sm_client/app/components/common/enums-angular';
-import { TipGanttComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-gantt/tip-gantt.component';
-import { TipGanttConfig, TipGanttStripLines, TipGanttTask } from 'src/sm_client/app/components/tipBasicComponents/tip-gantt/tip-gantt.types';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { ApqTaskPlan } from '../../../../../common/dataservice/domain/apqTaskPlan.model';
+import { LabelValuePairDTO } from '../../../../../common/dataservice/dto/labelValuePairDTO.model';
+import { Enums } from '../../../../common/enums-angular';
+import { TipGanttComponent } from '../../../../tipBasicComponents/tip-gantt/tip-gantt.component';
+import { TipGanttConfig, TipGanttStripLines, TipGanttTask } from '../../../../tipBasicComponents/tip-gantt/tip-gantt.types';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
 import { ApqProcessHeaderInfo } from '../../../advProductQuality.domain';
 
 export interface ApqGanttTask extends TipGanttTask {

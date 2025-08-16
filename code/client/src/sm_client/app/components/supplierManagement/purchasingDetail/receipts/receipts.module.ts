@@ -3,7 +3,7 @@ import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { receiptsState } from "./receipts.state";
 import { Receipts } from "./receipts.component";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 
 
 @NgModule({

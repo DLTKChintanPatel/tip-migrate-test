@@ -2,21 +2,21 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { RskTypeRelProcessReportService } from './rskTypeRelProcessReport.service';
 import { RskTypeService } from '../../rskType.svc';
 import { RskTypeDomain } from '../../rskType.domain';
 import { RskTypeCommonController } from '../../rskTypeCommon.controller';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RskTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/RskTypeRptTypeRel.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { RskTypeRelProcessReportTypeSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeRelProcessReportTypeSaveUpdateRequestDTO.model';
-import { RskProcessReportTypeRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskProcessReportTypeRelListRequestDTO.model';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
+import { RskTypeRptTypeRel } from '../../../../../../../common/dataservice/domain/RskTypeRptTypeRel.model';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridColumn, TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../../common/enums-angular';
+import { BaseRequestDTO } from '../../../../../../../common/dataservice/dto/baseRequestDTO.model';
+import { RskTypeRelProcessReportTypeSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/rskTypeRelProcessReportTypeSaveUpdateRequestDTO.model';
+import { RskProcessReportTypeRelListRequestDTO } from '../../../../../../../common/dataservice/dto/rskProcessReportTypeRelListRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({

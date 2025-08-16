@@ -1,10 +1,10 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import lodash from "lodash";
-import { GAgentOverwriteSettings } from "src/sm_client/app/common/dataservice/domain/gAgentOverwriteSettings.model";
-import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
-import { GetAgentOverwriteSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsRequestDTO.model";
-import { GetAgentOverwriteSettingsResponseDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsResponseDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { GAgentOverwriteSettings } from "../../../common/dataservice/domain/gAgentOverwriteSettings.model";
+import { AgentInfoDTO } from "../../../common/dataservice/dto/agentInfoDTO.model";
+import { GetAgentOverwriteSettingsRequestDTO } from "../../../common/dataservice/dto/getAgentOverwriteSettingsRequestDTO.model";
+import { GetAgentOverwriteSettingsResponseDTO } from "../../../common/dataservice/dto/getAgentOverwriteSettingsResponseDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";

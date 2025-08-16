@@ -1,14 +1,14 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
-import { RskActionHistoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskActionHistoryListRequestDTO.model';
-import { RskActionHistoryListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskActionHistoryListResponseDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
-import { FindFormDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model';
-import { FindFormDepartmentListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDepartmentListResponseDTO.model';
+import { RskActionHistoryListRequestDTO } from '../../../common/dataservice/dto/rskActionHistoryListRequestDTO.model';
+import { RskActionHistoryListResponseDTO } from '../../../common/dataservice/dto/rskActionHistoryListResponseDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from '../../../common/dataservice/dto/memoResponseDTO.model';
+import { FindFormDepartmentListRequestDTO } from '../../../common/dataservice/dto/findFormDepartmentListRequestDTO.model';
+import { FindFormDepartmentListResponseDTO } from '../../../common/dataservice/dto/findFormDepartmentListResponseDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

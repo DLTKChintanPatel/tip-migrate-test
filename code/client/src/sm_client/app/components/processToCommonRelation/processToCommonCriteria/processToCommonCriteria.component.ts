@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProcessToCommonCriteriaService } from './processToCommonCriteria.service';
@@ -10,18 +10,18 @@ import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../
 import $log from 'hlog';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { IpProcessToCommonCriteriaResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipProcessToCommonCriteriaResponseDTO.model';
+import { IpProcessToCommonCriteriaResponseDTO } from '../../../common/dataservice/dto/ipProcessToCommonCriteriaResponseDTO.model';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { IpProcessToCommonCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipProcessToCommonCriteriaRequestDTO.model';
+import { IpProcessToCommonCriteriaRequestDTO } from '../../../common/dataservice/dto/ipProcessToCommonCriteriaRequestDTO.model';
 import lodash from 'lodash';
-import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCrit.model';
-import { IpProcessToCommonCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipProcessToCommonCriteriaListRequestDTO.model';
-import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
+import { IpCommCrit } from '../../../common/dataservice/domain/ipCommCrit.model';
+import { IpProcessToCommonCriteriaListRequestDTO } from '../../../common/dataservice/dto/ipProcessToCommonCriteriaListRequestDTO.model';
+import { GWarehouse } from '../../../common/dataservice/domain/gWarehouse.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'process-to-common-criteria',

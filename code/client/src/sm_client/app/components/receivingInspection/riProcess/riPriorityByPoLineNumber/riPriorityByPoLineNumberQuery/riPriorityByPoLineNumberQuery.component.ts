@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiPriorityByPoLineNumberQueryService } from './riPriorityByPoLineNumberQuery.service';
@@ -11,8 +11,8 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { RiPriorityListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityListRequestDTO.model';
-import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { RiPriorityListRequestDTO } from '../../../../../common/dataservice/dto/riPriorityListRequestDTO.model';
+import { PoNumberFindFormComponent } from '../../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 
 @Component({
 	selector: 'ri-priority-by-po-line-number-query',

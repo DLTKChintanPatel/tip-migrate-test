@@ -2,21 +2,21 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { FmeTypeRelProcessReportService } from './fmeTypeRelProcessReport.service';
 import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from '../../fmeType.domain';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
 import { FmeTypeCommonController } from '../../fmeTypeCommon.controller';
 import { FmeTypeRptTypeRel } from './../../../../../../../common/dataservice/domain/fmeTypeRptTypeRel.model';
 import { FmeProcessReportTypeRelSaveUpdateRequestDTO } from './../../../../../../../common/dataservice/dto/fmeProcessReportTypeRelSaveUpdateRequestDTO.model';
 import { FmeProcessReportTypeRelListRequestDTO } from './../../../../../../../common/dataservice/dto/fmeProcessReportTypeRelListRequestDTO.model';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { FmeProcessReport } from 'src/sm_client/app/common/dataservice/domain/fmeProcessReport.model';
+import { BaseRequestDTO } from '../../../../../../../common/dataservice/dto/baseRequestDTO.model';
+import { FmeProcessReport } from '../../../../../../../common/dataservice/domain/fmeProcessReport.model';
 
 @Component({
     selector: 'fme-type-rel-process-report',

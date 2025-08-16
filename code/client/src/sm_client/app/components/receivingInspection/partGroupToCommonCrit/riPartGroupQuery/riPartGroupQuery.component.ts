@@ -4,7 +4,7 @@ import {RiPartGroupQueryService} from "./riPartGroupQuery.service";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 import { RiPartGroupQueryRequestDTO } from '../../../../common/dataservice/dto/riPartGroupQueryRequestDTO.model';
 import { MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";

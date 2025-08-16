@@ -1,12 +1,12 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { RiFaiTransactRequestDTO } from "src/sm_client/app/common/dataservice/dto/riFaiTransactRequestDTO.model";
-import { RiFaiSaveUpdateDTO } from "src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { RiFaiTransactRequestDTO } from "../../../common/dataservice/dto/riFaiTransactRequestDTO.model";
+import { RiFaiSaveUpdateDTO } from "../../../common/dataservice/dto/riFaiSaveUpdateDTO.model";
+import { SupplierNameRequestDTO } from "../../../common/dataservice/dto/supplierNameRequestDTO.model";
 import { Observable } from "rxjs";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { ItemMasterResponseDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model";
+import { ItemMasterRequestDTO } from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
+import { ItemMasterResponseDTO } from "../../../common/dataservice/dto/itemMasterResponseDTO.model";
 
 
 @Injectable({
