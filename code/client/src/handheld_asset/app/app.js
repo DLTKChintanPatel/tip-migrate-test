@@ -10,7 +10,7 @@ import $log from 'hlog';
 import Grid from './components/grid/grid';
 
 let appModule = angular.module('app', [
-	'ui.router','ngStorage','ui.bootstrap','grid',
+	'ui.router','ngStorage','grid',
 	Common.name,
 	Components.name
 ])

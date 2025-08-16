@@ -81,16 +81,13 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
 export class AppNgModule {
 
   constructor(private injector: Injector) {
+      setTheme("bs3");
 
       const specInstWithDsComponent = createCustomElement(SpecInstWithDataSegmentsComponent, {injector: this.injector});
       if(!customElements.get("spec-inst-with-ds-element")) {
           customElements.define("spec-inst-with-ds-element", specInstWithDsComponent);
       }
   }
-
-    // constructor(private upgrade: UpgradeModule) {
-    //   setTheme("bs3");
-    // }
 
     // public ngDoBootstrap() {
     //     this.upgrade.bootstrap(document.body, ['app'], {strictDi: false});
