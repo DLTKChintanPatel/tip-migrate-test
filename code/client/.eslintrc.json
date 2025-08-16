@@ -17,6 +17,7 @@
     "node_modules/**/*",
     "product/**/*",
     "scripts/**/*",
+    "dist/**/*",
     "src/environments/*",
     "src/generator/**/*",
     "src/handheld_asset/**/*",
@@ -43,8 +44,7 @@
       ],
       "parserOptions": {
         "project": [
-          "C:\\TIPGit\\16patch\\iframe\\tsconfig.json"
-          // "tsconfig.json"
+          "./tsconfig.json"
         ],
         "createDefaultProgram": true
       },
@@ -53,7 +53,46 @@
         "plugin:@angular-eslint/template/process-inline-templates"
       ],
       "rules": {
-        
+        "@angular-eslint/directive-selector": [
+          "error",
+          {
+            "type": "attribute",
+            "prefix": "",
+            "style": "camelCase"
+          }
+        ],
+        "@angular-eslint/component-selector": [
+          "error",
+          {
+            "type": "element",
+            "prefix": "",
+            "style": "kebab-case"
+          }
+        ],
+        "@angular-eslint/no-empty-lifecycle-method": "off",
+        "@angular-eslint/no-conflicting-lifecycle": "error",
+        "@angular-eslint/no-input-rename": "error",
+        "@angular-eslint/no-output-native": "error",
+        "@angular-eslint/no-output-on-prefix": "error",
+        "@angular-eslint/no-output-rename": "error",
+        "@angular-eslint/use-lifecycle-interface": "error",
+        "@angular-eslint/prefer-inject": "off"
+      }
+    },
+    {
+      "files": [
+        "*.html"
+      ],
+      "extends": [
+        "plugin:@angular-eslint/template/recommended"
+      ],
+      "rules": {
+        "@angular-eslint/template/no-negated-async": "error",
+        "@angular-eslint/template/accessibility-alt-text": "off",
+        "@angular-eslint/template/accessibility-elements-content": "off",
+        "@angular-eslint/template/accessibility-label-has-associated-control": "off",
+        "@angular-eslint/template/click-events-have-key-events": "off",
+        "@angular-eslint/template/mouse-events-have-key-events": "off"
       }
     }
   ]
