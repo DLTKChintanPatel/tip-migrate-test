@@ -9,6 +9,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TcMassDataEntry } from "./tcMassDataEntry.component";
 import { TcMassDataEntryState } from "./tcMassDataEntry.state";
 
@@ -22,6 +23,7 @@ import { TcMassDataEntryState } from "./tcMassDataEntry.state";
     CommonModule,
     GridModule,
     TipUiSortableModule,
+    DragDropModule,
     TipQaUiModule,
     UIRouterModule.forChild({
         states: [

@@ -7,6 +7,7 @@ import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoF
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { CmClosureComponent } from "./cmClosure.component";
 import { cmClosureState } from "./cmClosure.state";
@@ -16,6 +17,7 @@ import { cmClosureState } from "./cmClosure.state";
         CommonModule,
         TipQaUiModule,
         TipUiSortableModule,
+        DragDropModule,
         TipAdminUiDrawerModule,
         TipZoomMemoFormModule,
         TipInfoDrilldownModule,

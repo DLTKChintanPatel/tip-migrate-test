@@ -31,6 +31,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { sfeNcIdentificationState } from "./sfeNcIdentification.state";
 
 
@@ -42,6 +43,7 @@ import { sfeNcIdentificationState } from "./sfeNcIdentification.state";
         TipAdminUiDrawerModule,
         TipQaUiModule,
         TipUiSortableModule,
+    DragDropModule,
         TipInfoDrilldownModule,
         AlternatePartFindFormModule,
         ContractFindFormModule,

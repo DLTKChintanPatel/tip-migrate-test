@@ -4,6 +4,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
@@ -18,6 +19,7 @@ import { apqClosureState } from './apqClosure.state';
     CommonModule,
     TipQaUiModule,
     TipUiSortableModule,
+    DragDropModule,
     TipAdminUiDrawerModule,
     TipZoomMemoFormModule,
     TipInfoDrilldownModule,

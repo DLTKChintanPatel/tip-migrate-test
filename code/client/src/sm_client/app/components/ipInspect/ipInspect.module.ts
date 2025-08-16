@@ -34,6 +34,7 @@ import { IpInspectIdentModule } from "./ipInspectIdent/ipInspectIdent.module";
 import { IpInspectInspectModule } from "./ipInspectInspect/ipInspectInspect.module";
 import { TipQaUiModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipQaUiLabelModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { IpInspectResultModule } from "./ipInspectResult/ipInspectResult.module";
 import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
@@ -88,6 +89,7 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
         IpInspectInspectModule,
         TipQaUiModule,
         TipUiSortableModule,
+    DragDropModule,
         TipQaUiLabelModule,
         IpInspectResultModule,
         TipSfeClockModule,

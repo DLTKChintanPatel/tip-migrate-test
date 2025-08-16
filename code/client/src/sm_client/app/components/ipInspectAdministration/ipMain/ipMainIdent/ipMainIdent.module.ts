@@ -27,6 +27,7 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
 import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipAuditTrailModule } from "../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { IpMainIdentComponent } from "./ipMainIdent.component";
 import { ipMainIdentState } from "./ipMainIdent.state";
@@ -61,6 +62,7 @@ import { LocationFindFormModule } from "../../../common/findFormAngular/location
         TipZoomMemoFormModule,
         TipQaUiModule,
         TipUiSortableModule,
+        DragDropModule,
         TipAuditTrailModule,
         LocationFindFormModule,
         FactoryFindFormModule,

@@ -6,6 +6,7 @@ import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoF
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { FmeProcessingComponent } from "./fmeProcessing.component";
 import { fmeProcessingState } from "./fmeProcessing.state";
@@ -24,6 +25,7 @@ import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigne
         DataSegmentFindFormModule,
         TipAdminUiDrawerModule,
         TipUiSortableModule,
+    DragDropModule,
         TipQaUiModule,
         TipValidationTypeInfoModule,
         TipAttachmentBarModule,

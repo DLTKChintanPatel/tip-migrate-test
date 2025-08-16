@@ -114,7 +114,7 @@
                             <div *ngFor="let element of upperLevelView;let i =index"
                                 class="tip-ui-sortable-item form-group"
                                 [ngClass]="(upperLevelView[i].width == null )? ' col-xs-12 col-sm-6 col-md-4 col-lg-3': 
-                                            upperLevelView[i].width" >
+                                            upperLevelView[i].width" cdkDrag>
                                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
@@ -128,9 +128,9 @@
                             [options]="sortableOptionsLowerLevelView"
                             *ngIf="isFromUIConfig">
                             <div *ngFor="let element of lowerLevelView"
-                                class="tip-ui-sortable-item {{element.width}}"
+                                class="tip-ui-sortable-item {{element.width}}" cdkDrag
                                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null,
-                                'form-group {{element.width}}': element.width != null && element.isVisible}">
+                                'form-group {{element.width}}': element.width != null && element.isVisible}" cdkDrag>
                                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
@@ -180,8 +180,8 @@
                                 [options]="sortableObptions3"
                                 *ngIf="isFromUIConfig || (upperLevelFilterElements && upperLevelFilterElements.length > 0)">
                                 <div *ngFor="let element of upperLevelFilterElements"
-                                    class="tip-ui-sortable-item {{element.width}}"
-                                    [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-4': element.isVisible && element.width == null}" >
+                                    class="tip-ui-sortable-item {{element.width}}" cdkDrag
+                                    [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-4': element.isVisible && element.width == null}"  cdkDrag>>
                                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                                 </div>
                                 <div style="clear: both;"></div>
@@ -210,8 +210,8 @@
                                 [options]="sortableObptions3"
                                 *ngIf="isFromUIConfig || (lowerLevelEntryElements && lowerLevelEntryElements.length > 0)">
                                 <div *ngFor="let element of lowerLevelEntryElements"
-                                    class="tip-ui-sortable-item {{element.width}}"
-                                    [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-4': element.isVisible && element.width == null}" >
+                                    class="tip-ui-sortable-item {{element.width}}" cdkDrag
+                                    [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-4': element.isVisible && element.width == null}"  cdkDrag>>
                                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                                 </div>
                                 <div style="clear: both;"></div>

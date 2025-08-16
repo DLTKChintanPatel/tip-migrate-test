@@ -10,6 +10,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { ChCauseCorrectiveActionComponent } from "./chCauseCorrectiveAction.component";
 import { chCauseCorrectiveActionState } from "./chCauseCorrectiveAction.state";
 
@@ -21,6 +22,7 @@ import { chCauseCorrectiveActionState } from "./chCauseCorrectiveAction.state";
         TipAdminUiDrawerModule,
         TipQaUiModule,
         TipUiSortableModule,
+        DragDropModule,
         TipInfoDrilldownModule,
         TipAttributeDirectivesModule,
         DataSegmentFindFormModule,

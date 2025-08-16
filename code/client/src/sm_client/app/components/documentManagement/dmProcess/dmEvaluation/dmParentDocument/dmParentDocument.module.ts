@@ -26,6 +26,7 @@ import { TipDownloadFileModule } from "../../../../tipBasicComponents/tip-downlo
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipNodeViewModule } from "../../../../tipBasicComponents/tip-node-view/tip-node-view.module";
 import { TipUiSortableModule } from "../../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { LinkedNcCreationPromptModule } from "../../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
 import { FileFormModule } from "../../../../common/findFormAngular/fileForm/fileForm.module"
 
@@ -56,6 +57,7 @@ import { FileFormModule } from "../../../../common/findFormAngular/fileForm/file
     DxTextBoxModule,
     TipNodeViewModule,
     TipUiSortableModule,
+    DragDropModule,
     LinkedNcCreationPromptModule,
     FileFormModule,
     UIRouterModule.forChild({

@@ -32,6 +32,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { NcIdentificationComponent } from "./ncIdentification.component";
 import { ncIdentificationState } from "./ncIdentification.state";
 import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
@@ -49,6 +50,7 @@ import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListMo
         TipAdminUiDrawerModule,
         TipQaUiModule,
         TipUiSortableModule,
+        DragDropModule,
         TipInfoDrilldownModule,
         AlternatePartFindFormModule,
         ContractFindFormModule,

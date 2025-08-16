@@ -23,6 +23,7 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { ChProductComplaintComponent } from "./chProductComplaint.component";
 import { chProductComplaintState } from "./chProductComplaint.state";
 import { Popup5WhyModule } from "../../5WhyPopup/5WhyPopup.module";
@@ -35,6 +36,7 @@ import { Popup5WhyModule } from "../../5WhyPopup/5WhyPopup.module";
         TipAdminUiDrawerModule,
         TipQaUiModule,
         TipUiSortableModule,
+        DragDropModule,
         TipInfoDrilldownModule,
         CustomerFindFormModule,
         DataSegmentFindFormModule,

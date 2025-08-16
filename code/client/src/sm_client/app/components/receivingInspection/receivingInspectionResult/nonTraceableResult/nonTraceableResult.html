@@ -21,7 +21,7 @@
                                 [(list)]="inspectedQuantityView"
                                 [options]="sortableOptionsInspQualityView">
                                 <div *ngFor="let element of inspectedQuantityView"
-                                        class="tip-ui-sortable-item"
+                                        class="tip-ui-sortable-item" cdkDrag>
                                         [ngClass]="{'col-xs-4': element.isVisible}"
                                         >
                                     <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
@@ -40,7 +40,7 @@
                                 [(list)]="quantityView"
                                 [options]="sortableOptionsQualityView">
                                 <div *ngFor="let element of quantityView"
-                                        class="tip-ui-sortable-item"
+                                        class="tip-ui-sortable-item" cdkDrag>
                                         [ngClass]="{'col-xs-4': element.isVisible}"
                                         >
                                     <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
@@ -103,7 +103,7 @@
                         [(list)]="criticalView"
                         [options]="sortableOptionsCriticalView">
                         <div *ngFor="let element of criticalView"
-                                class="tip-ui-sortable-item"
+                                class="tip-ui-sortable-item" cdkDrag>
                                 [ngClass]="{'col-xs-6': element.isVisible}"
                                 >
                             <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>

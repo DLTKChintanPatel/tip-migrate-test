@@ -14,6 +14,7 @@ import { DataManagerModule } from './dataManager/dataManager.module';
 import { BrowserModule } from '@angular/platform-browser';
 import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';
 import { TipUiSortableModule } from '../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 
 @NgModule({
     imports: [ 
@@ -30,6 +31,7 @@ import { TipUiSortableModule } from '../tipBasicComponents/tip-ui-sortable/tip-u
         ChartWizardModule,
         SfeDashboardModule,
         TipUiSortableModule,
+        DragDropModule,
         UIRouterModule.forChild({
             states: [
                 dashboardState
