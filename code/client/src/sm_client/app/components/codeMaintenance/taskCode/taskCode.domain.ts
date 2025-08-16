@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
-import { NcTaskCode } from 'src/sm_client/app/common/dataservice/domain/ncTaskCode.model';
+import { NcTaskCode } from '../../../common/dataservice/domain/ncTaskCode.model';
 import { isNull } from 'lodash';
 export type TaskCodeDomainEventTypes = 'SET_WARNING_MESS'
  | 'RECORD_CHANGED' 

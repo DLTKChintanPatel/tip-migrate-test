@@ -1,5 +1,5 @@
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 
@@ -9,7 +9,7 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import { DefectToFactoryRelationService } from './defectToFactoryRelation.service';
 import { DefectToFactoryRelationDomain } from './defectToFactoryRelation.domain';
 import $log from 'hlog';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
  
 export class DefectToFactoryRelationCommonController extends BaseComponentController {
     defectToFactoryRelationService: DefectToFactoryRelationService;

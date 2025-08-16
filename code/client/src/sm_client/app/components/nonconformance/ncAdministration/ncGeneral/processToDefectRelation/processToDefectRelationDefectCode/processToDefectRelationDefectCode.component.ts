@@ -1,25 +1,25 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProcessToDefectRelationDefectCodeService } from './processToDefectRelationDefectCode.service';
 import { ProcessToDefectRelationDomain } from '../processToDefectRelation.domain';
 import $log from 'hlog';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { ProcessToDefectRelationService } from '../processToDefectRelation.service';
 import { ProcessToDefectRelationCommonController } from '../processToDefectRelationCommon.controller';
-import { ProcessToDefectRelDTO } from 'src/sm_client/app/common/dataservice/dto/processToDefectRelDTO.model';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { ProcessToDefectRelDTO } from '../../../../../../common/dataservice/dto/processToDefectRelDTO.model';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from '../../../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import lodash from 'lodash';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { ProcessDefectRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processDefectRelDeleteRequestDTO.model';
-import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
-import { ProcessDefectRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processDefectRelSaveRequestDTO.model';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
+import { ProcessDefectRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/processDefectRelDeleteRequestDTO.model';
+import { GDefectCodes } from '../../../../../../common/dataservice/domain/gDefectCodes.model';
+import { ProcessDefectRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/processDefectRelSaveRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 interface DefectCodeToSave extends GDefectCodes {
     gprocessToDefectRelPk?: number

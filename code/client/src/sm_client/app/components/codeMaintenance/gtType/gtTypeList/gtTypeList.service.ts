@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GtTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { GtTypeRequestDTO } from "../../../../common/dataservice/dto/gtTypeRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

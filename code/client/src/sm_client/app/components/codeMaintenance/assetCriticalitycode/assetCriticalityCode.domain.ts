@@ -5,7 +5,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { GtToolCriticalityResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriticalityResponseDTO.model';
+import { GtToolCriticalityResponseDTO } from '../../../common/dataservice/dto/gtToolCriticalityResponseDTO.model';
 
 export type AssetCriticalityCodeDomainEventTypes = DomainEventTypes;
 

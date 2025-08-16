@@ -1,16 +1,17 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from '@angular/platform-browser';
 import { UIRouterModule } from "@uirouter/angular";
 import { NonTraceableResultState } from "./nonTraceableResult.state";
 import { NonTraceableResult } from "./nonTraceableResult.component";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipQaUiLabelModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipValidationTypeInfoModule } from "../../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
@@ -45,6 +46,7 @@ import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoText
     TipAdminUiDrawerModule,
     TipQaUiModule,
     TipUiSortableModule,
+    DragDropModule,
     TipQaUiLabelModule,
     TipAttachmentBarModule,
     TipValidationTypeInfoModule,

@@ -6,14 +6,14 @@ import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMain
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import lodash from 'lodash';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
-import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
-import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
-import { RiMaster } from 'src/sm_client/app/common/dataservice/domain/riMaster.model';
-import { RiSampLevel } from 'src/sm_client/app/common/dataservice/domain/riSampLevel.model';
+import { RiMasterQueryResultRecordDTO } from '../../../common/dataservice/dto/riMasterQueryResultRecordDTO.model';
+import { RiPwadmin } from '../../../common/dataservice/domain/riPwadmin.model';
+import { RiSetup } from '../../../common/dataservice/domain/riSetup.model';
+import { RiMaster } from '../../../common/dataservice/domain/riMaster.model';
+import { RiSampLevel } from '../../../common/dataservice/domain/riSampLevel.model';
 import { TipSharedService } from './../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
-import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 
 export type RiMasterRelationDomainEventTypes = DomainEventTypes;
 

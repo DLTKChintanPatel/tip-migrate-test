@@ -8,7 +8,7 @@ import { TempEmptyModel } from '../../../../../common/dataservice/domain/tempEmp
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { CODE_MAINTENANCE_TABS } from '../../../../common/enums-angular';
 
 export type TransactionLogDomainEventTypes = DomainEventTypes;
 

@@ -1,13 +1,13 @@
 import { Injectable } from "@angular/core";
 import lodash from "lodash";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
-import { SFEOperationNotesRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEOperationNotesRequestDTO.model";
-import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { BaseRequestDTO } from "../../../../common/dataservice/dto/baseRequestDTO.model";
+import { SaveWorkOrderDataRequestDTO } from "../../../../common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
+import { SFEOperationNotesRequestDTO } from "../../../../common/dataservice/dto/sFEOperationNotesRequestDTO.model";
+import { WoOpStepRelRequestDTO } from "../../../../common/dataservice/dto/woOpStepRelRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-import { positiveIntegerValidation } from "src/sm_client/app/utils/numberUtils";
+import { positiveIntegerValidation } from "../../../../utils/numberUtils";
 
 
 

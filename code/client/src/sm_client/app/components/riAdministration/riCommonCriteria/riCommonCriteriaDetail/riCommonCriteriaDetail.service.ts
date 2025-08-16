@@ -1,11 +1,11 @@
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CriteriaBaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/criteriaBaseRequestDTO.model";
-import { GetAQLListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { RiCriteriaReqToolListRequestDTO } from "src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { CriteriaBaseRequestDTO } from "../../../../common/dataservice/dto/criteriaBaseRequestDTO.model";
+import { GetAQLListRequestDTO } from "../../../../common/dataservice/dto/getAQLListRequestDTO.model";
+import { MemoRequestDTO } from "../../../../common/dataservice/dto/memoRequestDTO.model";
+import { RiCriteriaReqToolListRequestDTO } from "../../../../common/dataservice/dto/riCriteriaReqToolListRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { CustomElementGetRequestDTO } from "../../../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { Injectable } from "@angular/core";
 
 @Injectable({

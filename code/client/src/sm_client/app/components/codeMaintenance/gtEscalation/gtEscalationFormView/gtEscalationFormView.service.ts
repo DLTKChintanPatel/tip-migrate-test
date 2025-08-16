@@ -1,11 +1,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GtPreventMaintenanceRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
-import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
-import { SaveGtEscalationDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtEscalationDataRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GtPreventMaintenanceRequestDTO } from '../../../../common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
+import { NcBaseDTO } from '../../../../common/dataservice/dto/ncBaseDTO.model';
+import { SaveGtEscalationDataRequestDTO } from '../../../../common/dataservice/dto/saveGtEscalationDataRequestDTO.model';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { GtEscalationDomain } from '../gtEscalation.domain';
 
 @Injectable({

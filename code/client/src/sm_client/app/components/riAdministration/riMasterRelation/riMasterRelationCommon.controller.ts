@@ -1,15 +1,15 @@
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from '../../baseComponent.controller';
 import { RiMasterRelationDomain } from './riMasterRelation.domain';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from '../../../utils/dateUtils';
 import lodash from 'lodash';
 import $log from 'hlog';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { objectIsEmpty } from '../../../utils/objectUtils';
+import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
 import { isNullOrEmpty } from './../../../utils/objectUtils';
-import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
-import { RiMasterSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterSaveUpdateDeleteRequestDTO.model';
+import { RiMasterQueryResultRecordDTO } from '../../../common/dataservice/dto/riMasterQueryResultRecordDTO.model';
+import { RiMasterSaveUpdateDeleteRequestDTO } from '../../../common/dataservice/dto/riMasterSaveUpdateDeleteRequestDTO.model';
 import { RiMasterRelationService } from './riMasterRelation.service';
 
 export class RiMasterRelationCommonController extends BaseComponentController {

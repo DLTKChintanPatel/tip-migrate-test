@@ -59,7 +59,7 @@
             *ngIf="isFromCaUIConfig || (generalView && generalView.length > 0)">
             <b>{{vari[0].GENERAL}}</b><br/><br/>
             <div *ngFor="let element of generalView"
-                class="tip-ui-sortable-item  {{element.width}}"
+                class="tip-ui-sortable-item  {{element.width}}" cdkDrag
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
@@ -74,7 +74,7 @@
             *ngIf="caType?.emergencyResponse == 'T' && (isFromCaUIConfig || (responseActionView && responseActionView.length > 0))">
             <b><span *ngIf="caType?.typeStyle === 'T'">D0 </span>{{vari[0].EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
             <div *ngFor="let element of responseActionView"
-                class="tip-ui-sortable-item {{element.width}}"
+                class="tip-ui-sortable-item {{element.width}}" cdkDrag
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
@@ -88,7 +88,7 @@
             *ngIf="caType?.containment == 'T' && caType?.caTypeExt?.tabOptForContainmentAction == 'D' && (isFromCaUIConfig || ( containmentActionView && containmentActionView.length > 0))">
             <b><span *ngIf="caType?.typeStyle === 'T'">D3 </span>{{vari[0].CONTAINMENT_ACTION}}</b><br/><br/>
             <div *ngFor="let element of containmentActionView"
-                class="tip-ui-sortable-item"
+                class="tip-ui-sortable-item" cdkDrag>
                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
@@ -102,7 +102,7 @@
             *ngIf="caType?.useRiskAssessment == 'T' && (isFromCaUIConfig || ( riskAssessmentView && riskAssessmentView.length > 0))">
             <b>{{vari[0].RISK_ASSESSMENT}}</b><br/><br/>
             <div *ngFor="let element of riskAssessmentView"
-                class="tip-ui-sortable-item {{element.width}}"
+                class="tip-ui-sortable-item {{element.width}}" cdkDrag
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
@@ -116,7 +116,7 @@
         [options]="sortableOptionsPopupView"
         *ngIf="( popupView && popupView.length > 0)">
         <div *ngFor="let element of popupView"
-            class="tip-ui-sortable-item {{element.width}}"
+            class="tip-ui-sortable-item {{element.width}}" cdkDrag
             [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}" >
             <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
         </div>

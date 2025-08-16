@@ -3,7 +3,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { IssuedToUpdateService } from './issuedToUpdate.service';
@@ -15,9 +15,9 @@ import { ValidatePasswordRequestDTO } from '../../../../../common/dataservice/dt
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../../../common/findFormAngular/programFindForm/programFindForm.component";
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';

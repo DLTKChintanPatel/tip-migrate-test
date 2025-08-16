@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { WONCRecordsDTO } from "src/sm_client/app/common/dataservice/dto/wONCRecordsDTO.model";
-import { WOStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/wOStatusResponseDTO.model";
-import { WOTCRecordsDTO } from "src/sm_client/app/common/dataservice/dto/wOTCRecordsDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { WONCRecordsDTO } from "../../../common/dataservice/dto/wONCRecordsDTO.model";
+import { WOStatusResponseDTO } from "../../../common/dataservice/dto/wOStatusResponseDTO.model";
+import { WOTCRecordsDTO } from "../../../common/dataservice/dto/wOTCRecordsDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
@@ -12,7 +12,7 @@ import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.
 import { SfeOrderStatusService } from "./sfeOrderStatus.service";
 import lodash from 'lodash';
 import { WOIPRecordsExtendedDTO, WOTIRecordsExtendedDTO } from "../shopFloorExecution.types";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { showModal } from '../../../utils/htmlComponentUtils';
 
 @Component({
     selector: 'sfe-order-status',

@@ -1,7 +1,7 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from "@angular/core";
 import { getVariMessage } from '../../utils/tipUtils';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { ExportBuSettingsRequestDTO } from "../../common/dataservice/dto/exportBuSettingsRequestDTO.model";
 import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { ReadableBuSettingsRequestDTO } from "../../common/dataservice/dto/readableBuSettingsRequestDTO.model";

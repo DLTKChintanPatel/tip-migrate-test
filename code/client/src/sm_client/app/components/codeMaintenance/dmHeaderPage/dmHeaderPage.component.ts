@@ -7,10 +7,10 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 import { DmHeaderPageDomain } from './dmHeaderPage.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { DmProcessReport } from '../../../common/dataservice/domain/dmProcessReport.model';
 import { DmProcessReportRequestDTO } from '../../../common/dataservice/dto/dmProcessReportRequestDTO.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 
 @Component({
     selector: 'dm-header-page',

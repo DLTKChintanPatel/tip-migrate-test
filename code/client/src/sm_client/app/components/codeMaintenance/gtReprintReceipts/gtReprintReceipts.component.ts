@@ -1,16 +1,16 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {GtReprintReceiptsService} from './gtReprintReceipts.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GtReprintReceiptsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtReprintReceiptsRequestDTO.model';
+import { GtReprintReceiptsRequestDTO } from '../../../common/dataservice/dto/gtReprintReceiptsRequestDTO.model';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 
 @Component({
 	selector: 'gt-reprint-receipts',

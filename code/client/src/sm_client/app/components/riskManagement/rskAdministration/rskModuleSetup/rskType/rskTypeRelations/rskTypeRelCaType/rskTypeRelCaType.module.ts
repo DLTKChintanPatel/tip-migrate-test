@@ -5,7 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { DevExtremeModule } from "devextreme-angular";
 import { RskTypeRelCaType } from './rskTypeRelCaType.component';
 import { rskTypeRelCaTypeState } from './rskTypeRelCaType.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { GridModule } from '../../../../../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
   imports: [

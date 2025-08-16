@@ -2,11 +2,11 @@
 'use strict';
 import { Injectable } from "@angular/core";
 import { map } from 'rxjs/operators';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { CodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
-import { SaveOrUpdateSrLetterDistributionRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateSrLetterDistributionRequestDTO.model";
-import { SrCategoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { BaseRequestDTO } from "../../../common/dataservice/dto/baseRequestDTO.model";
+import { CodeRequestDTO } from "../../../common/dataservice/dto/codeRequestDTO.model";
+import { SaveOrUpdateSrLetterDistributionRequestDTO } from "../../../common/dataservice/dto/saveOrUpdateSrLetterDistributionRequestDTO.model";
+import { SrCategoryListRequestDTO } from "../../../common/dataservice/dto/srCategoryListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

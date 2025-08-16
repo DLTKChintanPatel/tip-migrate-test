@@ -3,19 +3,19 @@
 import $log from 'hlog';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { SupplierFindFormComponent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { RIAssociatedSubTierSuppliersListingService } from './riAssociatedSubTierSuppliersListing.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { map } from 'rxjs/operators';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 
 
 @Component({

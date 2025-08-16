@@ -3,7 +3,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
 
-import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
+import { LanguageOptionsModule } from '../../../../common/languageOptionsAngular/languageOptions.module';
 import { UiConfiguration } from "./uiConfiguration.component";
 import { UiConfigurationState } from "./uiConfiguration.state";
 import { UiConfigTcDetailModule } from "./uiConfigTcDetail/uiConfigTcDetail.module";

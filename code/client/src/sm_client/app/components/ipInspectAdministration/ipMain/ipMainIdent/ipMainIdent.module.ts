@@ -5,7 +5,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { CommodityFindFormModule } from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import { ContractFindFormModule } from "../../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
@@ -27,6 +27,7 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
 import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipAuditTrailModule } from "../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { IpMainIdentComponent } from "./ipMainIdent.component";
 import { ipMainIdentState } from "./ipMainIdent.state";
@@ -61,6 +62,7 @@ import { LocationFindFormModule } from "../../../common/findFormAngular/location
         TipZoomMemoFormModule,
         TipQaUiModule,
         TipUiSortableModule,
+        DragDropModule,
         TipAuditTrailModule,
         LocationFindFormModule,
         FactoryFindFormModule,

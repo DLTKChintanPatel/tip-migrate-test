@@ -4,7 +4,7 @@ import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-
 import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TipQaDropDownSelectOptions, TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined } from '../../../utils/objectUtils';
 import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 

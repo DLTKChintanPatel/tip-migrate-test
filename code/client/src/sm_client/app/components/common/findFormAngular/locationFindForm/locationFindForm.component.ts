@@ -9,7 +9,7 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { FindFormLocationCodeRequestDTO } from "../../../../common/dataservice/dto/findFormLocationCodeRequestDTO.model";
 import { LoginIdFindFormComponent } from "../loginIdFindForm/loginIdFindForm.component";
-import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
+import { GLocationCodes } from '../../../../common/dataservice/domain/gLocationCodes.model';
 
 @Component({
   selector: 'tip-location-find-form',

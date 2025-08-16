@@ -4,16 +4,16 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { RiMasterRelationListService } from './riMasterRelationList.service';
 import {RiMasterRelationDomain, RiMasterRelationDomainEventTypes} from '../riMasterRelation.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { RiMasterRelationCommonController } from '../riMasterRelationCommon.controller';
-import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { RiMasterMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterMassUpdateRequestDTO.model';
-import { RiMaster } from 'src/sm_client/app/common/dataservice/domain/riMaster.model';
-import { booleanToTf } from 'src/sm_client/app/utils/tipUtils';
+import { RiMasterQueryResultRecordDTO } from '../../../../common/dataservice/dto/riMasterQueryResultRecordDTO.model';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { RiMasterMassUpdateRequestDTO } from '../../../../common/dataservice/dto/riMasterMassUpdateRequestDTO.model';
+import { RiMaster } from '../../../../common/dataservice/domain/riMaster.model';
+import { booleanToTf } from '../../../../utils/tipUtils';
 import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { TipAdminUiDrawerComponent } from './tip-admin-ui-drawer.component';
 import { TipQaUiModule } from '../tip-qa-ui/tip-qa-ui.module';
 import { TipUiSortableModule } from '../tip-ui-sortable/tip-ui-sortable.module';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 
 
 
@@ -13,7 +14,8 @@ import { TipUiSortableModule } from '../tip-ui-sortable/tip-ui-sortable.module';
   imports: [
     CommonModule,
     TipQaUiModule,
-    TipUiSortableModule
+    TipUiSortableModule,
+    DragDropModule
   ],
   exports: [
     TipAdminUiDrawerComponent

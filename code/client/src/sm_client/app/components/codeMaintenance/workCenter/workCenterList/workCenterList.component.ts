@@ -2,9 +2,9 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GWorkCenter } from '../../../../common/dataservice/domain/gWorkCenter.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';

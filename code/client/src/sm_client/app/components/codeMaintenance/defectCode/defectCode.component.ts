@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
@@ -11,7 +11,7 @@ import {DefectCodeDomain} from './defectCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
 import { DefectCodeCommonController } from './defectCodeCommon.controller';
-import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectCodeUpdateRequestDTO.model';
+import { DefectCodeUpdateRequestDTO } from '../../../common/dataservice/dto/defectCodeUpdateRequestDTO.model';
 
 @Component({
 	selector: 'defect-code',

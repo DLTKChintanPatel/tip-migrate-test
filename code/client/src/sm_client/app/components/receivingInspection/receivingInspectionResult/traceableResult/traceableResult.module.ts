@@ -1,9 +1,9 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TraceableResultState } from "./traceableResult.state";
 import { TraceableResultService } from "./traceableResult.service";
 import { TraceableResult } from "./traceableResult.component";
@@ -12,6 +12,7 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { RITraceabilityModule } from "../../receivingInspectionModals/RITraceability/RITraceability.module";
@@ -42,6 +43,7 @@ import { SpcPastResultsDetailsModule } from "../../../statisticalProcessControl/
         TipQaUiLabelModule,
         TipQaUiModule,
         TipUiSortableModule,
+        DragDropModule,
         TipAdminUiDrawerModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,

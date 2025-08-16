@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -10,8 +10,8 @@ import {GCustomerSites} from "../../../../common/dataservice/domain/gCustomerSit
 import {CustomerMasterDeleteAddressRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeleteAddressRequestDTO.model";
 import {CustomerMasterSaveAddressRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveAddressRequestDTO.model";
 import $log from "hlog";
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { listNullOrEmpty } from '../../../../utils/listUtils';
+import { isNullOrEmptyString, isObjectNullOrEmpty } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'customer-master-address',

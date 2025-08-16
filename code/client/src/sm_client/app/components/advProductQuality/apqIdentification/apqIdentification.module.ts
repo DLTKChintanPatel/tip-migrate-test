@@ -19,6 +19,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { ApqIdentificationComponent } from "./apqIdentification.component";
 import { apqIdentificationState } from "./apqIdentification.state";
@@ -36,6 +37,7 @@ import { apqIdentificationState } from "./apqIdentification.state";
         DataSegmentFindFormModule,
         AlternatePartFindFormModule,
         TipUiSortableModule,
+        DragDropModule,
         TipQaUiModule,
         TipValidationTypeInfoModule,
         ProductGroupFindFormModule,

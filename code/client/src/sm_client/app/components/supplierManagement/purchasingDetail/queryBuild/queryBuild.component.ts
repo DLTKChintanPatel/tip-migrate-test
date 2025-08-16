@@ -1,22 +1,22 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "../purchasingDetail.domain";
 import { QueryBuildService } from "./queryBuild.service";
 import { PurchasingDetailService } from "../purchasingDetail.service";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
-import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { CommodityFindFormComponent, CommodityFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
-import { PartFamilyFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
-import { PartGroupFindFormComponent, PartGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
-import { FindFormPartCriticalityResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormPartCriticalityResponseDTO.model";
-import { PartCriticalityFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
-import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import { SupplierNameRequestDTO } from "../../../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { CommodityFindFormComponent, CommodityFindFormEvent } from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+import { PartFamilyFindFormComponent } from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
+import { PartGroupFindFormComponent, PartGroupFindFormEvent } from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+import { FindFormPartCriticalityResponseDTO } from "../../../../common/dataservice/dto/findFormPartCriticalityResponseDTO.model";
+import { PartCriticalityFindFormComponent } from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
+import { triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 
 @Component({

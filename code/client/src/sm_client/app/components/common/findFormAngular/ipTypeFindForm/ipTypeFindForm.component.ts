@@ -1,13 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FindFormIpTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormIpTypeRequestDTO.model';
+import { FindFormIpTypeRequestDTO } from '../../../../common/dataservice/dto/findFormIpTypeRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../enums-angular';
-import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
+import { IpType } from '../../../../common/dataservice/domain/ipType.model';
 
 @Component({
   selector: 'tip-ip-type-find-form',

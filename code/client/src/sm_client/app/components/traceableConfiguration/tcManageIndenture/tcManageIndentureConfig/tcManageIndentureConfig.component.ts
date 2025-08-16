@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
 import {TcManageIndentureConfigService} from "./tcManageIndentureConfig.service";

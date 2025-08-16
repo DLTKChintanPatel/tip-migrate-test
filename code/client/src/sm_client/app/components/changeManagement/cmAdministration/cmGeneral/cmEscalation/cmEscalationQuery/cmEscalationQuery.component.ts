@@ -4,16 +4,16 @@ import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
 import { CmEscalationQueryService } from './cmEscalationQuery.service';
 import {CmEscalationDomain} from '../cmEscalation.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import { prepareCheckboxParams, triStateCheckBoxToggled } from '../../../../../../utils/dxUtils/dxCheckboxUtils';
+import BaseComponentController from '../../../../../baseComponent.controller';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
 import lodash from 'lodash';
 import { CmType } from './../../../../../../common/dataservice/domain/cmType.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 
 @Component({
 	selector: 'cm-escalation-query',

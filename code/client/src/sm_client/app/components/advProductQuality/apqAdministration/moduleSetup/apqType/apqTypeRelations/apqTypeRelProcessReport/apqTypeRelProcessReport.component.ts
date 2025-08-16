@@ -4,19 +4,19 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { ApqTypeRelProcessReportService } from './apqTypeRelProcessReport.service';
 import { ApqTypeService } from '../../apqType.service';
 import { ApqTypeDomain } from '../../apqType.domain';
 import ApqTypeCommonController from '../../apqTypeCommonController';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { ApqTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/apqTypeRptTypeRel.model';
-import { ApqProcessReport } from 'src/sm_client/app/common/dataservice/domain/apqProcessReport.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
+import { ApqTypeRptTypeRel } from '../../../../../../../common/dataservice/domain/apqTypeRptTypeRel.model';
+import { ApqProcessReport } from '../../../../../../../common/dataservice/domain/apqProcessReport.model';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-angular';
 
 @Component({
     selector: 'apq-type-rel-process-report',

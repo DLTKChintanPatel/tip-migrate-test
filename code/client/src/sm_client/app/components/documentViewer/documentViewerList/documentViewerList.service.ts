@@ -2,13 +2,13 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
-import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { DmTypeRequestDTO } from '../../../common/dataservice/dto/dmTypeRequestDTO.model';
+import { DocumentFamilyViewRequestDTO } from '../../../common/dataservice/dto/documentFamilyViewRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { TipTreeListColumn } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { Observable } from 'rxjs';
-import { GSetupDTO } from 'src/sm_client/app/common/dataservice/dto/gSetupDTO.model';
+import { GSetupDTO } from '../../../common/dataservice/dto/gSetupDTO.model';
 
 @Injectable({
   providedIn: 'root',

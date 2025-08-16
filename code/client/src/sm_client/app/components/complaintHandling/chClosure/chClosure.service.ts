@@ -1,19 +1,19 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
-import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
-import { ReassignChRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignChRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { ChClosureListDTO } from "src/sm_client/app/common/dataservice/dto/chClosureListDTO.model";
-import { NcSerialCreateDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialCreateDTO.model";
-import { ChProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/chProcessToNextStatusRequestDTO.model";
-import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
-import { ChLetterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListRequestDTO.model";
-import { ChCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chCustomDataGetRequestDTO.model";
-import { ChCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/chCustomDataSaveRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { ChRecordGetRequestDTO } from "../../../common/dataservice/dto/chRecordGetRequestDTO.model";
+import { CustomElementGetRequestDTO } from "../../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { ReassignChRequestDTO } from "../../../common/dataservice/dto/reassignChRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { ChClosureListDTO } from "../../../common/dataservice/dto/chClosureListDTO.model";
+import { NcSerialCreateDTO } from "../../../common/dataservice/dto/ncSerialCreateDTO.model";
+import { ChProcessToNextStatusRequestDTO } from "../../../common/dataservice/dto/chProcessToNextStatusRequestDTO.model";
+import { ApprovalGroupRequestDTO } from "../../../common/dataservice/dto/approvalGroupRequestDTO.model";
+import { ChLetterListRequestDTO } from "../../../common/dataservice/dto/chLetterListRequestDTO.model";
+import { ChCustomDataGetRequestDTO } from "../../../common/dataservice/dto/chCustomDataGetRequestDTO.model";
+import { ChCustomDataSaveRequestDTO } from "../../../common/dataservice/dto/chCustomDataSaveRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'

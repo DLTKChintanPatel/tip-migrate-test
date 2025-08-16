@@ -1,8 +1,8 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { LazyLoadedChildHelper } from "../../../../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../../../../sharedTools/tipSharedService.service";
 import { RskTypeDomain } from "../../rskType.domain";
 import { RskTypeService } from "../../rskType.svc";
 import { RskTypeCommonController } from "../../rskTypeCommon.controller";

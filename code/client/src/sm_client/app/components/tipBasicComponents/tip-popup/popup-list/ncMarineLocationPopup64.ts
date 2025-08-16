@@ -1,8 +1,8 @@
-import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
+import { getVariMessage } from "../../../../utils/tipUtils";
 import { TIP_POPUP_IDS } from "../../../common/enums-angular"
 import { TipQaUiElement } from "../../tip-qa-ui/tip-qa-ui.types";
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 
 export const ncMarineLocationPopup64: TipPopupUiElement = {
     "popupId":      TIP_POPUP_IDS.NC_MARINE_LOCATION_POPUP_64,

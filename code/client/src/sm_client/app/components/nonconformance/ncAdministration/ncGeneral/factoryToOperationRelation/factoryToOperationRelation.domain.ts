@@ -7,8 +7,8 @@ import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
-import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { NcGeneralFactoryDataDTO } from '../../../../../common/dataservice/dto/ncGeneralFactoryDataDTO.model';
+import { CODE_MAINTENANCE_TABS } from '../../../../common/enums-angular';
 
 export type FactoryToOperationRelationDomainEventTypes = DomainEventTypes;
 

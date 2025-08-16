@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
-import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanningTypeUpdateRequestDTO.model';
-import { GPlanningTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanningTypeRequestDTO.model';
+import { GPlanningTypeUpdateRequestDTO } from '../../../../../common/dataservice/dto/gPlanningTypeUpdateRequestDTO.model';
+import { GPlanningTypeRequestDTO } from '../../../../../common/dataservice/dto/gPlanningTypeRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

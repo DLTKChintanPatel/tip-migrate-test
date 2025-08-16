@@ -1,16 +1,16 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { DmCategoryQueryService } from './dmCategoryQuery.service';
 import {DmCategoryDomain} from '../dmCategory.domain';
 import lodash from 'lodash';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from '../../../common/enums-angular';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import BaseComponentController from '../../../baseComponent.controller';
+import { DMCategoryRequestDTO } from '../../../../common/dataservice/dto/dmCategoryRequestDTO.model';
 
 @Component({
 	selector: 'dm-category-query',

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { ViewAllocationsListService } from './viewAllocationsList.service';
 import {ViewAllocationsDomain} from '../viewAllocations.domain';
 
@@ -11,18 +11,18 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../comm
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { ViewAllocationDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationDTO.model';
+import { ViewAllocationDTO } from '../../../../common/dataservice/dto/viewAllocationDTO.model';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { ViewAllocationQueryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationQueryResponseDTO.model';
+import { ViewAllocationQueryResponseDTO } from '../../../../common/dataservice/dto/viewAllocationQueryResponseDTO.model';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
+import { MaterialExpirSupOverride } from '../../../../common/dataservice/domain/materialExpirSupOverride.model';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { MaterialExpirSupOverrideRequestDTO } from '../../../../common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { TCMViewAllocationMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMViewAllocationMassUpdateRequestDTO.model';
+import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../../../utils/dateUtils';
+import { TCMViewAllocationMassUpdateRequestDTO } from '../../../../common/dataservice/dto/tCMViewAllocationMassUpdateRequestDTO.model';
 import { ViewAllocationsCommonController } from '../viewAllocationsCommon.controller';
 import { ViewAllocationsService } from '../viewAllocations.service';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -30,11 +30,11 @@ import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-con
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
-import { WOMaterialInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/wOMaterialInfoRequestDTO.model';
+import { WOMaterialInfoRequestDTO } from '../../../../common/dataservice/dto/wOMaterialInfoRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, removeHeadAndBodyTagsFromHTML, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
+import { getDefaultHtmlEditorConfig, removeHeadAndBodyTagsFromHTML, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { ModuleSetupRequestDTO } from '../../../../common/dataservice/dto/moduleSetupRequestDTO.model';
 
 @Component({
 	selector: 'view-allocations-list',

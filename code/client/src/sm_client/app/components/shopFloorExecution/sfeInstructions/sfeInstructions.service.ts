@@ -1,17 +1,17 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
-import { CustomElementGetSaveDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
-import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
-import { DataSegmentOverrideRequestDTO } from "src/sm_client/app/common/dataservice/dto/dataSegmentOverrideRequestDTO.model";
-import { MinStepSnRequestDTO } from "src/sm_client/app/common/dataservice/dto/minStepSnRequestDTO.model";
-import { SFEInstructionDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model";
-import { SpcCriteriaListRequestDTO } from "src/sm_client/app/common/dataservice/dto/spcCriteriaListRequestDTO.model";
-import { SpcSetupListRequestDTO } from "src/sm_client/app/common/dataservice/dto/spcSetupListRequestDTO.model";
-import { TimeLapseOperationDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRequestDTO.model";
-import { TimeLapseWarningDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseWarningDataRequestDTO.model";
-import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { CustomElementGetRequestDTO } from "../../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { CustomElementGetSaveDataRequestDTO } from "../../../common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
+import { CustomElementSaveRequestDto } from "../../../common/dataservice/dto/customElementSaveRequestDto.model";
+import { DataSegmentOverrideRequestDTO } from "../../../common/dataservice/dto/dataSegmentOverrideRequestDTO.model";
+import { MinStepSnRequestDTO } from "../../../common/dataservice/dto/minStepSnRequestDTO.model";
+import { SFEInstructionDataRequestDTO } from "../../../common/dataservice/dto/sFEInstructionDataRequestDTO.model";
+import { SpcCriteriaListRequestDTO } from "../../../common/dataservice/dto/spcCriteriaListRequestDTO.model";
+import { SpcSetupListRequestDTO } from "../../../common/dataservice/dto/spcSetupListRequestDTO.model";
+import { TimeLapseOperationDataRequestDTO } from "../../../common/dataservice/dto/timeLapseOperationDataRequestDTO.model";
+import { TimeLapseWarningDataRequestDTO } from "../../../common/dataservice/dto/timeLapseWarningDataRequestDTO.model";
+import { UpdateWorkOrderOperationStepsRequestDTO } from "../../../common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

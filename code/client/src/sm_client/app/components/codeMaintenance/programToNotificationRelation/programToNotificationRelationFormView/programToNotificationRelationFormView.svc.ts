@@ -3,10 +3,10 @@
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-import { GtProgramToLoginRequestListDTO } from 'src/sm_client/app/common/dataservice/dto/gtProgramToLoginRequestListDTO.model';
-import { GtProgramToLoginResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProgramToLoginResponseDTO.model';
+import { GtProgramToLoginRequestListDTO } from '../../../../common/dataservice/dto/gtProgramToLoginRequestListDTO.model';
+import { GtProgramToLoginResponseDTO } from '../../../../common/dataservice/dto/gtProgramToLoginResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',

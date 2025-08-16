@@ -1,5 +1,5 @@
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {DefectLocationToDefectRelationDomain} from './defectLocationToDefectRelation.domain';
@@ -7,11 +7,11 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import BaseComponentController from '../../../../baseComponent.controller';
 import { objectIsEmpty } from '../../../../../utils/objectUtils';
 import lodash from 'lodash';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
 import { DefectLocationToDefectRelationService } from './defectLocationToDefectRelation.service';
-import { NcGeneralDefectLocationDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectLocationDataDTO.model';
-import { MdDefectLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mdDefectLocationListRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { NcGeneralDefectLocationDataDTO } from '../../../../../common/dataservice/dto/ncGeneralDefectLocationDataDTO.model';
+import { MdDefectLocationListRequestDTO } from '../../../../../common/dataservice/dto/mdDefectLocationListRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
  
 export class DefectLocationToDefectRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;

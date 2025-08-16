@@ -3,26 +3,26 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { ChTypeRelCaTypeService } from './ChTypeRelCaType.service';
 // Module Specific common controler that extends BaseComponentController can be used
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { ChTypeCaTypeDTO } from 'src/sm_client/app/common/dataservice/dto/ChTypeCaTypeDTO.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
+import { ChTypeCaTypeDTO } from '../../../../../../../common/dataservice/dto/ChTypeCaTypeDTO.model';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridColumn, TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
 import { ChTypeService } from '../../chType.service';
 import { ChTypeDomain } from '../../chType.domain';
 import { ChTypeCommonController } from '../../chTypeCommon.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
-import { ChTypeToCaTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToCaTypeListRequestDTO.model';
-import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
-import { ChTypeToCaTypeSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToCaTypeSaveUpdateRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../../../messageDialogBox/messageDialogBox.service';
+import { CaType } from '../../../../../../../common/dataservice/domain/caType.model';
+import { ChTypeToCaTypeListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToCaTypeListRequestDTO.model';
+import { CaTypeRequestDTO } from '../../../../../../../common/dataservice/dto/caTypeRequestDTO.model';
+import { ChTypeToCaTypeSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToCaTypeSaveUpdateRequestDTO.model';
 import dxDataGrid, { CellClickEvent, EditorPreparingEvent } from 'devextreme/ui/data_grid';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { TipGridDataSource } from '../../../../../../tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
     selector: 'ch-type-rel-ca-type',

@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
-import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { SrPwadmin } from "../../../common/dataservice/domain/srPwadmin.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -12,14 +12,14 @@ import { SupplierMasterCommonController } from "../supplierMasterCommon.controll
 import { GVendorSitesExt, SupplierListResultDTOExt, SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmAddressService } from "./smAddress.svc";
 import $log from 'hlog';
-import { SiteDetailsCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsCreateOrUpdateRequestDTO.model";
-import { GVendorSites } from "src/sm_client/app/common/dataservice/domain/gVendorSites.model";
-import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
-import { SiteDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsRequestDTO.model";
-import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
-import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
+import { SiteDetailsCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/siteDetailsCreateOrUpdateRequestDTO.model";
+import { GVendorSites } from "../../../common/dataservice/domain/gVendorSites.model";
+import { LoadLayoutRequestDTO } from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
+import { SiteDetailsRequestDTO } from "../../../common/dataservice/dto/siteDetailsRequestDTO.model";
+import { BaseSupplierRequestDTO } from "../../../common/dataservice/dto/baseSupplierRequestDTO.model";
+import { NcBaseDTO } from "../../../common/dataservice/dto/ncBaseDTO.model";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
@@ -27,10 +27,10 @@ import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.c
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { SiteDetailsReactivateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsReactivateRequestDTO.model";
-import { SiteDetailsResultDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsResultDTO.model";
-import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
-import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model";
+import { SiteDetailsReactivateRequestDTO } from "../../../common/dataservice/dto/siteDetailsReactivateRequestDTO.model";
+import { SiteDetailsResultDTO } from "../../../common/dataservice/dto/siteDetailsResultDTO.model";
+import { SaveLayoutRequestDTO } from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
+import { SrCategoryRequestDTO } from "../../../common/dataservice/dto/srCategoryRequestDTO.model";
 
 
 @Component({

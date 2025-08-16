@@ -31,7 +31,7 @@ import { CaSubscriptionListRequestDTO } from "../../common/dataservice/dto/caSub
 import { SubscriptionIdentifierListRequestDTO } from "../../common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
 import { GSubscriptionIdent } from "../../common/dataservice/domain/gSubscriptionIdent.model";
 import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { getRestrictSupplierParamInfoObj, getVariMessage } from "src/sm_client/app/utils/tipUtils";
+import { getRestrictSupplierParamInfoObj, getVariMessage } from "../../utils/tipUtils";
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";

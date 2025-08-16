@@ -19,11 +19,8 @@
       "prefix": "",
       "architect": {
         "build": {
-          "builder": "@angular-builders/custom-webpack:browser",
+          "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "customWebpackConfig": {
-              "path": "./webpack.config.js"
-            },
             "outputPath": "dist/tipiframe",
             "baseHref": "/TipQAWeb/views/",
             "index": "src/sm_client/index.spa.html",

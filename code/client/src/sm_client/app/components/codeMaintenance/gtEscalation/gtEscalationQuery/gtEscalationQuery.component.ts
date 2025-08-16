@@ -4,15 +4,15 @@ import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
 import { GtEscalationQueryService } from './gtEscalationQuery.service';
 import {GtEscalationDomain} from '../gtEscalation.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import BaseComponentController from '../../../baseComponent.controller';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from '../../../../utils/dateUtils';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { GtListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtListEscalationRequestDTO.model';
+import { GtListEscalationRequestDTO } from '../../../../common/dataservice/dto/gtListEscalationRequestDTO.model';
 
 @Component({
 	selector: 'gt-escalation-query',

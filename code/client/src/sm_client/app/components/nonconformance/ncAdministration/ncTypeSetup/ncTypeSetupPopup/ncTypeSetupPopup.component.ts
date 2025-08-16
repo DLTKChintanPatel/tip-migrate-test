@@ -2,21 +2,21 @@
 'use strict';
 import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupPopupService } from './ncTypeSetupPopup.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms.model';
-import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { POP_UP_5_WHY_TITLES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
-import { PopupAdditionalParamsType, TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
-import { GDllFormsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsResponseDTO.model';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { GDllForms } from '../../../../../common/dataservice/domain/gDllForms.model';
+import { Popup5WhyComponent } from '../../../../5WhyPopup/5WhyPopup.component';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
+import { POP_UP_5_WHY_TITLES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from '../../../../common/enums-angular';
+import { PopupAdditionalParamsType, TipPopupComponent } from '../../../../tipBasicComponents/tip-popup/tip-popup.component';
+import { GDllFormsResponseDTO } from '../../../../../common/dataservice/dto/gDllFormsResponseDTO.model';
 import { showModal } from '../../../../../utils/htmlComponentUtils';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
 
 @Component({
 	selector: 'nc-type-setup-popup',

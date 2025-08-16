@@ -3,24 +3,24 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NcTypeSetupApprovalGroupService } from './ncTypeSetupApprovalGroup.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
-import { NcTypeSetupCommonController } from 'src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCommonController';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { NcApprovals } from 'src/sm_client/app/common/dataservice/domain/ncApprovals.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { NcApprovals } from '../../../../../common/dataservice/domain/ncApprovals.model';
+import { RelationTabInterface } from '../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { isNullOrEmptyString, isObjectNullOrEmpty } from '../../../../../utils/objectUtils';
+import { showModal } from '../../../../../utils/htmlComponentUtils';
+import { LocationFindFormComponent } from '../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { ReassigneeFindFormComponent } from '../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
 import DataSource from "devextreme/data/data_source";
 
 @Component({

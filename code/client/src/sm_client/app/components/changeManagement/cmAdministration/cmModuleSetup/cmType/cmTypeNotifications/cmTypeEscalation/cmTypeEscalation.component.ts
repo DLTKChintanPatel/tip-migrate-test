@@ -1,13 +1,13 @@
 // LINT_TAG 6199E95BA05F83CC1E867D0A75EE71347C09267A8504197F9BB97AAAF5EF96EC
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { CmTypeDomain } from '../../cmType.domain';
 import { CmTypeService } from '../../cmType.svc';
 import { CmTypeCommonController } from '../../cmTypeCommon.controller';
 import { CmTypeEscalationService } from './cmTypeEscalation.svc';
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'cm-type-notifications-escalation',

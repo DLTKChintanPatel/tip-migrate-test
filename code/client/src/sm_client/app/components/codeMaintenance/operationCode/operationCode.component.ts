@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {StateParams, UIRouter} from '@uirouter/angular';
@@ -21,7 +21,7 @@ import { sfePwAdminResponseDTO } from '../../../common/dataservice/dto/sfePwAdmi
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { map } from 'rxjs/operators';
 import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../common/notification/notification.service';
 @Component({
 	selector: 'operation-code',
     templateUrl: './operationCode.html'

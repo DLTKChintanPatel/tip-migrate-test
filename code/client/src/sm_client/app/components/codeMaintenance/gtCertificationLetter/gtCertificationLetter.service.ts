@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { GetCalRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCalRecordRequestDTO.model';
+import { GetCalRecordRequestDTO } from '../../../common/dataservice/dto/getCalRecordRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 @Injectable({

@@ -7,8 +7,8 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
-import { GDepartmentToAprovalRelationsDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentToAprovalRelationsDetailsDTO.model';
+import { GDepartments } from '../../../common/dataservice/domain/gDepartments.model';
+import { GDepartmentToAprovalRelationsDetailsDTO } from '../../../common/dataservice/dto/gDepartmentToAprovalRelationsDetailsDTO.model';
 
 export type DmDepartmentToApprovalRelationDomainEventTypes = DomainEventTypes;
 

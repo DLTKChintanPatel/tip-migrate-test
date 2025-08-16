@@ -1,8 +1,8 @@
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController from '../../baseComponent.controller';
+import {TipSharedService} from '../../../sharedTools/tipSharedService.service';
 import {
     TabInfo
-} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+} from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import {ImSetupDomain} from "./imSetup.domain";
 import $log from "hlog";
 import {

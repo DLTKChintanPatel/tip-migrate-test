@@ -1,9 +1,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { ExportLicenseGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetRequestDTO.model';
-import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { ExportLicenseGetRequestDTO } from '../../../../common/dataservice/dto/exportLicenseGetRequestDTO.model';
+import { ExportLicenseUpdateRequestDTO } from '../../../../common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
 

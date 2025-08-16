@@ -1,6 +1,6 @@
 import { Component, OnInit} from "@angular/core";
 
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { Subject } from "rxjs";

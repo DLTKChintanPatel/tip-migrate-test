@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 
 import { Component, Inject, Input, Output, OnInit, EventEmitter } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -9,8 +9,8 @@ import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../components/c
 import lodash from 'lodash';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 import $log from 'hlog';
-import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
+import { EventQueueService } from '../../../../appEvent/event.queue.service';
 
 @Component({
     selector: 'tip-code-maintenance-form-view',

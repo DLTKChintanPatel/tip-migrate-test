@@ -10,6 +10,7 @@ import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { sfeNcCauseCorrectiveActionState } from "./sfeNcCauseCorrectiveAction.state";
 
 
@@ -22,6 +23,7 @@ import { sfeNcCauseCorrectiveActionState } from "./sfeNcCauseCorrectiveAction.st
         TipAdminUiDrawerModule,
         TipQaUiModule,
         TipUiSortableModule,
+    DragDropModule,
         TipAttachmentBarModule,
         TipZoomMemoFormModule,
         ReassigneeFindFormModule,

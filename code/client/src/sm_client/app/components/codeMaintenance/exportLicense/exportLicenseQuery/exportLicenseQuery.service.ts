@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { ExportLicenseQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseQueryRequestDTO.model';
+import { ExportLicenseQueryRequestDTO } from '../../../../common/dataservice/dto/exportLicenseQueryRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({

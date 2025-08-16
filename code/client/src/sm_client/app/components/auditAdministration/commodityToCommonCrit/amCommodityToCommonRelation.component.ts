@@ -1,8 +1,8 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GCommCode } from '../../../common/dataservice/domain/gCommCode.model';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AmCommodityToCommoncritCommonController } from './amCommdityToCommonCritCommon.controller';
 import { AmCommodityToCommonRealtionDomain } from './amCommodityToCommonRelation.domain';
 import { AmCommodityToCommonRelationService } from './amCommodityToCommonRelation.service';

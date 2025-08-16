@@ -1,11 +1,11 @@
 // LINT_TAG C1D05A045AAD425550D3F5CCEF2CC8A3188A3976EAA18B0866588DED684E33B1
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { showModal } from '../../../utils/htmlComponentUtils';
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { WorkInstructionDomain, WorkOrderQueryResultMod } from "../workInstruction.domain";
@@ -15,7 +15,7 @@ import { RoutingListDTO } from "../../../common/dataservice/dto/routingListDTO.m
 import { WorkOrderQueryResult } from "../../../common/dataservice/dto/workOrderQueryResult.model"
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isObjectNullOrEmpty } from '../../../utils/objectUtils';
 import lodash from 'lodash';
 
 

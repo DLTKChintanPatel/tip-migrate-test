@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GetNotificationTemplateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model";
-import { SaveNotificationTemplateDTO } from "src/sm_client/app/common/dataservice/dto/saveNotificationTemplateDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { GetNotificationTemplateRequestDTO } from "../../../common/dataservice/dto/getNotificationTemplateRequestDTO.model";
+import { SaveNotificationTemplateDTO } from "../../../common/dataservice/dto/saveNotificationTemplateDTO.model";
 
 
 @Injectable({

@@ -31,7 +31,7 @@ import {ContractFindFormComponent} from "../common/findFormAngular/contractFindF
 import {StepOrderFindFormComponent} from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
-import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { BasicDropdownElement } from '../../types/tipBasicTypes';
 import { IpCritRequiredTools } from '../../common/dataservice/domain/ipCritRequiredTools.model';
 import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { SfePwadmin } from '../../common/dataservice/domain/sfePwadmin.model';

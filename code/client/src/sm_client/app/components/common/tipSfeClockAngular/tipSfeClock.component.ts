@@ -16,12 +16,12 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { Subject } from 'rxjs';
 import { SfeClockOnOffResponseDTO } from '../../../common/dataservice/dto/sfeClockOnOffResponseDTO.model';
-import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyZeroAsNotNull } from '../../../utils/objectUtils';
 import { UIRouter } from '@uirouter/angular';
 import { Column } from 'devextreme/ui/data_grid';
 import CheckBox from 'devextreme/ui/check_box';  
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { priorStepOrdersIncomplete } from 'src/sm_client/app/utils/priorStepOrdersIncompleteUtils';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
+import { priorStepOrdersIncomplete } from '../../../utils/priorStepOrdersIncompleteUtils';
 
 
 @Component({

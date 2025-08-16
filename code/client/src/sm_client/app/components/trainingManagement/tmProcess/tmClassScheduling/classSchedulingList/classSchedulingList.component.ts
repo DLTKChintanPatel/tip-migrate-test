@@ -5,16 +5,16 @@ import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular
 import { TmClassSchedulingCommonController } from '../tmClassSchedulingCommon.controller';
 import { TmTrainingClassRecord, TmClassSchedulingDomain } from '../tmClassScheduling.domain';
 import { TmClassSchedulingService } from '../tmClassScheduling.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { ClassSchedulingListService } from './classSchedulingList.service';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent, gridDoubleClick } from '../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from '../../../../tipBasicComponents/query-builder/query-builder.types';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { QueryRequestDTO } from '../../../../../common/dataservice/dto/queryRequestDTO.model';
+import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({

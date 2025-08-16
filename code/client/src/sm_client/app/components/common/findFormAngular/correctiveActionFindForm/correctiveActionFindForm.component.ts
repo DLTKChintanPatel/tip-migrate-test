@@ -20,7 +20,7 @@ import { ProgramFindFormComponent } from '../programFindForm/programFindForm.com
 import { PartCriticalityFindFormComponent } from '../partCriticalityFindForm/partCriticalityFindForm.component';
 import { ProductGroupFindFormComponent } from '../productGroupFindForm/productGroupFindForm.component';
 import { FindFormCorrectiveActionRequestDTO } from '../../../../common/dataservice/dto/findFormCorrectiveActionRequestDTO.model';
-import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.model';
+import { Correct } from '../../../../common/dataservice/domain/correct.model';
 
 @Component({
   selector: 'tip-corrective-action-find-form',

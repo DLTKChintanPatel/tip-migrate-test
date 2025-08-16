@@ -1,8 +1,8 @@
 'use strict';
 
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { SupplierRestrictionObj } from '../../../types/tipBasicTypes';
 
 type TcmTransactionOutDomainEventType ="";
 

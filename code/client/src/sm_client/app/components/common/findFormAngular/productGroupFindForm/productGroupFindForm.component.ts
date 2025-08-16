@@ -8,7 +8,7 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { FindFormProductGroupRequestDTO } from '../../../../common/dataservice/dto/findFormProductGroupRequestDTO.model';
-import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
+import { ChProductGroup } from '../../../../common/dataservice/domain/chProductGroup.model';
 
 @Component({
   selector: 'tip-product-group-find-form',

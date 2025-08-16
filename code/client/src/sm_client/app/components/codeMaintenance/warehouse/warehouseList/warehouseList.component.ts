@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
@@ -12,7 +12,7 @@ import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { TipGridDataSource } from "../../../tipBasicComponents/grid/gridDataSource.util";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
+import { GWarehouse } from "../../../../common/dataservice/domain/gWarehouse.model";
 
 @Component({
     selector: 'warehouse-list',

@@ -11,7 +11,7 @@ import {SpcParametersGeneralModule} from "./spcParametersGeneral/spcParametersGe
 import {
     GenericCodeMaintenanceTabsModule
 } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module";
+import { DownloadModuleTypeSettingsModule } from "../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 @NgModule({
     imports: [

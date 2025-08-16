@@ -3,7 +3,7 @@ import $log from 'hlog';
 import { BinLocationCommonController } from '../binLocationCommon.controller';
 import {  Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { BinLocationListService } from './binLocationList.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';

@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CauseCodeFormViewService } from './causeCodeFormView.service';
@@ -13,7 +13,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular'
 import lodash from 'lodash';
 
 import { CauseCodeCommonController } from '../causeCodeCommon.controller';
-import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
+import { GCauseCodes } from '../../../../common/dataservice/domain/gCauseCodes.model';
 
 @Component({
     selector: 'defect-code-form-view',

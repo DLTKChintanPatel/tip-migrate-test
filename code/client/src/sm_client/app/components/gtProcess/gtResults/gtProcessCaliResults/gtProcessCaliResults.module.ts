@@ -2,7 +2,7 @@ import { NgModule } from "@angular/core";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { UIRouterModule } from "@uirouter/angular";
 import { gtProcessCaliResultsState } from "./gtProcessCaliResults.state";
 import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";

@@ -3,19 +3,19 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { ExportBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportBuSettingsRequestDTO.model';
-import { ExportTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportTypeListResponseDTO.model';
-import { GSetupModule } from 'src/sm_client/app/common/dataservice/dto/gSetupModule.model';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { BaseRequestDTO } from '../../../../../common/dataservice/dto/baseRequestDTO.model';
+import { ExportBuSettingsRequestDTO } from '../../../../../common/dataservice/dto/exportBuSettingsRequestDTO.model';
+import { ExportTypeListResponseDTO } from '../../../../../common/dataservice/dto/exportTypeListResponseDTO.model';
+import { GSetupModule } from '../../../../../common/dataservice/dto/gSetupModule.model';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from '../../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { ExportImportLogComponent } from './exportImportLog/exportImportLog.component';
 import { BuSettingsTipQaUiElement, ExportBuSettingsRequestDTOExt, ImportExportBuSettingsDomain, isModuleEnabledType, ModuleTypeValidationMap } from './importExportBuSettings.domain';
 import { ImportExportBuSettingsService } from './importExportbuSettings.service';
 import { ImportExportbuSettingsCommonController } from './importExportBuSettingsCommon.controller';
-import { RefactorBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/refactorBuSettingsRequestDTO.model';
+import { RefactorBuSettingsRequestDTO } from '../../../../../common/dataservice/dto/refactorBuSettingsRequestDTO.model';
 
 @Component({
     selector: 'import-export-bu-settings',

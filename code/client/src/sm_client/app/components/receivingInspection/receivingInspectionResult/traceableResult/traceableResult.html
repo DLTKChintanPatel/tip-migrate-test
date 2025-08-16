@@ -89,7 +89,7 @@
                         [options]="sortableOptionsCriticalView"
                         *ngIf="criticalView && criticalView.length > 0">
                         <div *ngFor="let element of criticalView"
-                            class="tip-ui-sortable-item"
+                            class="tip-ui-sortable-item" cdkDrag>
                             [ngClass]="{'form-group col-xs-12': element.isVisible}" >
                             <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                         </div>
@@ -111,7 +111,7 @@
                         [options]="sortableOptionsQualityView"
                         *ngIf="quantityView && quantityView.length > 0">
                         <div *ngFor="let element of quantityView"
-                            class="tip-ui-sortable-item"
+                            class="tip-ui-sortable-item" cdkDrag>
                             [ngClass]="{'form-group col-xs-12': element.isVisible}" >
                             <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                         </div>

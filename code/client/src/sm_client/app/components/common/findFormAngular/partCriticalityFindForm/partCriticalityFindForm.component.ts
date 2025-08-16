@@ -8,7 +8,7 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { FindFormPartCriticalityRequestDTO } from '../../../../common/dataservice/dto/findFormPartCriticalityRequestDTO.model';
-import { FindFormPartCriticalityResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findFormPartCriticalityResponseDTO.model';
+import { FindFormPartCriticalityResponseDTO } from '../../../../common/dataservice/dto/findFormPartCriticalityResponseDTO.model';
 
 @Component({
   selector: 'tip-part-criticality-find-form',

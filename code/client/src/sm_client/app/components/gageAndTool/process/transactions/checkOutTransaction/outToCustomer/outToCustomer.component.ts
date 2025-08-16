@@ -2,25 +2,25 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
-import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/components/common/enums-angular';
-import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GtTransUseInfoObj } from '../../../../../../common/dataservice/domain/gtTransUseInfoObj.model';
+import { InfoDrilldownRequestDTO, InfoDrillDownType } from '../../../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from '../../../../../common/enums-angular';
+import { ContractFindFormComponent, ContractFindFormEvent } from '../../../../../common/findFormAngular/contractFindForm/contractFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { TipInfoDrilldownComponent } from '../../../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../../../utils/dateUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+import { hideModal, showModal } from '../../../../../../utils/htmlComponentUtils';
+import { isNullOrEmpty } from '../../../../../../utils/objectUtils';
 import { CheckOutTransactionDomain } from '../checkOutTransaction.domain';
 import { CheckOutTransactionService } from '../checkOutTransaction.service';
 import { CheckOutTransactionCommonController } from '../checkOutTransactionCommon.controller';
 import { OutToCustomerService } from './outToCustomer.service';
-import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipTreeListHelper } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 
 @Component({
     selector: 'out-to-customer',

@@ -6,15 +6,15 @@ import { RepairOrderDomain } from '../repairOrder.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { RepairOrderCommonController } from '../repairOrderCommon.controller';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { RepairOrderCloseCheckRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderCloseCheckRequestDTO.model';
-import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepairOrders.model';
-import { RepairOrderUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderUpdateRequestDTO.model';
+import { RepairOrderCloseCheckRequestDTO } from '../../../../common/dataservice/dto/repairOrderCloseCheckRequestDTO.model';
+import { GRepairOrders } from '../../../../common/dataservice/domain/gRepairOrders.model';
+import { RepairOrderUpdateRequestDTO } from '../../../../common/dataservice/dto/repairOrderUpdateRequestDTO.model';
 import lodash from 'lodash';
 
 @Component({

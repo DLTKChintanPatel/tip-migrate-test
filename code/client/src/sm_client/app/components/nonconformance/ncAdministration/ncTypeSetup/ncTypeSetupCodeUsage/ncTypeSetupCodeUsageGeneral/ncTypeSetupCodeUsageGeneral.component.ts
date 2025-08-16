@@ -2,14 +2,14 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { NcTypeSetupCodeUsageGeneralService } from './ncTypeSetupCodeUsageGeneral.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { StandardDispositionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/standardDispositionFindForm/standardDispositionFindForm.component';
-import { DispositionCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { StandardDispositionFindFormComponent } from '../../../../../common/findFormAngular/standardDispositionFindForm/standardDispositionFindForm.component';
+import { DispositionCodeFindFormComponent } from '../../../../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
 
 @Component({
 	selector: 'nc-type-setup-code-usage-general',

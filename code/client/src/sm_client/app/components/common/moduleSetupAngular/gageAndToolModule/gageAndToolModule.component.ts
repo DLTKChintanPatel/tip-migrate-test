@@ -3,9 +3,9 @@
 
 import { Component, Input } from "@angular/core";
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GtPwadmin } from "src/sm_client/app/common/dataservice/domain/gtPwadmin.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { GtPwadmin } from "../../../../common/dataservice/domain/gtPwadmin.model";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GageAndToolModuleService } from "./gageAndToolModule.service";
 
 export type gtPwadminKeys = 'allowCalibrationInspection' |

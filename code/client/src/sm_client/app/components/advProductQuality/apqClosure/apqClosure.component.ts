@@ -5,13 +5,13 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { UIRouter } from "@uirouter/core";
 import lodash from 'lodash';
 import $log from 'hlog';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
-import { ApqCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { ApqRecord } from '../../../common/dataservice/domain/apqRecord.model';
+import { ApqCreateOrUpdateRequestDTO } from '../../../common/dataservice/dto/apqCreateOrUpdateRequestDTO.model';
+import { NotificationService } from '../../../common/notification/notification.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -21,14 +21,14 @@ import { AdvProductQualityService } from '../advProductQuality.svc';
 import { AdvProductQualityCommonController } from '../advProductQualityCommon.controller';
 import { ApqTypeDomain } from '../apqAdministration/moduleSetup/apqType/apqType.domain';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { InfoDrilldownRequestDTO } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
+import { LoadLayoutResponseDTO } from '../../../common/dataservice/dto/loadLayoutResponseDTO.model';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUtils';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
+import { stringifyWithCircularReference } from '../../../utils/stringUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 
 interface ApqClosureApqRecord extends ExtendedApqRecord {

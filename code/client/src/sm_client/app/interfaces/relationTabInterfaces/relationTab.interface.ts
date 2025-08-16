@@ -1,5 +1,5 @@
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../components/tipBasicComponents/grid/grid.types';
 export interface RelationTabInterface<T, D, S> {
     domain: D;
     relationService: S;

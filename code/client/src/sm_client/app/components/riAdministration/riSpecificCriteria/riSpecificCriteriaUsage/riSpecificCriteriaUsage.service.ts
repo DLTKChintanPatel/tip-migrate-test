@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { RiCriteriaUsageListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaUsageListRequestDTO.model';
+import { RiCriteriaUsageListRequestDTO } from '../../../../common/dataservice/dto/riCriteriaUsageListRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 

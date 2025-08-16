@@ -1,7 +1,7 @@
 'use strict';
 import { DataSegmentExportService } from './dataSegmentExport.service';
 import { DataSegmentExportDomain } from './dataSegmentExport.domain';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DataSegmentExportCommonController } from './DataSegmentExportCommon.controller';
 

@@ -9,8 +9,8 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import lodash from 'lodash';
 import moment from 'moment';
-import { GLockFile } from 'src/sm_client/app/common/dataservice/domain/gLockFile.model';
-import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { GLockFile } from '../../../../common/dataservice/domain/gLockFile.model';
+import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../utils/dxUtils/dxCheckboxUtils';
 
 
 @Component({

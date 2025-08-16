@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { IpMainDomain, SerialListType } from "../ipMain.domain";
@@ -9,18 +9,18 @@ import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainSerialService } from "./ipMainSerial.service";
 import $log from 'hlog';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { dateToFrmtDate } from "../../../../utils/dateUtils";
+import { getSerialsFromFile } from "../../../../utils/fileReadUtils";
 import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from "../../../common/tipTwoPaneForm/tipTwoPaneForm.component";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { SerialDTO } from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
+import { SerialDTO } from "../../../../common/dataservice/dto/serialDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
-import { SerialDispositionRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialDispositionRequestDTO.model";
-import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
-import { IPInspectRecord } from "src/sm_client/app/common/dataservice/dto/iPInspectRecord.model";
-import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
-import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
+import { SerialDispositionRequestDTO } from "../../../../common/dataservice/dto/serialDispositionRequestDTO.model";
+import { IPInspectionResponseDTO } from "../../../../common/dataservice/dto/iPInspectionResponseDTO.model";
+import { IPInspectRecord } from "../../../../common/dataservice/dto/iPInspectRecord.model";
+import { SerialNumberRangeRequestDTO } from "../../../../common/dataservice/dto/serialNumberRangeRequestDTO.model";
+import { TraceableElementDTO } from "../../../../common/dataservice/dto/traceableElementDTO.model";
 
 
 

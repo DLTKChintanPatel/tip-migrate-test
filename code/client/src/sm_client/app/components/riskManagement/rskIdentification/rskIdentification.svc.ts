@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { Observable } from "rxjs";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
-import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
-import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
-import { FindFormProjectListResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListResponseDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { FindFormProjectListRequestDTO } from "../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { PartNumberRequestDTO } from "../../../common/dataservice/dto/partNumberRequestDTO.model";
+import { PartNumberResponseDTO } from "../../../common/dataservice/dto/partNumberResponseDTO.model";
+import { FindFormProjectListResponseDTO } from "../../../common/dataservice/dto/findFormProjectListResponseDTO.model";
 
 @Injectable({
     providedIn: "root"

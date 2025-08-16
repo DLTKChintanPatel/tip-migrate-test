@@ -3,13 +3,13 @@
 import { Injectable } from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DmApprRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmApprRequestDTO.model';
-import { DmDocumentManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model';
-import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { DmSortApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmSortApprovalRequestDTO.model';
-import { DmApprovalsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmApprovalsListRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { DmApprRequestDTO } from '../../../../common/dataservice/dto/dmApprRequestDTO.model';
+import { DmDocumentManagementRequestDTO } from '../../../../common/dataservice/dto/dmDocumentManagementRequestDTO.model';
+import { ValidateApprovedGrpRequestDTO } from '../../../../common/dataservice/dto/validateApprovedGrpRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { DmSortApprovalRequestDTO } from '../../../../common/dataservice/dto/dmSortApprovalRequestDTO.model';
+import { DmApprovalsListRequestDTO } from '../../../../common/dataservice/dto/dmApprovalsListRequestDTO.model';
 
 @Injectable({
     providedIn: "root"

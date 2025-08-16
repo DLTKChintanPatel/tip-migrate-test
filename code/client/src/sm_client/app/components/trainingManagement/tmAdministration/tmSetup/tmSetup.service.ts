@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TmParametersListRequestDTO } from "src/sm_client/app/common/dataservice/dto/tmParametersListRequestDTO.model";
-import { TmSetupUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tmSetupUpdateRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { TmParametersListRequestDTO } from "../../../../common/dataservice/dto/tmParametersListRequestDTO.model";
+import { TmSetupUpdateRequestDTO } from "../../../../common/dataservice/dto/tmSetupUpdateRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

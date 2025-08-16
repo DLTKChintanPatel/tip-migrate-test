@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { RskVoidDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskVoidDataRequestDTO.model';
+import { RskVoidDataRequestDTO } from '../../../../common/dataservice/dto/rskVoidDataRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({

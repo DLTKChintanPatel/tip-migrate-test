@@ -3,23 +3,23 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { CmTypeRelProcessReportService } from './cmTypeRelProcessReport.service';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
 import { CmTypeDomain } from '../../cmType.domain';
 import { CmTypeService } from '../../cmType.svc';
 import { CmTypeCommonController } from '../../cmTypeCommon.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { CmTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/cmTypeRptTypeRel.model';
-import { CmTypeReportTypeRelUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeReportTypeRelUpdateSaveRequestDTO.model';
-import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { CmProcessReportListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/cmProcessReportListResponseDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../../common/enums-angular';
+import { CmTypeRptTypeRel } from '../../../../../../../common/dataservice/domain/cmTypeRptTypeRel.model';
+import { CmTypeReportTypeRelUpdateSaveRequestDTO } from '../../../../../../../common/dataservice/dto/cmTypeReportTypeRelUpdateSaveRequestDTO.model';
+import { CmTypeRequestDTO } from '../../../../../../../common/dataservice/dto/cmTypeRequestDTO.model';
+import { BaseRequestDTO } from '../../../../../../../common/dataservice/dto/baseRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../../../baseComponent.controller';
+import { CmProcessReportListResponseDTO } from '../../../../../../../common/dataservice/dto/cmProcessReportListResponseDTO.model';
 
 @Component({
     selector: 'cm-type-rel-process-report',

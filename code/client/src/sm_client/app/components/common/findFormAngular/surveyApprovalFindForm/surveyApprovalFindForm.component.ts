@@ -7,7 +7,7 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GAppClass } from 'src/sm_client/app/common/dataservice/domain/gAppClass.model';
+import { GAppClass } from '../../../../common/dataservice/domain/gAppClass.model';
 
 @Component({
   selector: 'tip-survey-approval-find-form',

@@ -8,6 +8,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
@@ -27,6 +28,7 @@ import { CaSupplierRecoveryPopUpModule } from "../caSupplierRecoveryPopUp/caSupp
     TipQaUiModule,
     Ca6mPopUpModule,
     TipUiSortableModule,
+    DragDropModule,
     TipInfoDrilldownModule,
     TipValidationTypeInfoModule,
     TipAttachmentBarModule,

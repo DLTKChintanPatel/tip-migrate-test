@@ -2,20 +2,20 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
 import { CheckInTransactionService } from '../checkInTransaction.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
 import { CheckInTransactionFromCustomerService } from './fromCustomer.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../../../../utils/htmlComponentUtils';
 import dxTreeList from 'devextreme/ui/tree_list';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import lodash from 'lodash';
-import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
-import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { ContractFindFormComponent, ContractFindFormEvent } from '../../../../../common/findFormAngular/contractFindForm/contractFindForm.component';
+import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListHelper } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 
 @Component({
     selector: 'check-in-transaction-from-customer',

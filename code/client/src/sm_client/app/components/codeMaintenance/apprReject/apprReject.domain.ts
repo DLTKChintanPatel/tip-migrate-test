@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
-import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprReject.model';
+import { GApprReject } from '../../../common/dataservice/domain/gApprReject.model';
 import { isNull } from 'lodash';
 export type ApprRejectDomainEventTypes = 'SET_WARNING_MESS'
  | 'RECORD_CHANGED' 

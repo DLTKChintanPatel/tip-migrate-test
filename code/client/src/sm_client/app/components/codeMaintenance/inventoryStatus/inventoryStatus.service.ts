@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { TCMInventoryStatusDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryStatusDTO.model';
+import { TCMInventoryStatusDTO } from '../../../common/dataservice/dto/tcmInventoryStatusDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 @Injectable({

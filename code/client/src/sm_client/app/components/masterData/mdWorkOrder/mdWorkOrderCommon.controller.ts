@@ -1,7 +1,7 @@
 import lodash from "lodash";
-import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
+import { GWorkOrders } from "../../../common/dataservice/domain/gWorkOrders.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from "../../../utils/dateUtils";
 import BaseComponentController from "../../baseComponent.controller";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "./mdWorkOrder.domain";
 

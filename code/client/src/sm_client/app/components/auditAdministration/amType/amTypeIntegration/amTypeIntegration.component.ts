@@ -1,7 +1,7 @@
 'use strict';
 import { SrValidStatus } from './../../../../common/dataservice/domain/srValidStatus.model';
 import { CodeRequestDTO } from './../../../../common/dataservice/dto/codeRequestDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { STATUS_CODE_TYPE } from './../../../common/enums-angular';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';

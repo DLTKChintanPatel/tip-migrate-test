@@ -4,8 +4,8 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { DomainEventTypes} from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
-import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
+import { RiCriteria } from '../../../common/dataservice/domain/riCriteria.model';
+import { RiSetup } from '../../../common/dataservice/domain/riSetup.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type RiDefaultCriteriaDomainEventTypes = DomainEventTypes;

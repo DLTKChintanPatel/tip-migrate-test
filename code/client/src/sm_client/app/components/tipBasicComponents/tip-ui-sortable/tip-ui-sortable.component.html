@@ -1,4 +1,10 @@
 <!-- --ignore-html-conversion -->
-<div #sortable class="tip-ui-sortable-container {{className}}">
+<div #sortable 
+     class="tip-ui-sortable-container {{className}}"
+     cdkDropList
+     [cdkDropListData]="list"
+     [cdkDropListConnectedTo]="connectWith ? [connectWith] : []"
+     [cdkDropListDisabled]="options?.disabled || false"
+     (cdkDropListDropped)="onDrop($event)">
     <ng-content></ng-content>
 </div>

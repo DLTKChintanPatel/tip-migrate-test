@@ -2,11 +2,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
-import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
-import { ProjectProgramRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelDeleteRequestDTO.model';
-import { ProjectProgramRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelSaveRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { ProgramCodeListRequestDTO } from '../../../../../../common/dataservice/dto/programCodeListRequestDTO.model';
+import { ProjectListRequestDTO } from '../../../../../../common/dataservice/dto/projectListRequestDTO.model';
+import { ProjectProgramRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/projectProgramRelDeleteRequestDTO.model';
+import { ProjectProgramRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/projectProgramRelSaveRequestDTO.model';
+import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 import {AngularDataService} from "../../../../../../common/dataservice/angularDataService.service";
 
 

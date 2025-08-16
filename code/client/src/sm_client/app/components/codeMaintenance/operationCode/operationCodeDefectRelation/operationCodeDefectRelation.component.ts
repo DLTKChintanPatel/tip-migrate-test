@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { OperationCodeDefectRelationService } from './operationCodeDefectRelation.service';
 import { OperationCodeDomain } from '../operationCode.domain';
@@ -18,7 +18,7 @@ import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
 import { OperationDefectRelationDTO } from '../../../../common/dataservice/dto/operationDefectRelationDTO.model';
 import { DefectCodeFindFormComponent } from '../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 
 @Component({
 	selector: 'operation-code-defect-relation',

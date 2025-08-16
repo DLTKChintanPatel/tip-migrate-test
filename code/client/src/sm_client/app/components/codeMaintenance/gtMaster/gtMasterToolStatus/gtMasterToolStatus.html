@@ -24,7 +24,7 @@
                 [(list)]="criticalView"
                 [options]="sortableOptionsCriticalView">
                 <div *ngFor="let element of criticalView"
-                    class="tip-ui-sortable-item  {{element.width}}"
+                    class="tip-ui-sortable-item  {{element.width}}" cdkDrag
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
@@ -37,7 +37,7 @@
                 [(list)]="calibrationDueView"
                 [options]="sortableOptionsCalibrationDueView">
                 <div *ngFor="let element of calibrationDueView"
-                    class="tip-ui-sortable-item  {{element.width}}"
+                    class="tip-ui-sortable-item  {{element.width}}" cdkDrag
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
@@ -50,7 +50,7 @@
                 [(list)]="commentView"
                 [options]="sortableOptionsCommentView">
                 <div *ngFor="let element of commentView"
-                    class="tip-ui-sortable-item  {{element.width}}"
+                    class="tip-ui-sortable-item  {{element.width}}" cdkDrag
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
@@ -64,7 +64,7 @@
                 [options]="sortableOptionsSfeMaterialView">
                 <label class="pull-left">{{vari[0].SFE_MATERIAL_EXPIRATION_AND_CURE}}</label>
                 <div *ngFor="let element of sfeMaterialView"
-                    class="tip-ui-sortable-item  {{element.width}}"
+                    class="tip-ui-sortable-item  {{element.width}}" cdkDrag
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>

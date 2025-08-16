@@ -3,14 +3,14 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { ChTypeToSourceDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToSourceDeleteRequestDTO.model';
-import { ChTypeToSourceListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToSourceListRequestDTO.model';
-import { ChTypeToSourceListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToSourceListResponseDTO.model';
-import { ChTypeToSourceSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToSourceSaveUpdateRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
+import { AngularDataService } from '../../../../../../../common/dataservice/angularDataService.service';
+import { BaseDTO } from '../../../../../../../common/dataservice/dto/baseDTO.model';
+import { ChTypeToSourceDeleteRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToSourceDeleteRequestDTO.model';
+import { ChTypeToSourceListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToSourceListRequestDTO.model';
+import { ChTypeToSourceListResponseDTO } from '../../../../../../../common/dataservice/dto/chTypeToSourceListResponseDTO.model';
+import { ChTypeToSourceSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToSourceSaveUpdateRequestDTO.model';
+import { TipGridColumn } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
     providedIn: 'root',

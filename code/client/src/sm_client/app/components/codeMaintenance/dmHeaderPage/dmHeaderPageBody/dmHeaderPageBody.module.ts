@@ -6,7 +6,7 @@ import { DmHeaderPageBodyState } from './dmHeaderPageBody.state';
 import { DmHeaderPageBody } from './dmHeaderPageBody.component';
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {TipZoomMemoFormModule} from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
   imports: [

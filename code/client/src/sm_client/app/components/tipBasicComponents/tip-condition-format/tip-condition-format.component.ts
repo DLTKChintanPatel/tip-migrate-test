@@ -2,18 +2,18 @@ import { Component, Input, Output, EventEmitter, AfterViewInit, ViewChild, Eleme
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatParamType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatEvent } from './tip-condition-format.types';
-import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatSetupResultDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { hideModal, makeModalResizableAndDraggable, showModal } from '../../../utils/htmlComponentUtils';
+import { ConditionalFormatSetupResultDTO } from '../../../common/dataservice/dto/conditionalFormatSetupResultDTO.model';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TipConditionFormatDetailComponent } from './tip-condition-format-detail/tip-condition-format-detail.component';
 import { TipConditionFormatListComponent } from './tip-condition-format-list/tip-condition-format-list.component';
-import { ConditionalFormatListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatListRequestDTO.model';
-import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
+import { ConditionalFormatListRequestDTO } from '../../../common/dataservice/dto/conditionalFormatListRequestDTO.model';
+import { ConditionalFormatEmailRecipientDTO } from '../../../common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
 import { RowPreparedEvent } from "devextreme/ui/data_grid";
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_OPERATION_GROUPS } from './tip-condition-format.enums';
 import moment from 'moment';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
+import { dateToFrmtDate, frmtDateToDate } from '../../../utils/dateUtils';
+import { getVariMessage } from '../../../utils/tipUtils';
 
 @Component({
   selector: 'tip-condition-format',

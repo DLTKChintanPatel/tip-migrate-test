@@ -1,7 +1,7 @@
 import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { PlanningApprovalTypeDomain } from "./planningApprovalType.domain";
 import { PlanningApprovalTypeService } from "./planningApprovalType.service";

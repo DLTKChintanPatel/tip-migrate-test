@@ -3,18 +3,18 @@ import BaseComponentController from "../../baseComponent.controller";
 import $log from 'hlog';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { IpCommonCriteriaService } from "./ipCommonCriteria.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpCommonCriteriaDomain } from "./ipCommonCriteria.domain";
-import { SaveIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveIpCommonCriteriaRequestDTO.model";
+import { SaveIpCommonCriteriaRequestDTO } from "../../../common/dataservice/dto/saveIpCommonCriteriaRequestDTO.model";
 import lodash from "lodash";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { QueryIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryIpCommonCriteriaRequestDTO.model";
-import { FindFormIpCommonCriteriaResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormIpCommonCriteriaResponseDTO.model";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { getAdditionalDmWhereUsedData } from "../../../utils/tipUtils";
+import { isNullOrEmptyString } from '../../../utils/objectUtils';
+import { dateToFrmtDate } from "../../../utils/dateUtils";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { QueryIpCommonCriteriaRequestDTO } from "../../../common/dataservice/dto/queryIpCommonCriteriaRequestDTO.model";
+import { FindFormIpCommonCriteriaResponseDTO } from "../../../common/dataservice/dto/findFormIpCommonCriteriaResponseDTO.model";
+import { listNullOrEmpty } from '../../../utils/listUtils';
 import { BaseCommonCriteriaController } from "../../baseControllers/baseCommonCriteria.controller";
 
 

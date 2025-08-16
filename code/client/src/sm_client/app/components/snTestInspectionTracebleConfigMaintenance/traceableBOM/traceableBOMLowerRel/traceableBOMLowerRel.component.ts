@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
@@ -10,15 +10,15 @@ import DataSource from "devextreme/data/data_source";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { getAllSortOptions, GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { SnBomLower } from '../../../../common/dataservice/domain/snBomLower.model';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 
 
 @Component({

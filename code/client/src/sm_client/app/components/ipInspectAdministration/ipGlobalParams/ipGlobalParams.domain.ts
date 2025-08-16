@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import lodash from "lodash";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
+import { EventQueueService } from "../../../appEvent/event.queue.service";
+import { IpSetup } from "../../../common/dataservice/domain/ipSetup.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 

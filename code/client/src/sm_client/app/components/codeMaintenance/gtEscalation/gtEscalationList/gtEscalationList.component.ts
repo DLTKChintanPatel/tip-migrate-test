@@ -3,14 +3,14 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { GtEscalationListService } from './gtEscalationList.service';
 import {GtEscalationDomain, GtEscalationDomainEventTypes} from '../gtEscalation.domain';
 import {UIRouter} from '@uirouter/angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import BaseComponentController from '../../../baseComponent.controller';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GtMasterResponseDTO } from '../../../../common/dataservice/dto/gtMasterResponseDTO.model';
 
 @Component({
 	selector: 'gt-escalation-list',

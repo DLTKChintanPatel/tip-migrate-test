@@ -1,24 +1,24 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
-import { ValidatePermissionToDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
+import { RiCriteriaReqToolListRequestDTO } from '../../../common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
+import { ValidatePermissionToDeleteRequestDTO } from '../../../common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
-import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { RiSpecCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecCriteriaRequestDTO.model';
-import { ValidateRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateRiSpecCritRequestDTO.model';
-import { SaveDeleteRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
-import { SaveMultipleRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleRiSpecCritRequestDTO.model';
-import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { BusinessUnitOnlyRequestDTO } from '../../../common/dataservice/dto/businessUnitOnlyRequestDTO.model';
+import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { SupplierNameRequestDTO } from '../../../common/dataservice/dto/supplierNameRequestDTO.model';
+import { RiSpecCriteriaRequestDTO } from '../../../common/dataservice/dto/riSpecCriteriaRequestDTO.model';
+import { ValidateRiSpecCritRequestDTO } from '../../../common/dataservice/dto/validateRiSpecCritRequestDTO.model';
+import { SaveDeleteRiSpecCritRequestDTO } from '../../../common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
+import { SaveMultipleRiSpecCritRequestDTO } from '../../../common/dataservice/dto/saveMultipleRiSpecCritRequestDTO.model';
+import { QIFUploadDTO } from '../../../common/dataservice/dto/qIFUploadDTO.model';
+import { CustomElementGetRequestDTO } from '../../../common/dataservice/dto/customElementGetRequestDTO.model';
 import { Observable } from 'rxjs';
-import { RiSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupResponseDTO.model';
-import { RiPwadminResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riPwadminResponseDTO.model';
-import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
-import { ItemMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model';
+import { RiSetupResponseDTO } from '../../../common/dataservice/dto/riSetupResponseDTO.model';
+import { RiPwadminResponseDTO } from '../../../common/dataservice/dto/riPwadminResponseDTO.model';
+import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { ItemMasterResponseDTO } from '../../../common/dataservice/dto/itemMasterResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',

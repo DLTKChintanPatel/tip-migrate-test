@@ -1,23 +1,23 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GtToolClassRequestDTO } from "src/sm_client/app/common/dataservice/dto/GtToolClassRequestDTO.model";
-import { CopyWizardGtmasterRecordsSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/copyWizardGtmasterRecordsSaveRequestDTO.model";
-import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { GetAssetStatusListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model";
-import { GtAssetToStockRoomDTO } from "src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model";
-import { GtCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCustomDataGetRequestDTO.model";
-import { GtCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCustomDataSaveRequestDTO.model";
-import { GtFedSupplyClassRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtFedSupplyClassRequestDTO.model";
-import { GtFedSupplyCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtFedSupplyCodeRequestDTO.model";
-import { GtIndustrialSecClassRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtIndustrialSecClassRequestDTO.model";
-import { GtLocationRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model";
-import { GtMasterDeleteReactivetDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterDeleteReactiveDTO.model";
-import { GtMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model";
-import { GtTypeGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { GtToolClassRequestDTO } from "../../../common/dataservice/dto/GtToolClassRequestDTO.model";
+import { CopyWizardGtmasterRecordsSaveRequestDTO } from "../../../common/dataservice/dto/copyWizardGtmasterRecordsSaveRequestDTO.model";
+import { CustomElementGetRequestDTO } from "../../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { GetAssetStatusListRequestDTO } from "../../../common/dataservice/dto/getAssetStatusListRequestDTO.model";
+import { GtAssetToStockRoomDTO } from "../../../common/dataservice/dto/gtAssetToStockRoomDTO.model";
+import { GtCustomDataGetRequestDTO } from "../../../common/dataservice/dto/gtCustomDataGetRequestDTO.model";
+import { GtCustomDataSaveRequestDTO } from "../../../common/dataservice/dto/gtCustomDataSaveRequestDTO.model";
+import { GtFedSupplyClassRequestDTO } from "../../../common/dataservice/dto/gtFedSupplyClassRequestDTO.model";
+import { GtFedSupplyCodeRequestDTO } from "../../../common/dataservice/dto/gtFedSupplyCodeRequestDTO.model";
+import { GtIndustrialSecClassRequestDTO } from "../../../common/dataservice/dto/gtIndustrialSecClassRequestDTO.model";
+import { GtLocationRequestDTO } from "../../../common/dataservice/dto/gtLocationRequestDTO.model";
+import { GtMasterDeleteReactivetDTO } from "../../../common/dataservice/dto/gtMasterDeleteReactiveDTO.model";
+import { GtMasterRequestDTO } from "../../../common/dataservice/dto/gtMasterRequestDTO.model";
+import { GtTypeGetRequestDTO } from "../../../common/dataservice/dto/gtTypeGetRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { RecordLockingRequestDTO } from "../../../common/dataservice/dto/recordLockingRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'

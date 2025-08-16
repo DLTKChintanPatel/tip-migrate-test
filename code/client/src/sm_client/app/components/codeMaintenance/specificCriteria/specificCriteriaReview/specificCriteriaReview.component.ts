@@ -4,13 +4,13 @@ import { UIRouter } from '@uirouter/angular';
 import { SpecificCriteriaReviewService } from './specificCriteriaReview.service';
 import { SpecificCriteriaDomain } from '../specificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
-import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
+import { IpCriteria } from '../../../../common/dataservice/domain/ipCriteria.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 
 @Component({

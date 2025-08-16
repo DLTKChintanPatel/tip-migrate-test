@@ -3,17 +3,17 @@
 import { Injectable } from '@angular/core';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GDmItemMasterRel } from 'src/sm_client/app/common/dataservice/domain/gDmItemMasterRel.model';
-import { GDmItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmItemMasterRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { GDmItemMasterRel } from '../../../../../common/dataservice/domain/gDmItemMasterRel.model';
+import { GDmItemMasterRequestDTO } from '../../../../../common/dataservice/dto/gDmItemMasterRequestDTO.model';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from '../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 import { DmProcessDomain } from '../../dmProcess.domain';
-import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
-import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { GDmVendorRelRequestDTO } from '../../../../../common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { ItemMasterRequestDTO } from '../../../../../common/dataservice/dto/itemMasterRequestDTO.model';
 import { Observable } from 'rxjs';
-import { SupplierPartNumberRelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierPartNumberRelResponseDTO.model';
-import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
+import { SupplierPartNumberRelResponseDTO } from '../../../../../common/dataservice/dto/supplierPartNumberRelResponseDTO.model';
+import { ResultDTO } from '../../../../../common/dataservice/dto/resultDTO.model';
 
 @Injectable({
     providedIn: 'root',

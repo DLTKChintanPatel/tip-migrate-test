@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import {map} from "rxjs/operators";
 import {AngularDataService} from "../../../../../common/dataservice/angularDataService.service";
 import { CmProcessReportDeleteRequestDTO } from "../../../../../common/dataservice/dto/cmProcessReportDeleteRequestDTO.model";
-import { CmProcessReportUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmProcessReportUpdateSaveRequestDTO.model';
+import { CmProcessReportUpdateSaveRequestDTO } from '../../../../../common/dataservice/dto/cmProcessReportUpdateSaveRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

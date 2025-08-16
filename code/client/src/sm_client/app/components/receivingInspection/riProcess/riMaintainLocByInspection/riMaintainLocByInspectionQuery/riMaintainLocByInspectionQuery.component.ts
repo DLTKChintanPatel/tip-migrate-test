@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiMaintainLocByInspectionQueryService } from './riMaintainLocByInspectionQuery.service';
@@ -20,7 +20,7 @@ import {WarehouseFindFormComponent} from "../../../../common/findFormAngular/war
 import {FactoryFindFormComponent} from "../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
 import {RiMaintainLocByInspListRequestDTO} from "../../../../../common/dataservice/dto/riMaintainLocByInspListRequestDTO.model";
 import {SupplierNameRequestDTO} from "../../../../../common/dataservice/dto/supplierNameRequestDTO.model";
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../../../utils/dateUtils';
 
 @Component({
 	selector: 'ri-maintain-loc-by-inspection-queryData',

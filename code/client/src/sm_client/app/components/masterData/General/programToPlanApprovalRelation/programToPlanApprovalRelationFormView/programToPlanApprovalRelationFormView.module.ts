@@ -2,10 +2,10 @@ import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { CommonModule } from "@angular/common";
 import { DxTextBoxModule } from "devextreme-angular";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
 import { ProgramToPlanApprovalRelationFormView } from "./programToPlanApprovalRelationFormView.component";
 import { programToPlanApprovalRelationFormViewState } from "./programToPlanApprovalRelationFormView.state";
-import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { LoginIdFindFormModule } from "../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 
 @NgModule({
   imports: [

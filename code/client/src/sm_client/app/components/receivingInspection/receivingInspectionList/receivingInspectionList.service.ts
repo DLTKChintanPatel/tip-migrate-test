@@ -2,12 +2,12 @@
 'use strict';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model";
-import { ReprocessForAutomationReqDTO } from "src/sm_client/app/common/dataservice/dto/reprocessForAutomationReqDTO.model";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { RiMassReassignRequestDTO } from "src/sm_client/app/common/dataservice/dto/riMassReassignRequestDTO.model";
+import { RIIdentificationRequestDTO } from "../../../common/dataservice/dto/rIIdentificationRequestDTO.model";
+import { ReprocessForAutomationReqDTO } from "../../../common/dataservice/dto/reprocessForAutomationReqDTO.model";
+import { QueryRequestDTO } from "../../../common/dataservice/dto/queryRequestDTO.model";
+import { RiMassReassignRequestDTO } from "../../../common/dataservice/dto/riMassReassignRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

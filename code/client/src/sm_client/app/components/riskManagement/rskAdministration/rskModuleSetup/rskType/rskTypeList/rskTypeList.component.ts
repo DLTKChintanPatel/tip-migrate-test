@@ -2,20 +2,20 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { RskTypeDomain } from '../rskType.domain';
 import { RskTypeService } from '../rskType.svc';
 import { RskTypeCommonController } from '../rskTypeCommon.controller';
 import { RskTypeListService } from './rskTypeList.svc';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { RskTypeHist } from 'src/sm_client/app/common/dataservice/domain/rskTypeHist.model';
+import { BaseRequestDTO } from '../../../../../../common/dataservice/dto/baseRequestDTO.model';
+import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { RskTypeHist } from '../../../../../../common/dataservice/domain/rskTypeHist.model';
 import dxDataGrid, { Column } from 'devextreme/ui/data_grid';
-import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'rsk-type-list',

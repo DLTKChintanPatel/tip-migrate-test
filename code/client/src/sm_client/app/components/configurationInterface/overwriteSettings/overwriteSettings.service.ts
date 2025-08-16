@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GetAgentOverwriteSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsRequestDTO.model";
-import { GetAgentOverwriteSettingsResponseDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsResponseDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { GetAgentOverwriteSettingsRequestDTO } from "../../../common/dataservice/dto/getAgentOverwriteSettingsRequestDTO.model";
+import { GetAgentOverwriteSettingsResponseDTO } from "../../../common/dataservice/dto/getAgentOverwriteSettingsResponseDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

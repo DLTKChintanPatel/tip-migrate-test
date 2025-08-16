@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { IpCriteria } from "src/sm_client/app/common/dataservice/domain/ipCriteria.model";
-import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
+import { EventQueueService } from "../../../appEvent/event.queue.service";
+import { IpCriteria } from "../../../common/dataservice/domain/ipCriteria.model";
+import { IpSetup } from "../../../common/dataservice/domain/ipSetup.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 

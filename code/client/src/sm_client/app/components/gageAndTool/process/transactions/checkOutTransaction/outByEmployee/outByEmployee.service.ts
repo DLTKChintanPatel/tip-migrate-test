@@ -4,15 +4,15 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GetToolsForLabelRequestDTO } from "src/sm_client/app/common/dataservice/dto/getToolsForLabelRequestDTO.model";
-import { GetToolsForLabelResponseDTO } from "src/sm_client/app/common/dataservice/dto/getToolsForLabelResponseDTO.model";
-import { SaveLabelDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLabelDataRequestDTO.model";
-import { SaveLabelDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/saveLabelDataResponseDTO.model";
-import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
-import { WorkOrderResponseDTO } from "src/sm_client/app/common/dataservice/dto/workOrderResponseDTO.model";
-import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { TipTreeListColumn } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { GetToolsForLabelRequestDTO } from "../../../../../../common/dataservice/dto/getToolsForLabelRequestDTO.model";
+import { GetToolsForLabelResponseDTO } from "../../../../../../common/dataservice/dto/getToolsForLabelResponseDTO.model";
+import { SaveLabelDataRequestDTO } from "../../../../../../common/dataservice/dto/saveLabelDataRequestDTO.model";
+import { SaveLabelDataResponseDTO } from "../../../../../../common/dataservice/dto/saveLabelDataResponseDTO.model";
+import { WorkOrderRequestDTO } from "../../../../../../common/dataservice/dto/workOrderRequestDTO.model";
+import { WorkOrderResponseDTO } from "../../../../../../common/dataservice/dto/workOrderResponseDTO.model";
+import { TipGridColumn } from "../../../../../tipBasicComponents/grid/grid.types";
+import { TipTreeListColumn } from "../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 
 @Injectable({
     providedIn: 'root',

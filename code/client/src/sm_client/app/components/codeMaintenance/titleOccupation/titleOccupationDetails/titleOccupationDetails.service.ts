@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {dateToFrmtDate} from '../../../../utils/dateUtils';
 import { Injectable } from '@angular/core';
-import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
+import { SaveOrUpdateTitleOccupationRequestDTO } from '../../../../common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

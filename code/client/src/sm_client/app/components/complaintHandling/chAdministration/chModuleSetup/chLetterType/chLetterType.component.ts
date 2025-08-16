@@ -1,16 +1,16 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { ChLetterTypeCommonController } from "./chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "./chLetterType.domain";
 import { ChLetterTypeService } from "./chLetterType.service";
-import { GenericCodeMaintenanceTabsComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component";
+import { GenericCodeMaintenanceTabsComponent } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component";
 import lodash from "lodash";
-import { SaveOrUpdateChLetterTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateChLetterTypeRequestDTO.model";
-import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { SaveOrUpdateChLetterTypeRequestDTO } from "../../../../../common/dataservice/dto/saveOrUpdateChLetterTypeRequestDTO.model";
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 
 @Component({
     selector: 'ch-letter-type',

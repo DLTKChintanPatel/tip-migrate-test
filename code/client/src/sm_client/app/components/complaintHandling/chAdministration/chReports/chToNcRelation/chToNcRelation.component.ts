@@ -1,15 +1,15 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { ChReportsDomain } from "../chReports.domain";
 import { ChToNcRelationService } from "./chToNcRelation.service";
 import { ChReportsCommonController } from "../chReportsCommon.controller";
-import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
-import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import { TipDownloadFileComponent } from "../../../../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { LocationFindFormComponent, LocationFindFormEvent } from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
 import { ChReportsService } from "../chReports.service";
-import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chToRelationReportRequestDTO.model";
+import { ChToRelationReportRequestDTO } from "../../../../../common/dataservice/dto/chToRelationReportRequestDTO.model";
 
 @Component({
 	selector: 'ch-to-nc-relation',

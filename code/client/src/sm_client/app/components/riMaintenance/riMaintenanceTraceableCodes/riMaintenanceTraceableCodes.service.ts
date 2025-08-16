@@ -3,11 +3,11 @@
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model";
-import { RITransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model";
-import { RiTransactUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/riTransactUpdateRequestDTO.model";
-import { SaveRiCommentRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveRiCommentRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { RIIdentificationRequestDTO } from "../../../common/dataservice/dto/rIIdentificationRequestDTO.model";
+import { RITransactListRequestDTO } from "../../../common/dataservice/dto/rITransactListRequestDTO.model";
+import { RiTransactUpdateRequestDTO } from "../../../common/dataservice/dto/riTransactUpdateRequestDTO.model";
+import { SaveRiCommentRequestDTO } from "../../../common/dataservice/dto/saveRiCommentRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

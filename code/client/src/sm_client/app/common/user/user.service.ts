@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { User } from './user';
 import { AngularDataService } from '../dataservice/angularDataService.service';
 import { UserLoginResponseDTO } from '../dataservice/dto/userLoginResponseDTO.model';
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import lodash from 'lodash';
 
 

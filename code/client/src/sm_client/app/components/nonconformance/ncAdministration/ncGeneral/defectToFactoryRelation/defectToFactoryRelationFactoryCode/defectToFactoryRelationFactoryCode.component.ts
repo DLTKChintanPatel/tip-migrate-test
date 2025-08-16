@@ -10,16 +10,16 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../../../../../../ap
 import $log from 'hlog';
 import { objectIsEmpty } from '../../../../../../../app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../../../../app/components/common/enums-angular';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { DefectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectListRequestDTO.model';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { DefectListRequestDTO } from '../../../../../../common/dataservice/dto/defectListRequestDTO.model';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import lodash from 'lodash';
 import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelationCommon.controller';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { NcGeneralDefectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectDataDTO.model';
-import { DefectFactoryRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
+import { NcGeneralDefectDataDTO } from '../../../../../../common/dataservice/dto/ncGeneralDefectDataDTO.model';
+import { DefectFactoryRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
 
 @Component({
     selector: 'defect-to-factory-relation-factory-code',

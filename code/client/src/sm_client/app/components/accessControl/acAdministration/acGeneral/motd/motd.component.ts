@@ -1,15 +1,15 @@
 import { MotdService } from './motd.service';
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { MotdCommonController } from './motdCommon.controller';
 import { MotdDomain, ExtendedGMotd } from './motd.domain';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate } from '../../../../../utils/dateUtils';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
-import { GMotd } from 'src/sm_client/app/common/dataservice/domain/gMotd.model';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GMotd } from '../../../../../common/dataservice/domain/gMotd.model';
+import { TipAttachmentBarComponent } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
     selector: 'motd',

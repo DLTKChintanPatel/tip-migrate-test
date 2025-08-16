@@ -1,5 +1,5 @@
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
@@ -10,7 +10,7 @@ import lodash from 'lodash';
 import $log from 'hlog';
 import { ContractToProgramRelationDomain } from './contractToProgramRelation.domain';
 import { ContractToProgramRelationService } from './contractToProgramRelation.service';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
  
 export class ContractToProgramRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;

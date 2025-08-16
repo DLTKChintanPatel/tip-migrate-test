@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

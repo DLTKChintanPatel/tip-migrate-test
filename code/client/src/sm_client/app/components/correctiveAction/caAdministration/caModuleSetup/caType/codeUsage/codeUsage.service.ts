@@ -7,7 +7,7 @@ import { CaProcessCodeListRequestDTO } from '../../../../../../common/dataservic
 import { MemoRequestDTO } from '../../../../../../common/dataservice/dto/memoRequestDTO.model';
 import { StandardTextListRequestDTO } from '../../../../../../common/dataservice/dto/standardTextListRequestDTO.model';
 import { Observable } from 'rxjs';
-import { StandardTextListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListResponseDTO.model';
+import { StandardTextListResponseDTO } from '../../../../../../common/dataservice/dto/standardTextListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',

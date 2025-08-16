@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
-import { QuerySetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/querySetupRequestDTO.model";
-import { TestQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/testQueryRequestDTO.model";
-import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/util/gDashboardConfigWebQuery.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { BaseRequestDTO } from "../../../common/dataservice/dto/baseRequestDTO.model";
+import { DashboardQueryDTO } from "../../../common/dataservice/dto/dashboardQueryDTO.model";
+import { QuerySetupRequestDTO } from "../../../common/dataservice/dto/querySetupRequestDTO.model";
+import { TestQueryRequestDTO } from "../../../common/dataservice/dto/testQueryRequestDTO.model";
+import { GDashboardConfigWebQuery } from "../../../common/dataservice/util/gDashboardConfigWebQuery.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 

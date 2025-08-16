@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
@@ -12,9 +12,9 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import { getAllSortOptions, GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import DataSource from "devextreme/data/data_source";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { InspToLotQtySaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/inspToLotQtySaveOrUpdateRequestDTO.model";
-import { GSampleLettersDTO } from "src/sm_client/app/common/dataservice/dto/gSampleLettersDTO.model";
-import { GetInspToLotQtyListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getInspToLotQtyListRequestDTO.model";
+import { InspToLotQtySaveOrUpdateRequestDTO } from "../../../../common/dataservice/dto/inspToLotQtySaveOrUpdateRequestDTO.model";
+import { GSampleLettersDTO } from "../../../../common/dataservice/dto/gSampleLettersDTO.model";
+import { GetInspToLotQtyListRequestDTO } from "../../../../common/dataservice/dto/getInspToLotQtyListRequestDTO.model";
 
 @Component({
     selector: 'inspectionlevellotqtyrel',

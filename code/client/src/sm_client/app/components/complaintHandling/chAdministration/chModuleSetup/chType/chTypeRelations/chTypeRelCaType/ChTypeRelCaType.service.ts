@@ -2,12 +2,12 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { ChTypeToCaTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToCaTypeListRequestDTO.model';
-import { ChTypeToCaTypeSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToCaTypeSaveUpdateRequestDTO.model';
-import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../../../common/dataservice/angularDataService.service';
+import { ChTypeToCaTypeListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToCaTypeListRequestDTO.model';
+import { ChTypeToCaTypeSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToCaTypeSaveUpdateRequestDTO.model';
+import { CaTypeRequestDTO } from '../../../../../../../common/dataservice/dto/caTypeRequestDTO.model';
+import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
+import { TipGridColumn } from '../../../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

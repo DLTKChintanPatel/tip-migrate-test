@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GCategorySaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gCategorySaveUpdateRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GCategorySaveUpdateRequestDTO } from '../../../../common/dataservice/dto/gCategorySaveUpdateRequestDTO.model';
 import { map } from 'rxjs/operators';
 
 @Injectable({

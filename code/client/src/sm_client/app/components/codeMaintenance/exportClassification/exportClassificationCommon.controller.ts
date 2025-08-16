@@ -3,7 +3,7 @@
 import BaseComponentController from "../../baseComponent.controller";
 import {UIRouter} from "@uirouter/core";
 import {ExportClassificationDomain} from "./exportClassification.domain";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 

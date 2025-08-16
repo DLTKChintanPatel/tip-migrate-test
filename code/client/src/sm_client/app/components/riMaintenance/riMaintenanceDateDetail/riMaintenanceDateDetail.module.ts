@@ -5,10 +5,11 @@ import { CommonModule } from '@angular/common';;
 import { RiMaintenanceDateDetail } from "./riMaintenanceDateDetail.component";
 import { RiMaintenanceDateDetailState } from "./riMaintenanceDateDetail.state";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
@@ -28,6 +29,7 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         TipUiSortableModule,
+        DragDropModule,
         TipQaUiModule,
         TipValidationTypeInfoModule
     ],

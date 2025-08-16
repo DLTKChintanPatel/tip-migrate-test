@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { LanguageOptionsModule } from "src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module";
+import { LanguageOptionsModule } from "../../../../../common/languageOptionsAngular/languageOptions.module";
 import { CmTypeUiConfig } from "./uiConfig.component";
 import { cmTypeUiConfigState } from "./uiConfig.state";
 import { CmTypeUiConfigCmClosureModule } from "./uiConfigCmClosure/uiConfigCmClosure.module";

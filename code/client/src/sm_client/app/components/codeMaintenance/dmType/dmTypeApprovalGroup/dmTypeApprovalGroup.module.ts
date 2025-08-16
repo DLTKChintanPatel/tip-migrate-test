@@ -6,7 +6,7 @@ import { DevExtremeModule } from "devextreme-angular";
 
 import { DmTypeApprovalGroup } from './dmTypeApprovalGroup.component';
 import { dmTypeApprovalGroupState } from './dmTypeApprovalGroup.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 
 @NgModule({

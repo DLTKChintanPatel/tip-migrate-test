@@ -1,12 +1,12 @@
 // LINT_TAG 36E175A8828B37D82C7DCA177746BBCB7A3A9BE40417972E2CB41EB9CED6384E
 'use strict';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import BaseComponentController from '../../../baseComponent.controller';
 import { NcTypeSetupDomain } from './ncTypeSetup.domain';
 import { NcTypeSetupService } from './ncTypeSetup.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { StateInfoService } from '../../../../common/stateInfoService/stateInfoService.service';
 
 //Place any required functionality for ncTypeSetup state in NcTypeSetupController, not here.
 export class NcTypeSetupCommonController extends BaseComponentController {

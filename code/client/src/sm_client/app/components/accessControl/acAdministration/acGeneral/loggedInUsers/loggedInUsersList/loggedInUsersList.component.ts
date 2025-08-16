@@ -3,18 +3,18 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { LoggedInUsersList } from "src/sm_client/app/common/dataservice/domain/loggedInUsersList.model";
-import { LoggedInUsersRequestDTO } from "src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model";
-import { CodeMaintenanceGridInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { LoggedInUsersList } from "../../../../../../common/dataservice/domain/loggedInUsersList.model";
+import { LoggedInUsersRequestDTO } from "../../../../../../common/dataservice/dto/loggedInUsersRequestDTO.model";
+import { CodeMaintenanceGridInfo } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { GenericCodeMaintenanceUtils } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { GenericCodeMaintenanceListComponent } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { LoggedInUsersDomain, LoggedInUsersDomainEventTypes } from "../loggedInUsers.domain";
 import { LoggedInUsersCommonController } from "../loggedInUsersCommon.controller";
 import { LoggedInUsersListService } from "./loggedInUsersList.service";
-import { LoggedInUsersCountDTO } from "src/sm_client/app/common/dataservice/dto/loggedInUsersCountDTO.model";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { LoggedInUsersCountDTO } from "../../../../../../common/dataservice/dto/loggedInUsersCountDTO.model";
+import { BaseRequestDTO } from "../../../../../../common/dataservice/dto/baseRequestDTO.model";
 
 
 @Component({

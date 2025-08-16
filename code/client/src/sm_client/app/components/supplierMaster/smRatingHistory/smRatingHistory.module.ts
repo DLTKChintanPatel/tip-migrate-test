@@ -11,6 +11,7 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { SmRatingHistoryComponent } from "./smRatingHistory.components";
 import { smRatingHistoryState } from "./smRatingHistory.state";
@@ -22,6 +23,7 @@ import { smRatingHistoryState } from "./smRatingHistory.state";
         GridModule,
         TipAttachmentBarModule,
         TipUiSortableModule,
+        DragDropModule,
         TipQaUiModule,
         TipValidationTypeInfoModule,
         TipAdminUiDrawerModule,

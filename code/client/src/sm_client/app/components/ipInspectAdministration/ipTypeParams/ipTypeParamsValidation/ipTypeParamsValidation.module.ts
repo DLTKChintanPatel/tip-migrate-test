@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 
 import { ipTypeParamsValidationState } from './ipTypeParamsValidation.state';
 import { IpTypeParamsValidation } from './iptypeParamsValidation.component';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
   imports: [

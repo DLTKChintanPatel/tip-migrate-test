@@ -1,25 +1,25 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit, OnInit, ViewChild} from '@angular/core';
 import $log from 'hlog';
-import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
+import { ConditionalFormatEmailRecipientDTO } from '../../../../common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumnSrcType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatParamType } from '../tip-condition-format.types';
 import lodash from 'lodash';
 import moment from 'moment';
 import { GRID_CONTAINERS_GENERIC_NAMES, EMAIL_TEMPLATE_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GridComponent } from '../../grid/grid.component';
 import { GridHelper } from '../../grid/gridHelper.util';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from '../../grid/grid.types';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { QueryBuilderRowType, RelationSrcType, ValueSourceType, OperationSourceType, QueryOperationType } from '../../query-builder/query-builder.types';
 import { TipQaUiElement, TipQaUiElementId } from '../../tip-qa-ui/tip-qa-ui.types';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatSetupResultDTO.model';
-import { QueryChoiceDTO } from 'src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model';
-import { getListDelimiters } from 'src/sm_client/app/utils/tipUtils';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
+import { ConditionalFormatSetupResultDTO } from '../../../../common/dataservice/dto/conditionalFormatSetupResultDTO.model';
+import { QueryChoiceDTO } from '../../../../common/dataservice/dto/queryChoiceDTO.model';
+import { getListDelimiters } from '../../../../utils/tipUtils';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 
 @Component({
   selector: 'tip-condition-format-detail',

@@ -1,10 +1,10 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
-import { SFEDashboardOperatorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEDashboardOperatorRequestDTO.model';
-import { SFEDashboardRecentActivityRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEDashboardRecentActivityRequestDTO.model';
-import { SFEDashboardSaveOperatorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEDashboardSaveOperatorRequestDTO.model';
+import { SFEDashboardOperatorRequestDTO } from '../../common/dataservice/dto/sFEDashboardOperatorRequestDTO.model';
+import { SFEDashboardRecentActivityRequestDTO } from '../../common/dataservice/dto/sFEDashboardRecentActivityRequestDTO.model';
+import { SFEDashboardSaveOperatorRequestDTO } from '../../common/dataservice/dto/sFEDashboardSaveOperatorRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

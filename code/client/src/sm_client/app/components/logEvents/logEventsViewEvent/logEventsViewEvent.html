@@ -86,7 +86,7 @@
                                     [options]="sortableOptionsGeneralView"
                                     *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
                                 <div *ngFor="let element of generalView"
-                                     class="tip-ui-sortable-item {{element.width}}"
+                                     class="tip-ui-sortable-item {{element.width}}" cdkDrag
                                      [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                                 </div>
@@ -277,7 +277,7 @@
                                                     [options]="sortableOptionsGeneralView"
                                                     *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
                                                 <div *ngFor="let element of generalView"
-                                                     class="tip-ui-sortable-item {{element.width}}"
+                                                     class="tip-ui-sortable-item {{element.width}}" cdkDrag
                                                      [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                                                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                                                 </div>
