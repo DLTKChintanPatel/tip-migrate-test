@@ -2,11 +2,11 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
-import { FactoryOperationRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelSaveRequestDTO.model';
-import { FactoryOperationRelDeleteRequest } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelDeleteRequest.model';
+import { FactoryListRequestDTO } from '../../../../../../common/dataservice/dto/factoryListRequestDTO.model';
+import { FactoryOperationRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/factoryOperationRelSaveRequestDTO.model';
+import { FactoryOperationRelDeleteRequest } from '../../../../../../common/dataservice/dto/factoryOperationRelDeleteRequest.model';
 
 @Injectable({
     providedIn: 'root',

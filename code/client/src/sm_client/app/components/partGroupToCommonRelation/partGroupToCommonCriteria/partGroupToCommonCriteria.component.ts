@@ -27,7 +27,7 @@ import  { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import {WarehouseFindFormComponent} from "./../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
 import { OperationFindFormComponent } from './../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { GWarehouse } from '../../../common/dataservice/domain/gWarehouse.model';
-import { PartGroupToCommonCriteriaResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaResponseDTO.model';
+import { PartGroupToCommonCriteriaResponseDTO } from '../../../common/dataservice/dto/partGroupToCommonCriteriaResponseDTO.model';
 
 @Component({
     selector: 'part-group-to-common-criteria',

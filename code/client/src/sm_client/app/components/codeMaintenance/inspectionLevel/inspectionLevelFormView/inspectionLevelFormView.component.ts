@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { InspectionLevelFormViewService } from './inspectionLevelFormView.service';
@@ -10,9 +10,9 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { InspectionLevelUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/domain/inspectionLevelUpdateRequestDTO.model';
+import { InspectionLevelUpdateRequestDTO } from '../../../../common/dataservice/domain/inspectionLevelUpdateRequestDTO.model';
 
 @Component({
     selector: 'inspection-level-form-view',

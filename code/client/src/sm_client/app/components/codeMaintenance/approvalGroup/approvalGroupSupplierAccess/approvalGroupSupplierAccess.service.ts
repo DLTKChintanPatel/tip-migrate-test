@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ApprGrSuppRelAddDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGrSuppRelAddDeleteRequestDTO.model";
-import { ApprovalGroupSuppRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupSuppRelRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { ApprGrSuppRelAddDeleteRequestDTO } from "../../../../common/dataservice/dto/apprGrSuppRelAddDeleteRequestDTO.model";
+import { ApprovalGroupSuppRelRequestDTO } from "../../../../common/dataservice/dto/approvalGroupSuppRelRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 

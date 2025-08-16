@@ -5,7 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { DevExtremeModule } from "devextreme-angular";
 import { RskTypeRelProcessReport } from './rskTypeRelProcessReport.component';
 import { rskTypeRelProcessReportState } from './rskTypeRelProcessReport.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { GridModule } from '../../../../../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
   imports: [

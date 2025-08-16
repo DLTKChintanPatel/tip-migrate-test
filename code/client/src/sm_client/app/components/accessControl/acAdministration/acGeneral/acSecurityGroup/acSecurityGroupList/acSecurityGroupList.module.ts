@@ -7,7 +7,7 @@ import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
 import { AcSecurityGroupListComponent } from "./acSecurityGroupList.component";
 import { acSecurityGroupListState } from "./acSecurityGroupList.state";
-import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module";
+import { DownloadModuleTypeSettingsModule } from "../../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 @NgModule({
     imports: [

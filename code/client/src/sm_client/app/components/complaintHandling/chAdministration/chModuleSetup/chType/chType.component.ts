@@ -4,18 +4,18 @@ import $log from 'hlog';
 import { ChTypeCommonController } from './chTypeCommon.controller';
 import { ChTypeService } from './chType.service';
 import { ChTypeDomain } from './chType.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
-import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
-import { ChTypeSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeSaveUpdateRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { ChTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeListRequestDTO.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { ChType } from '../../../../../common/dataservice/domain/ChType.model';
+import { ChTypeSaveUpdateRequestDTO } from '../../../../../common/dataservice/dto/chTypeSaveUpdateRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { ChTypeListRequestDTO } from '../../../../../common/dataservice/dto/chTypeListRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { TipAttachmentBarComponent } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { getAdditionalDmWhereUsedData } from '../../../../../utils/tipUtils';
 
 @Component({
     selector: 'ch-type',

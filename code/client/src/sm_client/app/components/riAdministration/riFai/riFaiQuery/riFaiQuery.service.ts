@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { RiFaiRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiRequestDTO.model';
-import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
-import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { RiFaiRequestDTO } from '../../../../common/dataservice/dto/riFaiRequestDTO.model';
+import { BusinessUnitOnlyRequestDTO } from '../../../../common/dataservice/dto/businessUnitOnlyRequestDTO.model';
+import { pwAdminRequestDTO } from '../../../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { SupplierNameRequestDTO } from '../../../../common/dataservice/dto/supplierNameRequestDTO.model';
 
 @Injectable({
     providedIn: 'root'

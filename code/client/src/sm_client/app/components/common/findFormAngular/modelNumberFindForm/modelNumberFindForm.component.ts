@@ -7,7 +7,7 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
+import { GModelNumber } from '../../../../common/dataservice/domain/gModelNumber.model';
 
 @Component({
   selector: 'tip-model-number-find-form',

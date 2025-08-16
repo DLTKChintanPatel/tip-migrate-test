@@ -2,14 +2,14 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CharManagementDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementDataRequestDTO.model';
-import { CharManagementSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementSaveRequestDTO.model';
-import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
-import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
-import { GetDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getDefaultCritRequestDTO.model';
-import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { CharManagementDataRequestDTO } from '../../../common/dataservice/dto/charManagementDataRequestDTO.model';
+import { CharManagementSaveRequestDTO } from '../../../common/dataservice/dto/charManagementSaveRequestDTO.model';
+import { DefaultListsForCriteriaRequestDTO } from '../../../common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
+import { GetAQLListRequestDTO } from '../../../common/dataservice/dto/getAQLListRequestDTO.model';
+import { GetDefaultCritRequestDTO } from '../../../common/dataservice/dto/getDefaultCritRequestDTO.model';
+import { ItemMasterRequestDTO } from '../../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { SupplierNameRequestDTO } from '../../../common/dataservice/dto/supplierNameRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
 

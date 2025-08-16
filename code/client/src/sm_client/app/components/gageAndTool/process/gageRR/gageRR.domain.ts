@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import lodash from "lodash";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { GageRRAnalysisObjDTO } from "src/sm_client/app/common/dataservice/dto/gageRRAnalysisObjDTO.model";
-import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
-import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
+import { EventQueueService } from "../../../../appEvent/event.queue.service";
+import { GageRRAnalysisObjDTO } from "../../../../common/dataservice/dto/gageRRAnalysisObjDTO.model";
+import { GtRrDetailsResultsDTO } from "../../../../common/dataservice/dto/gtRrDetailsResultsDTO.model";
+import { DomainEventTypes, TabInfo } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { CodeMaintenanceDomainInterface } from "../../../../interfaces/codeMaintenanceDomain.interface";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 
 export type GageRRDomainEventTypes = DomainEventTypes | 'RECORD_CHANGED_OR_SAVED_OR_CANCELED';

@@ -6,10 +6,10 @@ import { DxTextBoxModule } from "devextreme-angular";
 
 import { DmAssociatedChildDocument } from './dmAssociatedChildDocument.component';
 import { dmAssociatedChildDocumentState } from './dmAssociatedChildDocument.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { DmNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dmNumberFindForm/dmNumberFindForm.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { TipAuditTrailModule } from "src/sm_client/app/components/tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { GridModule } from '../../../../tipBasicComponents/grid/grid.module';
+import { DmNumberFindFormModule } from "../../../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.module";
+import { TipAttributeDirectivesModule } from "../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAuditTrailModule } from "../../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 
 @NgModule({
   imports: [

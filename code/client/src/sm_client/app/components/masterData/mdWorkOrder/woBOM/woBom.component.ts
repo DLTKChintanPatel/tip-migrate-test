@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOBomService } from "./woBom.service";
 import $log from 'hlog';
-import { WoBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/woBOMRequestDTO.model";
+import { WoBOMRequestDTO } from "../../../../common/dataservice/dto/woBOMRequestDTO.model";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
+import { SnBomLower } from "../../../../common/dataservice/domain/snBomLower.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 

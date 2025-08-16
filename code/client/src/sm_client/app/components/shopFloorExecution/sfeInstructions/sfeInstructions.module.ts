@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
@@ -8,7 +8,7 @@ import { SfeInstructionsComponent } from "./sfeInstructions.component";
 import { sfeInstructionsState } from "./sfeInstructions.state";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipZoomZoomImageModule } from "../../common/tipZoomZoomImage/tipZoomZoomImage.module";
 import { BrowserModule } from "@angular/platform-browser";

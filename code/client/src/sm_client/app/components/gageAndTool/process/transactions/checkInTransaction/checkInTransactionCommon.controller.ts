@@ -1,21 +1,21 @@
 import { Injectable, ViewChild } from "@angular/core";
 import dxTreeList from "devextreme/ui/tree_list";
 import lodash from "lodash";
-import { GtPreventMaintenanceRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller"
-import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { AssetNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
-import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service"
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { GtPreventMaintenanceRequestDTO } from "../../../../../common/dataservice/dto/gtPreventMaintenanceRequestDTO.model";
+import { MemoRequestDTO } from "../../../../../common/dataservice/dto/memoRequestDTO.model";
+import BaseComponentController from "../../../../baseComponent.controller"
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { AssetNumberFindFormComponent } from "../../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
+import { TipTreeListComponent } from "../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component";
+import { TipTreeListColumn, TipTreeListConfig } from "../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { LazyLoadedChildHelper } from "../../../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service"
+import { showModal } from '../../../../../utils/htmlComponentUtils';
+import { isNullOrUndefined, objectIsEmpty } from '../../../../../utils/objectUtils';
 import { CheckInTransactionDomain, GridRecordInterface } from "./checkInTransaction.domain"
 import { CheckInTransactionService } from "./checkInTransaction.service";
-import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
+import { GtLocationResponseDTO } from "../../../../../common/dataservice/dto/gtLocationResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',

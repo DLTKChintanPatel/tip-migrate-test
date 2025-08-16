@@ -10,8 +10,8 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { Properties } from "devextreme/ui/html_editor";
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAttachment/findFormTextAttachment.utils';
-import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
+import { AttachmentRequestDTO } from '../../../../common/dataservice/dto/attachmentRequestDTO.model';
+import { GStandardDisp } from '../../../../common/dataservice/domain/gStandardDisp.model';
 import { map } from 'rxjs/operators';
 
 @Component({

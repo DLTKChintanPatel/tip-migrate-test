@@ -3,7 +3,7 @@ import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { MotdList } from "./motdList.component";
 import { motdListState } from "./motdList.state";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { DxCheckBoxModule } from "devextreme-angular";
 
 

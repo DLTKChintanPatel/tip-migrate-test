@@ -1,9 +1,9 @@
-import { LoginIdSecurityGroupDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupDTO.model";
-import { QSavedQueryDTO } from "src/sm_client/app/common/dataservice/dto/qSavedQueryDTO.model";
-import { QueryChoiceDTO } from "src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model";
-import { QueryOperationDTO } from "src/sm_client/app/common/dataservice/dto/queryOperationDTO.model";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
+import { LoginIdSecurityGroupDTO } from "../../../common/dataservice/dto/loginIdSecurityGroupDTO.model";
+import { QSavedQueryDTO } from "../../../common/dataservice/dto/qSavedQueryDTO.model";
+import { QueryChoiceDTO } from "../../../common/dataservice/dto/queryChoiceDTO.model";
+import { QueryOperationDTO } from "../../../common/dataservice/dto/queryOperationDTO.model";
+import { QueryRequestDTO } from "../../../common/dataservice/dto/queryRequestDTO.model";
+import { TipBooleanType } from "../../../types/tipBasicTypes";
 import { QFieldDTO } from "../../../common/dataservice/dto/qFieldDTO.model";
 import { TipQaDropDownSelectOptions, TipQaUiElement } from "../tip-qa-ui/tip-qa-ui.types";
 

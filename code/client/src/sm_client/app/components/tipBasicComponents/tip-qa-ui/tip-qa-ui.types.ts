@@ -1,4 +1,4 @@
-import { QueryChoiceDTO } from "src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model";
+import { QueryChoiceDTO } from "../../../common/dataservice/dto/queryChoiceDTO.model";
 import { TipGridConfig } from "../grid/grid.types";
 import { TipAttachmentSettings } from "../tip-attachment-bar/tip-attachment-bar.component";
 import { GridComponent } from "../grid/grid.component";

@@ -3,8 +3,8 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { WorkDaysNewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDaysNewRequestDTO.model';
-import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDayRequestDTO.model';
+import { WorkDaysNewRequestDTO } from '../../../../../common/dataservice/dto/workDaysNewRequestDTO.model';
+import { WorkDayRequestDTO } from '../../../../../common/dataservice/dto/workDayRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

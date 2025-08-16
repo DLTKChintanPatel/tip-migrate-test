@@ -1,15 +1,15 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-import { GTaskCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model';
-import { GTaskLoadRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskLoadRequestDTO.model';
-import { GTaskPLanTemplateListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model';
-import { GTaskPlanUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanUpdateDTO.model';
-import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
-import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
+import { GTaskCodeRequestDTO } from '../../../../common/dataservice/dto/gTaskCodeReqeustDTO.model';
+import { GTaskLoadRequestDTO } from '../../../../common/dataservice/dto/gTaskLoadRequestDTO.model';
+import { GTaskPLanTemplateListRequestDTO } from '../../../../common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model';
+import { GTaskPlanUpdateDTO } from '../../../../common/dataservice/dto/gTaskPlanUpdateDTO.model';
+import { NcBaseDTO } from '../../../../common/dataservice/dto/ncBaseDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { AttachmentCopyRequestDTO } from '../../../../common/dataservice/dto/attachmentCopyRequestDTO.model';
+import { viewMoreViewLessFeature } from '../../../../utils/tipUtils';
 
 @Injectable({
     providedIn: 'root',

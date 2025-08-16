@@ -5,7 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { NcTypeSetupVoidRevReassign }  from './ncTypeSetupVoidRevReassign.component';
 import { ncTypeSetupVoidRevReassignState } from './ncTypeSetupVoidRevReassign.state';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from '../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 
 @NgModule({

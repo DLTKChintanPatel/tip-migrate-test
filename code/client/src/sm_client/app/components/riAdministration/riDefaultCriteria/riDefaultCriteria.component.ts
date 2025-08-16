@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component,  ElementRef,  OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
@@ -11,24 +11,24 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import BaseComponentController from '../../baseComponent.controller';
 import {  GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import lodash from 'lodash';
-import { dateToFrmtDate, dateToFrmtDateDetailsWithMilliSeconds, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
+import { dateToFrmtDate, dateToFrmtDateDetailsWithMilliSeconds, frmtDateToDate } from '../../../utils/dateUtils';
+import { GClassCode } from '../../../common/dataservice/domain/gClassCode.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
-import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
-import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
+import { GInspSkillLevel } from '../../../common/dataservice/domain/gInspSkillLevel.model';
+import { GDefectLocation } from '../../../common/dataservice/domain/gDefectLocation.model';
+import { GSamplePlans } from '../../../common/dataservice/domain/GSamplePlans.model';
+import { GSampleLevels } from '../../../common/dataservice/domain/GSampleLevels.model';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
-import { GetDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getDefaultCritRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { RiUpdateDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riUpdateDefaultCritRequestDTO.model';
-import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { BusinessUnitOnlyRequestDTO } from '../../../common/dataservice/dto/businessUnitOnlyRequestDTO.model';
+import { GetDefaultCritRequestDTO } from '../../../common/dataservice/dto/getDefaultCritRequestDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { RiUpdateDefaultCritRequestDTO } from '../../../common/dataservice/dto/riUpdateDefaultCritRequestDTO.model';
+import { RiCriteria } from '../../../common/dataservice/domain/riCriteria.model';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
 	selector: 'ri-default-criteria',

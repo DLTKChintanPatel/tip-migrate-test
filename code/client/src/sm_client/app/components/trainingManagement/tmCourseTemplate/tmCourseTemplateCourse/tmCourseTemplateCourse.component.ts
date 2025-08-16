@@ -3,18 +3,18 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { TmCourseTemplateCommonController } from "../tmCourseTemplateCommon.controller";
 import { TmCourseTemplateCourseService } from "./tmCourseTemplateCourse.service";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { TmCourseTemplateDomain } from "../tmCourseTemplate.domain";
 import { TmCourseTemplateService } from "../tmCourseTemplate.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
 import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { FindFormSkillLevelRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { MemoRequestDTO } from "../../../../common/dataservice/dto/memoRequestDTO.model";
+import { FindFormSkillLevelRequestDTO } from "../../../../common/dataservice/dto/findFormSkillLevelRequestDTO.model";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../utils/dxUtils/dxHtmlUtils";
 
 @Component({
     selector: 'tm-course-template-course',

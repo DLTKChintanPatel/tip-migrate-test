@@ -1,17 +1,17 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ApqTypeHist } from "src/sm_client/app/common/dataservice/domain/apqTypeHist.model";
-import { ApqTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqTaskPlanListRequestDTO.model";
-import { ApqTaskPlanSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqTaskPlanSaveRequestDTO.model";
-import { ApqTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model";
-import { GTaskCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model";
-import { GTaskPLanTemplateListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { ApqTypeHist } from "../../../common/dataservice/domain/apqTypeHist.model";
+import { ApqTaskPlanListRequestDTO } from "../../../common/dataservice/dto/apqTaskPlanListRequestDTO.model";
+import { ApqTaskPlanSaveRequestDTO } from "../../../common/dataservice/dto/apqTaskPlanSaveRequestDTO.model";
+import { ApqTypeRequestDTO } from "../../../common/dataservice/dto/apqTypeRequestDTO.model";
+import { GTaskCodeRequestDTO } from "../../../common/dataservice/dto/gTaskCodeReqeustDTO.model";
+import { GTaskPLanTemplateListRequestDTO } from "../../../common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { NcBaseDTO } from "../../../common/dataservice/dto/ncBaseDTO.model";
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { viewMoreViewLessFeature } from "src/sm_client/app/utils/tipUtils";
+import { viewMoreViewLessFeature } from "../../../utils/tipUtils";
 import { ApqTaskPlanComponent } from "./apqTaskPlan.component";
 @Injectable({
     providedIn: "root"

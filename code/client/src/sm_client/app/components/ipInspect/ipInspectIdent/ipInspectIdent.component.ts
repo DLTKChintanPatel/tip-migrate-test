@@ -33,12 +33,12 @@ import {IpInspectService} from "../ipInspect.service";
 import {TipAuditTrailComponent} from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import {LocationFindFormComponent} from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { CustomElementGetRequestDTO } from '../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { getShallowCopiedPropertiesWithRefIntact, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
+import { getShallowCopiedPropertiesWithRefIntact, objectIsEmpty } from '../../../utils/objectUtils';
+import { populateCustomerName } from '../../../utils/customerUtils';
 
 @Component({
     selector: 'ip-inspect-ident',

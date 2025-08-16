@@ -7,8 +7,8 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { CaTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateUpperDTO.model';
-import { CaTaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateLowerDTO.model';
+import { CaTaskPlanTemplateUpperDTO } from '../../../../common/dataservice/dto/caTaskPlanTemplateUpperDTO.model';
+import { CaTaskPlanTemplateLowerDTO } from '../../../../common/dataservice/dto/caTaskPlanTemplateLowerDTO.model';
 
 @Component({
   selector: 'tip-ca-task-plan-template-find-form',

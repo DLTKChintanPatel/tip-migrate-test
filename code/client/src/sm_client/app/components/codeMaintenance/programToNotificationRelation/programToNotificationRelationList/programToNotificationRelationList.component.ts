@@ -1,7 +1,7 @@
 // LINT_TAG A2AD092E44A5EC1FE0685A8DB8E79745A490643E09625FF8C4567B0BE1261FA3
 'use strict';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -10,7 +10,7 @@ import { ProgramToNotificationRelationDomain, ProgramToNotificationRelationDomai
 import { ProgramToNotificationRelationService } from '../programToNotificationRelation.svc';
 import { ProgramToNotificationRelationCommonController } from '../programToNotificationRelationCommon.controller';
 import { ProgramToNotificationRelationListService } from './programToNotificationRelationList.svc';
-import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
+import { GProgramCode } from '../../../../common/dataservice/domain/gProgramCode.model';
 
 @Component({
 	selector:    'program-to-notification-relation-list',

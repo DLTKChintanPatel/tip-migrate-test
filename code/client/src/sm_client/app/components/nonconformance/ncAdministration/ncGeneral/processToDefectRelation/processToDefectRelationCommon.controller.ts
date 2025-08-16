@@ -1,17 +1,17 @@
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {ProcessToDefectRelationDomain} from './processToDefectRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 import lodash from 'lodash';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
 import { ProcessToDefectRelationService } from './processToDefectRelation.service';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import $log from 'hlog';
-import { ProcessListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processListRequestDTO.model';
-import { NcGeneralProcessDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProcessDataDTO.model';
+import { ProcessListRequestDTO } from '../../../../../common/dataservice/dto/processListRequestDTO.model';
+import { NcGeneralProcessDataDTO } from '../../../../../common/dataservice/dto/ncGeneralProcessDataDTO.model';
 
 export class ProcessToDefectRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;

@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { MdWorkOrderApprovalsService } from "./mdWorkOrderApprovals.service";

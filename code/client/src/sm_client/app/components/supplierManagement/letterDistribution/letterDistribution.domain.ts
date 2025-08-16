@@ -1,12 +1,12 @@
 // LINT_TAG ABEBA97D9D9EF6D701D27A3299BD71043A7333E541E4CD570148413D44C03E09
 'use strict';
 import { Injectable } from '@angular/core';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { SrLetterDistribution } from 'src/sm_client/app/common/dataservice/domain/srLetterDistribution.model';
-import { SrVendorLetter } from 'src/sm_client/app/common/dataservice/domain/srVendorLetter.model';
-import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/srVendorType.model';
-import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryDTO.model';
-import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { SrLetterDistribution } from '../../../common/dataservice/domain/srLetterDistribution.model';
+import { SrVendorLetter } from '../../../common/dataservice/domain/srVendorLetter.model';
+import { SrVendorType } from '../../../common/dataservice/domain/srVendorType.model';
+import { SrCategoryDTO } from '../../../common/dataservice/dto/srCategoryDTO.model';
+import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';

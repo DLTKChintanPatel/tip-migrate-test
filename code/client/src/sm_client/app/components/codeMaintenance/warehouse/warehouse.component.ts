@@ -1,14 +1,14 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { WarehouseCommonController } from "./warehouseCommon.controller";
 import { WarehouseDomain } from "./warehouse.domain";
 import { WarehouseService } from "./warehouse.service";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { SaveWarehouseRecordRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWarehouseRecordRequestDTO.model";
+import { SaveWarehouseRecordRequestDTO } from "../../../common/dataservice/dto/saveWarehouseRecordRequestDTO.model";
 import { TabInfo } from "../genericCodeMaintenance/genericCodeMaintenance.types";
 
 @Component({

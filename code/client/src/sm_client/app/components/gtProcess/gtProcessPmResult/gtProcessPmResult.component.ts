@@ -1,9 +1,9 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { GtProcessDomain } from '../gtProcess.domain';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../common/notification/notification.service';
 import { GtProcessService } from '../gtProcess.service';
 
 

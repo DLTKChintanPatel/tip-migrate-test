@@ -1,12 +1,12 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 
 import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from '../../../../utils/objectUtils';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -15,15 +15,15 @@ import { PartGroupToCommonCritFormViewService } from './amPartGroupToCommonCrit.
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import lodash from 'lodash';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GetAmPartGroupToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAmPartGroupToCommonCritListRequestDTO.model';
-import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from 'src/sm_client/app/utils/dateUtils';
+import { GetAmPartGroupToCommonCritListRequestDTO } from '../../../../common/dataservice/dto/getAmPartGroupToCommonCritListRequestDTO.model';
+import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from '../../../../utils/dateUtils';
 import { CommonCriteriaFindFormComponent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { AmPgrpToCrit } from 'src/sm_client/app/common/dataservice/domain/amPgrpToCrit.model';
+import { AmPgrpToCrit } from '../../../../common/dataservice/domain/amPgrpToCrit.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
-import { AmPartGroupToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
+import { AmPartGroupToCritSaveOrUpdateRequestDTO } from '../../../../common/dataservice/dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
 
 
 @Component({

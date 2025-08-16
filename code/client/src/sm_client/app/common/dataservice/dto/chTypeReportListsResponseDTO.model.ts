@@ -1,4 +1,4 @@
-import { TipPair } from 'src/sm_client/app/types/tipBasicTypes';
+import { TipPair } from '../../../types/tipBasicTypes';
 import { BaseDTO } from '../dto/baseDTO.model';
 
 export interface ChTypeReportListsResponseDTO extends BaseDTO {

@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { DMCategoryRequestDTO } from '../../../../common/dataservice/dto/dmCategoryRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

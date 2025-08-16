@@ -1,7 +1,7 @@
 // LINT_TAG D9654274E40177285C6B02E897F56097514008B4D166E4D71B4701F63DB3323
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmPersonnelClassFormViewService } from './tmPersonnelClassFormView.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
@@ -9,7 +9,7 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 import lodash from 'lodash';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
-import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
+import { TmPersonnelClass } from '../../../../../../common/dataservice/domain/tmPersonnelClass.model';
 
 @Component({
 	selector: 'tm-personnel-class-form-view',

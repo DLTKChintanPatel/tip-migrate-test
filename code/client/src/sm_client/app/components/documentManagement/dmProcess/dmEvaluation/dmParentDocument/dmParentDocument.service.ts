@@ -1,19 +1,19 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
-import { DmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCustomDataGetRequestDTO.model";
-import { DmCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCustomDataSaveRequestDTO.model";
-import { DmDocumentCheckInOutRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentCheckInOutRequestDTO.model";
-import { DMDocumentQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentQueryRequestDTO.model";
-import { DocumentFamilyViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
-import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
-import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { BaseRequestDTO } from "../../../../../common/dataservice/dto/baseRequestDTO.model";
+import { CustomElementGetRequestDTO } from "../../../../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { DmCustomDataGetRequestDTO } from "../../../../../common/dataservice/dto/dmCustomDataGetRequestDTO.model";
+import { DmCustomDataSaveRequestDTO } from "../../../../../common/dataservice/dto/dmCustomDataSaveRequestDTO.model";
+import { DmDocumentCheckInOutRequestDTO } from "../../../../../common/dataservice/dto/dmDocumentCheckInOutRequestDTO.model";
+import { DMDocumentQueryRequestDTO } from "../../../../../common/dataservice/dto/dmDocumentQueryRequestDTO.model";
+import { DocumentFamilyViewRequestDTO } from "../../../../../common/dataservice/dto/documentFamilyViewRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { FindFormProjectListRequestDTO } from "../../../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { LocationCodeListRequestDTO } from "../../../../../common/dataservice/dto/locationCodeListRequestDTO.model";
+import { MemoRequestDTO } from "../../../../../common/dataservice/dto/memoRequestDTO.model";
+import { NcBaseDTO } from "../../../../../common/dataservice/dto/ncBaseDTO.model";
+import { pwAdminRequestDTO } from "../../../../../common/dataservice/dto/pwAdminRequestDTO.model";
 
 @Injectable({
     providedIn: "root"

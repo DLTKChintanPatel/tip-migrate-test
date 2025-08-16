@@ -3,11 +3,11 @@
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
-import { GDllFormsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDllFormsRequestDTO.model';
-import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
+import { GDllFormsRequestDTO } from '../../../../../../common/dataservice/dto/gDllFormsRequestDTO.model';
+import { TIP_POPUP_IDS } from '../../../../../common/enums-angular';
+import { BaseDTO } from '../../../../../../common/dataservice/dto/baseDTO.model';
 import { Observable } from 'rxjs';
-import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
+import { PopupSetupResponseDTO } from '../../../../../../common/dataservice/dto/popupSetupResponseDTO.model';
 @Injectable({
     providedIn: 'root',
 })

@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { RiSpecificCriteriaQueryModule } from './riSpecificCriteriaQuery/riSpecificCriteriaQuery.module';
@@ -16,7 +16,7 @@ import { CustomerFindFormModule } from "../../common/findFormAngular/customerFin
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { RiSpecificCriteriaReviewModule } from "./riSpecificCriteriaReview/riSpecificCriteriaReview.module";
 import { RiSpecificCriteriaUsageModule } from "./riSpecificCriteriaUsage/riSpecificCriteriaUsage.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ManufacturerFindFormModule } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 

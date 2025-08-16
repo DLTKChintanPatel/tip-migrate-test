@@ -1,19 +1,19 @@
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
-import { DmTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListResponseDTO.model';
-import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
-import { DMTypeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/dMTypeResponseDTO.model';
-import { DmDocumentListResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentListResultDTO.model';
-import { DmDocumentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model';
-import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
-import { DmDocumentSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentSaveRequestDTO.model';
-import { DMRepositoryResultDTO } from 'src/sm_client/app/common/dataservice/dto/dMRepositoryResultDTO.model';
-import { GDmVendorRelResultDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelResultDTO.model';
+import { DmTypeListRequestDTO } from '../../../common/dataservice/dto/dmTypeListRequestDTO.model';
+import { DmTypeListResponseDTO } from '../../../common/dataservice/dto/dmTypeListResponseDTO.model';
+import { DmTypeRequestDTO } from '../../../common/dataservice/dto/dmTypeRequestDTO.model';
+import { DMTypeResponseDTO } from '../../../common/dataservice/dto/dMTypeResponseDTO.model';
+import { DmDocumentListResultDTO } from '../../../common/dataservice/dto/dmDocumentListResultDTO.model';
+import { DmDocumentRequestDTO } from '../../../common/dataservice/dto/dmDocumentRequestDTO.model';
+import { DmDocumentResultDTO } from '../../../common/dataservice/dto/dmDocumentResultDTO.model';
+import { DmDocumentSaveRequestDTO } from '../../../common/dataservice/dto/dmDocumentSaveRequestDTO.model';
+import { DMRepositoryResultDTO } from '../../../common/dataservice/dto/dMRepositoryResultDTO.model';
+import { GDmVendorRelResultDTO } from '../../../common/dataservice/dto/gDmVendorRelResultDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { DmCreateAttachmentWithoutContentDTO } from 'src/sm_client/app/common/dataservice/dto/dmCreateAttachmentWithoutContentDTO.model';
+import { DmCreateAttachmentWithoutContentDTO } from '../../../common/dataservice/dto/dmCreateAttachmentWithoutContentDTO.model';
 
 @Injectable({
     providedIn: 'root',

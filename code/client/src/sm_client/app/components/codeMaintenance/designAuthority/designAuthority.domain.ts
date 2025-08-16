@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Injectable } from '@angular/core';
-import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
+import { GDesignAuthority } from '../../../common/dataservice/domain/gDesignAuthority.model';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 

@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { FindFormLoginIdRequestDTO } from '../../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
 import { GtTypeGetRequestDTO } from '../../../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { GtToolUseRequestDTO } from '../../../../../common/dataservice/dto/gtToolUseRequestDTO.model';

@@ -3,10 +3,10 @@
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { ExtendedRiSetup } from "../../../riAdministration/riParameters/riParameters.domain";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { dateToFrmtDateDetailed } from "../../../../utils/dateUtils";
 @Injectable({
     providedIn: 'root',
 })

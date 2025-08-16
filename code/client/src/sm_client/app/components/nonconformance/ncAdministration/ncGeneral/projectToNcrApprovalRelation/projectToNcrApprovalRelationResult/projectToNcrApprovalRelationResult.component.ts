@@ -1,28 +1,28 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProjectToNcrApprovalRelationResultService } from './projectToNcrApprovalRelationResult.service';
 import { ProjectToNcrApprovalRelationDomain } from '../projectToNcrApprovalRelation.domain';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
-import { ProjectNcrApprovalRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectNcrApprovalRelDeleteRequestDTO.model';
+import { objectIsEmpty } from '../../../../../../utils/objectUtils';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { ProjectListRequestDTO } from '../../../../../../common/dataservice/dto/projectListRequestDTO.model';
+import { ProjectNcrApprovalRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/projectNcrApprovalRelDeleteRequestDTO.model';
 import lodash from 'lodash';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { ProjectLoginRelDTO } from 'src/sm_client/app/common/dataservice/dto/projectLoginRelDTO.model';
-import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';
+import { ProjectLoginRelDTO } from '../../../../../../common/dataservice/dto/projectLoginRelDTO.model';
+import { NcGeneralProjectDataDTO } from '../../../../../../common/dataservice/dto/ncGeneralProjectDataDTO.model';
 
 @Component({
     selector: 'project-to-ncr-approval-relation-form-view',

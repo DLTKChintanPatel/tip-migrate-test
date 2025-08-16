@@ -1,13 +1,13 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { ServerLogMaintenance } from './serverLogMaintenance.component';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { EmailWithAttachmentSendDTO } from 'src/sm_client/app/common/dataservice/dto/emailWithAttachmentSendDTO.model';
-import { ServerLogRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serverLogRequestDTO.model';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { LOGGING_LEVEL } from 'src/sm_client/app/components/common/enums-angular';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { EmailWithAttachmentSendDTO } from '../../../../../common/dataservice/dto/emailWithAttachmentSendDTO.model';
+import { ServerLogRequestDTO } from '../../../../../common/dataservice/dto/serverLogRequestDTO.model';
+import { BaseDTO } from '../../../../../common/dataservice/dto/baseDTO.model';
+import { AttachmentRequestDTO } from '../../../../../common/dataservice/dto/attachmentRequestDTO.model';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
+import { LOGGING_LEVEL } from '../../../../common/enums-angular';
 
 
 @Injectable({

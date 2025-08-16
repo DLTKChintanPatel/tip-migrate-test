@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiMasterRelationDomain } from '../riMasterRelation.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { showModal } from './../../../../utils/htmlComponentUtils';
@@ -10,9 +10,9 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RiMasterRelationCommonController } from '../riMasterRelationCommon.controller';
 import { RiMasterRelationSkipLotService } from './riMasterRelationSkipLot.service';
-import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
+import { RiFirstRcptSkipLotSampleListRequestDTO } from '../../../../common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { RiSkipLotHist } from 'src/sm_client/app/common/dataservice/domain/riSkipLotHist.model';
+import { RiSkipLotHist } from '../../../../common/dataservice/domain/riSkipLotHist.model';
 import { RiMasterRelationService } from '../riMasterRelation.service';
 
 @Component({

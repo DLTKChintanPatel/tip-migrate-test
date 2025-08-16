@@ -1,10 +1,10 @@
 import { Component, OnInit, OnDestroy} from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "../dmProcess.domain";
 import { DmProcessService } from "../dmProcess.service";
 import { DmProcessCommonController } from "../dmProcessCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
+import { NotificationService } from "../../../../common/notification/notification.service";
+import { generateRecordLockInfoMessage } from "../../../../utils/recordLockUtils";
 
 
 @Component({

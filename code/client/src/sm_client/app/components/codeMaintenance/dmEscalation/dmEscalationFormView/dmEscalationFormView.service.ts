@@ -2,11 +2,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { UpdateDmEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateDmEscalationRequestDTO.model';
+import { UpdateDmEscalationRequestDTO } from '../../../../common/dataservice/dto/updateDmEscalationRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { ValidationAssignToDataResponseDTO } from 'src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model';
+import { ValidationAssignToDataResponseDTO } from '../../../../common/dataservice/dto/validationAssignToDataResponseDTO.model';
 import { Observable } from 'rxjs';
-import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
+import { NcBaseDTO } from '../../../../common/dataservice/dto/ncBaseDTO.model';
 
 @Injectable({
     providedIn: 'root',

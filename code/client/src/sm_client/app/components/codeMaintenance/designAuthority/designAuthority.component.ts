@@ -5,12 +5,12 @@ import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { UIRouter } from "@uirouter/angular";
 import { DesignAuthorityCommonController } from './designAuthorityCommon.controller';
 import { DesignAuthorityService } from './designAuthority.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { DesignAuthorityDomain } from './designAuthority.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { DesignAuthorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/designAuthorityUpdateRequestDTO.model';
+import { DesignAuthorityUpdateRequestDTO } from '../../../common/dataservice/dto/designAuthorityUpdateRequestDTO.model';
 
 @Component({
     selector: 'design-authority',

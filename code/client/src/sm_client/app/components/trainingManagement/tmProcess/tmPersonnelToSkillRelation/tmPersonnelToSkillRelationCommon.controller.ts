@@ -1,8 +1,8 @@
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { TmPersonnelToSkillRelationDomain } from "./tmPersonnelToSkillRelation.domain";
 import { TmPersonnelToSkillRelationService } from "./tmPersonnelToSkillRelation.service";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 
 export class TmPersonnelToSkillRelationCommonController extends BaseComponentController {
     constructor(public name: string, 

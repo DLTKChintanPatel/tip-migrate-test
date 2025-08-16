@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { GageRRSummaryService } from "./gageRRSummary.service";
 import { GageRRCommonController } from "../../gageRRCommon.controller";

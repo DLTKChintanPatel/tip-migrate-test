@@ -2,13 +2,13 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { NotificationService } from '../../../../common/notification/notification.service';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from '../../../../utils/objectUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { FactoryFindFormComponent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { LocationFindFormComponent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
@@ -20,16 +20,16 @@ import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { RiAssociatedSubTierSuppliersListing } from '../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component';
 import { RIInitiationService } from './RIInitiation.service';
-import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
+import { RiTransactDTO } from '../../../../common/dataservice/dto/riTransactDTO.model';
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
 import { map } from 'rxjs/operators';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
-import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
-import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
+import { RiRecord } from '../../../../common/dataservice/domain/riRecord.model';
+import { hideModal } from '../../../../utils/htmlComponentUtils';
+import { RICriteriaRequestDTO } from '../../../../common/dataservice/dto/rICriteriaRequestDTO.model';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
+import { listNullOrEmpty } from '../../../../utils/listUtils';
+import { ItemMasterDTO } from '../../../../common/dataservice/dto/itemMasterDTO.model';
 
 @Component({
     selector: 'ri-initiation-modal',

@@ -4,7 +4,7 @@ import $log from 'hlog';
 import {WorkShiftFormViewService} from './workShiftFormView.service';
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {WorkShiftDomain} from "../workShift.domain";

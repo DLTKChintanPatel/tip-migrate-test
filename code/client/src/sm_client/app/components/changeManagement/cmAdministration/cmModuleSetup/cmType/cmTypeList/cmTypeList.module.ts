@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { CmTypeListComponent } from "./cmTypeList.component";
 import { cmTypeListState } from "./cmTypeList.state";
 import { DownloadModuleTypeSettingsModule } from "../../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";

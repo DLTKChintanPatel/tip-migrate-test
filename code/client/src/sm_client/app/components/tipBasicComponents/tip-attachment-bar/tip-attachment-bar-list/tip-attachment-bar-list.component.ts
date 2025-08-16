@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { PositionConfig } from 'devextreme/animation/position';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { removeNegativeTabIndexFromExistingModals } from '../../../../utils/htmlComponentUtils';
 import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
 import { first } from 'rxjs/operators'
 

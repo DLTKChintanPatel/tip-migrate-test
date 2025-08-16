@@ -1,8 +1,8 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { showModal } from '../../../../utils/htmlComponentUtils';
 import { AmCommodityToCommoncritCommonController } from "../amCommdityToCommonCritCommon.controller";
 import { AmCommodityToCommonRealtionDomain } from "../amCommodityToCommonRelation.domain";
 import { AmCommodityQueryService } from "./amCommodityQuery.service";

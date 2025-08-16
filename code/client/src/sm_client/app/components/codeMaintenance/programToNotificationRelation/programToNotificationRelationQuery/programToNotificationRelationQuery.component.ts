@@ -2,8 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { ProgramCodeListRequestDTO } from '../../../../common/dataservice/dto/programCodeListRequestDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { ProgramFindFormComponent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { ProgramToNotificationRelationDomain } from '../programToNotificationRelation.domain';
@@ -11,8 +11,8 @@ import { ProgramToNotificationRelationService } from '../programToNotificationRe
 import { ProgramToNotificationRelationCommonController } from '../programToNotificationRelationCommon.controller';
 import { ProgramToNotificationRelationQueryService } from './programToNotificationRelationQuery.svc';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { GProgramCode } from '../../../../common/dataservice/domain/gProgramCode.model';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector:    'program-to-notification-relation-query',

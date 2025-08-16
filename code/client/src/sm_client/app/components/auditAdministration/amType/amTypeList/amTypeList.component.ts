@@ -14,7 +14,7 @@ import DataSource from 'devextreme/data/data_source';
 import { AmType } from './../../../../common/dataservice/domain/amType.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { listNullOrEmpty } from '../../../../utils/listUtils';
 
 @Component({
 	selector: 'am-type-list',

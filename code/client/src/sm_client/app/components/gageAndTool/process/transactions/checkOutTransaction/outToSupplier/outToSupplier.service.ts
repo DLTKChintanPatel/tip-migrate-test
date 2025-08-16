@@ -4,12 +4,12 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { FindFormPoListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPoListRequestDTO.model";
-import { FindFormPoListResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormPoListResponseDTO.model";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
-import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model";
-import { TipTreeListColumn } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { FindFormPoListRequestDTO } from "../../../../../../common/dataservice/dto/findFormPoListRequestDTO.model";
+import { FindFormPoListResponseDTO } from "../../../../../../common/dataservice/dto/findFormPoListResponseDTO.model";
+import { SupplierNameRequestDTO } from "../../../../../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { SupplierNameResponseDTO } from "../../../../../../common/dataservice/dto/supplierNameResponseDTO.model";
+import { TipTreeListColumn } from "../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 
 @Injectable({
     providedIn: 'root',

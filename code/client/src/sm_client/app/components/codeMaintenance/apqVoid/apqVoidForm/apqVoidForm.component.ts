@@ -9,15 +9,15 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import lodash from 'lodash';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
 import $log from 'hlog';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqTypeHist.model';
-import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
+import { ApqTypeHist } from '../../../../common/dataservice/domain/apqTypeHist.model';
+import { ApqTypeRequestDTO } from '../../../../common/dataservice/dto/apqTypeRequestDTO.model';
 
 @Component({
 	selector: 'apq-void-form-view',

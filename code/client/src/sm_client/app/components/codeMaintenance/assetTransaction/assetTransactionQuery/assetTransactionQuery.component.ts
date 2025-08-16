@@ -12,7 +12,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { AssetFamilyFindFormComponent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { ToolTypeFindFormComponent } from '../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import {  ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { AssetTransactionComponent } from '../assetTransaction.component';
 import { AssetTransactionDomain } from '../assetTransaction.domain';

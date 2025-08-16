@@ -1,14 +1,14 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { LocationToWorkCenterRelationDomain } from "../locationToWorkCenterRelation.domain";
 import { LocationToWorkCenterRelationService } from "../locationToWorkCenterRelation.service";
 import { LocationToWorkCenterRelationCommonController } from "../locationToWorkCenterRelationCommon.component"; 
 import { LocationToWorkCenterRelationListService } from "./locationToWorkCenterRelationList.service";
-import { CodeMaintenanceGridInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
-import { DOMAIN_EVENT_TYPES } from "src/sm_client/app/components/common/enums-angular";
-import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import { GLocationCodes } from "src/sm_client/app/common/dataservice/domain/gLocationCodes.model";
+import { CodeMaintenanceGridInfo } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { GenericCodeMaintenanceListComponent } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
+import { DOMAIN_EVENT_TYPES } from '../../../../../common/enums-angular';
+import { GenericCodeMaintenanceUtils } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { GLocationCodes } from "../../../../../../common/dataservice/domain/gLocationCodes.model";
 
 @Component({
     selector: 'location-to-work-center-relation-list',

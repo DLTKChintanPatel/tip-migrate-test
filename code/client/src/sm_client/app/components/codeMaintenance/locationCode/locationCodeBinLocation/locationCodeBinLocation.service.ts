@@ -2,9 +2,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { LocCodeBinRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locCodeBinRelListRequestDTO.model';
-import { LocCodeBinRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locCodeBinRelSaveRequestDTO.model';
-import { SaveLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLocationCodeRequestDTO.model';
+import { LocCodeBinRelListRequestDTO } from '../../../../common/dataservice/dto/locCodeBinRelListRequestDTO.model';
+import { LocCodeBinRelSaveRequestDTO } from '../../../../common/dataservice/dto/locCodeBinRelSaveRequestDTO.model';
+import { SaveLocationCodeRequestDTO } from '../../../../common/dataservice/dto/saveLocationCodeRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 

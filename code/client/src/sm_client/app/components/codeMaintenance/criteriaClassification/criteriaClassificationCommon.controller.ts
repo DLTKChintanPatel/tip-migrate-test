@@ -1,6 +1,6 @@
 // LINT_TAG F52FF1D5F3464B0B8FC3E8BDADCB378F46706014061D81863ADA1706943D0FFD
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';

@@ -1,24 +1,24 @@
 import MessageDialogBoxService from './../../messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller"
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { ExtendedRiCommCrit, RiCommonCriteriaDomain } from './riCommonCriteria.domain';
-import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
+import { RiCommCrit } from '../../../common/dataservice/domain/riCommCrit.model';
 import { RiCommonCriteriaService } from './riCommonCriteria.service';
-import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
-import { removeHeadAndBodyTagsFromHTML } from 'src/sm_client/app/utils/stringUtils';
+import { RiCriteriaReqToolListRequestDTO } from '../../../common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
+import { removeHeadAndBodyTagsFromHTML } from '../../../utils/stringUtils';
 import lodash from 'lodash';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { SaveDeleteRiCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiCommonCritRequestDTO.model';
+import { CustomElementGetRequestDTO } from '../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { SaveDeleteRiCommonCritRequestDTO } from '../../../common/dataservice/dto/saveDeleteRiCommonCritRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import $log from 'hlog';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 import { BaseCommonCriteriaController } from '../../baseControllers/baseCommonCriteria.controller';
-import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { RiCommonCritListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritListResponseDTO.model';
+import { RiCommonCritQueryRequestDTO } from '../../../common/dataservice/dto/riCommonCritQueryRequestDTO.model';
+import { dateToFrmtDate } from '../../../utils/dateUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { listNullOrEmpty } from '../../../utils/listUtils';
+import { RiCommonCritListResponseDTO } from '../../../common/dataservice/dto/riCommonCritListResponseDTO.model';
 
 export class RiCommonCriteriaCommonController extends BaseCommonCriteriaController {
 

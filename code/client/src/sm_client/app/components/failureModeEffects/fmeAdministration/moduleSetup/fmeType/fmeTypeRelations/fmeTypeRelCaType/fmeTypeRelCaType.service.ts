@@ -1,10 +1,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
+import { AngularDataService } from '../../../../../../../common/dataservice/angularDataService.service';
+import { CaTypeRequestDTO } from '../../../../../../../common/dataservice/dto/caTypeRequestDTO.model';
+import { TipGridColumn } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 import { FmeCaTypeRelListRequestDTO } from './../../../../../../../common/dataservice/dto/fmeCaTypeRelListRequestDTO.model';
 import { FmeCaTypeRelSaveUpdateRequestDTO } from './../../../../../../../common/dataservice/dto/fmeCaTypeRelSaveUpdateRequestDTO.model';
 

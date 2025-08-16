@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { SfeWorkOrderPriorityListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderPriorityListRequestDTO.model';
+import { SfeWorkOrderPriorityListRequestDTO } from '../../../../common/dataservice/dto/sfeWorkOrderPriorityListRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({

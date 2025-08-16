@@ -24,8 +24,8 @@ import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { SupplierRecoveryDomain } from './supplierRecovery.domain';
 import { SupplierRecoveryService } from './supplierRecovery.service';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { SupplierRecoveryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierRecoveryRequestDTO.model';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { SupplierRecoveryRequestDTO } from '../../../common/dataservice/dto/supplierRecoveryRequestDTO.model';
 
 @Component({
 	selector: 'supplier-recovery',

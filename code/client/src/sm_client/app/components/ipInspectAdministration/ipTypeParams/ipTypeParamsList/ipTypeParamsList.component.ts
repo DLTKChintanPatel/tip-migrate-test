@@ -6,7 +6,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component'
 import { IpTypeParamsListService } from './ipTypeParamsList.service';
@@ -17,7 +17,7 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
+import { IpType } from '../../../../common/dataservice/domain/ipType.model';
 import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({

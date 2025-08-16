@@ -1,10 +1,10 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CmEngChngReqRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmEngChngReqRelListRequestDTO.model';
-import { CmEngChngReqRelSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmEngChngReqRelSaveDeleteRequestDTO.model';
-import { CmTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTaskPlanListRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { CmEngChngReqRelListRequestDTO } from '../../../common/dataservice/dto/cmEngChngReqRelListRequestDTO.model';
+import { CmEngChngReqRelSaveDeleteRequestDTO } from '../../../common/dataservice/dto/cmEngChngReqRelSaveDeleteRequestDTO.model';
+import { CmTaskPlanListRequestDTO } from '../../../common/dataservice/dto/cmTaskPlanListRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

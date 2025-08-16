@@ -1,29 +1,29 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { GageRRCommonController } from "./gageRRCommon.controller";
 import { GageRRDomain } from "./gageRR.domain";
 import { GageRRService } from "./gageRR.service";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { CustomerFindFormComponent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
+import { GtToolFamilyResponseDTO } from "../../../../common/dataservice/dto/gtToolFamilyResponseDTO.model";
 import { AssetFamilyFindFormComponent } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
-import { GageRRDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRRDetailsRequestDTO.model";
+import { GageRRDetailsRequestDTO } from "../../../../common/dataservice/dto/gageRRDetailsRequestDTO.model";
 import { GenericCodeMaintenanceQueryComponent } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
-import { GtRRValuesDTO } from "src/sm_client/app/common/dataservice/dto/gtRRValuesDTO.model";
-import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
-import { GtRrResults } from "src/sm_client/app/common/dataservice/domain/gtRrResults.model";
+import { GtRRValuesDTO } from "../../../../common/dataservice/dto/gtRRValuesDTO.model";
+import { GtRrDetailsResultsDTO } from "../../../../common/dataservice/dto/gtRrDetailsResultsDTO.model";
+import { GtRrResults } from "../../../../common/dataservice/domain/gtRrResults.model";
 import lodash from "lodash";
 import { TipDownloadFileComponent } from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { GageRrAnalysisReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRrAnalysisReportRequestDTO";
-import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { GageRrAnalysisReportRequestDTO } from "../../../../common/dataservice/dto/gageRrAnalysisReportRequestDTO";
+import { isNullOrUndefined } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'gage-rr',

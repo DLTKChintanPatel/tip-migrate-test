@@ -2,17 +2,17 @@
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiSpecificCriteriaUsageService } from './riSpecificCriteriaUsage.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
+import { RiCriteria } from '../../../../common/dataservice/domain/riCriteria.model';
 import lodash from 'lodash';
-import { RiCriteriaUsageListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaUsageListRequestDTO.model';
-import { RiCriteriaUsageDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaUsageDTO.model';
+import { RiCriteriaUsageListRequestDTO } from '../../../../common/dataservice/dto/riCriteriaUsageListRequestDTO.model';
+import { RiCriteriaUsageDTO } from '../../../../common/dataservice/dto/riCriteriaUsageDTO.model';
 
 @Component({
 	selector: 'specific-criteria-usage',

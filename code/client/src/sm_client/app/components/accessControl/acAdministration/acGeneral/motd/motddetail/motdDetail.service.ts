@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { firstValueFrom } from "../../../../../../utils/observableUtils";
 
 @Injectable({
     providedIn: 'root',

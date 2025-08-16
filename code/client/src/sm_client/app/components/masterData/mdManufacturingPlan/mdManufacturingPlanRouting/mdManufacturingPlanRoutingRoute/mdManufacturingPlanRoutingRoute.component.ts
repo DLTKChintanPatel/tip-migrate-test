@@ -6,15 +6,15 @@ import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
 import { MdManufacturingPlanRoutingRouteService } from './mdManufacturingPlanRoutingRoute.service';
 import { GRouteCode } from '../../../../../common/dataservice/domain/gRouteCode.model';
 import {  MdManufacturingPlanRoutingComponent } from '../mdManufacturingPlanRouting.component';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../../utils/objectUtils';
 import { MdManufacturingPlanRoutingDomain } from '../mdManufacturingPlanRouting.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../../common/notification/notification.service';
 import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
 @Component({
 	selector: 'md-manufacturing-plan-routing-route',

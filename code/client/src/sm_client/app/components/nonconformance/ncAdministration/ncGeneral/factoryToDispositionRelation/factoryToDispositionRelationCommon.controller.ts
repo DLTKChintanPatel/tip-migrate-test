@@ -4,9 +4,9 @@ import { FactoryToDispositionRelationDomain } from './factoryToDispositionRelati
 import { FactoryToDispositionRelationService } from './factoryToDispositionRelation.svc'
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty } from '../../../../../utils/objectUtils';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
+import { FactoryListRequestDTO } from '../../../../../common/dataservice/dto/factoryListRequestDTO.model';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 
 export class FactoryToDispositionRelationCommonController extends BaseComponentController {
     domain: FactoryToDispositionRelationDomain;

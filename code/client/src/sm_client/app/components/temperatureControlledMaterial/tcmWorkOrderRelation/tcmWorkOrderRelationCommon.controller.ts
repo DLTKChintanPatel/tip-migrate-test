@@ -1,6 +1,6 @@
 import lodash from 'lodash';
 import BaseComponentController from "../../baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TcmWorkOrderRelationDomain } from "./tcmWorkOrderRelation.domain";
 import { TcmWorkOrderRelationService } from "./tcmWorkOrderRelation.service";
 

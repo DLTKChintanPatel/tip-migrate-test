@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CauseCodeListService } from './causeCodeList.service';
 import { CauseCodeDomain } from '../causeCode.domain';

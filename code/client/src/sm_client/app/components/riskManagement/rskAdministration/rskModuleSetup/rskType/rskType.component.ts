@@ -1,18 +1,18 @@
 'use strict';
 import lodash from "lodash";
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { RskTypeHist } from "src/sm_client/app/common/dataservice/domain/rskTypeHist.model";
-import { RskTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeRequestDTO.model";
-import { RskTypeSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeSaveOrUpdateRequestDTO.model";
-import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { RskTypeHist } from "../../../../../common/dataservice/domain/rskTypeHist.model";
+import { RskTypeRequestDTO } from "../../../../../common/dataservice/dto/rskTypeRequestDTO.model";
+import { RskTypeSaveOrUpdateRequestDTO } from "../../../../../common/dataservice/dto/rskTypeSaveOrUpdateRequestDTO.model";
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { TipAttachmentBarComponent } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from '../../../../../utils/objectUtils';
 import { RskTypeDomain } from "./rskType.domain";
 import { RskTypeService } from "./rskType.svc";
 import { RskTypeCommonController } from "./rskTypeCommon.controller";
-import { RskTypeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeDeleteRequestDTO.model";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { RskTypeDeleteRequestDTO } from "../../../../../common/dataservice/dto/rskTypeDeleteRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from "../../../../../utils/tipUtils";
 
 @Component({
     selector: 'rsk-type',

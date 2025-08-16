@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
 import { showModal } from "../../utils/htmlComponentUtils";

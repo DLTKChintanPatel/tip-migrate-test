@@ -1,10 +1,10 @@
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { DmGetDocumentSubscriptionRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmGetDocumentSubscriptionRelRequestDTO.model";
-import { DmSubscriptionDTO } from "src/sm_client/app/common/dataservice/dto/dmSubscriptionDTO.model";
-import { DmUpdateSubscriptionRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmUpdateSubscriptionRelRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { firstValueFrom } from "../../../../utils/observableUtils";
+import { DmGetDocumentSubscriptionRelRequestDTO } from "../../../../common/dataservice/dto/dmGetDocumentSubscriptionRelRequestDTO.model";
+import { DmSubscriptionDTO } from "../../../../common/dataservice/dto/dmSubscriptionDTO.model";
+import { DmUpdateSubscriptionRelRequestDTO } from "../../../../common/dataservice/dto/dmUpdateSubscriptionRelRequestDTO.model";
 import lodash from "lodash";
-import { DmGetDocumentSubscriptionRelResponseDTO } from "src/sm_client/app/common/dataservice/dto/dmGetDocumentSubscriptionRelResponseDTO.model";
+import { DmGetDocumentSubscriptionRelResponseDTO } from "../../../../common/dataservice/dto/dmGetDocumentSubscriptionRelResponseDTO.model";
 import { SubscriptionParentInfo } from "../../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 import { TipProcessSubscriptionDataSource } from "../../../tipProcessComponents/tip-process-subscription/tip-process-subscription-data-source";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";

@@ -3,7 +3,7 @@ import { AmType } from './../../../common/dataservice/domain/amType.model';
 import { LocalizationService } from '../../../common/localizationService/localizationService';
 import { TipAttachmentBarComponent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { EventQueueService } from "../../../appEvent/event.queue.service";
 
 export type AmTypeDomainEventType = "AM_TYPE_RECORD_CHANGED" | "AM_TYPE_RECORD_CHANGED_CHILD" | "SAVE_CONFIGURATION" | "AM_SHOW_HISTORY_CHANGED" | "UI_CONFIG_LANGUAGE_CHANGED";
 

@@ -1,12 +1,12 @@
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
-import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
-import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
-import { IPInstructionsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPInstructionsListRequestDTO.model";
-import { SaveSourceInspectionRowRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveSourceInspectionRowRequestDTO.model";
-import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model";
+import { NcCreateAndUpdateRequestDTO } from "../../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
+import { NonconformanceGetRequestDTO } from "../../../common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { IPInstructionsListRequestDTO } from "../../../common/dataservice/dto/iPInstructionsListRequestDTO.model";
+import { SaveSourceInspectionRowRequestDTO } from "../../../common/dataservice/dto/saveSourceInspectionRowRequestDTO.model";
+import { NonconformanceDTO } from "../../../common/dataservice/dto/nonconformanceDTO.model";
 
 
 

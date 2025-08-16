@@ -5,8 +5,8 @@ import { projectToPlanApprovalRelationFormViewState } from './projectToPlanAppro
 import { ProjectToPlanApprovalRelationFormView } from './projectToPlanApprovalRelationFormView.component';
 import {GenericCodeMaintenanceFormViewModule} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { DxTextBoxModule } from 'devextreme-angular';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { GridModule } from '../../../../tipBasicComponents/grid/grid.module';
+import { LoginIdFindFormModule } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { CommonModule } from '@angular/common';
 
 @NgModule({

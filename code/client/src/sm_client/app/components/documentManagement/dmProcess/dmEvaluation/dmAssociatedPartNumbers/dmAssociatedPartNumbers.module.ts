@@ -6,8 +6,8 @@ import { DxTextBoxModule } from "devextreme-angular";
 
 import { DmAssociatedPartNumbers } from './dmAssociatedPartNumbers.component';
 import { dmAssociatedPartNumbersState } from './dmAssociatedPartNumbers.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { GridModule } from '../../../../tipBasicComponents/grid/grid.module';
+import { PartNumberFindFormModule } from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 
 @NgModule({
   imports: [

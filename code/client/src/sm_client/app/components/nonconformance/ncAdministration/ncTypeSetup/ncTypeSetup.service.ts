@@ -3,11 +3,11 @@
 
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { NcTypeSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeSaveRequestDTO.model';
-import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
-import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { NcTypeSaveRequestDTO } from '../../../../common/dataservice/dto/ncTypeSaveRequestDTO.model';
+import { NcBaseDTO } from '../../../../common/dataservice/dto/ncBaseDTO.model';
+import { NcTypeRequestDTO } from '../../../../common/dataservice/dto/ncTypeRequestDTO.model';
+import { BaseDTO } from '../../../../common/dataservice/dto/baseDTO.model';
 
 @Injectable({
   providedIn: 'root',

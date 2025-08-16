@@ -3,9 +3,9 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
-import { GtCalCriteriaSpecificCalibrationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationResponseDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { GtCalCriteriaSpecificCalibrationRequestDTO } from '../../../common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
+import { GtCalCriteriaSpecificCalibrationResponseDTO } from '../../../common/dataservice/dto/gtCalCriteriaSpecificCalibrationResponseDTO.model';
 
 @Injectable({
     providedIn: 'root'

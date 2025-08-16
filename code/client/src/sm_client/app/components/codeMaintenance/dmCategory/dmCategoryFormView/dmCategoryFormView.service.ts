@@ -1,12 +1,12 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
-import { DMCatToApprovalsUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dMCatToApprovalsUpdateRequestDTO.model';
-import { DMCategoryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dMCategoryUpdateRequestDTO.model';
-import { DmCatToApprovalsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCatToApprovalsRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { DMCategoryRequestDTO } from '../../../../common/dataservice/dto/dmCategoryRequestDTO.model';
+import { DMCatToApprovalsUpdateRequestDTO } from '../../../../common/dataservice/dto/dMCatToApprovalsUpdateRequestDTO.model';
+import { DMCategoryUpdateRequestDTO } from '../../../../common/dataservice/dto/dMCategoryUpdateRequestDTO.model';
+import { DmCatToApprovalsRequestDTO } from '../../../../common/dataservice/dto/dmCatToApprovalsRequestDTO.model';
 import { DmCategoryDomain } from '../dmCategory.domain';
 
 @Injectable({

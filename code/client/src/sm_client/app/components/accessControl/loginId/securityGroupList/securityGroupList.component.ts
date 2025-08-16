@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { frmtDateDetailedToDate } from "../../../../utils/dateUtils";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { LoginIdDomain } from "../loginId.domain";
@@ -11,16 +11,16 @@ import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { SecurityGroupListService } from "./securityGroupList.service";
 import $log from 'hlog';
 import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "../../../common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
+import { showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { LoginIdSecurityGroupDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupDTO.model";
-import { SecurityGroupAllBusinessUnitsDTO } from "src/sm_client/app/common/dataservice/dto/securityGroupAllBusinessUnitsDTO.model";
-import { SecurityGroupAuditTrailDTO } from "src/sm_client/app/common/dataservice/dto/securityGroupAuditTrailDTO.model";
-import { SaveLoginIdSecurityGroupRequest } from "src/sm_client/app/common/dataservice/dto/saveLoginIdSecurityGroupRequest.model";
-import { LoginIdSecurityGroupListRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupListRequestDTO.model";
-import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/common/dataservice/dto/securityGroupAllBusinessUnitsRequestDTO.model";
+import { LoginIdSecurityGroupDTO } from "../../../../common/dataservice/dto/loginIdSecurityGroupDTO.model";
+import { SecurityGroupAllBusinessUnitsDTO } from "../../../../common/dataservice/dto/securityGroupAllBusinessUnitsDTO.model";
+import { SecurityGroupAuditTrailDTO } from "../../../../common/dataservice/dto/securityGroupAuditTrailDTO.model";
+import { SaveLoginIdSecurityGroupRequest } from "../../../../common/dataservice/dto/saveLoginIdSecurityGroupRequest.model";
+import { LoginIdSecurityGroupListRequestDTO } from "../../../../common/dataservice/dto/loginIdSecurityGroupListRequestDTO.model";
+import { SecurityGroupAllBusinessUnitsRequestDTO } from "../../../../common/dataservice/dto/securityGroupAllBusinessUnitsRequestDTO.model";
 
 @Component({
     selector: 'security-group-list',

@@ -1,11 +1,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { DeleteGdProgramToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGdProgramToLoginRequestDTO.model';
-import { SaveUpdateGdProgramToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProgramToLoginRequestDTO.model';
-import { GdProgramToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProgramToLoginListRequestDTO.model';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
+import { DeleteGdProgramToLoginRequestDTO } from '../../../../../common/dataservice/dto/deleteGdProgramToLoginRequestDTO.model';
+import { SaveUpdateGdProgramToLoginRequestDTO } from '../../../../../common/dataservice/dto/saveUpdateGdProgramToLoginRequestDTO.model';
+import { GdProgramToLoginListRequestDTO } from '../../../../../common/dataservice/dto/gdProgramToLoginListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

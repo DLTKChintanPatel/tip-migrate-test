@@ -1,7 +1,7 @@
 // LINT_TAG A39563904C4E0A39FD877E2EEC693ABBACE7E3A33A2A3257C94BE91E2771F0A2
 'use strict';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
@@ -13,7 +13,7 @@ import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { Enums } from '../../../common/enums-angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { SFEInstructionDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model';
+import { SFEInstructionDataRequestDTO } from '../../../../common/dataservice/dto/sFEInstructionDataRequestDTO.model';
 
 @Component({
     selector: 'mass-update-route',

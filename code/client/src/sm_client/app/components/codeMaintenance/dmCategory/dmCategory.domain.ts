@@ -1,12 +1,12 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/DmCategory.model';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DmCategory } from '../../../common/dataservice/domain/DmCategory.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
-import { DmCatToAprovals } from 'src/sm_client/app/common/dataservice/domain/dmCatToAprovals.model';
+import { DmCatToAprovals } from '../../../common/dataservice/domain/dmCatToAprovals.model';
 
 export type DmCategoryDomainEventTypes = DomainEventTypes;
 

@@ -7,9 +7,9 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GtCategoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCategoryResponseDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
+import { GtCategoryResponseDTO } from '../../../../common/dataservice/dto/gtCategoryResponseDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 @Component({
     selector: 'asset-category-form-view',

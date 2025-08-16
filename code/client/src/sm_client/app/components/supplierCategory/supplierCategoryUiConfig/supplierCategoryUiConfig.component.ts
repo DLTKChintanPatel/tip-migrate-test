@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { SupplierCategoryDomain } from "../supplierCategory.domain";
 import { SupplierCategoryService } from "../supplierCategory.service";
 import { SupplierCategoryCommonController } from "../supplierCategoryCommon.controller";

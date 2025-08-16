@@ -3,10 +3,10 @@
 
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { RiPwadmin } from "../../../../common/dataservice/domain/riPwadmin.model";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import { ReceivingInspectionModuleService } from "./receivingInspectionModule.service";
 
 @Component({

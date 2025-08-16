@@ -7,7 +7,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupDTO.model';
+import { PartGroupDTO } from '../../../common/dataservice/dto/partGroupDTO.model';
 
 export type PartGroupDomainEventTypes = DomainEventTypes | 'SAVE_DATA' | 'DELETE_DATA' | 'CREATE_DATA' | 'CANCEL_DATA';
 

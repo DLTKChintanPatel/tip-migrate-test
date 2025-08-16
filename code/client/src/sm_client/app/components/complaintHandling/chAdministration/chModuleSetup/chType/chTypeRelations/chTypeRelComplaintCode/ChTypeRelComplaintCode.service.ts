@@ -3,14 +3,14 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { ChTypeToComplaintDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToComplaintDeleteRequestDTO.model';
-import { ChTypeToComplaintListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToComplaintListRequestDTO.model';
-import { ChTypeToComplaintListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToComplaintListResponseDTO.model';
-import { ChTypeToComplaintSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToComplaintSaveUpdateRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
+import { AngularDataService } from '../../../../../../../common/dataservice/angularDataService.service';
+import { BaseDTO } from '../../../../../../../common/dataservice/dto/baseDTO.model';
+import { ChTypeToComplaintDeleteRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToComplaintDeleteRequestDTO.model';
+import { ChTypeToComplaintListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToComplaintListRequestDTO.model';
+import { ChTypeToComplaintListResponseDTO } from '../../../../../../../common/dataservice/dto/chTypeToComplaintListResponseDTO.model';
+import { ChTypeToComplaintSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToComplaintSaveUpdateRequestDTO.model';
+import { TipGridColumn } from '../../../../../../tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
     providedIn: 'root',

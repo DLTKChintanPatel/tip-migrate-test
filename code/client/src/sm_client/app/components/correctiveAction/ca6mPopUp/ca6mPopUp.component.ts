@@ -1,18 +1,18 @@
 import { CaLineItem } from './../correctiveActionCommon.controller';
 import { ExtendedCaRecord } from './../correctiveAction.domain';
 import { AfterViewInit, Component, OnInit, ViewChild, Input, EventEmitter, Output } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { Enums } from '../../common/enums-angular';
 import { Ca6mPopUpService } from './ca6mPopUp.service';
-import { Ca6MPopupDataDTO } from 'src/sm_client/app/common/dataservice/dto/ca6MPopupDataDTO.model';
-import { CaClsLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caClsLetterRequestDTO.model';
+import { Ca6MPopupDataDTO } from '../../../common/dataservice/dto/ca6MPopupDataDTO.model';
+import { CaClsLetterRequestDTO } from '../../../common/dataservice/dto/caClsLetterRequestDTO.model';
 import { TipTreeListConfig } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
-import { Ca6MPopupDTO } from 'src/sm_client/app/common/dataservice/dto/ca6MPopupDTO.model';
-import { Ca6MPopup } from 'src/sm_client/app/common/dataservice/domain/ca6MPopup.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { Ca6MPopupDTO } from '../../../common/dataservice/dto/ca6MPopupDTO.model';
+import { Ca6MPopup } from '../../../common/dataservice/domain/ca6MPopup.model';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 
 @Component({
     selector: 'tip-ca6m-popup',

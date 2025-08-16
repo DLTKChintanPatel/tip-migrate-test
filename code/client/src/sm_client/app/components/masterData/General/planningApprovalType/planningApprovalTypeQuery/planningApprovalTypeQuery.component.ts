@@ -2,10 +2,10 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { triStateCheckBoxToggled } from '../../../../../utils/dxUtils/dxCheckboxUtils';
 import { PlanningApprovalTypeDomain } from '../planningApprovalType.domain';
 import { PlanningApprovalTypeCommonController } from '../planningApprovalTypeCommon.controller';
 import { PlanningApprovalTypeQueryService } from './planningApprovalTypeQuery.service';

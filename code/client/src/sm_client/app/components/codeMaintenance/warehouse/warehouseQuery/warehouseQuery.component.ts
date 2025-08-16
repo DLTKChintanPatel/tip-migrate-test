@@ -1,15 +1,15 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehouseQueryService } from "./warehouseQuery.service";
 import { LocationFindFormComponent } from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { GetWarehouseListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getWarehouseListRequestDTO.model";
-import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
+import { GetWarehouseListRequestDTO } from "../../../../common/dataservice/dto/getWarehouseListRequestDTO.model";
+import { GWarehouse } from "../../../../common/dataservice/domain/gWarehouse.model";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 
 @Component({

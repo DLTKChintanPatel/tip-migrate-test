@@ -1,18 +1,18 @@
 
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaQueryService } from './riCommonCriteriaQuery.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { StateParams } from '@uirouter/core';
-import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { RiCommonCritQueryRequestDTO } from '../../../../common/dataservice/dto/riCommonCritQueryRequestDTO.model';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { CriteriaClassCodeFindFormComponent } from '../../../common/findFormAngular/criteriaClassCodeFindForm/criteriaClassCodeFindForm.component';
-import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
+import { GClassCode } from '../../../../common/dataservice/domain/gClassCode.model';
 import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 
 @Component({

@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { OperationCodeDetailsService } from './operationCodeDetails.service';
 import { OperationCodeDomain } from '../operationCode.domain';
@@ -31,8 +31,8 @@ import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHe
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
 import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../../../utils/objectUtils';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
+import { NotificationService } from '../../../../common/notification/notification.service';
 @Component({
 	selector: 'operation-code-details',
     templateUrl: './operationCodeDetails.html'

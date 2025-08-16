@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { StateParams, UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
@@ -11,7 +11,7 @@ import lodash from "lodash";
 import { getAllSortOptions, GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { GSampleLevelsDTO } from "src/sm_client/app/common/dataservice/domain/gSampleLevelsDTO.model";
+import { GSampleLevelsDTO } from "../../../../common/dataservice/domain/gSampleLevelsDTO.model";
 
 @Component({
     selector: 'inspection-level-list',

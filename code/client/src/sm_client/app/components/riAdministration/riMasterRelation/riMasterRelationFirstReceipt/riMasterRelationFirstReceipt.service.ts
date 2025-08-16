@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
+import { RiFirstRcptSkipLotSampleListRequestDTO } from '../../../../common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

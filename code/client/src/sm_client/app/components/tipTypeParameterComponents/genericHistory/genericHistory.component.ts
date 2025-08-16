@@ -3,19 +3,19 @@
 import $log from 'hlog';
 import { Component, ViewChild, AfterViewInit, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentSettings, TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
+import { TipAttachmentSettings, TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
 import { GenericHistoryService } from './genericHistory.service';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { Enums } from '../../common/enums-angular';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { listNullOrEmpty } from '../../../utils/listUtils';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 
 @Component({
 	selector: 'generic-history',

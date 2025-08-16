@@ -7,7 +7,7 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/rskPotAreaOfImpact.model';
+import { RskPotAreaOfImpact } from '../../../../common/dataservice/domain/rskPotAreaOfImpact.model';
 
 @Component({
   selector: 'tip-potential-areas-of-impact-find-form',

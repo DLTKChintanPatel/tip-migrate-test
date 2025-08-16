@@ -1,5 +1,5 @@
 import { FormsModule } from '@angular/forms';
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { mtbfReportingState } from './mtbfReporting.state';
@@ -13,7 +13,7 @@ import { ModelNumberFindFormModule } from '../../common/findFormAngular/modelNum
 import { ProductGroupFindFormModule } from '../../common/findFormAngular/productGroupFindForm/productGroupFindForm.module';
 import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipDownloadFileModule } from '../../tipBasicComponents/tip-download-file/tip-download-file.module';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 
 @NgModule({

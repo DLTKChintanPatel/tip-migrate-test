@@ -4,12 +4,12 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { RiLabelService } from './riLabel.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 

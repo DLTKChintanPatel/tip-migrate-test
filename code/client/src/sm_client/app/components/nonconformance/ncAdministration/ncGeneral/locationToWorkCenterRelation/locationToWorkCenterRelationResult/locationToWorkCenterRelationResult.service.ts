@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
-import { LocationWorkCenterRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationWorkCenterRelDeleteRequestDTO.model';
-import { LocationWorkCenterRelListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/locationWorkCenterRelListResponseDTO.model'; 
-import { LocationWorkCenterRelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationWorkCenterRelSaveUpdateRequestDTO.model'; 
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { BaseDTO } from '../../../../../../common/dataservice/dto/baseDTO.model';
+import { LocationCodeListRequestDTO } from '../../../../../../common/dataservice/dto/locationCodeListRequestDTO.model';
+import { LocationWorkCenterRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/locationWorkCenterRelDeleteRequestDTO.model';
+import { LocationWorkCenterRelListResponseDTO } from '../../../../../../common/dataservice/dto/locationWorkCenterRelListResponseDTO.model'; 
+import { LocationWorkCenterRelSaveUpdateRequestDTO } from '../../../../../../common/dataservice/dto/locationWorkCenterRelSaveUpdateRequestDTO.model'; 
+import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

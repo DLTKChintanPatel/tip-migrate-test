@@ -1,9 +1,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
-import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
-import { GtCommCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritResponseDTO.model';
+import { GtCommCritRequestDTO } from '../../../../common/dataservice/dto/gtCommCritRequestDTO.model';
+import { GtCommCritResponseDTO } from '../../../../common/dataservice/dto/gtCommCritResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',

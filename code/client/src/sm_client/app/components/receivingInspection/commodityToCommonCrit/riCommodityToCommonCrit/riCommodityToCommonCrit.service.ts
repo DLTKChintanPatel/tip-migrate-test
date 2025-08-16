@@ -2,8 +2,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { GetRiCommodityToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiCommodityToCommonCritListRequestDTO.model';
-import { RiCommodityToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommodityToCritSaveOrUpdateRequestDTO.model';
+import { GetRiCommodityToCommonCritListRequestDTO } from '../../../../common/dataservice/dto/getRiCommodityToCommonCritListRequestDTO.model';
+import { RiCommodityToCritSaveOrUpdateRequestDTO } from '../../../../common/dataservice/dto/riCommodityToCritSaveOrUpdateRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 

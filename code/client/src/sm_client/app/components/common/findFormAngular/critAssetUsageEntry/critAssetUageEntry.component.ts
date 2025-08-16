@@ -3,12 +3,12 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { of } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
-import { RiCriteriaMultiReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaMultiReqToolListRequestDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { RiCritRequiredTools } from '../../../../common/dataservice/domain/riCritRequiredTools.model';
+import { RiCriteriaMultiReqToolListRequestDTO } from '../../../../common/dataservice/dto/riCriteriaMultiReqToolListRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { showModal } from '../../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -17,10 +17,10 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../enums-angular';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { CritAssetUsageEntryService } from './critAssetUsageEntry.service';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import lodash from 'lodash';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
 
 @Component({
   selector: 'crit-asset-usage-entry',

@@ -7,9 +7,9 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { GtFedSupplyCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtFedSupplyCodeRequestDTO.model';
+import { GtFedSupplyCodeRequestDTO } from '../../../../common/dataservice/dto/gtFedSupplyCodeRequestDTO.model';
 import { map } from 'rxjs/operators';
-import { GtFedSupplyCodeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtFedSupplyCodeResponseDTO.model';
+import { GtFedSupplyCodeResponseDTO } from '../../../../common/dataservice/dto/gtFedSupplyCodeResponseDTO.model';
 
 @Component({
   selector: 'tip-fed-supply-code-find-form',

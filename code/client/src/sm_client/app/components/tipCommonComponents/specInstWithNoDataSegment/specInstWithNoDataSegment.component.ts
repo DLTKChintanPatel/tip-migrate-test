@@ -1,5 +1,5 @@
 import { Component, Input } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { SafeHtml } from "@angular/platform-browser";
 

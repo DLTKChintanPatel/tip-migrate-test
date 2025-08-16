@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { TraceElementStatusQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceElementStatusQueryRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { GetTraceStatusInternCustSnRelHistRequestDTO } from '../../../../../common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
+import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
+import { TraceElementStatusQueryRequestDTO } from '../../../../../common/dataservice/dto/traceElementStatusQueryRequestDTO.model';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

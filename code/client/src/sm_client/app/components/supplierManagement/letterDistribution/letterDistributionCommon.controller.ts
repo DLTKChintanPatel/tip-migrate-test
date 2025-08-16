@@ -1,11 +1,11 @@
 import BaseComponentController from '../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { LetterDistributionDomain } from './letterDistribution.domain';
 import { LetterDistributionService } from './letterDistribution.svc';
-import { SrVendorLetter } from 'src/sm_client/app/common/dataservice/domain/srVendorLetter.model';
-import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/srVendorType.model';
-import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryDTO.model';
+import { SrVendorLetter } from '../../../common/dataservice/domain/srVendorLetter.model';
+import { SrVendorType } from '../../../common/dataservice/domain/srVendorType.model';
+import { SrCategoryDTO } from '../../../common/dataservice/dto/srCategoryDTO.model';
 
 export class LetterDistributionCommonController extends BaseComponentController {
     domain: LetterDistributionDomain;

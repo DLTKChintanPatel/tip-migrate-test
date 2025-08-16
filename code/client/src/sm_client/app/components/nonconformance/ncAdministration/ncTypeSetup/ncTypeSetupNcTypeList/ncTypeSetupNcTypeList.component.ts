@@ -6,24 +6,24 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { gridDoubleClick } from '../../../../tipBasicComponents/grid/grid.component'
 import { NcTypeSetupNcTypeListService } from './ncTypeSetupNcTypeList.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import {NcTypeSetupDomain} from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { NcTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeListResponseDTO.model';
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
-import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
+import { NcTypeListResponseDTO } from '../../../../../common/dataservice/dto/ncTypeListResponseDTO.model';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
+import { DownloadModuleTypeSettingsComponent } from '../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { listNullOrEmpty } from '../../../../../utils/listUtils';
+import { isObjectNullOrEmpty } from '../../../../../utils/objectUtils';
 @Component({
 	selector: 'nc-type-setup-nc-type-list',
 	templateUrl: './ncTypeSetupNcTypeList.html'

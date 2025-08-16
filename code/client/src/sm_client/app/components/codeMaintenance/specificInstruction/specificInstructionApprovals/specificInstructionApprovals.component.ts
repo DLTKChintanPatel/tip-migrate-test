@@ -10,7 +10,7 @@ import { SpecificInstructionDomain } from '../specificInstruction.domain';
 import { SpecificInstructionApprovalsService } from './specificInstructionApprovals.service';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 import $log from 'hlog';
 @Component({
 	selector: 'specific-instruction-approvals',

@@ -3,9 +3,9 @@
 
 import { Component, Input } from "@angular/core";
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { ChPwadmin } from "../../../../common/dataservice/domain/chPwadmin.model";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { ComplaintHandlingModuleService } from "./complaintHandlingModule.service";
 
 export type chPwadminBooleanKeys = 'allowDocumentCreation' |

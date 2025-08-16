@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { OperationCustomDataCaptureService } from './operationCustomDataCapture.service';
 import { OperationCodeDomain } from '../operationCode.domain';
@@ -27,7 +27,7 @@ import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpd
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
-import { EnableCustomDataCaptureRequestDTO } from 'src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
+import { EnableCustomDataCaptureRequestDTO } from '../../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
     AssetNumberFindFormComponent
@@ -36,9 +36,9 @@ import {
     AssetFamilyFindFormComponent
 } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
 import { Column } from 'devextreme/ui/data_grid';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 
 
 @Component({

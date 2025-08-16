@@ -1,10 +1,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/internal/operators/map';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { ApproveDeviceApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/approveDeviceApprovalRequestDTO.model';
-import { DeviceApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deviceApprovalRequestDTO.model';
-import { TcGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcGetRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { ApproveDeviceApprovalRequestDTO } from '../../../common/dataservice/dto/approveDeviceApprovalRequestDTO.model';
+import { DeviceApprovalRequestDTO } from '../../../common/dataservice/dto/deviceApprovalRequestDTO.model';
+import { TcGetRequestDTO } from '../../../common/dataservice/dto/tcGetRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 @Injectable({
     providedIn: 'root' 

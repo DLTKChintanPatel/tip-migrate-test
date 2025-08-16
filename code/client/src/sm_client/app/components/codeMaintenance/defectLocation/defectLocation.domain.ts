@@ -5,7 +5,7 @@ import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
+import { GDefectLocation } from '../../../common/dataservice/domain/gDefectLocation.model';
 
 export type CountryCodeDomainEventTypes = 
     'RECORD_CHANGED' |

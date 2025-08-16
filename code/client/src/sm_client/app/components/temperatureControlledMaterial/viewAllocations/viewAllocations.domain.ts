@@ -9,8 +9,8 @@ import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyMode
 import { TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { QueryBuilderConfig, QueryBuilderQueryType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { TcmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tcmPwadmin.model';
-import { ViewAllocationDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationDTO.model';
+import { TcmPwadmin } from '../../../common/dataservice/domain/tcmPwadmin.model';
+import { ViewAllocationDTO } from '../../../common/dataservice/dto/viewAllocationDTO.model';
 
 export type ViewAllocationsDomainEventTypes = 'VIEW_OVERRIDE' | 'RECORD_CHANGED' | 'PRINT_LABEL';
 

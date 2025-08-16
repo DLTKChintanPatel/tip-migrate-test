@@ -1,21 +1,21 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
-import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin.model";
-import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
-import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model";
-import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
-import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { MemoResponseDTO } from "../../../common/dataservice/dto/memoResponseDTO.model";
+import { NcPwadmin } from "../../../common/dataservice/domain/ncPwadmin.model";
+import { NcBaseDTO } from "../../../common/dataservice/dto/ncBaseDTO.model";
+import { NonconformanceTaskLoadRequestDTO } from "../../../common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model";
+import { NcTaskPlanUpdateDTO } from "../../../common/dataservice/dto/ncTaskPlanUpdateDTO.model";
+import { NonconformanceGetRequestDTO } from "../../../common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { dateToFrmtDate } from "../../../utils/dateUtils";
 import { ExtendedNonconform } from "../nonconformanceCommon.controller";
-import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
+import { viewMoreViewLessFeature } from '../../../utils/tipUtils';
 import { Observable } from "rxjs";
-import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";
-import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dto/TaskPlanEmailRequestDTO.model";
+import { ValidationAssignToDataResponseDTO } from "../../../common/dataservice/dto/validationAssignToDataResponseDTO.model";
+import { TaskPlanEmailRequestDTO } from "../../../common/dataservice/dto/TaskPlanEmailRequestDTO.model";
 
 @Injectable({
     providedIn: "root"

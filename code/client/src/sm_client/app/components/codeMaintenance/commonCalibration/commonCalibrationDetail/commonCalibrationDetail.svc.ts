@@ -1,19 +1,19 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { Observable } from 'rxjs';
-import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
-import { GetAQLListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListResponseDTO.model';
-import { GetIpCommonCriteriaHistAuditTrailResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getIpCommonCriteriaHistAuditTrailResponseDTO.model';
-import { IpCommonCriteriaBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCommonCriteriaBaseRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
-import { GtCommCritHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritHistRequestDTO.model';
-import { GtCommCritHistResponseListDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritHistResponseListDTO.model';
-import { GtCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListRequestDTO.model';
-import { GtCriteriaReqToolListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListResponseDTO.model';
+import { GetAQLListRequestDTO } from '../../../../common/dataservice/dto/getAQLListRequestDTO.model';
+import { GetAQLListResponseDTO } from '../../../../common/dataservice/dto/getAQLListResponseDTO.model';
+import { GetIpCommonCriteriaHistAuditTrailResponseDTO } from '../../../../common/dataservice/dto/getIpCommonCriteriaHistAuditTrailResponseDTO.model';
+import { IpCommonCriteriaBaseRequestDTO } from '../../../../common/dataservice/dto/ipCommonCriteriaBaseRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from '../../../../common/dataservice/dto/memoResponseDTO.model';
+import { GtCommCritHistRequestDTO } from '../../../../common/dataservice/dto/gtCommCritHistRequestDTO.model';
+import { GtCommCritHistResponseListDTO } from '../../../../common/dataservice/dto/gtCommCritHistResponseListDTO.model';
+import { GtCriteriaReqToolListRequestDTO } from '../../../../common/dataservice/dto/gtCriteriaReqToolListRequestDTO.model';
+import { GtCriteriaReqToolListResponseDTO } from '../../../../common/dataservice/dto/gtCriteriaReqToolListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',

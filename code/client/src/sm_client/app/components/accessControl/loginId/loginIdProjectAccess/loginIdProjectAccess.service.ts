@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
-import { ProjectAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/projectAccessLoginIdDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { BaseLoginIdRequestDTO } from "../../../../common/dataservice/dto/baseLoginIdRequestDTO.model";
+import { ProjectAccessLoginIdDTO } from "../../../../common/dataservice/dto/projectAccessLoginIdDTO.model";
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 

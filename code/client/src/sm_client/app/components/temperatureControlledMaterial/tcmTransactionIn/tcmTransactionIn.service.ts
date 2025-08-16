@@ -1,16 +1,16 @@
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { BaseRequestDTO } from '../../../common/dataservice/dto/baseRequestDTO.model';
 import { map } from "rxjs/operators";
-import { GetInventoryRecordListForTransactionRequestDTO } from "src/sm_client/app/common/dataservice/dto/getInventoryRecordListForTransactionRequestDTO.model";
-import { GtAssetToStockRoomDTO } from "src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model";
-import { GtToolNumRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtToolNumRequestDTO.model";
-import { SaveTcmTransactionInRecordRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveTcmTransactionInRecordRequestDTO.model";
-import { SplitInventoryItemTransactionInRequestDTO } from "src/sm_client/app/common/dataservice/dto/splitInventoryItemTransactionInRequestDTO.model";
-import { StockRoomValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/stockRoomValidationRequestDTO.model";
-import { TcmInventoryBaseReqDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryBaseReqDTO.model";
-import { GetInventoryRecordForTransactionOutResponseDTO } from "src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutResponseDTO.model";
+import { GetInventoryRecordListForTransactionRequestDTO } from '../../../common/dataservice/dto/getInventoryRecordListForTransactionRequestDTO.model';
+import { GtAssetToStockRoomDTO } from '../../../common/dataservice/dto/gtAssetToStockRoomDTO.model';
+import { GtToolNumRequestDTO } from '../../../common/dataservice/dto/gtToolNumRequestDTO.model';
+import { SaveTcmTransactionInRecordRequestDTO } from '../../../common/dataservice/dto/saveTcmTransactionInRecordRequestDTO.model';
+import { SplitInventoryItemTransactionInRequestDTO } from '../../../common/dataservice/dto/splitInventoryItemTransactionInRequestDTO.model';
+import { StockRoomValidationRequestDTO } from '../../../common/dataservice/dto/stockRoomValidationRequestDTO.model';
+import { TcmInventoryBaseReqDTO } from '../../../common/dataservice/dto/tcmInventoryBaseReqDTO.model';
+import { GetInventoryRecordForTransactionOutResponseDTO } from '../../../common/dataservice/dto/getInventoryRecordForTransactionOutResponseDTO.model';
 import { Observable } from "rxjs";
 
 @Injectable({

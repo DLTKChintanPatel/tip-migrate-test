@@ -1,7 +1,7 @@
 import { DxGanttComponent } from "devextreme-angular"
 import { DxoDependenciesComponent, DxoEditingComponent, DxoResourceAssignmentsComponent, DxoResourcesComponent, DxoTasksComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested"
 import { ContentReadyEvent, ContextMenuPreparingEvent } from "devextreme/ui/gantt"
-import { LabelValuePairDTO } from "src/sm_client/app/common/dataservice/dto/labelValuePairDTO.model"
+import { LabelValuePairDTO } from "../../../common/dataservice/dto/labelValuePairDTO.model"
 
 export type TipGanttTasks = {
     dataSource?: DxoTasksComponent["dataSource"]

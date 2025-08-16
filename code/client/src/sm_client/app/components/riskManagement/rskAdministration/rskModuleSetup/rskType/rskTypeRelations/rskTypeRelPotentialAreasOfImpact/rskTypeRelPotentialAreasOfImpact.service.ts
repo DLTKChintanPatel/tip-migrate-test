@@ -2,16 +2,16 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
-import { PotentialAreasOfImpactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/potentialAreasOfImpactRequestDTO.model';
-import { PotentialAreasOfImpactResponseDTO } from 'src/sm_client/app/common/dataservice/dto/potentialAreasOfImpactResponseDTO.model';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { RskTypePotAreaOfImpactResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypePotAreaOfImpactResponseDTO.model';
-import { RskTypePotAreaOfImpactUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypePotAreaOfImpactUpdateSaveRequestDTO.model';
-import { RskTypePotAreaOfImpactUpdateSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypePotAreaOfImpactUpdateSaveResponseDTO.model';
-import { RskTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../../../common/dataservice/angularDataService.service';
+import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
+import { PotentialAreasOfImpactRequestDTO } from '../../../../../../../common/dataservice/dto/potentialAreasOfImpactRequestDTO.model';
+import { PotentialAreasOfImpactResponseDTO } from '../../../../../../../common/dataservice/dto/potentialAreasOfImpactResponseDTO.model';
+import { BaseDTO } from '../../../../../../../common/dataservice/dto/baseDTO.model';
+import { RskTypePotAreaOfImpactResponseDTO } from '../../../../../../../common/dataservice/dto/rskTypePotAreaOfImpactResponseDTO.model';
+import { RskTypePotAreaOfImpactUpdateSaveRequestDTO } from '../../../../../../../common/dataservice/dto/rskTypePotAreaOfImpactUpdateSaveRequestDTO.model';
+import { RskTypePotAreaOfImpactUpdateSaveResponseDTO } from '../../../../../../../common/dataservice/dto/rskTypePotAreaOfImpactUpdateSaveResponseDTO.model';
+import { RskTypeRequestDTO } from '../../../../../../../common/dataservice/dto/rskTypeRequestDTO.model';
+import { TipGridColumn } from '../../../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

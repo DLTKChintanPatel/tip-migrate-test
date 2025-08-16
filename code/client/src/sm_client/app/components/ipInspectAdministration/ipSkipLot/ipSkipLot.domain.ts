@@ -1,9 +1,9 @@
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { EventQueueService } from "../../../appEvent/event.queue.service";
 import $log from 'hlog';
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { IpSkipLot } from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";
+import { IpSkipLot } from "../../../common/dataservice/domain/ipSkipLot.model";
 import { Injectable } from "@angular/core";
-import { IpSkipLotListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipSkipLotListRequestDTO.model";
+import { IpSkipLotListRequestDTO } from "../../../common/dataservice/dto/ipSkipLotListRequestDTO.model";
 
 export type IpSkipLotDomainEventTypes =
     'UPDATE_LANG'

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import lodash from 'lodash';
 import { showModal } from '../../utils/htmlComponentUtils';
 import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';

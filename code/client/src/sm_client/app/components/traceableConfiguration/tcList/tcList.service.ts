@@ -1,19 +1,19 @@
 'use strict';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ConfigHistReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/configHistReportRequestDTO.model";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { TcCompletionApprovalRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcCompletionApprovalRecordsRequestDTO.model";
-import { TcListRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcListRequestDTO.model";
-import { TcLowerLevelListsForMassCompleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcLowerLevelListsForMassCompleteRequestDTO.model";
-import { TcMassApproveRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcMassApproveRequestDTO.model";
-import { TcMassCompleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcMassCompleteRequestDTO.model";
-import { TraceableConfigurationSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/traceableConfigurationSetupRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { ConfigHistReportRequestDTO } from "../../../common/dataservice/dto/configHistReportRequestDTO.model";
+import { QueryRequestDTO } from "../../../common/dataservice/dto/queryRequestDTO.model";
+import { TcCompletionApprovalRecordsRequestDTO } from "../../../common/dataservice/dto/tcCompletionApprovalRecordsRequestDTO.model";
+import { TcListRequestDTO } from "../../../common/dataservice/dto/tcListRequestDTO.model";
+import { TcLowerLevelListsForMassCompleteRequestDTO } from "../../../common/dataservice/dto/tcLowerLevelListsForMassCompleteRequestDTO.model";
+import { TcMassApproveRequestDTO } from "../../../common/dataservice/dto/tcMassApproveRequestDTO.model";
+import { TcMassCompleteRequestDTO } from "../../../common/dataservice/dto/tcMassCompleteRequestDTO.model";
+import { TraceableConfigurationSetupRequestDTO } from "../../../common/dataservice/dto/traceableConfigurationSetupRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { RecordLockingRequestDTO } from "../../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { Observable } from "rxjs";
-import { TcLowerLevelListsForMassCompleteResponseDTO } from "src/sm_client/app/common/dataservice/dto/tcLowerLevelListsForMassCompleteResponseDTO.model";
+import { TcLowerLevelListsForMassCompleteResponseDTO } from "../../../common/dataservice/dto/tcLowerLevelListsForMassCompleteResponseDTO.model";
 @Injectable({
     providedIn: 'root' 
 })

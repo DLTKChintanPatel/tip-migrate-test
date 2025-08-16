@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProjectToPlanApprovalRelationFormViewService } from './projectToPlanApprovalRelationFormView.service';
 import { ProjectToPlanApprovalRelationDomain } from '../projectToPlanApprovalRelation.domain';
@@ -10,16 +10,16 @@ import BaseComponentController from "../../../../baseComponent.controller";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../common/enums-angular";
 import {GenericCodeMaintenanceFormViewComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GdProjectToLoginDTO } from 'src/sm_client/app/common/dataservice/dto/gdProjectToLoginDTO.model';
-import { GdProjectToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProjectToLoginListRequestDTO.model';
+import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
+import { GdProjectToLoginDTO } from '../../../../../common/dataservice/dto/gdProjectToLoginDTO.model';
+import { GdProjectToLoginListRequestDTO } from '../../../../../common/dataservice/dto/gdProjectToLoginListRequestDTO.model';
 import lodash from 'lodash';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { DeleteGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGdProjectToLoginRequestDTO.model';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { DeleteGdProjectToLoginRequestDTO } from '../../../../../common/dataservice/dto/deleteGdProjectToLoginRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProjectToLoginRequestDTO.model';
+import { SaveUpdateGdProjectToLoginRequestDTO } from '../../../../../common/dataservice/dto/saveUpdateGdProjectToLoginRequestDTO.model';
 
 
 @Component({

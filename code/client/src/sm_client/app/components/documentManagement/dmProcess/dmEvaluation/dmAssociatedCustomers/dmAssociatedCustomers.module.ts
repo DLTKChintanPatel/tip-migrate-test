@@ -5,8 +5,8 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { DmAssociatedCustomers } from './dmAssociatedCustomers.component';
 import { dmAssociatedCustomersState } from './dmAssociatedCustomers.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
+import { GridModule } from '../../../../tipBasicComponents/grid/grid.module';
+import { CustomerFindFormModule } from "../../../../common/findFormAngular/customerFindForm/customerFindForm.module";
 import { DxTextBoxModule } from "devextreme-angular/ui/text-box";
 
 @NgModule({

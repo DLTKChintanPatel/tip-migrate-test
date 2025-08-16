@@ -1,21 +1,21 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { Observable } from 'rxjs';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { TmPwAdminResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmPwAdminResponseDTO.model';
-import { PersonnelToDeptNumRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelToDeptNumRequestDTO.model';
-import { PersonnelToDeptNumResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelToDeptNumResponseDTO.model';
-import { SaveClassSchedulingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClassSchedulingRequestDTO.model';
-import { TmClassHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassHistRequestDTO.model';
-import { TmClassHistResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassHistResponseDTO.model';
-import { TmClassListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassListResponseDTO.model';
-import { TmParametersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmParametersRequestDTO.model';
-import { TmParametersResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmParametersResponseDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from '../../../../common/dataservice/dto/memoResponseDTO.model';
+import { BaseRequestDTO } from '../../../../common/dataservice/dto/baseRequestDTO.model';
+import { TmPwAdminResponseDTO } from '../../../../common/dataservice/dto/tmPwAdminResponseDTO.model';
+import { PersonnelToDeptNumRequestDTO } from '../../../../common/dataservice/dto/personnelToDeptNumRequestDTO.model';
+import { PersonnelToDeptNumResponseDTO } from '../../../../common/dataservice/dto/personnelToDeptNumResponseDTO.model';
+import { SaveClassSchedulingRequestDTO } from '../../../../common/dataservice/dto/saveClassSchedulingRequestDTO.model';
+import { TmClassHistRequestDTO } from '../../../../common/dataservice/dto/tmClassHistRequestDTO.model';
+import { TmClassHistResponseDTO } from '../../../../common/dataservice/dto/tmClassHistResponseDTO.model';
+import { TmClassListResponseDTO } from '../../../../common/dataservice/dto/tmClassListResponseDTO.model';
+import { TmParametersRequestDTO } from '../../../../common/dataservice/dto/tmParametersRequestDTO.model';
+import { TmParametersResponseDTO } from '../../../../common/dataservice/dto/tmParametersResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
