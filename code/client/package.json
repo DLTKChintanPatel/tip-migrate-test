@@ -35,7 +35,7 @@
     "@tinymce/tinymce-angular": "^8.0.1",
     "@types/devexpress-web": "^202.5.1",
     "@types/jquery": "^3.5.30",
-    "@uirouter/angular": "^14.0.0",
+    "@uirouter/angular": "^16.1.0",
     "@uirouter/core": "^6.1.0",
     "@uirouter/rx": "^1.0.0",
     "angular-mocks": "^1.8.2",
