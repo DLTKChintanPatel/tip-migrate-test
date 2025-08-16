@@ -8,7 +8,7 @@ import { TempEmptyModel } from '../../../../common/dataservice/domain/tempEmptyM
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
-import { RiPriorityByInspDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityByInspDTO.model';
+import { RiPriorityByInspDTO } from '../../../../common/dataservice/dto/riPriorityByInspDTO.model';
 
 export type RiPriorityByInspectionDomainEventTypes = DomainEventTypes;
 

@@ -1,22 +1,22 @@
 import lodash from 'lodash';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
-import { BaseSupplierRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model';
-import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
-import { FindPartNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberResponseDTO.model';
-import { PartValidateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partValidateRequestDTO.model';
-import { SrCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model';
-import { SrPnCertListDTO } from 'src/sm_client/app/common/dataservice/dto/srPnCertListDTO.model';
-import { SrPnCertParamsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srPnCertParamsResponseDTO.model';
-import { SupplierPartCertificationListDTO } from 'src/sm_client/app/common/dataservice/dto/supplierPartCertificationListDTO.model';
-import { ResultAndMessage } from 'src/sm_client/app/common/dataservice/util/resultAndMessage.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from '../../../common/dataservice/dto/memoResponseDTO.model';
+import { BaseSupplierRequestDTO } from '../../../common/dataservice/dto/baseSupplierRequestDTO.model';
+import { FindPartNumberRequestDTO } from '../../../common/dataservice/dto/findPartNumberRequestDTO.model';
+import { FindPartNumberResponseDTO } from '../../../common/dataservice/dto/findPartNumberResponseDTO.model';
+import { PartValidateRequestDTO } from '../../../common/dataservice/dto/partValidateRequestDTO.model';
+import { SrCategoryRequestDTO } from '../../../common/dataservice/dto/srCategoryRequestDTO.model';
+import { SrPnCertListDTO } from '../../../common/dataservice/dto/srPnCertListDTO.model';
+import { SrPnCertParamsResponseDTO } from '../../../common/dataservice/dto/srPnCertParamsResponseDTO.model';
+import { SupplierPartCertificationListDTO } from '../../../common/dataservice/dto/supplierPartCertificationListDTO.model';
+import { ResultAndMessage } from '../../../common/dataservice/util/resultAndMessage.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
-import { GBusinessUnitResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gBusinessUnitResponseDTO.model';
+import { CodeRequestDTO } from '../../../common/dataservice/dto/codeRequestDTO.model';
+import { GBusinessUnitResponseDTO } from '../../../common/dataservice/dto/gBusinessUnitResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',

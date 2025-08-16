@@ -1,11 +1,11 @@
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {FindingCodeDomain} from './findingCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
  
  
 export class FindingCodeCommonController extends BaseComponentController {

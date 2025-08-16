@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
@@ -14,7 +14,7 @@ import { traceableBOMState } from "./traceableBOM.state";
 import { TraceableBOMLowerRelModule } from "./traceableBOMLowerRel/traceableBOMLowerRel.module";
 import { TraceableBOMQueryModule } from "./traceableBOMQuery/traceableBOMQuery.module";
 import { TraceableBOMUpperListModule } from "./tracedableBOMUpperList/traceableBOMUpperList.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 
 

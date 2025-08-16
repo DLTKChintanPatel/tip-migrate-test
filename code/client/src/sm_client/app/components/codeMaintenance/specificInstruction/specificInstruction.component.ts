@@ -5,14 +5,14 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../baseComponent.controller';
 import { SpecificInstructionDomain } from './specificInstruction.domain';
 import { SpecificInstructionService } from './specificInstruction.service';
 import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { map } from 'rxjs/operators';
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isObjectNullOrEmpty } from '../../../utils/objectUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -20,14 +20,14 @@ import { OperationFindFormComponent } from '../../common/findFormAngular/operati
 import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { RouteCodeFindFormComponent } from '../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { SpecificInstructionCommonController } from './specificInstructionCommon.controller';
 import { SpecificInstructionListService } from './specificInstructionList/specificInstructionList.service';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../common/notification/notification.service';
 
 export interface StateInfoObjectType  {
 	state: any;

@@ -7,7 +7,7 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { CaCategory } from 'src/sm_client/app/common/dataservice/domain/caCategory.model';
+import { CaCategory } from '../../../../common/dataservice/domain/caCategory.model';
 
 @Component({
   selector: 'tip-asset-category-find-form',

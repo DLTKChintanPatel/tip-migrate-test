@@ -1,6 +1,6 @@
 'use strict';
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { UIRouterModule } from "@uirouter/angular"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -17,7 +17,7 @@ import { DepartmentFindFormModule } from "../../common/findFormAngular/departmen
 import { RouteCodeFindFormModule } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { WorkCenterFindFormModule } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxTextBoxModule } from "devextreme-angular";
 
 @NgModule({

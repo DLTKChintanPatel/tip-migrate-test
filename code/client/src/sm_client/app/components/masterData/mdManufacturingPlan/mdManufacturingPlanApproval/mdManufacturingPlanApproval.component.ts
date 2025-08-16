@@ -7,7 +7,7 @@ import { MdManufacturingPlanApprovalService } from './mdManufacturingPlanApprova
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
@@ -17,13 +17,13 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
 import { SfePwadmin } from '../../../../common/dataservice/domain/sfePwadmin.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../utils/dxUtils/dxHtmlUtils";
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GPlanAppr } from '../../../../common/dataservice/domain/gPlanAppr.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommon.controller';
 
 @Component({

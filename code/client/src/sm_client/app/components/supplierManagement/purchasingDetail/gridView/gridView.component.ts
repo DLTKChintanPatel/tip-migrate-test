@@ -1,20 +1,20 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "../purchasingDetail.domain";
 import { GridViewService } from "./gridView.service";
-import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { PurchasingDetailService } from "../purchasingDetail.service";
 import DataSource from "devextreme/data/data_source";
 import lodash from "lodash";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { GRouteCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/gRouteCodeResponseDTO.model";
-import { PurchasingDetailListResponseDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailListResponseDTO.model";
+import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GRouteCodeResponseDTO } from "../../../../common/dataservice/dto/gRouteCodeResponseDTO.model";
+import { PurchasingDetailListResponseDTO } from "../../../../common/dataservice/dto/purchasingDetailListResponseDTO.model";
 import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 

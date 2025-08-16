@@ -1,12 +1,12 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd } from "../../../../utils/dateUtils";
+import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WorkOrderService } from "./workOrder.service";
 import $log from 'hlog';
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
@@ -15,19 +15,19 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../commo
 import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { WorkOrderAssociatedPlanRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderAssociatedPlanRequestDTO.model";
-import { WorkOrderCompleteRequest } from "src/sm_client/app/common/dataservice/dto/workOrderCompleteRequest.model";
-import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
-import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
-import { WorkOrderManufacturingDTO } from "src/sm_client/app/common/dataservice/dto/workOrderManufacturingDTO.model";
-import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model";
-import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { validatePartNumAndPopulateRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumAndPopulateRequestDTO.model";
-import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
+import { WorkOrderAssociatedPlanRequestDTO } from "../../../../common/dataservice/dto/workOrderAssociatedPlanRequestDTO.model";
+import { WorkOrderCompleteRequest } from "../../../../common/dataservice/dto/workOrderCompleteRequest.model";
+import { SaveWorkOrderDataRequestDTO } from "../../../../common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
+import { WorkOrderRequestDTO } from "../../../../common/dataservice/dto/workOrderRequestDTO.model";
+import { WorkOrderManufacturingDTO } from "../../../../common/dataservice/dto/workOrderManufacturingDTO.model";
+import { WoOpStepResultTextDTO } from "../../../../common/dataservice/dto/woOpStepResultTextDTO.model";
+import { InfoDrillDownType } from "../../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { validatePartNumAndPopulateRequestDTO } from "../../../../common/dataservice/dto/validatePartNumAndPopulateRequestDTO.model";
+import { WoOpStepRelRequestDTO } from "../../../../common/dataservice/dto/woOpStepRelRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import NonconformanceService from "../../../nonconformance/nonconformance.service";
-import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { NonconformanceGetRequestDTO } from "../../../../common/dataservice/dto/nonconformanceGetRequestDTO.model";
 
 
 @Component({

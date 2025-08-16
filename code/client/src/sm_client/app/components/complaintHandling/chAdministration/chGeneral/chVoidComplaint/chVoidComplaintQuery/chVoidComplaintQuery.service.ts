@@ -3,7 +3,7 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { GetChVoidComplaintRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getChVoidComplaintRequestDTO.model';
+import { GetChVoidComplaintRequestDTO } from '../../../../../../common/dataservice/dto/getChVoidComplaintRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

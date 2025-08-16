@@ -2,17 +2,17 @@
 import lodash from 'lodash';
 import moment from 'moment';
 import QRCode from 'qrcode';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from "../../baseComponent.controller";
 import { InventoryMasterService } from "./inventoryMaster.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "./inventoryMaster.domain";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
+import { showModal } from '../../../utils/htmlComponentUtils';
+import { GtLocationResponseDTO } from '../../../common/dataservice/dto/gtLocationResponseDTO.model';
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TCMInventoryFindFormQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
-import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
+import { TCMInventoryFindFormQueryRequestDTO } from '../../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from '../../../utils/dateUtils';
+import { GtLocationRequestDTO } from '../../../common/dataservice/dto/gtLocationRequestDTO.model';
 
 type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate" | "storageLifeExpirationDate" | "dateOfReceiver";
 

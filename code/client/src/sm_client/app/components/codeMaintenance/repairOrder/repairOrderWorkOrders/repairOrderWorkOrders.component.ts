@@ -3,16 +3,16 @@ import $log from 'hlog';
 import { RepairOrderCommonController } from '../repairOrderCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RepairOrderWorkOrdersService } from './repairOrderWorkOrders.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { RepairOrderDomain } from '../repairOrder.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { WorkOrderRepairNumListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRepairNumListRequestDTO.model';
-import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepairOrders.model';
-import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOrders.model';
+import { WorkOrderRepairNumListRequestDTO } from '../../../../common/dataservice/dto/workOrderRepairNumListRequestDTO.model';
+import { GRepairOrders } from '../../../../common/dataservice/domain/gRepairOrders.model';
+import { GWorkOrders } from '../../../../common/dataservice/domain/gWorkOrders.model';
 
 @Component({
 	selector: 'repair-order-work-orders',

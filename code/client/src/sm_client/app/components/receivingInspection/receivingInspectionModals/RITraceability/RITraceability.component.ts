@@ -2,19 +2,19 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { RITraceabilityService } from './RITraceability.service';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined } from '../../../../utils/objectUtils';
 import lodash from 'lodash';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
+import { RiTransact } from '../../../../common/dataservice/domain/riTransact.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({

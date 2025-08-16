@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
@@ -8,17 +8,17 @@ import { ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupSupplierAccessService } from "./approvalGroupSupplierAccess.service";
 import  $log from 'hlog';
-import { ApprovalGroupSuppRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupSuppRelRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { ApprovalGroupSuppRelRequestDTO } from "../../../../common/dataservice/dto/approvalGroupSuppRelRequestDTO.model";
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import lodash from "lodash";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { ApprGrSuppRelAddDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGrSuppRelAddDeleteRequestDTO.model";
+import { showModal } from '../../../../utils/htmlComponentUtils';
+import { ApprGrSuppRelAddDeleteRequestDTO } from "../../../../common/dataservice/dto/apprGrSuppRelAddDeleteRequestDTO.model";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { ApprovalGroupService } from "../approvalGroup.service";
-import { ApprovalGroupSuppRelDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupSuppRelDTO.model";
-import { ApprGrSuppRelRecordDTO } from "src/sm_client/app/common/dataservice/dto/apprGrSuppRelRecordDTO.model";
+import { ApprovalGroupSuppRelDTO } from "../../../../common/dataservice/dto/approvalGroupSuppRelDTO.model";
+import { ApprGrSuppRelRecordDTO } from "../../../../common/dataservice/dto/apprGrSuppRelRecordDTO.model";
 
 
 

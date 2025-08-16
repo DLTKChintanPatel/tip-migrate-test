@@ -6,7 +6,7 @@ import { AngularDataService } from "../../../../common/dataservice/angularDataSe
 import { MdManufacturingPlanComponent } from "../mdManufacturingPlan.component";
 import { MdManufacturingPlanDomain } from "../mdManufacturingPlan.domain";
 import { MdManufacturingPlanFormViewService } from "./mdManufacturingPlanFormView.service";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import BaseComponentController from "../../../baseComponent.controller";
@@ -14,17 +14,17 @@ import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/co
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { hideModal, showModal } from "../../../../utils/htmlComponentUtils";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import lodash from "lodash";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { InfoDrillDownType } from "../../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { map } from "rxjs/operators";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { NotificationService } from "../../../../common/notification/notification.service";
 import { MdManufacturingPlanCommonController } from "../mdManufacturingPlanCommon.controller";
 
 @Component({

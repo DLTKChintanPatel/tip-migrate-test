@@ -6,7 +6,7 @@ import { DefectFactoryRelDeleteRequestDTO } from '../../../../../../common/datas
 import { DefectFactoryRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/defectFactoryRelSaveRequestDTO.model';
 import { DefectListRequestDTO } from '../../../../../../common/dataservice/dto/defectListRequestDTO.model';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

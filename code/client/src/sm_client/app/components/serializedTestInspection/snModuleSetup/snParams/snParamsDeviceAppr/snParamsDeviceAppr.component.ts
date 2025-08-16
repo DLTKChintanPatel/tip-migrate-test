@@ -1,13 +1,13 @@
 import $log from 'hlog';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
 import { SnParamsService } from '../snParams.service';
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { SnParamsDeviceApprService } from './snParamsDeviceAppr.service';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 
 @Component({
 	selector: 'sn-params-device-appr',

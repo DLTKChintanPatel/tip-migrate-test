@@ -5,9 +5,9 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { IpTypeParamsReportSetup }  from './ipTypeParamsReportSetup.component';
 import { ipTypeParamsReportSetupState } from './ipTypeParamsReportSetup.state';
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxHtmlEditorModule } from 'devextreme-angular';
-import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 
 @NgModule({

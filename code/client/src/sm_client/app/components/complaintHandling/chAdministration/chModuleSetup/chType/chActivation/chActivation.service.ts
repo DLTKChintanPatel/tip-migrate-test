@@ -4,9 +4,9 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ChBaseDTO } from "src/sm_client/app/common/dataservice/dto/chBaseDTO.model";
-import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { ChBaseDTO } from "../../../../../../common/dataservice/dto/chBaseDTO.model";
+import { ValidationAssignToDataResponseDTO } from "../../../../../../common/dataservice/dto/validationAssignToDataResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',

@@ -10,8 +10,8 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicCom
 import lodash from 'lodash';
 import { generateRecordLockInfoMessage, createRecordLockSubscriptionTopic, RecordLockInfo } from "../../utils/recordLockUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { copyProperties, isMapNullOrUndefinedOrEmpty, isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { firstValueFrom } from "../../utils/observableUtils";
+import { copyProperties, isMapNullOrUndefinedOrEmpty, isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import { BasicDropdownElement, TipBooleanType } from "../../types/tipBasicTypes";
 import { GROUP_MANAGEMENT_VALIDATION, QEBase, softwareTypes, WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums"
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';

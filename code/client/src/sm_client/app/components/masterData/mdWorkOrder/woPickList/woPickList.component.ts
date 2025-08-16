@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import $log from 'hlog';
-import { GWorkOrdersPickList } from "src/sm_client/app/common/dataservice/domain/gWorkOrdersPickList.model";
-import { WoPickListRequestDTO } from "src/sm_client/app/common/dataservice/dto/woPickListRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { GWorkOrdersPickList } from "../../../../common/dataservice/domain/gWorkOrdersPickList.model";
+import { WoPickListRequestDTO } from "../../../../common/dataservice/dto/woPickListRequestDTO.model";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";

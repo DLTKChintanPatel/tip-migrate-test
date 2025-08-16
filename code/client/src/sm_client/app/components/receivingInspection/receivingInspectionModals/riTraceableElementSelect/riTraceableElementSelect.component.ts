@@ -5,19 +5,19 @@ import lodash from 'lodash';
 
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { RiTracebleElementSelectService } from './riTraceableElementSelect.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { ExtendedRiTransctDTO, RiTransactDTO } from '../../../../common/dataservice/dto/riTransactDTO.model';
 
 @Component({
     selector: 'ri-traceable-element-select-modal',

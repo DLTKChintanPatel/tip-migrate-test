@@ -3,7 +3,7 @@ import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelFormViewService } from './endUsePartModelFormView.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import { EndUsePartModelService } from '../endUsePartModel.service';

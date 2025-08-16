@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { MassUpdateOrSaveSfePriorityRequsetDTO } from "src/sm_client/app/common/dataservice/dto/massUpdateOrSaveSfePriorityRequsetDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { MassUpdateOrSaveSfePriorityRequsetDTO } from "../../../../common/dataservice/dto/massUpdateOrSaveSfePriorityRequsetDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-import { convertPartialDisplayValueToDbValues,createMultiValueFilterExpression } from "src/sm_client/app/utils/filterExpressionEvaluatorUtil";
+import { convertPartialDisplayValueToDbValues,createMultiValueFilterExpression } from "../../../../utils/filterExpressionEvaluatorUtil";
 
 
 @Injectable({

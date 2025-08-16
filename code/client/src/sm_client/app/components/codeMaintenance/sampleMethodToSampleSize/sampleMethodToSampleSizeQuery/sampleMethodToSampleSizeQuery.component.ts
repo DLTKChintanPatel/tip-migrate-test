@@ -1,12 +1,12 @@
 // LINT_TAG B6EFE20AA5E672EFF23F26586FF3B54F09187C67BA71E0A94198129CE6A7500F
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipTriStateCheckbox } from 'src/sm_client/app/types/tipBasicTypes';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { getStringValueForTriStateCheckbox } from 'src/sm_client/app/utils/tipUtils';
+import { SampleMethodListRequestDTO } from '../../../../common/dataservice/dto/sampleMethodListRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { TipTriStateCheckbox } from '../../../../types/tipBasicTypes';
+import { isNullOrEmpty } from '../../../../utils/objectUtils';
+import { getStringValueForTriStateCheckbox } from '../../../../utils/tipUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { ToolTypeFindFormComponent } from '../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';

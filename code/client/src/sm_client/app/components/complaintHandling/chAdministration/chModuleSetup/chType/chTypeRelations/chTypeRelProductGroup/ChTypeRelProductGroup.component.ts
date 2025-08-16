@@ -3,27 +3,27 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { ChTypeRelProductGroupService } from './ChTypeRelProductGroup.service';
 import { ChTypeService } from '../../chType.service';
 import { ChTypeDomain } from '../../chType.domain';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridColumn, TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
 import { ChTypeCommonController } from '../../chTypeCommon.controller';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import MessageDialogBoxService from '../../../../../../messageDialogBox/messageDialogBox.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../../common/enums-angular';
+import { LazyLoadedChildHelper } from '../../../../../../../sharedTools/LazyLoadedChildHelper';
 import dxDataGrid, { EditorPreparingEvent } from 'devextreme/ui/data_grid';
-import { ChTypeToProductGroupDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProductGroupDTO.model';
-import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
-import { ChTypeToProductGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProductGroupListRequestDTO.model';
-import { ChTypeToProductGroupSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProductGroupSaveUpdateRequestDTO.model';
-import { ChTypeToProductGroupDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToProductGroupDeleteRequestDTO.model';
-import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
+import { ChTypeToProductGroupDTO } from '../../../../../../../common/dataservice/dto/chTypeToProductGroupDTO.model';
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from '../../../../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
+import { ChTypeToProductGroupListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProductGroupListRequestDTO.model';
+import { ChTypeToProductGroupSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProductGroupSaveUpdateRequestDTO.model';
+import { ChTypeToProductGroupDeleteRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToProductGroupDeleteRequestDTO.model';
+import { ChProductGroup } from '../../../../../../../common/dataservice/domain/chProductGroup.model';
 
 @Component({
     selector: 'ch-type-rel-product-group',

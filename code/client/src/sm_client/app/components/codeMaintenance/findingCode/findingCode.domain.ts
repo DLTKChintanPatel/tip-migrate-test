@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
+import { GFindingCodes } from '../../../common/dataservice/domain/gFindingCodes.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 export type FindingCodeDomainEventTypes = 'CREATE_RECORD' |

@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import CustomStore from "devextreme/data/custom_store";
 import lodash from "lodash";
-import { AgentLogDTO } from "src/sm_client/app/common/dataservice/dto/agentLogDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { AgentLogDTO } from "../../../common/dataservice/dto/agentLogDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { objectIsEmpty } from '../../../utils/objectUtils';
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
@@ -13,11 +13,11 @@ import { ConfigurationInterfaceCommonController } from "../configurationInterfac
 
 import { AgentLogService } from "./agentLog.service";
 import  $log from 'hlog';
-import { AgentProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentProcessRequestDTO.model";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { AgentProcessRequestDTO } from "../../../common/dataservice/dto/agentProcessRequestDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { AgentsInfoRequestDTO } from "../../../common/dataservice/dto/agentsInfoRequestDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
 import { LoadOptions } from "devextreme/data";
 
 

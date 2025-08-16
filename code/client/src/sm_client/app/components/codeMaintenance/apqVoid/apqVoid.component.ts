@@ -11,7 +11,7 @@ import {ApqVoidService} from './apqVoid.service';
 import { ApqVoidCommonController } from './apqVoidCommon.controller';
 import $log from 'hlog';
 import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 
 
 @Component({

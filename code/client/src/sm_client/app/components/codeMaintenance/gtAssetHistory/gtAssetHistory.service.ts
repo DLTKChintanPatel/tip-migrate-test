@@ -2,9 +2,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { GtMasterRequestDTO } from '../../../common/dataservice/dto/gtMasterRequestDTO.model';
+import { SupplierNameRequestDTO } from '../../../common/dataservice/dto/supplierNameRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

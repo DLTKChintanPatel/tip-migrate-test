@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GetAgentMaintenanceGridColumnsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridColumnsRequestDTO.model";
-import { GetAgentMaintenanceGridDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridDataRequestDTO.model";
-import { SaveAgentGridMaintenanceDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAgentGridMaintenanceDataRequestDTO.model";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { GetAgentMaintenanceGridColumnsRequestDTO } from "../../../../../../common/dataservice/dto/getAgentMaintenanceGridColumnsRequestDTO.model";
+import { GetAgentMaintenanceGridDataRequestDTO } from "../../../../../../common/dataservice/dto/getAgentMaintenanceGridDataRequestDTO.model";
+import { SaveAgentGridMaintenanceDataRequestDTO } from "../../../../../../common/dataservice/dto/saveAgentGridMaintenanceDataRequestDTO.model";
 
 
 @Injectable({

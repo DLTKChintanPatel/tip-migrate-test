@@ -4,7 +4,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
 import { MenuItemAccessDetails }  from './menuItemAccessDetails.component';
 import { menuItemAccessDetailsState } from './menuItemAccessDetails.state';
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { AccessControlModuleModule } from "../../../common/moduleSetupAngular/accessControlModule/accessControlModule.module";
 import { AdvProductQualityModuleModule } from "../../../common/moduleSetupAngular/advProductQualityModule/advProductQualityModule.module";

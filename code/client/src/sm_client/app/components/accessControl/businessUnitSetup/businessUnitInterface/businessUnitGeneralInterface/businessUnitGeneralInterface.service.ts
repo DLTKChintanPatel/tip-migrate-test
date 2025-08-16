@@ -1,19 +1,19 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { AgentsAdministrationRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsAdministrationRequestDTO.model";
-import { AgentsAdministrationSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsAdministrationSaveRequestDTO.model";
-import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
-import { D365RestConnectionRequestDTO } from "src/sm_client/app/common/dataservice/dto/d365RestConnectionRequestDTO.model";
-import { DbConnectionRequestDTO } from "src/sm_client/app/common/dataservice/dto/dbConnectionRequestDTO.model";
-import { InterfaceProfileRequestDTO } from "src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model";
-import { MrpVersionsRequestDTO } from "src/sm_client/app/common/dataservice/dto/mrpVersionsRequestDTO.model";
-import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-import { RestConnectionRequestDTO } from "src/sm_client/app/common/dataservice/dto/restConnectionRequestDTO.model";
-import { SoapConnectionRequestDTO } from "src/sm_client/app/common/dataservice/dto/soapConnectionRequestDTO.model";
-import { SrCategoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListRequestDTO.model";
-import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
-import { UpdateHostOrganizationRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateHostOrganizationRequestDTO.model";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AgentsAdministrationRequestDTO } from "../../../../../common/dataservice/dto/agentsAdministrationRequestDTO.model";
+import { AgentsAdministrationSaveRequestDTO } from "../../../../../common/dataservice/dto/agentsAdministrationSaveRequestDTO.model";
+import { AgentsInfoRequestDTO } from "../../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
+import { D365RestConnectionRequestDTO } from "../../../../../common/dataservice/dto/d365RestConnectionRequestDTO.model";
+import { DbConnectionRequestDTO } from "../../../../../common/dataservice/dto/dbConnectionRequestDTO.model";
+import { InterfaceProfileRequestDTO } from "../../../../../common/dataservice/dto/interfaceProfileRequestDTO.model";
+import { MrpVersionsRequestDTO } from "../../../../../common/dataservice/dto/mrpVersionsRequestDTO.model";
+import { pwAdminRequestDTO } from "../../../../../common/dataservice/dto/pwAdminRequestDTO.model";
+import { RestConnectionRequestDTO } from "../../../../../common/dataservice/dto/restConnectionRequestDTO.model";
+import { SoapConnectionRequestDTO } from "../../../../../common/dataservice/dto/soapConnectionRequestDTO.model";
+import { SrCategoryListRequestDTO } from "../../../../../common/dataservice/dto/srCategoryListRequestDTO.model";
+import { UpdateAgentStatusViewRequestDTO } from "../../../../../common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
+import { UpdateHostOrganizationRequestDTO } from "../../../../../common/dataservice/dto/updateHostOrganizationRequestDTO.model";
 
 
 

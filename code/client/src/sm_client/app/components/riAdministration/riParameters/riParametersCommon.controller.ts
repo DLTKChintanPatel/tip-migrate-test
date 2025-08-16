@@ -1,6 +1,6 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
@@ -8,12 +8,12 @@ import {ExtendedRiSetup, RiParametersDomain} from './riParameters.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import lodash from 'lodash';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { RISetupVersionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISetupVersionRequestDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { RISetupVersionRequestDTO } from '../../../common/dataservice/dto/rISetupVersionRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { RiSetupHistDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupHistDTO.model';
-import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
-import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
+import { RiSetupHistDTO } from '../../../common/dataservice/dto/riSetupHistDTO.model';
+import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { BusinessUnitOnlyRequestDTO } from '../../../common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import { RiParametersService } from './riParameters.service';
 
 export class RiParametersCommonController extends BaseComponentController {

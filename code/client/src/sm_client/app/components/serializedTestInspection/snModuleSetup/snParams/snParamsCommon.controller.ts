@@ -1,7 +1,7 @@
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { SnParamsService } from "./snParams.service";
 import { ExtendedSnSetupDTO, SnParamsDomain } from "./snParams.domain";
-import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { frmtDateToDate } from "../../../../utils/dateUtils";
 import BaseComponentController, { StateTransitionInfo } from "../../../baseComponent.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import lodash from "lodash";

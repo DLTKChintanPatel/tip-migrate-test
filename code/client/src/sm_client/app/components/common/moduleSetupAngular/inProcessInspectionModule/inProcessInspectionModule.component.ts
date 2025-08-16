@@ -3,9 +3,9 @@
 
 import { Component, Input } from "@angular/core";
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { IpPwadmin } from "src/sm_client/app/common/dataservice/domain/ipPwadmin.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { IpPwadmin } from "../../../../common/dataservice/domain/ipPwadmin.model";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { InProcessInspectionModuleService } from "./inProcessInspectionModule.service";
 
 export type ipPwadminBooleanKeys = 'allowCheckFaiRecComplete' |

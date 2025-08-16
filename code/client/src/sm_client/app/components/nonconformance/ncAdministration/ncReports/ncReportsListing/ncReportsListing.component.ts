@@ -1,34 +1,34 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {NcReportsListingService} from './ncReportsListing.service';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
-import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import { DepartmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
-import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
-import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { ReceiverFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
-import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
+import { CommodityFindFormComponent } from '../../../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { ContractFindFormComponent } from '../../../../common/findFormAngular/contractFindForm/contractFindForm.component';
+import { CustomerFindFormComponent } from '../../../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { DepartmentFindFormComponent } from '../../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { FactoryFindFormComponent } from '../../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent } from '../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { LoginIdFindFormComponent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { OperationFindFormComponent } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormComponent } from '../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PoNumberFindFormComponent } from '../../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { ProgramFindFormComponent } from '../../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { ProjectFindFormComponent } from '../../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ReceiverFindFormComponent } from '../../../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
+import { SupplierFindFormComponent } from '../../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { WorkCenterFindFormComponent } from '../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { WorkOrderFindFormComponent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import lodash from 'lodash';
-import { NcListingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncListingReportRequestDTO.model';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { NcListingReportRequestDTO } from '../../../../../common/dataservice/dto/ncListingReportRequestDTO.model';
+import { showModal } from '../../../../../utils/htmlComponentUtils';
 
 @Component({
 	selector: 'nc-reports-listing',

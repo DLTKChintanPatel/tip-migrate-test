@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../genericFindForm/findForm.module";
@@ -7,7 +7,7 @@ import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/fi
 import { WarehouseFindFormComponent } from "./warehouseFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [

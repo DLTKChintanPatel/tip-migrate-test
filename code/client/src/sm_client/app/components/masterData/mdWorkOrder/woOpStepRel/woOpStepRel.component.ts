@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
@@ -8,26 +8,26 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBa
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOOpStepRelService } from "./woOpStepRel.service";
 import $log from 'hlog';
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 import { ProcessFindFormComponent, ProcessFindFormEvent } from "../../../common/findFormAngular/processFindForm/processFindForm.component";
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
 import { OperationFindFormComponent, OperationFindFormEvent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
-import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model";
+import { WoOpStepRelRequestDTO } from "../../../../common/dataservice/dto/woOpStepRelRequestDTO.model";
+import { firstValueFrom } from "../../../../utils/observableUtils";
+import { BaseRequestDTO } from "../../../../common/dataservice/dto/baseRequestDTO.model";
+import { GOperation } from "../../../../common/dataservice/domain/gOperation.model";
+import { WoOpStepResultTextDTO } from "../../../../common/dataservice/dto/woOpStepResultTextDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
+import { SaveWorkOrderDataRequestDTO } from "../../../../common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import NonconformanceService from "../../../nonconformance/nonconformance.service";
-import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { NonconformanceGetRequestDTO } from "../../../../common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
-import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { listNullOrEmpty } from '../../../../utils/listUtils';
 
 export type StepOrderStepOrderSubPair = {
     stepOrder?: number,

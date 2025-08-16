@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { WorkOrderNotesRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderNotesRequestDTO.model";
-import { WorkOrderNotesResponseDTO } from "src/sm_client/app/common/dataservice/dto/workOrderNotesResponseDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { WorkOrderNotesRequestDTO } from "../../../../common/dataservice/dto/workOrderNotesRequestDTO.model";
+import { WorkOrderNotesResponseDTO } from "../../../../common/dataservice/dto/workOrderNotesResponseDTO.model";
 
 @Injectable({
     providedIn: 'root'

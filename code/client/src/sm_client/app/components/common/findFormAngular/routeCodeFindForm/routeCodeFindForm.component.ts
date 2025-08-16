@@ -10,7 +10,7 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { FindFormRouteCodeRequestDTO } from '../../../../common/dataservice/dto/findFormRouteCodeRequestDTO.model';
 import { GetRouteOperationStepsForMassUpdateRequestDTO } from '../../../../common/dataservice/dto/getRouteOperationStepsForMassupdateRequestDTO.model';
-import { RouteCodeDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeDTO.model';
+import { RouteCodeDTO } from '../../../../common/dataservice/dto/routeCodeDTO.model';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 
 @Component({

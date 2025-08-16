@@ -1,17 +1,17 @@
 'use strict';
 import {ElementRef, Injectable, ViewChild} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import lodash from 'lodash';
 import $log from 'hlog';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../utils/observableUtils';
 import {CaReportsService} from "./caReports.service";
 import {CaReportsDomain} from "./caReports.domain";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { BaseRequestDTO } from "../../../../common/dataservice/dto/baseRequestDTO.model";
 
 @Injectable() 
 export class CaReportsCommonController extends BaseComponentController {

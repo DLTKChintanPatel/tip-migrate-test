@@ -1,4 +1,4 @@
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+import BaseComponentController from "../baseComponent.controller";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain, ShopFloorInternalOpenTabId } from "./shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";

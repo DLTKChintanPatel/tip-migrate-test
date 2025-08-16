@@ -3,9 +3,9 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { MenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/menuItemAccessRequestDTO.model';
-import { SaveModuleAccessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveModuleAccessRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { MenuItemAccessRequestDTO } from '../../../../common/dataservice/dto/menuItemAccessRequestDTO.model';
+import { SaveModuleAccessRequestDTO } from '../../../../common/dataservice/dto/saveModuleAccessRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

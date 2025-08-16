@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { DefectToFactoryRelationQueryService } from './defectToFactoryRelationQuery.service';
@@ -13,7 +13,7 @@ import BaseComponentController from '../../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
+import { DefectCodeFindFormComponent } from '../../../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelationCommon.controller';
 
 @Component({

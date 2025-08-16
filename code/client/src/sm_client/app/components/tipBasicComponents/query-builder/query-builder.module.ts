@@ -1,12 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { QueryBuilderComponent } from "./query-builder.component";
 import { NgMultiSelectDropDownModule } from "ng-multiselect-dropdown";
 import { TipQaUiModule } from "../tip-qa-ui/tip-qa-ui.module";
 import { DxCheckBoxModule } from "devextreme-angular/ui/check-box";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { BinLocationFindFormModule } from "../../common/findFormAngular/binLocationFindForm/binLocationFindForm.module";
 import { CaCodeFindFormModule } from "../../common/findFormAngular/caCodeFindForm/caCodeFindForm.module";
 import { CategoryCodeFindFormModule } from "../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.module";

@@ -3,10 +3,10 @@
 
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeSaveDeleteRequestDTO.model';
-import { IpTypeBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeBaseRequestDTO.model';
-import { OperationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationStatusListRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { IpTypeSaveDeleteRequestDTO } from '../../../common/dataservice/dto/ipTypeSaveDeleteRequestDTO.model';
+import { IpTypeBaseRequestDTO } from '../../../common/dataservice/dto/ipTypeBaseRequestDTO.model';
+import { OperationStatusListRequestDTO } from '../../../common/dataservice/dto/operationStatusListRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

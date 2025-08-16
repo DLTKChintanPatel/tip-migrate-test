@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { EventQueueService } from "../../../appEvent/event.queue.service";
+import { DomainEventTypes, TabInfo } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 
 export type ViewMonthlyResultsDomainEventTypes = DomainEventTypes | 'SELECTED_SUPPLIER_CHANGED';
 

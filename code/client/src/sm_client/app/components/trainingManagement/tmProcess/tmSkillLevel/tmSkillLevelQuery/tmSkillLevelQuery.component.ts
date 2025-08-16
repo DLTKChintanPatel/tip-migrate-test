@@ -2,21 +2,21 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TmSkillLevelQueryService } from './tmSkillLevelQuery.service';
 import {TmSkillLevelDomain} from '../tmSkillLevel.domain';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX, TM_SKILL_LEVEL_TABS } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { InspSkillLevelQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/inspSkillLevelQueryRequestDTO.model';
+import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX, TM_SKILL_LEVEL_TABS } from '../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { InspSkillLevelQueryRequestDTO } from '../../../../../common/dataservice/dto/inspSkillLevelQueryRequestDTO.model';
 import $log from 'hlog';
 import { TmSkillLevelCommonController } from '../tmSkillLevelCommonController';
-import { getStringValueForTriStateCheckbox } from 'src/sm_client/app/utils/tipUtils';
+import { getStringValueForTriStateCheckbox } from '../../../../../utils/tipUtils';
 import { TmSkillLevelService } from '../tmSkillLevel.service';
-import { InspectionSkillLevelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionSkillLevelResponseDTO.model';
+import { InspectionSkillLevelResponseDTO } from '../../../../../common/dataservice/dto/inspectionSkillLevelResponseDTO.model';
 import lodash from 'lodash';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 @Component({
 	selector: 'tm-skill-level-query',

@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProgramToProjectRelationProjectCodeService } from './programToProjectRelationProjectCode.service';
@@ -9,20 +9,20 @@ import MessageDialogBoxService from '../../../../../messageDialogBox/messageDial
 
 import BaseComponentController from '../../../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { objectIsEmpty } from '../../../../../../utils/objectUtils';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import lodash from 'lodash';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { ProgramProjectRelDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelDTO.model';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { ProgramListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programListRequestDTO.model';
-import { ProgramProjectRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelDeleteRequestDTO.model';
-import { ProgramProjectRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelSaveRequestDTO.model';
+import { ProgramProjectRelDTO } from '../../../../../../common/dataservice/dto/programProjectRelDTO.model';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { ProgramListRequestDTO } from '../../../../../../common/dataservice/dto/programListRequestDTO.model';
+import { ProgramProjectRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/programProjectRelDeleteRequestDTO.model';
+import { ProgramProjectRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/programProjectRelSaveRequestDTO.model';
 
 @Component({
     selector: 'program-to-project-relation-form-view',

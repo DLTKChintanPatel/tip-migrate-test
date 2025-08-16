@@ -2,17 +2,17 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
-import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { CaTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeListResponseDTO.model';
-import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
-import { RskCaTypeRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskCaTypeRelListRequestDTO.model';
-import { RskCaTypeRelListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskCaTypeRelListResponseDTO.model';
-import { RskCaTypeRelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskCaTypeRelSaveUpdateRequestDTO.model';
-import { RskCaTypeRelSaveUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskCaTypeRelSaveUpdateResponseDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../../../common/dataservice/angularDataService.service';
+import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
+import { CaType } from '../../../../../../../common/dataservice/domain/caType.model';
+import { BaseDTO } from '../../../../../../../common/dataservice/dto/baseDTO.model';
+import { CaTypeListResponseDTO } from '../../../../../../../common/dataservice/dto/caTypeListResponseDTO.model';
+import { CaTypeRequestDTO } from '../../../../../../../common/dataservice/dto/caTypeRequestDTO.model';
+import { RskCaTypeRelListRequestDTO } from '../../../../../../../common/dataservice/dto/rskCaTypeRelListRequestDTO.model';
+import { RskCaTypeRelListResponseDTO } from '../../../../../../../common/dataservice/dto/rskCaTypeRelListResponseDTO.model';
+import { RskCaTypeRelSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/rskCaTypeRelSaveUpdateRequestDTO.model';
+import { RskCaTypeRelSaveUpdateResponseDTO } from '../../../../../../../common/dataservice/dto/rskCaTypeRelSaveUpdateResponseDTO.model';
+import { TipGridColumn } from '../../../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

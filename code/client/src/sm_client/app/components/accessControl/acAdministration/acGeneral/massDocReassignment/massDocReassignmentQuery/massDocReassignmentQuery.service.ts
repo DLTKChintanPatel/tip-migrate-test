@@ -3,7 +3,7 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { MassDocReassignQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massDocReassignQueryRequestDTO.model';
+import { MassDocReassignQueryRequestDTO } from '../../../../../../common/dataservice/dto/massDocReassignQueryRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

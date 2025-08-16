@@ -1,15 +1,15 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
-import { DeleteLoginIdSupplierAccessRequestDTO } from "src/sm_client/app/common/dataservice/dto/deleteLoginIdSupplierAccessRequestDTO.model";
-import { LoginIdSupplierAccessAllBusinessUnitsRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessAllBusinessUnitsRequestDTO.model";
-import { LoginIdSupplierAccessDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessDTO.model";
-import { LoginIdSupplierAccessHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessHistoryRequestDTO.model";
-import { SaveOrUpdateLoginIdSupplierAccessRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateLoginIdSupplierAccessRequestDTO.model";
-import { SetDefaultLoginIdSupplierAccessRequestDTO } from "src/sm_client/app/common/dataservice/dto/setDefaultLoginIdSupplierAccessRequestDTO.model";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { BaseLoginIdRequestDTO } from "../../../../common/dataservice/dto/baseLoginIdRequestDTO.model";
+import { DeleteLoginIdSupplierAccessRequestDTO } from "../../../../common/dataservice/dto/deleteLoginIdSupplierAccessRequestDTO.model";
+import { LoginIdSupplierAccessAllBusinessUnitsRequestDTO } from "../../../../common/dataservice/dto/loginIdSupplierAccessAllBusinessUnitsRequestDTO.model";
+import { LoginIdSupplierAccessDTO } from "../../../../common/dataservice/dto/loginIdSupplierAccessDTO.model";
+import { LoginIdSupplierAccessHistoryRequestDTO } from "../../../../common/dataservice/dto/loginIdSupplierAccessHistoryRequestDTO.model";
+import { SaveOrUpdateLoginIdSupplierAccessRequestDTO } from "../../../../common/dataservice/dto/saveOrUpdateLoginIdSupplierAccessRequestDTO.model";
+import { SetDefaultLoginIdSupplierAccessRequestDTO } from "../../../../common/dataservice/dto/setDefaultLoginIdSupplierAccessRequestDTO.model";
+import { dateToFrmtDateDetailed } from "../../../../utils/dateUtils";
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

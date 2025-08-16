@@ -3,16 +3,16 @@ import { UIRouter } from '@uirouter/angular';
 import { CmEscalationFormViewService } from './cmEscalationFormView.service';
 import { CmEscalationDomain } from '../cmEscalation.domain';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/CmRecord.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { objectIsEmpty } from '../../../../../../utils/objectUtils';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import BaseComponentController, { StateTransitionInfo } from '../../../../../baseComponent.controller';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { LoginIdFindFormComponent } from '../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { TipInfoDrilldownComponent } from '../../../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { CmRecord } from '../../../../../../common/dataservice/domain/CmRecord.model';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 
 @Component({
     selector: 'cm-escalation-form-view',

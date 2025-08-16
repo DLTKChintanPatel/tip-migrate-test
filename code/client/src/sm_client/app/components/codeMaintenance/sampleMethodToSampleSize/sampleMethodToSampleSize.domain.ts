@@ -2,10 +2,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSample.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
-import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { GAqlSample } from '../../../common/dataservice/domain/GAqlSample.model';
+import { GSamplePlans } from '../../../common/dataservice/domain/GSamplePlans.model';
+import { SampleMethodListRequestDTO } from '../../../common/dataservice/dto/sampleMethodListRequestDTO.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 
 export type SampleMethodToSampleSizeEventTypes =

@@ -2,10 +2,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { CommCodeLoginIdRelationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeLoginIdRelationListRequestDTO.model';
-import { CommCodeLoginIdRelationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeLoginIdRelationUpdateRequestDTO.model';
-import { CommCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeUpdateRequestDTO.model';
-import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { CommCodeLoginIdRelationListRequestDTO } from '../../../../common/dataservice/dto/commCodeLoginIdRelationListRequestDTO.model';
+import { CommCodeLoginIdRelationUpdateRequestDTO } from '../../../../common/dataservice/dto/commCodeLoginIdRelationUpdateRequestDTO.model';
+import { CommCodeUpdateRequestDTO } from '../../../../common/dataservice/dto/commCodeUpdateRequestDTO.model';
+import { FindFormLoginIdRequestDTO } from '../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 

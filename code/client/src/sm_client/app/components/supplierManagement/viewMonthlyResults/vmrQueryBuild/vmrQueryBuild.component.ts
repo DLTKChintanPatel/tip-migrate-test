@@ -1,20 +1,20 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import $log from 'hlog';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsDomain } from "../viewMonthlyResults.domain";
 import { VmrQueryBuildService } from "./vmrQueryBuild.service";
-import { SrCategoryDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryDTO.model";
-import { SrVendorType } from "src/sm_client/app/common/dataservice/domain/srVendorType.model";
-import { SrCategoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListRequestDTO.model";
-import { CodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { SrCategoryDTO } from "../../../../common/dataservice/dto/srCategoryDTO.model";
+import { SrVendorType } from "../../../../common/dataservice/domain/srVendorType.model";
+import { SrCategoryListRequestDTO } from "../../../../common/dataservice/dto/srCategoryListRequestDTO.model";
+import { CodeRequestDTO } from "../../../../common/dataservice/dto/codeRequestDTO.model";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
-import { SurveyApprovalFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.component";
+import { SurveyApprovalFindFormComponent } from "../../../common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.component";
 import { ViewMonthlyResults } from "../viewMonthlyResults.component";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 
 @Component({
     selector: 'vmr-query-build',

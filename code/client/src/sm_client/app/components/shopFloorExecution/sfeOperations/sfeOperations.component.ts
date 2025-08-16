@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { showModal } from '../../../utils/htmlComponentUtils';
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";

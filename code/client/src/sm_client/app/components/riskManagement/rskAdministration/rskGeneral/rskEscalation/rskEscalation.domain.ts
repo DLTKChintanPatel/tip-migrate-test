@@ -7,8 +7,8 @@ import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
-import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
-import { RskRecord } from 'src/sm_client/app/common/dataservice/domain/rskRecord.model';
+import { DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
+import { RskRecord } from '../../../../../common/dataservice/domain/rskRecord.model';
 
 export type RskEscalationDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 

@@ -9,8 +9,8 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIndustrialSecClassResponseDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { GtIndustrialSecClassResponseDTO } from '../../../../common/dataservice/dto/gtIndustrialSecClassResponseDTO.model';
 
 @Component({
 	selector: 'industrial-security-classification-list',

@@ -5,23 +5,23 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { AmTypeRelations } from "../amTypeRelations.component";
 import { AmTypeCommonController } from "../../amTypeCommon.controller";
 import { PassOrFailCodeRelationService } from "./passOrFailCodeRelation.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { AmTypeService } from "../../amType.service";
 import { AmTypeDomain } from "../../amType.domain";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-import { AmPassFailCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/amPassFailCodesRequestDTO.model";
-import { AmPfCodes } from "src/sm_client/app/common/dataservice/domain/amPfCodes.model";
-import { AmTypeToPfCodeRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToPfCodeRelListRequestDTO.model";
-import { AmTypeToPfCodeRelDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToPfCodeRelDTO.model";
-import { GenericRelationTabUtils } from "src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils";
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { SaveAmTypeToPfCodeRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveAmTypeToPfCodeRelRequestDTO.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { GridHelper } from "../../../../tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "../../../../tipBasicComponents/grid/grid.types";
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { AmType } from "../../../../../common/dataservice/domain/amType.model";
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
+import { AmPassFailCodesRequestDTO } from "../../../../../common/dataservice/dto/amPassFailCodesRequestDTO.model";
+import { AmPfCodes } from "../../../../../common/dataservice/domain/amPfCodes.model";
+import { AmTypeToPfCodeRelListRequestDTO } from "../../../../../common/dataservice/dto/amTypeToPfCodeRelListRequestDTO.model";
+import { AmTypeToPfCodeRelDTO } from "../../../../../common/dataservice/dto/amTypeToPfCodeRelDTO.model";
+import { GenericRelationTabUtils } from "../../../../common/genericRelationTabUtils/genericRelationTab.utils";
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { SaveAmTypeToPfCodeRelRequestDTO } from '../../../../../common/dataservice/dto/saveAmTypeToPfCodeRelRequestDTO.model';
+import { RelationTabInterface } from '../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
 
 @Component({
     selector: 'pass-or-fail-code-relation',

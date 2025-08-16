@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RiSkipLotGeneralListService } from './riSkipLotGeneralList.service';
 import {RiSkipLotGeneralDomain, RiSkipLotGeneralDomainEventTypes} from '../riSkipLotGeneral.domain';
@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { RiSkipLotTmpl } from 'src/sm_client/app/common/dataservice/domain/RiSkipLotTmpl.model';
+import { RiSkipLotTmpl } from '../../../../common/dataservice/domain/RiSkipLotTmpl.model';
 
 @Component({
 	selector: 'ri-skip-lot-general-list',

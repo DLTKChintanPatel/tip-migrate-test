@@ -1,22 +1,22 @@
 'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { GtTypeCommonController } from "./gtTypeCommon.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { GtTypeDomain, ExtendedGtType } from "./gtType.domain";
 import { GtTypeService } from "./gtType.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
+import { dateToFrmtDate } from "../../../utils/dateUtils";
+import { getVariMessage } from "../../../utils/tipUtils";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
 import $log from 'hlog';
-import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
-import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
+import { LocalizationServiceType } from "../../../common/localizationService/localizationService.type";
+import { LocalizationService } from "../../../common/localizationService/localizationService";
 import { StateTransitionInfo } from "../../baseComponent.controller";
-import { GtToolFamilyRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyRequestDTO.model";
-import { GtTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { GtToolFamilyRequestDTO } from "../../../common/dataservice/dto/gtToolFamilyRequestDTO.model";
+import { GtTypeRequestDTO } from "../../../common/dataservice/dto/gtTypeRequestDTO.model";
+import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
 	selector: 'gt-type',

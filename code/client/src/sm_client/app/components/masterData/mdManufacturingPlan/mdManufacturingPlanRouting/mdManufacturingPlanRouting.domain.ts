@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../../appEvent/event.queue.service';
-import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
+import { RecordLock } from '../../../../interfaces/RecordLock.interface';
 import { MODULE_NAME } from '../../../common/enums-angular';
 export type MdManufacturingPlanRoutingDomainEventType = 'SET_SCREEN_VIEW_ONLY' | 
     'REFRESH_RECORD' | 

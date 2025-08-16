@@ -2,21 +2,21 @@
 'use strict';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TcManageIndentureCommmonController } from '../tcManageIndentureCommmon.controller';
 import { TcManageIndentureEventHistoryService } from './tcManageIndentureEventHistory.service';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { SnEvent } from 'src/sm_client/app/common/dataservice/domain/snEvent.model';
-import { TraceableIndenturedTreeView } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedTreeView.model';
+import { showModal } from '../../../../utils/htmlComponentUtils';
+import { SnEvent } from '../../../../common/dataservice/domain/snEvent.model';
+import { TraceableIndenturedTreeView } from '../../../../common/dataservice/dto/traceableIndenturedTreeView.model';
 import { ContentReadyEvent, RowClickEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
-import { SnLogEventDTO } from 'src/sm_client/app/common/dataservice/dto/snLogEventDTO.model';
+import { SnLogEventDTO } from '../../../../common/dataservice/dto/snLogEventDTO.model';
 import { LogEventsViewEventComponent } from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.components';
-import { EventAuditAtRevisionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionRequestDTO.model';
-import { EventListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model';
+import { EventAuditAtRevisionRequestDTO } from '../../../../common/dataservice/dto/eventAuditAtRevisionRequestDTO.model';
+import { EventListRequestDTO } from '../../../../common/dataservice/dto/eventListRequestDTO.model';
 import { TraceableConfigurationDomain } from '../../traceableConfiguration.domain';
 import { LogEventsDomain } from '../../../logEvents/logEvents.domain';
 

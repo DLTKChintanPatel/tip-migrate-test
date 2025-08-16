@@ -6,7 +6,7 @@ import { DevExtremeModule } from "devextreme-angular";
 import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.module";
 import { caTypeRelTaskPlanTemplateState } from "./caTypeRelTaskPlanTemplate.state";
 import { CaTypeRelTaskPlanTemplate } from "./caTypeRelTaskPlanTemplate.component";
-import { CaTaskPlanTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.module";
+import { CaTaskPlanTemplateFindFormModule } from "../../../../../../common/findFormAngular/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.module";
 
 @NgModule({
   imports: [

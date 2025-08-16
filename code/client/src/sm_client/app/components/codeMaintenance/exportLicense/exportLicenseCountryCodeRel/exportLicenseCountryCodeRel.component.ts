@@ -1,13 +1,13 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ExportLicenseCountryCodeRelService } from './exportLicenseCountryCodeRel.service';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
-import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/AcExportLicenseDetailDTO.model';
+import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
+import { AcExportLicenseDetailDTO } from '../../../../common/dataservice/dto/AcExportLicenseDetailDTO.model';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';

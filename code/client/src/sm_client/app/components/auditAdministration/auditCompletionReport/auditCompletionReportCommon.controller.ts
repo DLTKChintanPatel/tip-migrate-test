@@ -1,9 +1,9 @@
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 
 import { UIRouter } from "@uirouter/core";
 import { AuditCompletionReportDomain } from "./auditCompletionReport.domain";
 import BaseComponentController from "../../baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 
 export class AuditCompletionReportCommonController extends BaseComponentController {
     constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, auditScheduleReportDomain: AuditCompletionReportDomain, tipSharedService: TipSharedService) {

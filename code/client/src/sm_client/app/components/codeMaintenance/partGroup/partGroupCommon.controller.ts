@@ -1,10 +1,10 @@
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 
 import { UIRouter } from "@uirouter/core";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController from "../../baseComponent.controller";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { PartGroupDomain } from "./partGroup.domain";
-import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { TabInfo } from "../genericCodeMaintenance/genericCodeMaintenance.types";
 
 export class PartGroupCommonController extends BaseComponentController {
     domain: PartGroupDomain;

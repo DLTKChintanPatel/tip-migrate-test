@@ -1,10 +1,10 @@
 import DevExpress from "devextreme";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ApqSubscriptionDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqSubscriptionDeleteRequestDTO.model";
-import { ApqSubscriptionInfoDTO } from "src/sm_client/app/common/dataservice/dto/apqSubscriptionInfoDTO.model";
-import { ApqSubscriptionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqSubscriptionListRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { ApqSubscriptionDeleteRequestDTO } from "../../../common/dataservice/dto/apqSubscriptionDeleteRequestDTO.model";
+import { ApqSubscriptionInfoDTO } from "../../../common/dataservice/dto/apqSubscriptionInfoDTO.model";
+import { ApqSubscriptionListRequestDTO } from "../../../common/dataservice/dto/apqSubscriptionListRequestDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { TipProcessSubscriptionDataSource } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription-data-source";
 import { SubscriptionParentInfo } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";

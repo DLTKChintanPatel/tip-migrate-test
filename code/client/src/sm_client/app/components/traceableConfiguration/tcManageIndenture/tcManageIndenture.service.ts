@@ -5,8 +5,8 @@ import { map } from "rxjs/operators";
 import { TraceableIndenturedListsRequestDTO } from "../../../common/dataservice/dto/traceableIndenturedListsRequestDTO.model";
 import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
 import { Observable } from "rxjs";
-import { TraceableIndenturedViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/traceableIndenturedViewRequestDTO.model";
-import { TraceableIndenturedViewResponseDTO } from "src/sm_client/app/common/dataservice/dto/traceableIndenturedViewResponseDTO.model";
+import { TraceableIndenturedViewRequestDTO } from "../../../common/dataservice/dto/traceableIndenturedViewRequestDTO.model";
+import { TraceableIndenturedViewResponseDTO } from "../../../common/dataservice/dto/traceableIndenturedViewResponseDTO.model";
 import { TipTreeListColumn } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 
 @Injectable({

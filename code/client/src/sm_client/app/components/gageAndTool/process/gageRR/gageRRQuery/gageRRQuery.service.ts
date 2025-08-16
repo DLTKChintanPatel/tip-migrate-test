@@ -1,7 +1,7 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GageRRAnalysisQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gageRRAnalysisQueryRequestDTO.model';
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { GageRRAnalysisQueryRequestDTO } from '../../../../../common/dataservice/dto/gageRRAnalysisQueryRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

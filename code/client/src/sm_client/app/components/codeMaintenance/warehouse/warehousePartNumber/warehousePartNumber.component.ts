@@ -2,8 +2,8 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehousePartNumberService } from "./warehousePartNumber.service";
@@ -11,13 +11,13 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import DataSource from "devextreme/data/data_source";
 import { map } from "rxjs/operators";
-import { WarehouseMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/warehouseMassUpdateRequestDTO.model";
+import { WarehouseMassUpdateRequestDTO } from "../../../../common/dataservice/dto/warehouseMassUpdateRequestDTO.model";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { WarehouseItemRelationDTO } from "src/sm_client/app/common/dataservice/dto/warehouseItemRelationDTO.model";
-import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
+import { WarehouseItemRelationDTO } from "../../../../common/dataservice/dto/warehouseItemRelationDTO.model";
+import { triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({
     selector: 'warehouse-part-number',

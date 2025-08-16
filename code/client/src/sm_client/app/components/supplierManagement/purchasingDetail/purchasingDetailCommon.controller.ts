@@ -1,10 +1,10 @@
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { UIRouter } from "@uirouter/core";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController from "../../baseComponent.controller";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { PurchasingDetailDomain } from "./purchasingDetail.domain";
-import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { TabInfo } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { PurchasingDetailService } from "./purchasingDetail.service";
 import lodash from "lodash";
 import { map } from "rxjs/operators";

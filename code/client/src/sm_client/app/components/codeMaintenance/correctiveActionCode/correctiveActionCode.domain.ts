@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { GCaCode } from '../../../common/dataservice/domain/gCaCode.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 
 export type CorrectiveActionCodeDomainEventTypes = 'SAVE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA' | 'CREATE_DATA' | 'DELETE_DATA';

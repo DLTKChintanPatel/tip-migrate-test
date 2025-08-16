@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { LocationToWorkCenterRelationDomain } from "./locationToWorkCenterRelation.domain"; 
 import { LocationToWorkCenterRelationService } from "./locationToWorkCenterRelation.service"; 
 import { LocationToWorkCenterRelationCommonController } from "./locationToWorkCenterRelationCommon.component"; 

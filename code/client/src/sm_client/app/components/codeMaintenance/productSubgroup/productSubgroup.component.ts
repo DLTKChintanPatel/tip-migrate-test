@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {ProductSubgroupCommonController} from "./productSubgroupCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {ProductSubgroupDomain} from "./productSubgroup.domain";

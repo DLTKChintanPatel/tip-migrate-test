@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { SrQICRanksAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksAuditRequestDTO.model';
-import { SrQICRanksAuditResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksAuditResponseDTO.model';
-import { SrQICRanksRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksRequestDTO.model';
-import { SrQICRanksResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksResponseDTO.model';
-import { SrQICRanksSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksSaveRequestDTO.model';
-import { SrQICRanksSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksSaveResponseDTO.model';
+import { SrQICRanksAuditRequestDTO } from '../../../common/dataservice/dto/srQICRanksAuditRequestDTO.model';
+import { SrQICRanksAuditResponseDTO } from '../../../common/dataservice/dto/srQICRanksAuditResponseDTO.model';
+import { SrQICRanksRequestDTO } from '../../../common/dataservice/dto/srQICRanksRequestDTO.model';
+import { SrQICRanksResponseDTO } from '../../../common/dataservice/dto/srQICRanksResponseDTO.model';
+import { SrQICRanksSaveRequestDTO } from '../../../common/dataservice/dto/srQICRanksSaveRequestDTO.model';
+import { SrQICRanksSaveResponseDTO } from '../../../common/dataservice/dto/srQICRanksSaveResponseDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

@@ -1,19 +1,19 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
-import { RskApprovalCommentsAttachRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskApprovalCommentsAttachRequestDTO.model';
-import { RskApprovalCommentsAttachResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskApprovalCommentsAttachResponseDTO.model';
-import { RskApprovalListSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskApprovalListSaveRequestDTO.model';
-import { RskApprovalsCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskApprovalsCreateOrUpdateRequestDTO.model';
-import { RskApprovalsCreateOrUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskApprovalsCreateOrUpdateResponseDTO.model';
-import { RskApprovalsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskApprovalsListRequestDTO.model';
-import { RskApprovalsListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskApprovalsListResponseDTO.model';
-import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
-import { ValidateApprovedGrpResponseDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpResponseDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from '../../../common/dataservice/dto/memoResponseDTO.model';
+import { RskApprovalCommentsAttachRequestDTO } from '../../../common/dataservice/dto/rskApprovalCommentsAttachRequestDTO.model';
+import { RskApprovalCommentsAttachResponseDTO } from '../../../common/dataservice/dto/rskApprovalCommentsAttachResponseDTO.model';
+import { RskApprovalListSaveRequestDTO } from '../../../common/dataservice/dto/rskApprovalListSaveRequestDTO.model';
+import { RskApprovalsCreateOrUpdateRequestDTO } from '../../../common/dataservice/dto/rskApprovalsCreateOrUpdateRequestDTO.model';
+import { RskApprovalsCreateOrUpdateResponseDTO } from '../../../common/dataservice/dto/rskApprovalsCreateOrUpdateResponseDTO.model';
+import { RskApprovalsListRequestDTO } from '../../../common/dataservice/dto/rskApprovalsListRequestDTO.model';
+import { RskApprovalsListResponseDTO } from '../../../common/dataservice/dto/rskApprovalsListResponseDTO.model';
+import { ValidateApprovedGrpRequestDTO } from '../../../common/dataservice/dto/validateApprovedGrpRequestDTO.model';
+import { ValidateApprovedGrpResponseDTO } from '../../../common/dataservice/dto/validateApprovedGrpResponseDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

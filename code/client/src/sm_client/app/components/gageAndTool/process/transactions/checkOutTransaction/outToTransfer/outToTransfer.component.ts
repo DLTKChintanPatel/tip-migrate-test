@@ -3,18 +3,18 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { AcGtAccess } from "src/sm_client/app/common/dataservice/domain/acGtAccess.model";
-import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
-import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { AcGtAccess } from "../../../../../../common/dataservice/domain/acGtAccess.model";
+import { GtTransUseInfoObj } from "../../../../../../common/dataservice/domain/gtTransUseInfoObj.model";
+import { SecGrpRelListRequestDTO } from "../../../../../../common/dataservice/dto/secGrpRelListRequestDTO.model";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import { TipTreeListComponent } from "../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import { CheckOutTransactionDomain } from "../checkOutTransaction.domain";
 import { CheckOutTransactionService } from "../checkOutTransaction.service";
 import { CheckOutTransactionCommonController } from "../checkOutTransactionCommon.controller";
 import { outToTransferService } from "./outToTransfer.service";
-import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipTreeListHelper } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 
 @Component({
     selector: 'out-to-transfer',

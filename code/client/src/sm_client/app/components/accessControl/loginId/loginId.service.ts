@@ -1,16 +1,16 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
-import { DeleteLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/deleteLoginIdRequestDTO.model";
-import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
-import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
-import { LoginIdSecurityGroupListRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupListRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { PersonnelIdFindFormRequestDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdFindFormRequestDTO.model";
-import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-import { SaveLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLoginIdRequestDTO.model";
-import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AttachmentRequestDTO } from "../../../common/dataservice/dto/attachmentRequestDTO.model";
+import { DeleteLoginIdRequestDTO } from "../../../common/dataservice/dto/deleteLoginIdRequestDTO.model";
+import { LoginIdQueryRequestDTO } from "../../../common/dataservice/dto/loginIdQueryRequestDTO.model";
+import { LoginIdRequestDTO } from "../../../common/dataservice/dto/loginIdRequestDTO.model";
+import { LoginIdSecurityGroupListRequestDTO } from "../../../common/dataservice/dto/loginIdSecurityGroupListRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { PersonnelIdFindFormRequestDTO } from "../../../common/dataservice/dto/personnelIdFindFormRequestDTO.model";
+import { pwAdminRequestDTO } from "../../../common/dataservice/dto/pwAdminRequestDTO.model";
+import { SaveLoginIdRequestDTO } from "../../../common/dataservice/dto/saveLoginIdRequestDTO.model";
+import { SupervisorAuthenticateRequestDTO } from "../../../common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 
 
 

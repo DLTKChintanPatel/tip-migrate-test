@@ -6,12 +6,12 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { IpSkipLotService } from '../ipSkipLot.service';
 import { IpSkipLotFormViewService } from './ipSkipLotFormView.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
-import { IpSkipLotSaveUpdateRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
-import { IpSkipLotAuditTrailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotAuditTrailRequestDTO.model';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { IpSkipLotSaveUpdateRequestResponseDTO } from '../../../../common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
+import { IpSkipLotAuditTrailRequestDTO } from '../../../../common/dataservice/dto/ipSkipLotAuditTrailRequestDTO.model';
+import { showModal } from '../../../../utils/htmlComponentUtils';
 import { IpSkipLotListService } from '../ipSkipLotList/ipSkipLotList.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -20,14 +20,14 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { IpSkipLotAudit } from 'src/sm_client/app/common/dataservice/domain/ipSkipLotAudit.model';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot.model';
+import { IpSkipLotAudit } from '../../../../common/dataservice/domain/ipSkipLotAudit.model';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../../utils/objectUtils';
+import { IpSkipLot } from '../../../../common/dataservice/domain/ipSkipLot.model';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { ItemMasterRequestDTO } from '../../../../common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Component({
     selector: 'ip-skip-lot-form-view',

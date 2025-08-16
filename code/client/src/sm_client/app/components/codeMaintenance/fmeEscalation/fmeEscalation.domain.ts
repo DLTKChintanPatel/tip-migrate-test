@@ -8,7 +8,7 @@ import { FmeRecord } from '../../../common/dataservice/domain/FmeRecord.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
+import { FmeType } from '../../../common/dataservice/domain/fmeType.model';
 
 export type FmeEscalationDomainEventTypes = DomainEventTypes;
 

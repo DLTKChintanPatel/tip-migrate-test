@@ -8,9 +8,9 @@ import { TipAttachmentBarModule } from "../../../../../tipBasicComponents/tip-at
 import { CaTypeCaPopUp } from "./caPopUp.component";
 import { TipTreeListModule } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.module';
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { Popup5WhyModule } from "src/sm_client/app/components/5WhyPopup/5WhyPopup.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { TipPopupModule } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.module";
+import { Popup5WhyModule } from "../../../../../5WhyPopup/5WhyPopup.module";
+import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipPopupModule } from "../../../../../tipBasicComponents/tip-popup/tip-popup.module";
 import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 

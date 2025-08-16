@@ -5,7 +5,7 @@ import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FactoryCodeListService } from './factoryCodeList.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {FactoryCodeDomain} from '../factoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';

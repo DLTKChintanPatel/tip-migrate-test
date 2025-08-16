@@ -1,15 +1,15 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {ViewDpmResultsService} from './viewDpmResults.service';
 import {ViewDpmResultsDomain} from './viewDpmResults.domain';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 
 @Component({
 	selector: 'view-dpm-results',

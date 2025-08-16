@@ -6,7 +6,7 @@ import { DevExtremeModule } from "devextreme-angular";
 import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.module";
 import { caTypeRelStandardTextState } from "./caTypeRelStandardText.state";
 import { CaTypeRelStandardText } from "./caTypeRelStandardText.component";
-import { CaStdTextsFindFormModule } from "src/sm_client/app/components/common/findFormAngular/caStdTextsFindForm/caStdTextsFindForm.module";
+import { CaStdTextsFindFormModule } from "../../../../../../common/findFormAngular/caStdTextsFindForm/caStdTextsFindForm.module";
 
 @NgModule({
   imports: [

@@ -1,15 +1,15 @@
 // LINT_TAG 96B57E8C9C7730CC1E98CC49266B319BF10BA37D7F29EA428EC293B6885D755A
 'use strict';
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { EventQueueService } from "../../../../../appEvent/event.queue.service";
 import $log from 'hlog';
-import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
-import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
-import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { ChType } from "../../../../../common/dataservice/domain/ChType.model";
+import { LocalizationService } from "../../../../../common/localizationService/localizationService";
+import { TipGridDataSource } from "../../../../tipBasicComponents/grid/gridDataSource.util";
+import { TipAttachmentBarComponent } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { ChCustomerType } from "src/sm_client/app/common/dataservice/domain/chCustomerType.model";
+import { dateToFrmtDateDetailed } from "../../../../../utils/dateUtils";
+import { ChCustomerType } from "../../../../../common/dataservice/domain/chCustomerType.model";
 
 export type ChTypeDomainEventTypes =
     'UPDATE_LANG' |

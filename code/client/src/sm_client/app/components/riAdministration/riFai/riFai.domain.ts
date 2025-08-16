@@ -2,13 +2,13 @@
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import { omit } from 'lodash';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
-import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
-import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
-import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
-import { RiFaiRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiRequestDTO.model';
-import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { RiFirstArticle } from '../../../common/dataservice/domain/riFirstArticle.model';
+import { RiFirstArticleTransact } from '../../../common/dataservice/domain/riFirstArticleTransact.model';
+import { RiPwadmin } from '../../../common/dataservice/domain/riPwadmin.model';
+import { RiSetup } from '../../../common/dataservice/domain/riSetup.model';
+import { RiFaiRequestDTO } from '../../../common/dataservice/dto/riFaiRequestDTO.model';
+import { RiFaiSaveUpdateDTO } from '../../../common/dataservice/dto/riFaiSaveUpdateDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type RiFaiDomainEvents = "FAI_RECORD_CHANGED" | "FAI_NEW_RECORD" | "FAI_SAVE_RECORD";

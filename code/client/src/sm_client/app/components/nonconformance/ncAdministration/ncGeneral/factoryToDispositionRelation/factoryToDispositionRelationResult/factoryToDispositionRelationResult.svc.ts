@@ -4,9 +4,9 @@ import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
-import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
-import { FactoryDispCommentlRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDispCommentlRelDeleteRequestDTO.model';
-import { FactoryDispositionCommentRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDispositionCommentRelSaveRequestDTO.model';
+import { FactoryListRequestDTO } from '../../../../../../common/dataservice/dto/factoryListRequestDTO.model';
+import { FactoryDispCommentlRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/factoryDispCommentlRelDeleteRequestDTO.model';
+import { FactoryDispositionCommentRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/factoryDispositionCommentRelSaveRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

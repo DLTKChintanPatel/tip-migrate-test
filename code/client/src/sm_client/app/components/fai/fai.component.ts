@@ -3,7 +3,7 @@ import { NotificationService } from '../../common/notification/notification.serv
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { FaiDomain } from './fai.domain';
 import { FaiService } from './fai.service';
-import { TipAuditTrailComponent } from 'src/sm_client/app/components/tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { FaiCommonController } from './faiCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';

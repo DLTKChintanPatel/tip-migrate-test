@@ -5,7 +5,7 @@ import { ProcessCodeCommonController } from '../processCodeCommon.controller';
 import { ProcessCodeQueryService } from './processCodeQuery.service';
 import {ProcessCodeDomain} from '../processCode.domain';
 import { Inject, OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';

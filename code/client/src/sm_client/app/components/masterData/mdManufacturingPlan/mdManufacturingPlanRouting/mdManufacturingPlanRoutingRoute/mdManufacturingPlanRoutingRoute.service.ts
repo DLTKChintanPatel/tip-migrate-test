@@ -5,7 +5,7 @@ import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { RoutingUpdateRequestDTO } from '../../../../../common/dataservice/dto/routingUpdateRequestDTO.model';
-import { MfgPlanApplyRoutingStepsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
+import { MfgPlanApplyRoutingStepsRequestDTO } from '../../../../../common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

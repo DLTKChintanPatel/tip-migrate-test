@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { DefectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectListRequestDTO.model';
+import { DefectListRequestDTO } from '../../../../../common/dataservice/dto/defectListRequestDTO.model';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 @Injectable({

@@ -4,16 +4,16 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
 import { CheckInTransactionTransferInService } from './transferIn.service';
 import { CheckInTransactionService } from '../checkInTransaction.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { hideModal, showModal } from '../../../../../../utils/htmlComponentUtils';
+import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
 import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
-import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import dxTreeList from "devextreme/ui/tree_list";
-import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipTreeListHelper } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 
 @Component({
     selector: 'check-in-transaction-transfer-in',

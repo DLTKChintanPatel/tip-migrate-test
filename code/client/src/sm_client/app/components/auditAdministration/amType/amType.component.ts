@@ -1,9 +1,9 @@
 'use strict';
 import lodash from 'lodash';
 import $log from 'hlog';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { AmTypeCommonController } from './amTypeCommon.controller';
 import { AmTypeService } from './amType.service';
 import { AmTypeDomain } from './amType.domain';
@@ -11,7 +11,7 @@ import { AmTypeUpdateSaveRequestDTO } from './../../../common/dataservice/dto/am
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { AmType } from './../../../common/dataservice/domain/amType.model';
 import { StateTransitionInfo, CleanUpEvents } from './../../baseComponent.controller';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 @Component({
     selector: 'am-type',

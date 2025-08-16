@@ -4,9 +4,9 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { NcTypeListResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeListResponseDTO.model";
-import { NcTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { NcTypeListResponseDTO } from "../../../../../../common/dataservice/dto/ncTypeListResponseDTO.model";
+import { NcTypeRequestDTO } from "../../../../../../common/dataservice/dto/ncTypeRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

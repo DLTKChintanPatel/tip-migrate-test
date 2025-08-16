@@ -4,8 +4,8 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
 import { FaiDomain } from '../fai.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NotificationService } from '../../../common/notification/notification.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import DataSource from 'devextreme/data/data_source';
 import { FaiListService } from './faiList.service';

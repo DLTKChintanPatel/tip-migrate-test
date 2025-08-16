@@ -1,8 +1,8 @@
 // LINT_TAG 40A1F853AD2AFEBE10D03F11384D5997FCCAF38492E247C04DAA82A521AED9D3
 'use strict';
 import { Injectable } from '@angular/core';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { GRiskAssessmentLevel } from '../../../common/dataservice/domain/gRiskAssessmentLevel.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 
 export type RiskAssessmentLevelDomainEventTypes = 'SAVE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA' | 'CREATE_RECORD' | 'DELETE_RECORD';

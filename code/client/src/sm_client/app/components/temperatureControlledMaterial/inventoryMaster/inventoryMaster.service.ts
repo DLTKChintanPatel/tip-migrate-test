@@ -1,15 +1,15 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model";
-import { TCMInventoryDeleteOrReactivateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryDeleteOrReactivateRequestDTO.model";
-import { TCMInventorySaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model";
-import { TCMInventoryFindFormQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
-import { TcmRequalificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcmRequalificationRequestDTO.model";
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { BaseRequestDTO } from '../../../common/dataservice/dto/baseRequestDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { ModuleSetupRequestDTO } from '../../../common/dataservice/dto/moduleSetupRequestDTO.model';
+import { QueryRequestDTO } from '../../../common/dataservice/dto/queryRequestDTO.model';
+import { RIIdentificationRequestDTO } from '../../../common/dataservice/dto/rIIdentificationRequestDTO.model';
+import { TCMInventoryDeleteOrReactivateRequestDTO } from '../../../common/dataservice/dto/tCMInventoryDeleteOrReactivateRequestDTO.model';
+import { TCMInventorySaveOrUpdateRequestDTO } from '../../../common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
+import { TCMInventoryFindFormQueryRequestDTO } from '../../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model';
+import { TcmRequalificationRequestDTO } from '../../../common/dataservice/dto/tcmRequalificationRequestDTO.model';
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

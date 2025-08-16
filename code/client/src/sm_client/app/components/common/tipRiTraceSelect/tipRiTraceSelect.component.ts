@@ -3,11 +3,11 @@ import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/gr
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import $log from 'hlog';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { RiRecordRequestDTO } from '../../../common/dataservice/dto/riRecordRequestDTO.model';
 import { TipRiTraceSelectService } from './tipRiTraceSelect.service';
-import { GetRiTransactListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiTransactListRequestDTO.model';
-import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
+import { GetRiTransactListRequestDTO } from '../../../common/dataservice/dto/getRiTransactListRequestDTO.model';
+import { RiTransact } from '../../../common/dataservice/domain/riTransact.model';
 import { Enums } from '../enums-angular';
 
 @Component({

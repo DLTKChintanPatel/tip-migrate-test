@@ -3,7 +3,7 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { RiPriorityDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityDeleteRequestDTO.model';
+import { RiPriorityDeleteRequestDTO } from '../../../../common/dataservice/dto/riPriorityDeleteRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

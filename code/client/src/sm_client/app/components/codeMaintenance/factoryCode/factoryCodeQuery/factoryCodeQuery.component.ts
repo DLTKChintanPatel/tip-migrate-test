@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { Inject, OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/core';
 import { FactoryCodeQueryService } from './factoryCodeQuery.service';

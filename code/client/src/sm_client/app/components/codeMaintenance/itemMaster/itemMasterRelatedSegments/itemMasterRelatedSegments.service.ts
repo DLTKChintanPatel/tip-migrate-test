@@ -10,7 +10,7 @@ import {
     SaveUpdateRelatedSegmentRequestDTO
 } from "../../../../common/dataservice/dto/saveUpdateRelatedSegmentRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
+import { BasicDropdownElement } from "../../../../types/tipBasicTypes";
 
 @Injectable({
     providedIn: 'root',

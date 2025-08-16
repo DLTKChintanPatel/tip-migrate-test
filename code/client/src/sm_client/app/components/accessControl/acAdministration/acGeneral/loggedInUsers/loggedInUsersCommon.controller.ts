@@ -1,5 +1,5 @@
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController from "../../../../baseComponent.controller";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { LoggedInUsersDomain } from "./loggedInUsers.domain";
 
 export class LoggedInUsersCommonController extends BaseComponentController{

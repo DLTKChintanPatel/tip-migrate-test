@@ -1,8 +1,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GtListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtListEscalationRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GtListEscalationRequestDTO } from '../../../../common/dataservice/dto/gtListEscalationRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

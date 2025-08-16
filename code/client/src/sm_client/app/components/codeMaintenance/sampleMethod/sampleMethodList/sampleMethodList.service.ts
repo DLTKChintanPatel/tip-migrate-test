@@ -2,11 +2,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { SampleMethodListRequestDTO } from '../../../../common/dataservice/dto/sampleMethodListRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { Observable } from 'rxjs';
-import { SampleMethodListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListResponseDTO.model';
+import { SampleMethodListResponseDTO } from '../../../../common/dataservice/dto/sampleMethodListResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',

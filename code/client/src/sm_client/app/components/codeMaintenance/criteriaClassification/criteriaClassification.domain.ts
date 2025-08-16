@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
-import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
+import { GClassCode } from '../../../common/dataservice/domain/gClassCode.model';
 import { isNull } from 'lodash';
 export type criterialClassificationDomainEventTypes = 
 'CRITERIA_CLASSIFICATION_RECORD_CHANGED' 

@@ -1,8 +1,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DmCategoryDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryDeleteOrReactivateRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { DmCategoryDeleteOrReactivateRequestDTO } from '../../../common/dataservice/dto/dmCategoryDeleteOrReactivateRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

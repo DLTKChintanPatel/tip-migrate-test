@@ -1,15 +1,15 @@
 import $log from 'hlog';
 import lodash from 'lodash';
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { FmeTypeDomain } from './fmeType.domain';
 import { FmeTypeService } from "./fmeType.service";
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
-import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
+import { LocalizationServiceType } from '../../../../../common/localizationService/localizationService.type';
+import { LocalizationService } from '../../../../../common/localizationService/localizationService';
+import { FmeType } from '../../../../../common/dataservice/domain/fmeType.model';
 import { GetNotificationTemplateRequestDTO } from './../../../../../common/dataservice/dto/getNotificationTemplateRequestDTO.model';
 import { GNotificationTemplate } from './../../../../../common/dataservice/domain/gNotificationTemplate.model';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
 
 type modifiedType = "dateModified";

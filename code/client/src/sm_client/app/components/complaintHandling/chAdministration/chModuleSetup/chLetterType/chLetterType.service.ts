@@ -1,7 +1,7 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { SaveOrUpdateChLetterTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateChLetterTypeRequestDTO.model';
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { SaveOrUpdateChLetterTypeRequestDTO } from '../../../../../common/dataservice/dto/saveOrUpdateChLetterTypeRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

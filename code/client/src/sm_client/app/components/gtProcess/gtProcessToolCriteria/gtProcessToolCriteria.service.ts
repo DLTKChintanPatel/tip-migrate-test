@@ -2,15 +2,15 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { ActionCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/actionCodeListRequestDTO.model';
-import { DeleteGtProcessRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGtProcessRowRequestDTO.model';
-import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model';
-import { SkillLevelListByLogInIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelListByLogInIdRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { ActionCodeListRequestDTO } from '../../../common/dataservice/dto/actionCodeListRequestDTO.model';
+import { DeleteGtProcessRowRequestDTO } from '../../../common/dataservice/dto/deleteGtProcessRowRequestDTO.model';
+import { FindingCodeListRequestDTO } from '../../../common/dataservice/dto/findingCodeListRequestDTO.model';
+import { SkillLevelListByLogInIdRequestDTO } from '../../../common/dataservice/dto/skillLevelListByLogInIdRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { GtProcessToolCriteria } from './gtProcessToolCriteria.component';
-import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
-import { SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
+import { AttachmentRequestDTO } from '../../../common/dataservice/dto/attachmentRequestDTO.model';
+import { SaveGSkillLevelOverrideRequestDTO } from '../../../common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
 import { $injector } from '@uirouter/core';
 
 

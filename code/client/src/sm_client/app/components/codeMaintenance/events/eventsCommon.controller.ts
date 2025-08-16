@@ -2,7 +2,7 @@
 'use strict';
 import BaseComponentController from "../../baseComponent.controller";
 import {UIRouter} from "@uirouter/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import {EventsDomain} from "./events.domain";
 import {EventUpdateRequestDTO} from "../../../common/dataservice/dto/eventUpdateRequestDTO.model";
 import {map} from "rxjs/operators";

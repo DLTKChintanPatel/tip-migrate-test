@@ -2,15 +2,15 @@
 'use strict';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model";
-import { RITransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
-import { FindFormModelNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormModelNumberRequestDTO.model";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
-import { FindFormPartCriticalityRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPartCriticalityRequestDTO.model";
+import { RIIdentificationRequestDTO } from "../../../common/dataservice/dto/rIIdentificationRequestDTO.model";
+import { RITransactListRequestDTO } from "../../../common/dataservice/dto/rITransactListRequestDTO.model";
+import { ItemMasterRequestDTO } from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
+import { FindFormProjectListRequestDTO } from "../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { FindFormModelNumberRequestDTO } from "../../../common/dataservice/dto/findFormModelNumberRequestDTO.model";
+import { SupplierNameRequestDTO } from "../../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { FindFormPartCriticalityRequestDTO } from "../../../common/dataservice/dto/findFormPartCriticalityRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

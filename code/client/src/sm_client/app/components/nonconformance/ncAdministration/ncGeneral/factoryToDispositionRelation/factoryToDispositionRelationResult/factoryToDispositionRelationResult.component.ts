@@ -3,26 +3,26 @@
 import $log from 'hlog';
 import lodash from "lodash";
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { FactoryToDispositionRelationCommonController } from '../factoryToDispositionRelationCommon.controller';
 import { FactoryToDispositionRelationResultService } from './factoryToDispositionRelationResult.svc';
 import { FactoryToDispositionRelationDomain, FactoryToDispositionRelationDomainEventTypes} from '../factoryToDispositionRelation.domain';
 import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
-import { StandardDispositionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/standardDispositionFindForm/standardDispositionFindForm.component';
-import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { NcGeneralFactoryDataDTO } from '../../../../../../common/dataservice/dto/ncGeneralFactoryDataDTO.model';
+import { StandardDispositionFindFormComponent } from '../../../../../common/findFormAngular/standardDispositionFindForm/standardDispositionFindForm.component';
+import { TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
-import { FactoryDisposionCommentRelDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDisposionCommentRelDTO.model';
-import { FactoryDispCommentlRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDispCommentlRelDeleteRequestDTO.model';
-import { FactoryDispositionCommentRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDispositionCommentRelSaveRequestDTO.model';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { FactoryDisposionCommentRelDTO } from '../../../../../../common/dataservice/dto/factoryDisposionCommentRelDTO.model';
+import { FactoryDispCommentlRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/factoryDispCommentlRelDeleteRequestDTO.model';
+import { FactoryDispositionCommentRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/factoryDispositionCommentRelSaveRequestDTO.model';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FactoryToDispositionRelationService } from '../factoryToDispositionRelation.svc';
-import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { GStandardDisp } from '../../../../../../common/dataservice/domain/gStandardDisp.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 
 
 @Component({

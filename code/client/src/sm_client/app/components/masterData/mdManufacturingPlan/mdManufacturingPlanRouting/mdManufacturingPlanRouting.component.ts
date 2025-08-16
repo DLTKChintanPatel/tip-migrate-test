@@ -8,7 +8,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import BaseComponentController from '../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { getUserDecisionOnFromHostValue, MdManufacturingPlanRoutingService, getDefaultCopySetpsAsHostObj} from './mdManufacturingPlanRouting.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RoutingDataRequestDTO } from '../../../../common/dataservice/dto/routingDataRequestDTO.model';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
@@ -26,7 +26,7 @@ import { firstValueFrom } from '../../../../utils/observableUtils';
 import { Observable } from 'rxjs';
 import { MassUpdateWorkOrderComponent } from '../../mdRouting/mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.component';
 import { MdManufacturingPlanRoutingDomain } from './mdManufacturingPlanRouting.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPlanRoutingCommonController.controller';
 
 @Component({

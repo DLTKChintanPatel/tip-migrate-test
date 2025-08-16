@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
-import { WarehouseItemRelationDTO } from "src/sm_client/app/common/dataservice/dto/warehouseItemRelationDTO.model";
-import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { EventQueueService } from "../../../appEvent/event.queue.service";
+import { GWarehouse } from "../../../common/dataservice/domain/gWarehouse.model";
+import { WarehouseItemRelationDTO } from "../../../common/dataservice/dto/warehouseItemRelationDTO.model";
+import { TabInfo } from "../genericCodeMaintenance/genericCodeMaintenance.types";
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "../genericCodeMaintenance/genericCodeMaintenance.utils";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 
 export type WarehouseDomainEventTypes = "RECORD_CHANGED" | "RECORD_DELETED" | "RECORD_CREATED" | "RECORD_SAVED" | "CANCEL_CHANGES";

@@ -2,10 +2,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GetJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getJobCodeToSkillRelRequestDTO.model';
-import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveJobCodeToSkillRelRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { GetJobCodeToSkillRelRequestDTO } from '../../../../../../common/dataservice/dto/getJobCodeToSkillRelRequestDTO.model';
+import { SaveJobCodeToSkillRelRequestDTO } from '../../../../../../common/dataservice/dto/saveJobCodeToSkillRelRequestDTO.model';
+import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 
 
 @Injectable({

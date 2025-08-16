@@ -7,7 +7,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
+import { GPartGroup } from '../../../common/dataservice/domain/gPartGroup.model';
 
 export type PartGroupToCommonCritDomainEventTypes = DomainEventTypes;
 

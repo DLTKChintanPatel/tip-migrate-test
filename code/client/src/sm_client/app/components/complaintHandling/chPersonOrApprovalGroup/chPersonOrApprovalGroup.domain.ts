@@ -7,8 +7,8 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { ChPersonListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chPersonListResponseDTO.model';
-import { ChApprovalGroupListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chApprovalGroupListResponseDTO.model';
+import { ChPersonListResponseDTO } from '../../../common/dataservice/dto/chPersonListResponseDTO.model';
+import { ChApprovalGroupListResponseDTO } from '../../../common/dataservice/dto/chApprovalGroupListResponseDTO.model';
 
 export type ChPersonOrApprovalGroupDomainEventTypes = DomainEventTypes;
 export type RecordType = ChPersonListResponseDTO | ChApprovalGroupListResponseDTO;

@@ -1,6 +1,6 @@
 import { DashboardComponent } from './dashboard.component'
 import { UIRouterModule } from '@uirouter/angular';
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { dashboardState } from './dashboard.state';
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";

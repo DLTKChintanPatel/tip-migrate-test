@@ -1,20 +1,20 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GetAssetStatusListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model";
-import { GetAssetStatusListResponseDTO } from "src/sm_client/app/common/dataservice/dto/getAssetStatusListResponseDTO.model";
-import { GtCalResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCalResultRequestDTO.model";
-import { GtCalResultResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtCalResultResponseDTO.model";
-import { GtProcCalibPmResultsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model";
-import { StandardToolUsedHistoryResponseDTO } from "src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryResponseDTO.model";
-import { StandardToolUsedResponseList } from "src/sm_client/app/common/dataservice/dto/standardToolUsedResponseList.model";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
-import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model";
-import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { GetAssetStatusListRequestDTO } from "../../../common/dataservice/dto/getAssetStatusListRequestDTO.model";
+import { GetAssetStatusListResponseDTO } from "../../../common/dataservice/dto/getAssetStatusListResponseDTO.model";
+import { GtCalResultRequestDTO } from "../../../common/dataservice/dto/gtCalResultRequestDTO.model";
+import { GtCalResultResponseDTO } from "../../../common/dataservice/dto/gtCalResultResponseDTO.model";
+import { GtProcCalibPmResultsRequestDTO } from "../../../common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model";
+import { StandardToolUsedHistoryResponseDTO } from "../../../common/dataservice/dto/standardToolUsedHistoryResponseDTO.model";
+import { StandardToolUsedResponseList } from "../../../common/dataservice/dto/standardToolUsedResponseList.model";
+import { SupplierNameRequestDTO } from "../../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { SupplierNameResponseDTO } from "../../../common/dataservice/dto/supplierNameResponseDTO.model";
+import { dateToFrmtDate, dateToFrmtDateDetailed } from "../../../utils/dateUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { MemoResponseDTO } from "../../../common/dataservice/dto/memoResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',

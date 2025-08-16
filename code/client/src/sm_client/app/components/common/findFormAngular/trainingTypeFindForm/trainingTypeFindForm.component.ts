@@ -7,7 +7,7 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { TmTrainingType } from 'src/sm_client/app/common/dataservice/domain/tmTrainingType.model';
+import { TmTrainingType } from '../../../../common/dataservice/domain/tmTrainingType.model';
 
 @Component({
   selector: 'tip-training-type-find-form',

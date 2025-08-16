@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
 import { fmeTypeUiConfigState } from './fmeTypeUiConfig.state';
 import { FmeTypeUiConfigComponent } from './fmeTypeUiConfig.component';
-import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
+import { LanguageOptionsModule } from '../../../../../common/languageOptionsAngular/languageOptions.module';
 import { FmeTypeUiConfigFmeIdentificationModule } from "./fmeTypeUiConfigFmeIdentification/fmeTypeUiConfigFmeIdentification.module";
 import { FmeTypeUiConfigFmeClosureModule } from "./fmeTypeUiConfigFmeClosure/fmeTypeUiConfigFmeClosure.module";
 import { FmeTypeUiConfigFmeProcessingModule } from "./fmeTypeUiConfigFmeProcessing/fmeTypeUiConfigFmeProcessing.module";

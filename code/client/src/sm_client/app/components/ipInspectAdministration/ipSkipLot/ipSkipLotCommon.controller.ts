@@ -1,9 +1,9 @@
 import { IpSkipLotDomain } from './ipSkipLot.domain';
 import BaseComponentController from '../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot.model';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { IpSkipLot } from '../../../common/dataservice/domain/ipSkipLot.model';
+import { dateToFrmtDate, frmtDateToDate } from '../../../utils/dateUtils';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 
 export class IpSkipLotCommonController extends BaseComponentController {
 

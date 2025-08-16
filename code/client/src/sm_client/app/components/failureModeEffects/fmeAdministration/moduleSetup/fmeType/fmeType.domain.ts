@@ -3,7 +3,7 @@ import { LocalizationService } from '../../../../../common/localizationService/l
 import DataSource from 'devextreme/data/data_source';
 import { TipAttachmentBarComponent } from './../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { EventQueueService } from "../../../../../appEvent/event.queue.service";
 
 export type FmeTypeDomainEventType = "FME_TYPE_RECORD_CHANGED" | "CANCEL_FME_TYPE_CHANGES" | "FME_SHOW_HISTORY_CHANGED" | "UI_CONFIG_LANGUAGE_CHANGED";
 

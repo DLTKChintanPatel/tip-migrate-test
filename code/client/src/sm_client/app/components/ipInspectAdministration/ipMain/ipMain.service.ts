@@ -1,10 +1,10 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { IPInspectDetailRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectDetailRequestDTO.model";
-import { IpRecordDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordDeleteRequestDTO.model";
-import { IpReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipReverseRequestDTO.model";
-import { IPWorkOrderSerialListRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPWorkOrderSerialListRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { IPInspectDetailRequestDTO } from "../../../common/dataservice/dto/iPInspectDetailRequestDTO.model";
+import { IpRecordDeleteRequestDTO } from "../../../common/dataservice/dto/ipRecordDeleteRequestDTO.model";
+import { IpReverseRequestDTO } from "../../../common/dataservice/dto/ipReverseRequestDTO.model";
+import { IPWorkOrderSerialListRequestDTO } from "../../../common/dataservice/dto/iPWorkOrderSerialListRequestDTO.model";
 
 
 @Injectable({

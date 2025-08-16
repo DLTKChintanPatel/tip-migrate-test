@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { RiMaintainLocByInspectionListService } from './riMaintainLocByInspectionList.service';
 import {RiMaintainLocByInspectionDomain, RiMaintainLocByInspectionDomainEventTypes} from '../riMaintainLocByInspection.domain';
@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/generic
 import { CodeMaintenanceGridInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { RiMaintainLocByInspDTO } from 'src/sm_client/app/common/dataservice/dto/RiMaintainLocByInspDTO.model';
+import { RiMaintainLocByInspDTO } from '../../../../../common/dataservice/dto/RiMaintainLocByInspDTO.model';
 
 @Component({
 	selector: 'ri-maintain-loc-by-inspection-list',

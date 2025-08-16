@@ -1,19 +1,19 @@
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import $log from 'hlog';
 import { map } from "rxjs/operators";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { firstValueFrom } from "../../../utils/observableUtils";
 import lodash from "lodash";
-import { SiStdLinesRequestDTO } from "src/sm_client/app/common/dataservice/dto/siStdLinesRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { NonconformanceListRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceListRequestDTO.model";
-import { SaveSourceInspectionRowRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveSourceInspectionRowRequestDTO.model";
-import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
-import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { ReassignSiRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignSiRequestDTO.model";
-import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
+import { SiStdLinesRequestDTO } from "../../../common/dataservice/dto/siStdLinesRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { NonconformanceListRequestDTO } from "../../../common/dataservice/dto/nonconformanceListRequestDTO.model";
+import { SaveSourceInspectionRowRequestDTO } from "../../../common/dataservice/dto/saveSourceInspectionRowRequestDTO.model";
+import { SiIdentificationRequestDTO } from "../../../common/dataservice/dto/siIdentificationRequestDTO.model";
+import { AttachmentCopyRequestDTO } from "../../../common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { ReassignSiRequestDTO } from "../../../common/dataservice/dto/reassignSiRequestDTO.model";
+import { AttachmentRequestDTO } from "../../../common/dataservice/dto/attachmentRequestDTO.model";
 
 
 @Injectable({

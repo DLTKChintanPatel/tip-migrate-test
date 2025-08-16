@@ -1,15 +1,15 @@
 import { Injectable } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { ImSetup } from "src/sm_client/app/common/dataservice/domain/imSetup.model";
-import { TCMInventoryStatus } from "src/sm_client/app/common/dataservice/domain/tcmInventoryStatus.model";
-import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
-import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { ImSetup } from '../../../common/dataservice/domain/imSetup.model';
+import { TCMInventoryStatus } from '../../../common/dataservice/domain/tcmInventoryStatus.model';
+import { GtLocationResponseDTO } from '../../../common/dataservice/dto/gtLocationResponseDTO.model';
+import { SupplierRestrictionObj } from '../../../types/tipBasicTypes';
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TcmPwadmin } from "src/sm_client/app/common/dataservice/domain/tcmPwadmin.model";
-import { TCMInventoryRecordDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryRecordDTO.model";
+import { TcmPwadmin } from '../../../common/dataservice/domain/tcmPwadmin.model';
+import { TCMInventoryRecordDTO } from '../../../common/dataservice/dto/tCMInventoryRecordDTO.model';
 import { QueryBuilderField, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
-import { CopyInventoryRecordDTO } from "src/sm_client/app/common/dataservice/dto/copyInventoryRecordDTO.model";
+import { CopyInventoryRecordDTO } from '../../../common/dataservice/dto/copyInventoryRecordDTO.model';
 
 export type InventoryMasterDomainEventType = "SAVE_CHANGES" | "INVENTORY_MASTER_RECORD_CHANGED";
 

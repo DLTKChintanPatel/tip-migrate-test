@@ -2,11 +2,11 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RiWarningCommonController } from '../riWarningCommon.controller';
 import { RiWarningScheduleService } from './riWarningSchedule.service';
 import { RiWarningDomain } from '../riWarning.domain';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { UIRouter } from '@uirouter/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AgentInfoDTO } from 'src/sm_client/app/common/dataservice/dto/agentInfoDTO.model';
-import { TRIWarningOptions } from 'src/sm_client/app/common/dataservice/domain/tRIWarningOptions.model';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { AgentInfoDTO } from '../../../../../common/dataservice/dto/agentInfoDTO.model';
+import { TRIWarningOptions } from '../../../../../common/dataservice/domain/tRIWarningOptions.model';
 import lodash from 'lodash';
 
 @Component({

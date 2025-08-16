@@ -9,8 +9,8 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtToolCriticalityResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriticalityResponseDTO.model';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { GtToolCriticalityResponseDTO } from '../../../../common/dataservice/dto/gtToolCriticalityResponseDTO.model';
 
 @Component({
 	selector: 'asset-criticality-code-list',

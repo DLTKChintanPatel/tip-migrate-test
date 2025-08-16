@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import $log from 'hlog';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
@@ -20,7 +20,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { showModal } from '../../../../../../utils/htmlComponentUtils';
-import { UserData } from 'src/sm_client/app/common/user/user';
+import { UserData } from '../../../../../../common/user/user';
 
 
 @Component({

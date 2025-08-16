@@ -1,8 +1,8 @@
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TmPersonnelTypeDomain } from './tmPersonnelType.domain'
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import BaseComponentController from '../../../../baseComponent.controller';
 
 
 export class TmPersonnelTypeCommonController extends BaseComponentController {

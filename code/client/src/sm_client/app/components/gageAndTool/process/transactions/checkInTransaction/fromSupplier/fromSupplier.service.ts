@@ -2,8 +2,8 @@
 'use strict';
 
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipTreeListColumn } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { TipTreeListColumn } from "../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 
 @Injectable({
     providedIn: 'root',

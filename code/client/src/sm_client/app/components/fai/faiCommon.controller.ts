@@ -1,7 +1,7 @@
 import lodash from 'lodash';
 import { TipQaUiElementId } from './../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import BaseComponentController from "../baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { FaiDomain } from "./fai.domain";
 import { FaiService } from "./fai.service";
 import { NotificationService } from "../../common/notification/notification.service";

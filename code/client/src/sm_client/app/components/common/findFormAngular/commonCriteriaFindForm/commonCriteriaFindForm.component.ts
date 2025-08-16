@@ -11,10 +11,10 @@ import { RiCommonCritQueryRequestDTO } from "../../../../common/dataservice/dto/
 import { FindFormCommonCriteriaRequestDTO } from "../../../../common/dataservice/dto/findFormCommonCriteriaRequestDTO.model";
 import { FindFormIpCommonCriteriaRequestDTO } from "../../../../common/dataservice/dto/findFormIpCommonCriteriaRequestDTO.model";
 import { GtCommCritRequestDTO } from "../../../../common/dataservice/dto/gtCommCritRequestDTO.model";
-import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
-import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
-import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
-import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCrit.model';
+import { RiCommCrit } from '../../../../common/dataservice/domain/riCommCrit.model';
+import { AmCommCrit } from '../../../../common/dataservice/domain/amCommCrit.model';
+import { GtCommCrit } from '../../../../common/dataservice/domain/gtCommCrit.model';
+import { IpCommCrit } from '../../../../common/dataservice/domain/ipCommCrit.model';
 
 @Component({
   selector: 'tip-common-criteria-find-form',

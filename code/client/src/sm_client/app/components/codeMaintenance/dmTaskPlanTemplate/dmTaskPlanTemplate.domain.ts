@@ -1,13 +1,13 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { EventQueueService } from '../../../appEvent/event.queue.service';
+import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import lodash from 'lodash';
-import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/gTaskPlanTemplateUpper.model';
-import { GTaskPlanTemplateLowerDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateLowerDetailsDTO.model';
+import { GTaskPlanTemplateUpper } from '../../../common/dataservice/domain/gTaskPlanTemplateUpper.model';
+import { GTaskPlanTemplateLowerDetailsDTO } from '../../../common/dataservice/dto/gTaskPlanTemplateLowerDetailsDTO.model';
 import { UIRouter } from '@uirouter/core';
 
 export type DmTaskPlanTemplateDomainEventTypes = DomainEventTypes;

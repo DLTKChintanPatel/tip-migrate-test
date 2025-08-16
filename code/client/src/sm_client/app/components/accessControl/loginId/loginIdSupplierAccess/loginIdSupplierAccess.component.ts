@@ -8,17 +8,17 @@ import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdSupplierAccessService } from "./loginIdSupplierAccess.service";
 import $log from 'hlog';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { LoginIdSupplierAccessDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessDTO.model";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LoginIdSupplierAccessDTO } from "../../../../common/dataservice/dto/loginIdSupplierAccessDTO.model";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { showModal } from '../../../../utils/htmlComponentUtils';
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { LoginIdService } from "../loginId.service";
-import { LoginIdSupplierAccessHistoryDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessHistoryDTO.model";
-import { LoginIdSupplierAccessBusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessBusinessUnitDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { LoginIdSupplierAccessHistoryDTO } from "../../../../common/dataservice/dto/loginIdSupplierAccessHistoryDTO.model";
+import { LoginIdSupplierAccessBusinessUnitDTO } from "../../../../common/dataservice/dto/loginIdSupplierAccessBusinessUnitDTO.model";
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import lodash from "lodash";
-import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
+import { BaseLoginIdRequestDTO } from "../../../../common/dataservice/dto/baseLoginIdRequestDTO.model";
 
 @Component({
     selector: 'login-id-supplier-access',

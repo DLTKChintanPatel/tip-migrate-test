@@ -3,10 +3,10 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ChTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chTypeListRequestDTO.model";
-import { ChTypeListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chTypeListResponseDTO.model";
-import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { ChTypeListRequestDTO } from "../../../../../../common/dataservice/dto/chTypeListRequestDTO.model";
+import { ChTypeListResponseDTO } from "../../../../../../common/dataservice/dto/chTypeListResponseDTO.model";
+import { TipGridColumn } from "../../../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',

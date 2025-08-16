@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { ApqReportsCommonController } from "./apqReportsCommon.controller";
 import { ApqReportsDomain } from "./apqReports.domain";
 import { ApqReportsService } from "./apqReports.service";
