@@ -37,7 +37,7 @@
                         [options]="sortableOptionsGeneralView"
                         *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
                     <div *ngFor="let element of generalView"
-                         class="tip-ui-sortable-item {{element.width}}"
+                         class="tip-ui-sortable-item {{element.width}}" cdkDrag
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
@@ -56,7 +56,7 @@
                         [options]="sortableOptionsRevisionView"
                         *ngIf="isFromUIConfig || (revisionView && revisionView.length > 0)">
                     <div *ngFor="let element of revisionView"
-                         class="tip-ui-sortable-item {{element.width}}"
+                         class="tip-ui-sortable-item {{element.width}}" cdkDrag
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
@@ -69,7 +69,7 @@
                         [options]="sortableOptionsDurationView"
                         *ngIf="isFromUIConfig || (durationView && durationView.length > 0)">
                     <div *ngFor="let element of durationView"
-                         class="tip-ui-sortable-item {{element.width}}"
+                         class="tip-ui-sortable-item {{element.width}}" cdkDrag
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
@@ -82,7 +82,7 @@
                         [options]="sortableOptionsTemperatureControlView"
                         *ngIf="isFromUIConfig || (temperatureControlView && temperatureControlView.length > 0)">
                     <div *ngFor="let element of temperatureControlView"
-                         class="tip-ui-sortable-item {{element.width}}"
+                         class="tip-ui-sortable-item {{element.width}}" cdkDrag
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
@@ -95,7 +95,7 @@
                         [options]="sortableOptionsTraceView"
                         *ngIf="isFromUIConfig || (traceView && traceView.length > 0)">
                     <div *ngFor="let element of traceView"
-                         class="tip-ui-sortable-item {{element.width}}"
+                         class="tip-ui-sortable-item {{element.width}}" cdkDrag
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
@@ -108,7 +108,7 @@
                         [options]="sortableOptionsExtraView"
                         *ngIf="isFromUIConfig || (extraView && extraView.length > 0)">
                     <div *ngFor="let element of extraView"
-                         class="tip-ui-sortable-item {{element.width}}"
+                         class="tip-ui-sortable-item {{element.width}}" cdkDrag
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
@@ -121,7 +121,7 @@
                         [options]="sortableOptionsExportView"
                         *ngIf="isFromUIConfig || (exportView && exportView.length > 0)">
                     <div *ngFor="let element of exportView"
-                         class="tip-ui-sortable-item {{element.width}}"
+                         class="tip-ui-sortable-item {{element.width}}" cdkDrag
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
@@ -138,7 +138,7 @@
                         [options]="sortableOptionsRiPlanningView"
                         *ngIf="isFromUIConfig || (riPlanningView && riPlanningView.length > 0)">
                     <div *ngFor="let element of riPlanningView"
-                         class="tip-ui-sortable-item {{element.width}}"
+                         class="tip-ui-sortable-item {{element.width}}" cdkDrag
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
@@ -151,7 +151,7 @@
                         [options]="sortableOptionsSoftwareTypeView"
                         *ngIf="isFromUIConfig || (softwareTypeView && softwareTypeView.length > 0)">
                     <div *ngFor="let element of softwareTypeView"
-                         class="tip-ui-sortable-item {{element.width}}"
+                         class="tip-ui-sortable-item {{element.width}}" cdkDrag
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
@@ -164,7 +164,7 @@
                         [options]="sortableOptionsItemTypeView"
                         *ngIf="isFromUIConfig || (itemTypeView && itemTypeView.length > 0)">
                     <div *ngFor="let element of itemTypeView"
-                         class="tip-ui-sortable-item {{element.width}}"
+                         class="tip-ui-sortable-item {{element.width}}" cdkDrag
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
@@ -177,7 +177,7 @@
                         [options]="sortableOptionsPrvntWoCloseView"
                         *ngIf="isFromUIConfig || (prvntWoCloseView && prvntWoCloseView.length > 0)">
                     <div *ngFor="let element of prvntWoCloseView"
-                         class="tip-ui-sortable-item {{element.width}}"
+                         class="tip-ui-sortable-item {{element.width}}" cdkDrag
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
@@ -191,7 +191,7 @@
                         [options]="sortableOptionsSnControlView"
                         *ngIf="isFromUIConfig || (snControlView && snControlView.length > 0)">
                     <div *ngFor="let element of snControlView"
-                         class="tip-ui-sortable-item {{element.width}}"
+                         class="tip-ui-sortable-item {{element.width}}" cdkDrag
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>

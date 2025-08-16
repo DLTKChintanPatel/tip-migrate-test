@@ -7,6 +7,7 @@ import { ManufacturerFindFormModule } from "../../../common/findFormAngular/manu
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { RIAssociatedSubTierSuppliersListingModule } from "../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.module";
 import { RIInitiation } from "./RIInitiation.component";
 import { RISerialNumberModule } from "../RISerialNumber/RISerialNumber.module";
@@ -20,6 +21,7 @@ import { ProjectFindFormModule } from "../../../common/findFormAngular/projectFi
     FormsModule,
     GridModule,
     TipUiSortableModule,
+    DragDropModule,
     TipQaUiModule,
     ManufacturerFindFormModule,
     LocationFindFormModule,

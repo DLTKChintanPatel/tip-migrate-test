@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@angular/animations": "^20.1.7",
+    "@angular/cdk": "^20.1.6",
     "@angular/common": "^20.1.7",
     "@angular/compiler": "^20.1.7",
     "@angular/core": "^20.1.7",
@@ -41,7 +42,6 @@
     "angular-mocks": "^1.8.2",
     "angular-post-message": "^1.4.1",
     "angular-split": "^20.0.0",
-    "angular-ui-sortable": "^0.17.1",
     "angularplus": "^0.9.2",
     "babel-plugin-transform-typescript-metadata": "^0.3.2",
     "base64-js": "^1.5.1",

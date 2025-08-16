@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipUiSortableComponent } from './tip-ui-sortable.component';
 
 
@@ -9,7 +10,8 @@ import { TipUiSortableComponent } from './tip-ui-sortable.component';
     TipUiSortableComponent
   ],
   imports: [
-    CommonModule
+    CommonModule,
+    DragDropModule
   ],
   exports: [
     TipUiSortableComponent

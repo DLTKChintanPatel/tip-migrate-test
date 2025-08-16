@@ -52,7 +52,7 @@
                             [(list)]="criteriaSectionElements"
                             [options]="sortableObptions2">
                             <div *ngFor="let element of criteriaSectionElements"
-                                class="tip-ui-sortable-item"
+                                class="tip-ui-sortable-item" cdkDrag>
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>
@@ -77,7 +77,7 @@
                             [(list)]="resultSectionElements"
                             [options]="sortableObptions3">
                             <div *ngFor="let element of resultSectionElements"
-                                class="tip-ui-sortable-item"
+                                class="tip-ui-sortable-item" cdkDrag>
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
                                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>

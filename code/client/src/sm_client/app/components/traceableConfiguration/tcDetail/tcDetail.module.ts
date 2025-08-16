@@ -23,6 +23,7 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
 import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { DeviceApprovalModule } from "../deviceApproval/deviceApproval.module";
 import { TcDetail } from "./tcDetail.component";
 import { TcDetailState } from "./tcDetail.state";
@@ -42,6 +43,7 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
     GridModule,
     TipAdminUiDrawerModule,
     TipUiSortableModule,
+    DragDropModule,
     TipQaUiModule,
     TipUidFormModule,
     WorkOrderFindFormModule,

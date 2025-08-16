@@ -14,6 +14,7 @@ import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirect
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { DxNumberBoxModule } from "devextreme-angular";
@@ -37,6 +38,7 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
         ReassigneeFindFormModule,
         TipAdminUiDrawerModule,
         TipUiSortableModule,
+    DragDropModule,
         TipQaUiLabelModule,
         TipQaUiModule,
         DxNumberBoxModule,

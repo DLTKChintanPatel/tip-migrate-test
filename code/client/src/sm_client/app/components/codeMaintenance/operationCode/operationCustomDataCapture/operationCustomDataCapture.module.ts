@@ -14,6 +14,7 @@ import { AssetNumberFindFormModule } from "../../../common/findFormAngular/asset
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdateForm/tipOperationUpdateForm.module";
 import {DxTextBoxModule} from "devextreme-angular";
 
@@ -29,6 +30,7 @@ import {DxTextBoxModule} from "devextreme-angular";
         AssetNumberFindFormModule,
         AssetFamilyFindFormModule,
         TipUiSortableModule,
+    DragDropModule,
         TipOperationUpdateFormModule,
         UIRouterModule.forChild({
             states: [
