@@ -23,9 +23,7 @@
 **Duration**: 30 minutes
 **Commands for Claude-CLI**:
 ```bash
-cd /Users/shakunvohra/IdeaProjects/TIPGit/TIP/code/client
-git checkout -b angular-20-upgrade
-git push -u origin angular-20-upgrade
+
 ```
 
 #### Task 1.2: Backup Current State
@@ -33,11 +31,6 @@ git push -u origin angular-20-upgrade
 **Duration**: 1 hour
 **Commands for Claude-CLI**:
 ```bash
-# Create a backup branch
-git checkout -b angular-18-backup
-git push -u origin angular-18-backup
-git checkout angular-20-upgrade
-
 # Document current versions
 echo "# Current State Before Angular 20 Upgrade" > UPGRADE_STATE.md
 echo "Date: $(date)" >> UPGRADE_STATE.md
