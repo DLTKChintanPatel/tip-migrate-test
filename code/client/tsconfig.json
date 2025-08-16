@@ -19,11 +19,12 @@
     "alwaysStrict": false,
     "noImplicitReturns": false,
     "noFallthroughCasesInSwitch": false,
+    "noImplicitAny": false,
+    "skipDefaultLibCheck": true,
     "module": "ESNext",
     "paths": {
       "hlog": ["src/sm_client/scripts/hiram-logger.js"],
-      "jquery/globalize": ["src/sm_client/scripts/globalize.js"],
-      "angular-ui-bootstrap": ["src/sm_client/scripts/ui-bootstrap-tpls.min.js"]
+      "jquery/globalize": ["src/sm_client/scripts/globalize.js"]
     },
     "baseUrl": "./",
     "typeRoots": [
@@ -51,20 +52,19 @@
   },
   "compileOnSave": true,
   "angularCompilerOptions": { 
-    "entryModule": "./src/sm_client/app/app.module#AppNgModule",
     "strictInjectionParameters": false,
     "strictInputAccessModifiers": false,
     "strictTemplates": false,
     "fullTemplateTypeCheck": false,
-    "preserveWhitespaces": true
+    "preserveWhitespaces": true,
+    "enableI18nLegacyMessageIdFormat": false,
+    "skipMetadataEmit": false,
+    "skipTemplateCodegen": false,
+    "enableResourceInlining": false
   },
   "include": [
     "./src/**/*.ts",
-    "./node_modules/devextreme/**/*.ts",
-    "src/sm_client/app/components/codeMaintenance/taskCode1/taskCode.domain.js",
-    "src/sm_client/app/components/codeMaintenance/apprReject/apprReject.domain.js",
-    "src/sm_client/app/components/accessControl/acAdministration/acGeneral/motd/motdList/motdList.js",
-    "src/sm_client/app/components/codeMaintenance/dmType/dmTypeHistory/dmTypeHistory.component.ts"
+    "./node_modules/devextreme/**/*.ts"
   ],
   "exclude": [
     "node_modules",

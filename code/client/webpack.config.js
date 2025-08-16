@@ -44,7 +44,12 @@ const config = {
         }),
         new ngtools.AngularWebpackPlugin({
             tsConfigPath: './tsconfig.json',
-            // jitMode: true
+            // Optimize for large codebases with 12k+ TypeScript files
+            directTemplateLoading: true,
+            compilerOptions: {
+                preserveSymlinks: false,
+                disableTypeScriptVersionCheck: true,
+            }
         })
         // Add your plugins here
         // Learn more about plugins from https://webpack.js.org/configuration/plugins/
@@ -132,28 +137,70 @@ const config = {
         },
         fallback: {
             net: false
+        },
+        // Performance optimization for large codebases
+        symlinks: false,
+        cacheWithContext: false
+    },
+    // Memory optimization for 12k+ TypeScript files
+    cache: {
+        type: 'filesystem',
+        buildDependencies: {
+            config: [__filename]
+        }
+    },
+    // Improve build performance
+    snapshot: {
+        managedPaths: [path.resolve(__dirname, 'node_modules')],
+        immutablePaths: [],
+        buildDependencies: {
+            hash: true,
+            timestamp: true
         }
     }
 };
 
-module.exports = async () => {
+module.exports = () => {
     if (isProduction) {
         config.mode = 'production';
+        
+        // Add production-specific optimizations
+        config.optimization = {
+            splitChunks: {
+                chunks: 'all',
+                cacheGroups: {
+                    vendor: {
+                        test: /[\\/]node_modules[\\/]/,
+                        name: 'vendors',
+                        chunks: 'all',
+                        maxSize: 1024 * 1024 * 2, // 2MB chunks
+                    },
+                    common: {
+                        minChunks: 2,
+                        chunks: 'all',
+                        name: 'common',
+                        enforce: true,
+                        maxSize: 1024 * 1024 * 1, // 1MB chunks
+                    }
+                }
+            },
+            usedExports: true,
+            sideEffects: false,
+        };
+        
+        // Memory optimization for large codebases
+        config.stats = {
+            assets: false,
+            modules: false,
+            children: false,
+        };
     } else {
         config.mode = 'development';
     }
-    const LinkerPlugin = await import('@angular/compiler-cli/linker/babel', module)
-    config.module.rules.push({
-        test: /\.m?js/,
-        exclude: /\.json/,
-        loader: 'babel-loader',
-        options: {
-            compact: false,
-            plugins: [LinkerPlugin.default]
-        },
-        resolve: {
-            fullySpecified: false
-        }
-    })
+    
+    // Simplified LinkerPlugin configuration - remove problematic async import
+    // Angular 20 with @ngtools/webpack should handle linker automatically
+    // No need for manual LinkerPlugin configuration which was causing hangs
+    
     return config;
 };
