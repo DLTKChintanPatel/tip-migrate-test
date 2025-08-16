@@ -61,8 +61,10 @@ npm update ngx-bootstrap angular-split --legacy-peer-deps
 - @angular-builders/custom-webpack: **20.0.0** ✅
 - @ngtools/webpack: **20.1.6** ✅
 
-### TypeScript
+### Supporting Dependencies  
 - typescript: **5.8.2** ✅
+- zone.js: **0.15.1** ✅ (updated for Angular 20)
+- webpack-dev-server: **5.2.2** ✅ (updated for Angular 20)
 
 ## Build Test Results
 

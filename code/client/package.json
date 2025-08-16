@@ -92,7 +92,7 @@
     "tesseract.js": "^4.0.6",
     "tinymce": "^7.3.0",
     "toastr": "^2.1.2",
-    "zone.js": "^0.14.7"
+    "zone.js": "^0.15.1"
   },
   "devDependencies": {
     "@angular-builders/custom-webpack": "^20.0.0",
@@ -157,7 +157,7 @@
     "ui-router-extras": "^0.1.0",
     "webpack": "^5.96.1",
     "webpack-cli": "^4.9.2",
-    "webpack-dev-server": "^4.9.0",
+    "webpack-dev-server": "^5.2.2",
     "wiredep": "^4.0.0",
     "yargs": "^3.31.0"
   },
