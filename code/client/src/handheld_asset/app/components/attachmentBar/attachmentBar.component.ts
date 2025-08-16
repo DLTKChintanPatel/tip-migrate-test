@@ -12,6 +12,7 @@ export interface AttachmentSettings {
   isViewOnly: boolean;
   useDmTemplate?: boolean;
   insertFileOnly?: boolean;
+  viewingDoc?: boolean;
 }
 
 export interface AttachmentUploadDTO {
@@ -269,7 +270,11 @@ export class AttachmentBarComponent implements OnInit, OnDestroy {
           
           this.attachmentUploadDTO.atSn = response.atSn;
           this.attachmentUploadDTO.atRev = response.atRev;
-          this.attachments.push(this.attachmentUploadDTO as AttachmentFile);
+          const attachmentFile: AttachmentFile = {
+            ...this.attachmentUploadDTO,
+            filenameShort: this.attachmentUploadDTO.filename
+          };
+          this.attachments.push(attachmentFile);
           this.settings.attachmentGrp = response.attachmentGrp;
           
           this.attachments.forEach(element => {

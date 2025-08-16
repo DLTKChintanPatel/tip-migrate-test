@@ -32,7 +32,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private setupStateChangeHandlers(): void {
     this.uiRouter.transitionService.onError({}, (transition) => {
       const error = transition.error();
-      if (error === "NoPostMessageData") {
+      if (error?.message === "NoPostMessageData") {
         console.info("Post Message not loaded yet. moving to a waiting state.");
         this.uiRouter.stateService.go('waiting');
       } else {
