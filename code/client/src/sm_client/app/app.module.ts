@@ -2,8 +2,6 @@ import {BrowserModule} from '@angular/platform-browser';
 import { TipTrimSpaceModule } from './common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, Injector, NgModule} from '@angular/core';
 import { FormsModule } from "@angular/forms";
-// import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
-// import {UpgradeModule} from '@angular/upgrade/static';
 import { ComponentModule } from './components/components.module';
 import { CommonModule } from '@angular/common';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -41,8 +39,6 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
     declarations: [AppComponent],
     schemas: [CUSTOM_ELEMENTS_SCHEMA], 
     imports: [BrowserModule,
-        // UpgradeModule,
-        // UIRouterUpgradeModule,
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
@@ -81,17 +77,13 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
 export class AppNgModule {
 
   constructor(private injector: Injector) {
-      setTheme("bs3");
+      setTheme("bs5");
 
       const specInstWithDsComponent = createCustomElement(SpecInstWithDataSegmentsComponent, {injector: this.injector});
       if(!customElements.get("spec-inst-with-ds-element")) {
           customElements.define("spec-inst-with-ds-element", specInstWithDsComponent);
       }
   }
-
-    // public ngDoBootstrap() {
-    //     this.upgrade.bootstrap(document.body, ['app'], {strictDi: false});
-    // }
 }
 
 export function initializeApp(restService: RestService, angularDataService: AngularDataService, userService: UserService) {
