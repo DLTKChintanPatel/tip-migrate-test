@@ -846,9 +846,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "enabled": true
         };
 
-        gridConfig.height = function() {
-            return window.innerHeight / 1.35;
-        };
+        gridConfig.height = window.innerHeight / 1.35;
         gridConfig.selection = {
             "mode": "multiple"
         };

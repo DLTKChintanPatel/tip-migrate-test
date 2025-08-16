@@ -2858,9 +2858,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "enabled": true
         };
         gridConfig.paging.enabled = false;
-        gridConfig.height = function() {
-            return window.innerHeight / 1.35;
-        };
+        gridConfig.height = window.innerHeight / 1.35;
         gridConfig.scrolling = {
             "mode" : 'standard',
             "showScrollbar": 'always',
