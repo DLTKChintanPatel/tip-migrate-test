@@ -2,15 +2,15 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
-import { GInspSkillLevelAudit } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevelAudit.model';
-import { TmSetup } from 'src/sm_client/app/common/dataservice/domain/tmSetup.model';
-import { TmSkillToCourseTemplate } from 'src/sm_client/app/common/dataservice/domain/tmSkillToCourseTemplate.model';
-import { TmSkillToPrereqSkill } from 'src/sm_client/app/common/dataservice/domain/tmSkillToPrereqSkill.model';
-import { TmSkillToProc } from 'src/sm_client/app/common/dataservice/domain/tmSkillToProc.model';
-import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { TipTriStateCheckbox } from 'src/sm_client/app/types/tipBasicTypes';
+import { EventQueueService } from '../../../../appEvent/event.queue.service';
+import { GInspSkillLevel } from '../../../../common/dataservice/domain/gInspSkillLevel.model';
+import { GInspSkillLevelAudit } from '../../../../common/dataservice/domain/gInspSkillLevelAudit.model';
+import { TmSetup } from '../../../../common/dataservice/domain/tmSetup.model';
+import { TmSkillToCourseTemplate } from '../../../../common/dataservice/domain/tmSkillToCourseTemplate.model';
+import { TmSkillToPrereqSkill } from '../../../../common/dataservice/domain/tmSkillToPrereqSkill.model';
+import { TmSkillToProc } from '../../../../common/dataservice/domain/tmSkillToProc.model';
+import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
+import { TipTriStateCheckbox } from '../../../../types/tipBasicTypes';
 import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { TM_SKILL_LEVEL_TABS } from '../../../common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';

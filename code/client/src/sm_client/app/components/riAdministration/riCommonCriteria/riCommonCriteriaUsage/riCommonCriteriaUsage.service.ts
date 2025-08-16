@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CriteriaBaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/criteriaBaseRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { CriteriaBaseRequestDTO } from "../../../../common/dataservice/dto/criteriaBaseRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

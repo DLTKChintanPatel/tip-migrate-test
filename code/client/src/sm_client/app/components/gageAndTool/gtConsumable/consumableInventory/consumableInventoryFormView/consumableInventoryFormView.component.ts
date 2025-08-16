@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ConsumableInventoryFormViewService } from './consumableInventoryFormView.service';
@@ -10,7 +10,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMainten
 import BaseComponentController from '../../../../baseComponent.controller';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../../../../utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -19,9 +19,9 @@ import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoReques
 import { GtInventorySaveUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtInventorySaveUpdateRequestDTO.model';
 import { dateToFrmtDate } from '../../../../../utils/dateUtils'
 import { ConsumableItemFindFormComponent } from '../../../../common/findFormAngular/consumableItemFindForm/consumableItemFindForm.component';
-import { GtConsumables } from 'src/sm_client/app/common/dataservice/domain/gtConsumables.model';
-import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { GtConsumables } from '../../../../../common/dataservice/domain/gtConsumables.model';
+import { GtConsumablesListRequestDTO } from '../../../../../common/dataservice/dto/gtConsumablesListRequestDTO.model';
+import { getAdditionalDmWhereUsedData } from '../../../../../utils/tipUtils';
 
 @Component({
     selector: 'consumable-inventory-form-view',

@@ -1,18 +1,18 @@
 // LINT_TAG D9839E283AF929DA47068A0FF75B736AA8FB4ADB0E4B60ADC806E4E6AC6831A2
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CaClsLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/caClsLetterRequestDTO.model";
-import { CalineDListDTO } from "src/sm_client/app/common/dataservice/dto/calineDListDTO.model";
-import { CaProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/caProcessRequestDTO.model";
-import { DateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dateRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { CaClsLetterRequestDTO } from "../../../common/dataservice/dto/caClsLetterRequestDTO.model";
+import { CalineDListDTO } from "../../../common/dataservice/dto/calineDListDTO.model";
+import { CaProcessRequestDTO } from "../../../common/dataservice/dto/caProcessRequestDTO.model";
+import { DateRequestDTO } from "../../../common/dataservice/dto/dateRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { StandardTextListRequestDTO } from "../../../common/dataservice/dto/standardTextListRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { Observable } from "rxjs";
-import { StandardTextListResponseDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListResponseDTO.model";
+import { StandardTextListResponseDTO } from "../../../common/dataservice/dto/standardTextListResponseDTO.model";
 
 @Injectable({
     providedIn: "root"

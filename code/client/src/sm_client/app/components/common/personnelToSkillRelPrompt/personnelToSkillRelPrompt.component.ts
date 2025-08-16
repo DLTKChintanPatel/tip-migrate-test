@@ -2,16 +2,16 @@
 'use strict';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { hideModal, makeModalResizableAndDraggable, showModal } from '../../../utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { MESSAGE_DIALOG_BOX } from '../enums-angular';
-import { SkillRelationListByPersonnelCommonRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillRelationListByPersonnelCommonRequestDTO.model';
-import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
-import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
-import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/skillRelationRecord.model';
+import { SkillRelationListByPersonnelCommonRequestDTO } from '../../../common/dataservice/dto/skillRelationListByPersonnelCommonRequestDTO.model';
+import { TmPersonnelDTO } from '../../../common/dataservice/dto/tmPersonnelDTO.model';
+import { getVariMessage } from '../../../utils/tipUtils';
+import { SkillRelationRecord } from '../../../common/dataservice/dto/skillRelationRecord.model';
 
 @Component({
     selector: 'tip-personnel-to-skill-rel-prompt',

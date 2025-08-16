@@ -3,7 +3,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { defectLocationToDefectRelationListState } from './defectLocationToDefectRelationList.state';
 import { DefectLocationToDefectRelationList } from './defectLocationToDefectRelationList.component';
-import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
   imports: [

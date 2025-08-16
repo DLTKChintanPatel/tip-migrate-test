@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
-import { SaveIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveIpCommonCriteriaRequestDTO.model";
-import { ValidatePermissionToDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model";
+import { CustomElementGetRequestDTO } from "../../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { SaveIpCommonCriteriaRequestDTO } from "../../../common/dataservice/dto/saveIpCommonCriteriaRequestDTO.model";
+import { ValidatePermissionToDeleteRequestDTO } from "../../../common/dataservice/dto/validatePermissionToDeleteRequestDTO.model";
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { QueryIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryIpCommonCriteriaRequestDTO.model";
-import { FindFormIpCommonCriteriaResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormIpCommonCriteriaResponseDTO.model";
+import { QueryIpCommonCriteriaRequestDTO } from "../../../common/dataservice/dto/queryIpCommonCriteriaRequestDTO.model";
+import { FindFormIpCommonCriteriaResponseDTO } from "../../../common/dataservice/dto/findFormIpCommonCriteriaResponseDTO.model";
 import { Observable } from "rxjs";
 
 @Injectable({

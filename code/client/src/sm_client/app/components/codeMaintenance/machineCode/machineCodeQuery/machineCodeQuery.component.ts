@@ -11,7 +11,7 @@ import { MachineCodeDomain } from '../machineCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
 import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Component({

@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
 import lodash from 'lodash';
-import { DmWhereUsedDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model';
-import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
+import { DmWhereUsedDTO } from '../../../common/dataservice/dto/dmWhereUsedDTO.model';
+import { DmWhereUsedRequestDTO } from '../../../common/dataservice/dto/dmWhereUsedRequestDTO.model';
 import { TipAttachmentBarService } from './tip-attachment-bar.service';
 
 export type TipAttachmentModuleType = "RI" | "G" | "AC" | "AM" | "CA" | "CH" | "DM" | "GT" | "IP" | "NC" | "SN" | "SPC" | "SR" | "TM" | "TCM" | "APQ" | "FME" | string;

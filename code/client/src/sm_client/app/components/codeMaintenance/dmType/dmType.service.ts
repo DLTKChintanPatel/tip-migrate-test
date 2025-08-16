@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DmTypePageHeaderRequestDTO } from 'src/sm_client/app/common/dataservice/domain/dmTypePageHeaderRequestDTO.model';
-import { DmTypeDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeDeleteRequestDTO.model';
-import { DmTypeHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeHistoryRequestDTO.model';
-import { GetNotificationTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { DmTypePageHeaderRequestDTO } from '../../../common/dataservice/domain/dmTypePageHeaderRequestDTO.model';
+import { DmTypeDeleteRequestDTO } from '../../../common/dataservice/dto/dmTypeDeleteRequestDTO.model';
+import { DmTypeHistoryRequestDTO } from '../../../common/dataservice/dto/dmTypeHistoryRequestDTO.model';
+import { GetNotificationTemplateRequestDTO } from '../../../common/dataservice/dto/getNotificationTemplateRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

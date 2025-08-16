@@ -2,20 +2,20 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ProcessToDefectRelationQueryService } from './processToDefectRelationQuery.service';
 import {ProcessToDefectRelationDomain} from '../processToDefectRelation.domain';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
 import $log from 'hlog';
-import { ProcessListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processListRequestDTO.model';
+import { ProcessListRequestDTO } from '../../../../../../common/dataservice/dto/processListRequestDTO.model';
 import { ProcessToDefectRelationService } from '../processToDefectRelation.service';
 import { ProcessToDefectRelationCommonController } from '../processToDefectRelationCommon.controller';
-import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../../../../common/findFormAngular/processFindForm/processFindForm.component';
 
 @Component({
 	selector: 'process-to-defect-relation-query',

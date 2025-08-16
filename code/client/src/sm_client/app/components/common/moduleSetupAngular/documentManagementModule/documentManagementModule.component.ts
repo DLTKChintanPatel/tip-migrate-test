@@ -3,9 +3,9 @@
 
 import { Component, Input } from "@angular/core";
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { DmPwadmin } from "../../../../common/dataservice/domain/dmPwadmin.model";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { DocumentManagementModuleService } from "./documentManagementModule.service";
 
 export type dmPwadminBooleanKeys = 'allowChkinChkout' |

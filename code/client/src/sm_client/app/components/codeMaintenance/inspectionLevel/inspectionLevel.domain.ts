@@ -8,7 +8,7 @@ import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../gener
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import { GSampleLevelsDTO } from 'src/sm_client/app/common/dataservice/domain/gSampleLevelsDTO.model';
+import { GSampleLevelsDTO } from '../../../common/dataservice/domain/gSampleLevelsDTO.model';
 
 export type InspectionLevelDomainEventTypes = DomainEventTypes;
 

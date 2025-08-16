@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CountryCodeListService } from './countryCodeList.service';
 import {CountryCodeDomain, CountryCodeDomainEventTypes} from '../countryCode.domain';
@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
+import { GCountryCode } from '../../../../common/dataservice/domain/gCountryCode.model';
 
 @Component({
 	selector: 'country-code-list',

@@ -2,13 +2,13 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { RelationTabServiceInterface } from '../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 import { DmProcessDomain } from '../../dmProcess.domain';
-import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
+import { GDmVendorRelRequestDTO } from '../../../../../common/dataservice/dto/gDmVendorRelRequestDTO.model';
 import lodash from "lodash";
 import { Observable } from 'rxjs';
-import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
+import { ResultDTO } from '../../../../../common/dataservice/dto/resultDTO.model';
 
 @Injectable({
     providedIn: 'root',

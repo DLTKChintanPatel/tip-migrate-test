@@ -7,7 +7,7 @@ import { MemoResponseDTO } from "../../../common/dataservice/dto/memoResponseDTO
 import { firstValueFrom } from "../../../utils/observableUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { CaData } from "../correctiveAction.domain";
-import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
+import { viewMoreViewLessFeature } from '../../../utils/tipUtils';
 
 @Injectable({
     providedIn: "root"

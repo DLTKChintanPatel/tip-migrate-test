@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";

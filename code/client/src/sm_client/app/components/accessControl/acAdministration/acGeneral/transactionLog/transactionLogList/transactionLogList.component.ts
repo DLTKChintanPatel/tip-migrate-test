@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TransactionLogListService } from './transactionLogList.service';
 import {TransactionLogDomain, TransactionLogDomainEventTypes} from '../transactionLog.domain';
@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/gene
 import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TempEmptyModel } from '../../../../../../common/dataservice/domain/tempEmptyModel.model';
 
 @Component({
 	selector: 'transaction-log-list',

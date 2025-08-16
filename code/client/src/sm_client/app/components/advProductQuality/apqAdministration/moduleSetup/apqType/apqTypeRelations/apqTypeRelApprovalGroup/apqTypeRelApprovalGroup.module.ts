@@ -6,9 +6,9 @@ import { DevExtremeModule } from "devextreme-angular";
 
 import { ApqTypeRelApprovalGroup } from './apqTypeRelApprovalGroup.component';
 import { apqTypeRelApprovalGroupState } from './apqTypeRelApprovalGroup.state';
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
+import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.module";
+import { ReassigneeFindFormModule } from "../../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { LocationFindFormModule } from "../../../../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 
 @NgModule({
   imports: [

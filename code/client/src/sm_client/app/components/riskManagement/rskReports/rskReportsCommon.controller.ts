@@ -1,12 +1,12 @@
 'use strict';
 
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { UIRouter } from "@uirouter/core";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController from "../../baseComponent.controller";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { RskReportsDomain } from "./rskReports.domain";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { BaseRequestDTO } from "../../../common/dataservice/dto/baseRequestDTO.model";
+import { firstValueFrom } from '../../../utils/observableUtils';
 import { RskReportsService } from "../../riskManagement/rskReports/rskReports.service";
 
 export class RskReportsCommonController extends BaseComponentController {

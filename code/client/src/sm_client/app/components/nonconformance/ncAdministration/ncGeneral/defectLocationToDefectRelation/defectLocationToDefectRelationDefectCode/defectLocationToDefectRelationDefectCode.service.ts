@@ -2,10 +2,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DefectLocationDefectRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationDefectRelDeleteRequestDTO.model';
-import { DefectLocationDefectRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationDefectRelSaveRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { DefectLocationDefectRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/defectLocationDefectRelDeleteRequestDTO.model';
+import { DefectLocationDefectRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/defectLocationDefectRelSaveRequestDTO.model';
+import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

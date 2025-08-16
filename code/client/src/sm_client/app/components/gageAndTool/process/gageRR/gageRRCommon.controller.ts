@@ -1,10 +1,10 @@
 
 import { UIRouter } from "@uirouter/core";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController from "../../../baseComponent.controller";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GageRRDomain } from "./gageRR.domain";
-import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TabInfo } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 
 
 export class GageRRCommonController extends BaseComponentController {

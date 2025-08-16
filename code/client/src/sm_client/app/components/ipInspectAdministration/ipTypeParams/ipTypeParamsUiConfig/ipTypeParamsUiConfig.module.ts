@@ -5,7 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { ipTypeParamsUiConfigState } from './ipTypeParamsUiConfig.state';
 import { IpTypeParamsUiConfig } from './ipTypeParamsUiConfig.component';
-import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
+import { LanguageOptionsModule } from '../../../common/languageOptionsAngular/languageOptions.module';
 import { IpTypeParamsUiConfigCreateModule } from './ipTypeParamsUiConfigCreate/ipTypeParamsUiConfigCreate.module';
 import { IpTypeParamsUiConfigIdentModule } from './IpTypeParamsUiConfigIdent/IpTypeParamsUiConfigIdent.module';
 

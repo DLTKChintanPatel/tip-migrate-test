@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter} from '@uirouter/angular';
 import { MassDocReassignmentQueryService } from './massDocReassignmentQuery.service';
@@ -12,10 +12,10 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../../compo
 import BaseComponentController from '../../../../../baseComponent.controller';
 import lodash from 'lodash';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { MassDocReassignQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massDocReassignQueryRequestDTO.model';
-import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { LoginIdFindFormComponent } from '../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { MassDocReassignQueryRequestDTO } from '../../../../../../common/dataservice/dto/massDocReassignQueryRequestDTO.model';
+import { FindFormLoginIdDTO } from '../../../../../../common/dataservice/dto/findFormLoginIdDTO.model';
 
 @Component({
 	selector: 'mass-doc-reassignment-query',

@@ -1,7 +1,7 @@
 // LINT_TAG 552FCC53B32DCA7A6310B0E435ED10A1145DE48B317086B539FF113C38076C07
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
@@ -17,15 +17,15 @@ import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { dateToFrmtDate, frmtDateToDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, frmtDateToDate, dateToFrmtDateYyyyMmDd } from '../../../../utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { CategoryCodeFindFormComponent } from '../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component'
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { isObjectNullOrEmpty } from '../../../../utils/objectUtils';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { AssetRepairRequestDTO } from '../../../../common/dataservice/dto/assetRepairRequestDTO.model';
 import { GtRepairCdRequestDTO } from '../../../../common/dataservice/dto/gtRepairCdRequestDTO.model';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
 
 @Component({
     selector: 'asset-repair-form-view',

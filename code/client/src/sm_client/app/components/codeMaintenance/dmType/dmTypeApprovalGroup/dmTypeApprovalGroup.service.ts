@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DmTypeToAprovals } from 'src/sm_client/app/common/dataservice/domain/dmTypeToAprovals.model';
-import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
-import { DmTypeToAprovalsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeToAprovalsRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { DmTypeToAprovals } from '../../../../common/dataservice/domain/dmTypeToAprovals.model';
+import { DmTypeRequestDTO } from '../../../../common/dataservice/dto/dmTypeRequestDTO.model';
+import { DmTypeToAprovalsRequestDTO } from '../../../../common/dataservice/dto/dmTypeToAprovalsRequestDTO.model';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from '../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
     providedIn: 'root',

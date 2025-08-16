@@ -1,12 +1,12 @@
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { SerialNumAssignmentsQueryService } from "./serialNumAssignmentsQuery.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDate, frmtDateToDate } from '../../../../../utils/dateUtils';
+import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { LazyLoadedChildHelper } from "../../../../../sharedTools/LazyLoadedChildHelper";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { OperationFindFormComponent, OperationFindFormEvent } from "../../../../common/findFormAngular/operationFindForm/operationFindForm.component";
 import { LocationFindFormComponent, LocationFindFormEvent } from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
@@ -15,10 +15,10 @@ import { ContractFindFormComponent, ContractFindFormEvent } from "../../../../co
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
 import { ModelNumberFindFormComponent, ModelNumberFindFormEvent } from "../../../../common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component";
 import { SerialAssignFindFormComponent, SerialAssignFindFormEventType } from "../../../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
-import { PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
-import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
+import { PartNumberFindFormEvent } from '../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { WorkOrderFindFormEvent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderRequestDTO } from '../../../../../common/dataservice/dto/workOrderRequestDTO.model';
+import { FindFormProjectListRequestDTO } from '../../../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { SerialNumAssignmentsCommonController } from '../serialNumAssignmentsCommon.controller';
 import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
 

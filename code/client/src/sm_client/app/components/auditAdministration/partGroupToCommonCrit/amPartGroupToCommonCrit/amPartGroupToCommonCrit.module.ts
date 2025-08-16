@@ -1,7 +1,7 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { PartGroupToCommonCritFormView } from './amPartGroupToCommonCrit.component';
 import { partGroupToCommonCritFormViewState } from './amPartGroupToCommonCrit.state';

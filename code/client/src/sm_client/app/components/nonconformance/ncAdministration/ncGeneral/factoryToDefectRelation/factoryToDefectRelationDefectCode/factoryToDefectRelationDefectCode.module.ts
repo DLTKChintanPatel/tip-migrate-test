@@ -5,7 +5,7 @@ import { FactoryToDefectRelationDefectCode } from './factoryToDefectRelationDefe
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { CommonModule } from "@angular/common";
 import { DxTextBoxModule } from "devextreme-angular";
-import { DefectCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module";
+import { DefectCodeFindFormModule } from "../../../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module";
 
 @NgModule({
   imports: [

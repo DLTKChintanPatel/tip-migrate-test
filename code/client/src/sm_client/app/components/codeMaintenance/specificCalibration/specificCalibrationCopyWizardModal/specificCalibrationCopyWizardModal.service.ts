@@ -1,13 +1,13 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
-import { CopyGtCalCritsRequestDTO } from "src/sm_client/app/common/dataservice/dto/copyGtCalCritsRequestDTO.model";
-import { ExistingCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/existingCriteriaRequestDTO.model";
-import { ExistingCriteriaResponseDTO } from "src/sm_client/app/common/dataservice/dto/existingCriteriaResponseDTO.model";
-import { GtCalCriteriaSpecificCalibrationRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model";
-import { GtCalCriteriaSpecificCalibrationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationResponseDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { BaseDTO } from "../../../../common/dataservice/dto/baseDTO.model";
+import { CopyGtCalCritsRequestDTO } from "../../../../common/dataservice/dto/copyGtCalCritsRequestDTO.model";
+import { ExistingCriteriaRequestDTO } from "../../../../common/dataservice/dto/existingCriteriaRequestDTO.model";
+import { ExistingCriteriaResponseDTO } from "../../../../common/dataservice/dto/existingCriteriaResponseDTO.model";
+import { GtCalCriteriaSpecificCalibrationRequestDTO } from "../../../../common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model";
+import { GtCalCriteriaSpecificCalibrationResponseDTO } from "../../../../common/dataservice/dto/gtCalCriteriaSpecificCalibrationResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',

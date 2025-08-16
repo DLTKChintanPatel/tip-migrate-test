@@ -1,20 +1,20 @@
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { RiSpecificCriteriaDomain } from './riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd } from '../../../utils/dateUtils';
 import $log from 'hlog';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
+import { RiCriteria } from '../../../common/dataservice/domain/riCriteria.model';
 import lodash from 'lodash';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
-import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { SaveMultipleRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleRiSpecCritRequestDTO.model';
-import { SaveDeleteRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
+import { CustomElementGetRequestDTO } from '../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { RiCriteriaReqToolListRequestDTO } from '../../../common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
+import { hideModal } from '../../../utils/htmlComponentUtils';
+import { SaveMultipleRiSpecCritRequestDTO } from '../../../common/dataservice/dto/saveMultipleRiSpecCritRequestDTO.model';
+import { SaveDeleteRiSpecCritRequestDTO } from '../../../common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
 import { frmtDateToDate } from '../../../utils/dateUtils';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
  
 export class RiSpecificCriteriaCommonController extends BaseComponentController {
     domain: RiSpecificCriteriaDomain;

@@ -2,18 +2,18 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 
 import $log from 'hlog';
 import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import BaseComponentController from '../../../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobToSkillDomain } from '../tmJobToSkill.domain';
 import { TmJobToSkillQueryService } from './tmJobToSkillQuery.service';
-import { GetTmJobCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTmJobCodeListRequestDTO.model';
+import { GetTmJobCodeListRequestDTO } from '../../../../../../common/dataservice/dto/getTmJobCodeListRequestDTO.model';
 
 @Component({
 	selector: 'tm-job-to-skill-query',

@@ -11,19 +11,19 @@ import { FailureModeEffectsService } from './../failureModeEffects.service';
 import { FmeTypeDomain } from './../fmeAdministration/moduleSetup/fmeType/fmeType.domain';
 import { FmeClosureService } from './fmeClosure.service';
 import { TipSharedService } from './../../../sharedTools/tipSharedService.service';
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
+import { uiLayoutUtils } from "../../../utils/uiLayoutUtils";
 import { FailureModeEffectsDomain, ExtendedFmeRecord } from './../failureModeEffects.domain';
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
-import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
+import { NotificationService } from '../../../common/notification/notification.service';
+import { LoadLayoutResponseDTO } from '../../../common/dataservice/dto/loadLayoutResponseDTO.model';
+import { FmeRecord } from '../../../common/dataservice/domain/fmeRecord.model';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipAdminUiDrawerComponent } from './../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from '../../../utils/tipUtils';
 
 interface FmeClosureFmeRecord extends ExtendedFmeRecord {
     closureComment?: string,

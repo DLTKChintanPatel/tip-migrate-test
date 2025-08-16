@@ -3,27 +3,27 @@
 
 import $log from 'hlog';
 import lodash from "lodash";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
+import { SupplierNameRequestDTO } from "../../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { showModal } from '../../../utils/htmlComponentUtils';
+import { getSnFromNumber } from '../../../utils/stringUtils';
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GtCalResultExt, GtProcessDomain } from "../gtProcess.domain";
 import { GtProcessService } from "../gtProcess.service";
 import { GtProcessCommonController } from "../gtProcessCommon.controller";
 import { GtResultsService } from "./gtResults.service";
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { StandardToolUsedObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedObj.model';
-import { GtProcCalibPmResultsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model';
-import { GtCalResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalResultRequestDTO.model';
+import { NotificationService } from '../../../common/notification/notification.service';
+import { StandardToolUsedObj } from '../../../common/dataservice/dto/standardToolUsedObj.model';
+import { GtProcCalibPmResultsRequestDTO } from '../../../common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model';
+import { GtCalResultRequestDTO } from '../../../common/dataservice/dto/gtCalResultRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { objectIsEmpty } from '../../../utils/objectUtils';
+import { GtPreventMaintenance } from '../../../common/dataservice/domain/gtPreventMaintenance.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { firstValueFrom } from '../../../utils/observableUtils';
 
 // For handling the common functionality
 

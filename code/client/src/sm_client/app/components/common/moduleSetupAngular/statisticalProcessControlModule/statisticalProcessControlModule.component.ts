@@ -2,12 +2,12 @@
 'use strict';
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
 import { StatisticalProcessControlModuleService } from "./statisticalProcessControlModule.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { SaveStatisticalProcessControlModuleDTO } from "src/sm_client/app/common/dataservice/dto/saveStatisticalProcessControlModuleDTO.model";
-import { SpcPwadmin } from "src/sm_client/app/common/dataservice/domain/spcPwadmin.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { ModuleSetupRequestDTO } from "../../../../common/dataservice/dto/moduleSetupRequestDTO.model";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { SaveStatisticalProcessControlModuleDTO } from "../../../../common/dataservice/dto/saveStatisticalProcessControlModuleDTO.model";
+import { SpcPwadmin } from "../../../../common/dataservice/domain/spcPwadmin.model";
+import { firstValueFrom } from "../../../../utils/observableUtils";
 import { Enums, MESSAGE_DIALOG_BOX } from "../../enums-angular";
 
 @Component({

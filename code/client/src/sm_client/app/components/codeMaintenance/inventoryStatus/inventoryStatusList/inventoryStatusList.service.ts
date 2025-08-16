@@ -2,8 +2,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TCMInventoryStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryStatusListRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TCMInventoryStatusListRequestDTO } from '../../../../common/dataservice/dto/tcmInventoryStatusListRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component,  OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CommodityCodeLoginIdRelationService } from './commodityCodeLoginIdRelation.service';
@@ -10,16 +10,16 @@ import BaseComponentController from '../../../baseComponent.controller';
 import $log from 'hlog';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import lodash from 'lodash';
-import { CommCodeLoginIdRelationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeLoginIdRelationListRequestDTO.model';
+import { CommCodeLoginIdRelationListRequestDTO } from '../../../../common/dataservice/dto/commCodeLoginIdRelationListRequestDTO.model';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { CommCodeLoginIdRelationDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeLoginIdRelationDTO.model';
+import { FindFormLoginIdRequestDTO } from '../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { CommCodeLoginIdRelationDTO } from '../../../../common/dataservice/dto/commCodeLoginIdRelationDTO.model';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { CommCodeLoginIdRelationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeLoginIdRelationUpdateRequestDTO.model';
+import { CommCodeLoginIdRelationUpdateRequestDTO } from '../../../../common/dataservice/dto/commCodeLoginIdRelationUpdateRequestDTO.model';
 
 @Component({
     selector: 'commodity-code-login-id-relation',

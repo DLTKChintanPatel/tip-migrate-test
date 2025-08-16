@@ -1,7 +1,7 @@
 import { Component, model, output } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { getVariMessage } from "../../../utils/tipUtils";
 import { Enums } from "../../common/enums-angular";
 
 

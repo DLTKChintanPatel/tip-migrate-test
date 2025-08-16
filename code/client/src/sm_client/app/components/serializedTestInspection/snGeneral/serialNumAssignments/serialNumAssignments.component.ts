@@ -1,20 +1,20 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { SerialNumAssignmentsService } from "./serialNumAssignments.service";
 import { SerialNumAssignmentsDomain } from "./serialNumAssignments.domain";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
+import { pwAdminRequestDTO } from "../../../../common/dataservice/dto/pwAdminRequestDTO.model";
 import $log from 'hlog';
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import lodash from "lodash";
-import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
+import { SerialNumberAssignmentsQueryResultObj } from "../../../../common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { InternalCustSerialNumRelUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { ModifyKeyDataSnAssignmentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/modifyKeyDataSnAssignmentsRequestDTO.model";
+import { dateToFrmtDate, frmtDateToDate } from "../../../../utils/dateUtils";
+import { InternalCustSerialNumRelUpdateRequestDTO } from "../../../../common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
+import { ModifyKeyDataSnAssignmentsRequestDTO } from "../../../../common/dataservice/dto/modifyKeyDataSnAssignmentsRequestDTO.model";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsCommon.controller";
 

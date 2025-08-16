@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { LanguageOptionsModule } from "src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module";
+import { LanguageOptionsModule } from "../../../../../common/languageOptionsAngular/languageOptions.module";
 import { ChTypeUiConfigComponent } from "./chTypeUiConfig.component";
 import { chTypeUiConfigState } from "./chTypeUiConfig.state";
 import { ChTypeUiConfigCauseCorrectiveActiontModule } from "./chTypeUiConfigCauseCorrectiveAction/chTypeUiConfigCauseCorrectiveAction.module";

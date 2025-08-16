@@ -6,9 +6,9 @@ import { DxTextBoxModule } from "devextreme-angular";
 
 import { ChTypeRelCauseCodeComponent } from './ChTypeRelCauseCode.component';
 import { chTypeRelCauseCodeState } from './ChTypeRelCauseCode.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { CauseCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/causeCodeFindForm/causeCodeFindForm.module";
+import { GridModule } from '../../../../../../tipBasicComponents/grid/grid.module';
+import { TipAttributeDirectivesModule } from "../../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { CauseCodeFindFormModule } from "../../../../../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.module";
 
 @NgModule({
   imports: [

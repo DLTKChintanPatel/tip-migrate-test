@@ -7,9 +7,9 @@ import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { TempEmptyModel } from '../../../../../common/dataservice/domain/tempEmptyModel.model';
 import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
-import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
-import { ContractProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/contractProgramRelDTO.model';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
+import { ContractProgramRelDTO } from '../../../../../common/dataservice/dto/contractProgramRelDTO.model';
+import { CODE_MAINTENANCE_TABS } from '../../../../common/enums-angular';
 
 export type ContractToProgramRelationDomainEventTypes = DomainEventTypes | "CONTRACT_CHANGED";
 

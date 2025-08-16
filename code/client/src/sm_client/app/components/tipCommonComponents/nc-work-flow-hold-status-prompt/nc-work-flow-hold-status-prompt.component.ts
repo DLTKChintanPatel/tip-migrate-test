@@ -1,8 +1,8 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { NcWorkflowHoldSerialsDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldSerialsDTO.model';
-import { NcWorkflowHoldStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { NcWorkflowHoldSerialsDTO } from '../../../common/dataservice/dto/ncWorkflowHoldSerialsDTO.model';
+import { NcWorkflowHoldStatusRequestDTO } from '../../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { showModal } from '../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../baseComponent.controller';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';

@@ -6,7 +6,7 @@ import {
   Row,
   Worksheet,
 } from 'exceljs';
-import { isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyString, isNullOrUndefined } from '../../../utils/objectUtils';
 
 
 const MIN_COLUMN_WIDTH = 10;

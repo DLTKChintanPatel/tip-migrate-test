@@ -2,13 +2,13 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { CustomElementAuditTrailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementAuditTrailRequestDTO.model';
-import { CustomElementCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementCreateRequestDTO.model';
-import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
-import { GetCustomElementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCustomElementRequestDTO.model';
-import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
-import { SfeSpcDataEntryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
+import { CustomElementAuditTrailRequestDTO } from '../../../../common/dataservice/dto/customElementAuditTrailRequestDTO.model';
+import { CustomElementCreateRequestDTO } from '../../../../common/dataservice/dto/customElementCreateRequestDTO.model';
+import { CustomElementDTO } from '../../../../common/dataservice/dto/customElementDTO.model';
+import { FindCustomElementsRequestDTO } from '../../../../common/dataservice/dto/findCustomElementsRequestDTO.model';
+import { GetCustomElementRequestDTO } from '../../../../common/dataservice/dto/getCustomElementRequestDTO.model';
+import { GetInventoryRecordForTransactionOutRequestDTO } from '../../../../common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
+import { SfeSpcDataEntryUpdateRequestDTO } from '../../../../common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 

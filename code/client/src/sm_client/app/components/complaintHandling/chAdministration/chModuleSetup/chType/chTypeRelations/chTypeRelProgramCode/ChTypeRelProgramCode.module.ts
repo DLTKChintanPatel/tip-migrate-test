@@ -6,9 +6,9 @@ import { DevExtremeModule } from "devextreme-angular";
 
 import { ChTypeRelProgramCodeComponent } from './ChTypeRelProgramCode.component';
 import { chTypeRelProgramCodeState } from './ChTypeRelProgramCode.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { ProgramFindFormModule } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module";
+import { GridModule } from '../../../../../../tipBasicComponents/grid/grid.module';
+import { TipAttributeDirectivesModule } from "../../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { ProgramFindFormModule } from "../../../../../../common/findFormAngular/programFindForm/programFindForm.module";
 
 @NgModule({
   imports: [

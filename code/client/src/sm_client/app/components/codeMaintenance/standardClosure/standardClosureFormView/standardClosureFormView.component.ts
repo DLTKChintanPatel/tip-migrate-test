@@ -7,16 +7,16 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
 import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import lodash from 'lodash';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { GStandardClosure } from 'src/sm_client/app/common/dataservice/domain/gStandardClosure.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
+import { GStandardClosure } from '../../../../common/dataservice/domain/gStandardClosure.model';
+import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
 
 @Component({
     selector: 'standard-closure-form-view',

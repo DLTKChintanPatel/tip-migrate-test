@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TipPaginatedGridStateInfo } from '../grid/grid.types';
 import lodash from 'lodash';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 
 
 @Component({

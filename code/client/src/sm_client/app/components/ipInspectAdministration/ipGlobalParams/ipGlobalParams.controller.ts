@@ -1,20 +1,20 @@
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpGlobalParamsDomain } from "./ipGlobalParams.domain";
 import { IpGlobalParamsService } from "./ipGlobalParams.service";
 import $log from 'hlog';
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
-import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";
-import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/GSampleLevels.model";
-import { GAutoLevel } from "src/sm_client/app/common/dataservice/domain/gAutoLevel.model";
-import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
-import { DefaultListsForCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model";
-import { GetAQLListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model";
-import { IpSetupUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipSetupUpdateRequestDTO.model";
-import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { GClassCode } from "../../../common/dataservice/domain/gClassCode.model";
+import { GSamplePlans } from "../../../common/dataservice/domain/GSamplePlans.model";
+import { GSampleLevels } from "../../../common/dataservice/domain/GSampleLevels.model";
+import { GAutoLevel } from "../../../common/dataservice/domain/gAutoLevel.model";
+import { IpSetup } from "../../../common/dataservice/domain/ipSetup.model";
+import { DefaultListsForCriteriaRequestDTO } from "../../../common/dataservice/dto/defaultListsForCriteriaRequestDTO.model";
+import { GetAQLListRequestDTO } from "../../../common/dataservice/dto/getAQLListRequestDTO.model";
+import { IpSetupUpdateRequestDTO } from "../../../common/dataservice/dto/ipSetupUpdateRequestDTO.model";
+import { getAdditionalDmWhereUsedData } from "../../../utils/tipUtils";
 
 
 

@@ -3,15 +3,15 @@ import { IpSkipLotDomain } from './ipSkipLot.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { IpSkipLotService } from './ipSkipLot.service';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { BaseRequestDTO } from '../../../common/dataservice/dto/baseRequestDTO.model';
 import { IpSkipLotCommonController } from './ipSkipLotCommon.controller';
-import { IpSkipLotSaveUpdateRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
+import { IpSkipLotSaveUpdateRequestResponseDTO } from '../../../common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
 import lodash from 'lodash';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { IpSkipLot } from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { frmtDateToDate } from '../../../utils/dateUtils';
+import { IpSkipLot } from "../../../common/dataservice/domain/ipSkipLot.model";
+import { isNullOrEmpty } from '../../../utils/objectUtils';
 
 @Component({
     selector: 'ip-skip-lot',

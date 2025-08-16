@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import {TipSharedService} from '../../../../sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import $log from "hlog";
@@ -76,9 +76,9 @@ import {GItemMasterIntControl} from "../../../../common/dataservice/domain/gItem
 import { ItemMasterUiConfigDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/itemMasterUiConfig/itemMasterUiConfig.domain';
 import { AcSecurityGroupDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.domain';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
-import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
+import { showModal } from '../../../../utils/htmlComponentUtils';
+import { ItemMasterDTO } from '../../../../common/dataservice/dto/itemMasterDTO.model';
+import { AppEvent } from '../../../../appEvent/event.class';
 
 
 type keyValueType = {

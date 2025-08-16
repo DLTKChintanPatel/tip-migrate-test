@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core"
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { ApprovalGroupDomain } from "./approvalGroup.domain";
 import { ApprovalGroupService } from "./approvalGroup.service";
 import { ApprovalGroupCommonController } from "./approvalGroupCommon.controller"

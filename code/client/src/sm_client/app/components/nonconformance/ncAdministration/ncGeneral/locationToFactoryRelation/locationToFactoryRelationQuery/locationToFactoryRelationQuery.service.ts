@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
-import { LocationCodeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListResponseDTO.model';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { LocationCodeListRequestDTO } from '../../../../../../common/dataservice/dto/locationCodeListRequestDTO.model';
+import { LocationCodeListResponseDTO } from '../../../../../../common/dataservice/dto/locationCodeListResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',

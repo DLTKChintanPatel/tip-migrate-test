@@ -1,13 +1,13 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
-import { validatePartNumAndPopulateRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumAndPopulateRequestDTO.model";
-import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
-import { WorkOrderAssociatedPlanRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderAssociatedPlanRequestDTO.model";
-import { WorkOrderCompleteRequest } from "src/sm_client/app/common/dataservice/dto/workOrderCompleteRequest.model";
-import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
-import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { SaveWorkOrderDataRequestDTO } from "../../../../common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
+import { validatePartNumAndPopulateRequestDTO } from "../../../../common/dataservice/dto/validatePartNumAndPopulateRequestDTO.model";
+import { WoOpStepRelRequestDTO } from "../../../../common/dataservice/dto/woOpStepRelRequestDTO.model";
+import { WorkOrderAssociatedPlanRequestDTO } from "../../../../common/dataservice/dto/workOrderAssociatedPlanRequestDTO.model";
+import { WorkOrderCompleteRequest } from "../../../../common/dataservice/dto/workOrderCompleteRequest.model";
+import { WorkOrderQueryRequestDTO } from "../../../../common/dataservice/dto/workOrderQueryRequestDTO.model";
+import { WorkOrderRequestDTO } from "../../../../common/dataservice/dto/workOrderRequestDTO.model";
 
 
 

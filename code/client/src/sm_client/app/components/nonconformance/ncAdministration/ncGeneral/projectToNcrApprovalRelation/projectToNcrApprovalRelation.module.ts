@@ -5,9 +5,9 @@ import { ProjectToNcrApprovalRelationQueryModule } from './projectToNcrApprovalR
 import { ProjectToNcrApprovalRelationListModule } from './projectToNcrApprovalRelationList/projectToNcrApprovalRelationList.module';
 import { ProjectToNcrApprovalRelation }  from './projectToNcrApprovalRelation.component';
 import { projectToNcrApprovalRelationState } from './projectToNcrApprovalRelation.state';
-import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { ProjectToNcrApprovalRelationResultModule } from "./projectToNcrApprovalRelationResult/projectToNcrApprovalRelationResult.module";
 
 

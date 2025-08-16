@@ -3,27 +3,27 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { ChTypeRelSourceCodeService } from './ChTypeRelSourceCode.service';
 import { ChTypeService } from '../../chType.service';
 import { ChTypeDomain } from '../../chType.domain';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { ChTypeToSourceDTO } from 'src/sm_client/app/common/dataservice/dto/ChTypeToSourceDTO.model';
-import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
-import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { ChTypeToSourceDTO } from '../../../../../../../common/dataservice/dto/ChTypeToSourceDTO.model';
+import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
+import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridColumn, TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
 import { ChTypeCommonController } from '../../chTypeCommon.controller';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { ChTypeToSourceListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToSourceListRequestDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { SourceCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/sourceCodeFindForm/sourceCodeFindForm.component';
+import MessageDialogBoxService from '../../../../../../messageDialogBox/messageDialogBox.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../../common/enums-angular';
+import { ChTypeToSourceListRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToSourceListRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../../../../../../sharedTools/LazyLoadedChildHelper';
+import { SourceCodeFindFormComponent } from '../../../../../../common/findFormAngular/sourceCodeFindForm/sourceCodeFindForm.component';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { ChTypeToSourceSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToSourceSaveUpdateRequestDTO.model';
-import { ChTypeToSourceDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToSourceDeleteRequestDTO.model';
-import { ChSource } from 'src/sm_client/app/common/dataservice/domain/chSource.model';
+import { ChTypeToSourceSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToSourceSaveUpdateRequestDTO.model';
+import { ChTypeToSourceDeleteRequestDTO } from '../../../../../../../common/dataservice/dto/chTypeToSourceDeleteRequestDTO.model';
+import { ChSource } from '../../../../../../../common/dataservice/domain/chSource.model';
 
 @Component({
     selector: 'ch-type-rel-source-code',

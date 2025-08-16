@@ -4,17 +4,17 @@ import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { UIRouter } from "@uirouter/angular";
 import { DesignAuthorityFormViewService } from './designAuthorityFormView.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DesignAuthorityDomain } from '../designAuthority.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
 import lodash from 'lodash';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { showModal } from '../../../../utils/htmlComponentUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
+import { GDesignAuthority } from '../../../../common/dataservice/domain/gDesignAuthority.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'design-authority-form-view',

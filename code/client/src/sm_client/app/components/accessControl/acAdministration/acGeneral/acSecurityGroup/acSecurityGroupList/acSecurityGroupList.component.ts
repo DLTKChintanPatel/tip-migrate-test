@@ -14,7 +14,7 @@ import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.ut
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupListService } from './acSecurityGroupList.service';
-import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'ac-security-group-list',

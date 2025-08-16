@@ -3,13 +3,13 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../appEvent/event.queue.service';
-import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
-import { TmSetup } from 'src/sm_client/app/common/dataservice/domain/tmSetup.model';
+import { TmPersonnelDTO } from '../../../../common/dataservice/dto/tmPersonnelDTO.model';
+import { TmSetup } from '../../../../common/dataservice/domain/tmSetup.model';
 import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
-import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin.model';
-import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
-import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { TmPwadmin } from '../../../../common/dataservice/domain/tmPwadmin.model';
+import { GDepartments } from '../../../../common/dataservice/domain/gDepartments.model';
+import { QueryRequestDTO } from '../../../../common/dataservice/dto/queryRequestDTO.model';
 
 export type TmPersonnelMasterDomainEventTypes = DOMAIN_EVENT_TYPES.RECORD_CHANGED |
                                                 DOMAIN_EVENT_TYPES.CREATE_RECORD |

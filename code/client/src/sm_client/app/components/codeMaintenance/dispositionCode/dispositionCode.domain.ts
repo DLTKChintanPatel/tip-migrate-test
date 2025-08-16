@@ -5,7 +5,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
+import { GDispCodes } from '../../../common/dataservice/domain/gDispCodes.model';
 
 export type DispositionCodeDomainEventTypes = DomainEventTypes;
 

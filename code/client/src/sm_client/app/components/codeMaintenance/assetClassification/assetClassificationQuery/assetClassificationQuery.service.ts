@@ -1,6 +1,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { GtToolClassRequestDTO } from 'src/sm_client/app/common/dataservice/dto/GtToolClassRequestDTO.model';
+import { GtToolClassRequestDTO } from '../../../../common/dataservice/dto/GtToolClassRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({

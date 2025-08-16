@@ -3,8 +3,8 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { CriteriaStatusUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusUpdateRequestDTO.model';
-import { CriteriaStatusHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusHistRequestDTO.model';
+import { CriteriaStatusUpdateRequestDTO } from '../../../../common/dataservice/dto/criteriaStatusUpdateRequestDTO.model';
+import { CriteriaStatusHistRequestDTO } from '../../../../common/dataservice/dto/criteriaStatusHistRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

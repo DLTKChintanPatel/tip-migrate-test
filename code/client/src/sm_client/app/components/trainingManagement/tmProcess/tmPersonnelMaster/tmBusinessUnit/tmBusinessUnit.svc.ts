@@ -3,8 +3,8 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { WorkShiftListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workShiftListRequestDTO.model';
-import { TmPersonnelJobListDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelJobListDTO.model';
+import { WorkShiftListRequestDTO } from '../../../../../common/dataservice/dto/workShiftListRequestDTO.model';
+import { TmPersonnelJobListDTO } from '../../../../../common/dataservice/dto/tmPersonnelJobListDTO.model';
 
 @Injectable({
     providedIn: 'root',

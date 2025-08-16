@@ -1,13 +1,13 @@
 import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOSerialNumbersService } from "./woSerialNumbers.service";
 import  $log from 'hlog';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { SnTransCurr } from "src/sm_client/app/common/dataservice/domain/snTransCurr.model";
-import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/woSerialNumbersRequestDTO.model";
+import { SnTransCurr } from "../../../../common/dataservice/domain/snTransCurr.model";
+import { WoSerialNumbersRequestDTO } from "../../../../common/dataservice/dto/woSerialNumbersRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 @Component({

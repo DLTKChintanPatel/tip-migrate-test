@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { auditIdentificationState } from "./auditIdentification.state";
@@ -24,7 +24,7 @@ import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDri
 import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
 import { FormsModule } from "@angular/forms";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
-import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipTrimSpaceModule } from '../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 
 @NgModule({

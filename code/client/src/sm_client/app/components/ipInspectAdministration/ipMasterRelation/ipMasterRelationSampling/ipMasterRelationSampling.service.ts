@@ -2,10 +2,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
-import { IpSampLevelQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelQueryRequestDTO.model';
-import { IpSampLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
-import { OperationCodeQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationCodeQueryRequestDTO.model';
+import { FindPartNumberRequestDTO } from '../../../../common/dataservice/dto/findPartNumberRequestDTO.model';
+import { IpSampLevelQueryRequestDTO } from '../../../../common/dataservice/dto/ipSampLevelQueryRequestDTO.model';
+import { IpSampLevelSaveUpdateRequestDTO } from '../../../../common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
+import { OperationCodeQueryRequestDTO } from '../../../../common/dataservice/dto/operationCodeQueryRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 

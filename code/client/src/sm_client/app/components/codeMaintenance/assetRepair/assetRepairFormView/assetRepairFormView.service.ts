@@ -5,9 +5,9 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { AssetRepairRequestDTO } from '../../../../common/dataservice/dto/assetRepairRequestDTO.model';
-import { GtRepairCdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtRepairCdRequestDTO.model';
+import { GtRepairCdRequestDTO } from '../../../../common/dataservice/dto/gtRepairCdRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

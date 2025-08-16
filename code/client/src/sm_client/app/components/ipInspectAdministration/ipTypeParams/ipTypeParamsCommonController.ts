@@ -2,16 +2,16 @@
 'use strict';
 import lodash from 'lodash';
 import $log from 'hlog';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import BaseComponentController from '../../baseComponent.controller';
 import { IpTypeParamsDomain } from './ipTypeParams.domain';
 import { IpTypeParamsService } from './ipTypeParams.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { StateInfoService } from '../../../common/stateInfoService/stateInfoService.service';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
+import { LocalizationService } from '../../../common/localizationService/localizationService';
+import { LocalizationServiceType } from '../../../common/localizationService/localizationService.type';
 
 //Place any required functionality for ipTypeParams state in IpTypeParamsController, not here.
 export class IpTypeParamsCommonController extends BaseComponentController {

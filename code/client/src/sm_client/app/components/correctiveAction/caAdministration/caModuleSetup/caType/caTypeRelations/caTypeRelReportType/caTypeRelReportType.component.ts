@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../../sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
@@ -14,9 +14,9 @@ import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper
 import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
 import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
 import { CaTypeRelReportTypeService } from './caTypeRelReportType.service';
-import { CaTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/caTypeRptTypeRel.model';
-import { CaProcessReport } from 'src/sm_client/app/common/dataservice/domain/caProcessReport.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { CaTypeRptTypeRel } from '../../../../../../../common/dataservice/domain/caTypeRptTypeRel.model';
+import { CaProcessReport } from '../../../../../../../common/dataservice/domain/caProcessReport.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../common/enums-angular';
 
 @Component({
     selector: 'ca-type-rel-report-type',

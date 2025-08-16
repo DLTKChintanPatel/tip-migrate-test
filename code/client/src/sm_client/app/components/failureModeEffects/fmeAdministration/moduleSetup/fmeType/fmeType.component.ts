@@ -6,15 +6,15 @@ import { FmeTypeRequestDTO } from './../../../../../common/dataservice/dto/fmeTy
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { FmeTypeService } from './fmeType.service';
 import { TipSharedService } from './../../../../../sharedTools/tipSharedService.service';
-import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 import { FmeTypeDomain } from './fmeType.domain';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from '../../../../../utils/objectUtils';
 import { FmeTypeSaveOrUpdateRequestDTO } from './../../../../../common/dataservice/dto/fmeTypeSaveOrUpdateRequestDTO.model';
 import { FmeTypeCommonController } from './fmeTypeCommon.controller';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipAttachmentBarComponent } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { firstValueFrom } from '../../../../../utils/observableUtils';
+import { FmeType } from '../../../../../common/dataservice/domain/fmeType.model';
+import { getAdditionalDmWhereUsedData } from '../../../../../utils/tipUtils';
 
 @Component({
     selector: 'fme-type',

@@ -1,6 +1,6 @@
 'use strict';
 import { OnInit, OnDestroy, ViewChild, Component, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { CommonCalibrationCommonController } from '../commonCalibrationCommon.controller';
 import { CommonCalibrationDomain, CommonCalibrationDomainEventTypes } from '../commonCalibration.domain';
 import { CommonCalibrationService } from '../commonCalibration.svc';
@@ -10,7 +10,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
+import { GtCommCrit } from '../../../../common/dataservice/domain/gtCommCrit.model';
 
 @Component({
     selector: 'common-calibration-list',

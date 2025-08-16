@@ -5,11 +5,11 @@ import { Injectable } from "@angular/core";
 import { over } from "lodash";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { ExportTypeListResponseDTO } from "src/sm_client/app/common/dataservice/dto/exportTypeListResponseDTO.model";
-import { VersionInfoResponse } from "src/sm_client/app/common/dataservice/dto/versionInfoResponse.model";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { BaseDTO } from "../../../../../common/dataservice/dto/baseDTO.model";
+import { BaseRequestDTO } from "../../../../../common/dataservice/dto/baseRequestDTO.model";
+import { ExportTypeListResponseDTO } from "../../../../../common/dataservice/dto/exportTypeListResponseDTO.model";
+import { VersionInfoResponse } from "../../../../../common/dataservice/dto/versionInfoResponse.model";
 
 @Injectable({
     providedIn: 'root',

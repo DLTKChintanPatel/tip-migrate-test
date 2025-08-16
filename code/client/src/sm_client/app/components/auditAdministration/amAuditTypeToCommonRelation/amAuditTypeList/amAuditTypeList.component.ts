@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AmAuditTypeListService } from './amAuditTypeList.service';
 import {AmAuditTypeToCommonRelationDomain, AmAuditTypeToCommonRelationDomainEventTypes} from '../amAuditTypeToCommonRelation.domain';
@@ -13,7 +13,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
+import { AmType } from '../../../../common/dataservice/domain/amType.model';
 
 @Component({
 	selector: 'am-audit-type-to-common-relation-list',

@@ -1,9 +1,9 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GTaskPlanTemplateUpperResponseDTO } from "src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperResponseDTO.model";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { GTaskPlanTemplateUpperResponseDTO } from "../../../common/dataservice/dto/gTaskPlanTemplateUpperResponseDTO.model";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";

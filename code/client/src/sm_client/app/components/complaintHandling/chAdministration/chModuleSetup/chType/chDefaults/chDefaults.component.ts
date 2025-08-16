@@ -3,17 +3,17 @@
 import { ChDefaultsService } from './chDefaults.service';
 import { ChTypeDomain } from '../chType.domain';
 import { ChTypeService } from '../chType.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { SourceCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sourceCodeListRequestDTO.model';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../../../sharedTools/LazyLoadedChildHelper';
+import { SourceCodeListRequestDTO } from '../../../../../../common/dataservice/dto/sourceCodeListRequestDTO.model';
 import lodash from 'lodash';
-import { CustomerTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customerTypeListRequestDTO.model';
-import { EventLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventLocationListRequestDTO.model';
+import { CustomerTypeListRequestDTO } from '../../../../../../common/dataservice/dto/customerTypeListRequestDTO.model';
+import { EventLocationListRequestDTO } from '../../../../../../common/dataservice/dto/eventLocationListRequestDTO.model';
 
 @Component({
     selector: 'ch-defaults',

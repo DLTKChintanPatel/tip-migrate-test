@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, EventEmitter, Output } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcWorkDayListService } from './acWorkDayList.service';
 import {AcWorkDayDomain, AcWorkDayDomainEventTypes} from '../acWorkDay.domain';
@@ -14,10 +14,10 @@ import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/gene
 import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { DateRangeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dateRangeRequestDTO.model';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TempEmptyModel } from '../../../../../../common/dataservice/domain/tempEmptyModel.model';
+import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
+import { DateRangeRequestDTO } from '../../../../../../common/dataservice/dto/dateRangeRequestDTO.model';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 
 @Component({
 	selector: 'ac-work-day-list',

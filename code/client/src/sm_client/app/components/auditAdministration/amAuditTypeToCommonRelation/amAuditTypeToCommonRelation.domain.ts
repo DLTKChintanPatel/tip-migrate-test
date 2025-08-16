@@ -7,8 +7,8 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
-import { AmAuditToCrit } from 'src/sm_client/app/common/dataservice/domain/amAuditToCrit.model';
+import { AmType } from '../../../common/dataservice/domain/amType.model';
+import { AmAuditToCrit } from '../../../common/dataservice/domain/amAuditToCrit.model';
 
 export type AmAuditTypeToCommonRelationDomainEventTypes = DomainEventTypes;
 

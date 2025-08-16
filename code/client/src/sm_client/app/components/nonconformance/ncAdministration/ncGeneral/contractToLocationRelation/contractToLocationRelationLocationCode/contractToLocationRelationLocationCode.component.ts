@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ContractToLocationRelationLocationCodeService } from './contractToLocationRelationLocationCode.service';
@@ -18,8 +18,8 @@ import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ContractLocationRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/contractLocationRelSaveRequestDTO.model';
 import { ContractLocationRelDTO } from '../../../../../../common/dataservice/dto/contractLocationRelDTO.model';
-import { ContractLocationRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractLocationRelDeleteRequestDTO.model';
-import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
+import { ContractLocationRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/contractLocationRelDeleteRequestDTO.model';
+import { GLocationCodes } from '../../../../../../common/dataservice/domain/gLocationCodes.model';
 import { ContractToLocationRelationService } from '../contractToLocationRelation.service';
 
 interface LocationCodeToSave extends GLocationCodes {

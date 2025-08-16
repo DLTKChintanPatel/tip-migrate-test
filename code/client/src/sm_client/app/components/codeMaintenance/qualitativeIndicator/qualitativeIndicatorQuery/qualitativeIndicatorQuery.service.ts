@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {map} from "rxjs/operators";
-import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
+import { CodeRequestDTO } from '../../../../common/dataservice/dto/codeRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

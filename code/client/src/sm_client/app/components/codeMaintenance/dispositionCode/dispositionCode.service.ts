@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { DispositionCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dispositionCodeUpdateRequestDTO.model';
+import { DispositionCodeUpdateRequestDTO } from '../../../common/dataservice/dto/dispositionCodeUpdateRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 @Injectable({

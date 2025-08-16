@@ -4,14 +4,14 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { RiSpecificCriteriaListService } from './riSpecificCriteriaList.service';
 import {RiSpecificCriteriaDomain, RiSpecificCriteriaDomainEventTypes} from '../riSpecificCriteria.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/RiCriteria.model';
+import { RiCriteria } from '../../../../common/dataservice/domain/RiCriteria.model';
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { IpSpecificCriteriaRequestDTO } from '../../../../common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 
 @Component({
 	selector: 'specific-criteria-list',

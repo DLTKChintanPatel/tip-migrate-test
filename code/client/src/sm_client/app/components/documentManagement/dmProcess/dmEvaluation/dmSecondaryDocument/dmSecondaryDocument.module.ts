@@ -5,7 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { DmSecondaryDocumentComponent } from './dmSecondaryDocument.component';
 import { dmSecondaryDocumentState } from './dmSecondaryDocument.state';
-import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipDownloadFileModule } from "../../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
   imports: [

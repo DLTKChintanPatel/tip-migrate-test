@@ -5,23 +5,23 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { GtMasterCommonController } from '../gtMasterCommon.controller';
 import { GtMasterStandardToolNumberRelationService } from './gtMasterStandardToolNumberRelation.service';
 import { GtMasterDomain } from '../gtMaster.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GtMasterService } from '../gtMaster.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GtStdUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtStdUsedRequestDTO.model';
-import { GtStdUsedRequestListDTO } from 'src/sm_client/app/common/dataservice/dto/gtStdUsedRequestListDTO.model';
+import { GtStdUsedRequestDTO } from '../../../../common/dataservice/dto/gtStdUsedRequestDTO.model';
+import { GtStdUsedRequestListDTO } from '../../../../common/dataservice/dto/gtStdUsedRequestListDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtStdUsedResponeDTO } from './../../../../common/dataservice/dto/gtStdUsedResponeDTO.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
 
 export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     totalNumUses?: any;

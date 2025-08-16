@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import {AngularDataService} from '../../../../common/dataservice/angularDataService.service';
 import { CodeusageService } from './codeusage.service';
 import {RiParametersDomain} from '../riParameters.domain';

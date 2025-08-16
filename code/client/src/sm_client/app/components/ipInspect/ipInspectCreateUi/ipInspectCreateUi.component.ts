@@ -13,9 +13,9 @@ import {TipUiSortableOptions} from "../../tipBasicComponents/tip-ui-sortable/tip
 import {TipQaUiElement} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {TipZoomMemoFormComponent} from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
+import { firstValueFrom } from '../../../utils/observableUtils';
+import { CustomElementGetRequestDTO } from '../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { populateCustomerName } from '../../../utils/customerUtils';
 @Component({
     selector: 'ip-inspect-create-ui',
     templateUrl: './ipInspectCreateUi.html'

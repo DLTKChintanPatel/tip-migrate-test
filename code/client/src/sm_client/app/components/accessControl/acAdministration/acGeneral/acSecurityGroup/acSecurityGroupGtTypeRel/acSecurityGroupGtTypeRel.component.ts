@@ -19,10 +19,10 @@ import { GtTypeRequestDTO } from '../../../../../../common/dataservice/dto/gtTyp
 import { GtStockRoomRequestDTO } from '../../../../../../common/dataservice/dto/gtStockRoomRequestDTO.model';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { AcGtAccess } from '../../../../../../common/dataservice/domain/acGtAccess.model';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { firstValueFrom } from '../../../../../../utils/observableUtils';
 import { CellClickEvent } from 'devextreme/ui/data_grid';
-import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
-import { GtStockRoomResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtStockRoomResponseDTO.model';
+import { GtType } from '../../../../../../common/dataservice/domain/gtType.model';
+import { GtStockRoomResponseDTO } from '../../../../../../common/dataservice/dto/gtStockRoomResponseDTO.model';
 
 @Component({
     selector: 'ac-security-group-gt-type-rel',

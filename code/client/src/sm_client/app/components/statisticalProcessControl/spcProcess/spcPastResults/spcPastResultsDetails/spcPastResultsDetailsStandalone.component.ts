@@ -16,7 +16,7 @@ import { SpcPastResultsDetailsComponent } from './spcPastResultsDetails.componen
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 import { DxChartComponent } from 'devextreme-angular';
 import { SpcPastResultsCodeDomain } from './spcPastResultsStandalone.domain';
-import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty } from '../../../../../utils/objectUtils';
 
 @Component({
     selector: 'spc-past-results-details-standalone',

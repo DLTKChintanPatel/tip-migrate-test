@@ -3,9 +3,9 @@
 
 import { Component, Input } from "@angular/core";
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin.model";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { CaPwadmin } from "../../../../common/dataservice/domain/caPwadmin.model";
+import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { CorrectiveActionModuleService } from "./correctiveActionModule.service";
 
 export type caPwadminBooleanKeys = 'allowDocumentCreation' |

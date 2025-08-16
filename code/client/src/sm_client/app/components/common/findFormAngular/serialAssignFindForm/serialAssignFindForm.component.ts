@@ -9,7 +9,7 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../workOrderFindForm/workOrderFindForm.component';
-import { GSerialAssign } from 'src/sm_client/app/common/dataservice/domain/gSerialAssign.model';
+import { GSerialAssign } from '../../../../common/dataservice/domain/gSerialAssign.model';
 
 
 @Component({

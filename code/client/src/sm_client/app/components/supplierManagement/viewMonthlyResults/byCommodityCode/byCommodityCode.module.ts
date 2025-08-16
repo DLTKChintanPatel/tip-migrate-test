@@ -3,8 +3,8 @@ import { CommonModule } from "@angular/common";
 import { UIRouterModule } from "@uirouter/angular";
 import { byCommodityCodeState } from "./byCommodityCode.state";
 import { ByCommodityCode } from "./byCommodityCode.component";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { FormsModule } from "@angular/forms";
 
 

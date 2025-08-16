@@ -1,11 +1,11 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { NcTaskPlanTemplateNameDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanTemplateNameDeleteRequestDTO.model";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { NcTaskPlanTemplateNameDeleteRequestDTO } from "../../../../../common/dataservice/dto/ncTaskPlanTemplateNameDeleteRequestDTO.model";
+import BaseComponentController from "../../../../baseComponent.controller";
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { NcTaskPlanTemplateDomain } from "./ncTaskPlanTemplate.domain";
 import { NcTaskPlanTemplateService } from "./ncTaskPlanTemplate.service";
 

@@ -1,8 +1,8 @@
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
+import BaseComponentController from "../../baseComponent.controller";
+import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {
     TabInfo
-} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+} from "../genericCodeMaintenance/genericCodeMaintenance.types";
 import {CustomerMasterDomain} from "./customerMaster.domain";
 import {CustomerSitesRequestDTO} from "../../../common/dataservice/dto/customerSitesRequestDTO.model";
 import {map} from "rxjs/operators";

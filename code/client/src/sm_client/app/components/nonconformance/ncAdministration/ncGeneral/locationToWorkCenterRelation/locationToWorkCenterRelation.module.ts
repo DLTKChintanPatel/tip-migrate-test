@@ -6,9 +6,9 @@ import { LocationToWorkCenterRelationComponent } from "./locationToWorkCenterRel
 import { LocationToWorkCenterRelationQueryModule } from "./locationToWorkCenterRelationQuery/locationToWorkCenterRelationQuery.module";
 import { LocationToWorkCenterRelationListModule } from "./locationToWorkCenterRelationList/locationToWorkCenterRelationList.module";
 import { LocationToWorkCenterRelationResultModule } from "./locationToWorkCenterRelationResult/locationToWorkCenterRelationResult.module";
-import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 
 @NgModule({
   imports: [

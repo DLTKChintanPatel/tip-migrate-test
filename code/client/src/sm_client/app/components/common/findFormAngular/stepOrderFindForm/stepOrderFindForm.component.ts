@@ -8,7 +8,7 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { GetGWorkOrderOperationStepsListRequestDTO } from '../../../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model';
-import { FindFormGWorkOrderOperationStepsDTO } from 'src/sm_client/app/common/dataservice/dto/findFormGWorkOrderOperationStepsDTO.model';
+import { FindFormGWorkOrderOperationStepsDTO } from '../../../../common/dataservice/dto/findFormGWorkOrderOperationStepsDTO.model';
 
 @Component({
   selector: 'tip-step-order-find-form',

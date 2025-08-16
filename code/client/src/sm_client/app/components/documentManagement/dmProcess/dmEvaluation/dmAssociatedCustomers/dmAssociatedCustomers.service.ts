@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
+import { RelationTabServiceInterface } from '../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
 import { DmProcessDomain } from '../../dmProcess.domain';
 import lodash from "lodash";
-import { GDmCustomerRelRequestDTO } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRelRequestDTO.model';
-import { GDmCustomerRel } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRel.model';
+import { GDmCustomerRelRequestDTO } from '../../../../../common/dataservice/domain/gDmCustomerRelRequestDTO.model';
+import { GDmCustomerRel } from '../../../../../common/dataservice/domain/gDmCustomerRel.model';
 
 @Injectable({
     providedIn: 'root',

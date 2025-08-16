@@ -4,8 +4,8 @@ import { TipAttachmentBarComponent } from '../components/tipBasicComponents/tip-
 import { TipQaUiComponent } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipQaUiElement, TipQaUiElementId } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty } from './objectUtils';
+import { isNullOrUndefined } from './objectUtils';
 import clone from 'clone';
 
 class UiLayoutUtils {

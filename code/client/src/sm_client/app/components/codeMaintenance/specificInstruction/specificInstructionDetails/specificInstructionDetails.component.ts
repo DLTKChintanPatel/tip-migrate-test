@@ -7,7 +7,7 @@ import { SpecificInstructionDetailsService } from './specificInstructionDetails.
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PartitionedHtmlStringsAndSpanIds, SpecificInstructionDomain } from '../specificInstruction.domain';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { StateOrName, UIRouter } from '@uirouter/core';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -28,12 +28,12 @@ import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attac
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
-import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from '../../../../utils/tipUtils';
 import { EditorComponent } from '@tinymce/tinymce-angular';
-import { getDefaultTinyMCEEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultTinyMCEEditorConfig } from '../../../../utils/dxUtils/dxHtmlUtils';
 import { DomSanitizer } from '@angular/platform-browser';
 import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecution.types';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NotificationService } from '../../../../common/notification/notification.service';
 
 @Component({
 	selector: 'specific-instruction-details',

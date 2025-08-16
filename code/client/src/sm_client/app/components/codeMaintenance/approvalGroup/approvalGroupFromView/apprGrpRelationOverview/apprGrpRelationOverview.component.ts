@@ -1,15 +1,15 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipGridConfig } from "../../../../tipBasicComponents/grid/grid.types";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { ApprovalGroupDomain } from "../../approvalGroup.domain";
 import { ApprovalGroupService } from "../../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../../approvalGroupCommon.controller";
 import { ApprGrpRelationOverviewService } from "./apprGrpRelationOverview.service";
 import $log from 'hlog';
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { ApprGroupsOverviewDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsOverviewDTO.model";
-import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
+import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from "../../../../tipBasicComponents/grid/gridHelper.util";
+import { ApprGroupsOverviewDTO } from "../../../../../common/dataservice/dto/apprGroupsOverviewDTO.model";
+import { ApprGroupsRequestDTO } from "../../../../../common/dataservice/dto/apprGroupsRequestDTO.model";
 
 
 @Component({

@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { QueryRequestDTO } from "../../../common/dataservice/dto/queryRequestDTO.model";
+import { NotificationService } from "../../../common/notification/notification.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -17,8 +17,8 @@ import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
 import $log from 'hlog';
 import { RskListService } from "./rskList.svc";
-import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
-import { storeState } from "src/sm_client/app/utils/tipUtils";
+import { RskListResultDTO } from "../../../common/dataservice/dto/rskListResultDTO.model";
+import { storeState } from "../../../utils/tipUtils";
 
 
 export interface RskProcessQueryParams extends QueryRequestDTO {

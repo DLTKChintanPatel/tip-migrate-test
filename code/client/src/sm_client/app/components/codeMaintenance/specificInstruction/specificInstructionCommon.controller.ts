@@ -11,8 +11,8 @@ import { isNullOrEmpty, isNullOrUndefined} from "../../../utils/objectUtils";
 import { map } from "rxjs/operators";
 import { SpecificInstructionListService } from "./specificInstructionList/specificInstructionList.service";
 import DataSource from "devextreme/data/data_source";
-import { SnSpecInstructions } from "src/sm_client/app/common/dataservice/domain/snSpecInstructions.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { SnSpecInstructions } from "../../../common/dataservice/domain/snSpecInstructions.model";
+import { NotificationService } from "../../../common/notification/notification.service";
 
 export class SpecificInstructionCommonController extends BaseComponentController {
 

@@ -1,16 +1,16 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CmTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTaskPlanListRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { CmTaskPlanListRequestDTO } from '../../../common/dataservice/dto/cmTaskPlanListRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { GTaskCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model';
-import { GTaskPLanTemplateListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
-import { CmTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTaskPlanSaveRequestDTO.model';
-import { CmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model';
-import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
+import { GTaskCodeRequestDTO } from '../../../common/dataservice/dto/gTaskCodeReqeustDTO.model';
+import { GTaskPLanTemplateListRequestDTO } from '../../../common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { NcBaseDTO } from '../../../common/dataservice/dto/ncBaseDTO.model';
+import { CmTaskPlanSaveRequestDTO } from '../../../common/dataservice/dto/cmTaskPlanSaveRequestDTO.model';
+import { CmTypeRequestDTO } from '../../../common/dataservice/dto/cmTypeRequestDTO.model';
+import { viewMoreViewLessFeature } from '../../../utils/tipUtils';
 import { CmTaskPlanComponent } from './cmTaskPlan.component';
 
 @Injectable({

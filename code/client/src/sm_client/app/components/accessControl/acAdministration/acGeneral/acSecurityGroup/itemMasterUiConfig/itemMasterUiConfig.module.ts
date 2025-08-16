@@ -6,7 +6,7 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
-import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
+import { LanguageOptionsModule } from '../../../../../common/languageOptionsAngular/languageOptions.module';
 import { ItemMasterUiConfigPartNumberModule } from "./itemMasterUiConfigPartNumber/itemMasterUiConfigPartNumber.module";
 import { ItemMasterUiConfigQueryModule } from "./itemMasterUiConfigQuery/itemMasterUiConfigQuery.module";
 import { itemMasterUiConfigState } from "./itemMasterUiConfig.state";

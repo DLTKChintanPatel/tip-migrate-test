@@ -1,5 +1,5 @@
 import { Ng2StateDeclaration } from "@uirouter/angular";
-import { NcDispositionComponent } from 'src/sm_client/app/components/nonconformance/ncDisposition/ncDisposition.component';
+import { NcDispositionComponent } from '../../../../ncDisposition/ncDisposition.component';
 
 export const ncTypeSetupUiConfigDispositionState: Ng2StateDeclaration = { 
   name: "app.nctypesetup.nctypesetupuiconfig.disposition",

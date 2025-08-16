@@ -5,8 +5,8 @@ import { UIRouterModule } from "@uirouter/angular";
 import { DxTextBoxModule } from "devextreme-angular";
 import { CmTypeRelTaskPlanTemplateComponent } from './cmTypeRelTaskPlanTemplate.component';
 import { cmTypeRelTaskPlanTemplateState } from './cmTypeRelTaskPlanTemplate.state';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { TaskPlanTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.module";
+import { GridModule } from '../../../../../../tipBasicComponents/grid/grid.module';
+import { TaskPlanTemplateFindFormModule } from "../../../../../../common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.module";
 
 @NgModule({
   imports: [

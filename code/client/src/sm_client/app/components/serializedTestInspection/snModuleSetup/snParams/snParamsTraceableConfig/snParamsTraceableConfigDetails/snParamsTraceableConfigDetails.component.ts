@@ -1,16 +1,16 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import { BasicDropdownElement } from "../../../../../../types/tipBasicTypes";
+import { LazyLoadedChildHelper } from "../../../../../../sharedTools/LazyLoadedChildHelper";
 import { SnParamsTraceableConfigDetailsService } from "./snParamsTraceableConfigDetails.service";
 import { SnParamsDomain } from "../../snParams.domain";
 import { SnParamsService } from "../../snParams.service";
 import { SnParamsCommonController } from "../../snParamsCommon.controller";
-import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { OperationFindFormComponent, OperationFindFormEvent } from "../../../../../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 
 @Component({
 	selector: 'sn-params-traceable-config-details',

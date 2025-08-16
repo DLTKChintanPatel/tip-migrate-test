@@ -5,11 +5,11 @@ import { SnParamsTraceableConfigReportService } from './snParamsTraceableConfigR
 import { SnParamsDomain } from '../../snParams.domain';
 import { SnParamsService } from '../../snParams.service';
 import { SnParamsCommonController } from "../../snParamsCommon.controller";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 
 @Component({
 	selector: 'sn-params-traceable-config-report',

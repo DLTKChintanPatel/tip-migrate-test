@@ -2,17 +2,17 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { RskProcessReportListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskProcessReportListResponseDTO.model';
-import { RskProcessReportTypeRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskProcessReportTypeRelListRequestDTO.model';
-import { RskProcessReportTypeRelListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskProcessReportTypeRelListResponseDTO.model';
-import { RskTypeRelProcessReportTypeDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeRelProcessReportTypeDeleteRequestDTO.model';
-import { RskTypeRelProcessReportTypeSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeRelProcessReportTypeSaveUpdateRequestDTO.model';
-import { RskTypeRelProcessReportTypeSaveUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeRelProcessReportTypeSaveUpdateResponseDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../../../common/dataservice/angularDataService.service';
+import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
+import { BaseDTO } from '../../../../../../../common/dataservice/dto/baseDTO.model';
+import { BaseRequestDTO } from '../../../../../../../common/dataservice/dto/baseRequestDTO.model';
+import { RskProcessReportListResponseDTO } from '../../../../../../../common/dataservice/dto/rskProcessReportListResponseDTO.model';
+import { RskProcessReportTypeRelListRequestDTO } from '../../../../../../../common/dataservice/dto/rskProcessReportTypeRelListRequestDTO.model';
+import { RskProcessReportTypeRelListResponseDTO } from '../../../../../../../common/dataservice/dto/rskProcessReportTypeRelListResponseDTO.model';
+import { RskTypeRelProcessReportTypeDeleteRequestDTO } from '../../../../../../../common/dataservice/dto/rskTypeRelProcessReportTypeDeleteRequestDTO.model';
+import { RskTypeRelProcessReportTypeSaveUpdateRequestDTO } from '../../../../../../../common/dataservice/dto/rskTypeRelProcessReportTypeSaveUpdateRequestDTO.model';
+import { RskTypeRelProcessReportTypeSaveUpdateResponseDTO } from '../../../../../../../common/dataservice/dto/rskTypeRelProcessReportTypeSaveUpdateResponseDTO.model';
+import { TipGridColumn } from '../../../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

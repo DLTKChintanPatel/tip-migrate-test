@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
-import { TCMInventoryMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryMassUpdateRequestDTO.model";
+import { TCMInventoryMassUpdateRequestDTO } from '../../../../common/dataservice/dto/tCMInventoryMassUpdateRequestDTO.model';
 import { Observable } from "rxjs";
-import { TCMInventoryMassUpdateResponseDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryMassUpdateResponseDTO.model";
-import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
+import { TCMInventoryMassUpdateResponseDTO } from '../../../../common/dataservice/dto/tCMInventoryMassUpdateResponseDTO.model';
+import { ModuleSetupRequestDTO } from '../../../../common/dataservice/dto/moduleSetupRequestDTO.model';
 
 @Injectable({
     providedIn: 'root'

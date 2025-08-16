@@ -4,16 +4,16 @@ import $log from 'hlog';
 import { BusinessUnitDTOExt, BusinessUnitSetupDomain } from "./businessUnitSetup.domain";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { dateToFrmtDate } from "../../../utils/dateUtils";
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { SaveOrUpdateBusinessUnitRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
-import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
-import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
-import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
+import { BaseRequestDTO } from "../../../common/dataservice/dto/baseRequestDTO.model";
+import { SaveOrUpdateBusinessUnitRequestDTO } from "../../../common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
+import { GtType } from "../../../common/dataservice/domain/gtType.model";
+import { BusinessUnitDTO } from "../../../common/dataservice/dto/businessUnitDTO.model";
+import { isNullOrEmptyZeroAsNotNull } from '../../../utils/objectUtils';
 
 
 export class BusinessUnitSetupCommonController extends BaseComponentController {

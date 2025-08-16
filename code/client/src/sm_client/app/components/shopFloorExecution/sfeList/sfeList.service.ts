@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import lodash from "lodash";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
-import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
-import { TestInspectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model";
-import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { CustomElementSaveRequestDto } from "../../../common/dataservice/dto/customElementSaveRequestDto.model";
+import { ModuleSetupRequestDTO } from "../../../common/dataservice/dto/moduleSetupRequestDTO.model";
+import { TestInspectListRequestDTO } from "../../../common/dataservice/dto/testInspectListRequestDTO.model";
+import { UpdateWorkOrderOperationStepsRequestDTO } from "../../../common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 

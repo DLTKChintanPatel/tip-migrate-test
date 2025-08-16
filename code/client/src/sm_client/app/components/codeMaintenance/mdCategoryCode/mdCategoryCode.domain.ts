@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import { GCategory } from 'src/sm_client/app/common/dataservice/domain/GCategory.model';
+import { GCategory } from '../../../common/dataservice/domain/GCategory.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 export type MDCategoryCodeDomainEventTypes = 'CREATE_RECORD' |

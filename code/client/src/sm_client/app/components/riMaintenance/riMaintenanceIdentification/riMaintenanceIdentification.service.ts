@@ -3,16 +3,16 @@
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { FindFormPartCriticalityRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPartCriticalityRequestDTO.model";
-import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
-import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model";
-import { RITransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model";
-import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { FindFormPartCriticalityRequestDTO } from "../../../common/dataservice/dto/findFormPartCriticalityRequestDTO.model";
+import { FindFormProjectListRequestDTO } from "../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { ItemMasterRequestDTO } from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
+import { RIIdentificationRequestDTO } from "../../../common/dataservice/dto/rIIdentificationRequestDTO.model";
+import { RITransactListRequestDTO } from "../../../common/dataservice/dto/rITransactListRequestDTO.model";
+import { SupplierNameRequestDTO } from "../../../common/dataservice/dto/supplierNameRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
-import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
+import { LocationCodeListRequestDTO } from "../../../common/dataservice/dto/locationCodeListRequestDTO.model";
+import { PartNumberRequestDTO } from "../../../common/dataservice/dto/partNumberRequestDTO.model";
 @Injectable({
     providedIn: 'root',
   })

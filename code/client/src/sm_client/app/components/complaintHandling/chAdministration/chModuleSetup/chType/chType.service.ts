@@ -4,12 +4,12 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
-import { ChTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chTypeListRequestDTO.model";
-import { ChTypeListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chTypeListResponseDTO.model";
-import { ChTypeSaveUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/chTypeSaveUpdateRequestDTO.model";
-import { ChTypeSaveUpdateResponseDTO } from "src/sm_client/app/common/dataservice/dto/chTypeSaveUpdateResponseDTO.model";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { BaseDTO } from "../../../../../common/dataservice/dto/baseDTO.model";
+import { ChTypeListRequestDTO } from "../../../../../common/dataservice/dto/chTypeListRequestDTO.model";
+import { ChTypeListResponseDTO } from "../../../../../common/dataservice/dto/chTypeListResponseDTO.model";
+import { ChTypeSaveUpdateRequestDTO } from "../../../../../common/dataservice/dto/chTypeSaveUpdateRequestDTO.model";
+import { ChTypeSaveUpdateResponseDTO } from "../../../../../common/dataservice/dto/chTypeSaveUpdateResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',

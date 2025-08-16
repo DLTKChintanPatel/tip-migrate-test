@@ -2,17 +2,17 @@
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SpecificCriteriaUsageService } from './specificCriteriaUsage.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { SpecificCriteriaDomain } from '../specificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
+import { IpCriteria } from '../../../../common/dataservice/domain/ipCriteria.model';
 import lodash from 'lodash';
-import { CriteriaUsageListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaUsageListRequestDTO.model';
-import { CriteriaUsageDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaUsageDTO.model';
+import { CriteriaUsageListRequestDTO } from '../../../../common/dataservice/dto/criteriaUsageListRequestDTO.model';
+import { CriteriaUsageDTO } from '../../../../common/dataservice/dto/criteriaUsageDTO.model';
 
 @Component({
 	selector: 'specific-criteria-usage',

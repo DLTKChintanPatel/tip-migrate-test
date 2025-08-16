@@ -5,7 +5,7 @@ import $log from 'hlog';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { Injectable } from '@angular/core';
-import { SpcMachines } from 'src/sm_client/app/common/dataservice/domain/spcMachines.model';
+import { SpcMachines } from '../../../common/dataservice/domain/spcMachines.model';
 
 
 const AP = new WeakMap();

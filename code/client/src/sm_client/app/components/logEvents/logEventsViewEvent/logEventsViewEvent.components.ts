@@ -19,12 +19,12 @@ import { SerialAssignFindFormComponent } from "../../common/findFormAngular/seri
 import {
     dateToFrmtDateDetailedWithoutAmPm,
     frmtDateToDate
-} from "src/sm_client/app/utils/dateUtils";
+} from "../../../utils/dateUtils";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal, hideModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 import {LogEventsCommonController} from "../logEventsCommon.controller";
 import {SnEvent} from "../../../common/dataservice/domain/snEvent.model";
 import {

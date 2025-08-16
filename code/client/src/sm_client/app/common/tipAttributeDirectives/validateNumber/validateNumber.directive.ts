@@ -1,6 +1,6 @@
 import { Directive, ElementRef, HostListener, Input } from "@angular/core";
-import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
+import MessageDialogBoxService from "../../../components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "../../dataservice/angularDataService.service";
 
 @Directive({

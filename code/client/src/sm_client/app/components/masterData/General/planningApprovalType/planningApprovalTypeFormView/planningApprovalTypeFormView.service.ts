@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { DeleteGPlanApprTypeApprGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/deleteGPlanApprTypeApprGrpRequestDTO.model";
-import { GPlanApprTypeApprGrpListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gPlanApprTypeApprGrpListRequestDTO.model";
-import { SaveUpdateGPlanApprTypeApprGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveUpdateGPlanApprTypeApprGrpRequestDTO.model";
-import { SaveUpdateGPlanningApprovalTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveUpdateGPlanningApprovalTypeRequestDTO.model";
-import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { DeleteGPlanApprTypeApprGrpRequestDTO } from "../../../../../common/dataservice/dto/deleteGPlanApprTypeApprGrpRequestDTO.model";
+import { GPlanApprTypeApprGrpListRequestDTO } from "../../../../../common/dataservice/dto/gPlanApprTypeApprGrpListRequestDTO.model";
+import { SaveUpdateGPlanApprTypeApprGrpRequestDTO } from "../../../../../common/dataservice/dto/saveUpdateGPlanApprTypeApprGrpRequestDTO.model";
+import { SaveUpdateGPlanningApprovalTypeRequestDTO } from "../../../../../common/dataservice/dto/saveUpdateGPlanningApprovalTypeRequestDTO.model";
+import { TipGridColumn } from "../../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: "root"

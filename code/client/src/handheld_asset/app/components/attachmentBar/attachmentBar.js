@@ -12,12 +12,13 @@ import * as dx from 'DevExpress';
 //import base64js from 'npm:base64-js@1.0.4/lib/b64.js';
 import RestServiceProvider from '../../common/dataservice/restServiceProvider';
 
-let attachmentBarModule = angular.module('attachmentBar', ['ui.router', 'ui.bootstrap', 'dmtemplatefindform']);
+let attachmentBarModule = angular.module('attachmentBar', ['ui.router', 'dmtemplatefindform']);
     
-attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $filter, $uibModal, $timeout, restService, $log) {
+attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $filter, $timeout, restService, $log) {
     var API_BASE_URL = restService.getUrl();
     var thisScope = $scope;
     thisScope.attachments = [];
+    thisScope.listMenuStatus = {isopen: false};
     
     thisScope.hasAttachments = false;
     
@@ -60,32 +61,47 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
     }
     
     var showModal = function(modalSettings) {
-        var modalController = function (thisScope, $uibModalInstance) {
-            thisScope.modalHeader = modalSettings.modalHeader;
-            thisScope.modalMessage = modalSettings.modalMessage;
-            thisScope.canShowCancel = modalSettings.canShowCancel;
-            thisScope.modalOkText = modalSettings.modalOkText;
-            thisScope.modalCancelText = modalSettings.modalCancelText;
+        return new Promise(function(resolve, reject) {
+            var modalId = 'modal-' + Date.now();
+            var modalHtml = '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog">' +
+                '<div class="modal-dialog modal-sm" role="document">' +
+                '<div class="modal-content">' +
+                '<div class="modal-header">' +
+                '<h4 class="modal-title">' + modalSettings.modalHeader + '</h4>' +
+                '</div>' +
+                '<div class="modal-body">' + modalSettings.modalMessage + '</div>' +
+                '<div class="modal-footer">' +
+                '<button type="button" class="btn btn-primary modal-ok">' + modalSettings.modalOkText + '</button>' +
+                (modalSettings.canShowCancel ? '<button type="button" class="btn btn-default modal-cancel">' + modalSettings.modalCancelText + '</button>' : '') +
+                '</div>' +
+                '</div>' +
+                '</div>' +
+                '</div>';
             
-            thisScope.ok = function() {
-                $uibModalInstance.close('ok');
-            };
-
-            thisScope.cancel = function() {
-                $uibModalInstance.dismiss('cancel');
-            };
-        };
-        
-        modalController.$inject = ['$scope', '$uibModalInstance'];        
-        
-        return $uibModal.open({
-            animation: true,
-            templateUrl: 'modalMessage.html',
-            controller: modalController,
-            size: 'sm',
-            backdrop: 'static'
+            $('body').append(modalHtml);
+            var modal = $('#' + modalId);
+            
+            modal.find('.modal-ok').on('click', function() {
+                modal.modal('hide');
+                resolve('ok');
+            });
+            
+            if (modalSettings.canShowCancel) {
+                modal.find('.modal-cancel').on('click', function() {
+                    modal.modal('hide');
+                    resolve('cancel');
+                });
+            }
+            
+            modal.on('hidden.bs.modal', function() {
+                modal.remove();
+            });
+            
+            modal.modal({
+                backdrop: 'static',
+                keyboard: true
+            });
         });
-        
     }
 
     thisScope.canDoUpload = false;

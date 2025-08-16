@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
+import { EventQueueService } from "../../../../../appEvent/event.queue.service";
+import { AgentInfoDTO } from "../../../../../common/dataservice/dto/agentInfoDTO.model";
 
 type EventType = "INITIALIZE_LETTER_DISTRIBUTION_CRON" | "SAVE_LETTER_DISTRIBUTION_CHANGES" | "CANCEL_LETTER_DISTRIBUTION_CHANGES";
 

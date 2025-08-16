@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {TmSkillLevelService} from './tmSkillLevel.service';
@@ -10,12 +10,12 @@ import { DeleteOrReactivateEventPayload, TmSkillLevelCommonController } from './
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS, GRID_CONTAINERS_GENERIC_NAMES, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { FindFormSkillLevelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model';
-import { SkillLevelHistoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelHistoryResponseDTO.model';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { FindFormSkillLevelRequestDTO } from '../../../../common/dataservice/dto/findFormSkillLevelRequestDTO.model';
+import { SkillLevelHistoryResponseDTO } from '../../../../common/dataservice/dto/skillLevelHistoryResponseDTO.model';
+import { showModal } from '../../../../utils/htmlComponentUtils';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GInspSkillLevelAudit } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevelAudit.model';
+import { GInspSkillLevelAudit } from '../../../../common/dataservice/domain/gInspSkillLevelAudit.model';
 import $log from 'hlog';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';

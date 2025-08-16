@@ -11,7 +11,7 @@ import { GSubscriptionIdent } from '../../../../common/dataservice/domain/gSubsc
 import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAttachment/findFormTextAttachment.utils';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Properties } from "devextreme/ui/html_editor";
-import { TaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/dto/taskPlanTemplateLowerDTO.model';
+import { TaskPlanTemplateLowerDTO } from '../../../../common/dataservice/dto/taskPlanTemplateLowerDTO.model';
 
 @Component({
   selector: 'tip-nc-task-code-find-form',

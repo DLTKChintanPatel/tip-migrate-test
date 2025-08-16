@@ -1,7 +1,7 @@
 import { Injectable, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipHelpModalService } from 'src/sm_client/app/components/common/modalHelpDocAngular/tipHelpModal.service';
+import { AngularDataService } from '../common/dataservice/angularDataService.service';
+import { TipHelpModalService } from '../components/common/modalHelpDocAngular/tipHelpModal.service';
 import { StateInfoService } from '../common/stateInfoService/stateInfoService.service';
 import MessageDialogBoxService from '../components/messageDialogBox/messageDialogBox.service';
 import { AppDomain } from '../app.domain';

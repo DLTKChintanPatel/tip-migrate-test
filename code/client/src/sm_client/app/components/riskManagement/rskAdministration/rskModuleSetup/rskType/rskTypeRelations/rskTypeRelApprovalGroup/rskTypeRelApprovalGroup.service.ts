@@ -2,14 +2,14 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
-import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model';
-import { RskTypeApprGroupRelListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeApprGroupRelListResponseDTO.model';
-import { RskTypeApprGroupRelUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeApprGroupRelUpdateSaveRequestDTO.model';
-import { RskTypeApprGroupRelUpdateSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeApprGroupRelUpdateSaveResponseDTO.model';
-import { RskTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from '../../../../../../../common/dataservice/angularDataService.service';
+import { RelationTabServiceInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTabService.interface';
+import { BaseDTO } from '../../../../../../../common/dataservice/dto/baseDTO.model';
+import { RskTypeApprGroupRelListResponseDTO } from '../../../../../../../common/dataservice/dto/rskTypeApprGroupRelListResponseDTO.model';
+import { RskTypeApprGroupRelUpdateSaveRequestDTO } from '../../../../../../../common/dataservice/dto/rskTypeApprGroupRelUpdateSaveRequestDTO.model';
+import { RskTypeApprGroupRelUpdateSaveResponseDTO } from '../../../../../../../common/dataservice/dto/rskTypeApprGroupRelUpdateSaveResponseDTO.model';
+import { RskTypeRequestDTO } from '../../../../../../../common/dataservice/dto/rskTypeRequestDTO.model';
+import { TipGridColumn } from '../../../../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

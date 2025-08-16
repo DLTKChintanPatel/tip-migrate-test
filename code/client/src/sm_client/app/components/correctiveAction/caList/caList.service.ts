@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
+import { MassRecordLockRequestDTO } from "../../../common/dataservice/dto/massRecordLockRequestDTO.model";
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { CorrectiveActionRequestDTO } from "../../../common/dataservice/dto/correctiveActionRequestDTO.model";
 

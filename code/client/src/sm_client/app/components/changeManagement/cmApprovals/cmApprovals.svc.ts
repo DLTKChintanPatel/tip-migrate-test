@@ -2,19 +2,19 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
-import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
-import { ValidateApprovedGrpResponseDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpResponseDTO.model';
-import { CmApprovalCommentsAttachRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalCommentsAttachRequestDTO.model';
-import { CmApprovalCommentsAttachResponseDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalCommentsAttachResponseDTO.model';
-import { CmApprovalsCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalsCreateOrUpdateRequestDTO.model';
-import { CmApprovalsCreateOrUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalsCreateOrUpdateResponseDTO.model';
-import { CmApprovalsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalsListRequestDTO.model';
-import { CmApprovalsListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalsListResponseDTO.model';
-import { CmApprovalsListSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmApprovalsListSaveRequestDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from '../../../common/dataservice/dto/memoResponseDTO.model';
+import { ValidateApprovedGrpRequestDTO } from '../../../common/dataservice/dto/validateApprovedGrpRequestDTO.model';
+import { ValidateApprovedGrpResponseDTO } from '../../../common/dataservice/dto/validateApprovedGrpResponseDTO.model';
+import { CmApprovalCommentsAttachRequestDTO } from '../../../common/dataservice/dto/cmApprovalCommentsAttachRequestDTO.model';
+import { CmApprovalCommentsAttachResponseDTO } from '../../../common/dataservice/dto/cmApprovalCommentsAttachResponseDTO.model';
+import { CmApprovalsCreateOrUpdateRequestDTO } from '../../../common/dataservice/dto/cmApprovalsCreateOrUpdateRequestDTO.model';
+import { CmApprovalsCreateOrUpdateResponseDTO } from '../../../common/dataservice/dto/cmApprovalsCreateOrUpdateResponseDTO.model';
+import { CmApprovalsListRequestDTO } from '../../../common/dataservice/dto/cmApprovalsListRequestDTO.model';
+import { CmApprovalsListResponseDTO } from '../../../common/dataservice/dto/cmApprovalsListResponseDTO.model';
+import { CmApprovalsListSaveRequestDTO } from '../../../common/dataservice/dto/cmApprovalsListSaveRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

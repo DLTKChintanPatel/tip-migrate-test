@@ -4,8 +4,8 @@ import { contractToProgramRelationProgramCodeState } from './contractToProgramRe
 import { ContractToProgramRelationProgramCode } from './contractToProgramRelationProgramCode.component';
 import { DxTextBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { ProgramFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module';
+import { GridModule } from '../../../../../tipBasicComponents/grid/grid.module';
+import { ProgramFindFormModule } from '../../../../../common/findFormAngular/programFindForm/programFindForm.module';
 
 @NgModule({
   imports: [

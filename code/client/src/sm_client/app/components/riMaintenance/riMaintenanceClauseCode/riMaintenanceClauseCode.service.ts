@@ -3,9 +3,9 @@
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CommCodeClauseCodeRelationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationListRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { CommCodeClauseCodeRelationListRequestDTO } from '../../../common/dataservice/dto/commCodeClauseCodeRelationListRequestDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })

@@ -3,10 +3,10 @@
 
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { MemoRequestDTO } from "../../../../../../common/dataservice/dto/memoRequestDTO.model";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import { CmTypeDomain } from "../cmType.domain";
 import { CmTypeService } from "../cmType.svc";
 import { CmTypeCommonController } from "../cmTypeCommon.controller";

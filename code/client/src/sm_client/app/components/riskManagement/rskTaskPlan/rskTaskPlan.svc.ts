@@ -1,24 +1,24 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
-import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
-import { RskTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanListRequestDTO.model';
-import { RskTaskPlanListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanListResponseDTO.model';
-import { ValidationAssignToDataResponseDTO } from 'src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model';
-import { DmTaskCodeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/dmTaskCodeResponseDTO.model';
-import { GTaskCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model';
-import { GTaskPLanTemplateListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model';
-import { GTaskPlanTemplatesResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplatesResponseDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
-import { RskTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanSaveRequestDTO.model';
+import { NcBaseDTO } from '../../../common/dataservice/dto/ncBaseDTO.model';
+import { RskTaskPlanListRequestDTO } from '../../../common/dataservice/dto/rskTaskPlanListRequestDTO.model';
+import { RskTaskPlanListResponseDTO } from '../../../common/dataservice/dto/rskTaskPlanListResponseDTO.model';
+import { ValidationAssignToDataResponseDTO } from '../../../common/dataservice/dto/validationAssignToDataResponseDTO.model';
+import { DmTaskCodeResponseDTO } from '../../../common/dataservice/dto/dmTaskCodeResponseDTO.model';
+import { GTaskCodeRequestDTO } from '../../../common/dataservice/dto/gTaskCodeReqeustDTO.model';
+import { GTaskPLanTemplateListRequestDTO } from '../../../common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model';
+import { GTaskPlanTemplatesResponseDTO } from '../../../common/dataservice/dto/gTaskPlanTemplatesResponseDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from '../../../common/dataservice/dto/memoResponseDTO.model';
+import { RskTaskPlanSaveRequestDTO } from '../../../common/dataservice/dto/rskTaskPlanSaveRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { RskTaskPlanComponent } from './rskTaskPlan.component';
-import { FmeSaveMemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoResponseDTO.model';
-import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model';
-import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
+import { FmeSaveMemoResponseDTO } from '../../../common/dataservice/dto/fmeSaveMemoResponseDTO.model';
+import { FmeSaveMemoRequestDTO } from '../../../common/dataservice/dto/fmeSaveMemoRequestDTO.model';
+import { viewMoreViewLessFeature } from '../../../utils/tipUtils';
 
 @Injectable({
     providedIn: 'root',

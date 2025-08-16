@@ -1,9 +1,9 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipTrimSpaceModule } from '../../../../common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AmLoginIdRelationModule } from "./amLoginIdRelation/amLoginIdRelation.module";
 import { ApprGrpRelationOverviewModule } from "./apprGrpRelationOverview/apprGrpRelationOverview.module";
 import { ApprovalGroupFormViewComponent } from "./approvalGroupFormView.component";

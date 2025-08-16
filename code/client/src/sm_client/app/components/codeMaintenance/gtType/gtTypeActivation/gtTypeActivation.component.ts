@@ -1,15 +1,15 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { GtTypeCommonController } from "../gtTypeCommon.controller";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { GtTypeDomain } from "../gtType.domain";
 import { GtTypeActivationService } from "./gtTypeActivation.service";
 import { frequencyTypeList } from "../../../common/enums-angular";
-import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
+import { BasicDropdownElement } from "../../../../types/tipBasicTypes";
 import $log from 'hlog';
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
-import { getAllowTypeList } from "src/sm_client/app/utils/tipUtils";
+import { getAllowTypeList } from "../../../../utils/tipUtils";
 import { GtTypeService } from "../gtType.service";
 
 @Component({

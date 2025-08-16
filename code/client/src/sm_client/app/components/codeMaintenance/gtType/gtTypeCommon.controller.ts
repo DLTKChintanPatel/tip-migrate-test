@@ -1,10 +1,10 @@
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
 import { GtTypeService } from "./gtType.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { GtTypeDomain } from "./gtType.domain";
-import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { GtTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model";
+import { frmtDateToDate } from "../../../utils/dateUtils";
+import { GtTypeRequestDTO } from "../../../common/dataservice/dto/gtTypeRequestDTO.model";
 
 export class GtTypeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;

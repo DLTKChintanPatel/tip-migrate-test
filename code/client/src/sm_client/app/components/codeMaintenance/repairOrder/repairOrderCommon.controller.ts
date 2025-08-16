@@ -1,8 +1,8 @@
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { RepairOrderDomain } from './repairOrder.domain';
-import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepairOrders.model';
-import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils'; 
+import { GRepairOrders } from '../../../common/dataservice/domain/gRepairOrders.model';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from '../../../utils/dateUtils'; 
  
 export class RepairOrderCommonController extends BaseComponentController {
     domain: RepairOrderDomain;

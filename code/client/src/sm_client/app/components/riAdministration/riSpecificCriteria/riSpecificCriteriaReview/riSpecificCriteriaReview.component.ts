@@ -4,13 +4,13 @@ import { UIRouter } from '@uirouter/angular';
 import { RiSpecificCriteriaReviewService } from './riSpecificCriteriaReview.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
-import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
+import { RiCriteria } from '../../../../common/dataservice/domain/riCriteria.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { objectIsEmpty } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'specific-criteria-review',

@@ -14,7 +14,7 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import {SpcPastResultsComponent} from '../spcPastResults.component';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
-import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
+import { SpcSubgroupDTO } from '../../../../../common/dataservice/dto/spcSubgroupDTO.model';
 
 let standaloneController:any = null;
 

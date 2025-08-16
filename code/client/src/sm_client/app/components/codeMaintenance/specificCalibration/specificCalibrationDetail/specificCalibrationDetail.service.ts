@@ -4,18 +4,18 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { CriteriaDetailDropDownInfoResponseDTO } from "src/sm_client/app/common/dataservice/dto/criteriaDetailDropDownInfoResponseDTO.model";
-import { DefaultListsForCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model";
-import { GetAQLListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model";
-import { GetAQLListResponseDTO } from "src/sm_client/app/common/dataservice/dto/getAQLListResponseDTO.model";
-import { GtCalCriteriahstRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCalCriteriahstRequestDTO.model";
-import { GtCalCriteriahstResponseListDTO } from "src/sm_client/app/common/dataservice/dto/gtCalCriteriahstResponseListDTO.model";
-import { GtCriteriaReqToolListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListRequestDTO.model";
-import { GtCriteriaReqToolListResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListResponseDTO.model";
-import { IpCriteriaDetailDropDownInfoResponseDTO } from "src/sm_client/app/common/dataservice/dto/ipCriteriaDetailDropDownInfoResponseDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { CriteriaDetailDropDownInfoResponseDTO } from "../../../../common/dataservice/dto/criteriaDetailDropDownInfoResponseDTO.model";
+import { DefaultListsForCriteriaRequestDTO } from "../../../../common/dataservice/dto/defaultListsForCriteriaRequestDTO.model";
+import { GetAQLListRequestDTO } from "../../../../common/dataservice/dto/getAQLListRequestDTO.model";
+import { GetAQLListResponseDTO } from "../../../../common/dataservice/dto/getAQLListResponseDTO.model";
+import { GtCalCriteriahstRequestDTO } from "../../../../common/dataservice/dto/gtCalCriteriahstRequestDTO.model";
+import { GtCalCriteriahstResponseListDTO } from "../../../../common/dataservice/dto/gtCalCriteriahstResponseListDTO.model";
+import { GtCriteriaReqToolListRequestDTO } from "../../../../common/dataservice/dto/gtCriteriaReqToolListRequestDTO.model";
+import { GtCriteriaReqToolListResponseDTO } from "../../../../common/dataservice/dto/gtCriteriaReqToolListResponseDTO.model";
+import { IpCriteriaDetailDropDownInfoResponseDTO } from "../../../../common/dataservice/dto/ipCriteriaDetailDropDownInfoResponseDTO.model";
+import { MemoRequestDTO } from "../../../../common/dataservice/dto/memoRequestDTO.model";
+import { MemoResponseDTO } from "../../../../common/dataservice/dto/memoResponseDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

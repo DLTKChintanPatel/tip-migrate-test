@@ -3,11 +3,11 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
 import {CmEscalationDomain} from './cmEscalation.domain';
 import { CmEscalationService } from './cmEscalation.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import BaseComponentController from '../../../../baseComponent.controller';
 
 @Component({
 	selector: 'cm-escalation',

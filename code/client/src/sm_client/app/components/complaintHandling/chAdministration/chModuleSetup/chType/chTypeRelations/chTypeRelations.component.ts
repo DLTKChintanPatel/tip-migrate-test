@@ -1,8 +1,8 @@
 // LINT_TAG 38C15D139368AD1038CCF17FEAA8D6B4BF186D78FA00345804AE9C3A46E60246
 'use strict';
 import { Component } from '@angular/core';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { ChTypeDomain } from '../chType.domain';
 import { ChTypeService } from '../chType.service';
 import { ChTypeCommonController } from '../chTypeCommon.controller';

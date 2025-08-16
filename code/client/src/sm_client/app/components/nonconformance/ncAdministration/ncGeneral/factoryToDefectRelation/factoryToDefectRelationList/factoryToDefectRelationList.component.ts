@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { FactoryToDefectRelationListService } from './factoryToDefectRelationList.service';
 import {FactoryToDefectRelationDomain, FactoryToDefectRelationDomainEventTypes} from '../factoryToDefectRelation.domain';
@@ -12,7 +12,7 @@ import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericC
 import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { FactoryToDefectRelationCommonController } from '../factoryToDefectRelationCommon.controller';
 import { FactoryToDefectRelationService } from '../factoryToDefectRelation.service';
-import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
+import { NcGeneralFactoryDataDTO } from '../../../../../../common/dataservice/dto/ncGeneralFactoryDataDTO.model';
 
 @Component({
 	selector: 'factory-to-defect-relation-list',

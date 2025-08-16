@@ -1,15 +1,15 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
-import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { RiCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
-import { RiSpecificCriteriaHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecificCriteriaHistoryRequestDTO.model';
-import { SaveDeleteRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
+import { DefaultListsForCriteriaRequestDTO } from '../../../../common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
+import { GetAQLListRequestDTO } from '../../../../common/dataservice/dto/getAQLListRequestDTO.model';
+import { CustomElementGetRequestDTO } from '../../../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { RiCriteriaReqToolListRequestDTO } from '../../../../common/dataservice/dto/riCriteriaReqToolListRequestDTO.model';
+import { RiSpecificCriteriaHistoryRequestDTO } from '../../../../common/dataservice/dto/riSpecificCriteriaHistoryRequestDTO.model';
+import { SaveDeleteRiSpecCritRequestDTO } from '../../../../common/dataservice/dto/saveDeleteRiSpecCritRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

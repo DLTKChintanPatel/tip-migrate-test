@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TmCourseTemplateSaveUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tmCourseTemplateSaveUpdateRequestDTO.model";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { TmCourseTemplateSaveUpdateRequestDTO } from "../../../common/dataservice/dto/tmCourseTemplateSaveUpdateRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'

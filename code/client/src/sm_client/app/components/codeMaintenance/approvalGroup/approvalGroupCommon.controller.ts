@@ -1,12 +1,12 @@
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { ApprovalGroupDomain } from "./approvalGroup.domain";
 import { ApprovalGroupService } from "./approvalGroup.service";
 import $log from 'hlog';
 import lodash from "lodash";
-import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
-import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
+import { ApprGroupsRequestDTO } from "../../../common/dataservice/dto/apprGroupsRequestDTO.model";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { GApprGroups } from "../../../common/dataservice/domain/gApprGroup.model";
 
 
 export class ApprovalGroupCommonController extends BaseComponentController {

@@ -8,7 +8,7 @@ import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {TempEmptyModel} from "../../../../common/dataservice/domain/tempEmptyModel.model";
 import {DomainEventTypes, TabInfo} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {EventQueueService} from "../../../../appEvent/event.queue.service";
-import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
+import { GProject } from '../../../../common/dataservice/domain/gProject.model';
 
 export type ProjectToPlanApprovalRelationDomainEventTypes = DomainEventTypes;
 

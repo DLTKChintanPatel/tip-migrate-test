@@ -1,12 +1,12 @@
 import $log from 'hlog';
 import lodash from 'lodash';import BaseComponentController from '../../../baseComponent.controller';
 import { TmPersonnelMasterDomain } from './tmPersonnelMaster.domain';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { TmPersonnelMasterService } from './tmPersonnelMaster.svc';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
-import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterSaveUpdateDTO.model';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { TmPersonnelDTO } from '../../../../common/dataservice/dto/tmPersonnelDTO.model';
+import { TmPersonnelMasterSaveUpdateDTO } from '../../../../common/dataservice/dto/tmPersonnelMasterSaveUpdateDTO.model';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 export class TmPersonnelMasterCommonController extends BaseComponentController {

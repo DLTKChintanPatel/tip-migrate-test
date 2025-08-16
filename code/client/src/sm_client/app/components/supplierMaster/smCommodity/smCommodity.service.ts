@@ -1,20 +1,20 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
-import { CommCodeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeListResponseDTO.model';
-import { SrCommodityStatusListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusListResponseDTO.model';
-import { SrCommodityStatusMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusMassUpdateRequestDTO.model';
-import { SrCommodityStatusMassUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusMassUpdateResponseDTO.model';
-import { SrCommodityStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusRequestDTO.model';
-import { SrCommodityStatusSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusSaveRequestDTO.model';
-import { SrCommodityStatusSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusSaveResponseDTO.model';
-import { SupplierStatusCodesListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierStatusCodesListResponseDTO.model';
+import { CodeRequestDTO } from '../../../common/dataservice/dto/codeRequestDTO.model';
+import { CommCodeListResponseDTO } from '../../../common/dataservice/dto/commCodeListResponseDTO.model';
+import { SrCommodityStatusListResponseDTO } from '../../../common/dataservice/dto/srCommodityStatusListResponseDTO.model';
+import { SrCommodityStatusMassUpdateRequestDTO } from '../../../common/dataservice/dto/srCommodityStatusMassUpdateRequestDTO.model';
+import { SrCommodityStatusMassUpdateResponseDTO } from '../../../common/dataservice/dto/srCommodityStatusMassUpdateResponseDTO.model';
+import { SrCommodityStatusRequestDTO } from '../../../common/dataservice/dto/srCommodityStatusRequestDTO.model';
+import { SrCommodityStatusSaveRequestDTO } from '../../../common/dataservice/dto/srCommodityStatusSaveRequestDTO.model';
+import { SrCommodityStatusSaveResponseDTO } from '../../../common/dataservice/dto/srCommodityStatusSaveResponseDTO.model';
+import { SupplierStatusCodesListResponseDTO } from '../../../common/dataservice/dto/supplierStatusCodesListResponseDTO.model';
 import { SmCommodityComponent } from './smCommodity.component';
 import { ColumnCellTemplateData } from 'devextreme/ui/data_grid';
-import { SrCommodityStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusResponseDTO.model';
+import { SrCommodityStatusResponseDTO } from '../../../common/dataservice/dto/srCommodityStatusResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
